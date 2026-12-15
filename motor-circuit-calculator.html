@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Motor Circuit Sizing — Reference Calculator</title>
+<meta name="description" content="Motor circuit sizing: table FLA, overload relay, time-delay fuse and inverse-time breaker selection for three-phase motors.">
+<link rel="canonical" href="https://www.ohmzone.space/motor-circuit-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Motor Circuit Sizing — Reference Calculator">
+<meta property="og:description" content="Motor circuit sizing: table FLA, overload relay, time-delay fuse and inverse-time breaker selection for three-phase motors.">
+<meta property="og:url" content="https://www.ohmzone.space/motor-circuit-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Motor Circuit Sizing — Reference Calculator">
+<meta name="twitter:description" content="Motor circuit sizing: table FLA, overload relay, time-delay fuse and inverse-time breaker selection for three-phase motors.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Motor Circuit Sizing — Reference Calculator","url":"https://www.ohmzone.space/motor-circuit-calculator.html","description":"Motor circuit sizing: table FLA, overload relay, time-delay fuse and inverse-time breaker selection for three-phase motors."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -148,6 +163,7 @@
     transition:border-color .15s;
   }
   select:focus,input:focus{border-color:var(--amber);}
+  input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
   select{cursor:pointer;}
   .field-hint{font-size:11px;color:var(--muted-2);margin-top:5px;}
   .checkline{display:flex;align-items:center;gap:9px;margin-top:4px;}
@@ -222,7 +238,9 @@
   .lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
   .lang-switch button{border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
   .lang-switch button.active{background:#f2a93b;color:#1a1000;font-weight:700;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <a href="index.html" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
@@ -251,20 +269,20 @@
       </div>
       <div class="grid grid-4">
         <div>
-          <label id="lblSupplyV">Supply voltage / phase</label>
+          <label id="lblSupplyV" for="cat">Supply voltage / phase</label>
           <select id="cat"></select>
         </div>
         <div>
-          <label id="lblRating">Motor rating (HP)</label>
+          <label id="lblRating" for="hp">Motor rating (HP)</label>
           <select id="hp"></select>
         </div>
         <div>
-          <label id="lblPf">Power factor (optional)</label>
+          <label id="lblPf" for="pf">Power factor (optional)</label>
           <input type="number" id="pf" placeholder="e.g. 0.85" min="0" max="1" step="0.01">
           <div class="field-hint" id="hintPf">0 – 1. Leave blank to use table FLA.</div>
         </div>
         <div>
-          <label id="lblEff">Efficiency % (optional)</label>
+          <label id="lblEff" for="eff">Efficiency % (optional)</label>
           <input type="number" id="eff" placeholder="e.g. 92" min="1" max="100" step="0.1">
           <div class="field-hint" id="hintEff">Leave blank to use table FLA.</div>
         </div>
@@ -291,14 +309,14 @@
     <div class="panel">
       <div class="grid grid-3">
         <div>
-          <label id="lblSf">Nameplate service factor / temp. rise</label>
+          <label id="lblSf" for="sfmode">Nameplate service factor / temp. rise</label>
           <select id="sfmode">
             <option value="125" id="optSf125">Service factor ≥ 1.15, or temp. rise ≤ 40 °C → 125% FLA</option>
             <option value="115" id="optSf115">Service factor &lt; 1.15 and temp. rise &gt; 40 °C → 115% FLA</option>
           </select>
         </div>
         <div>
-          <label id="lblOvlCustom">Or enter a custom multiplier</label>
+          <label id="lblOvlCustom" for="ovlCustom">Or enter a custom multiplier</label>
           <input type="number" id="ovlCustom" placeholder="e.g. 120" min="100" max="140" step="0.1">
           <div class="field-hint" id="hintOvlCustom">% of FLA. Overrides the dropdown if filled in.</div>
         </div>
@@ -329,7 +347,7 @@
         <p class="expl" id="dolExpl">Direct-on-line starting connects the motor straight across full line voltage. Starting (locked-rotor) current is estimated from the motor's nameplate <b>Code Letter</b>, which states the locked-rotor kVA per HP (NEMA MG‑1 / CEC Table 45‑equivalent code letter table).</p>
         <div class="grid grid-3">
           <div>
-            <label id="lblCodeLetter">Nameplate code letter</label>
+            <label id="lblCodeLetter" for="codeLetter">Nameplate code letter</label>
             <select id="codeLetter"></select>
             <div class="field-hint" id="codeLetterRange"></div>
           </div>
@@ -371,7 +389,7 @@
         <p class="expl" id="softExpl">A solid-state soft starter uses back-to-back SCRs to ramp the applied voltage smoothly, holding starting current to a set current limit instead of a fixed step. The adjustable range is usually about <b>200–400% FLA</b> — lightly loaded, low-inertia loads (e.g. pumps, fans) can often be set as low as ~200%, while high-inertia loads need closer to 400%. Starting torque ramps with it, giving a smoother mechanical start than DOL or Y‑Δ.</p>
         <div class="grid grid-2">
           <div>
-            <label id="lblSoftLimit">Current-limit setting</label>
+            <label id="lblSoftLimit" for="softLimit">Current-limit setting</label>
             <select id="softLimit">
               <option value="2" id="optSoft2">200% FLA (light load)</option>
               <option value="2.5" id="optSoft25">250% FLA</option>
@@ -395,7 +413,7 @@
         <p class="expl" id="vfdExpl">A variable-frequency drive starts the motor at low frequency/voltage with full closed-loop current control, so line-side inrush stays close to (typically <b>100–150%</b>) rated current — no locked-rotor spike is presented to the supply. Protection ahead of the VFD is selected from the drive's own input-current / let-through data, not Table 29.</p>
         <div class="grid grid-2">
           <div>
-            <label id="lblVfdLimit">Current-limit setting</label>
+            <label id="lblVfdLimit" for="vfdLimit">Current-limit setting</label>
             <select id="vfdLimit">
               <option value="1.0" id="optVfd100">100% FLA</option>
               <option value="1.25" selected id="optVfd125">125% FLA</option>
@@ -1131,6 +1149,14 @@ function setLang(lang){
   document.documentElement.lang = lang;
   try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
   applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang === 'fr') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
   render();
 }
 

@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maximum Short-Circuit Current Study</title>
+<meta name="description" content="Maximum short-circuit current study: source, transformer and cable impedance, symmetrical and peak asymmetrical fault currents per IEEE 551 / ANSI C37.">
+<link rel="canonical" href="https://www.ohmzone.space/short-circuit-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Maximum Short-Circuit Current Study">
+<meta property="og:description" content="Maximum short-circuit current study: source, transformer and cable impedance, symmetrical and peak asymmetrical fault currents per IEEE 551 / ANSI C37.">
+<meta property="og:url" content="https://www.ohmzone.space/short-circuit-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Maximum Short-Circuit Current Study">
+<meta name="twitter:description" content="Maximum short-circuit current study: source, transformer and cable impedance, symmetrical and peak asymmetrical fault currents per IEEE 551 / ANSI C37.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Maximum Short-Circuit Current Study","url":"https://www.ohmzone.space/short-circuit-calculator.html","description":"Maximum short-circuit current study: source, transformer and cable impedance, symmetrical and peak asymmetrical fault currents per IEEE 551 / ANSI C37."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -234,7 +249,9 @@ footer.note b{color:var(--ink-dim);}
 .lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
 .lang-switch button{border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
 .lang-switch button.active{background:#f2a93b;color:#1a1000;font-weight:700;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <a href="index.html" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
@@ -620,9 +637,29 @@ function wireSeg(id, cb){
     });
   });
 }
+/* m/ft toggles must convert the displayed length so the physical length is
+   unchanged — same fix as the 2026-11-16 voltage-drop m/ft bug (before this
+   fix, switching units reinterpreted the number: 150 m became 150 ft). */
+function convertLenInput(id, oldU, newU){
+  if(oldU===newU) return;
+  const el = $(id); const v = parseFloat(el.value);
+  if(isNaN(v)) return;
+  el.value = newU==='m' ? (v/3.28084).toFixed(2) : (v*3.28084).toFixed(2);
+}
 let c1LenUnit='m', c2LenUnit='m';
-wireSeg('c1Unit', u=>c1LenUnit=u);
-wireSeg('c2Unit', u=>c2LenUnit=u);
+wireSeg('c1Unit', u=>{ convertLenInput('c1Len', c1LenUnit, u); c1LenUnit=u; });
+wireSeg('c2Unit', u=>{ convertLenInput('c2Len', c2LenUnit, u); c2LenUnit=u; });
+/* kA/A selector must convert the displayed value too (same reinterpretation
+   bug: 8.5 kA became 8.5 A on switching). Previous unit is tracked because
+   the select's value has already changed when 'change' fires. */
+let srcIscPrevUnit='kA';
+$('srcIscUnit').addEventListener('change', ()=>{
+  const nu = $('srcIscUnit').value, v = parseFloat($('srcIsc').value);
+  if(!isNaN(v) && nu!==srcIscPrevUnit){
+    $('srcIsc').value = nu==='A' ? (v*1000).toFixed(0) : (v/1000).toFixed(3);
+  }
+  srcIscPrevUnit = nu; recalc();
+});
 
 // enable/disable toggles auto-open their step
 function wireEnable(chkId, stepId){
@@ -663,7 +700,7 @@ document.querySelectorAll('input,select').forEach(el=>{
 });
 
 $('loadExample').addEventListener('click', ()=>{
-  $('srcV').value=25000; $('srcIsc').value=8.5; $('srcIscUnit').value='kA'; $('srcXR').value=15;
+  $('srcV').value=25000; $('srcIsc').value=8.5; $('srcIscUnit').value='kA'; srcIscPrevUnit='kA'; $('srcXR').value=15;
   $('cable1On').checked=true; $('step2').classList.add('on');
   $('c1Len').value=150; c1LenUnit='m'; $('c1Unit').querySelectorAll('button').forEach(b=>b.classList.toggle('active', b.dataset.u==='m'));
   $('c1Mat').value='al'; $('c1Conduit').value='steel'; $('c1Size').value=9; $('c1Par').value=1;
@@ -1619,6 +1656,14 @@ function setLang(lang){
   document.documentElement.lang = lang;
   try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
   applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang === 'fr') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
   recalc();
 }
 

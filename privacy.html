@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy — OhmZone</title>
+<meta name="description" content="OhmZone privacy policy: what data this site collects, how it is used, and your choices.">
+<link rel="canonical" href="https://www.ohmzone.space/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Privacy Policy — OhmZone">
+<meta property="og:description" content="OhmZone privacy policy: what data this site collects, how it is used, and your choices.">
+<meta property="og:url" content="https://www.ohmzone.space/privacy.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Privacy Policy — OhmZone">
+<meta name="twitter:description" content="OhmZone privacy policy: what data this site collects, how it is used, and your choices.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Privacy Policy — OhmZone", "url": "https://www.ohmzone.space/privacy.html", "description": "OhmZone privacy policy: what data this site collects, how it is used, and your choices."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -40,8 +55,10 @@ ul{padding-left:22px;}
 .lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:14px;right:14px;}
 .lang-switch button{border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
 .lang-switch button.active{background:var(--trace);color:#04120f;font-weight:700;}
+a:focus-visible,button:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
 code{background:#0d1420;border:1px solid var(--line);border-radius:3px;padding:1px 6px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gold);}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="lang-switch">
@@ -132,6 +149,14 @@ function setLang(lang){
   document.getElementById('btn-en').classList.toggle('active', lang==='en');
   document.getElementById('btn-fr').classList.toggle('active', lang==='fr');
   document.documentElement.lang = lang;
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang === 'fr') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
   try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
 }
 (function(){

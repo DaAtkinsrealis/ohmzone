@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cable Ampacity Calculator — CSA C22.1 Tables 1–5</title>
+<meta name="description" content="Cable ampacity per CSA C22.1 Tables 1–5: base ampacity with Table 5A/5C correction factors, terminal temperature limits and Rule 14-104 sizing.">
+<link rel="canonical" href="https://www.ohmzone.space/cable-ampacity-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Cable Ampacity Calculator — CSA C22.1 Tables 1–5">
+<meta property="og:description" content="Cable ampacity per CSA C22.1 Tables 1–5: base ampacity with Table 5A/5C correction factors, terminal temperature limits and Rule 14-104 sizing.">
+<meta property="og:url" content="https://www.ohmzone.space/cable-ampacity-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cable Ampacity Calculator — CSA C22.1 Tables 1–5">
+<meta name="twitter:description" content="Cable ampacity per CSA C22.1 Tables 1–5: base ampacity with Table 5A/5C correction factors, terminal temperature limits and Rule 14-104 sizing.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cable Ampacity Calculator — CSA C22.1 Tables 1–5","url":"https://www.ohmzone.space/cable-ampacity-calculator.html","description":"Cable ampacity per CSA C22.1 Tables 1–5: base ampacity with Table 5A/5C correction factors, terminal temperature limits and Rule 14-104 sizing."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -107,6 +122,7 @@
     border:1px solid var(--line);border-radius:7px;padding:9px 11px;background:var(--paper-card);
   }
   input:focus,select:focus{outline:2px solid var(--copper-soft);outline-offset:1px;border-color:var(--copper);}
+  input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--copper-soft);outline-offset:1px;}
   select{font-family:'Inter';}
   .field-hint{font-size:11px;color:var(--ink-soft);font-weight:400;margin-top:2px;}
 
@@ -207,7 +223,9 @@
   .brand-row{display:flex;align-items:center;justify-content:space-between;}
   .unit-toggle{display:flex;gap:6px;}
   .unit-toggle .choice{padding:8px 14px;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="app">
@@ -335,6 +353,7 @@
           <label class="field" id="p1-load-label">Load current (A)
             <input type="number" id="in_load" value="150" min="0" step="0.1">
           </label>
+          <div class="unit-toggle" id="loadUnitRow" style="margin-top:6px;"></div>
           <label class="field" id="p1-cont-label">Continuous load? (Rule 8-104 — × 1.25)
             <div class="choice-row" id="continuousRow"></div>
           </label>
@@ -600,6 +619,10 @@ function computeAmpacity(o){
 }
 
 /* ===================== STATE ===================== */
+/* Saved load-current unit preference (A / kA), validated; default A. */
+let _savedLoadUnit = 'A';
+try { _savedLoadUnit = localStorage.getItem('ohmzone-amp-load-unit') || 'A'; } catch(e) {}
+if(_savedLoadUnit !== 'A' && _savedLoadUnit !== 'kA') _savedLoadUnit = 'A';
 const state = {
   step:0,
   material:"Cu",
@@ -608,6 +631,7 @@ const state = {
   insul:90,
   term:75,
   load:150,
+  loadUnit:_savedLoadUnit,
   continuous:true,
   sets:1,
   ambientUnit:"C",
@@ -715,6 +739,49 @@ function pickUnit(u){
   renderStep2();
 }
 
+/* ===== load-current unit toggle (A / kA) ===== */
+/* Displayed load current is in state.loadUnit; the calc always works in A. */
+function loadAmps(){
+  const v = parseFloat(document.getElementById("in_load").value);
+  return state.loadUnit==="kA" ? v*1000 : v;
+}
+/* Field label with the unit symbol following the display unit (no new French
+   words: both dicts carry "(A)", so the same replace works in EN and FR). */
+function loadLbl(key){
+  const L = UI[currentLang];
+  return state.loadUnit==="kA" ? L[key].replace("(A)","(kA)") : L[key];
+}
+/* Display string for an amp value at calculation time: kA mode shows both
+   ("0.1500 kA (150.0 A)"), A mode stays exactly as before ("150 A"). */
+function loadStrA(a, u){
+  if(u==="kA") return fmtN(a/1000,4)+" kA ("+fmtN(a,1)+" A)";
+  return a+" A";
+}
+function pickLoadUnit(u){
+  const inp = document.getElementById("in_load");
+  const v = parseFloat(inp.value);
+  if(!isNaN(v)){
+    /* 4 decimals on the kA side so sub-amp values survive the round trip
+       (0.5 A -> 0.0005 kA -> 0.5 A); the FA-battery fix found the same
+       3-decimal trap for 0.5 mA, the LV fix the same for 0.5 A. */
+    if(state.loadUnit==="A" && u==="kA") inp.value = (v/1000).toFixed(4);
+    if(state.loadUnit==="kA" && u==="A") inp.value = (v*1000).toFixed(1);
+  }
+  inp.step = u==="kA" ? 0.0001 : 0.1;
+  inp.min = u==="kA" ? 0.0001 : 0;
+  state.loadUnit = u;
+  try { localStorage.setItem('ohmzone-amp-load-unit', u); } catch(e) {}
+  renderStep1();
+}
+/* apply a saved kA preference to the default input before the first recalc
+   (INIT renders step 2, which reads inputs via renderFactorPreview) */
+if(state.loadUnit==="kA"){
+  const _inp = document.getElementById("in_load");
+  const _v = parseFloat(_inp.value);
+  if(!isNaN(_v)) _inp.value = (_v/1000).toFixed(4);
+  _inp.step = 0.0001; _inp.min = 0.0001;
+}
+
 function renderSizeOptions(){
   const sel = document.getElementById("in_size");
   const sizes = (state.material==="Al") ? SIZES.filter(s=>s!=="14") : SIZES.slice();
@@ -729,6 +796,7 @@ function renderStep1(){
   renderChoiceRow("insulRow", TEMPS, state.insul, "pickInsul");
   renderChoiceRow("termRow", TEMPS, state.term, "pickTerm");
   renderChoiceRow("continuousRow", YESNO(), state.continuous, "pickContinuous");
+  renderChoiceRow("loadUnitRow", [{k:"A",l:"A"},{k:"kA",l:"kA"}], state.loadUnit, "pickLoadUnit");
 }
 function renderStep2(){
   renderChoiceRow("unitRow", [{k:"C",l:"°C"},{k:"F",l:"°F"}], state.ambientUnit, "pickUnit");
@@ -738,7 +806,7 @@ function renderStep2(){
 }
 function readInputs(){
   state.size = document.getElementById("in_size").value;
-  state.load = parseFloat(document.getElementById("in_load").value);
+  state.load = loadAmps();
   state.sets = Math.max(1, parseInt(document.getElementById("in_sets").value) || 1);
   state.ambient = parseFloat(document.getElementById("in_ambient").value);
   state.ccc = Math.max(1, parseInt(document.getElementById("in_ccc").value) || 1);
@@ -774,7 +842,7 @@ function runCalculation(){
   if(isNaN(state.ambient)){ alert(L.alertAmbient); return; }
   state.inputs = {
     mat: state.material, install: state.install, size: state.size,
-    insul: state.insul, term: state.term, load: state.load,
+    insul: state.insul, term: state.term, load: state.load, loadUnit: state.loadUnit,
     continuous: state.continuous, sets: state.sets,
     ambientC: ambientC(), ambientDisplay: state.ambient, ambientUnit: state.ambientUnit,
     ccc: state.ccc, system3p4w: state.system3p4w, nonlinear: state.nonlinear
@@ -896,7 +964,7 @@ function buildReportHTML(){
     + '<div><span>'+L.repInsul+'</span><span>'+inp.insul+' °C</span></div>'
     + '<div><span>'+L.repTerm+'</span><span>'+inp.term+' °C</span></div>'
     + '<div><span>'+L.repGovCol+'</span><span>'+r.effCol+' °C</span></div>'
-    + '<div><span>'+L.repLoad+'</span><span>'+inp.load+' A</span></div>'
+    + '<div><span>'+L.repLoad+'</span><span>'+loadStrA(inp.load, inp.loadUnit)+'</span></div>'
     + '<div><span>'+L.repContinuous+'</span><span>'+(inp.continuous ? L.yes : L.no)+'</span></div>'
     + '<div><span>'+L.repSets+'</span><span>'+r.sets+'</span></div>'
     + '<div><span>'+L.repAmbient+'</span><span>'+fmtN(inp.ambientC,1)+' °C</span></div>'
@@ -935,7 +1003,7 @@ function exportExcel(){
     [L.repInsul+" (°C)", inp.insul],
     [L.repTerm+" (°C)", inp.term],
     [L.repGovCol+" (°C)", r.effCol],
-    [L.repLoad+" (A)", inp.load],
+    [L.repLoad+(inp.loadUnit==="kA" ? " (kA)" : " (A)"), inp.loadUnit==="kA" ? fmtN(inp.load/1000,4) : inp.load],
     [L.repContinuous, inp.continuous ? L.yes : L.no],
     [L.repSets, r.sets],
     [L.repAmbient+" (°C)", Math.round(inp.ambientC*10)/10],
@@ -1188,7 +1256,7 @@ function applyStaticI18n(){
   set("p3-back-btn","adjustBtn");
   // Labels whose text node is the first child of a <label class="field">
   const lab = (id, key) => { const el = document.getElementById(id); if(el && el.childNodes[0]) el.childNodes[0].textContent = L[key] + " "; };
-  lab("p1-size-label","p1sizeLabel"); lab("p1-load-label","p1loadLabel");
+  lab("p1-size-label","p1sizeLabel"); { const _el = document.getElementById("p1-load-label"); if(_el && _el.childNodes[0]) _el.childNodes[0].textContent = loadLbl("p1loadLabel") + " "; }
   lab("p1-cont-label","p1contLabel"); lab("p1-sets-label","p1setsLabel");
   lab("p2-amb-label","p2ambLabel"); lab("p2-unit-label","p2unitLabel");
   lab("p2-ccc-label","p2cccLabel"); lab("p2-sys-label","p2sysLabel");
@@ -1204,6 +1272,14 @@ function setLang(lang){
   document.documentElement.lang = lang;
   try { localStorage.setItem("ohmzone-lang", lang); } catch(e) {}
   applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang === 'fr') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
   renderStepNav();
   renderStep1();
   renderStep2();

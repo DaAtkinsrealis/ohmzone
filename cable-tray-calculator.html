@@ -4,6 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Cable Tray Fill Calculator</title>
+<meta name="description" content="Cable tray fill calculator: area fill, cable weight and NEC 392.22 / CSA checks for ladder tray with TECK90 cables.">
+<link rel="canonical" href="https://www.ohmzone.space/cable-tray-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Cable Tray Fill Calculator">
+<meta property="og:description" content="Cable tray fill calculator: area fill, cable weight and NEC 392.22 / CSA checks for ladder tray with TECK90 cables.">
+<meta property="og:url" content="https://www.ohmzone.space/cable-tray-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cable Tray Fill Calculator">
+<meta name="twitter:description" content="Cable tray fill calculator: area fill, cable weight and NEC 392.22 / CSA checks for ladder tray with TECK90 cables.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cable Tray Fill Calculator","url":"https://www.ohmzone.space/cable-tray-calculator.html","description":"Cable tray fill calculator: area fill, cable weight and NEC 392.22 / CSA checks for ladder tray with TECK90 cables."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -113,7 +128,9 @@
     .lang-switch button{padding:4px 9px;}
     a[href="index.html"]{top:8px !important;left:8px !important;font-size:10px !important;padding:4px 10px !important;}
   }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <a href="index.html" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
@@ -183,7 +200,7 @@
         </label>
         <button class="btn-primary" id="addBtn">+ Add to tray</button>
         <button class="btn-outline" id="importBtn" style="margin-top:6px;">⭱ Import circuits (Excel/CSV)</button>
-        <input type="file" id="importFile" accept=".xlsx,.xls,.csv" style="display:none;" />
+        <input type="file" id="importFile" accept=".xlsx,.xls,.csv" style="display:none;" aria-label="Import file (.xlsx, .xls, .csv)" />
         <p class="hint" id="importHint">Columns: HP (or AWG + Material), Spacing%, Count, Qty. First row = headers.</p>
       </section>
 
@@ -629,8 +646,6 @@ function buildDrawing(layout, trayWidth, trayDepth, trayType, forPrint){
   if(layout.hasSpaced && layout.hasBundle && layout.boundaryGap > 0){
     const gx1 = left + layout.boundaryGapX*px;
     const gx2 = left + layout.bundleStartX*px;
-    const gyTop = top + (trayDepth - (trayDepth-margin))*px;
-    const gyBot = top + trayDepth*px;
     const zone = svgNS("rect");
     zone.setAttribute("x", gx1); zone.setAttribute("y", top);
     zone.setAttribute("width", Math.max(gx2-gx1,0)); zone.setAttribute("height", bottom-top);
@@ -640,7 +655,7 @@ function buildDrawing(layout, trayWidth, trayDepth, trayType, forPrint){
     const gLabel = svgNS("text");
     gLabel.setAttribute("x", (gx1+gx2)/2); gLabel.setAttribute("y", top-4); gLabel.setAttribute("text-anchor","middle");
     gLabel.setAttribute("font-family","monospace"); gLabel.setAttribute("font-size","9"); gLabel.setAttribute("fill",dimColor);
-    gLabel.textContent = STR().clearanceZoneLbl.replace("{d}", lenStr(layout.boundaryGap,0));
+    gLabel.textContent = UI[currentLang].clearanceZoneLbl.replace("{d}", lenStr(layout.boundaryGap,0));
     svg.appendChild(gLabel);
   }
 
@@ -1034,7 +1049,7 @@ async function exportWord(){
   let imgTag = "<p><i>(cross-section image unavailable)</i></p>";
   try{
     const pngUrl = await svgToPngDataUrl(printSvg, 2);
-    imgTag = `<img src="${pngUrl}" style="width:${printSvg.getAttribute("width")}px" />`;
+    imgTag = `<img src="${pngUrl}" alt="" style="width:${printSvg.getAttribute("width")}px" />`;
   }catch(e){ /* fall back to placeholder text above */ }
 
   const clone = document.getElementById("reportView").cloneNode(true);
@@ -1458,6 +1473,14 @@ function setLang(lang){
   document.documentElement.lang = lang;
   try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
   applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang === 'fr') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
   renderUnitToggle();
   renderModeRow();
   renderSpecBox();

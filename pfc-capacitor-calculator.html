@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Power Factor Correction — Capacitor Sizing</title>
+<meta name="description" content="Power factor correction capacitor sizing: required kVAR, capacitance, apparent power and line-current reduction.">
+<link rel="canonical" href="https://www.ohmzone.space/pfc-capacitor-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Power Factor Correction — Capacitor Sizing">
+<meta property="og:description" content="Power factor correction capacitor sizing: required kVAR, capacitance, apparent power and line-current reduction.">
+<meta property="og:url" content="https://www.ohmzone.space/pfc-capacitor-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Power Factor Correction — Capacitor Sizing">
+<meta name="twitter:description" content="Power factor correction capacitor sizing: required kVAR, capacitance, apparent power and line-current reduction.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Power Factor Correction — Capacitor Sizing","url":"https://www.ohmzone.space/pfc-capacitor-calculator.html","description":"Power factor correction capacitor sizing: required kVAR, capacitance, apparent power and line-current reduction."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -237,7 +252,9 @@ footer.note{
   max-width:1480px; margin:22px auto 60px; padding:0 16px; font-size:10.5px; color:var(--ink-faint); line-height:1.7;
 }
 footer.note b{color:var(--ink-dim);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <a href="index.html" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
@@ -1212,6 +1229,14 @@ function setLang(lang){
   document.documentElement.lang = lang;
   try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
   applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang === 'fr') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
   recalc();
 }
 

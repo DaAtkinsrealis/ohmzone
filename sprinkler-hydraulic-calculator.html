@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sprinkler Hydraulics — NFPA 13 (Simplified) — OhmZone</title>
+<meta name="description" content="Sprinkler hydraulics per NFPA 13 (simplified): K-factor flow, Hazen-Williams friction loss, elevation pressure and density/area tables.">
+<link rel="canonical" href="https://www.ohmzone.space/sprinkler-hydraulic-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Sprinkler Hydraulics — NFPA 13 (Simplified) — OhmZone">
+<meta property="og:description" content="Sprinkler hydraulics per NFPA 13 (simplified): K-factor flow, Hazen-Williams friction loss, elevation pressure and density/area tables.">
+<meta property="og:url" content="https://www.ohmzone.space/sprinkler-hydraulic-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sprinkler Hydraulics — NFPA 13 (Simplified) — OhmZone">
+<meta name="twitter:description" content="Sprinkler hydraulics per NFPA 13 (simplified): K-factor flow, Hazen-Williams friction loss, elevation pressure and density/area tables.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sprinkler Hydraulics — NFPA 13 (Simplified) — OhmZone","url":"https://www.ohmzone.space/sprinkler-hydraulic-calculator.html","description":"Sprinkler hydraulics per NFPA 13 (simplified): K-factor flow, Hazen-Williams friction loss, elevation pressure and density/area tables."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -107,6 +122,7 @@
     border:1px solid var(--line);border-radius:7px;padding:9px 11px;background:var(--paper-card);
   }
   input:focus,select:focus{outline:2px solid var(--copper-soft);outline-offset:1px;border-color:var(--copper);}
+  input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--copper-soft);outline-offset:1px;}
   select{font-family:'Inter';}
   .hint{font-size:11.5px;color:var(--ink-soft);font-weight:400;}
 
@@ -199,7 +215,9 @@
   .home-link{font-family:'IBM Plex Mono';font-size:11px;color:#7C90A8;text-decoration:none;border-bottom:1px dotted #7C90A8;}
   .home-link:hover{color:var(--copper-soft);}
   .brand-row{display:flex;align-items:center;justify-content:space-between;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="app">
@@ -296,7 +314,7 @@
 
       <div class="card">
         <h3 id="p1-h3a">Hazard class</h3>
-        <label class="field" id="p1-haz-label">Hazard class (NFPA 13 Table 19.2.3.1.1)
+        <label class="field"><span id="p1-haz-label">Hazard class (NFPA 13 Table 19.2.3.1.1)</span>
           <select id="in_hazard" onchange="onHazardChange()"></select>
         </label>
         <div class="grid3">
@@ -726,7 +744,7 @@ function goStep(i){
   if(i===1) renderDesignBasis();
   if(i===2) renderPipeRun();
   if(i===3) renderResults();
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 
 /* ===================== INPUT CAPTURE / RENDER ===================== */
@@ -814,10 +832,10 @@ function renderPipeRun(){
   }).join('');
   let rows = state.segments.map(function(s,i){
     return '<tr><td>'+(i+1)+'</td>' +
-      '<td><select class="seg-diam">'+diamOpts.replace('value="'+s.diam+'"', 'value="'+s.diam+'" selected')+'</select></td>' +
-      '<td><input type="number" class="seg-len" value="'+fmt(dispLength(s.length),1)+'" min="0" step="0.1" style="width:90px;"> '+unitLength()+'</td>' +
-      '<td><select class="seg-c">'+cOpts.replace('value="'+s.C+'"', 'value="'+s.C+'" selected')+'</select></td>' +
-      '<td><input type="number" class="seg-elev" value="'+fmt(dispLength(s.elev),1)+'" step="0.1" style="width:90px;"> '+unitLength()+'</td>' +
+      '<td><select class="seg-diam" aria-label="Pipe diameter">'+diamOpts.replace('value="'+s.diam+'"', 'value="'+s.diam+'" selected')+'</select></td>' +
+      '<td><input type="number" class="seg-len" value="'+fmt(dispLength(s.length),1)+'" min="0" step="0.1" style="width:90px;" aria-label="Segment length"> '+unitLength()+'</td>' +
+      '<td><select class="seg-c" aria-label="Hazen-Williams C factor">'+cOpts.replace('value="'+s.C+'"', 'value="'+s.C+'" selected')+'</select></td>' +
+      '<td><input type="number" class="seg-elev" value="'+fmt(dispLength(s.elev),1)+'" step="0.1" style="width:90px;" aria-label="Elevation"> '+unitLength()+'</td>' +
       '<td><button type="button" class="export-btn" style="padding:6px 10px;" onclick="removeSegment('+i+')" '+(state.segments.length<=1?'disabled':'')+'>✕</button></td></tr>';
   }).join('');
   document.getElementById('segTable').innerHTML =
@@ -1046,6 +1064,14 @@ function setLang(lang){
   document.documentElement.lang = lang;
   try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
   applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang === 'fr') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
   renderStepNav();
   if(state.step===1) renderDesignBasis();
   if(state.step===2) renderPipeRun();

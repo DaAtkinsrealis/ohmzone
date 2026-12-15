@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fire Alarm Battery Sizing — NFPA 72</title>
+<meta name="description" content="Fire alarm battery sizing per NFPA 72: standby and alarm capacity with the 1.25 safety factor and recommended battery size.">
+<link rel="canonical" href="https://www.ohmzone.space/fire-alarm-battery-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Fire Alarm Battery Sizing — NFPA 72">
+<meta property="og:description" content="Fire alarm battery sizing per NFPA 72: standby and alarm capacity with the 1.25 safety factor and recommended battery size.">
+<meta property="og:url" content="https://www.ohmzone.space/fire-alarm-battery-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Fire Alarm Battery Sizing — NFPA 72">
+<meta name="twitter:description" content="Fire alarm battery sizing per NFPA 72: standby and alarm capacity with the 1.25 safety factor and recommended battery size.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fire Alarm Battery Sizing — NFPA 72","url":"https://www.ohmzone.space/fire-alarm-battery-calculator.html","description":"Fire alarm battery sizing per NFPA 72: standby and alarm capacity with the 1.25 safety factor and recommended battery size."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -139,7 +154,9 @@ input:focus,select:focus{border-color:var(--trace);}
 
 footer.note{max-width:1480px;margin:22px auto 60px;padding:0 16px;font-size:10.5px;color:var(--ink-faint);line-height:1.7;}
 footer.note b{color:var(--ink-dim);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <a href="index.html" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
@@ -222,6 +239,10 @@ footer.note b{color:var(--ink-dim);}
         </div>
         <div class="row2">
           <label class="field"><b id="lblDevSb">Standby current, each (mA)</b>
+            <div class="seg" id="devCurUnitSeg">
+              <button data-u="mA" class="active">mA</button>
+              <button data-u="A">A</button>
+            </div>
             <input type="number" id="devSb" value="0" min="0" step="0.1">
           </label>
           <label class="field"><b id="lblDevAl">Alarm current, each (mA)</b>
@@ -325,7 +346,11 @@ const $ = id => document.getElementById(id);
 function fmt(n,d=2){ if(n===undefined||n===null||isNaN(n)) return "—"; return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}); }
 
 let currentLang = 'en';
-let state = { codeEd:"post2022", devices:[] };
+/* Saved device-current unit preference (mA / A), validated; default mA. */
+let _savedDevCurUnit = 'mA';
+try { _savedDevCurUnit = localStorage.getItem('ohmzone-fa-batt-devcur-unit') || 'mA'; } catch(e) {}
+if(_savedDevCurUnit !== 'mA' && _savedDevCurUnit !== 'A') _savedDevCurUnit = 'mA';
+let state = { codeEd:"post2022", devices:[], devCurUnit:_savedDevCurUnit };
 let devSeq = 1;
 
 document.querySelectorAll(".step-head").forEach(h=>{
@@ -350,12 +375,66 @@ function wireSeg(segId, stateKey){
 }
 wireSeg("codeEdSeg","codeEd");
 
+/* ===== device-current unit segmented control (mA / A) ===== */
+/* Device currents are stored in mA; the calc always works in mA. */
+function devMa(id){
+  const v = parseFloat($(id).value)||0;
+  return state.devCurUnit==="A" ? v*1000 : v;
+}
+/* Display string for a mA value: A mode shows both ("0.220 A (220.0 mA)"), mA mode stays plain. */
+function devCurStrMa(ma, d=1){
+  if(state.devCurUnit==="A") return fmt(ma/1000,4)+" A ("+fmt(ma,d)+" mA)";
+  return fmt(ma,d)+" mA";
+}
+/* Display number (no unit) for table/Excel cells: A mode in amps, mA mode in mA. */
+function devCurNum(ma, d=2){
+  return state.devCurUnit==="A" ? fmt(ma/1000,4) : fmt(ma,d);
+}
+/* Field/table label with the unit symbol following the display unit (no new French words:
+   both dicts carry "(mA", so the same replace works in EN and FR). */
+function devCurLbl(key){
+  const L = UI[currentLang];
+  return state.devCurUnit==="A" ? L[key].replace("(mA","(A") : L[key];
+}
+function renderDevCurLabels(){ $("lblDevSb").textContent = devCurLbl("lblDevSb"); $("lblDevAl").textContent = devCurLbl("lblDevAl"); $("thDevSb").textContent = devCurLbl("thDevSb"); $("thDevAl").textContent = devCurLbl("thDevAl"); }
+$("devCurUnitSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const u = b.dataset.u;
+  if(u===state.devCurUnit) return;
+  ["devSb","devAl"].forEach(id=>{
+    const inp = $(id);
+    const v = parseFloat(inp.value);
+    if(!isNaN(v)){
+      if(state.devCurUnit==="mA" && u==="A") inp.value = (v/1000).toFixed(4);
+      if(state.devCurUnit==="A" && u==="mA") inp.value = (v*1000).toFixed(1);
+    }
+    inp.step = u==="A" ? 0.0001 : 0.1;
+    inp.min = 0;
+  });
+  state.devCurUnit = u;
+  try { localStorage.setItem('ohmzone-fa-batt-devcur-unit', u); } catch(e) {}
+  document.querySelectorAll("#devCurUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u===u));
+  renderDevCurLabels();
+  recalc();
+});
+/* apply a saved A preference to the default inputs before the first recalc
+   (labels are set later by applyStaticI18n -> renderDevCurLabels, so UI is defined by then) */
+if(state.devCurUnit==="A"){
+  document.querySelectorAll("#devCurUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u==="A"));
+  ["devSb","devAl"].forEach(id=>{
+    const inp = $(id);
+    const v = parseFloat(inp.value);
+    if(!isNaN(v)) inp.value = (v/1000).toFixed(4);
+    inp.step = 0.0001; inp.min = 0;
+  });
+}
+
 $("addDeviceBtn").addEventListener("click", ()=>{
   const L = UI[currentLang];
   const name = $("devName").value.trim() || L.defaultDeviceName;
   const qty = Math.max(1, parseInt($("devQty").value)||1);
-  const sb = parseFloat($("devSb").value)||0;
-  const al = parseFloat($("devAl").value)||0;
+  const sb = devMa("devSb");
+  const al = devMa("devAl");
   state.devices.push({id:"d"+(devSeq++), name, qty, sb, al});
   $("devName").value = "";
   renderDeviceList();
@@ -375,7 +454,7 @@ function renderDeviceList(){
   }
   list.innerHTML = state.devices.map(d=>`<div class="item-row">
     <span class="lbl">${d.name} × ${d.qty}
-    <small>${L.standbyLbl}: ${fmt(d.sb,1)} mA ${L.eachLbl} · ${L.alarmLbl}: ${fmt(d.al,1)} mA ${L.eachLbl}</small></span>
+    <small>${L.standbyLbl}: ${devCurStrMa(d.sb,1)} ${L.eachLbl} · ${L.alarmLbl}: ${devCurStrMa(d.al,1)} ${L.eachLbl}</small></span>
     <button onclick="removeDevice('${d.id}')">✕</button>
   </div>`).join("");
 }
@@ -404,7 +483,7 @@ $("loadExample").addEventListener("click", ()=>{
 });
 
 /* ===== core calc ===== */
-const STD_AH = [4,7,12,18,26,33,35,40,55,75,100,110];
+const STD_AH = [4,7,9,12,18,26,33,35,40,55,75,100,110];
 function nextStdAh(a){ return STD_AH.find(s=>s>=a) || STD_AH[STD_AH.length-1]; }
 
 function calcAll(){
@@ -448,16 +527,16 @@ function recalc(){
   const d = calcAll();
 
   $("gaugeNum").textContent = fmt(d.reqAh,2);
-  $("statRecAh").textContent = d.recAh+" Ah";
+  $("statRecAh").textContent = d.reqAh>0 ? d.recAh+" Ah" : "—";
   $("statFactor").textContent = "×"+fmt(d.factor,2);
-  $("statSbTotal").textContent = fmt(d.totalSbA*1000,0)+" mA";
-  $("statAlTotal").textContent = fmt(d.totalAlA*1000,0)+" mA";
+  $("statSbTotal").textContent = devCurStrMa(d.totalSbA*1000,0);
+  $("statAlTotal").textContent = devCurStrMa(d.totalAlA*1000,0);
   $("statSbTime").textContent = d.Tsb+" h";
   $("statAlTime").textContent = fmt(d.Tal*60,0)+" min";
   $("revTag").textContent = new Date().toISOString().slice(0,10);
 
   const verdictBox = $("verdictBox");
-  if(state.devices.length===0){
+  if(state.devices.length===0 || d.reqAh<=0){
     verdictBox.innerHTML = `<div class="risk-box risk-warn"><b>${L.noDevTitle}</b> ${L.noDevBody}</div>`;
   } else {
     verdictBox.innerHTML = `<div class="risk-box risk-ok"><b>${L.recTitle}</b> ${L.recBody.replace('{ah}',d.recAh).replace('{req}',fmt(d.reqAh,2))}</div>`;
@@ -480,8 +559,8 @@ function recalc(){
   }
 
   $("devTableBody").innerHTML = d.rows.map(r=>`<tr>
-    <td>${r.name}</td><td>${r.qty}</td><td>${fmt(r.sb,2)}</td><td>${fmt(r.al,2)}</td>
-    <td>${fmt(r.sbTotal,1)} mA</td><td>${fmt(r.alTotal,1)} mA</td></tr>`).join("");
+    <td>${r.name}</td><td>${r.qty}</td><td>${devCurNum(r.sb,2)}</td><td>${devCurNum(r.al,2)}</td>
+    <td>${devCurStrMa(r.sbTotal,1)}</td><td>${devCurStrMa(r.alTotal,1)}</td></tr>`).join("");
 
   renderLedger(d);
   window._lastResults = d;
@@ -491,7 +570,7 @@ function recalc(){
 function buildLedgerSteps(d){
   const L = UI[currentLang];
   const steps = [];
-  const devLines = d.rows.map(r=>`${r.name}: ${r.qty} × (${fmt(r.sb,2)} mA sb / ${fmt(r.al,2)} mA al) = ${fmt(r.sbTotal,1)} mA sb / ${fmt(r.alTotal,1)} mA al`).join("\n") || L.noDevicesShort;
+  const devLines = d.rows.map(r=>`${r.name}: ${r.qty} × (${devCurStrMa(r.sb,2)} sb / ${devCurStrMa(r.al,2)} al) = ${devCurStrMa(r.sbTotal,1)} sb / ${devCurStrMa(r.alTotal,1)} al`).join("\n") || L.noDevicesShort;
 
   steps.push({num:1, title:L.ls1Title, clause:"—", note:L.ls1Note, formula:
 `${devLines}
@@ -556,23 +635,23 @@ function buildReportPageHTML(d, includeLedger, includeLogo){
   ];
   const resultPairs = [
     [L.gaugeLbl, fmt(d.reqAh,2)+" Ah"], [L.lblStatRecAh, d.recAh+" Ah"],
-    [L.lblStatFactor, "×"+fmt(d.factor,2)], [L.lblStatSbTotal, fmt(d.totalSbA*1000,0)+" mA"],
-    [L.lblStatAlTotal, fmt(d.totalAlA*1000,0)+" mA"], ["",""]
+    [L.lblStatFactor, "×"+fmt(d.factor,2)], [L.lblStatSbTotal, devCurStrMa(d.totalSbA*1000,0)],
+    [L.lblStatAlTotal, devCurStrMa(d.totalAlA*1000,0)], ["",""]
   ];
 
   const devRows = d.rows.map(r=>`<tr>
     <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${r.name}</td>
     <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${r.qty}</td>
-    <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${fmt(r.sb,2)} mA</td>
-    <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${fmt(r.al,2)} mA</td>
-    <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${fmt(r.sbTotal,1)} mA</td>
-    <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${fmt(r.alTotal,1)} mA</td></tr>`).join("");
+    <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${devCurStrMa(r.sb,2)}</td>
+    <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${devCurStrMa(r.al,2)}</td>
+    <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${devCurStrMa(r.sbTotal,1)}</td>
+    <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${devCurStrMa(r.alTotal,1)}</td></tr>`).join("");
   const devHtml = sectionHead(L.devTableTitle) + `<table style="width:100%;border-collapse:collapse;">
     <tr>
       <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.thDevLabel}</td>
       <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.thDevQty}</td>
-      <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.thDevSb}</td>
-      <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.thDevAl}</td>
+      <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${devCurLbl("thDevSb")}</td>
+      <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${devCurLbl("thDevAl")}</td>
       <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.thDevSbTotal}</td>
       <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.thDevAlTotal}</td>
     </tr>${devRows}</table>`;
@@ -645,7 +724,7 @@ function templateTagValues(d){
     sysType: d.sysType==='standard'?L.sysStandard:(d.sysType==='voice'?L.sysVoice:L.sysMns),
     codeEd: d.codeEd==="post2022"?"2022+":L.codeEdPre, factor: "×"+fmt(d.factor,2),
     sbTime: d.Tsb+" h", alTime: fmt(d.Tal*60,0)+" min",
-    sbTotal: fmt(d.totalSbA*1000,0)+" mA", alTotal: fmt(d.totalAlA*1000,0)+" mA",
+    sbTotal: devCurStrMa(d.totalSbA*1000,0), alTotal: devCurStrMa(d.totalAlA*1000,0),
     reqAh: fmt(d.reqAh,2)+" Ah", recAh: d.recAh+" Ah"
   };
 }
@@ -735,8 +814,8 @@ $("exportExcelBtn").addEventListener("click", ()=>{
   ];
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(main), "Battery Sizing");
 
-  const devs = [[L.thDevLabel, L.thDevQty, L.thDevSb, L.thDevAl, L.thDevSbTotal, L.thDevAlTotal]];
-  d.rows.forEach(r=>devs.push([r.name, r.qty, fmt(r.sb,2), fmt(r.al,2), fmt(r.sbTotal,1), fmt(r.alTotal,1)]));
+  const devs = [[L.thDevLabel, L.thDevQty, devCurLbl("thDevSb"), devCurLbl("thDevAl"), L.thDevSbTotal, L.thDevAlTotal]];
+  d.rows.forEach(r=>devs.push([r.name, r.qty, devCurNum(r.sb,2), devCurNum(r.al,2), devCurNum(r.sbTotal,1), devCurNum(r.alTotal,1)]));
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(devs), "Device Loads");
 
   if($("includeLedger").checked){
@@ -871,7 +950,7 @@ function applyStaticI18n(){
   $('lblCodeEd').textContent=L.lblCodeEd; document.querySelectorAll("#codeEdSeg button").forEach(b=>{ b.textContent = b.dataset.u==="pre2022" ? L.codeEdPreBtn : L.codeEdPostBtn; }); $('lblGenOn').textContent=L.lblGenOn; $('hintStep1').innerHTML=L.hintStep1;
   $('step2Title').childNodes[0].textContent=L.step2Title+' '; $('step2Small').textContent=L.step2Small;
   $('lblDevName').textContent=L.lblDevName; $('lblDevQty').textContent=L.lblDevQty;
-  $('lblDevSb').textContent=L.lblDevSb; $('lblDevAl').textContent=L.lblDevAl; $('addDeviceTxt').textContent=L.addDeviceTxt; $('hintStep2').textContent=L.hintStep2;
+  $('addDeviceTxt').textContent=L.addDeviceTxt; $('hintStep2').textContent=L.hintStep2; renderDevCurLabels();
   $('step3Title').childNodes[0].textContent=L.step3Title+' '; $('optionalTag3').textContent=L.optionalTag3; $('step3Small').textContent=L.step3Small;
   $('lblMargin').textContent=L.lblMargin; $('lblChargerA').textContent=L.lblChargerA; $('hintStep3').innerHTML=L.hintStep3;
   $('resultTitle').textContent=L.resultTitle; $('gaugeLbl').textContent=L.gaugeLbl;
@@ -883,7 +962,7 @@ function applyStaticI18n(){
   $('lblUploadTemplate').textContent=L.lblUploadTemplate; $('hintUploadTemplate').textContent=L.hintUploadTemplate;
   $('ledgerTitle').textContent=L.ledgerTitle; $('ledgerTag').textContent=L.ledgerTag;
   $('devTableTitle').textContent=L.devTableTitle; $('thDevLabel').textContent=L.thDevLabel; $('thDevQty').textContent=L.thDevQty;
-  $('thDevSb').textContent=L.thDevSb; $('thDevAl').textContent=L.thDevAl; $('thDevSbTotal').textContent=L.thDevSbTotal; $('thDevAlTotal').textContent=L.thDevAlTotal;
+  $('thDevSbTotal').textContent=L.thDevSbTotal; $('thDevAlTotal').textContent=L.thDevAlTotal;
   $('footerNote').innerHTML=L.footerHtml;
   renderDeviceList();
 }
@@ -895,6 +974,14 @@ function setLang(lang){
   document.documentElement.lang = lang;
   try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
   applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang === 'fr') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
   recalc();
 }
 (function(){

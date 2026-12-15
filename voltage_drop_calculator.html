@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Voltage Drop Calculator — CSA C22.1</title>
+<meta name="description" content="Calculate voltage drop for copper and aluminium conductors per CSA C22.1, with ampacity check, temperature correction and a full calculation ledger.">
+<link rel="canonical" href="https://www.ohmzone.space/voltage_drop_calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Voltage Drop Calculator — CSA C22.1">
+<meta property="og:description" content="Calculate voltage drop for copper and aluminium conductors per CSA C22.1, with ampacity check, temperature correction and a full calculation ledger.">
+<meta property="og:url" content="https://www.ohmzone.space/voltage_drop_calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Voltage Drop Calculator — CSA C22.1">
+<meta name="twitter:description" content="Calculate voltage drop for copper and aluminium conductors per CSA C22.1, with ampacity check, temperature correction and a full calculation ledger.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Voltage Drop Calculator — CSA C22.1","url":"https://www.ohmzone.space/voltage_drop_calculator.html","description":"Calculate voltage drop for copper and aluminium conductors per CSA C22.1, with ampacity check, temperature correction and a full calculation ledger."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -107,6 +122,7 @@
     border:1px solid var(--line);border-radius:7px;padding:9px 11px;background:var(--paper-card);
   }
   input:focus,select:focus{outline:2px solid var(--copper-soft);outline-offset:1px;border-color:var(--copper);}
+  input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--copper-soft);outline-offset:1px;}
   select{font-family:'Inter';}
 
   .choice-row{display:flex;gap:10px;flex-wrap:wrap;}
@@ -224,7 +240,9 @@
   .home-link{font-family:'IBM Plex Mono';font-size:11px;color:#7C90A8;text-decoration:none;border-bottom:1px dotted #7C90A8;}
   .home-link:hover{color:var(--copper-soft);}
   .brand-row{display:flex;align-items:center;justify-content:space-between;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="app">
@@ -401,7 +419,7 @@
         <h3 id="p4-h3b">Save / load this calculation</h3>
         <div class="export-row" style="align-items:center;">
           <button class="export-btn" onclick="saveScheme()" id="p4-save-btn">💾 Save scheme</button>
-          <select id="loadSchemeSelect" onchange="loadScheme(this.value)" style="padding:9px 12px;border-radius:8px;">
+          <select id="loadSchemeSelect" onchange="loadScheme(this.value)" style="padding:9px 12px;border-radius:8px;" aria-label="Load a saved scheme">
             <option value="">— Load a saved scheme —</option>
           </select>
           <button class="export-btn" onclick="deleteScheme()" id="p4-delete-btn">🗑 Delete selected</button>
@@ -575,7 +593,7 @@ function goStep(i){
   renderStepNav();
   if(i===3){ renderDynamicInputs(); renderCableTable(); }
   if(i===4){ renderResults(); populateSchemeSelect(); }
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 
 /* ===================== RENDER: STEP 2 SETUP ===================== */
@@ -674,14 +692,14 @@ function renderCableTable(){
   const L = UI[currentLang];
   const cu = state.material==='Cu';
   document.getElementById('dbFilterPill').textContent =
-    `${cu?L.copper:L.aluminum} · ${state.tempRating}°C ${L.insulation} · ${state.voltage}V ${state.systemType}`;
+    `${cu?L.copper:L.aluminum} · ${state.tempRating ?? 75}°C ${L.insulation} · ${state.voltage}V ${state.systemType}`;
   const rows = CONDUCTORS.filter(c=> cu ? c.cuR!==null : c.alR!==null).map(c=>{
     const R = correctedR(cu?c.cuR:c.alR, state.material, state.tempRating), X = cu?c.cuX:c.alX;
     const amp = state.tempRating===90 ? (cu?c.cuAmp90:c.alAmp90) : (cu?c.cuAmp75:c.alAmp75);
     return `<tr><td>${c.size}</td><td>${c.area.toFixed(1)}</td><td>${R.toFixed(3)}</td><td>${X.toFixed(3)}</td><td>${amp} A</td></tr>`;
   }).join('');
   document.getElementById('cableTable').innerHTML = `
-    <tr><th>${L.thSize}</th><th>${L.thArea}</th><th>R (Ω/km, ${state.tempRating}°C)</th><th>X (Ω/km)</th><th>${L.thAmpacity} (${state.tempRating}°C)</th></tr>
+    <tr><th>${L.thSize}</th><th>${L.thArea}</th><th>R (Ω/km, ${state.tempRating ?? 75}°C)</th><th>X (Ω/km)</th><th>${L.thAmpacity} (${state.tempRating ?? 75}°C)</th></tr>
     ${rows}`;
 }
 
@@ -693,6 +711,7 @@ function renderCableTable(){
 const TEMP_K = {Cu: 234.5, Al: 228};
 function correctedR(R, material, tempC){
   if(R === null || R === undefined) return R;
+  if(tempC === null || tempC === undefined) tempC = 75; // table basis: never scale by (null+K)/(75+K) = 0.758
   const K = TEMP_K[material] || 234.5;
   return R * (tempC + K) / (75 + K);
 }
@@ -873,7 +892,7 @@ function renderResults(){
     html += `<div class="result-summary">
       <div class="stat"><span>${L.stRecSize}</span><b>${c?c.size:L.noneMet}</b></div>
       <div class="stat"><span>${L.stDropAt}</span><b class="${c&&c.vdOk?'pass':'fail'}">${c?c.pct.toFixed(2)+'%':'—'}</b></div>
-      <div class="stat"><span>${L.stAmpacity} (${state.tempRating}°C)</span><b>${c?c.amp+' A':'—'}</b></div>
+      <div class="stat"><span>${L.stAmpacity} (${state.tempRating ?? 75}°C)</span><b>${c?c.amp+' A':'—'}</b></div>
       <div class="stat"><span>${L.stTarget}</span><b>${target}%</b></div>
     </div>`;
     if(!c) html += `<div class="callout bad">${L.calloutNoSize.replace('{target}',target).replace('{current}',state.inputs.current)}</div>`;
@@ -965,7 +984,7 @@ function buildReportHTML(){
         <div><span>${L.repSysVoltage}</span><span>${state.voltage} V</span></div>
         <div><span>${L.repSysType}</span><span>${state.systemType==='1P'?L.repAc1p:state.systemType==='3P'?L.repAc3p:L.repDc}</span></div>
         <div><span>${L.repCondMaterial}</span><span>${state.material==='Cu'?L.copper:L.aluminum}</span></div>
-        <div><span>${L.repInsulation}</span><span>${state.tempRating}°C</span></div>
+        <div><span>${L.repInsulation}</span><span>${state.tempRating ?? 75}°C</span></div>
         <div><span>${L.repLoadCurrent}</span><span>${state.inputs.current} A</span></div>
         <div><span>${L.repPf}</span><span>${state.inputs.pf}</span></div>
         <div><span>${L.lblParallel}</span><span>${state.inputs.parallel||1}</span></div>
@@ -1010,7 +1029,7 @@ function exportExcel(){
     [L.repSysVoltage+" (V)", state.voltage],
     [L.repSysType, state.systemType],
     [L.repCondMaterial, state.material],
-    [L.repInsulation+" (C)", state.tempRating],
+    [L.repInsulation+" (C)", state.tempRating ?? 75],
     [L.repLoadCurrent+" (A)", state.inputs.current],
     [L.repPf, state.inputs.pf],
     [L.xlsMode, state.mode]];
@@ -1252,6 +1271,14 @@ function setLang(lang){
   document.documentElement.lang = lang;
   try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
   applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang === 'fr') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
   renderStepNav();
   renderSetupStep();
   renderModeGrid();

@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fire Alarm Detector Spacing & Coverage — NFPA 72</title>
+<meta name="description" content="Fire alarm detector spacing and coverage calculator per NFPA 72: spacing, coverage area and detector layout.">
+<link rel="canonical" href="https://www.ohmzone.space/fire-alarm-detector-spacing-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Fire Alarm Detector Spacing &amp; Coverage — NFPA 72">
+<meta property="og:description" content="Fire alarm detector spacing and coverage calculator per NFPA 72: spacing, coverage area and detector layout.">
+<meta property="og:url" content="https://www.ohmzone.space/fire-alarm-detector-spacing-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Fire Alarm Detector Spacing &amp; Coverage — NFPA 72">
+<meta name="twitter:description" content="Fire alarm detector spacing and coverage calculator per NFPA 72: spacing, coverage area and detector layout.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fire Alarm Detector Spacing &amp; Coverage — NFPA 72","url":"https://www.ohmzone.space/fire-alarm-detector-spacing-calculator.html","description":"Fire alarm detector spacing and coverage calculator per NFPA 72: spacing, coverage area and detector layout."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -139,7 +154,9 @@ input:focus,select:focus{border-color:var(--trace);}
 
 footer.note{max-width:1480px;margin:22px auto 60px;padding:0 16px;font-size:10.5px;color:var(--ink-faint);line-height:1.7;}
 footer.note b{color:var(--ink-dim);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <a href="index.html" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
@@ -185,8 +202,8 @@ footer.note b{color:var(--ink-dim);}
         </label>
         <label class="field"><b id="lblDetType">Detector type</b>
           <div class="seg" id="detTypeSeg">
-            <button data-u="smoke" class="active">Smoke</button>
-            <button data-u="heat">Heat</button>
+            <button data-u="smoke" class="active" id="detSmokeBtn">Smoke</button>
+            <button data-u="heat" id="detHeatBtn">Heat</button>
           </div>
         </label>
         <label class="field"><b id="lblLenUnit">Length unit</b>
@@ -223,9 +240,9 @@ footer.note b{color:var(--ink-dim);}
         </label>
         <label class="field"><b id="lblCeilType">Ceiling type</b>
           <select id="ceilTypeSel">
-            <option value="smooth" selected>Smooth, level</option>
-            <option value="beamed">Beamed / obstructed</option>
-            <option value="sloped">Sloped / peaked</option>
+            <option value="smooth" selected id="ceilOptSmooth">Smooth, level</option>
+            <option value="beamed" id="ceilOptBeamed">Beamed / obstructed</option>
+            <option value="sloped" id="ceilOptSloped">Sloped / peaked</option>
           </select>
         </label>
         <label class="field" style="flex-direction:row;align-items:center;gap:8px;">
@@ -802,7 +819,7 @@ const UI = {
     topDiscTxt:"This tool applies the standard NFPA 72 Chapter 17 smooth-ceiling spacing rule (nominal listed spacing, 0.7x rule for maximum point-to-detector distance, \u226415 ft from a wall) using a simplified rectangular grid solver. It does not model beamed/sloped ceilings, high air-flow returns, or the Annex A adjustment figures in detail \u2014 rooms with those conditions, or ceilings above 40 ft not using a performance-based design, must be laid out by a qualified fire alarm professional per the current NFPA 72 edition and Annex A guidance.",
     loadExampleTxt:"Load example",
     step1Title:"Detector Type & Spacing", step1Small:"Tag, detector type, listed nominal spacing",
-    lblTag:"Room / area tag", lblDetType:"Detector type", detSmoke:"Smoke", detHeat:"Heat", lblLenUnit:"Length unit", lblNomSpacing:"Listed nominal spacing",
+    lblTag:"Room / area tag", lblDetType:"Detector type", detSmoke:"Smoke", detHeat:"Heat", ceilOptSmooth:"Smooth, level", ceilOptBeamed:"Beamed / obstructed", ceilOptSloped:"Sloped / peaked", lblLenUnit:"Length unit", lblNomSpacing:"Listed nominal spacing",
     hintStep1:"Smoke detectors on a smooth ceiling commonly use 30 ft nominal spacing (NFPA 72 \u00a717.7.4.2.3.1); heat detectors are listed for a specific spacing by the manufacturer (commonly 50 ft, but always confirm against the actual listing, including any ceiling-height derating). The 0.7\u00d7 rule requires every point on the ceiling to be within 0.7\u00d7 the nominal spacing of the nearest detector (30 ft \u2192 21 ft), and no detector may be more than half the nominal spacing (15 ft at 30 ft spacing) from a wall.",
     step2Title:"Room Geometry", step2Small:"Dimensions, ceiling height and type",
     lblRoomL:"Room length", lblRoomW:"Room width", lblCeilH:"Ceiling height", lblCeilType:"Ceiling type",
@@ -853,7 +870,7 @@ const UI = {
     topDiscTxt:"Cet outil applique la r\u00e8gle standard d'espacement \u00e0 plafond lisse du chapitre 17 de la NFPA 72 (espacement nominal homologu\u00e9, r\u00e8gle de 0,7\u00d7 pour la distance maximale point-d\u00e9tecteur, \u226415 pi d'un mur) en utilisant un solveur de grille rectangulaire simplifi\u00e9. Il ne mod\u00e9lise pas en d\u00e9tail les plafonds \u00e0 poutres/en pente, les retours \u00e0 haut d\u00e9bit d'air, ni les figures d'ajustement de l'annexe A \u2014 les pi\u00e8ces avec ces conditions, ou les plafonds au-dessus de 40 pi sans conception bas\u00e9e sur la performance, doivent \u00eatre am\u00e9nag\u00e9s par un professionnel qualifi\u00e9 en alarme incendie selon l'\u00e9dition en vigueur de la NFPA 72 et les directives de l'annexe A.",
     loadExampleTxt:"Charger l'exemple",
     step1Title:"Type de d\u00e9tecteur et espacement", step1Small:"Rep\u00e8re, type de d\u00e9tecteur, espacement nominal homologu\u00e9",
-    lblTag:"Rep\u00e8re de la pi\u00e8ce / zone", lblDetType:"Type de d\u00e9tecteur", detSmoke:"Fum\u00e9e", detHeat:"Chaleur", lblLenUnit:"Unit\u00e9 de longueur", lblNomSpacing:"Espacement nominal homologu\u00e9",
+    lblTag:"Rep\u00e8re de la pi\u00e8ce / zone", lblDetType:"Type de d\u00e9tecteur", detSmoke:"Fum\u00e9e", detHeat:"Chaleur", ceilOptSmooth:"Lisse, horizontal", ceilOptBeamed:"\u00c0 poutres / obstru\u00e9", ceilOptSloped:"En pente / en pointe", lblLenUnit:"Unit\u00e9 de longueur", lblNomSpacing:"Espacement nominal homologu\u00e9",
     hintStep1:"Les d\u00e9tecteurs de fum\u00e9e sur un plafond lisse utilisent couramment un espacement nominal de 30 pi (NFPA 72 \u00a717.7.4.2.3.1); les d\u00e9tecteurs de chaleur sont homologu\u00e9s pour un espacement sp\u00e9cifique par le fabricant (couramment 50 pi, mais confirmez toujours aupr\u00e8s de l'homologation r\u00e9elle, incluant tout d\u00e9classement selon la hauteur du plafond). La r\u00e8gle de 0,7\u00d7 exige que chaque point du plafond soit \u00e0 moins de 0,7\u00d7 l'espacement nominal du d\u00e9tecteur le plus proche (30 pi \u2192 21 pi), et aucun d\u00e9tecteur ne doit \u00eatre \u00e0 plus de la moiti\u00e9 de l'espacement nominal (15 pi \u00e0 30 pi d'espacement) d'un mur.",
     step2Title:"G\u00e9om\u00e9trie de la pi\u00e8ce", step2Small:"Dimensions, hauteur et type de plafond",
     lblRoomL:"Longueur de la pi\u00e8ce", lblRoomW:"Largeur de la pi\u00e8ce", lblCeilH:"Hauteur du plafond", lblCeilType:"Type de plafond",
@@ -907,6 +924,8 @@ function applyStaticI18n(){
   $('loadExampleTxt').textContent=L.loadExampleTxt;
   $('step1Title').childNodes[0].textContent=L.step1Title+' '; $('step1Small').textContent=L.step1Small;
   $('lblTag').textContent=L.lblTag; $('lblDetType').textContent=L.lblDetType;
+  $('detSmokeBtn').textContent=L.detSmoke; $('detHeatBtn').textContent=L.detHeat;
+  $('ceilOptSmooth').textContent=L.ceilOptSmooth; $('ceilOptBeamed').textContent=L.ceilOptBeamed; $('ceilOptSloped').textContent=L.ceilOptSloped;
   $('lblLenUnit').textContent=L.lblLenUnit;
   $('lblNomSpacing').textContent=lenLabelOf('lblNomSpacing'); $('hintStep1').innerHTML=L.hintStep1;
   $('step2Title').childNodes[0].textContent=L.step2Title+' '; $('step2Small').textContent=L.step2Small;
@@ -934,6 +953,14 @@ function setLang(lang){
   document.documentElement.lang = lang;
   try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
   applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang === 'fr') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
   recalc();
 }
 (function(){

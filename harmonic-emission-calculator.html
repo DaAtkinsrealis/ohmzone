@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harmonic Emission Assessment — CSA C61000-3-6 / HQ</title>
+<meta name="description" content="Harmonic emission assessment per CSA C61000-3-6 / Hydro-Québec C.25-01: THD_I and THD_U at the point of common coupling.">
+<link rel="canonical" href="https://www.ohmzone.space/harmonic-emission-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Harmonic Emission Assessment — CSA C61000-3-6 / HQ">
+<meta property="og:description" content="Harmonic emission assessment per CSA C61000-3-6 / Hydro-Québec C.25-01: THD_I and THD_U at the point of common coupling.">
+<meta property="og:url" content="https://www.ohmzone.space/harmonic-emission-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Harmonic Emission Assessment — CSA C61000-3-6 / HQ">
+<meta name="twitter:description" content="Harmonic emission assessment per CSA C61000-3-6 / Hydro-Québec C.25-01: THD_I and THD_U at the point of common coupling.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Harmonic Emission Assessment — CSA C61000-3-6 / HQ","url":"https://www.ohmzone.space/harmonic-emission-calculator.html","description":"Harmonic emission assessment per CSA C61000-3-6 / Hydro-Québec C.25-01: THD_I and THD_U at the point of common coupling."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -144,7 +159,9 @@ input:focus,select:focus{border-color:var(--trace);}
 
 footer.note{max-width:1560px;margin:22px auto 60px;padding:0 16px;font-size:10.5px;color:var(--ink-faint);line-height:1.7;}
 footer.note b{color:var(--ink-dim);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <a href="index.html" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
@@ -195,6 +212,10 @@ footer.note b{color:var(--ink-dim);}
         <div class="hint" id="hintStandard"></div>
         <div class="row2">
           <label class="field"><b id="lblPccV">PCC voltage (V, line-to-line)</b>
+            <div class="seg" id="pccVUnitSeg">
+              <button data-u="V" class="active">V</button>
+              <button data-u="kV">kV</button>
+            </div>
             <input type="number" id="pccV" value="25000" min="1">
           </label>
           <label class="field"><b id="lblVoltClass">Voltage class</b>
@@ -418,7 +439,11 @@ function defaultLimitPct(sccRatio){
 }
 
 let currentLang = 'en';
-let state = { voltClass:"mv", condition:"general", devices:[], limits:{} };
+/* Saved PCC-voltage unit preference (V / kV), validated; default V. */
+let _savedPccVUnit = 'V';
+try { _savedPccVUnit = localStorage.getItem('ohmzone-harmonic-pccv-unit') || 'V'; } catch(e) {}
+if(_savedPccVUnit !== 'V' && _savedPccVUnit !== 'kV') _savedPccVUnit = 'V';
+let state = { voltClass:"mv", condition:"general", devices:[], limits:{}, pccVUnit:_savedPccVUnit };
 let devSeq = 1;
 
 document.querySelectorAll(".step-head").forEach(h=>{
@@ -443,6 +468,58 @@ function wireSeg(segId, stateKey){
 }
 wireSeg("voltClassSeg","voltClass");
 wireSeg("conditionSeg","condition");
+
+/* ===== PCC-voltage unit segmented control (V / kV) ===== */
+/* Displayed PCC voltage is in state.pccVUnit; the calc always works in volts. */
+function pccVVolts(){
+  const v = parseFloat($("pccV").value)||0;
+  return state.pccVUnit==="kV" ? v*1000 : v;
+}
+/* Display string for a volts value: kV mode shows both ("25 kV (25000 V)"), V mode stays plain. */
+function pccVStr(v){
+  if(state.pccVUnit==="kV") return fmt(v/1000,3)+" kV ("+fmt(v,0)+" V)";
+  return fmt(v,0)+" V";
+}
+/* Display number (no unit) for Excel rows: kV mode in kV, V mode in volts. */
+function pccVNum(v){
+  return state.pccVUnit==="kV" ? fmt(v/1000,3) : fmt(v,0);
+}
+/* Field label with the unit symbol following the display unit (no new French words:
+   both dicts carry "(V, line-to-line)" / "(V, ligne à ligne)", so the same two
+   replaces cover EN and FR). */
+function pccVLbl(){
+  const L = UI[currentLang];
+  if(state.pccVUnit==="kV") return L.lblPccV.replace("(V, line-to-line)","(kV, line-to-line)").replace("(V, ligne à ligne)","(kV, ligne à ligne)");
+  return L.lblPccV;
+}
+function renderPccVLabels(){ $("lblPccV").textContent = pccVLbl(); }
+$("pccVUnitSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const u = b.dataset.u;
+  if(u===state.pccVUnit) return;
+  const inp = $("pccV");
+  const v = parseFloat(inp.value);
+  if(!isNaN(v)){
+    if(state.pccVUnit==="V" && u==="kV") inp.value = (v/1000).toFixed(3);
+    if(state.pccVUnit==="kV" && u==="V") inp.value = (v*1000).toFixed(0);
+  }
+  inp.step = u==="kV" ? 0.001 : 1;
+  inp.min = u==="kV" ? 0.001 : 1;
+  state.pccVUnit = u;
+  try { localStorage.setItem('ohmzone-harmonic-pccv-unit', u); } catch(e) {}
+  document.querySelectorAll("#pccVUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u===u));
+  renderPccVLabels();
+  recalc();
+});
+/* apply a saved kV preference to the default input before the first recalc
+   (labels are set later by applyStaticI18n -> renderPccVLabels, so UI is defined by then) */
+if(state.pccVUnit==="kV"){
+  document.querySelectorAll("#pccVUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u==="kV"));
+  const inp = $("pccV");
+  const v = parseFloat(inp.value);
+  if(!isNaN(v)) inp.value = (v/1000).toFixed(3);
+  inp.step = 0.001; inp.min = 0.001;
+}
 
 function presetDisplayName(p){ return currentLang==='fr' ? (p.nameFr||p.name) : p.name; }
 function populateDevicePresets(){
@@ -501,7 +578,7 @@ function renderDeviceList(){
 
 $("loadExample").addEventListener("click", ()=>{
   $("eqTag").value = "PCC-1"; $("stdSel").value = "hq_dist";
-  $("pccV").value = 25000; state.voltClass="mv";
+  $("pccV").value = state.pccVUnit==="kV" ? 25 : 25000; state.voltClass="mv";
   document.querySelectorAll("#voltClassSeg button").forEach(x=>x.classList.toggle("active", x.dataset.v==="mv"));
   $("sccGen").value = 150; $("sccMin").value = 110; $("sr").value = 2000;
   state.condition="general";
@@ -526,7 +603,7 @@ function combineHarmonic(values, h){
 
 function calcAll(){
   const std = $("stdSel").value;
-  const pccV = parseFloat($("pccV").value)||1;
+  const pccV = pccVVolts()||1;
   const sccGen = parseFloat($("sccGen").value)||1;
   const sccMin = parseFloat($("sccMin").value)||sccGen;
   const sr = parseFloat($("sr").value)||1;
@@ -666,7 +743,7 @@ function renderLimitTable(d){
     <td>h${r.h}</td>
     <td>${fmt(r.Ih,2)}</td>
     <td>${fmt(r.pctOfIr,2)}%</td>
-    <td><input type="number" step="0.1" min="0" value="${r.limit}" onchange="updateLimit(${r.h}, this.value)"></td>
+    <td><input type="number" step="0.1" min="0" value="${r.limit}" onchange="updateLimit(${r.h}, this.value)" aria-label="Harmonic ${r.h} current limit (% of Ir)"></td>
     <td>${r.ok ? '✓ '+L.yes : '✗ '+L.no}</td>
   </tr>`).join("");
 }
@@ -759,7 +836,7 @@ function buildReportPageHTML(d, includeLedger, includeSpectrum, includeLogo){
   const sectionHead = (t)=>`<div style="font-size:9.5pt;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1pt solid #1a1a1a;padding-bottom:2pt;margin:12pt 0 5pt;">${t}</div>`;
 
   const inputPairs = [
-    [L.lblStandard, d.stdName], [L.lblPccV, fmt(d.pccV,0)+" V"],
+    [L.lblStandard, d.stdName], [pccVLbl(), pccVStr(d.pccV)],
     [L.lblVoltClass, vcLabel(d.voltClass)], [L.lblSccGen, fmt(d.sccGen,1)+" MVA"],
     [L.lblSccMin, fmt(d.sccMin,1)+" MVA"], [L.lblSr, fmt(d.sr,0)+" kVA"],
     [L.lblCondition, d.condition==='occasional'?L.occasionalShort:L.generalShort], [L.lblBackgroundThdu, fmt(d.backgroundThdu,2)+"%"]
@@ -854,7 +931,7 @@ function templateTagValues(d){
   const today = new Date().toLocaleDateString(currentLang==='fr'?'fr-CA':'en-CA');
   return {
     tag: d.tag || L.untitledTag, standard: d.stdName, date: today,
-    pccV: fmt(d.pccV,0)+" V", voltClass: vcLabel(d.voltClass),
+    pccV: pccVStr(d.pccV), voltClass: vcLabel(d.voltClass),
     sccGen: fmt(d.sccGen,1)+" MVA", sr: fmt(d.sr,0)+" kVA",
     condition: d.condition==='occasional'?L.occasionalShort:L.generalShort,
     thdi: fmt(d.thdi,1)+"%", thdiLimit: fmt(d.thdiLimit,1)+"%",
@@ -938,7 +1015,7 @@ $("exportExcelBtn").addEventListener("click", ()=>{
   const main = [
     [L.repInputData,""],
     [L.lblTag, d.tag || L.untitledTag], [L.lblStandard, d.stdName],
-    [L.lblPccV, fmt(d.pccV,0)], [L.lblVoltClass, vcLabel(d.voltClass)],
+    [pccVLbl(), pccVNum(d.pccV)], [L.lblVoltClass, vcLabel(d.voltClass)],
     [L.lblSccGen, fmt(d.sccGen,1)], [L.lblSccMin, fmt(d.sccMin,1)], [L.lblSr, fmt(d.sr,0)],
     [L.lblCondition, d.condition], [L.lblBackgroundThdu, fmt(d.backgroundThdu,2)],
     ["",""], [L.repResults,""],
@@ -1116,7 +1193,7 @@ function applyStaticI18n(){
   $('loadExampleTxt').textContent=L.loadExampleTxt;
   $('step1Title').childNodes[0].textContent=L.step1Title+' '; $('step1Small').textContent=L.step1Small;
   $('lblTag').textContent=L.lblTag; $('lblStandard').textContent=L.lblStandard; $('hintStandard').textContent=L.hintStandard;
-  $('lblPccV').textContent=L.lblPccV; $('lblVoltClass').textContent=L.lblVoltClass;
+  renderPccVLabels(); $('lblVoltClass').textContent=L.lblVoltClass;
   $('lblSccGen').innerHTML=L.lblSccGen; $('lblSccMin').innerHTML=L.lblSccMin; $('lblSr').innerHTML=L.lblSr; $('hintStep1').textContent=L.hintStep1;
   $('step2Title').childNodes[0].textContent=L.step2Title+' '; $('step2Small').textContent=L.step2Small;
   $('lblDevPreset').textContent=L.lblDevPreset; $('lblDevName').textContent=L.lblDevName; $('lblDevI1').innerHTML=L.lblDevI1;
@@ -1153,6 +1230,14 @@ function setLang(lang){
   document.documentElement.lang = lang;
   try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
   applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang === 'fr') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
   recalc();
 }
 (function(){

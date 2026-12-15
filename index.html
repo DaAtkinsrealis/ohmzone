@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OhmZone · Electrical Engineering Toolboard</title>
+<meta name="description" content="Free bilingual (EN/FR) electrical engineering toolboard: voltage drop, ampacity, short-circuit, grounding, transformers, fire alarm and harmonics.">
+<link rel="canonical" href="https://www.ohmzone.space/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="OhmZone · Electrical Engineering Toolboard">
+<meta property="og:description" content="Free bilingual (EN/FR) electrical engineering toolboard: voltage drop, ampacity, short-circuit, grounding, transformers, fire alarm and harmonics.">
+<meta property="og:url" content="https://www.ohmzone.space/">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OhmZone · Electrical Engineering Toolboard">
+<meta name="twitter:description" content="Free bilingual (EN/FR) electrical engineering toolboard: voltage drop, ampacity, short-circuit, grounding, transformers, fire alarm and harmonics.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"OhmZone","url":"https://www.ohmzone.space/","description":"Free bilingual (EN/FR) electrical engineering toolboard: voltage drop, ampacity, short-circuit, grounding, transformers, fire alarm and harmonics.","logo":"https://www.ohmzone.space/ohmzone-logo.png"}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -161,6 +176,7 @@
   }
   .tool-search input::placeholder{ color: var(--text-tertiary); }
   .tool-search input:focus{ border-color: var(--bus); }
+  input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--bus);outline-offset:2px;}
   .tool-search .clear-btn{
     flex:none; font-family:'Inter', sans-serif; font-size: 12.5px; color: var(--text-secondary);
     background: var(--panel); border: 1px solid var(--panel-border); border-radius: 20px;
@@ -287,7 +303,9 @@
     .card{ flex-wrap:wrap; }
     .card-foot{ flex-direction:row; align-items:center; gap:10px; border-left:none; border-top:1px dashed var(--danger-hairline); padding-left:0; padding-top:8px; width:calc(100% - 44px); justify-content:space-between; margin-left:44px; }
   }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -910,6 +928,14 @@ function setLang(lang){
   document.getElementById('btn-en').classList.toggle('active', lang === 'en');
   document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
   document.documentElement.lang = lang;
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang === 'fr') {
+    var _tg = document.querySelector('.tagline');
+    if (_tg && _tg.textContent.trim()) document.title = 'OhmZone · ' + _tg.textContent.trim();
+  } else {
+    document.title = window.__ozTitleEN;
+  }
   try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
   const searchInput = document.getElementById('tool-search');
   if(searchInput && translations[lang]['search-ph'] !== undefined){

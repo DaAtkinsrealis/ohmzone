@@ -3,6 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <title>Plant Electrical Load Allocation — Single-Line Overview</title>
+<meta name="description" content="Plant electrical load allocation: single-line overview of buildings, transformers, demand versus installed capacity and utilization.">
+<link rel="canonical" href="https://www.ohmzone.space/load-diagram.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Plant Electrical Load Allocation — Single-Line Overview">
+<meta property="og:description" content="Plant electrical load allocation: single-line overview of buildings, transformers, demand versus installed capacity and utilization.">
+<meta property="og:url" content="https://www.ohmzone.space/load-diagram.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Plant Electrical Load Allocation — Single-Line Overview">
+<meta name="twitter:description" content="Plant electrical load allocation: single-line overview of buildings, transformers, demand versus installed capacity and utilization.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Plant Electrical Load Allocation — Single-Line Overview","url":"https://www.ohmzone.space/load-diagram.html","description":"Plant electrical load allocation: single-line overview of buildings, transformers, demand versus installed capacity and utilization."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -137,6 +152,10 @@
   .lang-switch{display:flex; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:3px; gap:2px; font-family:var(--mono); font-size:11px;}
   .lang-switch button{border:none; background:transparent; color:var(--dim); padding:5px 12px; border-radius:13px; cursor:pointer; font-family:inherit; font-size:inherit;}
   .lang-switch button.active{background:var(--amber); color:#1a1000; font-weight:700;}
+  .seg{display:flex; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:3px; gap:2px; font-family:var(--mono); font-size:11px; width:max-content;}
+  .seg button{border:none; background:transparent; color:var(--dim); padding:5px 12px; border-radius:13px; cursor:pointer; font-family:inherit; font-size:inherit;}
+  .seg button.active{background:var(--amber); color:#1a1000; font-weight:700;}
+  .modal-unit-row{display:flex; align-items:center; gap:10px; margin:2px 0 12px; font-size:11px; color:var(--dim);}
 
   /* ===== CRUD controls ===== */
   .project-panel{
@@ -215,11 +234,14 @@
   .mtable td{padding:4px 6px; border-bottom:1px solid var(--line);}
   .mtable input{width:100%; background:#0a0e13; border:1px solid var(--line); color:var(--ink); border-radius:3px; padding:3px 5px; font-family:var(--mono); font-size:11.5px;}
   .mtable input:focus{border-color:var(--amber); outline:none;}
+  .mtable input:focus-visible{outline:2px solid var(--amber);outline-offset:1px;}
   .mfield-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px 16px;}
   .mfield{display:flex; flex-direction:column; gap:4px; font-size:10.5px; color:var(--dim);}
   .mfield b{color:var(--ink); font-weight:500; font-size:11px;}
   .mfield input, .mfield select{background:#0a0e13; border:1px solid var(--line); color:var(--ink); border-radius:4px; padding:6px 8px; font-family:var(--mono); font-size:12px;}
   .mfield input:focus, .mfield select:focus{border-color:var(--amber); outline:none;}
+  .mfield input:focus-visible,.mfield select:focus-visible{outline:2px solid var(--amber);outline-offset:1px;}
+  input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
   .modal-add-row-btn{font-family:var(--mono); font-size:11px; color:var(--amber); background:transparent; border:1px dashed var(--amber); border-radius:5px; padding:5px 10px; cursor:pointer; margin-top:8px;}
   .modal-add-row-btn:hover{background:rgba(59, 158, 255,0.08);}
   .row-remove{background:transparent; border:none; color:var(--dim); cursor:pointer; font-size:12px;}
@@ -251,6 +273,7 @@
   .panel-visual svg{width:100%; height:auto; display:block;}
   @media print{ .modal-backdrop{display:none !important;} }
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
@@ -288,7 +311,7 @@
     <button class="export-btn" id="btnSaveProject" data-i18n="btn-save-project">💾 Save Project</button>
     <button class="export-btn" id="btnOpenProject" data-i18n="btn-open-project">📂 Open Project</button>
     <button class="export-btn" id="btnExportJson" data-i18n="btn-export-json">⬇ Export (.json)</button>
-    <label class="export-btn" id="btnImportJson" style="cursor:pointer;" data-i18n="btn-import-json">⬆ Import (.json)
+    <label class="export-btn" id="btnImportJson" style="cursor:pointer;"><span data-i18n="btn-import-json">⬆ Import (.json)</span>
       <input type="file" id="importJsonInput" accept=".json" style="display:none;">
     </label>
     <button class="export-btn" id="btnNewProject" data-i18n="btn-new-project">➕ New Project</button>
@@ -512,7 +535,7 @@ function render(){
           ${t.loads.map((l,li)=>`
             <div class="load ${typeLabel(l.type)}" data-bi="${bi}" data-ti="${ti}" data-li="${li}">
               <div class="l-left">
-                <select class="type-sel no-print" data-act="type-sel">${TYPE_OPTIONS.map(o=>`<option value="${o}" ${o===l.type?'selected':''}>${o.toUpperCase()}</option>`).join('')}</select>
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type">${TYPE_OPTIONS.map(o=>`<option value="${o}" ${o===l.type?'selected':''}>${o.toUpperCase()}</option>`).join('')}</select>
                 <span class="l-tag" data-act="open-detail" title="${STR().clickForDetail}">${l.tag}</span>
                 <span class="l-desc" contenteditable="true">${l.desc}</span>
               </div>
@@ -790,6 +813,32 @@ function ensureMotor(l){
   return l.motor;
 }
 
+/* Motor nameplate power unit: 'hp' | 'kw' (display/entry only — stored
+   m.hp stays HP and m.flTorque stays lb-ft, same as the PFC kW/HP switch). */
+const HP_KW = 0.7457;    // 1 HP = 0.7457 kW (HP = kW x 1.341, as in the MCC estimating rules)
+const LBFT_NM = 1.35582; // 1 lb-ft = 1.35582 N-m
+let motorPwrUnit = 'hp';
+function dispHp(hp){ return motorPwrUnit==='kw' ? Math.round(hp*HP_KW*10)/10 : hp; }
+function dispTorque(t){ return motorPwrUnit==='kw' ? Math.round(t*LBFT_NM*10)/10 : t; }
+function storeHp(v){ return motorPwrUnit==='kw' ? Math.round(v/HP_KW) : Math.trunc(v); }
+function storeTorque(v){ return motorPwrUnit==='kw' ? Math.round(v/LBFT_NM) : Math.trunc(v); }
+function pickMotorUnit(u){
+  if(u!=='hp' && u!=='kw') return;
+  if(u===motorPwrUnit) return;
+  motorPwrUnit = u;
+  const hpBtn = document.getElementById('mUnitHp'), kwBtn = document.getElementById('mUnitKw');
+  if(hpBtn) hpBtn.classList.toggle('active', u==='hp');
+  if(kwBtn) kwBtn.classList.toggle('active', u==='kw');
+  if(!modalCtx) return;
+  const m = DATA[modalCtx.bi].trfs[modalCtx.ti].loads[modalCtx.li].motor;
+  if(!m) return;
+  const hpLbl = document.getElementById('mHpLbl'), tqLbl = document.getElementById('mTorqueLbl');
+  const hpEl = document.getElementById('mHp'), tqEl = document.getElementById('mTorque');
+  if(hpLbl) hpLbl.textContent = u==='kw' ? STR().mKw : STR().mHp;
+  if(tqLbl) tqLbl.textContent = u==='kw' ? STR().mTorqueNm : STR().mTorque;
+  if(hpEl){ hpEl.value = dispHp(m.hp); hpEl.step = u==='kw' ? '0.1' : '1'; }
+  if(tqEl){ tqEl.value = dispTorque(m.flTorque); tqEl.step = u==='kw' ? '0.1' : '1'; }
+}
 let modalCtx = null;
 function openDetailModal(bi,ti,li){
   modalCtx = {bi,ti,li};
@@ -807,7 +856,7 @@ function openDetailModal(bi,ti,li){
   box.innerHTML = `
     <button class="modal-close" id="modalCloseBtn">✕</button>
     <div class="modal-head">
-      <input type="text" class="modal-tag-edit" id="modalTagInput" value="${l.tag}">
+      <input type="text" class="modal-tag-edit" id="modalTagInput" value="${l.tag}" aria-label="Load tag">
     </div>
     <div class="modal-subtitle">${l.desc}</div>
     ${bodyHtml}
@@ -841,11 +890,11 @@ function renderMccModalContent(l){
       <thead><tr><th>${L.thTag}</th><th>${L.thDesc}</th><th>${L.thHp}</th><th>${L.thKva}</th><th>${L.thQty}</th><th></th></tr></thead>
       <tbody>${subs.map((r,i)=>`
         <tr data-i="${i}">
-          <td><input class="sub-tag" value="${r.tag}"></td>
-          <td><input class="sub-desc" value="${r.desc}"></td>
-          <td><input class="sub-hp" value="${r.hp}" style="width:50px;"></td>
-          <td><input class="sub-kva" type="number" step="0.1" value="${r.kva}" style="width:65px;"></td>
-          <td><input class="sub-qty" type="number" step="1" value="${r.qty}" style="width:45px;"></td>
+          <td><input class="sub-tag" value="${r.tag}" aria-label="Sub-load tag"></td>
+          <td><input class="sub-desc" value="${r.desc}" aria-label="Sub-load description"></td>
+          <td><input class="sub-hp" value="${r.hp}" style="width:50px;" aria-label="Sub-load HP"></td>
+          <td><input class="sub-kva" type="number" step="0.1" value="${r.kva}" style="width:65px;" aria-label="Sub-load kVA"></td>
+          <td><input class="sub-qty" type="number" step="1" value="${r.qty}" style="width:45px;" aria-label="Sub-load quantity"></td>
           <td><button class="row-remove" data-i="${i}">✕</button></td>
         </tr>`).join("")}
       </tbody>
@@ -905,10 +954,10 @@ function renderPanelModalContent(l){
       <thead><tr><th>${L.thSlot}</th><th>${L.thPoles}</th><th>${L.thAmps}</th><th>${L.thDesc}</th><th></th></tr></thead>
       <tbody>${p.branches.map((b,i)=>`
         <tr data-i="${i}">
-          <td><input class="br-slot" type="number" value="${b.slot}" style="width:40px;"></td>
-          <td><select class="br-poles"><option value="1" ${b.poles===1?'selected':''}>1P</option><option value="2" ${b.poles===2?'selected':''}>2P</option><option value="3" ${b.poles===3?'selected':''}>3P</option></select></td>
-          <td><input class="br-amps" type="number" value="${b.size}" style="width:55px;"></td>
-          <td><input class="br-desc" value="${b.desc}"></td>
+          <td><input class="br-slot" type="number" value="${b.slot}" style="width:40px;" aria-label="Branch slot"></td>
+          <td><select class="br-poles" aria-label="Branch poles"><option value="1" ${b.poles===1?'selected':''}>1P</option><option value="2" ${b.poles===2?'selected':''}>2P</option><option value="3" ${b.poles===3?'selected':''}>3P</option></select></td>
+          <td><input class="br-amps" type="number" value="${b.size}" style="width:55px;" aria-label="Branch size (A)"></td>
+          <td><input class="br-desc" value="${b.desc}" aria-label="Branch description"></td>
           <td><button class="row-remove" data-i="${i}">✕</button></td>
         </tr>`).join("")}
       </tbody>
@@ -922,15 +971,16 @@ function renderMotorModalContent(l){
   const m = ensureMotor(l);
   return `
     <div class="modal-hint">${L.motorHint}</div>
+    <div class="modal-unit-row no-print"><span>${L.mUnitLbl}</span><span class="seg" id="mUnitSeg" role="group"><button type="button" id="mUnitHp" class="${motorPwrUnit==='hp'?'active':''}">HP</button><button type="button" id="mUnitKw" class="${motorPwrUnit==='kw'?'active':''}">kW</button></span></div>
     <div class="mfield-grid">
-      <label class="mfield"><b>${L.mHp}</b><input type="number" id="mHp" value="${m.hp}"></label>
+      <label class="mfield"><b id="mHpLbl">${motorPwrUnit==='kw'?L.mKw:L.mHp}</b><input type="number" id="mHp" value="${dispHp(m.hp)}" step="${motorPwrUnit==='kw'?'0.1':'1'}"></label>
       <label class="mfield"><b>${L.mVoltage}</b><input type="number" id="mVoltage" value="${m.voltage}"></label>
       <label class="mfield"><b>${L.mFreq}</b><select id="mFreq">${[50,60].map(f=>`<option value="${f}" ${f===m.freq?'selected':''}>${f} Hz</option>`).join('')}</select></label>
       <label class="mfield"><b>${L.mPoles}</b><select id="mPoles">${[2,4,6,8,10,12].map(p=>`<option value="${p}" ${p===m.poles?'selected':''}>${p}</option>`).join('')}</select></label>
       <label class="mfield"><b>${L.mSyncRpm}</b><input type="number" id="mSyncRpm" value="${m.syncRpm}"></label>
       <label class="mfield"><b>${L.mSlip}</b><input type="number" id="mSlip" value="${m.slipPct}" step="0.1"></label>
       <label class="mfield"><b>${L.mRatedRpm}</b><input type="number" id="mRatedRpm" value="${m.ratedRpm}"></label>
-      <label class="mfield"><b>${L.mTorque}</b><input type="number" id="mTorque" value="${m.flTorque}"></label>
+      <label class="mfield"><b id="mTorqueLbl">${motorPwrUnit==='kw'?L.mTorqueNm:L.mTorque}</b><input type="number" id="mTorque" value="${dispTorque(m.flTorque)}" step="${motorPwrUnit==='kw'?'0.1':'1'}"></label>
       <label class="mfield"><b>${L.mSf}</b><input type="number" id="mSf" value="${m.serviceFactor}" step="0.01"></label>
       <label class="mfield"><b>${L.mFrame}</b><input type="text" id="mFrame" value="${m.frame}" placeholder="e.g. 5013Z"></label>
     </div>
@@ -939,16 +989,16 @@ function renderMotorModalContent(l){
       <thead><tr><th></th><th>25%</th><th>50%</th><th>75%</th><th>100%</th></tr></thead>
       <tbody>
         <tr><td>${L.pfRow}</td>
-          <td><input id="mPf25" type="number" step="0.01" value="${m.pf25}"></td>
-          <td><input id="mPf50" type="number" step="0.01" value="${m.pf50}"></td>
-          <td><input id="mPf75" type="number" step="0.01" value="${m.pf75}"></td>
-          <td><input id="mPf100" type="number" step="0.01" value="${m.pf100}"></td>
+          <td><input id="mPf25" type="number" step="0.01" value="${m.pf25}" aria-label="Power factor at 25% load"></td>
+          <td><input id="mPf50" type="number" step="0.01" value="${m.pf50}" aria-label="Power factor at 50% load"></td>
+          <td><input id="mPf75" type="number" step="0.01" value="${m.pf75}" aria-label="Power factor at 75% load"></td>
+          <td><input id="mPf100" type="number" step="0.01" value="${m.pf100}" aria-label="Power factor at 100% load"></td>
         </tr>
         <tr><td>${L.effRow}</td>
-          <td><input id="mEff25" type="number" step="0.01" value="${m.eff25}"></td>
-          <td><input id="mEff50" type="number" step="0.01" value="${m.eff50}"></td>
-          <td><input id="mEff75" type="number" step="0.01" value="${m.eff75}"></td>
-          <td><input id="mEff100" type="number" step="0.01" value="${m.eff100}"></td>
+          <td><input id="mEff25" type="number" step="0.01" value="${m.eff25}" aria-label="Efficiency at 25% load"></td>
+          <td><input id="mEff50" type="number" step="0.01" value="${m.eff50}" aria-label="Efficiency at 50% load"></td>
+          <td><input id="mEff75" type="number" step="0.01" value="${m.eff75}" aria-label="Efficiency at 75% load"></td>
+          <td><input id="mEff100" type="number" step="0.01" value="${m.eff100}" aria-label="Efficiency at 100% load"></td>
         </tr>
       </tbody>
     </table>`;
@@ -969,11 +1019,11 @@ function wireModalBody(type, l){
           m.ratedRpm = Math.round(m.syncRpm*(1-m.slipPct/100));
           document.getElementById('mRatedRpm').value = m.ratedRpm;
           m.flTorque = m.ratedRpm>0 ? Math.round(m.hp*5252/m.ratedRpm) : 0;
-          document.getElementById('mTorque').value = m.flTorque;
+          document.getElementById('mTorque').value = dispTorque(m.flTorque);
         }
         if(key==='hp'){
           m.flTorque = m.ratedRpm>0 ? Math.round(m.hp*5252/m.ratedRpm) : 0;
-          document.getElementById('mTorque').value = m.flTorque;
+          document.getElementById('mTorque').value = dispTorque(m.flTorque);
         }
       });
     };
@@ -989,14 +1039,29 @@ function wireModalBody(type, l){
           m.ratedRpm = Math.round(m.syncRpm*(1-m.slipPct/100));
           document.getElementById('mRatedRpm').value = m.ratedRpm;
           m.flTorque = m.ratedRpm>0 ? Math.round(m.hp*5252/m.ratedRpm) : 0;
-          document.getElementById('mTorque').value = m.flTorque;
+          document.getElementById('mTorque').value = dispTorque(m.flTorque);
         }
       });
     };
-    bind('mHp','hp'); bind('mVoltage','voltage');
+    document.getElementById('mHp').addEventListener('blur', (e)=>{
+      const v = parseFloat(e.target.value);
+      if(!isNaN(v)){
+        m.hp = storeHp(v);
+        m.flTorque = m.ratedRpm>0 ? Math.round(m.hp*5252/m.ratedRpm) : 0;
+        document.getElementById('mTorque').value = dispTorque(m.flTorque);
+        e.target.value = dispHp(m.hp);
+      }
+    });
+    document.getElementById('mTorque').addEventListener('blur', (e)=>{
+      const v = parseFloat(e.target.value);
+      if(!isNaN(v)){ m.flTorque = storeTorque(v); e.target.value = dispTorque(m.flTorque); }
+    });
+    document.getElementById('mUnitHp').addEventListener('click', ()=>pickMotorUnit('hp'));
+    document.getElementById('mUnitKw').addEventListener('click', ()=>pickMotorUnit('kw'));
+    bind('mVoltage','voltage');
     bindSelect('mFreq','freq'); bindSelect('mPoles','poles');
     bind('mSyncRpm','syncRpm'); bind('mSlip','slipPct',true);
-    bind('mRatedRpm','ratedRpm'); bind('mTorque','flTorque'); bind('mSf','serviceFactor',true);
+    bind('mRatedRpm','ratedRpm'); bind('mSf','serviceFactor',true);
     document.getElementById('mFrame').addEventListener('blur', e=>{ m.frame = e.target.value; });
     ['25','50','75','100'].forEach(p=>{
       bind('mPf'+p, 'pf'+p, true);
@@ -1034,10 +1099,10 @@ function refreshPanelTable(p){
   const l = DATA[modalCtx.bi].trfs[modalCtx.ti].loads[modalCtx.li];
   box.querySelector('#panelTable tbody').outerHTML = '<tbody>'+p.branches.map((b,i)=>`
         <tr data-i="${i}">
-          <td><input class="br-slot" type="number" value="${b.slot}" style="width:40px;"></td>
-          <td><select class="br-poles"><option value="1" ${b.poles===1?'selected':''}>1P</option><option value="2" ${b.poles===2?'selected':''}>2P</option><option value="3" ${b.poles===3?'selected':''}>3P</option></select></td>
-          <td><input class="br-amps" type="number" value="${b.size}" style="width:55px;"></td>
-          <td><input class="br-desc" value="${b.desc}"></td>
+          <td><input class="br-slot" type="number" value="${b.slot}" style="width:40px;" aria-label="Branch slot"></td>
+          <td><select class="br-poles" aria-label="Branch poles"><option value="1" ${b.poles===1?'selected':''}>1P</option><option value="2" ${b.poles===2?'selected':''}>2P</option><option value="3" ${b.poles===3?'selected':''}>3P</option></select></td>
+          <td><input class="br-amps" type="number" value="${b.size}" style="width:55px;" aria-label="Branch size (A)"></td>
+          <td><input class="br-desc" value="${b.desc}" aria-label="Branch description"></td>
           <td><button class="row-remove" data-i="${i}">✕</button></td>
         </tr>`).join("")+'</tbody>';
   refreshPanelVisual(p);
@@ -1059,11 +1124,11 @@ function refreshMccTable(l){
   const box = document.getElementById('modalBox');
   box.querySelector('#mccTable tbody').outerHTML = '<tbody>'+l.subloads.map((r,i)=>`
         <tr data-i="${i}">
-          <td><input class="sub-tag" value="${r.tag}"></td>
-          <td><input class="sub-desc" value="${r.desc}"></td>
-          <td><input class="sub-hp" value="${r.hp}" style="width:50px;"></td>
-          <td><input class="sub-kva" type="number" step="0.1" value="${r.kva}" style="width:65px;"></td>
-          <td><input class="sub-qty" type="number" step="1" value="${r.qty}" style="width:45px;"></td>
+          <td><input class="sub-tag" value="${r.tag}" aria-label="Sub-load tag"></td>
+          <td><input class="sub-desc" value="${r.desc}" aria-label="Sub-load description"></td>
+          <td><input class="sub-hp" value="${r.hp}" style="width:50px;" aria-label="Sub-load HP"></td>
+          <td><input class="sub-kva" type="number" step="0.1" value="${r.kva}" style="width:65px;" aria-label="Sub-load kVA"></td>
+          <td><input class="sub-qty" type="number" step="1" value="${r.qty}" style="width:45px;" aria-label="Sub-load quantity"></td>
           <td><button class="row-remove" data-i="${i}">✕</button></td>
         </tr>`).join("")+'</tbody>';
   document.getElementById('mccSubTotal').textContent = total.toFixed(1)+' kVA';
@@ -1135,9 +1200,9 @@ const UI = {
     panelVisualTitle: "Panel Schematic", branchScheduleTitle: "Branch Breaker Schedule",
     thSlot: "Slot", thPoles: "Poles", thAmps: "Amps", addBranch: "Add branch breaker",
     motorHint: "Nameplate-style parameters. HP is parsed from the description where possible; voltage, poles, slip, PF and efficiency curves are typical representative defaults — replace with the actual manufacturer nameplate/datasheet values once available.",
-    mHp: "Horsepower (HP)", mVoltage: "Voltage (V)", mFreq: "Frequency (Hz)", mPoles: "Poles",
+    mHp: "Horsepower (HP)", mKw: "Power (kW)", mUnitLbl: "Power unit", mVoltage: "Voltage (V)", mFreq: "Frequency (Hz)", mPoles: "Poles",
     mSyncRpm: "Synchronous speed (RPM)", mSlip: "Slip (%)", mRatedRpm: "Rated speed (RPM)",
-    mTorque: "Full-load torque (lb·ft)", mSf: "Service factor", mFrame: "Frame",
+    mTorque: "Full-load torque (lb·ft)", mTorqueNm: "Full-load torque (N·m)", mSf: "Service factor", mFrame: "Frame",
     pfEffTitle: "Power Factor &amp; Efficiency by Load", pfRow: "Power factor", effRow: "Efficiency",
   },
   fr: {
@@ -1188,9 +1253,9 @@ const UI = {
     panelVisualTitle: "Schéma du panneau", branchScheduleTitle: "Liste des disjoncteurs de départ",
     thSlot: "Emplacement", thPoles: "Pôles", thAmps: "Ampères", addBranch: "Ajouter un disjoncteur de départ",
     motorHint: "Paramètres de type plaque signalétique. Le HP est extrait de la description lorsque possible; la tension, le nombre de pôles, le glissement, le facteur de puissance et les courbes de rendement sont des valeurs par défaut représentatives typiques — remplacez par les valeurs réelles de la plaque signalétique/fiche technique du fabricant une fois disponibles.",
-    mHp: "Puissance (HP)", mVoltage: "Tension (V)", mFreq: "Fréquence (Hz)", mPoles: "Pôles",
+    mHp: "Puissance (HP)", mKw: "Puissance (kW)", mUnitLbl: "Unité de puissance", mVoltage: "Tension (V)", mFreq: "Fréquence (Hz)", mPoles: "Pôles",
     mSyncRpm: "Vitesse synchrone (RPM)", mSlip: "Glissement (%)", mRatedRpm: "Vitesse nominale (RPM)",
-    mTorque: "Couple à pleine charge (lb·pi)", mSf: "Facteur de service", mFrame: "Carcasse",
+    mTorque: "Couple à pleine charge (lb·pi)", mTorqueNm: "Couple à pleine charge (N·m)", mSf: "Facteur de service", mFrame: "Carcasse",
     pfEffTitle: "Facteur de puissance et rendement selon la charge", pfRow: "Facteur de puissance", effRow: "Rendement",
   }
 };
@@ -1207,6 +1272,14 @@ function setLang(lang){
   document.getElementById('btn-en').classList.toggle('active', lang==='en');
   document.getElementById('btn-fr').classList.toggle('active', lang==='fr');
   document.documentElement.lang = lang;
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang === 'fr') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
   try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
   updateProjectStatus();
   renderReco();

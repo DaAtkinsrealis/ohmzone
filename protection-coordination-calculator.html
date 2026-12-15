@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Protection Coordination / TCC Study</title>
+<meta name="description" content="Protection coordination / TCC study: transformer FLA, inrush point and secondary fault currents for time-current curve checks.">
+<link rel="canonical" href="https://www.ohmzone.space/protection-coordination-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Protection Coordination / TCC Study">
+<meta property="og:description" content="Protection coordination / TCC study: transformer FLA, inrush point and secondary fault currents for time-current curve checks.">
+<meta property="og:url" content="https://www.ohmzone.space/protection-coordination-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Protection Coordination / TCC Study">
+<meta name="twitter:description" content="Protection coordination / TCC study: transformer FLA, inrush point and secondary fault currents for time-current curve checks.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Protection Coordination / TCC Study","url":"https://www.ohmzone.space/protection-coordination-calculator.html","description":"Protection coordination / TCC study: transformer FLA, inrush point and secondary fault currents for time-current curve checks."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -141,7 +156,9 @@ input:focus,select:focus{border-color:var(--trace);}
 
 footer.note{max-width:1560px;margin:22px auto 60px;padding:0 16px;font-size:10.5px;color:var(--ink-faint);line-height:1.7;}
 footer.note b{color:var(--ink-dim);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <a href="index.html" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
@@ -215,6 +232,10 @@ footer.note b{color:var(--ink-dim);}
       <div class="step-body">
         <div class="row2">
           <label class="field"><b id="lblIscMax">Max. available fault current (kA sym.)</b>
+            <div class="seg" id="iscUnitSeg">
+              <button data-u="kA" class="active">kA</button>
+              <button data-u="A">A</button>
+            </div>
             <input type="number" id="iscMax" value="8.5" min="0.1" step="0.1">
           </label>
           <label class="field"><b id="lblIscMin">Min. available fault current (kA sym.)</b>
@@ -338,8 +359,8 @@ footer.note b{color:var(--ink-dim);}
         <div id="customFields" style="display:none;">
           <div id="customPointsList" style="display:flex;flex-direction:column;gap:5px;"></div>
           <div class="row2">
-            <input type="number" id="customI" placeholder="A" step="1">
-            <input type="number" id="customT" placeholder="s" step="0.001">
+            <input type="number" id="customI" placeholder="A" step="1" aria-label="Custom point current (A)">
+            <input type="number" id="customT" placeholder="s" step="0.001" aria-label="Custom point time (s)">
           </div>
           <button class="add-btn" id="addCustomPoint">+ <span id="addPointTxt">Add point</span></button>
         </div>
@@ -437,7 +458,11 @@ const $ = id => document.getElementById(id);
 function fmt(n,d=2){ if(n===undefined||n===null||isNaN(n)) return "—"; return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}); }
 
 let currentLang = 'en';
-let state = { cableMat:"cu", customPoints:[] };
+/* Saved fault-current unit preference (kA / A), validated; default kA. */
+let _savedIscUnit = 'kA';
+try { _savedIscUnit = localStorage.getItem('ohmzone-tcc-isc-unit') || 'kA'; } catch(e) {}
+if(_savedIscUnit !== 'kA' && _savedIscUnit !== 'A') _savedIscUnit = 'kA';
+let state = { cableMat:"cu", customPoints:[], iscUnit:_savedIscUnit };
 
 document.querySelectorAll(".step-head").forEach(h=>{
   h.addEventListener("click", ()=>{ $(h.dataset.toggle).classList.toggle("closed"); });
@@ -485,6 +510,60 @@ document.getElementById("cableMatSeg").addEventListener("click", e=>{
   recalc();
 });
 
+/* ===== fault-current unit segmented control (kA / A) ===== */
+/* Displayed Isc values are in state.iscUnit; the calc always works in kA. */
+function iscKa(id){
+  const v = parseFloat($(id).value)||0;
+  return state.iscUnit==="A" ? v/1000 : v;
+}
+/* Display string for a kA value: A mode shows both ("8500 A (8.50 kA)"), kA mode stays plain. */
+function iscStrKa(ka){
+  if(state.iscUnit==="A") return fmt(ka*1000,0)+" A ("+fmt(ka,2)+" kA)";
+  return fmt(ka,2)+" kA";
+}
+/* Display number (no unit) for Excel rows: A mode in amps, kA mode in kA. */
+function iscNum(ka){
+  return state.iscUnit==="A" ? fmt(ka*1000,0) : fmt(ka,2);
+}
+/* Field label with the unit symbol following the display unit (no new French words:
+   both dicts carry "(kA sym.)", so the same replace works in EN and FR). */
+function iscLbl(key){
+  const L = UI[currentLang];
+  return state.iscUnit==="A" ? L[key].replace("(kA sym.)","(A sym.)") : L[key];
+}
+function renderIscLabels(){ $("lblIscMax").textContent = iscLbl("lblIscMax"); $("lblIscMin").textContent = iscLbl("lblIscMin"); }
+$("iscUnitSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const u = b.dataset.u;
+  if(u===state.iscUnit) return;
+  ["iscMax","iscMin"].forEach(id=>{
+    const inp = $(id);
+    const v = parseFloat(inp.value);
+    if(!isNaN(v)){
+      if(state.iscUnit==="kA" && u==="A") inp.value = (v*1000).toFixed(0);
+      if(state.iscUnit==="A" && u==="kA") inp.value = (v/1000).toFixed(3);
+    }
+    inp.step = u==="A" ? 100 : 0.1;
+    inp.min = u==="A" ? 100 : 0.1;
+  });
+  state.iscUnit = u;
+  try { localStorage.setItem('ohmzone-tcc-isc-unit', u); } catch(e) {}
+  document.querySelectorAll("#iscUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u===u));
+  renderIscLabels();
+  recalc();
+});
+/* apply a saved A preference to the default inputs before the first recalc
+   (labels are set later by applyStaticI18n -> renderIscLabels, so UI is defined by then) */
+if(state.iscUnit==="A"){
+  document.querySelectorAll("#iscUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u==="A"));
+  ["iscMax","iscMin"].forEach(id=>{
+    const inp = $(id);
+    const v = parseFloat(inp.value);
+    if(!isNaN(v)) inp.value = (v*1000).toFixed(0);
+    inp.step = 100; inp.min = 100;
+  });
+}
+
 $("addCustomPoint").addEventListener("click", ()=>{
   const I = parseFloat($("customI").value), t = parseFloat($("customT").value);
   if(!(I>0) || !(t>0)) return;
@@ -523,7 +602,8 @@ $("loadExample").addEventListener("click", ()=>{
   $("eqTag").value = "TX-101";
   $("kva").value = 1500; $("impedZ").value = 5.75;
   $("priV").value = 13800; $("secV").value = 600;
-  $("iscMax").value = 8.5; $("iscMin").value = 4.0; $("srcXR").value = 15;
+  if(state.iscUnit==="A"){ $("iscMax").value = 8500; $("iscMin").value = 4000; } else { $("iscMax").value = 8.5; $("iscMin").value = 4.0; }
+  $("srcXR").value = 15;
   $("inrushMult1").value = 12; $("inrushT1").value = 0.1; $("inrush2On").checked = true;
   $("withstandOn").checked = true; $("withstandMult").value = 25; $("withstandT").value = 2;
   $("deviceOn").checked = true; $("deviceType").value = "fuse"; $("fuseClass").value = "rk1"; updateFuseClassHint(); $("fuseRating").value = 80;
@@ -667,8 +747,8 @@ function calcAll(){
   const impedZ = parseFloat($("impedZ").value)||5;
   const priV = parseFloat($("priV").value)||1;
   const secV = parseFloat($("secV").value)||1;
-  const iscMaxKa = parseFloat($("iscMax").value)||0;
-  const iscMinKa = parseFloat($("iscMin").value)||0;
+  const iscMaxKa = iscKa("iscMax");
+  const iscMinKa = iscKa("iscMin");
   const srcXR = parseFloat($("srcXR").value)||10;
 
   const flaP = (kva*1000)/(Math.sqrt(3)*priV);
@@ -852,7 +932,7 @@ function recalc(){
 
   $("statFlaP").textContent = fmt(d.flaP,1)+" A";
   $("statFlaS").textContent = fmt(d.flaS,1)+" A";
-  $("statIscS").textContent = fmt(d.iscSecMax,2)+" kA ("+L.maxShort+") / "+fmt(d.iscSecMin,2)+" kA ("+L.minShort+")";
+  $("statIscS").textContent = iscStrKa(d.iscSecMax)+" ("+L.maxShort+") / "+iscStrKa(d.iscSecMin)+" ("+L.minShort+")";
   $("statInrush").textContent = fmt(d.inrushPoints[0].I,0)+" A @ "+d.inrushPoints[0].t+" s";
   $("revTag").textContent = new Date().toISOString().slice(0,10);
 
@@ -903,8 +983,8 @@ function buildLedgerSteps(d){
 FLA(secondary) = kVA×1000 / (√3×Vs) = ${d.kva}×1000 / (1.732×${fmt(d.secV,0)}) = ${fmt(d.flaS,1)} A`});
 
   steps.push({num:2, title:L.ls2Title, clause:"ETAP/EasyPower convention", note:L.ls2Note, formula:
-`${L.maxShort}: ${fmt(d.iscMaxKa,2)} kA @ POI → ${fmt(d.iscSecMax,2)} kA at secondary bus
-${L.minShort}: ${fmt(d.iscMinKa,2)} kA @ POI → ${fmt(d.iscSecMin,2)} kA at secondary bus
+`${L.maxShort}: ${iscStrKa(d.iscMaxKa)} @ POI → ${iscStrKa(d.iscSecMax)} at secondary bus
+${L.minShort}: ${iscStrKa(d.iscMinKa)} @ POI → ${iscStrKa(d.iscSecMin)} at secondary bus
 X/R at POI = ${fmt(d.srcXR,1)}, transformer %Z = ${fmt(d.impedZ,2)}%`});
 
   const p1 = d.inrushPoints[0];
@@ -977,11 +1057,11 @@ function buildReportPageHTML(d, includeLedger, includeLogo){
   const inputPairs = [
     [L.lblKva, d.kva+" kVA"], [L.lblImped, fmt(d.impedZ,2)+"%"],
     [L.lblPriV, fmt(d.priV,0)+" V"], [L.lblSecV, fmt(d.secV,0)+" V"],
-    [L.lblIscMax, fmt(d.iscMaxKa,2)+" kA"], [L.lblIscMin, fmt(d.iscMinKa,2)+" kA"]
+    [iscLbl("lblIscMax"), iscStrKa(d.iscMaxKa)], [iscLbl("lblIscMin"), iscStrKa(d.iscMinKa)]
   ];
   const resultPairs = [
     [L.lblStatFlaP, fmt(d.flaP,1)+" A"], [L.lblStatFlaS, fmt(d.flaS,1)+" A"],
-    [L.maxShort, fmt(d.iscSecMax,2)+" kA"], [L.minShort, fmt(d.iscSecMin,2)+" kA"],
+    [L.maxShort, iscStrKa(d.iscSecMax)], [L.minShort, iscStrKa(d.iscSecMin)],
     [L.lblStatInrush, fmt(d.inrushPoints[0].I,0)+" A @ "+d.inrushPoints[0].t+" s"], ["",""]
   ];
 
@@ -1051,7 +1131,7 @@ function templateTagValues(d){
     tag: d.tag || L.untitledTag, date: today,
     kva: String(d.kva), priV: fmt(d.priV,0)+" V", secV: fmt(d.secV,0)+" V",
     flaP: fmt(d.flaP,1)+" A", flaS: fmt(d.flaS,1)+" A",
-    iscSecMax: fmt(d.iscSecMax,2)+" kA", iscSecMin: fmt(d.iscSecMin,2)+" kA",
+    iscSecMax: iscStrKa(d.iscSecMax), iscSecMin: iscStrKa(d.iscSecMin),
     inrushI: fmt(d.inrushPoints[0].I,0)+" A", inrushT: d.inrushPoints[0].t+" s"
   };
 }
@@ -1131,10 +1211,10 @@ $("exportExcelBtn").addEventListener("click", ()=>{
     [L.lblTag, d.tag || L.untitledTag],
     [L.lblKva, d.kva], [L.lblImped, fmt(d.impedZ,2)],
     [L.lblPriV, fmt(d.priV,0)], [L.lblSecV, fmt(d.secV,0)],
-    [L.lblIscMax, fmt(d.iscMaxKa,2)], [L.lblIscMin, fmt(d.iscMinKa,2)],
+    [iscLbl("lblIscMax"), iscNum(d.iscMaxKa)], [iscLbl("lblIscMin"), iscNum(d.iscMinKa)],
     ["",""], [L.repResults,""],
     [L.lblStatFlaP, fmt(d.flaP,1)], [L.lblStatFlaS, fmt(d.flaS,1)],
-    [L.maxShort, fmt(d.iscSecMax,2)], [L.minShort, fmt(d.iscSecMin,2)],
+    [L.maxShort, iscNum(d.iscSecMax)], [L.minShort, iscNum(d.iscSecMin)],
     [L.lblStatInrush, fmt(d.inrushPoints[0].I,0)+" A @ "+d.inrushPoints[0].t+"s"],
     ["",""], [L.disclaimerLbl, L.disclaimerBody]
   ];
@@ -1294,7 +1374,7 @@ function applyStaticI18n(){
   $('lblTag').textContent=L.lblTag; $('lblKva').textContent=L.lblKva; $('lblImped').textContent=L.lblImped;
   $('lblPriV').textContent=L.lblPriV; $('lblSecV').textContent=L.lblSecV; $('hintStep1').textContent=L.hintStep1;
   $('step2Title').childNodes[0].textContent=L.step2Title+' '; $('step2Small').textContent=L.step2Small;
-  $('lblIscMax').textContent=L.lblIscMax; $('lblIscMin').textContent=L.lblIscMin; $('lblSrcXR').textContent=L.lblSrcXR; $('hintStep2').textContent=L.hintStep2;
+  renderIscLabels(); $('lblSrcXR').textContent=L.lblSrcXR; $('hintStep2').textContent=L.hintStep2;
   $('step3Title').childNodes[0].textContent=L.step3Title+' '; $('step3Small').textContent=L.step3Small;
   $('lblInrushMult1').textContent=L.lblInrushMult1; $('lblInrushT1').textContent=L.lblInrushT1; $('lblInrush2On').textContent=L.lblInrush2On; $('hintStep3').textContent=L.hintStep3;
   $('step4Title').childNodes[0].textContent=L.step4Title+' '; $('optionalTag4').textContent=L.optionalTag4; $('step4Small').textContent=L.step4Small;
@@ -1333,6 +1413,14 @@ function setLang(lang){
   document.documentElement.lang = lang;
   try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
   applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang === 'fr') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
   recalc();
 }
 (function(){

@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LV Equipment Cable Selection — CSA C22.1</title>
+<meta name="description" content="Low-voltage equipment cable selection per CSA C22.1: ampacity, voltage drop and protection for feeders and branch circuits.">
+<link rel="canonical" href="https://www.ohmzone.space/lv-cable-selection-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="LV Equipment Cable Selection — CSA C22.1">
+<meta property="og:description" content="Low-voltage equipment cable selection per CSA C22.1: ampacity, voltage drop and protection for feeders and branch circuits.">
+<meta property="og:url" content="https://www.ohmzone.space/lv-cable-selection-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LV Equipment Cable Selection — CSA C22.1">
+<meta name="twitter:description" content="Low-voltage equipment cable selection per CSA C22.1: ampacity, voltage drop and protection for feeders and branch circuits.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LV Equipment Cable Selection — CSA C22.1","url":"https://www.ohmzone.space/lv-cable-selection-calculator.html","description":"Low-voltage equipment cable selection per CSA C22.1: ampacity, voltage drop and protection for feeders and branch circuits."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -123,7 +138,9 @@ input:focus,select:focus{border-color:var(--trace);}
 
 footer.note{max-width:1480px;margin:22px auto 60px;padding:0 16px;font-size:10.5px;color:var(--ink-faint);line-height:1.7;}
 footer.note b{color:var(--ink-dim);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <a href="index.html" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
@@ -169,6 +186,10 @@ footer.note b{color:var(--ink-dim);}
           <input type="text" id="eqTag" placeholder="e.g. MCC-1, FDR-101">
         </label>
         <label class="field"><b id="lblLoadA">Load current (A)</b>
+          <div class="seg" id="loadUnitSeg">
+            <button data-u="A" class="active">A</button>
+            <button data-u="kA">kA</button>
+          </div>
           <input type="number" id="loadA" value="150" min="0.1" step="0.1">
         </label>
         <label class="field"><b id="lblContinuous">Is this a continuous load (operates ≥3 h)?</b>
@@ -391,7 +412,11 @@ const MANUFACTURERS = [
 ];
 
 let currentLang = 'en';
-let state = { continuous:"yes", insulTemp:75, termTemp:75, mat:"cu", install:"raceway", breakerType:"80" };
+/* Saved load-current unit preference (A / kA), validated; default A. */
+let _savedLoadUnit = 'A';
+try { _savedLoadUnit = localStorage.getItem('ohmzone-lv-load-unit') || 'A'; } catch(e) {}
+if(_savedLoadUnit !== 'A' && _savedLoadUnit !== 'kA') _savedLoadUnit = 'A';
+let state = { continuous:"yes", insulTemp:75, termTemp:75, mat:"cu", install:"raceway", breakerType:"80", loadUnit:_savedLoadUnit };
 
 document.querySelectorAll(".step-head").forEach(h=>{
   h.addEventListener("click", ()=>{ $(h.dataset.toggle).classList.toggle("closed"); });
@@ -409,10 +434,63 @@ function wireSeg(segId, stateKey, isNumber){
 wireSeg("continuousSeg","continuous"); wireSeg("insulTempSeg","insulTemp",true); wireSeg("termTempSeg","termTemp",true);
 wireSeg("matSeg","mat"); wireSeg("installSeg","install"); wireSeg("breakerSeg","breakerType");
 
+/* ===== load-current unit segmented control (A / kA) ===== */
+/* Displayed load current is in state.loadUnit; the calc always works in A. */
+function loadAmps(){
+  const v = parseFloat($("loadA").value)||0;
+  return state.loadUnit==="kA" ? v*1000 : v;
+}
+/* Display string for an amp value: kA mode shows both ("0.420 kA (420.0 A)"), A mode stays plain. */
+function loadStrA(a){
+  if(state.loadUnit==="kA") return fmt(a/1000,3)+" kA ("+fmt(a,1)+" A)";
+  return fmt(a,1)+" A";
+}
+/* Display number (no unit) for Excel rows: kA mode in kA, A mode in amps. */
+function loadNum(a){
+  return state.loadUnit==="kA" ? fmt(a/1000,3) : fmt(a,1);
+}
+/* Field label with the unit symbol following the display unit (no new French words:
+   both dicts carry "(A)", so the same replace works in EN and FR). */
+function loadLbl(key){
+  const L = UI[currentLang];
+  return state.loadUnit==="kA" ? L[key].replace("(A)","(kA)") : L[key];
+}
+function renderLoadLabels(){ $("lblLoadA").textContent = loadLbl("lblLoadA"); }
+$("loadUnitSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const u = b.dataset.u;
+  if(u===state.loadUnit) return;
+  const inp = $("loadA");
+  const v = parseFloat(inp.value);
+  if(!isNaN(v)){
+    /* 4 decimals on the kA side so sub-amp values survive the round trip
+       (0.5 A -> 0.0005 kA -> 0.5 A); the FA-battery fix found the same
+       3-decimal trap for 0.5 mA. */
+    if(state.loadUnit==="A" && u==="kA") inp.value = (v/1000).toFixed(4);
+    if(state.loadUnit==="kA" && u==="A") inp.value = (v*1000).toFixed(1);
+  }
+  inp.step = u==="kA" ? 0.0001 : 0.1;
+  inp.min = u==="kA" ? 0.0001 : 0.1;
+  state.loadUnit = u;
+  try { localStorage.setItem('ohmzone-lv-load-unit', u); } catch(e) {}
+  document.querySelectorAll("#loadUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u===u));
+  renderLoadLabels();
+  recalc();
+});
+/* apply a saved kA preference to the default input before the first recalc
+   (labels are set later by applyStaticI18n -> renderLoadLabels) */
+if(state.loadUnit==="kA"){
+  document.querySelectorAll("#loadUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u==="kA"));
+  const inp = $("loadA");
+  const v = parseFloat(inp.value);
+  if(!isNaN(v)) inp.value = (v/1000).toFixed(4);
+  inp.step = 0.0001; inp.min = 0.0001;
+}
+
 ["loadA","eqTag"].forEach(id=>{ $(id).addEventListener("input", recalc); });
 
 $("loadExample").addEventListener("click", ()=>{
-  $("eqTag").value = "MCC-1"; $("loadA").value = 420;
+  $("eqTag").value = "MCC-1"; $("loadA").value = state.loadUnit==="kA" ? 0.420 : 420;
   document.querySelectorAll("#continuousSeg button").forEach(x=>x.classList.toggle("active", x.dataset.v==="yes")); state.continuous="yes";
   document.querySelectorAll("#insulTempSeg button").forEach(x=>x.classList.toggle("active", x.dataset.v==="90")); state.insulTemp=90;
   document.querySelectorAll("#termTempSeg button").forEach(x=>x.classList.toggle("active", x.dataset.v==="75")); state.termTemp=75;
@@ -425,7 +503,7 @@ $("loadExample").addEventListener("click", ()=>{
 /* ===== core calc ===== */
 function calcAll(){
   const L = UI[currentLang];
-  const loadA = parseFloat($("loadA").value)||0;
+  const loadA = loadAmps();
   const tag = $("eqTag").value.trim();
   const continuous = state.continuous==="yes";
   const factor = (continuous || state.breakerType==="80") ? 1.25 : 1.0;
@@ -514,10 +592,10 @@ function buildLedgerSteps(d){
   const steps = [];
 
   steps.push({num:1, title:L.ls1Title, clause:"CSA C22.1 Rule 8-104(6)", note:L.ls1Note, formula:
-`${L.loadLbl} = ${fmt(d.loadA,1)} A  (${d.continuous ? L.continuousYes : L.continuousNo})
+`${L.loadLbl} = ${loadStrA(d.loadA)}  (${d.continuous ? L.continuousYes : L.continuousNo})
 ${L.factorLbl} = ${d.factor===1.25 ? "1.25 ("+L.the125+")" : "1.00 ("+L.the100+")"}
 
-${L.reqAmpLbl} = ${fmt(d.loadA,1)} × ${fmt(d.factor,2)} = ${fmt(d.reqAmp,1)} A`});
+${L.reqAmpLbl} = ${loadStrA(d.loadA)} × ${fmt(d.factor,2)} = ${fmt(d.reqAmp,1)} A`});
 
   steps.push({num:2, title:L.ls2Title, clause:"CSA C22.1 Rule 4-006", note:L.ls2Note, formula:
 `${L.insulLbl} = ${d.insulTemp}°C
@@ -570,7 +648,7 @@ function buildReportPageHTML(d, includeLedger, includeSizes, includeLogo){
   const sectionHead = (t)=>`<div style="font-size:9.5pt;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1pt solid #1a1a1a;padding-bottom:2pt;margin:12pt 0 5pt;">${t}</div>`;
 
   const inputPairs = [
-    [L.lblLoadA, fmt(d.loadA,1)+" A"], [L.lblContinuous, d.continuous?L.continuousYes:L.continuousNo],
+    [loadLbl("lblLoadA"), loadStrA(d.loadA)], [L.lblContinuous, d.continuous?L.continuousYes:L.continuousNo],
     [L.lblInsulTemp, d.insulTemp+"°C"], [L.lblTermTemp, d.termTemp+"°C"],
     [L.lblMat, d.mat==="cu"?L.copper:L.aluminum], [L.lblInstall, d.install==="raceway"?L.installRaceway:L.installFreeair],
     [L.lblBreakerType, d.breakerType==="80"?L.b80Short:L.b100Short], ["",""]
@@ -667,7 +745,7 @@ function templateTagValues(d){
   const today = new Date().toLocaleDateString(currentLang==='fr'?'fr-CA':'en-CA');
   return {
     tag: d.tag || L.untitledTag, standard: "CSA C22.1", date: today,
-    loadA: fmt(d.loadA,1)+" A", continuous: d.continuous?L.continuousYes:L.continuousNo,
+    loadA: loadStrA(d.loadA), continuous: d.continuous?L.continuousYes:L.continuousNo,
     insulTemp: d.insulTemp+"°C", termTemp: d.termTemp+"°C", usedColumn: d.usedColumn+"°C",
     material: d.mat==="cu"?L.copper:L.aluminum, installation: d.install==="raceway"?L.installRaceway:L.installFreeair,
     breakerDuty: d.breakerType==="80"?L.b80Short:L.b100Short,
@@ -750,7 +828,7 @@ $("exportExcelBtn").addEventListener("click", ()=>{
   const main = [
     [L.repInputData,""],
     [L.lblTag, d.tag || L.untitledTag],
-    [L.lblLoadA, fmt(d.loadA,1)], [L.lblContinuous, d.continuous?L.continuousYes:L.continuousNo],
+    [loadLbl("lblLoadA"), loadNum(d.loadA)], [L.lblContinuous, d.continuous?L.continuousYes:L.continuousNo],
     [L.lblInsulTemp, d.insulTemp], [L.lblTermTemp, d.termTemp],
     [L.lblMat, d.mat==="cu"?L.copper:L.aluminum], [L.lblInstall, d.install==="raceway"?L.installRaceway:L.installFreeair],
     [L.lblBreakerType, d.breakerType==="80"?L.b80Short:L.b100Short],
@@ -906,7 +984,7 @@ function applyStaticI18n(){
   $('topDiscB').textContent=L.topDiscB; $('topDiscTxt').textContent=L.topDiscTxt;
   $('loadExampleTxt').textContent=L.loadExampleTxt;
   $('step1Title').childNodes[0].textContent=L.step1Title+' '; $('step1Small').textContent=L.step1Small;
-  $('lblTag').textContent=L.lblTag; $('lblLoadA').textContent=L.lblLoadA; $('lblContinuous').textContent=L.lblContinuous;
+  $('lblTag').textContent=L.lblTag; renderLoadLabels(); $('lblContinuous').textContent=L.lblContinuous;
   $('hintStep1').innerHTML=L.hintStep1;
   $('step2Title').childNodes[0].textContent=L.step2Title+' '; $('step2Small').textContent=L.step2Small;
   $('lblInsulTemp').textContent=L.lblInsulTemp; $('lblTermTemp').textContent=L.lblTermTemp; $('hintStep2').innerHTML=L.hintStep2;
@@ -935,6 +1013,14 @@ function setLang(lang){
   document.documentElement.lang = lang;
   try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
   applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang === 'fr') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
   recalc();
 }
 (function(){

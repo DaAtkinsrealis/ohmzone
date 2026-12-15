@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grounding System Design — IEEE 80</title>
+<meta name="description" content="Grounding system design per IEEE 80: grid resistance, touch and step voltages versus tolerable limits for substation grounding grids.">
+<link rel="canonical" href="https://www.ohmzone.space/grounding-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Grounding System Design — IEEE 80">
+<meta property="og:description" content="Grounding system design per IEEE 80: grid resistance, touch and step voltages versus tolerable limits for substation grounding grids.">
+<meta property="og:url" content="https://www.ohmzone.space/grounding-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Grounding System Design — IEEE 80">
+<meta name="twitter:description" content="Grounding system design per IEEE 80: grid resistance, touch and step voltages versus tolerable limits for substation grounding grids.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Grounding System Design — IEEE 80","url":"https://www.ohmzone.space/grounding-calculator.html","description":"Grounding system design per IEEE 80: grid resistance, touch and step voltages versus tolerable limits for substation grounding grids."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -108,6 +123,7 @@
     border:1px solid var(--line);border-radius:7px;padding:9px 11px;background:var(--paper-card);
   }
   input:focus,select:focus{outline:2px solid var(--copper-soft);outline-offset:1px;border-color:var(--copper);}
+  input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--copper-soft);outline-offset:1px;}
   select{font-family:'Inter';}
 
   .choice-row{display:flex;gap:10px;flex-wrap:wrap;}
@@ -208,7 +224,9 @@
   .home-link{font-family:'IBM Plex Mono';font-size:11px;color:#7C90A8;text-decoration:none;border-bottom:1px dotted #7C90A8;}
   .home-link:hover{color:var(--copper-soft);}
   .brand-row{display:flex;align-items:center;justify-content:space-between;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="app">
@@ -762,7 +780,7 @@ function goStep(i){
   if(i===1){ renderSoilGridInputs(); }
   if(i===2){ renderFaultInputs(); }
   if(i===3){ renderResults(); }
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 
 /* ===================== INPUT RENDERING ===================== */
@@ -1120,6 +1138,14 @@ function setLang(lang){
   try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
   readInputs();
   applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang === 'fr') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
   renderStepNav();
   if(state.step===1) renderSoilGridInputs();
   if(state.step===2) renderFaultInputs();
