@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Beam Deflection Calculator — OhmZone</title><meta name="description" content="Beam deflection, moment and stress for five load cases, material presets and rectangular or custom section. References: Roark's Formulas, CSA S16, AISC Steel Manual.">
+<title>Beam Deflection Calculator — Point Load &amp; UDL Diagrams | Calcul flèche poutre — OhmZone</title><meta name="description" content="Beam deflection, moment and stress for five load cases, material presets and rectangular or custom section. References: Roark's Formulas, CSA S16, AISC Steel Manual.">
 <link rel="canonical" href="https://www.ohmzone.space/beam-deflection-calculator.html">
 <meta property="og:title" content="Beam Deflection Calculator — OhmZone"><meta property="og:description" content="Beam deflection, moment and stress for five load cases, material presets and rectangular or custom section. References: Roark's Formulas, CSA S16, AISC Steel Manual."><meta property="og:url" content="https://www.ohmzone.space/beam-deflection-calculator.html"><meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a1728">
@@ -68,9 +68,11 @@ input:focus,select:focus{outline:2px solid #3b9eff;outline-offset:1px}
 <option value="ss-pt" data-en="Simply supported — centre point load" data-fr="Appuis simples — charge concentrée au centre">Simply supported — centre point load</option>
 <option value="cant-pt" data-en="Cantilever — end point load" data-fr="Console — charge concentrée en bout">Cantilever — end point load</option>
 <option value="cant-udl" data-en="Cantilever — uniform load" data-fr="Console — charge uniforme">Cantilever — uniform load</option>
+<option value="ss-combo" data-en="Simply supported — UDL + centre point (combined)" data-fr="Appuis simples — uniforme + concentrée (combinée)">Simply supported — UDL + centre point (combined)</option>
 <option value="ff-udl" data-en="Fixed–fixed — uniform load" data-fr="Encastrement — charge uniforme">Fixed–fixed — uniform load</option></select></div>
 <div><label data-en="Span L (m)" data-fr="Portée L (m)">Span L (m)</label><input id="L" type="number" value="6" step="any" oninput="calc()"></div>
 <div><label id="wlabel" data-en="Load w (kN/m) or P (kN)" data-fr="Charge w (kN/m) ou P (kN)">Load w (kN/m) or P (kN)</label><input id="w" type="number" value="10" step="any" oninput="calc()"></div>
+<div><label data-en="Point load P (kN, combined case)" data-fr="Charge concentrée P (kN, cas combiné)">Point load P (kN, combined)</label><input id="p2" type="number" value="20" step="any" oninput="calc()"></div>
 <div><label data-en="Material (E)" data-fr="Matériau (E)">Material (E)</label><select id="mat" onchange="calc()">
 <option value="200">Steel — 200 GPa</option><option value="69">Aluminium — 69 GPa</option>
 <option value="110">Copper — 110 GPa</option><option value="12">Wood (along grain) — 12 GPa</option>
@@ -82,8 +84,9 @@ input:focus,select:focus{outline:2px solid #3b9eff;outline-offset:1px}
 <p class="note" data-en="Worked example: simply supported, 6 m, w = 10 kN/m, steel 100×300 mm → δ ≈ 3.8 mm (L/1600), M = 45 kN·m, σ ≈ 30 MPa. Check your code's serviceability limit (commonly L/240 to L/360 for floors)." data-fr="Exemple : appuis simples, 6 m, w = 10 kN/m, acier 100×300 mm → δ ≈ 3,8 mm (L/1600), M = 45 kN·m, σ ≈ 30 MPa. Vérifiez la limite de service de votre code (souvent L/240 à L/360 pour les planchers).">Worked example: 6 m, 10 kN/m, 100×300 steel → δ ≈ 3.8 mm.</p></div>
 <div class="res-card"><h2 data-en="Results" data-fr="Résultats">Results</h2>
 <div class="res-hero" id="hero">—</div><div id="rows"></div></div></div>
+<div class="panel" style="margin:18px 0"><h2 data-en="Shear · Moment · Deflection diagrams" data-fr="Diagrammes effort tranchant · moment · flèche">Shear · Moment · Deflection diagrams</h2><canvas id="diag" width="960" height="430" style="width:100%;height:auto;display:block"></canvas><p class="note" data-en="Elastic-theory diagrams (superposition for the combined case). Deflection shape exaggerated; values from formulas above. This is not a CSA S16 / AISC code design check." data-fr="Diagrammes en théorie élastique (superposition pour le cas combiné). Forme de flèche exagérée; valeurs selon les formules ci-dessus. Ceci n'est pas une vérification de conception CSA S16 / AISC.">Elastic diagrams; not a code design check.</p></div>
 <div class="formula">δ<sub>SS,UDL</sub> = 5wL⁴/384EI &nbsp;·&nbsp; δ<sub>SS,pt</sub> = PL³/48EI &nbsp;·&nbsp; δ<sub>cant,pt</sub> = PL³/3EI &nbsp;·&nbsp; δ<sub>cant,UDL</sub> = wL⁴/8EI &nbsp;·&nbsp; δ<sub>FF,UDL</sub> = wL⁴/384EI &nbsp;·&nbsp; σ = M·c/I</div>
-<div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements">References &amp; basis</h2><ul><li>Beam deflection &amp; moment formulas — <span class='src'>Roark's Formulas for Stress and Strain (McGraw Hill), Table 8.1; AISC Steel Construction Manual, beam diagrams.</span></li><li>Steel design &amp; serviceability context — <span class='src'>CSA S16, Design of Steel Structures (Canada); NBCC serviceability limits.</span></li><li>Material moduli — <span class='src'>Machinery's Handbook material tables (typical E values; confirm grade-specific data).</span></li></ul></div><p class="note" data-en="More mechanical tools:" data-fr="Autres outils mécaniques :">More mechanical tools:</p><div class="related"><a href="shaft-torque-power-calculator.html">Shaft Torque &amp; Power</a><a href="bolt-torque-calculator.html">Bolt Tightening Torque</a><a href="bearing-life-calculator.html">Bearing Life L10</a></div>
+<div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements">References &amp; basis</h2><ul><li>Beam deflection &amp; moment formulas — <span class='src'>Roark's Formulas for Stress and Strain (McGraw Hill), Table 8.1; AISC Steel Construction Manual, beam diagrams.</span></li><li>Steel design &amp; serviceability context — <span class='src'>CSA S16, Design of Steel Structures (Canada); NBCC serviceability limits.</span></li><li>Material moduli — <span class='src'>Machinery's Handbook material tables (typical E values; confirm grade-specific data).</span></li></ul></div><p class="note" data-en="More mechanical tools:" data-fr="Autres outils mécaniques :">More mechanical tools:</p><div class="related"><a href="shaft-torque-power-calculator.html">Shaft Torque &amp; Power</a><a href="bolt-torque-calculator.html">Bolt Tightening Torque</a><a href="bearing-life-calculator.html">Bearing Life L10</a><a href="motor-circuit-calculator.html">⚡ Motor Circuit (electrical)</a></div>
 <p class="disclaimer" data-en="Estimation / preliminary-screening tool only — not a substitute for design by a licensed engineer using the current applicable standard and manufacturer data. Formulas are public-domain engineering relations; standard references are cited for traceability, no standard tables are reproduced. Verify all inputs and results before use." data-fr="Outil d'estimation / de présélection seulement — ne remplace pas la conception par un ingénieur selon la norme applicable en vigueur et les données du fabricant. Les formules sont des relations d'ingénierie du domaine public; les normes sont citées à titre de référence, aucun tableau de norme n'est reproduit. Vérifiez toutes les données et les résultats avant usage.">Estimation tool only — verify before use.</p>
 </div><script>
 function setLang(l){document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-fr').classList.toggle('active',l==='fr');document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset[l])e.innerHTML=e.dataset[l]});try{localStorage.setItem('ohmzone-lang',l)}catch(e){} if(window.calc)calc();}
@@ -98,6 +101,9 @@ if(c==='ss-pt'){delta=w*1000*Math.pow(L,3)/(48*E*I);M=w*L/4;}
 if(c==='cant-pt'){delta=w*1000*Math.pow(L,3)/(3*E*I);M=w*L;}
 if(c==='cant-udl'){delta=w*1000*Math.pow(L,4)/(8*E*I);M=w*L*L/2;}
 if(c==='ff-udl'){delta=w*1000*Math.pow(L,4)/(384*E*I);M=w*L*L/12;}
+let P2=num('p2');
+if(c==='ss-combo'){delta=5*w*1000*Math.pow(L,4)/(384*E*I)+P2*1000*Math.pow(L,3)/(48*E*I);M=w*L*L/8+P2*L/4;}
+drawDiag(c,L,w,P2,E,I);
 let sigma=num('I')>0?NaN:M*1000*cdist/I/1e6, ratio=delta>0?L/delta:NaN;
 $('hero').innerHTML='δ = '+fmt(delta*1000,2)+' <small>mm &nbsp;·&nbsp; '+fmt(delta*39.3701,3)+' in</small>';
 $('rows').innerHTML=
@@ -105,6 +111,27 @@ row('Max moment M / Moment max.',fmt(M,2)+' kN·m')+
 row('Bending stress σ / Contrainte',isFinite(sigma)?fmt(sigma,1)+' MPa':'— (I input)')+
 row('Span / deflection / Portée / flèche','L/'+fmt(ratio,0))+
 row('I used / Inertie utilisée',fmt(I*1e6,1)+' ×10⁶ mm⁴');}
+
+function drawDiag(c,L,w,P2,E,I){var cv=$('diag');if(!cv||L<=0)return;var ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+var N=120,xs=[],V=[],M=[],D=[];
+for(var i=0;i<=N;i++){var x=L*i/N,v=0,m=0,d=0;
+ if(c==='ss-udl'||c==='ss-combo'){v+=w*(L/2-x);m+=w*x*(L-x)/2;d+=w*1000*x*(L*L*L-2*L*x*x+x*x*x)/(24*E*I);}
+ if(c==='ss-pt'||c==='ss-combo'){var P=(c==='ss-pt'?w:P2);v+=(x<L/2?P/2:-P/2);var xx=x<=L/2?x:L-x;m+=P*xx/2;d+=P*1000*xx*(3*L*L-4*xx*xx)/(48*E*I);}
+ if(c==='cant-pt'){v=-w;m=-w*(L-x);d=w*1000*x*x*(3*L-x)/(6*E*I);}
+ if(c==='cant-udl'){v=-w*(L-x);m=-w*(L-x)*(L-x)/2;d=w*1000*x*x*(6*L*L-4*L*x+x*x)/(24*E*I);}
+ if(c==='ff-udl'){v=w*(L/2-x);m=-w*L*L/12+w*L*x/2-w*x*x/2;d=w*1000*x*x*(L-x)*(L-x)/(24*E*I);}
+ xs.push(x);V.push(v);M.push(m);D.push(d*1000);}
+var series=[[V,'V (kN)','#3b9eff'],[M,'M (kN·m)','#f2a93b'],[D,'δ (mm)','#4fb8ae']];
+series.forEach(function(s,si){var top=18+si*138,h=104,left=86,right=W-30;
+ var mx=Math.max.apply(null,s[0].map(Math.abs))||1;
+ ctx.strokeStyle='#233248';ctx.beginPath();ctx.moveTo(left,top+h/2);ctx.lineTo(right,top+h/2);ctx.stroke();
+ ctx.fillStyle=s[2];ctx.font='600 15px monospace';ctx.fillText(s[1],8,top+h/2);
+ ctx.font='12px monospace';ctx.fillText('max '+mx.toFixed(Math.abs(mx)<10?2:1),8,top+h/2+18);
+ ctx.strokeStyle=s[2];ctx.lineWidth=2.4;ctx.beginPath();
+ for(var i=0;i<=N;i++){var px=left+(right-left)*i/N,py=top+h/2-(s[0][i]/mx)*(h/2-6);i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+ ctx.stroke();ctx.lineWidth=1;
+ ctx.fillStyle='rgba(120,160,200,.14)';ctx.lineTo(right,top+h/2);ctx.lineTo(left,top+h/2);ctx.closePath();ctx.fill();});
+}
 function row(k,v){return '<div class="res-row"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>';}
 
 try{setLang(localStorage.getItem('ohmzone-lang')||'en')}catch(e){calc()}
