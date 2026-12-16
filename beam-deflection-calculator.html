@@ -1,25 +1,111 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Beam Deflection Calculator — OhmZone</title><meta name="description" content="Simply supported beam deflection and bending moment: uniform load and centre point load.">
+<title>Beam Deflection Calculator — OhmZone</title><meta name="description" content="Beam deflection, moment and stress for five load cases, material presets and rectangular or custom section. References: Roark's Formulas, CSA S16, AISC Steel Manual.">
 <link rel="canonical" href="https://www.ohmzone.space/beam-deflection-calculator.html">
-<meta property="og:title" content="Beam Deflection Calculator — OhmZone"><meta property="og:description" content="Simply supported beam deflection and bending moment: uniform load and centre point load."><meta property="og:url" content="https://www.ohmzone.space/beam-deflection-calculator.html"><meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:title" content="Beam Deflection Calculator — OhmZone"><meta property="og:description" content="Beam deflection, moment and stress for five load cases, material presets and rectangular or custom section. References: Roark's Formulas, CSA S16, AISC Steel Manual."><meta property="og:url" content="https://www.ohmzone.space/beam-deflection-calculator.html"><meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a1728">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<script defer src="/_vercel/insights/script.js"></script><style>body{background:#0d1420;color:#e7edf3;font-family:'IBM Plex Sans',sans-serif;margin:0;line-height:1.5}.wrap{max-width:900px;margin:0 auto;padding:38px 22px 90px}h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4vw,40px)}h1 span{color:#3b9eff}.sub{color:#7f93a8}.panel{background:#121c2b;border:1px solid #233248;border-radius:10px;padding:22px;margin:20px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}label{display:block;font-family:monospace;font-size:11px;text-transform:uppercase;color:#7f93a8;margin-bottom:6px}input,select{width:100%;background:#0a1119;border:1px solid #233248;color:#e7edf3;padding:10px;border-radius:6px;box-sizing:border-box}.result{font-family:monospace;font-size:18px;color:#4fb8ae;margin-top:16px;white-space:pre-line}.disclaimer{font-family:monospace;font-size:11.5px;color:#5b6e82;border-left:2px solid #8a672a;padding:8px 12px;background:#0f1826}.lang-switch{position:fixed;top:10px;right:12px;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px}.lang-switch button{border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer}.lang-switch button.active{background:#f2a93b;color:#1a1000;font-weight:700}a{color:#3b9eff}</style></head><body>
+<script defer src="/_vercel/insights/script.js"></script><style>
+*{box-sizing:border-box}body{background:#0d1420;color:#e7edf3;font-family:'IBM Plex Sans',system-ui,sans-serif;margin:0;line-height:1.55}
+a{color:#3b9eff;text-decoration:none}a:hover{text-decoration:underline}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,17,25,.94);border-bottom:1px solid #233248;backdrop-filter:blur(6px)}
+.topnav-in{max-width:1040px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px;color:#e7edf3}.brand span{color:#3b9eff}
+.navlinks{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.navlinks a{color:#8fa8c2;font-size:13.5px;padding:6px 12px;border-radius:16px;border:1px solid transparent}
+.navlinks a:hover{color:#e7edf3;text-decoration:none;border-color:#233248}
+.navlinks a.active{background:#f2a93b;color:#1a1000;font-weight:700}
+.lang-switch{display:flex;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px}
+.lang-switch button{border:none;background:transparent;color:#8fa8c2;padding:4px 12px;border-radius:13px;cursor:pointer;font:inherit;font-size:13px}
+.lang-switch button.active{background:#f2a93b;color:#1a1000;font-weight:700}
+.wrap{max-width:1040px;margin:0 auto;padding:34px 22px 90px}
+.crumb{font-family:monospace;font-size:12px;color:#7f93a8;text-transform:uppercase;letter-spacing:.08em}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(27px,4.4vw,42px);margin:8px 0 6px;line-height:1.15}h1 span{color:#f2a93b}
+.sub{color:#9db2c6;max-width:760px;margin:0 0 8px}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin:22px 0}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.panel{background:#121c2b;border:1px solid #233248;border-radius:12px;padding:22px}
+.panel h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 16px;color:#cfe0ef}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}
+label{display:block;font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#7f93a8;margin-bottom:6px}
+input,select{width:100%;background:#0a1119;border:1px solid #2b3f5c;color:#e7edf3;padding:10px;border-radius:7px;font:inherit}
+input:focus,select:focus{outline:2px solid #3b9eff;outline-offset:1px}
+.res-card{background:linear-gradient(160deg,#13263c,#101a29);border:1px solid #2f5678;border-radius:12px;padding:22px}
+.res-card h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 14px;color:#cfe0ef}
+.res-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #233248;font-size:14.5px}
+.res-row:last-child{border-bottom:none}
+.res-row .k{color:#8fa8c2}.res-row .v{font-family:monospace;color:#4fb8ae;font-weight:600;text-align:right}
+.res-hero{font-family:monospace;font-size:clamp(24px,3.6vw,34px);color:#f2a93b;font-weight:700;margin:2px 0 4px}
+.res-hero small{font-size:14px;color:#8fa8c2;font-weight:400}
+.formula{background:#0a1119;border:1px solid #233248;border-left:3px solid #f2a93b;border-radius:8px;padding:14px 18px;font-family:monospace;font-size:14px;color:#cfe0ef;margin:18px 0;overflow-x:auto}
+.refs{background:#101826;border:1px solid #233248;border-radius:12px;padding:20px 22px;margin:18px 0}
+.refs h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 10px}
+.refs li{margin:6px 0;color:#b9c9da;font-size:14px}.refs .src{color:#7f93a8}
+.related{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.related a{border:1px solid #2b3f5c;border-radius:18px;padding:7px 14px;font-size:13.5px;color:#cfe0ef;background:#121c2b}
+.related a:hover{border-color:#f2a93b;text-decoration:none}
+.disclaimer{font-family:monospace;font-size:11.5px;color:#7f93a8;border-left:2px solid #8a672a;padding:9px 13px;background:#0f1826;border-radius:0 8px 8px 0;margin-top:22px}
+.note{color:#8fa8c2;font-size:13.5px}
+</style></head><body>
+
+<nav class="topnav"><div class="topnav-in">
+<a class="brand" href="index.html">Ohm<span>Zone</span></a>
+<div class="navlinks">
+<a href="index.html?cat=power">⚡ Power</a>
+<a href="index.html?cat=mechanical" class="active">⚙ Mechanical</a>
+<a href="index.html?cat=fire-alarm">🔥 Fire Alarm</a>
+<a href="index.html?cat=fire-protection">💧 Fire Protection</a>
+</div>
 <div class="lang-switch"><button id="btn-en" class="active" onclick="setLang('en')">EN</button><button id="btn-fr" onclick="setLang('fr')">FR</button></div>
-<div class="wrap"><p><a href="index.html">← OhmZone</a></p>
-<h1 data-en="Beam Deflection Calculator" data-fr="Calculateur de flèche de poutre">Beam Deflection Calculator</h1>
-<p class="sub" data-en="Simply supported beam deflection and bending moment: uniform load and centre point load." data-fr="Simply supported beam deflection and bending moment: uniform load and centre point load.">Simply supported beam deflection and bending moment: uniform load and centre point load.</p>
-<div class="panel"><div class="grid">
- <div><label data-en="Load type" data-fr="Type de charge">Load type</label><select id="type" onchange="calc()"><option value="udl">Uniform w (kN/m)</option><option value="point">Centre point P (kN)</option></select></div>
- <div><label data-en="Load" data-fr="Charge">Load</label><input id="w" type="number" value="10" oninput="calc()"></div>
- <div><label data-en="Span L (m)" data-fr="Portée L (m)">Span L (m)</label><input id="l" type="number" value="6" oninput="calc()"></div>
- <div><label data-en="E (GPa)" data-fr="E (GPa)">E (GPa)</label><input id="e" type="number" value="200" oninput="calc()"></div>
- <div><label data-en="I (×10⁶ mm⁴)" data-fr="I (×10⁶ mm⁴)">I (×10⁶ mm⁴)</label><input id="i" type="number" value="200" oninput="calc()"></div></div>
- <div class="result" id="r"></div>
- <p class="sub">UDL: δ=5wL⁴/(384EI), M=wL²/8 · Point: δ=PL³/(48EI), M=PL/4. Example UDL 10 kN/m, 6 m, I=200×10⁶ mm⁴ → δ≈4.2 mm, M=45 kN·m.</p></div>
-<p class="disclaimer" data-en="Estimation tool only — not a substitute for design by a licensed engineer using the current applicable standard (CSA / Hydro-Québec / manufacturer data). Verify all inputs and results before use." data-fr="Outil d'estimation seulement — ne remplace pas la conception par un ingénieur selon la norme applicable en vigueur (CSA / Hydro-Québec / fabricant). Vérifiez toutes les données et les résultats avant usage.">Estimation tool only — not a substitute for design by a licensed engineer using the current applicable standard. Verify all inputs and results before use.</p>
+</div></nav>
+
+<div class="wrap">
+<p class="crumb"><a href="index.html">OhmZone</a> / <a href="index.html?cat=mechanical">Mechanical</a> / Beam Deflection</p>
+<h1>Beam <span>Deflection</span></h1>
+<p class="sub" data-en="Deflection, maximum moment and bending stress for simply supported, cantilever and fixed–fixed beams under uniform or point loads, with material presets and span/deflection ratio." data-fr="Flèche, moment maximal et contrainte de flexion des poutres sur appuis simples, en console et encastrées, sous charges uniformes ou concentrées, avec matériaux prédéfinis et rapport portée/flèche.">Deflection, maximum moment and bending stress for simply supported, cantilever and fixed–fixed beams under uniform or point loads, with material presets and span/deflection ratio.</p>
+
+<div class="cols"><div class="panel"><h2 data-en="Inputs" data-fr="Données">Inputs</h2><div class="grid">
+<div><label data-en="Load case" data-fr="Cas de charge">Load case</label><select id="case" onchange="calc()">
+<option value="ss-udl" data-en="Simply supported — uniform load" data-fr="Appuis simples — charge uniforme">Simply supported — uniform load</option>
+<option value="ss-pt" data-en="Simply supported — centre point load" data-fr="Appuis simples — charge concentrée au centre">Simply supported — centre point load</option>
+<option value="cant-pt" data-en="Cantilever — end point load" data-fr="Console — charge concentrée en bout">Cantilever — end point load</option>
+<option value="cant-udl" data-en="Cantilever — uniform load" data-fr="Console — charge uniforme">Cantilever — uniform load</option>
+<option value="ff-udl" data-en="Fixed–fixed — uniform load" data-fr="Encastrement — charge uniforme">Fixed–fixed — uniform load</option></select></div>
+<div><label data-en="Span L (m)" data-fr="Portée L (m)">Span L (m)</label><input id="L" type="number" value="6" step="any" oninput="calc()"></div>
+<div><label id="wlabel" data-en="Load w (kN/m) or P (kN)" data-fr="Charge w (kN/m) ou P (kN)">Load w (kN/m) or P (kN)</label><input id="w" type="number" value="10" step="any" oninput="calc()"></div>
+<div><label data-en="Material (E)" data-fr="Matériau (E)">Material (E)</label><select id="mat" onchange="calc()">
+<option value="200">Steel — 200 GPa</option><option value="69">Aluminium — 69 GPa</option>
+<option value="110">Copper — 110 GPa</option><option value="12">Wood (along grain) — 12 GPa</option>
+<option value="30">Concrete — 30 GPa</option></select></div>
+<div><label data-en="Section width b (mm)" data-fr="Largeur b (mm)">Section width b (mm)</label><input id="b" type="number" value="100" step="any" oninput="calc()"></div>
+<div><label data-en="Section depth h (mm)" data-fr="Hauteur h (mm)">Section depth h (mm)</label><input id="h" type="number" value="300" step="any" oninput="calc()"></div>
+<div><label data-en="Or moment of inertia I (×10⁶ mm⁴, overrides b×h)" data-fr="Ou inertie I (×10⁶ mm⁴, remplace b×h)">Or I (×10⁶ mm⁴, overrides b×h)</label><input id="I" type="number" step="any" placeholder="—" oninput="calc()"></div>
+</div>
+<p class="note" data-en="Worked example: simply supported, 6 m, w = 10 kN/m, steel 100×300 mm → δ ≈ 3.8 mm (L/1600), M = 45 kN·m, σ ≈ 30 MPa. Check your code's serviceability limit (commonly L/240 to L/360 for floors)." data-fr="Exemple : appuis simples, 6 m, w = 10 kN/m, acier 100×300 mm → δ ≈ 3,8 mm (L/1600), M = 45 kN·m, σ ≈ 30 MPa. Vérifiez la limite de service de votre code (souvent L/240 à L/360 pour les planchers).">Worked example: 6 m, 10 kN/m, 100×300 steel → δ ≈ 3.8 mm.</p></div>
+<div class="res-card"><h2 data-en="Results" data-fr="Résultats">Results</h2>
+<div class="res-hero" id="hero">—</div><div id="rows"></div></div></div>
+<div class="formula">δ<sub>SS,UDL</sub> = 5wL⁴/384EI &nbsp;·&nbsp; δ<sub>SS,pt</sub> = PL³/48EI &nbsp;·&nbsp; δ<sub>cant,pt</sub> = PL³/3EI &nbsp;·&nbsp; δ<sub>cant,UDL</sub> = wL⁴/8EI &nbsp;·&nbsp; δ<sub>FF,UDL</sub> = wL⁴/384EI &nbsp;·&nbsp; σ = M·c/I</div>
+<div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements">References &amp; basis</h2><ul><li>Beam deflection &amp; moment formulas — <span class='src'>Roark's Formulas for Stress and Strain (McGraw Hill), Table 8.1; AISC Steel Construction Manual, beam diagrams.</span></li><li>Steel design &amp; serviceability context — <span class='src'>CSA S16, Design of Steel Structures (Canada); NBCC serviceability limits.</span></li><li>Material moduli — <span class='src'>Machinery's Handbook material tables (typical E values; confirm grade-specific data).</span></li></ul></div><p class="note" data-en="More mechanical tools:" data-fr="Autres outils mécaniques :">More mechanical tools:</p><div class="related"><a href="shaft-torque-power-calculator.html">Shaft Torque &amp; Power</a><a href="bolt-torque-calculator.html">Bolt Tightening Torque</a><a href="bearing-life-calculator.html">Bearing Life L10</a></div>
+<p class="disclaimer" data-en="Estimation / preliminary-screening tool only — not a substitute for design by a licensed engineer using the current applicable standard and manufacturer data. Formulas are public-domain engineering relations; standard references are cited for traceability, no standard tables are reproduced. Verify all inputs and results before use." data-fr="Outil d'estimation / de présélection seulement — ne remplace pas la conception par un ingénieur selon la norme applicable en vigueur et les données du fabricant. Les formules sont des relations d'ingénierie du domaine public; les normes sont citées à titre de référence, aucun tableau de norme n'est reproduit. Vérifiez toutes les données et les résultats avant usage.">Estimation tool only — verify before use.</p>
 </div><script>
-function setLang(l){document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-fr').classList.toggle('active',l==='fr');document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[l]);try{localStorage.setItem('ohmzone-lang',l)}catch(e){}}
-try{setLang(localStorage.getItem('ohmzone-lang')||'en')}catch(e){}
-function calc(){let w=+document.getElementById('w').value*1000,L=+document.getElementById('l').value,E=+document.getElementById('e').value*1e9,I=+document.getElementById('i').value*1e6*1e-12,t=document.getElementById('type').value;let d,M;if(t==='udl'){d=5*w*Math.pow(L,4)/(384*E*I);M=w*L*L/8;}else{d=w*Math.pow(L,3)/(48*E*I);M=w*L/4;}document.getElementById('r').textContent='Deflection = '+(d*1000).toFixed(2)+' mm  (L/'+Math.round(L/d)+')\nMax moment = '+(M/1000).toFixed(1)+' kN·m';}calc();
+function setLang(l){document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-fr').classList.toggle('active',l==='fr');document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset[l])e.innerHTML=e.dataset[l]});try{localStorage.setItem('ohmzone-lang',l)}catch(e){} if(window.calc)calc();}
+const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;
+const fmt=(x,d=1)=>isFinite(x)?x.toLocaleString('en-CA',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+
+function calc(){let c=$('case').value,L=num('L'),w=num('w'),E=+$('mat').value*1e9,b=num('b')/1000,h=num('h')/1000;
+let I=num('I')>0?num('I')*1e-6:b*Math.pow(h,3)/12, cdist=h/2;
+let delta,M;
+if(c==='ss-udl'){delta=5*w*1000*Math.pow(L,4)/(384*E*I);M=w*L*L/8;}
+if(c==='ss-pt'){delta=w*1000*Math.pow(L,3)/(48*E*I);M=w*L/4;}
+if(c==='cant-pt'){delta=w*1000*Math.pow(L,3)/(3*E*I);M=w*L;}
+if(c==='cant-udl'){delta=w*1000*Math.pow(L,4)/(8*E*I);M=w*L*L/2;}
+if(c==='ff-udl'){delta=w*1000*Math.pow(L,4)/(384*E*I);M=w*L*L/12;}
+let sigma=num('I')>0?NaN:M*1000*cdist/I/1e6, ratio=delta>0?L/delta:NaN;
+$('hero').innerHTML='δ = '+fmt(delta*1000,2)+' <small>mm &nbsp;·&nbsp; '+fmt(delta*39.3701,3)+' in</small>';
+$('rows').innerHTML=
+row('Max moment M / Moment max.',fmt(M,2)+' kN·m')+
+row('Bending stress σ / Contrainte',isFinite(sigma)?fmt(sigma,1)+' MPa':'— (I input)')+
+row('Span / deflection / Portée / flèche','L/'+fmt(ratio,0))+
+row('I used / Inertie utilisée',fmt(I*1e6,1)+' ×10⁶ mm⁴');}
+function row(k,v){return '<div class="res-row"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>';}
+
+try{setLang(localStorage.getItem('ohmzone-lang')||'en')}catch(e){calc()}
 </script></body></html>

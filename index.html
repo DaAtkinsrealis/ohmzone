@@ -335,6 +335,7 @@
   <div class="cat-filter no-print" role="group" aria-label="Category filter">
     <button type="button" class="cat-btn active" data-cat="all" data-i18n="cat-all">All</button>
     <button type="button" class="cat-btn" data-cat="power" data-i18n="cat-power">⚡ Power</button>
+    <button type="button" class="cat-btn" data-cat="mechanical" data-i18n="cat-mech">⚙ Mechanical</button>
     <button type="button" class="cat-btn" data-cat="fire-alarm" data-i18n="cat-fire">🔥 Fire Alarm</button>
     <button type="button" class="cat-btn" data-cat="fire-protection" data-i18n="cat-fireprot">💧 Fire Protection</button>
   </div>
@@ -809,7 +810,7 @@ const translations = {
   en: {
     eyebrow: "Online · Electrical Engineering Toolboard",
     tagline: "Electrical Engineering Toolboard",
-    "cat-all": "All", "cat-power": "⚡ Power", "cat-fire": "🔥 Fire Alarm", "cat-fireprot": "💧 Fire Protection",
+    "cat-all": "All", "cat-power": "⚡ Power", "cat-fire": "🔥 Fire Alarm", "cat-fireprot": "💧 Fire Protection", "cat-mech": "⚙ Mechanical",
     "search-ph": "Search tools…", "search-clear": "Clear",
     subtitle: "A working panelboard for the calculations I run all the time — each tool is its own feeder breaker, one click to open it. New feeders get added over time, and existing ones keep getting refined.",
     busLabel: "MAIN BUS",
@@ -863,7 +864,7 @@ const translations = {
   fr: {
     eyebrow: "En ligne · Plateforme d'outils de génie électrique",
     tagline: "Plateforme d'outils de génie électrique",
-    "cat-all": "Tous", "cat-power": "⚡ Puissance", "cat-fire": "🔥 Alarme incendie", "cat-fireprot": "💧 Protection incendie",
+    "cat-all": "Tous", "cat-power": "⚡ Puissance", "cat-fire": "🔥 Alarme incendie", "cat-fireprot": "💧 Protection incendie", "cat-mech": "⚙ Mécanique",
     "search-ph": "Rechercher un outil…", "search-clear": "Effacer",
     subtitle: "Un tableau de distribution regroupant les calculs que j'utilise régulièrement — chaque outil est un départ protégé par son propre disjoncteur, accessible en un clic. De nouveaux départs s'ajoutent avec le temps, et les existants continuent d'être améliorés.",
     busLabel: "BUS PRINCIPAL",
@@ -941,7 +942,9 @@ function setLang(lang){
     document.title = window.__ozTitleEN;
   }
   try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
-  const searchInput = document.getElementById('tool-search');
+  /* deep link: index.html?cat=mechanical (top-nav from tool pages) */
+(function(){const c=new URLSearchParams(location.search).get('cat');if(c){const b=document.querySelector('.cat-btn[data-cat="'+c+'"]');if(b)b.click();}})();
+const searchInput = document.getElementById('tool-search');
   if(searchInput && translations[lang]['search-ph'] !== undefined){
     searchInput.placeholder = translations[lang]['search-ph'];
     searchInput.setAttribute('aria-label', translations[lang]['search-ph']);
