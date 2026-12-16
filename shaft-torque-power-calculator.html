@@ -80,7 +80,29 @@ input.invalid{border-color:#E5534B;outline:1px solid #E5534B}
 .sticky-result .lab{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}
 .sticky-result .val{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:19px;font-weight:700;color:var(--accent);text-align:right}
 .wrap{padding-bottom:110px}}
-</style></head><body>
+
+/* Round 2: presets, share/copy, advanced, FAQ */
+.grid>*{min-width:0}
+label,input,select,.chip,.btn,details.advanced summary,.res-row .k,.res-row .v{white-space:normal;overflow-wrap:break-word}
+input,select{min-width:0;max-width:100%}
+.res-row{flex-wrap:wrap}.res-row .k{flex:1 1 55%;min-width:0}.res-row .v{flex:1 1 auto;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{appearance:none;background:var(--input);border:1px solid var(--line);color:var(--text2);border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;line-height:1.35;cursor:pointer;text-align:left;min-height:38px}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#171106;font-weight:700}
+.chip:focus-visible,.btn:focus-visible,details.advanced summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{appearance:none;flex:1 1 150px;background:var(--input);border:1px solid #2E3947;color:var(--text);border-radius:9px;padding:10px 14px;font:inherit;font-size:13.5px;line-height:1.35;cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+details.advanced{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;background:rgba(11,14,19,.45);padding:4px 14px 14px}
+details.advanced summary{cursor:pointer;color:var(--text2);font-size:13.5px;font-weight:600;padding:10px 0 6px}
+details.advanced summary:hover{color:var(--accent)}
+.advanced-grid{margin-top:10px}
+.faq{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+.faq h2{font-family:'Space Grotesk',sans-serif;color:var(--text);font-size:15px;letter-spacing:.02em;margin:0 0 8px}
+.faq h3{font-size:14.5px;color:var(--text);margin:16px 0 5px;line-height:1.45}
+.faq p{color:var(--text2);font-size:14px;margin:0;line-height:1.6;overflow-wrap:break-word}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you calculate torque from kW and RPM?","acceptedAnswer":{"@type":"Answer","text":"Use T (N·m) = 9550 × P (kW) / n (rpm). For example, 75 kW at 1780 rpm gives 9550 × 75 / 1780 ≈ 402 N·m. For belt or chain drives, apply the pulley or sprocket ratio to speed and torque and allow for drive efficiency; belt or chain tension also adds bending load to the shaft."}},{"@type":"Question","name":"What is the difference between HP and kW?","acceptedAnswer":{"@type":"Answer","text":"1 HP = 0.7457 kW and 1 kW = 1.341 HP. Convert power first, then use T (N·m) = 9550 × P (kW) / n, or directly in imperial units: T (lbf·ft) = 5252 × P (HP) / n."}},{"@type":"Question","name":"Can shaft diameter be sized from torque alone?","acceptedAnswer":{"@type":"Answer","text":"The diameter shown, d = ∛(16T / π·τ), covers torsion only at the allowable shear stress τ. Bending, keyways, shoulders, stress concentration, fatigue, deflection and critical speed usually govern the final shaft size, so treat the result as a minimum starting point and verify the complete shaft design."}}]}</script></head><body>
 
 <nav class="topnav"><div class="topnav-in">
 <a class="brand" href="index.html">Ohm<span>Zone</span></a>
@@ -98,7 +120,11 @@ input.invalid{border-color:#E5534B;outline:1px solid #E5534B}
 <h1>Shaft Torque <span>&amp; Power</span></h1>
 <p class="sub" data-en="Torque, power and speed for motor and machine shafts — solve for any one of the three, apply a service factor, and estimate the minimum solid-shaft diameter from allowable shear stress." data-fr="Couple, puissance et vitesse des arbres de moteurs et de machines — résolvez l'une des trois valeurs, appliquez un facteur de service et estimez le diamètre minimal d'arbre plein.">Torque, power and speed for motor and machine shafts — solve for any one of the three, apply a service factor, and estimate the minimum solid-shaft diameter from allowable shear stress.</p>
 
-<div class="cols"><div class="panel"><h2 data-en="Inputs" data-fr="Données">Inputs</h2><div class="grid">
+<div class="cols"><div class="panel"><h2 data-en="Inputs" data-fr="Données">Inputs</h2><div class="chips" role="group" aria-label="Presets">
+<button type="button" class="chip" data-preset="0" data-en="75 kW · 1780 rpm motor" data-fr="Moteur 75 kW · 1780 tr/min">75 kW · 1780 rpm motor</button>
+<button type="button" class="chip" data-preset="1" data-en="10 HP · 1750 rpm" data-fr="10 HP · 1750 tr/min">10 HP · 1750 rpm</button>
+<button type="button" class="chip" data-preset="2" data-en="Gearbox i=10 · η 95%" data-fr="Réducteur i=10 · η 95 %">Gearbox i=10 · η 95%</button>
+</div><div class="grid">
 <div><label data-en="Solve for" data-fr="Résoudre pour">Solve for</label><select id="mode" onchange="calc()">
 <option value="t" data-en="Torque" data-fr="Couple">Torque</option>
 <option value="p" data-en="Power" data-fr="Puissance">Power</option>
@@ -110,17 +136,26 @@ input.invalid{border-color:#E5534B;outline:1px solid #E5534B}
 <div><label data-en="Drive mode" data-fr="Mode d'entraînement">Drive mode</label><select id="drive" onchange="calc()">
 <option value="direct" data-en="Direct / motor shaft" data-fr="Direct / arbre moteur">Direct / motor shaft</option>
 <option value="gear" data-en="Gearbox output" data-fr="Sortie de réducteur">Gearbox output</option></select></div>
+<details class="advanced" id="advanced"><summary data-en="Advanced" data-fr="Avancé">Advanced</summary><div class="grid advanced-grid">
 <div><label data-en="Gear ratio i (gearbox)" data-fr="Rapport i (réducteur)">Gear ratio i</label><input id="ratio" type="number" value="10" step="any" oninput="calc()"></div>
 <div><label data-en="Efficiency η (%)" data-fr="Rendement η (%)">Efficiency η (%)</label><input id="eta" type="number" value="95" step="any" oninput="calc()"></div>
 <div><label data-en="Service factor" data-fr="Facteur de service">Service factor</label><input id="sf" type="number" value="1.0" step="0.05" min="1" oninput="calc()"></div>
 <div><label data-en="Allowable shear stress τ (MPa)" data-fr="Contrainte de cisaillement admissible τ (MPa)">Allowable shear stress τ (MPa)</label><input id="tau" type="number" value="40" step="any" oninput="calc()"></div>
+</div></details>
 </div>
 <p class="note" data-en="Worked example: 75 kW at 1780 rpm → 402 N·m (100.6 HP); at τ = 40 MPa the solid-shaft diameter from torsion alone is ≈ 37 mm — bending, keyways and fatigue usually govern the final size." data-fr="Exemple : 75 kW à 1780 tr/min → 402 N·m (100,6 HP); à τ = 40 MPa, le diamètre d'arbre plein en torsion seule est ≈ 37 mm — la flexion, les clavettes et la fatigue gouvernent habituellement la taille finale.">Worked example: 75 kW at 1780 rpm → 402 N·m.</p></div>
 <div class="res-card"><h2 data-en="Results" data-fr="Résultats">Results</h2>
 <div class="res-hero" id="hero">—</div>
-<div id="rows"></div></div></div>
+<div id="rows"></div><div class="actions"><button type="button" class="btn" id="shareBtn" data-en="Copy share link" data-fr="Copier le lien">Copy share link</button><button type="button" class="btn" id="copyBtn" data-en="Copy result" data-fr="Copier le résultat">Copy result</button></div></div></div>
 <div class="formula">T [N·m] = 9550 × P [kW] / n [rpm] &nbsp;·&nbsp; T [lbf·ft] = 5252 × P [HP] / n &nbsp;·&nbsp; ω = 2πn/60 &nbsp;·&nbsp; d = ∛(16T / π·τ)</div>
-<div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements">References &amp; basis</h2><ul><li>Torque–power–speed relation T = P/ω — <span class='src'>Machinery's Handbook (Industrial Press), Power Transmission section; Shigley's Mechanical Engineering Design (McGraw Hill), Ch. 3.</span></li><li>Motor rated torque &amp; service factor — <span class='src'>NEMA MG 1, Motors and Generators (nameplate torque / service factor definitions).</span></li><li>Shaft sizing by allowable shear stress — <span class='src'>ASME B106.1M, Design of Transmission Shafting (method reference; verify against current edition).</span></li></ul></div><p class="note" data-en="More mechanical tools:" data-fr="Autres outils mécaniques :">More mechanical tools:</p><div class="related"><a href="motor-circuit-calculator.html">⚡ Motor Circuit Calculator</a><a href="bearing-life-calculator.html">Bearing Life L10</a><a href="bolt-torque-calculator.html">Bolt Tightening Torque</a><a href="beam-deflection-calculator.html">Beam Deflection</a><a href="bearing-life-calculator.html">Bearing Life L10</a></div>
+<section class="faq"><h2 data-en="Frequently asked questions" data-fr="Questions fréquentes">Frequently asked questions</h2>
+<h3 data-en="How do you calculate torque from kW and RPM?" data-fr="Comment calculer le couple à partir des kW et des tr/min ?">How do you calculate torque from kW and RPM?</h3>
+<p data-en="Use T (N·m) = 9550 × P (kW) / n (rpm). For example, 75 kW at 1780 rpm gives 9550 × 75 / 1780 ≈ 402 N·m. For belt or chain drives, apply the pulley or sprocket ratio to speed and torque and allow for drive efficiency; belt or chain tension also adds bending load to the shaft." data-fr="Utilisez T (N·m) = 9550 × P (kW) / n (tr/min). Par exemple, 75 kW à 1780 tr/min donne 9550 × 75 / 1780 ≈ 402 N·m. Pour les transmissions par courroie ou par chaîne, appliquez le rapport des poulies ou des pignons à la vitesse et au couple et tenez compte du rendement; la tension de la courroie ou de la chaîne ajoute aussi une charge de flexion à l'arbre.">Use T (N·m) = 9550 × P (kW) / n (rpm). For example, 75 kW at 1780 rpm gives 9550 × 75 / 1780 ≈ 402 N·m. For belt or chain drives, apply the pulley or sprocket ratio to speed and torque and allow for drive efficiency; belt or chain tension also adds bending load to the shaft.</p>
+<h3 data-en="What is the difference between HP and kW?" data-fr="Quelle est la différence entre HP et kW ?">What is the difference between HP and kW?</h3>
+<p data-en="1 HP = 0.7457 kW and 1 kW = 1.341 HP. Convert power first, then use T (N·m) = 9550 × P (kW) / n, or directly in imperial units: T (lbf·ft) = 5252 × P (HP) / n." data-fr="1 HP = 0,7457 kW et 1 kW = 1,341 HP. Convertissez d'abord la puissance, puis utilisez T (N·m) = 9550 × P (kW) / n, ou directement en unités impériales : T (lbf·ft) = 5252 × P (HP) / n.">1 HP = 0.7457 kW and 1 kW = 1.341 HP. Convert power first, then use T (N·m) = 9550 × P (kW) / n, or directly in imperial units: T (lbf·ft) = 5252 × P (HP) / n.</p>
+<h3 data-en="Can shaft diameter be sized from torque alone?" data-fr="Peut-on dimensionner un arbre à partir du couple seul ?">Can shaft diameter be sized from torque alone?</h3>
+<p data-en="The diameter shown, d = ∛(16T / π·τ), covers torsion only at the allowable shear stress τ. Bending, keyways, shoulders, stress concentration, fatigue, deflection and critical speed usually govern the final shaft size, so treat the result as a minimum starting point and verify the complete shaft design." data-fr="Le diamètre indiqué, d = ∛(16T / π·τ), ne couvre que la torsion à la contrainte de cisaillement admissible τ. La flexion, les clavettes, les épaulements, la concentration de contraintes, la fatigue, la flèche et la vitesse critique gouvernent habituellement la taille finale; considérez donc le résultat comme un minimum de départ et vérifiez la conception complète de l'arbre.">The diameter shown, d = ∛(16T / π·τ), covers torsion only at the allowable shear stress τ. Bending, keyways, shoulders, stress concentration, fatigue, deflection and critical speed usually govern the final shaft size, so treat the result as a minimum starting point and verify the complete shaft design.</p>
+</section><div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements">References &amp; basis</h2><ul><li>Torque–power–speed relation T = P/ω — <span class='src'>Machinery's Handbook (Industrial Press), Power Transmission section; Shigley's Mechanical Engineering Design (McGraw Hill), Ch. 3.</span></li><li>Motor rated torque &amp; service factor — <span class='src'>NEMA MG 1, Motors and Generators (nameplate torque / service factor definitions).</span></li><li>Shaft sizing by allowable shear stress — <span class='src'>ASME B106.1M, Design of Transmission Shafting (method reference; verify against current edition).</span></li></ul></div><p class="note" data-en="More mechanical tools:" data-fr="Autres outils mécaniques :">More mechanical tools:</p><div class="related"><a href="motor-circuit-calculator.html">⚡ Motor Circuit Calculator</a><a href="bearing-life-calculator.html">Bearing Life L10</a><a href="bolt-torque-calculator.html">Bolt Tightening Torque</a><a href="beam-deflection-calculator.html">Beam Deflection</a><a href="bearing-life-calculator.html">Bearing Life L10</a></div>
 <p class="disclaimer" data-en="Estimation / preliminary-screening tool only — not a substitute for design by a licensed engineer using the current applicable standard and manufacturer data. Formulas are public-domain engineering relations; standard references are cited for traceability, no standard tables are reproduced. Verify all inputs and results before use." data-fr="Outil d'estimation / de présélection seulement — ne remplace pas la conception par un ingénieur selon la norme applicable en vigueur et les données du fabricant. Les formules sont des relations d'ingénierie du domaine public; les normes sont citées à titre de référence, aucun tableau de norme n'est reproduit. Vérifiez toutes les données et les résultats avant usage.">Estimation tool only — verify before use.</p>
 </div><script>
 function setLang(l){document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-fr').classList.toggle('active',l==='fr');document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset[l])e.innerHTML=e.dataset[l]});try{localStorage.setItem('ohmzone-lang',l)}catch(e){} if(window.calc)calc();}
@@ -140,6 +175,23 @@ row('Min. solid shaft Ø (torsion) / Ø min. arbre plein',fmt(dmm,1)+' mm · '+f
 ($('drive').value==='gear'?row('Gearbox output / Sortie réducteur',fmt(n/Math.max(num('ratio'),0.01),1)+' rpm · '+fmt(t*Math.max(num('ratio'),0.01)*Math.min(num('eta'),100)/100,0)+' N·m')+row('Output power (η) / Puissance sortie',fmt(kw*Math.min(num('eta'),100)/100,2)+' kW'):'');}
 function row(k,v){return '<div class="res-row"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>';}
 
+
+const FIELD_IDS=['mode','p','pu','n','t','drive','ratio','eta','sf','tau'];
+const PRESETS=[
+ {mode:'t',p:75,pu:'kw',n:1780,drive:'direct',sf:1.0},
+ {mode:'t',p:10,pu:'hp',n:1750,drive:'direct',sf:1.0},
+ {mode:'t',p:75,pu:'kw',n:1780,drive:'gear',ratio:10,eta:95,sf:1.0}
+];
+function restoreFromQuery(){try{const q=new URLSearchParams(location.search);FIELD_IDS.forEach(id=>{if(!q.has(id))return;const el=$(id),v=q.get(id);if(!el||v===null||v==='')return;if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===v))return;el.value=v;});if($('drive').value==='gear')$('advanced').open=true;}catch(e){}}
+function buildShareUrl(){const u=new URL(location.href);FIELD_IDS.forEach(id=>{const el=$(id);if(el)u.searchParams.set(id,el.value);});return u.toString();}
+function showCopied(btn){if(!btn)return;clearTimeout(btn._copyTimer);btn.textContent=document.documentElement.lang==='fr'?'Copié !':'Copied!';btn._copyTimer=setTimeout(()=>{btn.textContent=btn.dataset[document.documentElement.lang]||btn.dataset.en;},1800);}
+async function copyText(text,btn){let ok=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true;}}catch(e){}if(!ok){const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy');}catch(e){}ta.remove();}if(ok)showCopied(btn);return ok;}
+function buildResultText(){const lines=[document.title,$('hero').textContent.replace(/\s+/g,' ').trim()];document.querySelectorAll('#rows .res-row').forEach(r=>{const k=r.querySelector('.k'),v=r.querySelector('.v');if(k&&v)lines.push(k.textContent.trim()+': '+v.textContent.trim());});lines.push(buildShareUrl());return lines.join('\n');}
+document.querySelectorAll('.chip').forEach(chip=>{chip.addEventListener('click',()=>{const preset=PRESETS[parseInt(chip.dataset.preset,10)];if(!preset)return;Object.entries(preset).forEach(([id,v])=>{const el=$(id);if(el)el.value=v;});if(preset.drive==='gear')$('advanced').open=true;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c===chip));calc();});});
+FIELD_IDS.forEach(id=>{const el=$(id);if(el)['input','change'].forEach(ev=>el.addEventListener(ev,()=>document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'))));});
+$('shareBtn').addEventListener('click',e=>copyText(buildShareUrl(),e.currentTarget));
+$('copyBtn').addEventListener('click',e=>copyText(buildResultText(),e.currentTarget));
+restoreFromQuery();
 try{setLang(localStorage.getItem('ohmzone-lang')||'en')}catch(e){calc()}
 </script>
 <script>

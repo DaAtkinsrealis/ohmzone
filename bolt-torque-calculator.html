@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>M12 Bolt Torque 10.9 / Couple de serrage — Bolt Tightening Torque Calculator — OhmZone</title><meta name="description" content="Bolt tightening torque T=K·F·d by size M6–M36, property class 8.8/10.9/12.9, preload % of yield and friction condition. References: VDI 2230, ISO 898-1, ASTM F3125.">
+<title>M12 Bolt Torque 10.9 / Couple de serrage — Bolt Tightening Torque Calculator (Metric &amp; Imperial) — OhmZone</title><meta name="description" content="Bolt tightening torque T=K·F·d: metric M6–M36 class 8.8/10.9/12.9 and imperial 1/4–1 in SAE Grade 5/8, ASTM A325/A490, by preload % and friction condition. References: VDI 2230, ISO 898-1, SAE J429, ASTM F3125.">
 <link rel="canonical" href="https://www.ohmzone.space/bolt-torque-calculator.html">
-<meta property="og:title" content="Bolt Tightening Torque Calculator — OhmZone"><meta property="og:description" content="Bolt tightening torque T=K·F·d by size M6–M36, property class 8.8/10.9/12.9, preload % of yield and friction condition. References: VDI 2230, ISO 898-1, ASTM F3125."><meta property="og:url" content="https://www.ohmzone.space/bolt-torque-calculator.html"><meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:title" content="Bolt Tightening Torque Calculator — OhmZone"><meta property="og:description" content="Bolt tightening torque T=K·F·d: metric M6–M36 class 8.8/10.9/12.9 and imperial 1/4–1 in SAE Grade 5/8, ASTM A325/A490, by preload % and friction condition. References: VDI 2230, ISO 898-1, SAE J429, ASTM F3125."><meta property="og:url" content="https://www.ohmzone.space/bolt-torque-calculator.html"><meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the tightening torque for an M12 class 10.9 bolt, dry vs oiled?","acceptedAnswer":{"@type":"Answer","text":"At 70 % of yield, an M12 class 10.9 bolt (stress area 84.3 mm², yield 900 MPa) develops about 53 kN preload. Tightening torque T = K·F·d is about 128 N·m dry (K = 0.20) and about 96 N·m oiled (K = 0.15)."}},{"@type":"Question","name":"Why does friction matter so much in bolt tightening?","acceptedAnswer":{"@type":"Answer","text":"Only roughly 10 % of the applied torque stretches the bolt and creates preload; the rest is consumed by thread and under-head friction. Because friction varies with lubrication, coating and surface condition, torque-only control typically scatters preload by ±25 % or more, so the nut factor K must match the actual joint condition."}},{"@type":"Question","name":"Can bolts be reused or re-torqued?","acceptedAnswer":{"@type":"Answer","text":"Only if the governing specification and manufacturer allow it. Replace bolts that have yielded, are damaged, corroded or have unknown history. Structural rules restrict reuse (for example ASTM A490 and galvanized A325 assemblies are generally not reused). Re-torquing after embedment or relaxation should follow the project specification, not a generic value."}}]}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a1728">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <script defer src="/_vercel/insights/script.js"></script><style>
@@ -80,6 +81,20 @@ input.invalid{border-color:#E5534B;outline:1px solid #E5534B}
 .sticky-result .lab{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}
 .sticky-result .val{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:19px;font-weight:700;color:var(--accent);text-align:right}
 .wrap{padding-bottom:110px}}
+/* Round 2: presets, share/copy, advanced, FR overflow safety */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip,.btn{background:var(--input);border:1px solid #2A333F;color:var(--text2);border-radius:18px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;white-space:normal;text-align:left;overflow-wrap:break-word;max-width:100%}
+.chip:hover,.btn:hover{border-color:var(--accent);color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{border-radius:8px;font-weight:600}
+details.adv{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--input);min-width:0}
+details.adv summary{cursor:pointer;color:var(--text2);font-size:13.5px;font-weight:600;overflow-wrap:break-word}
+details.adv .grid{margin-top:14px}
+.grid>div{min-width:0}
+.res-row .k{min-width:0;overflow-wrap:break-word}
+.res-row .v{min-width:0;overflow-wrap:anywhere}
+.res-hero,.formula,.refs li,.note,.sub{overflow-wrap:break-word}
+select,input{min-width:0;max-width:100%}
 </style></head><body>
 
 <nav class="topnav"><div class="topnav-in">
@@ -96,51 +111,139 @@ input.invalid{border-color:#E5534B;outline:1px solid #E5534B}
 <div class="wrap">
 <p class="crumb"><a href="index.html">OhmZone</a> / <a href="index.html?cat=mechanical">Mechanical</a> / Bolt Torque</p>
 <h1>Bolt Tightening <span>Torque</span></h1>
-<p class="sub" data-en="Tightening torque and preload for metric bolts M6–M36 by property class and friction condition — the short-form T = K·F·d relation used for preliminary joint sizing." data-fr="Couple de serrage et précharge des boulons métriques M6 à M36 selon la classe de qualité et la friction — relation simplifiée T = K·F·d pour le prédimensionnement des joints.">Tightening torque and preload for metric bolts M6–M36 by property class and friction condition — the short-form T = K·F·d relation used for preliminary joint sizing.</p>
+<p class="sub" data-en="Tightening torque and preload for metric bolts M6–M36 (class 8.8/10.9/12.9) and imperial bolts 1/4–1 in (SAE Grade 5/8, ASTM A325/A490) by friction condition — the short-form T = K·F·d relation used for preliminary joint sizing." data-fr="Couple de serrage et précharge des boulons métriques M6 à M36 (classes 8.8/10.9/12.9) et impériaux de 1/4 à 1 po (SAE Grade 5/8, ASTM A325/A490) selon la friction — relation simplifiée T = K·F·d pour le prédimensionnement des joints.">Tightening torque and preload for metric bolts M6–M36 (class 8.8/10.9/12.9) and imperial bolts 1/4–1 in (SAE Grade 5/8, ASTM A325/A490) by friction condition — the short-form T = K·F·d relation used for preliminary joint sizing.</p>
 
-<div class="cols"><div class="panel"><h2 data-en="Inputs" data-fr="Données">Inputs</h2><div class="grid">
-<div><label data-en="Bolt size (metric coarse)" data-fr="Dimension (métrique gros)">Bolt size (metric coarse)</label><select id="size" onchange="calc()"></select></div>
-<div><label data-en="Property class" data-fr="Classe de qualité">Property class</label><select id="cls" onchange="calc()">
-<option value="640">8.8 (yield 640 MPa)</option><option value="900">10.9 (yield 900 MPa)</option>
-<option value="1080">12.9 (yield 1080 MPa)</option><option value="450">A307 / 4.6 (≈450 MPa)</option></select></div>
-<div><label data-en="Preload target (% of yield)" data-fr="Précharge cible (% de la limite)">Preload target (% of yield)</label><input id="pct" type="number" value="70" step="5" min="10" max="90" oninput="calc()"></div>
+<div class="cols"><div class="panel"><h2 data-en="Inputs" data-fr="Données">Inputs</h2>
+<div class="chips">
+<button type="button" class="chip" onclick="preset('metric','M12','10.9','0.20')" data-en="M12 · 10.9 · dry" data-fr="M12 · 10.9 · sec">M12 · 10.9 · dry</button>
+<button type="button" class="chip" onclick="preset('metric','M12','10.9','0.15')" data-en="M12 · 10.9 · oiled" data-fr="M12 · 10.9 · huilé">M12 · 10.9 · oiled</button>
+<button type="button" class="chip" onclick="preset('imperial','1/2','gr8','0.20')" data-en="1/2 in · Grade 8 · dry" data-fr="1/2 po · Grade 8 · sec">1/2 in · Grade 8 · dry</button>
+</div>
+<div class="grid">
+<div><label data-en="System" data-fr="Système">System</label><select id="system" onchange="onSystem()">
+<option value="metric" data-en="Metric (M6–M36)" data-fr="Métrique (M6 à M36)">Metric (M6–M36)</option>
+<option value="imperial" data-en="Imperial (1/4–1 in, UNC)" data-fr="Impérial (1/4 à 1 po, UNC)">Imperial (1/4–1 in, UNC)</option></select></div>
+<div><label data-en="Bolt size" data-fr="Dimension du boulon">Bolt size</label><select id="size" onchange="calc()"></select></div>
+<div><label data-en="Property class / grade" data-fr="Classe de qualité / grade">Property class / grade</label><select id="cls" onchange="calc()"></select></div>
+<div><label data-en="Preload target (% of basis: yield / proof / tensile)" data-fr="Précharge cible (% de la base : limite / épreuve / traction)">Preload target (% of basis: yield / proof / tensile)</label><input id="pct" type="number" value="70" step="5" min="10" max="90" oninput="calc()"></div>
 <div><label data-en="Friction condition (nut factor K)" data-fr="Friction (facteur d'écrou K)">Friction condition (nut factor K)</label><select id="k" onchange="calc()">
 <option value="0.20" data-en="Dry, as-received — K = 0.20" data-fr="Sec, tel quel — K = 0,20">Dry, as-received — K = 0.20</option>
 <option value="0.15" data-en="Oiled / lubricated — K = 0.15" data-fr="Huilé / lubrifié — K = 0,15">Oiled / lubricated — K = 0.15</option>
 <option value="0.12" data-en="Anti-seize / MoS₂ — K = 0.12" data-fr="Antigrippant / MoS₂ — K = 0,12">Anti-seize / MoS₂ — K = 0.12</option>
 <option value="0.25" data-en="Galvanized, dry — K = 0.25" data-fr="Galvanisé, sec — K = 0,25">Galvanized, dry — K = 0.25</option></select></div>
-<div><label data-en="Custom K (optional, overrides)" data-fr="K personnalisé (optionnel)">Custom K (optional, overrides)</label><input id="kc" type="number" step="0.01" placeholder="—" oninput="calc()"></div>
+<details class="adv"><summary data-en="Advanced — custom K &amp; friction scatter" data-fr="Avancé — K personnalisé et dispersion de friction">Advanced — custom K &amp; friction scatter</summary><div class="grid">
+<div><label data-en="Custom K (optional, overrides)" data-fr="K personnalisé (optionnel, prioritaire)">Custom K (optional, overrides)</label><input id="kc" type="number" step="0.01" placeholder="—" oninput="calc()"></div>
+<div><label data-en="Friction scatter on K (± %)" data-fr="Dispersion de friction sur K (± %)">Friction scatter on K (± %)</label><input id="scatterPct" type="number" value="25" step="5" min="0" max="60" oninput="calc()"></div>
+</div></details>
 </div>
-<p class="note" data-en="Worked example: M20 class 8.8 at 70 % of yield, dry (K = 0.20) → preload ≈ 110 kN, tightening torque ≈ 439 N·m. Torque control scatter is typically ±25 % or more — for critical joints use angle or tension control." data-fr="Exemple : M20 classe 8.8 à 70 % de la limite, sec (K = 0,20) → précharge ≈ 110 kN, couple de serrage ≈ 439 N·m. La dispersion du serrage au couple est typiquement de ±25 % ou plus — pour les joints critiques, utilisez le serrage angulaire ou la tension directe.">Worked example: M20 8.8, 70 %, dry → ≈439 N·m.</p></div>
+<p class="note" data-en="Worked examples: M20 class 8.8 at 70 % of yield, dry (K = 0.20) → preload ≈ 110 kN, torque ≈ 439 N·m. Imperial: 1/2 in Grade 8 at 70 % of proof load (120 ksi), dry → preload ≈ 53 kN (11.9 kip), torque ≈ 135 N·m (99 lbf·ft). Torque control scatter is typically ±25 % or more — for critical joints use angle or tension control." data-fr="Exemples : M20 classe 8.8 à 70 % de la limite, sec (K = 0,20) → précharge ≈ 110 kN, couple ≈ 439 N·m. Impérial : 1/2 po Grade 8 à 70 % de la charge d'épreuve (120 ksi), sec → précharge ≈ 53 kN (11,9 kip), couple ≈ 135 N·m (99 lbf·ft). La dispersion du serrage au couple est typiquement de ±25 % ou plus — pour les joints critiques, utilisez le serrage angulaire ou la tension directe.">Worked examples: M20 8.8, 70 %, dry → ≈439 N·m. 1/2 in Grade 8, 70 % proof, dry → ≈135 N·m (99 lbf·ft).</p></div>
 <div class="res-card"><h2 data-en="Results" data-fr="Résultats">Results</h2>
-<div class="res-hero" id="hero">—</div><div id="rows"></div><div id="scatter"></div></div></div>
-<div class="formula">T = K × F × d &nbsp;·&nbsp; F = preload = %yield × R<sub>p0.2</sub> × A<sub>s</sub> &nbsp;·&nbsp; A<sub>s</sub> = tensile stress area</div>
-<div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements">References &amp; basis</h2><ul><li>Bolted-joint design &amp; tightening method — <span class='src'>VDI 2230, Systematic Calculation of Highly Stressed Bolted Joints (friction classes / tightening scatter).</span></li><li>Property classes &amp; proof/yield values — <span class='src'>ISO 898-1, Mechanical properties of fasteners — bolts, screws and studs.</span></li><li>Metric coarse thread &amp; stress areas — <span class='src'>ISO 68-1 / ISO 724 (thread profile); Machinery's Handbook fastener tables.</span></li><li>Structural bolting practice — <span class='src'>ASTM F3125 (A325/A490 assemblies) &amp; RCSC Specification for Structural Joints.</span></li></ul></div><p class="note" data-en="More mechanical tools:" data-fr="Autres outils mécaniques :">More mechanical tools:</p><div class="related"><a href="motor-circuit-calculator.html">⚡ Motor Circuit</a><a href="shaft-torque-power-calculator.html">Shaft Torque &amp; Power</a><a href="beam-deflection-calculator.html">Beam Deflection</a><a href="bearing-life-calculator.html">Bearing Life L10</a></div>
-<div class="refs"><h2>FAQ</h2><ul><li><b>M12 bolt torque class 10.9?</b> Select M12 / 10.9 above — at 70 % yield, dry K=0.20: preload ≈ 53 kN, torque ≈ 128 N·m; oiled K=0.15 ≈ 96 N·m. <span class='src'>Couple de serrage M12 10.9 : sec ≈ 128 N·m, huilé ≈ 96 N·m (70 % de la limite).</span></li><li><b>Why a range, not one number?</b> Friction scatter makes torque-only control ±25 % or worse; critical joints need angle/tension control (VDI 2230).</li></ul></div><p class="disclaimer" data-en="Estimation / preliminary-screening tool only — not a substitute for design by a licensed engineer using the current applicable standard and manufacturer data. Formulas are public-domain engineering relations; standard references are cited for traceability, no standard tables are reproduced. Verify all inputs and results before use." data-fr="Outil d'estimation / de présélection seulement — ne remplace pas la conception par un ingénieur selon la norme applicable en vigueur et les données du fabricant. Les formules sont des relations d'ingénierie du domaine public; les normes sont citées à titre de référence, aucun tableau de norme n'est reproduit. Vérifiez toutes les données et les résultats avant usage.">Estimation tool only — verify before use.</p>
+<div class="res-hero" id="hero">—</div><div id="rows"></div><div id="scatter"></div>
+<div class="actions">
+<button type="button" class="btn" id="shareBtn" onclick="shareLink(this)" data-en="Share link" data-fr="Partager le lien">Share link</button>
+<button type="button" class="btn" id="copyBtn" onclick="copyResult(this)" data-en="Copy result" data-fr="Copier le résultat">Copy result</button>
+</div></div></div>
+<div class="formula">T = K × F × d &nbsp;·&nbsp; F = preload = % × basis stress × A<sub>s</sub> &nbsp;·&nbsp; basis = yield (metric) / proof load (SAE) / min. tensile (ASTM) &nbsp;·&nbsp; A<sub>s</sub> = tensile stress area, d in mm</div>
+<div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements">References &amp; basis</h2><ul><li>Bolted-joint design &amp; tightening method — <span class='src'>VDI 2230, Systematic Calculation of Highly Stressed Bolted Joints (friction classes / tightening scatter).</span></li><li>Property classes &amp; proof/yield values — <span class='src'>ISO 898-1, Mechanical properties of fasteners — bolts, screws and studs.</span></li><li>Metric coarse thread &amp; stress areas — <span class='src'>ISO 68-1 / ISO 724 (thread profile); Machinery's Handbook fastener tables.</span></li><li>Structural bolting practice — <span class='src'>ASTM F3125 (A325/A490 assemblies) &amp; RCSC Specification for Structural Joints.</span></li><li data-en="Imperial grade basis — SAE Grade 5 proof-load stress 85 ksi and Grade 8 proof-load stress 120 ksi (sizes up to 1 in) per <span class='src'>SAE J429</span>; preload here is the chosen % of that proof-load stress. ASTM A325 minimum tensile strength 120 ksi and A490 150 ksi (up to 1 in) per <span class='src'>ASTM F3125</span>; preload here is the chosen % of that tensile strength (RCSC minimum pretension is about 70 % of tensile strength). Metric preload is the chosen % of yield R<sub>p0.2</sub> per ISO 898-1. Inch tensile stress area from the UNC relation A<sub>t</sub> = π/4 × (d − 0.9743/n)², n = threads per inch." data-fr="Base des grades impériaux — contrainte d'épreuve SAE Grade 5 : 85 ksi, Grade 8 : 120 ksi (jusqu'à 1 po) selon <span class='src'>SAE J429</span>; la précharge est le % choisi de cette contrainte d'épreuve. Résistance minimale à la traction ASTM A325 : 120 ksi, A490 : 150 ksi (jusqu'à 1 po) selon <span class='src'>ASTM F3125</span>; la précharge est le % choisi de cette résistance (la prétension minimale RCSC vaut environ 70 % de la traction). En métrique, la précharge est le % choisi de la limite R<sub>p0.2</sub> selon ISO 898-1. Section résistante impériale par la relation UNC A<sub>t</sub> = π/4 × (d − 0,9743/n)², n = filets par pouce.">Imperial grade basis — SAE Grade 5 proof-load stress 85 ksi and Grade 8 proof-load stress 120 ksi (sizes up to 1 in) per <span class='src'>SAE J429</span>; preload here is the chosen % of that proof-load stress. ASTM A325 minimum tensile strength 120 ksi and A490 150 ksi (up to 1 in) per <span class='src'>ASTM F3125</span>; preload here is the chosen % of that tensile strength (RCSC minimum pretension is about 70 % of tensile strength). Metric preload is the chosen % of yield R<sub>p0.2</sub> per ISO 898-1. Inch tensile stress area from the UNC relation A<sub>t</sub> = π/4 × (d − 0.9743/n)², n = threads per inch.</li></ul></div><p class="note" data-en="More mechanical tools:" data-fr="Autres outils mécaniques :">More mechanical tools:</p><div class="related"><a href="motor-circuit-calculator.html">⚡ Motor Circuit</a><a href="shaft-torque-power-calculator.html">Shaft Torque &amp; Power</a><a href="beam-deflection-calculator.html">Beam Deflection</a><a href="bearing-life-calculator.html">Bearing Life L10</a></div>
+<div class="refs"><h2>FAQ</h2><ul>
+<li data-en="<b>What is the tightening torque for an M12 class 10.9 bolt, dry vs oiled?</b> At 70 % of yield, an M12 class 10.9 bolt (stress area 84.3 mm², yield 900 MPa) develops about 53 kN preload. Tightening torque T = K·F·d is about 128 N·m dry (K = 0.20) and about 96 N·m oiled (K = 0.15)." data-fr="<b>Quel est le couple de serrage d'un boulon M12 classe 10.9, sec ou huilé ?</b> À 70 % de la limite, un M12 classe 10.9 (section résistante 84,3 mm², limite 900 MPa) développe environ 53 kN de précharge. Le couple T = K·F·d vaut environ 128 N·m à sec (K = 0,20) et environ 96 N·m huilé (K = 0,15)."><b>What is the tightening torque for an M12 class 10.9 bolt, dry vs oiled?</b> At 70 % of yield, an M12 class 10.9 bolt (stress area 84.3 mm², yield 900 MPa) develops about 53 kN preload. Tightening torque T = K·F·d is about 128 N·m dry (K = 0.20) and about 96 N·m oiled (K = 0.15).</li>
+<li data-en="<b>Why does friction matter so much in bolt tightening?</b> Only roughly 10 % of the applied torque stretches the bolt and creates preload; the rest is consumed by thread and under-head friction. Because friction varies with lubrication, coating and surface condition, torque-only control typically scatters preload by ±25 % or more, so the nut factor K must match the actual joint condition." data-fr="<b>Pourquoi la friction compte-t-elle autant au serrage ?</b> Environ 10 % seulement du couple appliqué allonge le boulon et crée la précharge; le reste est absorbé par la friction des filets et sous la tête. Comme la friction varie selon la lubrification, le revêtement et l'état des surfaces, le serrage au couple seul disperse typiquement la précharge de ±25 % ou plus : le facteur K doit donc correspondre à l'état réel du joint."><b>Why does friction matter so much in bolt tightening?</b> Only roughly 10 % of the applied torque stretches the bolt and creates preload; the rest is consumed by thread and under-head friction. Because friction varies with lubrication, coating and surface condition, torque-only control typically scatters preload by ±25 % or more, so the nut factor K must match the actual joint condition.</li>
+<li data-en="<b>Can bolts be reused or re-torqued?</b> Only if the governing specification and manufacturer allow it. Replace bolts that have yielded, are damaged, corroded or have unknown history. Structural rules restrict reuse (for example ASTM A490 and galvanized A325 assemblies are generally not reused). Re-torquing after embedment or relaxation should follow the project specification, not a generic value." data-fr="<b>Peut-on réutiliser ou resserrer les boulons ?</b> Seulement si la spécification applicable et le fabricant le permettent. Remplacez les boulons plastifiés, endommagés, corrodés ou d'historique inconnu. Les règles de charpente limitent la réutilisation (par exemple, les assemblages ASTM A490 et A325 galvanisés ne sont généralement pas réutilisés). Le resserrage après tassement ou relaxation doit suivre la spécification du projet, pas une valeur générique."><b>Can bolts be reused or re-torqued?</b> Only if the governing specification and manufacturer allow it. Replace bolts that have yielded, are damaged, corroded or have unknown history. Structural rules restrict reuse (for example ASTM A490 and galvanized A325 assemblies are generally not reused). Re-torquing after embedment or relaxation should follow the project specification, not a generic value.</li>
+</ul></div><p class="disclaimer" data-en="Estimation / preliminary-screening tool only — not a substitute for design by a licensed engineer using the current applicable standard and manufacturer data. Formulas are public-domain engineering relations; standard references are cited for traceability, no standard tables are reproduced. Verify all inputs and results before use." data-fr="Outil d'estimation / de présélection seulement — ne remplace pas la conception par un ingénieur selon la norme applicable en vigueur et les données du fabricant. Les formules sont des relations d'ingénierie du domaine public; les normes sont citées à titre de référence, aucun tableau de norme n'est reproduit. Vérifiez toutes les données et les résultats avant usage.">Estimation tool only — verify before use.</p>
 </div><script>
-function setLang(l){document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-fr').classList.toggle('active',l==='fr');document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset[l])e.innerHTML=e.dataset[l]});try{localStorage.setItem('ohmzone-lang',l)}catch(e){} if(window.calc)calc();}
+function setLang(l){window.LANG=l;document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-fr').classList.toggle('active',l==='fr');document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset[l])e.innerHTML=e.dataset[l]});try{localStorage.setItem('ohmzone-lang',l)}catch(e){} if(window.onLangChange)onLangChange(); if(window.calc)calc();}
 const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;
 const fmt=(x,d=1)=>isFinite(x)?x.toLocaleString('en-CA',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 
-const BOLTS=[['M6',6,20.1],['M8',8,36.6],['M10',10,58.0],['M12',12,84.3],['M14',14,115],['M16',16,157],['M18',18,192],['M20',20,245],['M22',22,303],['M24',24,353],['M27',27,459],['M30',30,561],['M36',36,817]];
-$('size').innerHTML=BOLTS.map((b,i)=>'<option value="'+i+'"'+(b[0]==='M20'?' selected':'')+'>'+b[0]+' (As = '+b[2]+' mm²)</option>').join('');
-function calc(){let b=BOLTS[+$('size').value],d=b[1],As=b[2],rp=+$('cls').value,pct=num('pct')/100;
-let K=num('kc')>0?num('kc'):parseFloat($('k').value);
-let F=pct*rp*As/1000, T=K*F*d;
-$('hero').innerHTML=fmt(T,0)+' <small>N·m &nbsp;·&nbsp; '+fmt(T*0.73756,0)+' lbf·ft</small>';
-$('rows').innerHTML=
-row('Preload F / Précharge',fmt(F,1)+' kN · '+fmt(F*224.809,0)+' lbf')+
-row('Nut factor K / Facteur K',K.toFixed(2))+
-row('Bolt stress at preload / Contrainte',fmt(pct*rp,0)+' MPa ('+fmt(pct*100,0)+' % yield)')+
-row('Proof load (100 % yield) / Charge limite',fmt(rp*As/1000,1)+' kN')+
-row('Torque range for target preload (K ±25 %) / Plage de couple',fmt(0.75*K*F*d,0)+' – '+fmt(1.25*K*F*d,0)+' N·m')+
-row('Preload if torque fixed, K scatter / Précharge à couple fixe',fmt(T/(1.25*K*d),0)+' – '+fmt(T/(0.75*K*d),0)+' kN')+
-row('Utilization range / Taux d\'utilisation',fmt(100*T/(1.25*K*d)/(rp*As/1000),0)+' – '+fmt(100*T/(0.75*K*d)/(rp*As/1000),0)+' % yield'+(T/(0.75*K*d)/(rp*As/1000)>0.9?' ⚠ >90 %':''));
-let u1=100*T/(1.25*K*d)/(rp*As/1000),u2=100*T/(0.75*K*d)/(rp*As/1000),um=Math.min(130,Math.max(u2,100));
-$('scatter').innerHTML='<div style="position:relative;height:26px;background:#0a1119;border:1px solid #2b3f5c;border-radius:6px;margin:10px 0 4px"><div style="position:absolute;left:'+(100*u1/um)+'%;width:'+(100*(u2-u1)/um)+'%;top:3px;bottom:3px;background:linear-gradient(90deg,#4fb8ae,#f2a93b,#e5534b);border-radius:4px"></div><div style="position:absolute;left:'+(100*100/um)+'%;top:0;bottom:0;width:2px;background:#e5534b"></div></div><div class="note">Preload utilization scatter at fixed torque (red line = 100 % yield) / Dispersion de précharge à couple fixe (ligne rouge = 100 % limite)</div>';}
+const KSI=6.89476; /* MPa per ksi */
+const METRIC=[['M6',6,20.1],['M8',8,36.6],['M10',10,58.0],['M12',12,84.3],['M14',14,115],['M16',16,157],['M18',18,192],['M20',20,245],['M22',22,303],['M24',24,353],['M27',27,459],['M30',30,561],['M36',36,817]];
+const IMPERIAL=[['1/4',0.25,20],['5/16',0.3125,18],['3/8',0.375,16],['1/2',0.5,13],['5/8',0.625,11],['3/4',0.75,10],['7/8',0.875,9],['1',1,8]]; /* code, d (in), UNC threads/in */
+const BASIS={yield:{en:'yield',fr:'limite'},proof:{en:'proof load',fr:"charge d'épreuve"},tensile:{en:'min. tensile',fr:'traction min.'}};
+const CLASSES={
+ metric:[
+  {code:'8.8',name:'8.8',mpa:640,basis:'yield',en:'8.8 (yield 640 MPa)',fr:'8.8 (limite 640 MPa)'},
+  {code:'10.9',name:'10.9',mpa:900,basis:'yield',en:'10.9 (yield 900 MPa)',fr:'10.9 (limite 900 MPa)'},
+  {code:'12.9',name:'12.9',mpa:1080,basis:'yield',en:'12.9 (yield 1080 MPa)',fr:'12.9 (limite 1080 MPa)'},
+  {code:'a307',name:'A307 / 4.6',mpa:450,basis:'yield',en:'A307 / 4.6 (yield ≈450 MPa)',fr:'A307 / 4.6 (limite ≈450 MPa)'}],
+ imperial:[
+  {code:'gr5',name:'SAE Grade 5',ksi:85,basis:'proof',en:'SAE Grade 5 (proof 85 ksi)',fr:'SAE Grade 5 (épreuve 85 ksi)'},
+  {code:'gr8',name:'SAE Grade 8',ksi:120,basis:'proof',en:'SAE Grade 8 (proof 120 ksi)',fr:'SAE Grade 8 (épreuve 120 ksi)'},
+  {code:'a325',name:'ASTM A325',ksi:120,basis:'tensile',en:'ASTM A325 (tensile 120 ksi)',fr:'ASTM A325 (traction 120 ksi)'},
+  {code:'a490',name:'ASTM A490',ksi:150,basis:'tensile',en:'ASTM A490 (tensile 150 ksi)',fr:'ASTM A490 (traction 150 ksi)'}]};
+function boltData(){let sys=$('system').value,code=$('size').value;
+ if(sys==='imperial'){let b=IMPERIAL.find(x=>x[0]===code)||IMPERIAL[3];
+  let At=Math.PI/4*Math.pow(b[1]-0.9743/b[2],2); /* UNC tensile stress area, in² */
+  return{label:b[0]+' in',d:b[1]*25.4,As:At*645.16,At:At,sys:sys};}
+ let b=METRIC.find(x=>x[0]===code)||METRIC[7];
+ return{label:b[0],d:b[1],As:b[2],At:null,sys:sys};}
+function classData(){let sys=$('system').value;
+ let c=CLASSES[sys].find(x=>x.code===$('cls').value)||CLASSES[sys][0];
+ return Object.assign({},c,{mpa:c.ksi?c.ksi*KSI:c.mpa});}
+function populate(keep){let sys=$('system').value,lang=window.LANG||'en';
+ let prevSize=$('size').value,prevCls=$('cls').value;
+ if(sys==='imperial'){$('size').innerHTML=IMPERIAL.map(b=>{let At=Math.PI/4*Math.pow(b[1]-0.9743/b[2],2);
+   return '<option value="'+b[0]+'">'+b[0]+(lang==='fr'?' po':' in')+'-'+b[2]+' UNC (At = '+At.toFixed(3)+' in²)</option>';}).join('');}
+ else{$('size').innerHTML=METRIC.map(b=>'<option value="'+b[0]+'">'+b[0]+' (As = '+b[2]+' mm²)</option>').join('');}
+ $('cls').innerHTML=CLASSES[sys].map(c=>'<option value="'+c.code+'">'+(lang==='fr'?c.fr:c.en)+'</option>').join('');
+ $('size').value=(keep&&[...$('size').options].some(o=>o.value===prevSize))?prevSize:(sys==='imperial'?'1/2':'M20');
+ $('cls').value=(keep&&[...$('cls').options].some(o=>o.value===prevCls))?prevCls:(sys==='imperial'?'gr8':'8.8');}
+function onSystem(){populate(false);calc();}
+function onLangChange(){if($('size').options.length)populate(true);}
+function preset(sys,size,cls,k){$('system').value=sys;populate(false);
+ $('size').value=size;$('cls').value=cls;$('k').value=k;$('pct').value=70;$('kc').value='';calc();}
+function calc(){let b=boltData(),c=classData(),d=b.d,As=b.As,basis=c.mpa,pct=num('pct')/100;
+ let K=num('kc')>0?num('kc'):parseFloat($('k').value);
+ let s=Math.min(0.6,Math.max(0,num('scatterPct')/100));
+ let F=pct*basis*As/1000,T=K*F*d; /* F kN, d mm -> T N·m */
+ if(!(F>0&&K>0&&d>0)){$('hero').textContent='—';$('rows').innerHTML='';$('scatter').innerHTML='';return;}
+ let bw=BASIS[c.basis],basisLoad=basis*As/1000;
+ let basisVal=c.ksi?(c.ksi+' ksi ('+fmt(basis,0)+' MPa)'):(fmt(basis,0)+' MPa');
+ $('hero').innerHTML=fmt(T,0)+' <small>N·m &nbsp;·&nbsp; '+fmt(T*0.73756,0)+' lbf·ft</small>';
+ $('rows').innerHTML=
+ row('Bolt / Boulon',b.label+' · d = '+fmt(d,1)+' mm · As = '+fmt(As,1)+' mm²'+(b.At?' ('+b.At.toFixed(3)+' in²)':''))+
+ row('Basis / Base',c.name+' — '+bw.en+' / '+bw.fr+' '+basisVal)+
+ row('Preload F / Précharge',fmt(F,1)+' kN · '+fmt(F*224.809,0)+' lbf')+
+ row('Nut factor K / Facteur K',K.toFixed(2))+
+ row('Bolt stress at preload / Contrainte à la précharge',fmt(pct*basis,0)+' MPa ('+fmt(pct*basis/KSI,1)+' ksi, '+fmt(pct*100,0)+' % '+bw.en+' / '+bw.fr+')')+
+ row('Basis load (100 % '+bw.en+') / Charge de base (100 % '+bw.fr+')',fmt(basisLoad,1)+' kN · '+fmt(basisLoad*224.809,0)+' lbf')+
+ row('Torque range for target preload (K ±'+fmt(s*100,0)+' %) / Plage de couple',fmt((1-s)*K*F*d,0)+' – '+fmt((1+s)*K*F*d,0)+' N·m')+
+ row('Preload if torque fixed, K scatter / Précharge à couple fixe',fmt(T/((1+s)*K*d),0)+' – '+fmt(T/((1-s)*K*d),0)+' kN')+
+ row('Utilization range / Taux d\'utilisation',fmt(100*T/((1+s)*K*d)/basisLoad,0)+' – '+fmt(100*T/((1-s)*K*d)/basisLoad,0)+' % '+bw.en+' / '+bw.fr+(T/((1-s)*K*d)/basisLoad>0.9?' ⚠ >90 %':''));
+ let u1=100*T/((1+s)*K*d)/basisLoad,u2=100*T/((1-s)*K*d)/basisLoad,um=Math.min(130,Math.max(u2,100));
+ $('scatter').innerHTML='<div style="position:relative;height:26px;background:#0a1119;border:1px solid #2b3f5c;border-radius:6px;margin:10px 0 4px"><div style="position:absolute;left:'+(100*u1/um)+'%;width:'+(100*(u2-u1)/um)+'%;top:3px;bottom:3px;background:linear-gradient(90deg,#4fb8ae,#f2a93b,#e5534b);border-radius:4px"></div><div style="position:absolute;left:'+(100*100/um)+'%;top:0;bottom:0;width:2px;background:#e5534b"></div></div><div class="note">Preload utilization scatter at fixed torque (red line = 100 % '+bw.en+') / Dispersion de précharge à couple fixe (ligne rouge = 100 % '+bw.fr+')</div>';}
 function row(k,v){return '<div class="res-row"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>';}
-
-try{setLang(localStorage.getItem('ohmzone-lang')||'en')}catch(e){calc()}
+const SHARE_IDS=['system','size','cls','pct','k','kc','scatterPct'];
+function shareURL(){let p=new URLSearchParams();
+ SHARE_IDS.forEach(id=>{let v=$(id).value;if(v!==''&&v!=null)p.set(id,v);});
+ p.set('lang',window.LANG||'en');
+ return location.origin+location.pathname+'?'+p.toString();}
+function copyText(text,btn){let done=()=>{if(!btn)return;let orig=btn.dataset[window.LANG||'en']||btn.textContent;
+   btn.textContent=(window.LANG==='fr')?'Copié !':'Copied!';
+   setTimeout(()=>{btn.textContent=orig;},1600);};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));}
+ else fallbackCopy(text,done);}
+function fallbackCopy(text,done){let ta=document.createElement('textarea');ta.value=text;
+ ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+ try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta);done();}
+function shareLink(btn){let url=shareURL();
+ try{history.replaceState(null,'',url);}catch(e){}
+ copyText(url,btn);}
+function copyResult(btn){let title=document.querySelector('h1').textContent.trim();
+ let hero=$('hero').textContent.replace(/\s+/g,' ').trim();
+ let lines=[...document.querySelectorAll('#rows .res-row')].map(r=>
+   r.querySelector('.k').textContent.trim()+': '+r.querySelector('.v').textContent.trim());
+ copyText([title,hero].concat(lines,[shareURL()]).join('\n'),btn);}
+function restoreFromURL(){let p=new URLSearchParams(location.search);
+ if(p.get('system')==='metric'||p.get('system')==='imperial'){$('system').value=p.get('system');populate(false);}
+ ['size','cls','k'].forEach(id=>{let v=p.get(id);
+   if(v&&[...$(id).options].some(o=>o.value===v))$(id).value=v;});
+ ['pct','kc','scatterPct'].forEach(id=>{let v=p.get(id);
+   if(v!==null&&v!==''&&isFinite(parseFloat(v)))$(id).value=v;});
+ let l=p.get('lang');return (l==='en'||l==='fr')?l:null;}
+populate(false);
+let urlLang=restoreFromURL();
+try{setLang(urlLang||localStorage.getItem('ohmzone-lang')||'en')}catch(e){}
+calc();
 </script>
 <script>
 (function(){
@@ -150,7 +253,7 @@ try{setLang(localStorage.getItem('ohmzone-lang')||'en')}catch(e){calc()}
  document.body.appendChild(bar);
  var card=document.querySelector('.res-card');
  var warn=document.createElement('div');warn.className='warn';warn.id='physWarn';if(card)card.appendChild(warn);
- var optional=['I','kc','Fa','p2'];
+ var optional=['I','kc','Fa','p2','scatterPct'];
  function sync(){
   var hero=document.getElementById('hero'),rows=document.getElementById('rows');
   if(hero)document.getElementById('stickyVal').innerHTML=hero.innerHTML;

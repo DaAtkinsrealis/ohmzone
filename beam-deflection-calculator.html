@@ -80,6 +80,20 @@ input.invalid{border-color:#E5534B;outline:1px solid #E5534B}
 .sticky-result .lab{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}
 .sticky-result .val{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:19px;font-weight:700;color:var(--accent);text-align:right}
 .wrap{padding-bottom:110px}}
+
+.chips,.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip,.actbtn{background:#0f2036;border:1px solid #2f5678;color:#cfe0ef;border-radius:18px;padding:8px 14px;cursor:pointer;font:inherit;font-size:13.5px;max-width:100%;overflow-wrap:anywhere;text-align:left}
+.chip:hover,.actbtn:hover{border-color:#f2a93b}
+details.adv{grid-column:1/-1;border:1px solid #233248;border-radius:8px;padding:10px 12px;min-width:0}
+details.adv summary{cursor:pointer;color:#cfe0ef;font-size:14px;overflow-wrap:anywhere}
+details.adv .grid{margin-top:12px}
+.faq{background:#101826;border:1px solid #233248;border-radius:12px;padding:20px 22px;margin:18px 0;overflow-wrap:anywhere}
+.faq h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 10px}
+.faq h3{font-size:15px;margin:16px 0 4px;color:#cfe0ef}.faq p{color:#b9c9da;font-size:14px;margin:4px 0}
+select,input{min-width:0;max-width:100%}
+.grid>*{min-width:0}
+#sectionNote{overflow-wrap:anywhere}
+@media(max-width:520px){.chip,.actbtn{flex:1 1 100%}}
 </style></head><body>
 
 <nav class="topnav"><div class="topnav-in">
@@ -98,6 +112,11 @@ input.invalid{border-color:#E5534B;outline:1px solid #E5534B}
 <h1>Beam <span>Deflection</span></h1>
 <p class="sub" data-en="Deflection, maximum moment and bending stress for simply supported, cantilever and fixed–fixed beams under uniform or point loads, with material presets and span/deflection ratio." data-fr="Flèche, moment maximal et contrainte de flexion des poutres sur appuis simples, en console et encastrées, sous charges uniformes ou concentrées, avec matériaux prédéfinis et rapport portée/flèche.">Deflection, maximum moment and bending stress for simply supported, cantilever and fixed–fixed beams under uniform or point loads, with material presets and span/deflection ratio.</p>
 
+<div class="chips" aria-label="Presets">
+<button type="button" class="chip" onclick="applyChip('steel6')" data-en="6 m steel UDL" data-fr="Acier 6 m — charge uniforme">6 m steel UDL</button>
+<button type="button" class="chip" onclick="applyChip('timber3')" data-en="3 m timber point load" data-fr="Bois 3 m — charge concentrée">3 m timber point load</button>
+<button type="button" class="chip" onclick="applyChip('w200')" data-en="W200 joist 5 m" data-fr="Solive W200 5 m">W200 joist 5 m</button>
+</div>
 <div class="cols"><div class="panel"><h2 data-en="Inputs" data-fr="Données">Inputs</h2><div class="grid">
 <div><label data-en="Load case" data-fr="Cas de charge">Load case</label><select id="case" onchange="calc()">
 <option value="ss-udl" data-en="Simply supported — uniform load" data-fr="Appuis simples — charge uniforme">Simply supported — uniform load</option>
@@ -108,21 +127,44 @@ input.invalid{border-color:#E5534B;outline:1px solid #E5534B}
 <option value="ff-udl" data-en="Fixed–fixed — uniform load" data-fr="Encastrement — charge uniforme">Fixed–fixed — uniform load</option></select></div>
 <div><label data-en="Span L (m)" data-fr="Portée L (m)">Span L (m)</label><input id="L" type="number" value="6" step="any" oninput="calc()"></div>
 <div><label id="wlabel" data-en="Load w (kN/m) or P (kN)" data-fr="Charge w (kN/m) ou P (kN)">Load w (kN/m) or P (kN)</label><input id="w" type="number" value="10" step="any" oninput="calc()"></div>
-<div><label data-en="Point load P (kN, combined case)" data-fr="Charge concentrée P (kN, cas combiné)">Point load P (kN, combined)</label><input id="p2" type="number" value="20" step="any" oninput="calc()"></div>
 <div><label data-en="Material (E)" data-fr="Matériau (E)">Material (E)</label><select id="mat" onchange="calc()">
 <option value="200">Steel — 200 GPa</option><option value="69">Aluminium — 69 GPa</option>
 <option value="110">Copper — 110 GPa</option><option value="12">Wood (along grain) — 12 GPa</option>
 <option value="30">Concrete — 30 GPa</option></select></div>
-<div><label data-en="Section width b (mm)" data-fr="Largeur b (mm)">Section width b (mm)</label><input id="b" type="number" value="100" step="any" oninput="calc()"></div>
+<div style="grid-column:1/-1"><label data-en="Section preset" data-fr="Profilé prédéfini">Section preset</label><select id="section" onchange="applySection()">
+<option value="rect" data-en="Rectangular — custom b × h (below)" data-fr="Rectangulaire — b × h personnalisé (ci-dessous)">Rectangular — custom b × h (below)</option>
+<option value="round50">Solid round bar Ø50 mm — I = 0.307×10⁶ mm⁴ (30.7 cm⁴), depth 50 mm</option>
+<option value="round100">Solid round bar Ø100 mm — I = 4.909×10⁶ mm⁴ (490.9 cm⁴), depth 100 mm</option>
+<option value="pipe889">Pipe/tube 88.9 × 5.5 mm — I = 1.258×10⁶ mm⁴ (125.8 cm⁴), depth 88.9 mm</option>
+<option value="pipe168">Pipe/tube 168.3 × 7.1 mm — I = 11.702×10⁶ mm⁴ (1,170 cm⁴), depth 168.3 mm</option>
+<option value="w150">W150x18 — I ≈ 9.2×10⁶ mm⁴ (920 cm⁴), depth ≈153 mm</option>
+<option value="w200">W200x22 — I ≈ 20×10⁶ mm⁴ (2,000 cm⁴), depth ≈206 mm</option>
+<option value="w250">W250x33 — I ≈ 49×10⁶ mm⁴ (4,900 cm⁴), depth ≈258 mm</option>
+<option value="w310">W310x39 — I ≈ 85×10⁶ mm⁴ (8,500 cm⁴), depth ≈310 mm</option>
+</select><p class="note" id="sectionNote" data-en="W-shapes: approx. catalogue I, verify with steel handbook (CISC/AISC). Round/pipe I computed from geometry (see formula note). Selecting a preset fills I and depth h — both remain editable." data-fr="Profilés W : inertie de catalogue approximative, à vérifier dans le manuel de l'acier (CISC/AISC). Inertie des barres rondes et tubes calculée par la géométrie. Le choix d'un profilé remplit I et la hauteur h — modifiables ensuite.">W-shapes: approx. catalogue I, verify with steel handbook (CISC/AISC).</p></div>
+<div><label data-en="Section width b (mm, rectangular)" data-fr="Largeur b (mm, rectangulaire)">Section width b (mm)</label><input id="b" type="number" value="100" step="any" oninput="calc()"></div>
 <div><label data-en="Section depth h (mm)" data-fr="Hauteur h (mm)">Section depth h (mm)</label><input id="h" type="number" value="300" step="any" oninput="calc()"></div>
-<div><label data-en="Or moment of inertia I (×10⁶ mm⁴, overrides b×h)" data-fr="Ou inertie I (×10⁶ mm⁴, remplace b×h)">Or I (×10⁶ mm⁴, overrides b×h)</label><input id="I" type="number" step="any" placeholder="—" oninput="calc()"></div>
+<details class="adv" id="adv"><summary data-en="Advanced: custom I / secondary point load" data-fr="Avancé : inertie I personnalisée / charge concentrée secondaire">Advanced: custom I / secondary point load</summary><div class="grid">
+<div><label data-en="Moment of inertia I (×10⁶ mm⁴, overrides b×h)" data-fr="Inertie I (×10⁶ mm⁴, remplace b×h)">I (×10⁶ mm⁴, overrides b×h)</label><input id="I" type="number" step="any" placeholder="—" oninput="calc()"></div>
+<div><label data-en="Point load P (kN, combined case)" data-fr="Charge concentrée P (kN, cas combiné)">Point load P (kN, combined)</label><input id="p2" type="number" value="20" step="any" oninput="calc()"></div>
+</div></details>
 </div>
 <p class="note" data-en="Worked example: simply supported, 6 m, w = 10 kN/m, steel 100×300 mm → δ ≈ 3.8 mm (L/1600), M = 45 kN·m, σ ≈ 30 MPa. Check your code's serviceability limit (commonly L/240 to L/360 for floors)." data-fr="Exemple : appuis simples, 6 m, w = 10 kN/m, acier 100×300 mm → δ ≈ 3,8 mm (L/1600), M = 45 kN·m, σ ≈ 30 MPa. Vérifiez la limite de service de votre code (souvent L/240 à L/360 pour les planchers).">Worked example: 6 m, 10 kN/m, 100×300 steel → δ ≈ 3.8 mm.</p></div>
 <div class="res-card"><h2 data-en="Results" data-fr="Résultats">Results</h2>
-<div class="res-hero" id="hero">—</div><div id="rows"></div></div></div>
+<div class="res-hero" id="hero">—</div><div id="rows"></div>
+<div class="actions"><button type="button" class="actbtn" id="shareBtn" onclick="shareLink()" data-en="Copy share link" data-fr="Copier le lien de partage">Copy share link</button><button type="button" class="actbtn" id="copyBtn" onclick="copyResult()" data-en="Copy result" data-fr="Copier le résultat">Copy result</button></div>
+<p class="note" id="copyMsg" role="status" aria-live="polite"></p></div></div>
 <div class="panel" style="margin:18px 0"><h2 data-en="Shear · Moment · Deflection diagrams" data-fr="Diagrammes effort tranchant · moment · flèche">Shear · Moment · Deflection diagrams</h2><canvas id="diag" width="960" height="430" style="width:100%;height:auto;display:block"></canvas><p class="note" data-en="Elastic-theory diagrams (superposition for the combined case). Deflection shape exaggerated; values from formulas above. This is not a CSA S16 / AISC code design check." data-fr="Diagrammes en théorie élastique (superposition pour le cas combiné). Forme de flèche exagérée; valeurs selon les formules ci-dessus. Ceci n'est pas une vérification de conception CSA S16 / AISC.">Elastic diagrams; not a code design check.</p></div>
-<div class="formula">δ<sub>SS,UDL</sub> = 5wL⁴/384EI &nbsp;·&nbsp; δ<sub>SS,pt</sub> = PL³/48EI &nbsp;·&nbsp; δ<sub>cant,pt</sub> = PL³/3EI &nbsp;·&nbsp; δ<sub>cant,UDL</sub> = wL⁴/8EI &nbsp;·&nbsp; δ<sub>FF,UDL</sub> = wL⁴/384EI &nbsp;·&nbsp; σ = M·c/I</div>
-<div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements">References &amp; basis</h2><ul><li>Beam deflection &amp; moment formulas — <span class='src'>Roark's Formulas for Stress and Strain (McGraw Hill), Table 8.1; AISC Steel Construction Manual, beam diagrams.</span></li><li>Steel design &amp; serviceability context — <span class='src'>CSA S16, Design of Steel Structures (Canada); NBCC serviceability limits.</span></li><li>Material moduli — <span class='src'>Machinery's Handbook material tables (typical E values; confirm grade-specific data).</span></li></ul></div><p class="note" data-en="More mechanical tools:" data-fr="Autres outils mécaniques :">More mechanical tools:</p><div class="related"><a href="shaft-torque-power-calculator.html">Shaft Torque &amp; Power</a><a href="bolt-torque-calculator.html">Bolt Tightening Torque</a><a href="bearing-life-calculator.html">Bearing Life L10</a><a href="motor-circuit-calculator.html">⚡ Motor Circuit (electrical)</a></div>
+<div class="formula">δ<sub>SS,UDL</sub> = 5wL⁴/384EI &nbsp;·&nbsp; δ<sub>SS,pt</sub> = PL³/48EI &nbsp;·&nbsp; δ<sub>cant,pt</sub> = PL³/3EI &nbsp;·&nbsp; δ<sub>cant,UDL</sub> = wL⁴/8EI &nbsp;·&nbsp; δ<sub>FF,UDL</sub> = wL⁴/384EI &nbsp;·&nbsp; σ = M·c/I &nbsp;·&nbsp; I<sub>rect</sub>=bh³/12 &nbsp;·&nbsp; I<sub>round</sub>=πD⁴/64 &nbsp;·&nbsp; I<sub>pipe</sub>=π(D⁴−d⁴)/64, d=D−2t</div>
+<div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements">References &amp; basis</h2><ul><li>Beam deflection &amp; moment formulas — <span class='src'>Roark's Formulas for Stress and Strain (McGraw Hill), Table 8.1; AISC Steel Construction Manual, beam diagrams.</span></li><li>Steel design &amp; serviceability context — <span class='src'>CSA S16, Design of Steel Structures (Canada); NBCC serviceability limits.</span></li><li>Steel section properties (W-shape I, approx. catalogue values) — <span class='src'>CISC Steel Handbook (Canadian Institute of Steel Construction); AISC Steel Construction Manual. Verify exact section before design.</span></li><li>Material moduli — <span class='src'>Machinery's Handbook material tables (typical E values; confirm grade-specific data).</span></li></ul></div><p class="note" data-en="More mechanical tools:" data-fr="Autres outils mécaniques :">More mechanical tools:</p><div class="related"><a href="shaft-torque-power-calculator.html">Shaft Torque &amp; Power</a><a href="bolt-torque-calculator.html">Bolt Tightening Torque</a><a href="bearing-life-calculator.html">Bearing Life L10</a><a href="motor-circuit-calculator.html">⚡ Motor Circuit (electrical)</a></div>
+<section class="faq"><h2 data-en="Frequently asked questions" data-fr="Questions fréquentes">Frequently asked questions</h2>
+<h3 data-en="What deflection limit should I use — L/200 or L/360?" data-fr="Quelle limite de flèche utiliser — L/200 ou L/360 ?">What deflection limit should I use — L/200 or L/360?</h3>
+<p data-en="It depends on use and finishes: L/360 is a common floor live-load serviceability target where brittle finishes or vibration matter, while L/200 may suit roofs or industrial members with tolerant cladding. The governing code and project criteria decide — this tool only reports the L/δ ratio." data-fr="Cela dépend de l'usage et des finis : L/360 est une cible courante pour les planchers (charges vives) avec finis fragiles ou vibrations, tandis que L/200 peut convenir aux toitures ou éléments industriels. Le code applicable et les critères du projet décident — cet outil ne donne que le rapport L/δ.">It depends on use and finishes.</p>
+<h3 data-en="Point load or uniform load (UDL) — which deflects more?" data-fr="Charge concentrée ou uniforme — laquelle fléchit le plus ?">Point load or uniform load (UDL) — which deflects more?</h3>
+<p data-en="For the same total load on a simply supported beam, a centre point load deflects more: δ = PL³/48EI versus 5wL⁴/384EI with P = wL, i.e. about 1.6× the UDL deflection, and its peak moment PL/4 is twice wL²/8. Use the combined case to superpose both." data-fr="À charge totale égale sur appuis simples, une charge concentrée au centre fléchit davantage : δ = PL³/48EI contre 5wL⁴/384EI avec P = wL, soit environ 1,6× la flèche uniforme, et un moment maximal PL/4 double de wL²/8. Le cas combiné superpose les deux.">Centre point load deflects about 1.6× more for same total load.</p>
+<h3 data-en="Does this replace a CSA S16 steel design?" data-fr="Ceci remplace-t-il une conception acier CSA S16 ?">Does this replace a CSA S16 steel design?</h3>
+<p data-en="No. This is elastic beam theory only (δ, M, σ = Mc/I). CSA S16 design also checks factored resistance, lateral-torsional buckling, shear, web crippling, connections, fatigue and serviceability under specified load combinations — none of which are checked here." data-fr="Non. Il s'agit uniquement de la théorie élastique des poutres (δ, M, σ = Mc/I). Une conception CSA S16 vérifie aussi la résistance pondérée, le déversement, le cisaillement, le voilement de l'âme, les assemblages, la fatigue et l'aptitude au service sous combinaisons de charges — rien de tout cela n'est vérifié ici.">No — elastic theory only, not CSA S16 design.</p></section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What deflection limit should I use — L/200 or L/360?","acceptedAnswer":{"@type":"Answer","text":"It depends on use and finishes: L/360 is a common floor live-load serviceability target where brittle finishes or vibration matter, while L/200 may suit roofs or industrial members. The governing code and project criteria decide."}},{"@type":"Question","name":"Point load or uniform load (UDL) — which deflects more?","acceptedAnswer":{"@type":"Answer","text":"For the same total load on a simply supported beam, a centre point load deflects about 1.6 times the UDL deflection, and its peak moment is twice as large."}},{"@type":"Question","name":"Does this replace a CSA S16 steel design?","acceptedAnswer":{"@type":"Answer","text":"No. This is elastic beam theory only. CSA S16 design also checks factored resistance, lateral-torsional buckling, shear, connections, fatigue and serviceability — none checked here."}}]}</script>
 <p class="disclaimer" data-en="Estimation / preliminary-screening tool only — not a substitute for design by a licensed engineer using the current applicable standard and manufacturer data. Formulas are public-domain engineering relations; standard references are cited for traceability, no standard tables are reproduced. Verify all inputs and results before use." data-fr="Outil d'estimation / de présélection seulement — ne remplace pas la conception par un ingénieur selon la norme applicable en vigueur et les données du fabricant. Les formules sont des relations d'ingénierie du domaine public; les normes sont citées à titre de référence, aucun tableau de norme n'est reproduit. Vérifiez toutes les données et les résultats avant usage.">Estimation tool only — verify before use.</p>
 </div><script>
 function setLang(l){document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-fr').classList.toggle('active',l==='fr');document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset[l])e.innerHTML=e.dataset[l]});try{localStorage.setItem('ohmzone-lang',l)}catch(e){} if(window.calc)calc();}
@@ -140,7 +182,7 @@ if(c==='ff-udl'){delta=w*1000*Math.pow(L,4)/(384*E*I);M=w*L*L/12;}
 let P2=num('p2');
 if(c==='ss-combo'){delta=5*w*1000*Math.pow(L,4)/(384*E*I)+P2*1000*Math.pow(L,3)/(48*E*I);M=w*L*L/8+P2*L/4;}
 drawDiag(c,L,w,P2,E,I);
-let sigma=num('I')>0?NaN:M*1000*cdist/I/1e6, ratio=delta>0?L/delta:NaN;
+let sigma=(h>0&&I>0)?M*1000*cdist/I/1e6:NaN, ratio=delta>0?L/delta:NaN;
 $('hero').innerHTML='δ = '+fmt(delta*1000,2)+' <small>mm &nbsp;·&nbsp; '+fmt(delta*39.3701,3)+' in</small>';
 $('rows').innerHTML=
 row('Max moment M / Moment max.',fmt(M,2)+' kN·m')+
@@ -170,7 +212,47 @@ series.forEach(function(s,si){var top=18+si*138,h=104,left=86,right=W-30;
 }
 function row(k,v){return '<div class="res-row"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>';}
 
-try{setLang(localStorage.getItem('ohmzone-lang')||'en')}catch(e){calc()}
+
+const SECTIONS={rect:null,
+ round50:{I:0.3068,h:50},round100:{I:4.9087,h:100},
+ pipe889:{I:1.2584,h:88.9},pipe168:{I:11.7019,h:168.3},
+ w150:{I:9.2,h:153},w200:{I:20,h:206},w250:{I:49,h:258},w310:{I:85,h:310}};
+function applySection(){var v=$('section').value,sec=SECTIONS[v];
+ if(!sec){$('I').value='';}
+ else{$('I').value=sec.I;$('h').value=sec.h;$('adv').open=true;}
+ calc();}
+function setVals(o){Object.keys(o).forEach(function(k){if($(k))$(k).value=o[k]});}
+function applyChip(kind){
+ if(kind==='steel6'){setVals({case:'ss-udl',L:6,w:10,mat:200,section:'rect',b:100,h:300,I:'',p2:20});}
+ if(kind==='timber3'){setVals({case:'ss-pt',L:3,w:5,mat:12,section:'rect',b:90,h:190,I:'',p2:20});}
+ if(kind==='w200'){setVals({case:'ss-udl',L:5,w:8,mat:200,section:'w200',b:100});applySection();return;}
+ calc();}
+function curLang(){return document.documentElement.lang==='fr'?'fr':'en';}
+function flash(msgEn,msgFr){var m=$('copyMsg');if(m)m.textContent=curLang()==='fr'?msgFr:msgEn;}
+function copyText(t,okEn,okFr){
+ function done(){flash(okEn,okFr);}
+ function fail(){flash('Copy failed — copy manually.','Échec de la copie — copiez manuellement.');}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}
+ else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')?done():fail();}catch(e){fail();}ta.remove();}
+}
+function shareLink(){var ids=['case','L','w','p2','mat','b','h','I','section'],q=new URLSearchParams();
+ ids.forEach(function(id){var v=$(id).value;if(v!==''&&v!=null)q.set(id,v);});
+ q.set('lang',curLang());
+ var url=location.origin+location.pathname+'?'+q.toString();
+ history.replaceState(null,'',url);
+ copyText(url,'Share link copied.','Lien de partage copié.');}
+function copyResult(){var t='Beam deflection / Flèche de poutre\n'+$('hero').textContent.trim()+'\n'+
+ Array.from(document.querySelectorAll('#rows .res-row')).map(function(r){return r.textContent.trim().replace(/\s+/g,' ')}).join('\n');
+ copyText(t,'Result copied.','Résultat copié.');}
+function restoreParams(){var q=new URLSearchParams(location.search),any=false;
+ ['case','L','w','p2','mat','b','h','I','section'].forEach(function(id){
+  if(q.has(id)&&$(id)){$(id).value=q.get(id);any=true;}});
+ if(q.has('I')||q.get('case')==='ss-combo')$('adv').open=true;
+ return q.get('lang');}
+var _urlLang=restoreParams();
+
+try{setLang(_urlLang||localStorage.getItem('ohmzone-lang')||'en')}catch(e){calc()}
 </script>
 <script>
 (function(){
