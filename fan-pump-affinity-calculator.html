@@ -216,7 +216,7 @@ try{setLang(localStorage.getItem('ohmzone-lang')||'en')}catch(e){calc()}
   var bad=[];
   document.querySelectorAll('input[type=number]').forEach(function(i){
    var v=parseFloat(i.value),opt=optional.indexOf(i.id)>=0;
-   var inv=isNaN(v)||(!opt&&v<=0)||(opt&&v<0);
+   var inv=(i.value.trim()===''&&(i.id==='I'||i.id==='kc'))?false:(isNaN(v)||(!opt&&v<=0)||(opt&&v<0));
    i.classList.toggle('invalid',inv); if(inv)bad.push(i.id);
   });
   var msg='';
