@@ -100,20 +100,20 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <nav class="topnav"><div class="topnav-in">
 <a class="brand" href="index.html">Ohm<span>Zone</span></a>
 <div class="navlinks">
-<a href="index.html?cat=power">⚡ Power</a>
-<a href="index.html?cat=mechanical" class="active">⚙ Mechanical</a>
-<a href="index.html?cat=fire-alarm">🔥 Fire Alarm</a>
-<a href="index.html?cat=fire-protection">💧 Fire Protection</a>
+<a href="index.html?cat=power"><span data-en="⚡ Power" data-fr="⚡ Puissance">⚡ Power</span></a>
+<a href="index.html?cat=mechanical" class="active"><span data-en="⚙ Mechanical" data-fr="⚙ Mécanique">⚙ Mechanical</span></a>
+<a href="index.html?cat=fire-alarm"><span data-en="🔥 Fire Alarm" data-fr="🔥 Alarme incendie">🔥 Fire Alarm</span></a>
+<a href="index.html?cat=fire-protection"><span data-en="💧 Fire Protection" data-fr="💧 Protection incendie">💧 Fire Protection</span></a>
 </div>
 <div class="lang-switch"><button id="btn-en" class="active" onclick="setLang('en')">EN</button><button id="btn-fr" onclick="setLang('fr')">FR</button></div>
 </div></nav>
 
 <div class="wrap">
-<p class="crumb"><a href="index.html">OhmZone</a> / <a href="index.html?cat=mechanical">Mechanical</a> / Beam Deflection</p>
-<h1>Beam <span>Deflection</span></h1>
+<p class="crumb"><a href="index.html">OhmZone</a> / <a href="index.html?cat=mechanical" data-en="Mechanical" data-fr="Mécanique">Mechanical</a> / <span data-en="Beam Deflection" data-fr="Flèche de poutre">Beam Deflection</span></p>
+<h1 data-en="Beam <span>Deflection</span>" data-fr="Flèche <span>de poutre</span>">Beam <span>Deflection</span></h1>
 <p class="sub" data-en="Deflection, maximum moment and bending stress for simply supported, cantilever and fixed–fixed beams under uniform or point loads, with material presets and span/deflection ratio." data-fr="Flèche, moment maximal et contrainte de flexion des poutres sur appuis simples, en console et encastrées, sous charges uniformes ou concentrées, avec matériaux prédéfinis et rapport portée/flèche.">Deflection, maximum moment and bending stress for simply supported, cantilever and fixed–fixed beams under uniform or point loads, with material presets and span/deflection ratio.</p>
 
-<div class="chips" aria-label="Presets">
+<div class="chips" aria-label="Presets / Préréglages">
 <button type="button" class="chip" onclick="applyChip('steel6')" data-en="6 m steel UDL" data-fr="Acier 6 m — charge uniforme">6 m steel UDL</button>
 <button type="button" class="chip" onclick="applyChip('timber3')" data-en="3 m timber point load" data-fr="Bois 3 m — charge concentrée">3 m timber point load</button>
 <button type="button" class="chip" onclick="applyChip('w200')" data-en="W200 joist 5 m" data-fr="Solive W200 5 m">W200 joist 5 m</button>
@@ -129,19 +129,19 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <div><label data-en="Span L (m)" data-fr="Portée L (m)">Span L (m)</label><input id="L" type="number" value="6" step="any" oninput="calc()"></div>
 <div><label id="wlabel" data-en="Load w (kN/m) or P (kN)" data-fr="Charge w (kN/m) ou P (kN)">Load w (kN/m) or P (kN)</label><input id="w" type="number" value="10" step="any" oninput="calc()"></div>
 <div><label data-en="Material (E)" data-fr="Matériau (E)">Material (E)</label><select id="mat" onchange="calc()">
-<option value="200">Steel — 200 GPa</option><option value="69">Aluminium — 69 GPa</option>
-<option value="110">Copper — 110 GPa</option><option value="12">Wood (along grain) — 12 GPa</option>
-<option value="30">Concrete — 30 GPa</option></select></div>
+<option value="200" data-en="Steel — 200 GPa" data-fr="Acier — 200 GPa">Steel — 200 GPa</option><option value="69" data-en="Aluminium — 69 GPa" data-fr="Aluminium — 69 GPa">Aluminium — 69 GPa</option>
+<option value="110" data-en="Copper — 110 GPa" data-fr="Cuivre — 110 GPa">Copper — 110 GPa</option><option value="12" data-en="Wood (along grain) — 12 GPa" data-fr="Bois (dans le sens du fil) — 12 GPa">Wood (along grain) — 12 GPa</option>
+<option value="30" data-en="Concrete — 30 GPa" data-fr="Béton — 30 GPa">Concrete — 30 GPa</option></select></div>
 <div style="grid-column:1/-1"><label data-en="Section preset" data-fr="Profilé prédéfini">Section preset</label><select id="section" onchange="applySection()">
 <option value="rect" data-en="Rectangular — custom b × h (below)" data-fr="Rectangulaire — b × h personnalisé (ci-dessous)">Rectangular — custom b × h (below)</option>
-<option value="round50">Solid round bar Ø50 mm — I = 0.307×10⁶ mm⁴ (30.7 cm⁴), depth 50 mm</option>
-<option value="round100">Solid round bar Ø100 mm — I = 4.909×10⁶ mm⁴ (490.9 cm⁴), depth 100 mm</option>
-<option value="pipe889">Pipe/tube 88.9 × 5.5 mm — I = 1.258×10⁶ mm⁴ (125.8 cm⁴), depth 88.9 mm</option>
-<option value="pipe168">Pipe/tube 168.3 × 7.1 mm — I = 11.702×10⁶ mm⁴ (1,170 cm⁴), depth 168.3 mm</option>
-<option value="w150">W150x18 — I ≈ 9.2×10⁶ mm⁴ (920 cm⁴), depth ≈153 mm</option>
-<option value="w200">W200x22 — I ≈ 20×10⁶ mm⁴ (2,000 cm⁴), depth ≈206 mm</option>
-<option value="w250">W250x33 — I ≈ 49×10⁶ mm⁴ (4,900 cm⁴), depth ≈258 mm</option>
-<option value="w310">W310x39 — I ≈ 85×10⁶ mm⁴ (8,500 cm⁴), depth ≈310 mm</option>
+<option value="round50" data-en="Solid round bar Ø50 mm — I = 0.307×10⁶ mm⁴ (30.7 cm⁴), depth 50 mm" data-fr="Barre ronde pleine Ø50 mm — I = 0,307×10⁶ mm⁴ (30,7 cm⁴), hauteur 50 mm">Solid round bar Ø50 mm — I = 0.307×10⁶ mm⁴ (30.7 cm⁴), depth 50 mm</option>
+<option value="round100" data-en="Solid round bar Ø100 mm — I = 4.909×10⁶ mm⁴ (490.9 cm⁴), depth 100 mm" data-fr="Barre ronde pleine Ø100 mm — I = 4,909×10⁶ mm⁴ (490,9 cm⁴), hauteur 100 mm">Solid round bar Ø100 mm — I = 4.909×10⁶ mm⁴ (490.9 cm⁴), depth 100 mm</option>
+<option value="pipe889" data-en="Pipe/tube 88.9 × 5.5 mm — I = 1.258×10⁶ mm⁴ (125.8 cm⁴), depth 88.9 mm" data-fr="Tube 88,9 × 5,5 mm — I = 1,258×10⁶ mm⁴ (125,8 cm⁴), hauteur 88,9 mm">Pipe/tube 88.9 × 5.5 mm — I = 1.258×10⁶ mm⁴ (125.8 cm⁴), depth 88.9 mm</option>
+<option value="pipe168" data-en="Pipe/tube 168.3 × 7.1 mm — I = 11.702×10⁶ mm⁴ (1,170 cm⁴), depth 168.3 mm" data-fr="Tube 168,3 × 7,1 mm — I = 11,702×10⁶ mm⁴ (1 170 cm⁴), hauteur 168,3 mm">Pipe/tube 168.3 × 7.1 mm — I = 11.702×10⁶ mm⁴ (1,170 cm⁴), depth 168.3 mm</option>
+<option value="w150" data-en="W150x18 — I ≈ 9.2×10⁶ mm⁴ (920 cm⁴), depth ≈153 mm" data-fr="W150x18 — I ≈ 9,2×10⁶ mm⁴ (920 cm⁴), hauteur ≈153 mm">W150x18 — I ≈ 9.2×10⁶ mm⁴ (920 cm⁴), depth ≈153 mm</option>
+<option value="w200" data-en="W200x22 — I ≈ 20×10⁶ mm⁴ (2,000 cm⁴), depth ≈206 mm" data-fr="W200x22 — I ≈ 20×10⁶ mm⁴ (2 000 cm⁴), hauteur ≈206 mm">W200x22 — I ≈ 20×10⁶ mm⁴ (2,000 cm⁴), depth ≈206 mm</option>
+<option value="w250" data-en="W250x33 — I ≈ 49×10⁶ mm⁴ (4,900 cm⁴), depth ≈258 mm" data-fr="W250x33 — I ≈ 49×10⁶ mm⁴ (4 900 cm⁴), hauteur ≈258 mm">W250x33 — I ≈ 49×10⁶ mm⁴ (4,900 cm⁴), depth ≈258 mm</option>
+<option value="w310" data-en="W310x39 — I ≈ 85×10⁶ mm⁴ (8,500 cm⁴), depth ≈310 mm" data-fr="W310x39 — I ≈ 85×10⁶ mm⁴ (8 500 cm⁴), hauteur ≈310 mm">W310x39 — I ≈ 85×10⁶ mm⁴ (8,500 cm⁴), depth ≈310 mm</option>
 </select><p class="note" id="sectionNote" data-en="W-shapes: approx. catalogue I, verify with steel handbook (CISC/AISC). Round/pipe I computed from geometry (see formula note). Selecting a preset fills I and depth h — both remain editable." data-fr="Profilés W : inertie de catalogue approximative, à vérifier dans le manuel de l'acier (CISC/AISC). Inertie des barres rondes et tubes calculée par la géométrie. Le choix d'un profilé remplit I et la hauteur h — modifiables ensuite.">W-shapes: approx. catalogue I, verify with steel handbook (CISC/AISC).</p></div>
 <div><label data-en="Section width b (mm, rectangular)" data-fr="Largeur b (mm, rectangulaire)">Section width b (mm)</label><input id="b" type="number" value="100" step="any" oninput="calc()"></div>
 <div><label data-en="Section depth h (mm)" data-fr="Hauteur h (mm)">Section depth h (mm)</label><input id="h" type="number" value="300" step="any" oninput="calc()"></div>
@@ -157,7 +157,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <p class="note" id="copyMsg" role="status" aria-live="polite"></p></div></div>
 <div class="panel" style="margin:18px 0"><h2 data-en="Shear · Moment · Deflection diagrams" data-fr="Diagrammes effort tranchant · moment · flèche">Shear · Moment · Deflection diagrams</h2><canvas id="diag" width="960" height="430" style="width:100%;height:auto;display:block"></canvas><p class="note" data-en="Elastic-theory diagrams (superposition for the combined case). Deflection shape exaggerated; values from formulas above. This is not a CSA S16 / AISC code design check." data-fr="Diagrammes en théorie élastique (superposition pour le cas combiné). Forme de flèche exagérée; valeurs selon les formules ci-dessus. Ceci n'est pas une vérification de conception CSA S16 / AISC.">Elastic diagrams; not a code design check.</p></div>
 <div class="formula">δ<sub>SS,UDL</sub> = 5wL⁴/384EI &nbsp;·&nbsp; δ<sub>SS,pt</sub> = PL³/48EI &nbsp;·&nbsp; δ<sub>cant,pt</sub> = PL³/3EI &nbsp;·&nbsp; δ<sub>cant,UDL</sub> = wL⁴/8EI &nbsp;·&nbsp; δ<sub>FF,UDL</sub> = wL⁴/384EI &nbsp;·&nbsp; σ = M·c/I &nbsp;·&nbsp; I<sub>rect</sub>=bh³/12 &nbsp;·&nbsp; I<sub>round</sub>=πD⁴/64 &nbsp;·&nbsp; I<sub>pipe</sub>=π(D⁴−d⁴)/64, d=D−2t</div>
-<div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements">References &amp; basis</h2><ul><li>Beam deflection &amp; moment formulas — <span class='src'>Roark's Formulas for Stress and Strain (McGraw Hill), Table 8.1; AISC Steel Construction Manual, beam diagrams.</span></li><li>Steel design &amp; serviceability context — <span class='src'>CSA S16, Design of Steel Structures (Canada); NBCC serviceability limits.</span></li><li>Steel section properties (W-shape I, approx. catalogue values) — <span class='src'>CISC Steel Handbook (Canadian Institute of Steel Construction); AISC Steel Construction Manual. Verify exact section before design.</span></li><li>Material moduli — <span class='src'>Machinery's Handbook material tables (typical E values; confirm grade-specific data).</span></li></ul></div><p class="note" data-en="More mechanical tools:" data-fr="Autres outils mécaniques :">More mechanical tools:</p><div class="related"><a href="shaft-torque-power-calculator.html">Shaft Torque &amp; Power</a><a href="bolt-torque-calculator.html">Bolt Tightening Torque</a><a href="bearing-life-calculator.html">Bearing Life L10</a><a href="motor-circuit-calculator.html">⚡ Motor Circuit (electrical)</a></div>
+<div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements">References &amp; basis</h2><ul><li>Beam deflection &amp; moment formulas — <span class='src'>Roark's Formulas for Stress and Strain (McGraw Hill), Table 8.1; AISC Steel Construction Manual, beam diagrams.</span></li><li>Steel design &amp; serviceability context — <span class='src'>CSA S16, Design of Steel Structures (Canada); NBCC serviceability limits.</span></li><li>Steel section properties (W-shape I, approx. catalogue values) — <span class='src'>CISC Steel Handbook (Canadian Institute of Steel Construction); AISC Steel Construction Manual. Verify exact section before design.</span></li><li>Material moduli — <span class='src'>Machinery's Handbook material tables (typical E values; confirm grade-specific data).</span></li></ul></div><p class="note" data-en="More mechanical tools:" data-fr="Autres outils mécaniques :">More mechanical tools:</p><div class="related"><a href="shaft-torque-power-calculator.html" data-en="Shaft Torque &amp; Power" data-fr="Couple et puissance d'arbre">Shaft Torque &amp; Power</a><a href="bolt-torque-calculator.html" data-en="Bolt Tightening Torque" data-fr="Couple de serrage des boulons">Bolt Tightening Torque</a><a href="bearing-life-calculator.html" data-en="Bearing Life L10" data-fr="Durée de vie des roulements L10">Bearing Life L10</a><a href="motor-circuit-calculator.html" data-en="⚡ Motor Circuit (electrical)" data-fr="⚡ Circuit moteur (électrique)">⚡ Motor Circuit (electrical)</a></div>
 <section class="faq"><h2 data-en="Frequently asked questions" data-fr="Questions fréquentes">Frequently asked questions</h2>
 <h3 data-en="What deflection limit should I use — L/200 or L/360?" data-fr="Quelle limite de flèche utiliser — L/200 ou L/360 ?">What deflection limit should I use — L/200 or L/360?</h3>
 <p data-en="It depends on use and finishes: L/360 is a common floor live-load serviceability target where brittle finishes or vibration matter, while L/200 may suit roofs or industrial members with tolerant cladding. The governing code and project criteria decide — this tool only reports the L/δ ratio." data-fr="Cela dépend de l'usage et des finis : L/360 est une cible courante pour les planchers (charges vives) avec finis fragiles ou vibrations, tandis que L/200 peut convenir aux toitures ou éléments industriels. Le code applicable et les critères du projet décident — cet outil ne donne que le rapport L/δ.">It depends on use and finishes.</p>
@@ -245,7 +245,7 @@ function shareLink(){var ids=['case','L','w','p2','mat','b','h','I','section'],q
  copyText(url,'Share link copied.','Lien de partage copié.');}
 function copyResult(){var t='Beam deflection / Flèche de poutre\n'+$('hero').textContent.trim()+'\n'+
  Array.from(document.querySelectorAll('#rows .res-row')).map(function(r){return r.textContent.trim().replace(/\s+/g,' ')}).join('\n');
- copyText(t,'Result copied.','Résultat copié.');}
+ copyText(t,(document.documentElement.lang==='fr'?'Résultat copié.':'Result copied.'),'Résultat copié.');}
 function restoreParams(){var q=new URLSearchParams(location.search),any=false;
  ['case','L','w','p2','mat','b','h','I','section'].forEach(function(id){
   if(q.has(id)&&$(id)){$(id).value=q.get(id);any=true;}});

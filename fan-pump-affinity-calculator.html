@@ -110,21 +110,21 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <nav class="topnav"><div class="topnav-in">
 <a class="brand" href="index.html">Ohm<span>Zone</span></a>
 <div class="navlinks">
-<a href="index.html?cat=power">⚡ Power</a>
-<a href="index.html?cat=mechanical" class="active">⚙ Mechanical</a>
-<a href="index.html?cat=fire-alarm">🔥 Fire Alarm</a>
-<a href="index.html?cat=fire-protection">💧 Fire Protection</a>
+<a href="index.html?cat=power"><span data-en="⚡ Power" data-fr="⚡ Puissance">⚡ Power</span></a>
+<a href="index.html?cat=mechanical" class="active"><span data-en="⚙ Mechanical" data-fr="⚙ Mécanique">⚙ Mechanical</span></a>
+<a href="index.html?cat=fire-alarm"><span data-en="🔥 Fire Alarm" data-fr="🔥 Alarme incendie">🔥 Fire Alarm</span></a>
+<a href="index.html?cat=fire-protection"><span data-en="💧 Fire Protection" data-fr="💧 Protection incendie">💧 Fire Protection</span></a>
 </div>
 <div class="lang-switch"><button id="btn-en" class="active" onclick="setLang('en')">EN</button><button id="btn-fr" onclick="setLang('fr')">FR</button></div>
 </div></nav>
 
 <div class="wrap">
-<p class="crumb"><a href="index.html">OhmZone</a> / <a href="index.html?cat=mechanical">Mechanical</a> / Fan &amp; Pump Affinity</p>
-<h1>Fan &amp; Pump <span>Affinity Laws</span></h1>
+<p class="crumb"><a href="index.html">OhmZone</a> / <a href="index.html?cat=mechanical" data-en="Mechanical" data-fr="Mécanique">Mechanical</a> / <span data-en="Fan &amp; Pump Affinity" data-fr="Lois d'affinité ventilateur et pompe">Fan &amp; Pump Affinity</span></p>
+<h1 data-en="Fan &amp; Pump <span>Affinity Laws</span>" data-fr="Lois d'affinité <span>des ventilateurs et des pompes</span>">Fan &amp; Pump <span>Affinity Laws</span></h1>
 <p class="sub" data-en="Flow, head and shaft power of a fan or pump at a new speed — Q ∝ r, H ∝ r², P ∝ r³ — with a VFD energy and cost estimate." data-fr="Débit, hauteur manométrique et puissance à l'arbre d'un ventilateur ou d'une pompe à une nouvelle vitesse — Q ∝ r, H ∝ r², P ∝ r³ — avec une estimation d'énergie et de coût pour un variateur de vitesse.">Flow, head and shaft power of a fan or pump at a new speed — Q ∝ r, H ∝ r², P ∝ r³ — with a VFD energy and cost estimate.</p>
 
 <div class="cols"><div class="panel"><h2 data-en="Inputs" data-fr="Données">Inputs</h2>
-<div class="chips" role="group" aria-label="Speed presets">
+<div class="chips" role="group" aria-label="Speed presets / Préréglages de vitesse">
 <button type="button" class="chip" onclick="presetSpeed(0.9)"><b>90 %</b> <span data-en="speed" data-fr="de la vitesse">speed</span></button>
 <button type="button" class="chip" onclick="presetSpeed(0.8)"><b>80 %</b> <span data-en="speed" data-fr="de la vitesse">speed</span></button>
 <button type="button" class="chip" onclick="presetSpeed(0.5)"><b>50 %</b> <span data-en="speed" data-fr="de la vitesse">speed</span></button>
@@ -161,7 +161,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <li><span data-en="Fan laws and fan/system interaction — " data-fr="Lois des ventilateurs et interaction ventilateur/réseau — ">Fan laws and fan/system interaction — </span><span class='src'>AMCA Publication 201, Fans and Systems.</span></li>
 <li><span data-en="Variable-speed pumping energy assessment — " data-fr="Évaluation énergétique du pompage à vitesse variable — ">Variable-speed pumping energy assessment — </span><span class='src'>U.S. DOE, Improving Pumping System Performance: A Sourcebook for Industry.</span></li>
 </ul></div>
-<p class="note" data-en="Related tools:" data-fr="Outils connexes :">Related tools:</p><div class="related"><a href="shaft-torque-power-calculator.html">Shaft Torque &amp; Power</a><a href="motor-circuit-calculator.html">Motor Circuit</a><a href="bearing-life-calculator.html">Bearing Life L10</a></div>
+<p class="note" data-en="Related tools:" data-fr="Outils connexes :">Related tools:</p><div class="related"><a href="shaft-torque-power-calculator.html" data-en="Shaft Torque &amp; Power" data-fr="Couple et puissance d'arbre">Shaft Torque &amp; Power</a><a href="motor-circuit-calculator.html" data-en="Motor Circuit" data-fr="Circuit moteur">Motor Circuit</a><a href="bearing-life-calculator.html" data-en="Bearing Life L10" data-fr="Durée de vie des roulements L10">Bearing Life L10</a></div>
 <div class="faq"><h2 data-en="Frequently asked questions" data-fr="Questions fréquentes">Frequently asked questions</h2>
 <h3 data-en="What are the fan and pump affinity laws?" data-fr="Que sont les lois d'affinité des ventilateurs et des pompes ?">What are the fan and pump affinity laws?</h3>
 <p data-en="For the same machine at a different speed (or impeller trim), flow varies with the speed ratio r, head or pressure rise with r², and shaft power with r³: Q2 = Q1·r, H2 = H1·r², P2 = P1·r³. At 80 % speed, flow is 80 %, head 64 % and power about 51 % of the original." data-fr="Pour la même machine à une vitesse différente (ou avec une roue retaillée), le débit varie selon le rapport de vitesse r, la hauteur manométrique ou l'élévation de pression selon r², et la puissance à l'arbre selon r³ : Q2 = Q1·r, H2 = H1·r², P2 = P1·r³. À 80 % de la vitesse, le débit est de 80 %, la hauteur de 64 % et la puissance d'environ 51 % de l'original.">For the same machine at a different speed (or impeller trim), flow varies with the speed ratio r, head or pressure rise with r², and shaft power with r³: Q2 = Q1·r, H2 = H1·r², P2 = P1·r³. At 80 % speed, flow is 80 %, head 64 % and power about 51 % of the original.</p>
@@ -197,7 +197,7 @@ function curLang(){return document.documentElement.lang==='fr'?'fr':'en';}
 function feedback(en,fr){const m=$('shareMsg');if(m)m.textContent=curLang()==='fr'?fr:en;}
 async function copyText(t,en,fr){try{await navigator.clipboard.writeText(t);}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_){}ta.remove();}feedback(en,fr);}
 function shareLink(){const u=new URL(location.href);u.search='';IDS.forEach(id=>u.searchParams.set(id,$(id).value));u.searchParams.set('lang',curLang());history.replaceState(null,'',u);copyText(u.toString(),'Link copied — it restores these inputs.','Lien copié — il restaure ces données.');}
-function copyResult(){const lines=[curLang()==='fr'?'Lois d\'affinité ventilateur et pompe — OhmZone':'Fan & Pump Affinity Laws — OhmZone',$('hero').textContent.trim()];document.querySelectorAll('#rows .res-row').forEach(r=>lines.push(r.querySelector('.k').textContent.trim()+': '+r.querySelector('.v').textContent.trim()));lines.push(location.href.split('?')[0]);copyText(lines.join('\n'),'Result copied.','Résultat copié.');}
+function copyResult(){const lines=[curLang()==='fr'?'Lois d\'affinité ventilateur et pompe — OhmZone':'Fan & Pump Affinity Laws — OhmZone',$('hero').textContent.trim()];document.querySelectorAll('#rows .res-row').forEach(r=>lines.push(r.querySelector('.k').textContent.trim()+': '+r.querySelector('.v').textContent.trim()));lines.push(location.href.split('?')[0]);copyText(lines.join('\n'),(document.documentElement.lang==='fr'?'Résultat copié.':'Result copied.'),'Résultat copié.');}
 (function restore(){try{const q=new URLSearchParams(location.search);let adv=false;IDS.forEach(id=>{if(q.has(id)&&$(id)){$(id).value=q.get(id);if(['hpy','price','dRatio'].includes(id))adv=true;}});if(adv&&$('advBox'))$('advBox').open=true;if(q.get('lang')==='fr'||q.get('lang')==='en')localStorage.setItem('ohmzone-lang',q.get('lang'));}catch(e){}})();
 try{setLang(localStorage.getItem('ohmzone-lang')||'en')}catch(e){calc()}
 </script>
