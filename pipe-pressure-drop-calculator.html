@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pipe Pressure Drop Calculator — Darcy-Weisbach &amp; Hazen-Williams / Perte de charge en conduite — OhmZone</title><meta name="description" content="Pipe friction head loss by Darcy-Weisbach (Colebrook/Haaland) with fitting minor losses and a Hazen-Williams cross-check: velocity, Reynolds number, friction factor, head loss in m and kPa.">
+<link rel="canonical" href="https://www.ohmzone.space/pipe-pressure-drop-calculator.html">
+<meta property="og:title" content="Pipe Pressure Drop Calculator — OhmZone"><meta property="og:description" content="Darcy-Weisbach pipe friction head loss with minor losses and Hazen-Williams cross-check."><meta property="og:url" content="https://www.ohmzone.space/pipe-pressure-drop-calculator.html"><meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a1728">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script defer src="/_vercel/insights/script.js"></script><style>
+*{box-sizing:border-box}body{background:#0d1420;color:#e7edf3;font-family:'IBM Plex Sans',system-ui,sans-serif;margin:0;line-height:1.55}
+a{color:#3b9eff;text-decoration:none}a:hover{text-decoration:underline}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,17,25,.94);border-bottom:1px solid #233248;backdrop-filter:blur(6px)}
+.topnav-in{max-width:1040px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px;color:#e7edf3}.brand span{color:#3b9eff}
+.navlinks{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.navlinks a{color:#8fa8c2;font-size:13.5px;padding:6px 12px;border-radius:16px;border:1px solid transparent}
+.navlinks a:hover{color:#e7edf3;text-decoration:none;border-color:#233248}
+.navlinks a.active{background:#f2a93b;color:#1a1000;font-weight:700}
+.lang-switch{display:flex;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px}
+.lang-switch button{border:none;background:transparent;color:#8fa8c2;padding:4px 12px;border-radius:13px;cursor:pointer;font:inherit;font-size:13px}
+.lang-switch button.active{background:#f2a93b;color:#1a1000;font-weight:700}
+.wrap{max-width:1040px;margin:0 auto;padding:34px 22px 90px}
+.crumb{font-family:monospace;font-size:12px;color:#7f93a8;text-transform:uppercase;letter-spacing:.08em}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(27px,4.4vw,42px);margin:8px 0 6px;line-height:1.15}h1 span{color:#f2a93b}
+.sub{color:#9db2c6;max-width:760px;margin:0 0 8px}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin:22px 0}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.panel{background:#121c2b;border:1px solid #233248;border-radius:12px;padding:22px}
+.panel h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 16px;color:#cfe0ef}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}
+label{display:block;font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#7f93a8;margin-bottom:6px}
+input,select{width:100%;background:#0a1119;border:1px solid #2b3f5c;color:#e7edf3;padding:10px;border-radius:7px;font:inherit}
+input:focus,select:focus{outline:2px solid #3b9eff;outline-offset:1px}
+.res-card{background:linear-gradient(160deg,#13263c,#101a29);border:1px solid #2f5678;border-radius:12px;padding:22px}
+.res-card h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 14px;color:#cfe0ef}
+.res-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #233248;font-size:14.5px}
+.res-row:last-child{border-bottom:none}
+.res-row .k{color:#8fa8c2}.res-row .v{font-family:monospace;color:#4fb8ae;font-weight:600;text-align:right}
+.res-hero{font-family:monospace;font-size:clamp(24px,3.6vw,34px);color:#f2a93b;font-weight:700;margin:2px 0 4px}
+.res-hero small{font-size:14px;color:#8fa8c2;font-weight:400}
+.formula{background:#0a1119;border:1px solid #233248;border-left:3px solid #f2a93b;border-radius:8px;padding:14px 18px;font-family:monospace;font-size:14px;color:#cfe0ef;margin:18px 0;overflow-x:auto}
+.refs{background:#101826;border:1px solid #233248;border-radius:12px;padding:20px 22px;margin:18px 0}
+.refs h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 10px}
+.refs li{margin:6px 0;color:#b9c9da;font-size:14px}.refs .src{color:#7f93a8}
+.related{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.related a{border:1px solid #2b3f5c;border-radius:18px;padding:7px 14px;font-size:13.5px;color:#cfe0ef;background:#121c2b}
+.related a:hover{border-color:#f2a93b;text-decoration:none}
+.disclaimer{font-family:monospace;font-size:11.5px;color:#7f93a8;border-left:2px solid #8a672a;padding:9px 13px;background:#0f1826;border-radius:0 8px 8px 0;margin-top:22px}
+.note{color:#8fa8c2;font-size:13.5px}
+
+/* Gemini P0 polish 2026-12-15 */
+:root{--canvas:#0D1015;--panel:#151A22;--input:#0B0E13;--text:#F3F5F7;--text2:#B8C0CC;--text3:#7E8896;--accent:#F2A93B;--line:#232B36}
+body{background:var(--canvas);color:var(--text)}
+.topnav{background:rgba(13,16,21,.94);border-bottom-color:var(--line)}
+.brand{color:var(--text)}.brand span{color:var(--accent)}
+.navlinks a{color:var(--text2)}.navlinks a:hover{color:var(--text);border-color:var(--line)}
+.navlinks a.active,.lang-switch button.active{background:var(--accent);color:#171106}
+.lang-switch{background:var(--input);border-color:var(--line)}.lang-switch button{color:var(--text2)}
+.wrap{max-width:1120px;padding-top:26px}
+.crumb{color:var(--text3)}h1{font-size:clamp(24px,3vw,28px);letter-spacing:-.01em}h1 span{color:var(--accent)}
+.sub,.note{color:var(--text2)}
+.cols{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+.panel,.refs{background:var(--panel);border-color:var(--line);border-radius:14px}
+.panel h2,.res-card h2,.refs h2{color:var(--text);font-size:15px;letter-spacing:.02em}
+label{color:var(--text3)}
+input,select{background:var(--input);border-color:#2A333F;color:var(--text);font-variant-numeric:tabular-nums;min-height:44px}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+input.invalid{border-color:#E5534B;outline:1px solid #E5534B}
+.res-card{background:linear-gradient(160deg,#181E28,#12161E);border-color:#2E3947;border-radius:14px;position:sticky;top:70px}
+.res-hero{font-size:clamp(28px,3.4vw,36px);color:var(--accent);font-variant-numeric:tabular-nums;font-family:ui-monospace,'IBM Plex Mono',monospace}
+.res-hero small{color:var(--text2)}
+.res-row{border-bottom-color:var(--line)}.res-row .k{color:var(--text2)}
+.res-row .v{color:var(--text);font-variant-numeric:tabular-nums;font-family:ui-monospace,monospace}
+.formula{background:var(--input);border-color:var(--line);border-left-color:var(--accent);color:var(--text2);font-variant-numeric:tabular-nums}
+.refs li{color:var(--text2)}.refs .src{color:var(--text3)}
+.related a{background:var(--panel);border-color:var(--line);color:var(--text2)}
+.disclaimer{background:#12161E;color:var(--text3);border-left-color:var(--accent)}
+.warn{display:none;margin-top:12px;padding:10px 12px;border-radius:8px;background:rgba(229,83,75,.12);border:1px solid rgba(229,83,75,.55);color:#FFB4AC;font-size:13.5px}
+.warn.show{display:block}
+.sticky-result{display:none}
+@media(max-width:820px){.cols{grid-template-columns:1fr}.res-card{position:static}
+.sticky-result{display:flex;justify-content:space-between;align-items:center;gap:12px;position:fixed;left:10px;right:10px;bottom:10px;z-index:20;background:rgba(21,26,34,.97);border:1px solid #2E3947;border-radius:12px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.sticky-result .lab{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}
+.sticky-result .val{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:19px;font-weight:700;color:var(--accent);text-align:right}
+.wrap{padding-bottom:110px}}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.chip{background:var(--input);border:1px solid #2A333F;color:var(--text2);border-radius:18px;padding:8px 12px;cursor:pointer;font:inherit;font-size:13px;min-height:40px;max-width:100%;overflow-wrap:anywhere;text-align:left}
+.chip:hover,.chip:focus{border-color:var(--accent);color:var(--text)}
+.chip b{color:var(--accent);font-weight:600}
+.preset-note,.temp-note{color:var(--text2);font-size:12.5px;margin:0 0 14px;overflow-wrap:anywhere}
+.temp-note{margin:8px 0 0;border-left:2px solid var(--accent);padding:6px 9px;background:rgba(242,169,59,.07);border-radius:0 6px 6px 0}
+.adv{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(0,0,0,.14);min-width:0}
+.adv summary{cursor:pointer;color:var(--text2);font-size:13.5px;font-weight:600;padding:4px 0;overflow-wrap:anywhere}
+.adv .grid{margin-top:12px}
+.panel,.res-card,.grid>div{min-width:0}
+input,select{min-width:0;max-width:100%}
+.res-row .k{min-width:0;overflow-wrap:anywhere}.res-row .v{overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.act-btn{background:var(--input);border:1px solid #2A333F;color:var(--text);border-radius:8px;padding:9px 13px;cursor:pointer;font:inherit;font-size:13.5px;min-height:42px;max-width:100%;overflow-wrap:anywhere}
+.act-btn:hover,.act-btn:focus{border-color:var(--accent)}
+.share-msg{color:var(--accent);font-size:13px;margin:8px 0 0;min-height:1.2em;overflow-wrap:anywhere}
+.faq{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0;min-width:0}
+.faq h2{font-family:'Space Grotesk',sans-serif;font-size:15px;margin:0 0 10px;color:var(--text)}
+.faq h3{font-size:14.5px;margin:14px 0 4px;color:var(--text);overflow-wrap:anywhere}
+.faq p{color:var(--text2);font-size:14px;margin:0;overflow-wrap:anywhere}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is pipe friction head loss calculated with Darcy-Weisbach?", "acceptedAnswer": {"@type": "Answer", "text": "Head loss hf = f · (L/D) · v²/(2g), where v is mean velocity, L pipe length, D inside diameter and f the Darcy friction factor from the Colebrook equation (Haaland approximation here), using Reynolds number and relative roughness. Minor losses from fittings add K · v²/(2g)."}}, {"@type": "Question", "name": "Darcy-Weisbach or Hazen-Williams — which should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Darcy-Weisbach is dimensionally consistent and works for any fluid and temperature when density and viscosity are known. Hazen-Williams is an empirical water-only formula (about 5-25 °C, turbulent flow) using a roughness coefficient C; it is common in municipal and fire-protection practice. This page shows both so they can be cross-checked."}}, {"@type": "Question", "name": "Why does head loss rise so fast with flow or smaller pipe?", "acceptedAnswer": {"@type": "Answer", "text": "Velocity rises with flow and with 1/D², and head loss varies with v² and 1/D, so at fixed flow it scales roughly with 1/D⁵. Halving the diameter multiplies friction loss by about 32. That is why one size up often saves far more pumping energy than expected."}}]}
+</script></head><body>
+
+<nav class="topnav"><div class="topnav-in">
+<a class="brand" href="index.html">Ohm<span>Zone</span></a>
+<div class="navlinks">
+<a href="index.html?cat=power">⚡ Power</a>
+<a href="index.html?cat=mechanical" class="active">⚙ Mechanical</a>
+<a href="index.html?cat=fire-alarm">🔥 Fire Alarm</a>
+<a href="index.html?cat=fire-protection">💧 Fire Protection</a>
+</div>
+<div class="lang-switch"><button id="btn-en" class="active" onclick="setLang('en')">EN</button><button id="btn-fr" onclick="setLang('fr')">FR</button></div>
+</div></nav>
+
+<div class="wrap">
+<p class="crumb"><a href="index.html">OhmZone</a> / <a href="index.html?cat=mechanical">Mechanical</a> / Pipe Pressure Drop</p>
+<h1>Pipe <span>Pressure Drop</span></h1>
+<p class="sub" data-en="Friction head loss in a straight pipe by Darcy–Weisbach (Colebrook / Haaland friction factor), with fitting (minor) losses and a Hazen–Williams cross-check for water." data-fr="Perte de charge par frottement dans une conduite droite selon Darcy–Weisbach (facteur de frottement de Colebrook / Haaland), avec les pertes singulières des raccords et une vérification Hazen–Williams pour l'eau.">Friction head loss by Darcy–Weisbach, with minor losses and a Hazen–Williams cross-check.</p>
+
+<div class="cols"><div class="panel"><h2 data-en="Inputs" data-fr="Données">Inputs</h2>
+<div class="chips" role="group" aria-label="Pipe material roughness presets">
+<button type="button" class="chip" onclick="presetEps(0.045)"><b>Steel</b> <span data-en="ε 0.045 mm" data-fr="acier, ε 0,045 mm">ε 0.045 mm</span></button>
+<button type="button" class="chip" onclick="presetEps(0.26)"><b>Cast iron</b> <span data-en="ε 0.26 mm" data-fr="fonte, ε 0,26 mm">ε 0.26 mm</span></button>
+<button type="button" class="chip" onclick="presetEps(0.0015)"><b>PVC / copper</b> <span data-en="ε 0.0015 mm" data-fr="PVC / cuivre, ε 0,0015 mm">ε 0.0015 mm</span></button>
+</div>
+<p class="preset-note" data-en="Chips set a typical absolute roughness ε for new pipe — actual roughness grows with corrosion, scaling and age; confirm for the real pipe condition." data-fr="Les boutons règlent une rugosité absolue typique ε pour une conduite neuve — la rugosité réelle augmente avec la corrosion, le tartre et l'âge; confirmez selon l'état réel de la conduite.">Typical new-pipe roughness — confirm actual condition.</p>
+<div class="grid">
+<div><label data-en="Flow Q (m³/h)" data-fr="Débit Q (m³/h)">Flow Q (m³/h)</label><input id="Q" type="number" value="50" step="any" oninput="calc()"></div>
+<div><label data-en="Inside diameter D (mm)" data-fr="Diamètre intérieur D (mm)">Inside diameter D (mm)</label><input id="D" type="number" value="100" step="any" oninput="calc()">
+<p class="temp-note" data-en="Use the true inside diameter, not the nominal size — head loss scales roughly with 1/D⁵, so a few mm matter." data-fr="Utilisez le vrai diamètre intérieur, pas la taille nominale — la perte de charge varie environ selon 1/D⁵, quelques mm comptent donc.">True ID, not nominal — loss ∝ 1/D⁵.</p></div>
+<div><label data-en="Pipe length L (m)" data-fr="Longueur de conduite L (m)">Pipe length L (m)</label><input id="L" type="number" value="100" step="any" oninput="calc()"></div>
+<div><label data-en="Roughness ε (mm)" data-fr="Rugosité ε (mm)">Roughness ε (mm)</label><input id="eps" type="number" value="0.045" step="any" oninput="calc()"></div>
+<div><label data-en="Fittings ΣK (minor losses)" data-fr="Raccords ΣK (pertes singulières)">Fittings ΣK</label><input id="K" type="number" value="5" step="any" oninput="calc()">
+<p class="temp-note" data-en="Sum of fitting loss coefficients (elbows, valves, entrance/exit). 0 = straight pipe only." data-fr="Somme des coefficients de perte des raccords (coudes, vannes, entrée/sortie). 0 = conduite droite seulement.">ΣK of elbows/valves/entrance; 0 = straight only.</p></div>
+<details class="adv" id="advBox"><summary data-en="Advanced — fluid properties, Hazen–Williams C" data-fr="Avancé — propriétés du fluide, C de Hazen–Williams">Advanced — fluid, Hazen–Williams C</summary><div class="grid">
+<div><label data-en="Density ρ (kg/m³)" data-fr="Masse volumique ρ (kg/m³)">Density ρ (kg/m³)</label><input id="rho" type="number" value="998" step="any" oninput="calc()"></div>
+<div><label data-en="Viscosity μ (mPa·s)" data-fr="Viscosité μ (mPa·s)">Viscosity μ (mPa·s)</label><input id="mu" type="number" value="1.002" step="any" oninput="calc()">
+<p class="temp-note" data-en="Defaults are water at 20 °C (998 kg/m³, 1.002 mPa·s). Cold water is more viscous — at 5 °C μ ≈ 1.52 mPa·s." data-fr="Les valeurs par défaut sont l'eau à 20 °C (998 kg/m³, 1,002 mPa·s). L'eau froide est plus visqueuse — à 5 °C, μ ≈ 1,52 mPa·s.">Water 20 °C defaults; 5 °C μ ≈ 1.52.</p></div>
+<div><label data-en="Hazen–Williams C" data-fr="C de Hazen–Williams">Hazen–Williams C</label><input id="C" type="number" value="130" step="any" oninput="calc()">
+<p class="temp-note" data-en="Water only, turbulent flow, roughly 5–25 °C. C ≈ 130 typical for steel, 150 for PVC, lower when aged/tuberculated." data-fr="Eau seulement, écoulement turbulent, environ 5 à 25 °C. C ≈ 130 typique pour l'acier, 150 pour le PVC, plus bas si vieilli ou tuberculé.">Water only; C≈130 steel, 150 PVC.</p></div>
+</div></details>
+</div>
+<p class="note" data-en="Worked example: water 20 °C, 50 m³/h in Ø100 mm steel (ε = 0.045 mm), L = 100 m, ΣK = 5 → v = 1.77 m/s, Re ≈ 176,000, f = 0.0186, friction 2.96 m + fittings 0.80 m = 3.76 m (≈ 36.8 kPa). Hazen–Williams (C = 130) gives 3.49 m friction only — same order, as expected." data-fr="Exemple : eau à 20 °C, 50 m³/h dans l'acier Ø100 mm (ε = 0,045 mm), L = 100 m, ΣK = 5 → v = 1,77 m/s, Re ≈ 176 000, f = 0,0186, frottement 2,96 m + raccords 0,80 m = 3,76 m (≈ 36,8 kPa). Hazen–Williams (C = 130) donne 3,49 m de frottement seulement — même ordre de grandeur, comme prévu.">Worked example: 50 m³/h, Ø100 steel, 100 m, ΣK=5 → 3.76 m total.</p></div>
+<div class="res-card"><h2 data-en="Results" data-fr="Résultats">Results</h2>
+<div class="res-hero" id="hero">—</div><div id="rows"></div>
+<div class="actions"><button type="button" class="act-btn" id="shareBtn" onclick="shareLink()" data-en="🔗 Share link" data-fr="🔗 Partager le lien">🔗 Share link</button><button type="button" class="act-btn" id="copyBtn" onclick="copyResult()" data-en="📋 Copy result" data-fr="📋 Copier le résultat">📋 Copy result</button></div>
+<p class="share-msg" id="shareMsg" aria-live="polite"></p></div></div>
+<div class="formula">h<sub>f</sub> = f·(L/D)·v²/(2g) &nbsp;·&nbsp; h<sub>minor</sub> = ΣK·v²/(2g) &nbsp;·&nbsp; Re = ρvD/μ &nbsp;·&nbsp; Δp = ρg·h</div>
+<div class="refs"><h2 data-en="Caveats — read this" data-fr="Limites — à lire">Caveats — read this</h2><ul>
+<li data-en="Steady, incompressible, fully developed flow in a circular pipe. Entrance effects, bends beyond their K, valves partly open, fouling and non-Newtonian fluids are not modelled." data-fr="Écoulement permanent, incompressible et pleinement développé dans une conduite circulaire. Les effets d'entrée, les coudes au-delà de leur K, les vannes partiellement ouvertes, l'encrassement et les fluides non newtoniens ne sont pas modélisés.">Steady incompressible fully-developed flow only.</li>
+<li data-en="The friction factor uses the Haaland explicit approximation of Colebrook (turbulent) and f = 64/Re (laminar, Re &lt; 2300). In the transition band (2300–4000) f is uncertain — treat the result as indicative." data-fr="Le facteur de frottement utilise l'approximation explicite de Haaland pour Colebrook (turbulent) et f = 64/Re (laminaire, Re &lt; 2300). Dans la zone de transition (2300–4000), f est incertain — résultat indicatif seulement.">Haaland/Colebrook turbulent; 64/Re laminar; transition uncertain.</li>
+<li data-en="Roughness and Hazen–Williams C are the dominant uncertainties in old pipe: corrosion and tuberculation can multiply the loss. When in doubt, run a sensitivity case with higher ε / lower C." data-fr="La rugosité et le C de Hazen–Williams sont les incertitudes dominantes dans les vieilles conduites : corrosion et tuberculisation peuvent multiplier la perte. En cas de doute, faites un cas de sensibilité avec un ε plus élevé / un C plus bas.">Old-pipe roughness/C dominate uncertainty — run sensitivity.</li>
+<li data-en="Static head (elevation difference) and equipment pressure drops are not included — add them to the friction total for the pump/fan duty point." data-fr="La hauteur statique (dénivelé) et les pertes de pression des équipements ne sont pas incluses — ajoutez-les au total de frottement pour le point de fonctionnement de la pompe ou du ventilateur.">Static head + equipment Δp not included.</li>
+</ul></div>
+<div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements">References &amp; basis</h2><ul>
+<li><span data-en="Darcy–Weisbach friction, Colebrook friction factor and minor-loss method — standard fluid-mechanics references, e.g. " data-fr="Frottement de Darcy–Weisbach, facteur de Colebrook et méthode des pertes singulières — références standard de mécanique des fluides, p. ex. ">Darcy–Weisbach / Colebrook / minor losses — </span><span class='src'>Crane Technical Paper No. 410; Moody chart basis.</span></li>
+<li><span data-en="Hazen–Williams empirical water formula and C-factor practice — " data-fr="Formule empirique Hazen–Williams pour l'eau et pratique du facteur C — ">Hazen–Williams C-factor practice — </span><span class='src'>NFPA 13 (sprinkler hydraulics, cited by number only); AWWA M11.</span></li>
+<li><span data-en="Water density/viscosity vs temperature — " data-fr="Masse volumique et viscosité de l'eau selon la température — ">Water properties — </span><span class='src'>standard steam/water property tables (IAPWS).</span></li>
+</ul></div>
+<p class="note" data-en="Related tools:" data-fr="Outils connexes :">Related tools:</p><div class="related"><a href="fan-pump-affinity-calculator.html">Fan &amp; Pump Affinity Laws</a><a href="sprinkler-hydraulic-calculator.html">Sprinkler Hydraulics</a><a href="shaft-torque-power-calculator.html">Shaft Torque &amp; Power</a></div>
+<div class="faq"><h2 data-en="Frequently asked questions" data-fr="Questions fréquentes">Frequently asked questions</h2>
+<h3 data-en="How is pipe friction head loss calculated with Darcy–Weisbach?" data-fr="Comment calcule-t-on la perte de charge par frottement avec Darcy–Weisbach ?">How is pipe friction head loss calculated with Darcy–Weisbach?</h3>
+<p data-en="Head loss hf = f · (L/D) · v²/(2g), where v is mean velocity, L pipe length, D inside diameter and f the Darcy friction factor from the Colebrook equation (Haaland approximation here), using Reynolds number and relative roughness. Minor losses from fittings add K · v²/(2g)." data-fr="La perte de charge hf = f · (L/D) · v²/(2g), où v est la vitesse moyenne, L la longueur, D le diamètre intérieur et f le facteur de frottement de Darcy tiré de l'équation de Colebrook (approximation de Haaland ici), à partir du nombre de Reynolds et de la rugosité relative. Les pertes singulières des raccords ajoutent K · v²/(2g).">hf = f·(L/D)·v²/(2g); fittings add K·v²/(2g).</p>
+<h3 data-en="Darcy–Weisbach or Hazen–Williams — which should I use?" data-fr="Darcy–Weisbach ou Hazen–Williams — lequel utiliser ?">Darcy–Weisbach or Hazen–Williams — which should I use?</h3>
+<p data-en="Darcy–Weisbach is dimensionally consistent and works for any fluid and temperature when density and viscosity are known. Hazen–Williams is an empirical water-only formula (about 5–25 °C, turbulent flow) using a roughness coefficient C; it is common in municipal and fire-protection practice. This page shows both so they can be cross-checked." data-fr="Darcy–Weisbach est dimensionnellement cohérent et fonctionne pour tout fluide et toute température si la masse volumique et la viscosité sont connues. Hazen–Williams est une formule empirique pour l'eau seulement (environ 5 à 25 °C, écoulement turbulent) avec un coefficient de rugosité C; elle est courante en pratique municipale et en protection incendie. Cette page montre les deux pour les recouper.">Darcy–Weisbach: any fluid. Hazen–Williams: water-only empirical.</p>
+<h3 data-en="Why does head loss rise so fast with flow or smaller pipe?" data-fr="Pourquoi la perte de charge augmente-t-elle si vite avec le débit ou un plus petit diamètre ?">Why does head loss rise so fast with flow or smaller pipe?</h3>
+<p data-en="Velocity rises with flow and with 1/D², and head loss varies with v² and 1/D, so at fixed flow it scales roughly with 1/D⁵. Halving the diameter multiplies friction loss by about 32. That is why one size up often saves far more pumping energy than expected." data-fr="La vitesse augmente avec le débit et selon 1/D², et la perte de charge varie selon v² et 1/D, donc à débit fixe elle suit environ 1/D⁵. Réduire le diamètre de moitié multiplie la perte par frottement par environ 32. C'est pourquoi une taille de plus économise souvent bien plus d'énergie de pompage que prévu.">Loss ∝ 1/D⁵ at fixed flow; halving D ≈ ×32.</p>
+</div>
+<p class="disclaimer" data-en="Estimation / preliminary-screening tool only — not a substitute for design by a licensed engineer using the current applicable standard and manufacturer data. Formulas are public-domain engineering relations; standard references are cited for traceability, no standard tables are reproduced. Verify all inputs and results before use." data-fr="Outil d'estimation / de présélection seulement — ne remplace pas la conception par un ingénieur selon la norme applicable en vigueur et les données du fabricant. Les formules sont des relations d'ingénierie du domaine public; les normes sont citées à titre de référence, aucun tableau de norme n'est reproduit. Vérifiez toutes les données et les résultats avant usage.">Estimation tool only — verify before use.</p>
+</div><script>
+function setLang(l){document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-fr').classList.toggle('active',l==='fr');document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset[l])e.innerHTML=e.dataset[l]});try{localStorage.setItem('ohmzone-lang',l)}catch(e){} if(window.calc)calc();}
+const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;
+const fmt=(x,d=1)=>isFinite(x)?x.toLocaleString('en-CA',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+function calc(){let Q=num('Q')/3600,D=num('D')/1000,L=num('L'),eps=num('eps')/1000,K=num('K'),rho=num('rho'),mu=num('mu')/1000,C=num('C'),g=9.80665;
+let A=Math.PI*D*D/4,v=D>0?Q/A:NaN,Re=mu>0?rho*v*D/mu:NaN;
+let f=Re<2300?(Re>0?64/Re:NaN):Math.pow(-1.8*Math.log10(Math.pow(eps/D/3.7,1.11)+6.9/Re),-2);
+let vh=v*v/(2*g),hf=f*(L/D)*vh,hm=K*vh,ht=hf+hm,dp=rho*g*ht/1000;
+let hw=(C>0&&D>0)?10.67*L*Math.pow(Q,1.852)/(Math.pow(C,1.852)*Math.pow(D,4.87)):NaN;
+let regime=Re<2300?'laminar / laminaire':(Re<4000?'transition':'turbulent');
+$('hero').innerHTML=fmt(ht,2)+' <small>m &nbsp;·&nbsp; '+fmt(dp,1)+' kPa</small>';
+$('rows').innerHTML=
+row('Velocity v / Vitesse v',fmt(v,2)+' m/s')+
+row('Reynolds Re ('+regime+')',fmt(Re,0))+
+row('Friction factor f / Facteur de frottement f',fmt(f,4))+
+row('Friction loss / Perte par frottement',fmt(hf,2)+' m ('+fmt(L>0?hf/L*100:NaN,2)+' m/100 m)')+
+row('Fittings loss ΣK / Pertes des raccords ΣK',fmt(hm,2)+' m')+
+row('Total head loss / Perte de charge totale',fmt(ht,2)+' m · '+fmt(dp,1)+' kPa')+
+row('Hazen–Williams friction (check) / Hazen–Williams (contrôle)',fmt(hw,2)+' m');}
+function row(k,v){return '<div class="res-row"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>';}
+const IDS=['Q','D','L','eps','K','rho','mu','C'];
+function presetEps(e){$('eps').value=e;calc();document.dispatchEvent(new Event('input',{bubbles:true}));}
+function curLang(){return document.documentElement.lang==='fr'?'fr':'en';}
+function feedback(en,fr){const m=$('shareMsg');if(m)m.textContent=curLang()==='fr'?fr:en;}
+async function copyText(t,en,fr){try{await navigator.clipboard.writeText(t);}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_){}ta.remove();}feedback(en,fr);}
+function shareLink(){const u=new URL(location.href);u.search='';IDS.forEach(id=>u.searchParams.set(id,$(id).value));u.searchParams.set('lang',curLang());history.replaceState(null,'',u);copyText(u.toString(),'Link copied — it restores these inputs.','Lien copié — il restaure ces données.');}
+function copyResult(){const lines=[curLang()==='fr'?'Perte de charge en conduite — OhmZone':'Pipe Pressure Drop — OhmZone',$('hero').textContent.trim()];document.querySelectorAll('#rows .res-row').forEach(r=>lines.push(r.querySelector('.k').textContent.trim()+': '+r.querySelector('.v').textContent.trim()));lines.push(location.href.split('?')[0]);copyText(lines.join('\n'),'Result copied.','Résultat copié.');}
+(function restore(){try{const q=new URLSearchParams(location.search);let adv=false;IDS.forEach(id=>{if(q.has(id)&&$(id)){$(id).value=q.get(id);if(['rho','mu','C'].includes(id))adv=true;}});if(adv&&$('advBox'))$('advBox').open=true;if(q.get('lang')==='fr'||q.get('lang')==='en')localStorage.setItem('ohmzone-lang',q.get('lang'));}catch(e){}})();
+try{setLang(localStorage.getItem('ohmzone-lang')||'en')}catch(e){calc()}
+</script>
+<script>
+(function(){
+ document.querySelectorAll('input[type=number]').forEach(function(i){i.setAttribute('inputmode','decimal')});
+ var bar=document.createElement('div');bar.className='sticky-result';
+ bar.innerHTML='<span class="lab">Result / Résultat</span><span class="val" id="stickyVal">—</span>';
+ document.body.appendChild(bar);
+ var card=document.querySelector('.res-card');
+ var warn=document.createElement('div');warn.className='warn';warn.id='physWarn';if(card)card.appendChild(warn);
+ var optional=['K'];
+ function sync(){
+  var hero=document.getElementById('hero');
+  if(hero)document.getElementById('stickyVal').innerHTML=hero.innerHTML;
+  var bad=[];
+  document.querySelectorAll('input[type=number]').forEach(function(i){
+   var v=parseFloat(i.value),opt=optional.indexOf(i.id)>=0;
+   var inv=isNaN(v)||(!opt&&v<=0)||(opt&&v<0);
+   i.classList.toggle('invalid',inv); if(inv)bad.push(i.id);
+  });
+  var msg='';
+  var Q=parseFloat(document.getElementById('Q').value)/3600,D=parseFloat(document.getElementById('D').value)/1000;
+  var v=(D>0)?Q/(Math.PI*D*D/4):NaN;
+  var rho=parseFloat(document.getElementById('rho').value),mu=parseFloat(document.getElementById('mu').value)/1000;
+  var Re=(mu>0)?rho*v*D/mu:NaN;
+  if(bad.length)msg='Check inputs: values must be positive (ΣK may be 0). / Vérifiez les données : valeurs positives requises (ΣK peut être 0).';
+  if(!msg&&isFinite(Re)&&Re>=2300&&Re<4000)msg='⚠ Transition flow (2300 ≤ Re < 4000) — friction factor uncertain, result indicative only. / Écoulement de transition (2300 ≤ Re < 4000) — facteur de frottement incertain, résultat indicatif.';
+  if(!msg&&isFinite(v)&&v>3)msg='⚠ Velocity above 3 m/s — check erosion, noise and water hammer. / Vitesse supérieure à 3 m/s — vérifiez l\'érosion, le bruit et le coup de bélier.';
+  warn.textContent=msg;warn.classList.toggle('show',!!msg);
+ }
+ document.addEventListener('input',function(){setTimeout(sync,0)});
+ document.addEventListener('change',function(){setTimeout(sync,0)});
+ setInterval(sync,800);sync();
+})();
+</script>
+</body></html>

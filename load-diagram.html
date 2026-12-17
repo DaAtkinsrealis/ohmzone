@@ -521,7 +521,7 @@ function render(){
           <div class="tag-row">
             <span class="tag" contenteditable="true">${t.tag}</span>
             <span class="desc" contenteditable="true">${t.desc}</span>
-            <input type="number" class="cap-val no-print" value="${t.cap}" style="width:70px;font-family:var(--mono);font-size:11px;background:#0a0e13;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:2px 4px;" title="${STR().capLbl}"> kVA
+            <input type="number" class="cap-val no-print" value="${t.cap}" style="width:70px;font-family:var(--mono);font-size:11px;background:#0a0e13;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:2px 4px;" title="${STR().capLbl}" aria-label="${STR().capLbl}"> kVA
             <button class="icon-btn danger no-print" data-act="remove-trf" data-bi="${bi}" data-ti="${ti}" style="margin-left:auto;">✕ ${STR().removeTrf}</button>
           </div>
           <div class="bar-wrap"><div class="bar" style="width:0%"></div></div>
