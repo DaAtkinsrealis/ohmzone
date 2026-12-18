@@ -537,13 +537,13 @@ function sizeCapacitorCable(reqAmp, mat, install, col){
 }
 
 const REF_LOADS = [
-  {en:"Induction motor, lightly loaded (<50%)", fr:"Moteur à induction, faiblement chargé (<50 %)", pf:"0.55 – 0.70"},
-  {en:"Induction motor, fully loaded", fr:"Moteur à induction, pleinement chargé", pf:"0.80 – 0.90"},
-  {en:"Welding equipment", fr:"Équipement de soudage", pf:"0.40 – 0.60"},
-  {en:"Fluorescent / discharge lighting (no correction)", fr:"Éclairage fluorescent / à décharge (sans correction)", pf:"0.50 – 0.60"},
-  {en:"Resistive heating", fr:"Chauffage résistif", pf:"≈ 1.00"},
-  {en:"Distribution transformer, no load", fr:"Transformateur de distribution, à vide", pf:"0.10 – 0.40"},
-  {en:"Plant average (uncorrected, mixed load)", fr:"Moyenne d'usine (non corrigée, charge mixte)", pf:"0.65 – 0.85"},
+  {en:"Induction motor, lightly loaded (<50%)", fr:"Moteur à induction, faiblement chargé (<50 %)", zh:"感应电动机，轻载（<50%）", es:"Motor de inducción, carga ligera (<50 %)", pf:"0.55 – 0.70"},
+  {en:"Induction motor, fully loaded", fr:"Moteur à induction, pleinement chargé", zh:"感应电动机，满载", es:"Motor de inducción, plena carga", pf:"0.80 – 0.90"},
+  {en:"Welding equipment", fr:"Équipement de soudage", zh:"焊接设备", es:"Equipo de soldadura", pf:"0.40 – 0.60"},
+  {en:"Fluorescent / discharge lighting (no correction)", fr:"Éclairage fluorescent / à décharge (sans correction)", zh:"荧光/放电照明（无补偿）", es:"Iluminación fluorescente / de descarga (sin corrección)", pf:"0.50 – 0.60"},
+  {en:"Resistive heating", fr:"Chauffage résistif", zh:"电阻加热", es:"Calefacción resistiva", pf:"≈ 1.00"},
+  {en:"Distribution transformer, no load", fr:"Transformateur de distribution, à vide", zh:"配电变压器，空载", es:"Transformador de distribución, sin carga", pf:"0.10 – 0.40"},
+  {en:"Plant average (uncorrected, mixed load)", fr:"Moyenne d'usine (non corrigée, charge mixte)", zh:"工厂平均（未补偿，混合负荷）", es:"Promedio de planta (sin corregir, carga mixta)", pf:"0.65 – 0.85"},
 ];
 
 const HP_KW = 0.7457; // 1 HP = 0.7457 kW  (HP = kW x 1.341, as in the MCC estimating rules)
@@ -913,7 +913,7 @@ function lstep(n,title,formula,note){
 
 function renderRefTable(){
   const tbody = $("refTableBody");
-  tbody.innerHTML = REF_LOADS.map(r=>`<tr><td>${currentLang==='fr'?r.fr:r.en}</td><td>${r.pf}</td></tr>`).join("");
+  tbody.innerHTML = REF_LOADS.map(r=>`<tr><td>${r[currentLang]||r.en}</td><td>${r.pf}</td></tr>`).join("");
 }
 
 /* ===== export ===== */
@@ -1231,7 +1231,7 @@ function setLang(lang){
   applyStaticI18n();
   // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
   if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
-  if (lang === 'fr') {
+  if (lang !== 'en') {
     var _h1 = document.querySelector('h1');
     if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
   } else {
@@ -1247,5 +1247,6 @@ function setLang(lang){
 })();
 </script>
 <div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;">© 2026 OhmZone. All rights reserved.</div>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
 </body>
 </html>

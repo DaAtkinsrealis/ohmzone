@@ -198,7 +198,7 @@
         <label class="field" id="lblQty">Qty (number of circuits)
           <input type="number" id="qtyInput" min="1" value="1" />
         </label>
-        <button class="btn-primary" id="addBtn">+ Add to tray</button>
+        <button class="btn-primary" id="addBtn" data-en="+ Add to tray" data-fr="+ Ajouter au chemin de câbles" data-zh="+ 添加到桥架" data-es="+ Añadir a la bandeja">+ Add to tray</button>
         <button class="btn-outline" id="importBtn" style="margin-top:6px;">⭱ Import circuits (Excel/CSV)</button>
         <input type="file" id="importFile" accept=".xlsx,.xls,.csv" style="display:none;" aria-label="Import file (.xlsx, .xls, .csv)" />
         <p class="hint" id="importHint">Columns: HP (or AWG + Material), Spacing%, Count, Qty. First row = headers.</p>
@@ -223,10 +223,10 @@
         <label class="field">Tâche / Task
           <input type="text" id="fieldTask" value="Cable Tray Fill Calculation" />
         </label>
-        <label class="field">Vérifié par / Checked by
+        <label class="field"><span class="oz-lbl" data-en="Checked by" data-fr="Vérifié par" data-zh="校核人" data-es="Revisado por">Checked by</span>
           <input type="text" id="fieldCheckedBy" placeholder="Name, P.Eng." />
         </label>
-        <label class="field">Préparé par / Prepared by
+        <label class="field"><span class="oz-lbl" data-en="Prepared by" data-fr="Préparé par" data-zh="编制人" data-es="Preparado por">Prepared by</span>
           <input type="text" id="fieldPreparedBy" placeholder="Name, P.Eng." />
         </label>
         <label class="field" id="lblDate">Date
@@ -328,7 +328,9 @@ const TRAY_WIDTHS_IN = [4,6,9,12,18,24,30,36,42,48];
 const TRAY_DEPTHS_IN = [2,3,4,5,6,8,9];
 const TRAY_TYPES_I18N = {
   en: [{id:"ladder",label:"Ladder"},{id:"perf",label:"Perforated"},{id:"solid",label:"Solid bottom"}],
-  fr: [{id:"ladder",label:"Échelle"},{id:"perf",label:"Perforé"},{id:"solid",label:"Fond plein"}]
+  fr: [{id:"ladder",label:"Échelle"},{id:"perf",label:"Perforé"},{id:"solid",label:"Fond plein"}],
+  zh:[{id:"ladder",label:"梯式"},{id:"perf",label:"有孔托盘"},{id:"solid",label:"实底"}],
+  es:[{id:"ladder",label:"Tipo escalera"},{id:"perf",label:"Perforada"},{id:"solid",label:"Fondo sólido"}]
 };
 function TRAY_TYPES(){ return TRAY_TYPES_I18N[currentLang]; }
 const CIRCUIT_COLORS = ["#3b9eff","#5B8DEF","#4FAE7A","#C15FBE","#E2584F","#54C1C7","#B98B4E","#8B96A8"];
@@ -1475,7 +1477,7 @@ function setLang(lang){
   applyStaticI18n();
   // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
   if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
-  if (lang === 'fr') {
+  if (lang !== 'en') {
     var _h1 = document.querySelector('h1');
     if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
   } else {
@@ -1505,5 +1507,6 @@ function setLang(lang){
   setLang(saved);
 })();
 </script>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
 </body>
 </html>

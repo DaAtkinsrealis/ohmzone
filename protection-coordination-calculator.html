@@ -407,7 +407,7 @@ footer.note b{color:var(--ink-dim);}
       <div class="stat-list">
         <div class="stat hot"><div class="k" id="lblStatFlaP">Primary FLA</div><div class="v" id="statFlaP">—</div></div>
         <div class="stat"><div class="k" id="lblStatFlaS">Secondary FLA</div><div class="v" id="statFlaS">—</div></div>
-        <div class="stat"><div class="k" id="lblStatIscS">Isc at secondary bus</div><div class="v" id="statIscS">—</div></div>
+        <div class="stat"><div class="k" id="lblStatIscS">Isc ${{fr:'au jeu de barres secondaire',zh:'于二次母线',es:'en la barra secundaria'}[currentLang]||'at secondary bus'}</div><div class="v" id="statIscS">—</div></div>
         <div class="stat"><div class="k" id="lblStatInrush">Inrush point</div><div class="v" id="statInrush">—</div></div>
       </div>
       <div id="verdictBox"></div>
@@ -489,14 +489,14 @@ function populateFuseClasses(){
   const L = UI[currentLang];
   const sel = $("fuseClass");
   const prev = sel.value;
-  sel.innerHTML = Object.keys(FUSE_CLASSES).map(k=>`<option value="${k}">${FUSE_CLASSES[k].label}</option>`).join("");
+  sel.innerHTML = Object.keys(FUSE_CLASSES).map(k=>`<option value="${k}">${FUSE_CLASSES[k][{fr:'labelFr',zh:'labelZh',es:'labelEs'}[currentLang]]||FUSE_CLASSES[k].label}</option>`).join("");
   if(prev) sel.value = prev;
   updateFuseClassHint();
 }
 function updateFuseClassHint(){
   const cls = FUSE_CLASSES[$("fuseClass").value];
   if(!cls) return;
-  $("fuseClassHint").innerHTML = `${cls.voltage}, ${cls.interrupt} interrupting — <em>${cls.anchorCite}</em>`;
+  $("fuseClassHint").innerHTML = `${cls.voltage}, ${cls.interrupt} interrupting — <em>${cls[{fr:'anchorCiteFr',zh:'anchorCiteZh',es:'anchorCiteEs'}[currentLang]]||cls.anchorCite}</em>`;
 }
 $("fuseClass").addEventListener("change", ()=>{ updateFuseClassHint(); recalc(); });
 $("ul489Inst").addEventListener("input", recalc);
@@ -642,12 +642,12 @@ function withstandCurve(FLA, mult, anchorT, iMin, iMax){
    manufacturer's fuse in a given class typically clears faster (is more protective)
    than the bare UL-minimum anchor used here. */
 const FUSE_CLASSES = {
-  rk5: { label:"Class RK5, dual-element time-delay (e.g. Bussmann Fusetron FRN-R/FRS-R)", voltage:"250/600 V", interrupt:"200 kA", anchor:{mult:5, t:10}, anchorCite:"UL 248-12 time-delay option: shall not open before 10 s at 500% rated current", shapeExp:2.0 },
-  rk1: { label:"Class RK1, time-delay (e.g. Bussmann Low-Peak LPN-RK/LPS-RK)", voltage:"250/600 V", interrupt:"300 kA", anchor:{mult:5, t:10}, anchorCite:"UL 248-12 time-delay option: shall not open before 10 s at 500% rated current", shapeExp:2.6 },
-  j: { label:"Class J, dual-element time-delay (e.g. Bussmann Low-Peak LPJ)", voltage:"600 V", interrupt:"200 kA", anchor:null, anchorCite:"UL 248-8 — specific numeric time-delay test point not independently confirmed here; representative curve shape only", shapeExp:2.2 },
-  cc: { label:"Class CC, time-delay option", voltage:"600 V", interrupt:"200 kA", anchor:{mult:2, t:12}, anchorCite:"UL 248 time-delay option (fuses >3 A): shall not open before 12 s at 200% rated current", shapeExp:1.8 },
-  t: { label:"Class T, fast-acting current-limiting", voltage:"300/600 V", interrupt:"200 kA", anchor:null, anchorCite:"UL 248-15 — fast-acting class, no standard time-delay test; representative curve shape only", shapeExp:2.4 },
-  l: { label:"Class L, time-delay (UL does not independently test time-delay marking)", voltage:"600 V", interrupt:"200 kA", anchor:null, anchorCite:"UL 248-10 — manufacturers may mark time-delay but UL does not investigate it for this class; representative curve shape only", shapeExp:1.6 }
+  rk5: { label:"Class RK5, dual-element time-delay (e.g. Bussmann Fusetron FRN-R/FRS-R)",labelFr:"Classe RK5, temporisé double élément (p. ex. Bussmann Fusetron FRN-R/FRS-R)",labelZh:"RK5 类，双元件延时（如 Bussmann Fusetron FRN-R/FRS-R）",labelEs:"Clase RK5, retardo de doble elemento (p. ej. Bussmann Fusetron FRN-R/FRS-R)", voltage:"250/600 V", interrupt:"200 kA", anchor:{mult:5, t:10}, anchorCite:"UL 248-12 time-delay option: shall not open before 10 s at 500% rated current",anchorCiteFr:"Option temporisée UL 248-12 : ne doit pas ouvrir avant 10 s à 500 % du courant nominal",anchorCiteZh:"UL 248-12 延时型：在 500% 额定电流下 10 s 内不得熔断",anchorCiteEs:"Opción de retardo UL 248-12: no debe abrir antes de 10 s al 500 % de la corriente nominal", shapeExp:2.0 },
+  rk1: { label:"Class RK1, time-delay (e.g. Bussmann Low-Peak LPN-RK/LPS-RK)",labelFr:"Classe RK1, temporisé (p. ex. Bussmann Low-Peak LPN-RK/LPS-RK)",labelZh:"RK1 类，延时（如 Bussmann Low-Peak LPN-RK/LPS-RK）",labelEs:"Clase RK1, retardo (p. ej. Bussmann Low-Peak LPN-RK/LPS-RK)", voltage:"250/600 V", interrupt:"300 kA", anchor:{mult:5, t:10}, anchorCite:"UL 248-12 time-delay option: shall not open before 10 s at 500% rated current",anchorCiteFr:"Option temporisée UL 248-12 : ne doit pas ouvrir avant 10 s à 500 % du courant nominal",anchorCiteZh:"UL 248-12 延时型：在 500% 额定电流下 10 s 内不得熔断",anchorCiteEs:"Opción de retardo UL 248-12: no debe abrir antes de 10 s al 500 % de la corriente nominal", shapeExp:2.6 },
+  j: { label:"Class J, dual-element time-delay (e.g. Bussmann Low-Peak LPJ)",labelFr:"Classe J, temporisé double élément (p. ex. Bussmann Low-Peak LPJ)",labelZh:"J 类，双元件延时（如 Bussmann Low-Peak LPJ）",labelEs:"Clase J, retardo de doble elemento (p. ej. Bussmann Low-Peak LPJ)", voltage:"600 V", interrupt:"200 kA", anchor:null, anchorCite:"UL 248-8 — specific numeric time-delay test point not independently confirmed here; representative curve shape only",anchorCiteFr:"UL 248-8 — point d'essai temporisé numérique non confirmé indépendamment ici; forme de courbe représentative seulement",anchorCiteZh:"UL 248-8 — 此处未独立确认具体延时试验点；仅为代表性曲线形状",anchorCiteEs:"UL 248-8: punto de prueba de retardo numérico no confirmado independientemente aquí; solo forma de curva representativa", shapeExp:2.2 },
+  cc: { label:"Class CC, time-delay option",labelFr:"Classe CC, option temporisée",labelZh:"CC 类，延时型",labelEs:"Clase CC, opción con retardo", voltage:"600 V", interrupt:"200 kA", anchor:{mult:2, t:12}, anchorCite:"UL 248 time-delay option (fuses >3 A): shall not open before 12 s at 200% rated current",anchorCiteFr:"Option temporisée UL 248 (fusibles >3 A) : ne doit pas ouvrir avant 12 s à 200 % du courant nominal",anchorCiteZh:"UL 248 延时型（熔断器 >3 A）：在 200% 额定电流下 12 s 内不得熔断",anchorCiteEs:"Opción de retardo UL 248 (fusibles >3 A): no debe abrir antes de 12 s al 200 % de la corriente nominal", shapeExp:1.8 },
+  t: { label:"Class T, fast-acting current-limiting",labelFr:"Classe T, rapide limiteur de courant",labelZh:"T 类，快速限流",labelEs:"Clase T, acción rápida limitadora de corriente", voltage:"300/600 V", interrupt:"200 kA", anchor:null, anchorCite:"UL 248-15 — fast-acting class, no standard time-delay test; representative curve shape only",anchorCiteFr:"UL 248-15 — classe rapide, aucun essai temporisé normalisé; forme de courbe représentative seulement",anchorCiteZh:"UL 248-15 — 快速类，无标准延时试验；仅为代表性曲线形状",anchorCiteEs:"UL 248-15: clase de acción rápida, sin prueba de retardo estándar; solo forma de curva representativa", shapeExp:2.4 },
+  l: { label:"Class L, time-delay (UL does not independently test time-delay marking)",labelFr:"Classe L, temporisé (UL ne vérifie pas indépendamment le marquage temporisé)",labelZh:"L 类，延时（UL 不独立测试延时标记）",labelEs:"Clase L, retardo (UL no prueba independientemente el marcado de retardo)", voltage:"600 V", interrupt:"200 kA", anchor:null, anchorCite:"UL 248-10 — manufacturers may mark time-delay but UL does not investigate it for this class; representative curve shape only",anchorCiteFr:"UL 248-10 — les fabricants peuvent marquer temporisé mais UL ne l'examine pas pour cette classe; forme de courbe représentative seulement",anchorCiteZh:"UL 248-10 — 制造商可标延时，但 UL 不审查该类；仅为代表性曲线形状",anchorCiteEs:"UL 248-10: los fabricantes pueden marcar retardo pero UL no lo investiga para esta clase; solo forma de curva representativa", shapeExp:1.6 }
 };
 
 /* Calibrated fuse melt/clear curve: shape follows the same knee-type formula as
@@ -983,8 +983,8 @@ function buildLedgerSteps(d){
 FLA(secondary) = kVA×1000 / (√3×Vs) = ${d.kva}×1000 / (1.732×${fmt(d.secV,0)}) = ${fmt(d.flaS,1)} A`});
 
   steps.push({num:2, title:L.ls2Title, clause:"ETAP/EasyPower convention", note:L.ls2Note, formula:
-`${L.maxShort}: ${iscStrKa(d.iscMaxKa)} @ POI → ${iscStrKa(d.iscSecMax)} at secondary bus
-${L.minShort}: ${iscStrKa(d.iscMinKa)} @ POI → ${iscStrKa(d.iscSecMin)} at secondary bus
+`${L.maxShort}: ${iscStrKa(d.iscMaxKa)} @ POI → ${iscStrKa(d.iscSecMax)} ${{fr:'au jeu de barres secondaire',zh:'于二次母线',es:'en la barra secundaria'}[currentLang]||'at secondary bus'}
+${L.minShort}: ${iscStrKa(d.iscMinKa)} @ POI → ${iscStrKa(d.iscSecMin)} ${{fr:'au jeu de barres secondaire',zh:'于二次母线',es:'en la barra secundaria'}[currentLang]||'at secondary bus'}
 X/R at POI = ${fmt(d.srcXR,1)}, transformer %Z = ${fmt(d.impedZ,2)}%`});
 
   const p1 = d.inrushPoints[0];
@@ -1007,9 +1007,9 @@ t(I) = K / I²`});
       const cls = FUSE_CLASSES[classKey];
       clause = cls.anchor ? "UL 248 (real anchor point)" : "UL 248 (shape only)";
       const anchorLine = cls.anchor
-        ? `Calibration point: ${cls.anchorCite}\nCurve solved to pass exactly through (${(cls.anchor.mult*rating).toFixed(0)} A, ${cls.anchor.t} s)`
-        : `${cls.anchorCite}`;
-      df = `${cls.label}: ${rating} A, ${cls.voltage}, ${cls.interrupt} interrupting\n${anchorLine}\nt_melt(I) = A / ((I/Ir)^${cls.shapeExp.toFixed(1)} − 1)  [${L.illustrativeShape}]\nt_clear ≈ 0.72 × t_melt`;
+        ? `Calibration point: ${cls[{fr:'anchorCiteFr',zh:'anchorCiteZh',es:'anchorCiteEs'}[currentLang]]||cls.anchorCite}\nCurve solved to pass exactly through (${(cls.anchor.mult*rating).toFixed(0)} A, ${cls.anchor.t} s)`
+        : `${cls[{fr:'anchorCiteFr',zh:'anchorCiteZh',es:'anchorCiteEs'}[currentLang]]||cls.anchorCite}`;
+      df = `${cls[{fr:'labelFr',zh:'labelZh',es:'labelEs'}[currentLang]]||cls.label}: ${rating} A, ${cls.voltage}, ${cls.interrupt} interrupting\n${anchorLine}\nt_melt(I) = A / ((I/Ir)^${cls.shapeExp.toFixed(1)} − 1)  [${L.illustrativeShape}]\nt_clear ≈ 0.72 × t_melt`;
     } else if(d.deviceType==="ul489"){
       const rating = parseFloat($("ul489Rating").value)||80;
       const instMult = parseFloat($("ul489Inst").value)||10;
@@ -1042,7 +1042,7 @@ function renderLedger(d){
 /* ===== report ===== */
 function buildReportPageHTML(d, includeLedger, includeLogo){
   const L = UI[currentLang];
-  const today = new Date().toLocaleDateString(currentLang==='fr'?'fr-CA':'en-CA');
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
   const cell = (k,v)=>`<td style="padding:2.5pt 6pt 2.5pt 0;color:#333;font-size:9.5pt;white-space:nowrap;">${k}</td><td style="padding:2.5pt 14pt 2.5pt 0;font-weight:600;font-size:9.5pt;border-bottom:0.5pt solid #ddd;">${v}</td>`;
   const gridRows = (pairs)=>{
     let html = "";
@@ -1126,7 +1126,7 @@ $("templateFile").addEventListener("change", (e)=>{
 });
 function templateTagValues(d){
   const L = UI[currentLang];
-  const today = new Date().toLocaleDateString(currentLang==='fr'?'fr-CA':'en-CA');
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
   return {
     tag: d.tag || L.untitledTag, date: today,
     kva: String(d.kva), priV: fmt(d.priV,0)+" V", secV: fmt(d.secV,0)+" V",
@@ -1263,7 +1263,7 @@ const UI = {
     lblCableMat:"Conductor material", lblCableCm:"Conductor size (kcmil)", lblT1:"Normal temp., T1 (°C)", lblT2:"Max short-circuit temp., T2 (°C)",
     hintStep6:"Same ICEA P-32-382 conductor-heating formula used in the MV Transformer Primary Cable Sizing tool — confirm T1/T2 against the actual insulation rating.",
     resultTitle:"Result — Coordination Screening",
-    lblStatFlaP:"Primary FLA", lblStatFlaS:"Secondary FLA", lblStatIscS:"Isc at secondary bus", lblStatInrush:"Inrush point",
+    lblStatFlaP:"Primary FLA", lblStatFlaS:"Secondary FLA", lblStatIscS:"Isc ${{fr:'au jeu de barres secondaire',zh:'于二次母线',es:'en la barra secundaria'}[currentLang]||'at secondary bus'}", lblStatInrush:"Inrush point",
     maxShort:"max", minShort:"min",
     inrushClearTitle:"Device curve appears clear of the inrush point.", inrushClearBody:"At the estimated screening level, the device does not appear to trip within roughly the inrush duration — verify against the real manufacturer curve before finalizing.",
     inrushRiskTitle:"Device curve may trip on inrush — review.", inrushRiskBody:"At the estimated screening level, the device curve is close to or faster than the transformer inrush point, which risks nuisance tripping on energization. Consider a higher rating, a different curve shape, or verify with the real manufacturer curve.",
@@ -1415,7 +1415,7 @@ function setLang(lang){
   applyStaticI18n();
   // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
   if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
-  if (lang === 'fr') {
+  if (lang !== 'en') {
     var _h1 = document.querySelector('h1');
     if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
   } else {
@@ -1430,5 +1430,6 @@ function setLang(lang){
 })();
 </script>
 <div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;">© 2026 OhmZone. All rights reserved.</div>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
 </body>
 </html>

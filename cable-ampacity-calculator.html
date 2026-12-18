@@ -657,34 +657,46 @@ const STEPS_I18N = {
     {label:"Conducteur et installation", sub:"Matériau · section · températures"},
     {label:"Facteurs de correction", sub:"Tableau 5A · Tableau 5C"},
     {label:"Résultats et rapport", sub:"Export PDF / Excel"}
-  ]
+  ],
+  zh:[{label:"参考",sub:"表 1–5 与规则"},{label:"导线与安装",sub:"材料 · 规格 · 额定温度"},{label:"修正系数",sub:"表 5A · 表 5C"},{label:"结果与报告",sub:"导出 PDF / Excel"}],
+  es:[{label:"Referencia",sub:"Tablas 1–5 y reglas"},{label:"Conductor e instalación",sub:"Material · calibre · temperaturas nominales"},{label:"Factores de corrección",sub:"Tabla 5A · Tabla 5C"},{label:"Resultados e informe",sub:"Exportar PDF / Excel"}]
 };
 function STEPS(){ return STEPS_I18N[currentLang]; }
 
 const MATERIALS_I18N = {
   en: [{k:"Cu",l:"Copper"},{k:"Al",l:"Aluminum"}],
-  fr: [{k:"Cu",l:"Cuivre"},{k:"Al",l:"Aluminium"}]
+  fr: [{k:"Cu",l:"Cuivre"},{k:"Al",l:"Aluminium"}],
+  zh:[{k:"Cu",l:"铜"},{k:"Al",l:"铝"}],
+  es:[{k:"Cu",l:"Cobre"},{k:"Al",l:"Aluminio"}]
 };
 function MATERIALS(){ return MATERIALS_I18N[currentLang]; }
 const INSTALLS_I18N = {
   en: [{k:"raceway",l:"Raceway / cable (Tables 2 & 4)"},{k:"freeair",l:"Single conductor, free air (Tables 1 & 3)"}],
-  fr: [{k:"raceway",l:"Canalisation / câble (tableaux 2 et 4)"},{k:"freeair",l:"Conducteur unique, à l'air libre (tableaux 1 et 3)"}]
+  fr: [{k:"raceway",l:"Canalisation / câble (tableaux 2 et 4)"},{k:"freeair",l:"Conducteur unique, à l'air libre (tableaux 1 et 3)"}],
+  zh:[{k:"raceway",l:"线槽 / 电缆（表 2 和 4）"},{k:"freeair",l:"单根导线，自由空气（表 1 和 3）"}],
+  es:[{k:"raceway",l:"Canalización / cable (tablas 2 y 4)"},{k:"freeair",l:"Conductor único, al aire libre (tablas 1 y 3)"}]
 };
 function INSTALLS(){ return INSTALLS_I18N[currentLang]; }
 const TEMPS = [{k:60,l:"60 °C"},{k:75,l:"75 °C"},{k:90,l:"90 °C"}];
 const YESNO_I18N = {
   en: [{k:true,l:"Yes — continuous"},{k:false,l:"No — non-continuous"}],
-  fr: [{k:true,l:"Oui — continue"},{k:false,l:"Non — non continue"}]
+  fr: [{k:true,l:"Oui — continue"},{k:false,l:"Non — non continue"}],
+  zh:[{k:true,l:"是 — 连续"},{k:false,l:"否 — 非连续"}],
+  es:[{k:true,l:"Sí — continua"},{k:false,l:"No — no continua"}]
 };
 function YESNO(){ return YESNO_I18N[currentLang]; }
 const SYSTEMS_I18N = {
   en: [{k:true,l:"3-phase 4-wire (with neutral)"},{k:false,l:"Other (1-phase / 3-phase 3-wire)"}],
-  fr: [{k:true,l:"Triphasé 4 fils (avec neutre)"},{k:false,l:"Autre (monophasé / triphasé 3 fils)"}]
+  fr: [{k:true,l:"Triphasé 4 fils (avec neutre)"},{k:false,l:"Autre (monophasé / triphasé 3 fils)"}],
+  zh:[{k:true,l:"三相四线（带中性线）"},{k:false,l:"其他（单相 / 三相三线）"}],
+  es:[{k:true,l:"Trifásico de 4 hilos (con neutro)"},{k:false,l:"Otro (monofásico / trifásico de 3 hilos)"}]
 };
 function SYSTEMS(){ return SYSTEMS_I18N[currentLang]; }
 const LOADTYPES_I18N = {
   en: [{k:false,l:"Linear loads"},{k:true,l:"Non-linear loads (harmonics)"}],
-  fr: [{k:false,l:"Charges linéaires"},{k:true,l:"Charges non linéaires (harmoniques)"}]
+  fr: [{k:false,l:"Charges linéaires"},{k:true,l:"Charges non linéaires (harmoniques)"}],
+  zh:[{k:false,l:"线性负荷"},{k:true,l:"非线性负荷（谐波）"}],
+  es:[{k:false,l:"Cargas lineales"},{k:true,l:"Cargas no lineales (armónicos)"}]
 };
 function LOADTYPES(){ return LOADTYPES_I18N[currentLang]; }
 
@@ -940,7 +952,7 @@ function buildReportHTML(){
   const r = state.result;
   const inp = state.inputs;
   const L = UI[currentLang];
-  const today = new Date().toLocaleDateString(currentLang==="fr" ? "fr-CA" : "en-CA");
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
   const warnItems = [];
   if(r.base===null) warnItems.push(L.warnFreeAirShort);
   if(r.base!==null && r.f5a===null) warnItems.push(L.warnNotPermittedShort);
@@ -1274,7 +1286,7 @@ function setLang(lang){
   applyStaticI18n();
   // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
   if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
-  if (lang === 'fr') {
+  if (lang !== 'en') {
     var _h1 = document.querySelector('h1');
     if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
   } else {
@@ -1297,5 +1309,6 @@ goStep(0);
   setLang(saved);
 })();
 </script>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
 </body>
 </html>

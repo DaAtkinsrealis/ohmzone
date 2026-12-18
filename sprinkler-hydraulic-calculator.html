@@ -459,11 +459,11 @@ const PIPE_ID_IN = {
   '2-1/2':2.469, '3':3.068, '4':4.026, '6':6.065, '8':7.981
 };
 const C_FACTORS = [
-  {v:100, label:'Unlined cast iron'},
-  {v:120, label:'Black steel'},
-  {v:120, label:'Galvanized steel'},
-  {v:140, label:'Cement-lined ductile iron'},
-  {v:150, label:'Copper / plastic / CPVC'}
+  {v:100, label:'Unlined cast iron',fr:'Fonte non revêtue',zh:'无内衬铸铁',es:'Hierro fundido sin revestimiento'},
+  {v:120, label:'Black steel',fr:'Acier noir',zh:'黑钢',es:'Acero negro'},
+  {v:120, label:'Galvanized steel',fr:'Acier galvanisé',zh:'镀锌钢',es:'Acero galvanizado'},
+  {v:140, label:'Cement-lined ductile iron',fr:'Fonte ductile revêtue de ciment',zh:'水泥内衬球墨铸铁',es:'Hierro dúctil con revestimiento de cemento'},
+  {v:150, label:'Copper / plastic / CPVC',fr:'Cuivre / plastique / CPVC',zh:'铜 / 塑料 / CPVC',es:'Cobre / plástico / CPVC'}
 ];
 const MIN_HEAD_PSI = 7;
 const VEL_CAUTION_FPS = 20;
@@ -571,7 +571,9 @@ const STEPS_I18N = {
     {label:"Base de conception", sub:"Risque · facteur K · espacement"},
     {label:"Canalisation et alimentation", sub:"Tronçons · élévation · alimentation"},
     {label:"Résultats et rapport", sub:"Export PDF / Excel"},
-  ]
+  ],
+  zh:[{label:"NFPA 13 参考",sub:"密度/面积 · 公式"},{label:"设计依据",sub:"危险等级 · K 系数 · 间距"},{label:"管道与供水",sub:"管段 · 高程 · 供水"},{label:"结果与报告",sub:"导出 PDF / Excel"}],
+  es:[{label:"Referencia NFPA 13",sub:"Densidad/área · fórmulas"},{label:"Base de diseño",sub:"Riesgo · factor K · espaciamiento"},{label:"Tubería y suministro",sub:"Tramos · elevación · suministro"},{label:"Resultados e informe",sub:"Exportar PDF / Excel"}]
 };
 function STEPS(){ return STEPS_I18N[currentLang]; }
 
@@ -828,7 +830,7 @@ function renderPipeRun(){
     return '<option value="'+nom+'">'+nom+' '+unitDiam()+' ('+fmt(dispDiamIn(id), currentUnit==='US'?3:1)+' '+unitDiam()+' ID)</option>';
   }).join('');
   const cOpts = C_FACTORS.map(function(c){
-    return '<option value="'+c.v+'">'+c.v+' — '+c.label+'</option>';
+    return '<option value="'+c.v+'">'+c.v+' — '+(c[currentLang]||c.label)+'</option>';
   }).join('');
   let rows = state.segments.map(function(s,i){
     return '<tr><td>'+(i+1)+'</td>' +
@@ -914,7 +916,7 @@ function renderResults(){
 function buildReportHTML(){
   const r = state.result;
   const L = UI[currentLang];
-  const today = new Date().toLocaleDateString(currentLang==='fr'?'fr-CA':'en-CA');
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
   const anyVel = r.segments.some(function(s){ return s.velCaution; });
   const segRows = r.segments.map(function(s,i){
     const pUnit = currentUnit==='US' ? 'psi/ft' : 'bar/m';
@@ -1066,7 +1068,7 @@ function setLang(lang){
   applyStaticI18n();
   // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
   if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
-  if (lang === 'fr') {
+  if (lang !== 'en') {
     var _h1 = document.querySelector('h1');
     if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
   } else {
@@ -1105,5 +1107,6 @@ goStep(0);
   renderPipeRun();
 })();
 </script>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
 </body>
 </html>

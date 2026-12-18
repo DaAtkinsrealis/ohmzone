@@ -839,16 +839,16 @@ function drawWyeDiagram(){
       <text x="45" y="26" text-anchor="middle" fill="#e7edf3">L1 L2 L3</text>
 
       <rect x="115" y="55" width="70" height="22" rx="4" fill="none" stroke="#4fb8ae"/>
-      <text x="150" y="70" text-anchor="middle" fill="#4fb8ae">KM1 — main</text>
+      <text x="150" y="70" text-anchor="middle" fill="#4fb8ae" data-en="KM1 — main" data-fr="KM1 — principal" data-zh="KM1 — 主接触器" data-es="KM1 — principal">KM1 — main</text>
 
       <rect x="30" y="105" width="70" height="22" rx="4" fill="none" stroke="#3b9eff"/>
-      <text x="65" y="120" text-anchor="middle" fill="#3b9eff">KM2 — star</text>
+      <text x="65" y="120" text-anchor="middle" fill="#3b9eff" data-en="KM2 — star" data-fr="KM2 — étoile" data-zh="KM2 — 星形" data-es="KM2 — estrella">KM2 — star</text>
 
       <rect x="200" y="105" width="70" height="22" rx="4" fill="none" stroke="#e1584b"/>
-      <text x="235" y="120" text-anchor="middle" fill="#e1584b">KM3 — delta</text>
+      <text x="235" y="120" text-anchor="middle" fill="#e1584b" data-en="KM3 — delta" data-fr="KM3 — triangle" data-zh="KM3 — 三角形" data-es="KM3 — triángulo">KM3 — delta</text>
 
       <rect x="105" y="155" width="90" height="30" rx="6" fill="none" stroke="#233248"/>
-      <text x="150" y="174" text-anchor="middle" fill="#e7edf3">Motor windings</text>
+      <text x="150" y="174" text-anchor="middle" fill="#e7edf3" data-en="Motor windings" data-fr="Enroulements du moteur" data-zh="电动机绕组" data-es="Devanados del motor">Motor windings</text>
 
       <line x1="45" y1="34" x2="150" y2="55" stroke="#233248"/>
       <line x1="150" y1="77" x2="65" y2="105" stroke="#233248"/>
@@ -1151,7 +1151,7 @@ function setLang(lang){
   applyStaticI18n();
   // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
   if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
-  if (lang === 'fr') {
+  if (lang !== 'en') {
     var _h1 = document.querySelector('h1');
     if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
   } else {
@@ -1167,5 +1167,6 @@ function setLang(lang){
 })();
 </script>
 <div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;">© 2026 OhmZone. All rights reserved.</div>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
 </body>
 </html>

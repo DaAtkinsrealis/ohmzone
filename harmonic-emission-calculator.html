@@ -397,12 +397,12 @@ const HARMONIC_ORDERS = [2,3,5,7,9,11,13,15,17,19,21,23,25];
    published approximate values for typical drive/converter topologies — always
    replace with the actual nameplate/datasheet spectrum for the device used. */
 const DEVICE_PRESETS = {
-  vfd6: {name:"6-pulse VFD (no reactor)", nameFr:"Variateur 6 impulsions (sans réactance)", spectrum:{5:38,7:15,11:9,13:6,17:4,19:3,23:2,25:1.5}},
-  vfd6r: {name:"6-pulse VFD (with line reactor/DC choke)", nameFr:"Variateur 6 impulsions (avec réactance de ligne/bobine CC)", spectrum:{5:28,7:10,11:6,13:4,17:2.5,19:2,23:1.2,25:1}},
-  vfd12: {name:"12-pulse converter", nameFr:"Convertisseur 12 impulsions", spectrum:{5:2,7:1.5,11:8,13:5,17:1,19:0.8,23:1,25:0.8}},
-  ups: {name:"UPS / switch-mode rectifier", nameFr:"ASI/redresseur à découpage", spectrum:{3:20,5:12,7:6,9:4,11:3,13:2}},
-  led: {name:"LED/electronic lighting (aggregate)", nameFr:"Éclairage DEL/électronique (agrégé)", spectrum:{3:25,5:18,7:12,9:8,11:5,13:3}},
-  custom: {name:"Custom (enter spectrum manually)", nameFr:"Personnalisé (saisir le spectre manuellement)", spectrum:{}}
+  vfd6: {name:"6-pulse VFD (no reactor)", nameFr:"Variateur 6 impulsions (sans réactance)", nameZh:"6 脉冲变频器（无电抗器）", nameEs:"Variador de 6 pulsos (sin reactor)", spectrum:{5:38,7:15,11:9,13:6,17:4,19:3,23:2,25:1.5}},
+  vfd6r: {name:"6-pulse VFD (with line reactor/DC choke)", nameFr:"Variateur 6 impulsions (avec réactance de ligne/bobine CC)", nameZh:"6 脉冲变频器（带线路电抗器/直流电抗器）", nameEs:"Variador de 6 pulsos (con reactor de línea/bobina CC)", spectrum:{5:28,7:10,11:6,13:4,17:2.5,19:2,23:1.2,25:1}},
+  vfd12: {name:"12-pulse converter", nameFr:"Convertisseur 12 impulsions", nameZh:"12 脉冲变流器", nameEs:"Convertidor de 12 pulsos", spectrum:{5:2,7:1.5,11:8,13:5,17:1,19:0.8,23:1,25:0.8}},
+  ups: {name:"UPS / switch-mode rectifier", nameFr:"ASI/redresseur à découpage", nameZh:"UPS / 开关模式整流器", nameEs:"UPS / rectificador de modo conmutado", spectrum:{3:20,5:12,7:6,9:4,11:3,13:2}},
+  led: {name:"LED/electronic lighting (aggregate)", nameFr:"Éclairage DEL/électronique (agrégé)", nameZh:"LED/电子照明（汇总）", nameEs:"Iluminación LED/electrónica (agregada)", spectrum:{3:25,5:18,7:12,9:8,11:5,13:3}},
+  custom: {name:"Custom (enter spectrum manually)", nameFr:"Personnalisé (saisir le spectre manuellement)", nameZh:"自定义（手动输入频谱）", nameEs:"Personalizado (ingresar espectro manualmente)", spectrum:{}}
 };
 
 /* IEEE 519 voltage-distortion limits below are IEEE 519-2014 Table 1
@@ -412,10 +412,10 @@ const DEVICE_PRESETS = {
    maps HV to the >161 kV band (1.5%); the 69–161 kV band (2.5%) is not
    separately modelled — users at 69–161 kV must confirm the limit. */
 const STD_LIMITS_META = {
-  hq_dist: {name:"Hydro-Québec Distribution (C.25-01)", nameFr:"Hydro-Québec Distribution (C.25-01)", thduCompat:{lv:8,mv:6.5,hv:3}, thdiBase:15},
-  hq_trans:{name:"Hydro-Québec Transmission", nameFr:"Transport d’Hydro-Québec (limites d’émission)", thduCompat:{lv:8,mv:6.5,hv:2.5}, thdiBase:12},
-  csa:     {name:"CSA C61000-3-6 (general method)", nameFr:"CSA C61000-3-6 (méthode générale)", thduCompat:{lv:8,mv:6.5,hv:3}, thdiBase:15},
-  ieee519: {name:"IEEE 519", nameFr:"IEEE 519 (référence, hors du territoire d’HQ)", thduCompat:{lv:8,mv:5,hv:1.5}, thdiBase:15}
+  hq_dist: {name:"Hydro-Québec Distribution (C.25-01)", nameFr:"Hydro-Québec Distribution (C.25-01)", nameZh:"Hydro-Québec 配电（C.25-01）", nameEs:"Hydro-Québec Distribución (C.25-01)", thduCompat:{lv:8,mv:6.5,hv:3}, thdiBase:15},
+  hq_trans:{name:"Hydro-Québec Transmission", nameFr:"Transport d’Hydro-Québec (limites d’émission)", nameZh:"Hydro-Québec 输电", nameEs:"Hydro-Québec Transmisión", thduCompat:{lv:8,mv:6.5,hv:2.5}, thdiBase:12},
+  csa:     {name:"CSA C61000-3-6 (general method)", nameFr:"CSA C61000-3-6 (méthode générale)", nameZh:"CSA C61000-3-6（通用方法）", nameEs:"CSA C61000-3-6 (método general)", thduCompat:{lv:8,mv:6.5,hv:3}, thdiBase:15},
+  ieee519: {name:"IEEE 519", nameFr:"IEEE 519 (référence, hors du territoire d’HQ)", nameZh:"IEEE 519", nameEs:"IEEE 519", thduCompat:{lv:8,mv:5,hv:1.5}, thdiBase:15}
 };
 /* Representative individual-harmonic current limit table, expressed as % of the
    installation's reference/rated current, scaled by the Scc/Sr ratio banding
@@ -521,23 +521,23 @@ if(state.pccVUnit==="kV"){
   inp.step = 0.001; inp.min = 0.001;
 }
 
-function presetDisplayName(p){ return currentLang==='fr' ? (p.nameFr||p.name) : p.name; }
+function presetDisplayName(p){ return p[{fr:'nameFr',zh:'nameZh',es:'nameEs'}[currentLang]]||p.name; }
 function populateDevicePresets(){
   const sel = $("devPreset"); const cur = sel.value;
   sel.innerHTML = Object.keys(DEVICE_PRESETS).map(k=>`<option value="${k}">${presetDisplayName(DEVICE_PRESETS[k])}</option>`).join("");
   if(DEVICE_PRESETS[cur]) sel.value = cur;
 }
 // Voltage-class label: BT/MT/HT in French, LV/MV/HV in English.
-function vcLabel(v){ return currentLang==='fr' ? ({lv:"BT",mv:"MT",hv:"HT"}[v]||v.toUpperCase()) : v.toUpperCase(); }
+function vcLabel(v){ return currentLang==='fr' ? ({lv:"BT",mv:"MT",hv:"HT"}[v]||v.toUpperCase()) : (currentLang==='zh' ? ({lv:"低压",mv:"中压",hv:"高压"}[v]||v.toUpperCase()) : v.toUpperCase()); }
 const STD_OPTIONS = [
-  {v:"hq_dist", name:"Hydro-Québec Distribution (C.25-01)", nameFr:"Hydro-Québec Distribution (C.25-01)"},
-  {v:"hq_trans", name:"Hydro-Québec Transmission (emission limits)", nameFr:"Transport d’Hydro-Québec (limites d’émission)"},
-  {v:"csa", name:"CSA C61000-3-6 (general method)", nameFr:"CSA C61000-3-6 (méthode générale)"},
-  {v:"ieee519", name:"IEEE 519 (reference, non-HQ jurisdictions)", nameFr:"IEEE 519 (référence, hors du territoire d’HQ)"}
+  {v:"hq_dist", name:"Hydro-Québec Distribution (C.25-01)", nameFr:"Hydro-Québec Distribution (C.25-01)", nameZh:"Hydro-Québec 配电（C.25-01）", nameEs:"Hydro-Québec Distribución (C.25-01)"},
+  {v:"hq_trans", name:"Hydro-Québec Transmission (emission limits)", nameFr:"Transport d’Hydro-Québec (limites d’émission)", nameZh:"Hydro-Québec 输电（排放限值）", nameEs:"Hydro-Québec Transmisión (límites de emisión)"},
+  {v:"csa", name:"CSA C61000-3-6 (general method)", nameFr:"CSA C61000-3-6 (méthode générale)", nameZh:"CSA C61000-3-6（通用方法）", nameEs:"CSA C61000-3-6 (método general)"},
+  {v:"ieee519", name:"IEEE 519 (reference, non-HQ jurisdictions)", nameFr:"IEEE 519 (référence, hors du territoire d’HQ)", nameZh:"IEEE 519（参考，非 HQ 辖区）", nameEs:"IEEE 519 (referencia, jurisdicciones no HQ)"}
 ];
 function populateStdOptions(){
   const sel = $("stdSel"); const cur = sel.value || "hq_dist";
-  sel.innerHTML = STD_OPTIONS.map(o=>`<option value="${o.v}">${currentLang==='fr'?o.nameFr:o.name}</option>`).join("");
+  sel.innerHTML = STD_OPTIONS.map(o=>`<option value="${o.v}">${o[{fr:'nameFr',zh:'nameZh',es:'nameEs'}[currentLang]]||o.name}</option>`).join("");
   sel.value = cur;
 }
 
@@ -687,7 +687,7 @@ function calcAll(){
   });
   const anyFail = rows.some(r=>!r.ok) || thdi>thdiLimit || thdu>thduLimit || thduWorst>thduLimit;
 
-  return {std, stdName: currentLang==='fr' ? (meta.nameFr||meta.name) : meta.name, pccV, sccGen, sccMin, sccWorst, sr, sccRatio, Ir, backgroundThdu,
+  return {std, stdName: meta[{fr:'nameFr',zh:'nameZh',es:'nameEs'}[currentLang]]||meta.name, pccV, sccGen, sccMin, sccWorst, sr, sccRatio, Ir, backgroundThdu,
     condition: state.condition, occasionalMult, voltClass: state.voltClass,
     Ih, rows, thdi, thdiLimit, thdu, thduLimit, thduContribution, thduWorst, thduContributionWorst,
     capOn, qc, resonanceOrder, resonanceWarn, worstOrder, worstRatio, anyFail,
@@ -794,7 +794,7 @@ ${devLines}`});
 `THDI = √(Σ Ih²) / I1,total × 100 = ${fmt(d.thdi,2)}%
 ${L.limitLbl} = ${fmt(d.thdiLimit,1)}% (${d.condition==='occasional'?L.occasionalNote:L.generalNote})`});
 
-  steps.push({num:4, title:L.ls4Title, clause:"IEC 61000-4-7 / simplified linear model", note:L.ls4Note, formula:
+  steps.push({num:4, title:L.ls4Title, clause:({fr:"IEC 61000-4-7 / modèle linéaire simplifié",zh:"IEC 61000-4-7 / 简化线性模型",es:"IEC 61000-4-7 / modelo lineal simplificado"}[currentLang]||"IEC 61000-4-7 / simplified linear model"), note:L.ls4Note, formula:
 `Z1 = V² / Scc = ${fmt(d.pccV,0)}² / (${fmt(d.sccGen,1)}×10⁶) = ${fmt((d.pccV*d.pccV)/(d.sccGen*1e6),4)} Ω
 Zh = h × Z1
 Uh = Ih × Zh   (summed as √ΣUh²)
@@ -803,7 +803,7 @@ ${L.backgroundLbl} = ${fmt(d.backgroundThdu,2)}%
 THDU = √(contribution² + background²) = ${fmt(d.thdu,2)}%
 ${L.thduWorstLbl} (${fmt(d.sccMin,1)} MVA) = ${fmt(d.thduWorst,2)}%`});
 
-  steps.push({num:5, title:L.ls5Title, clause: d.std==="hq_dist"?"HQ C.25-01":(d.std==="hq_trans"?(currentLang==='fr'?"Limites d’émission du transport d’HQ":"HQ Transmission emission limits"):(d.std==="ieee519"?"IEEE 519":"CSA C61000-3-6")), note:L.ls5Note, formula:
+  steps.push({num:5, title:L.ls5Title, clause: d.std==="hq_dist"?"HQ C.25-01":(d.std==="hq_trans"?(({fr:"Limites d’émission du transport d’HQ",zh:"Hydro-Québec 输电排放限值",es:"Límites de emisión de transmisión de HQ"}[currentLang]||"HQ Transmission emission limits")):(d.std==="ieee519"?"IEEE 519":"CSA C61000-3-6")), note:L.ls5Note, formula:
 `${L.thduLimitLbl} (${vcLabel(d.voltClass)}) = ${fmt(d.thduLimit,1)}%
 ${L.resultLbl}: ${d.thduWorst<=d.thduLimit ? L.resultPass : L.resultFail} (${L.thduWorstLbl})`});
 
@@ -823,7 +823,7 @@ function renderLedger(d){
 /* ===== report ===== */
 function buildReportPageHTML(d, includeLedger, includeSpectrum, includeLogo){
   const L = UI[currentLang];
-  const today = new Date().toLocaleDateString(currentLang==='fr'?'fr-CA':'en-CA');
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
   const cell = (k,v)=>`<td style="padding:2.5pt 6pt 2.5pt 0;color:#333;font-size:9.5pt;white-space:nowrap;">${k}</td><td style="padding:2.5pt 14pt 2.5pt 0;font-weight:600;font-size:9.5pt;border-bottom:0.5pt solid #ddd;">${v}</td>`;
   const gridRows = (pairs)=>{
     let html = "";
@@ -928,7 +928,7 @@ $("templateFile").addEventListener("change", (e)=>{
 });
 function templateTagValues(d){
   const L = UI[currentLang];
-  const today = new Date().toLocaleDateString(currentLang==='fr'?'fr-CA':'en-CA');
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
   return {
     tag: d.tag || L.untitledTag, standard: d.stdName, date: today,
     pccV: pccVStr(d.pccV), voltClass: vcLabel(d.voltClass),
@@ -1232,7 +1232,7 @@ function setLang(lang){
   applyStaticI18n();
   // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
   if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
-  if (lang === 'fr') {
+  if (lang !== 'en') {
     var _h1 = document.querySelector('h1');
     if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
   } else {
@@ -1247,5 +1247,6 @@ function setLang(lang){
 })();
 </script>
 <div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;">© 2026 OhmZone. All rights reserved.</div>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
 </body>
 </html>
