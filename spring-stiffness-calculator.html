@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Helical Compression Spring Stiffness Calculator — Rate, Force &amp; Wahl Stress / Raideur d'un ressort de compression hélicoïdal — OhmZone</title><meta name="description" content="Helical compression spring rate k = G·d⁴/(8·D³·Na), force at deflection, spring index, Wahl factor, corrected shear stress and approximate solid height.">
+<link rel="canonical" href="https://www.ohmzone.space/spring-stiffness-calculator.html">
+<meta property="og:title" content="Helical Compression Spring Stiffness Calculator — OhmZone"><meta property="og:description" content="Spring rate, force, spring index, Wahl factor, corrected shear stress and solid height for a round-wire helical compression spring."><meta property="og:url" content="https://www.ohmzone.space/spring-stiffness-calculator.html"><meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a1728">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script defer src="/_vercel/insights/script.js"></script><style>
+*{box-sizing:border-box}body{background:#0d1420;color:#e7edf3;font-family:'IBM Plex Sans',system-ui,sans-serif;margin:0;line-height:1.55}
+a{color:#3b9eff;text-decoration:none}a:hover{text-decoration:underline}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,17,25,.94);border-bottom:1px solid #233248;backdrop-filter:blur(6px)}
+.topnav-in{max-width:1040px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px;color:#e7edf3}.brand span{color:#3b9eff}
+.navlinks{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.navlinks a{color:#8fa8c2;font-size:13.5px;padding:6px 12px;border-radius:16px;border:1px solid transparent}
+.navlinks a:hover{color:#e7edf3;text-decoration:none;border-color:#233248}
+.navlinks a.active{background:#f2a93b;color:#1a1000;font-weight:700}
+.lang-switch{display:flex;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px}
+.lang-switch button{border:none;background:transparent;color:#8fa8c2;padding:4px 12px;border-radius:13px;cursor:pointer;font:inherit;font-size:13px}
+.lang-switch button.active{background:#f2a93b;color:#1a1000;font-weight:700}
+.wrap{max-width:1040px;margin:0 auto;padding:34px 22px 90px}
+.crumb{font-family:monospace;font-size:12px;color:#7f93a8;text-transform:uppercase;letter-spacing:.08em}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(27px,4.4vw,42px);margin:8px 0 6px;line-height:1.15}h1 span{color:#f2a93b}
+.sub{color:#9db2c6;max-width:760px;margin:0 0 8px}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin:22px 0}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.panel{background:#121c2b;border:1px solid #233248;border-radius:12px;padding:22px}
+.panel h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 16px;color:#cfe0ef}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}
+label{display:block;font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#7f93a8;margin-bottom:6px}
+input,select{width:100%;background:#0a1119;border:1px solid #2b3f5c;color:#e7edf3;padding:10px;border-radius:7px;font:inherit}
+input:focus,select:focus{outline:2px solid #3b9eff;outline-offset:1px}
+.res-card{background:linear-gradient(160deg,#13263c,#101a29);border:1px solid #2f5678;border-radius:12px;padding:22px}
+.res-card h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 14px;color:#cfe0ef}
+.res-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #233248;font-size:14.5px}
+.res-row:last-child{border-bottom:none}
+.res-row .k{color:#8fa8c2}.res-row .v{font-family:monospace;color:#4fb8ae;font-weight:600;text-align:right}
+.res-hero{font-family:monospace;font-size:clamp(24px,3.6vw,34px);color:#f2a93b;font-weight:700;margin:2px 0 4px}
+.res-hero small{font-size:14px;color:#8fa8c2;font-weight:400}
+.formula{background:#0a1119;border:1px solid #233248;border-left:3px solid #f2a93b;border-radius:8px;padding:14px 18px;font-family:monospace;font-size:14px;color:#cfe0ef;margin:18px 0;overflow-x:auto}
+.refs{background:#101826;border:1px solid #233248;border-radius:12px;padding:20px 22px;margin:18px 0}
+.refs h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 10px}
+.refs li{margin:6px 0;color:#b9c9da;font-size:14px}.refs .src{color:#7f93a8}
+.related{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.related a{border:1px solid #2b3f5c;border-radius:18px;padding:7px 14px;font-size:13.5px;color:#cfe0ef;background:#121c2b}
+.related a:hover{border-color:#f2a93b;text-decoration:none}
+.disclaimer{font-family:monospace;font-size:11.5px;color:#7f93a8;border-left:2px solid #8a672a;padding:9px 13px;background:#0f1826;border-radius:0 8px 8px 0;margin-top:22px}
+.note{color:#8fa8c2;font-size:13.5px}
+
+/* Gemini P0 polish 2026-12-15 */
+:root{--canvas:#0D1015;--panel:#151A22;--input:#0B0E13;--text:#F3F5F7;--text2:#B8C0CC;--text3:#7E8896;--accent:#F2A93B;--line:#232B36}
+body{background:var(--canvas);color:var(--text)}
+.topnav{background:rgba(13,16,21,.94);border-bottom-color:var(--line)}
+.brand{color:var(--text)}.brand span{color:var(--accent)}
+.navlinks a{color:var(--text2)}.navlinks a:hover{color:var(--text);border-color:var(--line)}
+.navlinks a.active,.lang-switch button.active{background:var(--accent);color:#171106}
+.lang-switch{background:var(--input);border-color:var(--line)}.lang-switch button{color:var(--text2)}
+.wrap{max-width:1120px;padding-top:26px}
+.crumb{color:var(--text3)}h1{font-size:clamp(24px,3vw,28px);letter-spacing:-.01em}h1 span{color:var(--accent)}
+.sub,.note{color:var(--text2)}
+.cols{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+.panel,.refs{background:var(--panel);border-color:var(--line);border-radius:14px}
+.panel h2,.res-card h2,.refs h2{color:var(--text);font-size:15px;letter-spacing:.02em}
+label{color:var(--text3)}
+input,select{background:var(--input);border-color:#2A333F;color:var(--text);font-variant-numeric:tabular-nums;min-height:44px}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+input.invalid{border-color:#E5534B;outline:1px solid #E5534B}
+.res-card{background:linear-gradient(160deg,#181E28,#12161E);border-color:#2E3947;border-radius:14px;position:sticky;top:70px}
+.res-hero{font-size:clamp(28px,3.4vw,36px);color:var(--accent);font-variant-numeric:tabular-nums;font-family:ui-monospace,'IBM Plex Mono',monospace}
+.res-hero small{color:var(--text2)}
+.res-row{border-bottom-color:var(--line)}.res-row .k{color:var(--text2)}
+.res-row .v{color:var(--text);font-variant-numeric:tabular-nums;font-family:ui-monospace,monospace}
+.formula{background:var(--input);border-color:var(--line);border-left-color:var(--accent);color:var(--text2);font-variant-numeric:tabular-nums}
+.refs li{color:var(--text2)}.refs .src{color:var(--text3)}
+.related a{background:var(--panel);border-color:var(--line);color:var(--text2)}
+.disclaimer{background:#12161E;color:var(--text3);border-left-color:var(--accent)}
+.warn{display:none;margin-top:12px;padding:10px 12px;border-radius:8px;background:rgba(229,83,75,.12);border:1px solid rgba(229,83,75,.55);color:#FFB4AC;font-size:13.5px}
+.warn.show{display:block}
+.sticky-result{display:none}
+@media(max-width:820px){.cols{grid-template-columns:1fr}.res-card{position:static}
+.sticky-result{display:flex;justify-content:space-between;align-items:center;gap:12px;position:fixed;left:10px;right:10px;bottom:10px;z-index:20;background:rgba(21,26,34,.97);border:1px solid #2E3947;border-radius:12px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.sticky-result .lab{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}
+.sticky-result .val{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:19px;font-weight:700;color:var(--accent);text-align:right}
+.wrap{padding-bottom:110px}}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.chip{background:var(--input);border:1px solid #2A333F;color:var(--text2);border-radius:18px;padding:8px 12px;cursor:pointer;font:inherit;font-size:13px;min-height:40px;max-width:100%;overflow-wrap:anywhere;text-align:left}
+.chip:hover,.chip:focus{border-color:var(--accent);color:var(--text)}
+.chip b{color:var(--accent);font-weight:600}
+.preset-note,.temp-note{color:var(--text2);font-size:12.5px;margin:0 0 14px;overflow-wrap:anywhere}
+.temp-note{margin:8px 0 0;border-left:2px solid var(--accent);padding:6px 9px;background:rgba(242,169,59,.07);border-radius:0 6px 6px 0}
+.adv{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(0,0,0,.14);min-width:0}
+.adv summary{cursor:pointer;color:var(--text2);font-size:13.5px;font-weight:600;padding:4px 0;overflow-wrap:anywhere}
+.adv .grid{margin-top:12px}
+.panel,.res-card,.grid>div{min-width:0}
+input,select{min-width:0;max-width:100%}
+.res-row .k{min-width:0;overflow-wrap:anywhere}.res-row .v{overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.act-btn{background:var(--input);border:1px solid #2A333F;color:var(--text);border-radius:8px;padding:9px 13px;cursor:pointer;font:inherit;font-size:13.5px;min-height:42px;max-width:100%;overflow-wrap:anywhere}
+.act-btn:hover,.act-btn:focus{border-color:var(--accent)}
+.share-msg{color:var(--accent);font-size:13px;margin:8px 0 0;min-height:1.2em;overflow-wrap:anywhere}
+.faq{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0;min-width:0}
+.faq h2{font-family:'Space Grotesk',sans-serif;font-size:15px;margin:0 0 10px;color:var(--text)}
+.faq h3{font-size:14.5px;margin:14px 0 4px;color:var(--text);overflow-wrap:anywhere}
+.faq p{color:var(--text2);font-size:14px;margin:0;overflow-wrap:anywhere}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the rate of a helical compression spring calculated?", "acceptedAnswer": {"@type": "Answer", "text": "For a round-wire helical compression spring, k = G·d^4/(8·D^3·Na), where G is the shear modulus, d the wire diameter, D the mean coil diameter and Na the number of active coils. With G in GPa (1 GPa = 1000 N/mm²) and d and D in mm, k comes out in N/mm. Force at a deflection x is F = k·x."}}, {"@type": "Question", "name": "What are the spring index and the Wahl factor?", "acceptedAnswer": {"@type": "Answer", "text": "The spring index C = D/d compares mean coil diameter with wire diameter; about 4 to 12 is the usual practical range. The Wahl factor Kw = (4C-1)/(4C-4) + 0.615/C corrects the nominal torsional shear stress for wire curvature and direct shear, giving the corrected stress tau = Kw·8·F·D/(pi·d^3), which peaks at the inside of the coil."}}, {"@type": "Question", "name": "Does the corrected shear stress tell me the spring is safe?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page computes the stress but does not check it against a material allowable. The allowable depends on the wire material and grade, wire diameter, static versus fatigue duty, presetting or shot peening, and temperature. Compare the stress — including at solid height — with the spring manufacturer's data or the applicable standard for the actual material before using the spring."}}]}
+</script></head><body>
+<!-- French text unproofed (Antidote) — to be proofed before/with publication. -->
+<nav class="topnav"><div class="topnav-in">
+<a class="brand" href="index.html">Ohm<span>Zone</span></a>
+<div class="navlinks">
+<a href="index.html?cat=power"><span data-en="⚡ Power" data-fr="⚡ Puissance">⚡ Power</span></a>
+<a href="index.html?cat=mechanical" class="active"><span data-en="⚙ Mechanical" data-fr="⚙ Mécanique">⚙ Mechanical</span></a>
+<a href="index.html?cat=fire-alarm"><span data-en="🔥 Fire Alarm" data-fr="🔥 Alarme incendie">🔥 Fire Alarm</span></a>
+<a href="index.html?cat=fire-protection"><span data-en="💧 Fire Protection" data-fr="💧 Protection incendie">💧 Fire Protection</span></a>
+</div>
+<div class="lang-switch"><button id="btn-en" class="active" onclick="setLang('en')">EN</button><button id="btn-fr" onclick="setLang('fr')">FR</button></div>
+</div></nav>
+
+<div class="wrap">
+<p class="crumb"><a href="index.html">OhmZone</a> / <a href="index.html?cat=mechanical" data-en="Mechanical" data-fr="Mécanique">Mechanical</a> / <span>SP·28</span> / <span data-en="Spring Stiffness" data-fr="Raideur d'un ressort">Spring Stiffness</span></p>
+<h1 data-en="Helical Compression <span>Spring Stiffness</span>" data-fr="Raideur d'un ressort de compression <span>hélicoïdal</span>">Helical Compression <span>Spring Stiffness</span></h1>
+<p class="sub" data-en="Rate, force at deflection, spring index, Wahl factor, corrected shear stress and approximate solid height for a round-wire helical compression spring." data-fr="Raideur, force à la flèche, indice du ressort, facteur de Wahl, contrainte de cisaillement corrigée et hauteur à spires jointives approximative pour un ressort de compression hélicoïdal en fil rond.">Rate, force, spring index, Wahl stress and solid height.</p>
+
+<div class="cols"><div class="panel"><h2 data-en="Inputs" data-fr="Données">Inputs</h2>
+<div class="chips" role="group" aria-label="Shear modulus presets / Préréglages du module de cisaillement">
+<button type="button" class="chip" onclick="presetG(79.3)"><b data-en="Steel" data-fr="Acier">Steel</b> <span data-en="G 79.3 GPa" data-fr="G 79,3 GPa">G 79.3 GPa</span></button>
+<button type="button" class="chip" onclick="presetG(69)"><b data-en="Stainless steel" data-fr="Acier inoxydable">Stainless steel</b> <span data-en="G ≈ 69 GPa" data-fr="G ≈ 69 GPa">G ≈ 69 GPa</span></button>
+<button type="button" class="chip" onclick="presetG(41)"><b data-en="Phosphor bronze" data-fr="Bronze phosphoreux">Phosphor bronze</b> <span data-en="G ≈ 41 GPa" data-fr="G ≈ 41 GPa">G ≈ 41 GPa</span></button>
+</div>
+<p class="preset-note" data-en="Chips set a typical room-temperature shear modulus G — the exact value depends on the wire grade and temperature; confirm with the spring manufacturer." data-fr="Les boutons règlent un module de cisaillement G typique à température ambiante — la valeur exacte dépend de la nuance du fil et de la température; confirmez auprès du fabricant du ressort.">Typical G — confirm grade and temperature.</p>
+<div class="grid">
+<div><label for="d" data-en="Wire diameter d (mm)" data-fr="Diamètre du fil d (mm)">Wire diameter d (mm)</label><input id="d" type="number" value="2" step="any" oninput="calc()"></div>
+<div><label for="D" data-en="Mean coil diameter D (mm)" data-fr="Diamètre moyen des spires D (mm)">Mean coil diameter D (mm)</label><input id="D" type="number" value="16" step="any" oninput="calc()">
+<p class="temp-note" data-en="Mean, not outside: D = outside diameter − d = inside diameter + d. Using the outside diameter understates the rate and the stress." data-fr="Diamètre moyen, pas extérieur : D = diamètre extérieur − d = diamètre intérieur + d. Utiliser le diamètre extérieur sous-estime la raideur et la contrainte.">D = OD − d = ID + d, not the OD.</p></div>
+<div><label for="Na" data-en="Active coils Na" data-fr="Spires actives Na">Active coils Na</label><input id="Na" type="number" value="8" step="any" oninput="calc()">
+<p class="temp-note" data-en="Active coils only — inactive end coils (e.g. about 2 for closed ends) do not count in Na, but they do add to the solid height." data-fr="Spires actives seulement — les spires d'extrémité inactives (p. ex. environ 2 pour des extrémités fermées) ne comptent pas dans Na, mais elles ajoutent à la hauteur à spires jointives.">Active only; end coils excluded from Na.</p></div>
+<div><label for="G" data-en="Shear modulus G (GPa)" data-fr="Module de cisaillement G (GPa)">Shear modulus G (GPa)</label><input id="G" type="number" value="79.3" step="any" oninput="calc()">
+<p class="temp-note" data-en="Default 79.3 GPa is spring steel. Note this is the shear modulus G, not Young's modulus E (≈ 200 GPa for steel) — entering E overstates the rate about 2.5×." data-fr="La valeur par défaut de 79,3 GPa est celle de l'acier à ressort. Attention : c'est le module de cisaillement G, pas le module de Young E (≈ 200 GPa pour l'acier) — entrer E surestime la raideur d'environ 2,5×.">G, not E — E would overstate k ≈ 2.5×.</p></div>
+<div><label for="x" data-en="Deflection x (mm)" data-fr="Flèche x (mm)">Deflection x (mm)</label><input id="x" type="number" value="10" step="any" oninput="calc()"></div>
+<div><label for="L0" data-en="Free length L0 (mm, optional)" data-fr="Longueur libre L0 (mm, facultatif)">Free length L0 (mm, optional)</label><input id="L0" type="number" value="40" step="any" oninput="calc()">
+<p class="temp-note" data-en="Optional — leave blank to skip loaded length and travel-to-solid. With L0, the page checks the deflection against coil bind." data-fr="Facultatif — laissez vide pour omettre la longueur sous charge et la course jusqu'aux spires jointives. Avec L0, la page vérifie la flèche par rapport au blocage des spires.">Optional; enables coil-bind check.</p></div>
+</div>
+<p class="note" data-en="Worked example: steel wire d = 2 mm, mean coil D = 16 mm, Na = 8 active coils, G = 79.3 GPa, deflection x = 10 mm, free length L0 = 40 mm → rate k = 4.84 N/mm, force F = 48.4 N, spring index C = 8.0, Wahl factor Kw = 1.184, corrected shear stress τ = 292 MPa, solid height ≈ 20 mm, loaded length 30 mm (half the 20 mm travel to solid)." data-fr="Exemple : fil d'acier d = 2 mm, diamètre moyen D = 16 mm, Na = 8 spires actives, G = 79,3 GPa, flèche x = 10 mm, longueur libre L0 = 40 mm → raideur k = 4,84 N/mm, force F = 48,4 N, indice C = 8,0, facteur de Wahl Kw = 1,184, contrainte de cisaillement corrigée τ = 292 MPa, hauteur à spires jointives ≈ 20 mm, longueur sous charge 30 mm (la moitié de la course de 20 mm jusqu'aux spires jointives).">Worked example: d=2, D=16, Na=8, G=79.3, x=10 → k=4.84 N/mm, F=48.4 N, τ=292 MPa.</p></div>
+<div class="res-card"><h2 data-en="Results" data-fr="Résultats">Results</h2>
+<div class="res-hero" id="hero">—</div><div id="rows"></div>
+<div class="actions"><button type="button" class="act-btn" id="shareBtn" onclick="shareLink()" data-en="🔗 Share link" data-fr="🔗 Partager le lien">🔗 Share link</button><button type="button" class="act-btn" id="copyBtn" onclick="copyResult()" data-en="📋 Copy result" data-fr="📋 Copier le résultat">📋 Copy result</button></div>
+<p class="share-msg" id="shareMsg" aria-live="polite"></p></div></div>
+<div class="formula">k = G·d⁴/(8·D³·Na) &nbsp;·&nbsp; F = k·x &nbsp;·&nbsp; C = D/d &nbsp;·&nbsp; K<sub>w</sub> = (4C−1)/(4C−4) + 0.615/C &nbsp;·&nbsp; τ = K<sub>w</sub>·8·F·D/(π·d³) &nbsp;·&nbsp; H<sub>s</sub> ≈ (Na+2)·d</div>
+<p class="note" data-en="Units: G in GPa (= 1000 N/mm²) with d and D in mm gives k in N/mm, F in N and τ in MPa (N/mm²)." data-fr="Unités : G en GPa (= 1000 N/mm²) avec d et D en mm donne k en N/mm, F en N et τ en MPa (N/mm²).">G in GPa, mm → k in N/mm, τ in MPa.</p>
+<div class="refs"><h2 data-en="Caveats — read this" data-fr="Limites — à lire">Caveats — read this</h2><ul>
+<li data-en="The stress is computed, not checked: no material allowable is applied. Whether τ is acceptable depends on the wire material and grade, wire diameter (tensile strength falls as d grows), static versus fatigue duty, presetting/shot peening and temperature. Compare τ — including at solid height — with the manufacturer's data or the applicable standard for the actual material." data-fr="La contrainte est calculée, pas vérifiée : aucune contrainte admissible de matériau n'est appliquée. L'acceptabilité de τ dépend du matériau et de la nuance du fil, du diamètre du fil (la résistance à la traction diminue quand d augmente), du service statique ou en fatigue, du préformage/grenaillage et de la température. Comparez τ — y compris à spires jointives — aux données du fabricant ou à la norme applicable pour le matériau réel.">Stress computed, allowable NOT checked.</li>
+<li data-en="Solid height Hs ≈ (Na+2)·d assumes closed (squared) and ground ends, i.e. about 2 inactive end coils. Other end types differ by roughly one wire diameter (open ends less, closed-but-unground more) — confirm the end type and total coils before relying on the travel-to-solid." data-fr="La hauteur à spires jointives Hs ≈ (Na+2)·d suppose des extrémités fermées (rapprochées) et meulées, soit environ 2 spires d'extrémité inactives. Les autres types d'extrémités diffèrent d'environ un diamètre de fil (extrémités ouvertes : moins; fermées non meulées : plus) — confirmez le type d'extrémités et le nombre total de spires avant de vous fier à la course jusqu'aux spires jointives.">Hs ≈ (Na+2)d assumes closed &amp; ground ends.</li>
+<li data-en="Spring index C = D/d outside about 4–12 is flagged: below 4 the wire is hard to coil and stress concentration is high; above 12 the spring is prone to tangling, buckling and unstable seating. Buckling of a long, slender spring (free length vs D, end support, guidance) is not checked here at all." data-fr="Un indice C = D/d hors d'environ 4 à 12 est signalé : sous 4, le fil est difficile à enrouler et la concentration de contrainte est élevée; au-dessus de 12, le ressort risque de s'emmêler, de flamber et de mal s'appuyer. Le flambage d'un ressort long et élancé (longueur libre par rapport à D, appuis d'extrémité, guidage) n'est pas vérifié ici.">C outside 4–12 flagged; buckling not checked.</li>
+<li data-en="Linear-elastic, round-wire, small-helix-angle model with a constant number of active coils. It does not cover fatigue life, surge/resonance, relaxation or set, corrosion, elevated-temperature derating, non-round wire, or variable-pitch/conical springs. Do not run the spring solid in service — leave clearance for coil clash and tolerances." data-fr="Modèle élastique linéaire, fil rond, faible angle d'hélice, nombre de spires actives constant. Il ne couvre pas la durée de vie en fatigue, les ondes de choc/résonance, la relaxation ou la déformation permanente, la corrosion, la réduction à haute température, le fil non rond, ni les ressorts à pas variable ou coniques. Ne faites pas fonctionner le ressort à spires jointives — laissez un jeu pour le choc des spires et les tolérances.">No fatigue/surge/relaxation; never run solid.</li>
+</ul></div>
+<div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements">References &amp; basis</h2><ul>
+<li><span data-en="Rate, spring index, Wahl correction and solid-height relations — standard machine-design references for helical compression springs (public-domain formulas, as shown above)." data-fr="Relations de raideur, d'indice, de correction de Wahl et de hauteur à spires jointives — références standard de conception mécanique pour les ressorts de compression hélicoïdaux (formules du domaine public, ci-dessus).">Rate / index / Wahl / solid height — standard machine-design references.</span></li>
+<li><span data-en="Design and dimensional references to consult for the actual spring, cited by number only (no tables reproduced): " data-fr="Références de conception et dimensionnelles à consulter pour le ressort réel, citées par numéro seulement (aucun tableau reproduit) : ">Consult for the actual spring, cited by number only: </span><span class='src'>EN 13906-1; ASME B18.21.1.</span></li>
+<li><span data-en="Typical shear-modulus values by material family — spring manufacturer's wire data for the actual grade governs." data-fr="Valeurs typiques du module de cisaillement par famille de matériaux — les données du fabricant pour la nuance réelle du fil prévalent.">Typical G by material family — manufacturer grade data governs.</span></li>
+</ul></div>
+<p class="note" data-en="Related tools:" data-fr="Outils connexes :">Related tools:</p><div class="related"><a href="bearing-life-calculator.html" data-en="Bearing Life (L10)" data-fr="Durée de vie des roulements (L10)">Bearing Life (L10)</a><a href="shaft-torque-power-calculator.html" data-en="Shaft Torque &amp; Power" data-fr="Couple et puissance d'arbre">Shaft Torque &amp; Power</a><a href="bolt-torque-calculator.html" data-en="Bolt Torque &amp; Preload" data-fr="Couple de serrage et précharge des boulons">Bolt Torque &amp; Preload</a></div>
+<div class="faq"><h2 data-en="Frequently asked questions" data-fr="Questions fréquentes">Frequently asked questions</h2>
+<h3 data-en="How is the rate of a helical compression spring calculated?" data-fr="Comment calcule-t-on la raideur d'un ressort de compression hélicoïdal ?">How is the rate of a helical compression spring calculated?</h3>
+<p data-en="For a round-wire helical compression spring, k = G·d⁴/(8·D³·Na), where G is the shear modulus, d the wire diameter, D the mean coil diameter and Na the number of active coils. With G in GPa (1 GPa = 1000 N/mm²) and d and D in mm, k comes out in N/mm. Force at a deflection x is F = k·x." data-fr="Pour un ressort de compression hélicoïdal en fil rond, k = G·d⁴/(8·D³·Na), où G est le module de cisaillement, d le diamètre du fil, D le diamètre moyen des spires et Na le nombre de spires actives. Avec G en GPa (1 GPa = 1000 N/mm²) et d et D en mm, k s'obtient en N/mm. La force à une flèche x est F = k·x.">k = G·d⁴/(8·D³·Na); F = k·x.</p>
+<h3 data-en="What are the spring index and the Wahl factor?" data-fr="Que sont l'indice du ressort et le facteur de Wahl ?">What are the spring index and the Wahl factor?</h3>
+<p data-en="The spring index C = D/d compares mean coil diameter with wire diameter; about 4 to 12 is the usual practical range. The Wahl factor Kw = (4C−1)/(4C−4) + 0.615/C corrects the nominal torsional shear stress for wire curvature and direct shear, giving the corrected stress τ = Kw·8·F·D/(π·d³), which peaks at the inside of the coil." data-fr="L'indice du ressort C = D/d compare le diamètre moyen des spires au diamètre du fil; environ 4 à 12 est la plage pratique habituelle. Le facteur de Wahl Kw = (4C−1)/(4C−4) + 0,615/C corrige la contrainte nominale de cisaillement en torsion pour la courbure du fil et le cisaillement direct, donnant la contrainte corrigée τ = Kw·8·F·D/(π·d³), maximale à l'intérieur de la spire.">C = D/d (≈4–12); Kw corrects τ for curvature + direct shear.</p>
+<h3 data-en="Does the corrected shear stress tell me the spring is safe?" data-fr="La contrainte de cisaillement corrigée me dit-elle si le ressort est sûr ?">Does the corrected shear stress tell me the spring is safe?</h3>
+<p data-en="No. This page computes the stress but does not check it against a material allowable. The allowable depends on the wire material and grade, wire diameter, static versus fatigue duty, presetting or shot peening, and temperature. Compare the stress — including at solid height — with the spring manufacturer's data or the applicable standard for the actual material before using the spring." data-fr="Non. Cette page calcule la contrainte mais ne la compare à aucune contrainte admissible de matériau. L'admissible dépend du matériau et de la nuance du fil, du diamètre du fil, du service statique ou en fatigue, du préformage ou du grenaillage, et de la température. Comparez la contrainte — y compris à spires jointives — aux données du fabricant du ressort ou à la norme applicable pour le matériau réel avant d'utiliser le ressort.">No — allowable depends on material, d, duty, temperature.</p>
+</div>
+<p class="disclaimer" data-en="Estimation / preliminary-screening tool only — not a substitute for design by a licensed engineer using the current applicable standard and manufacturer data. Formulas are public-domain engineering relations; standard references are cited for traceability, no standard tables are reproduced. Verify all inputs and results before use." data-fr="Outil d'estimation / de présélection seulement — ne remplace pas la conception par un ingénieur selon la norme applicable en vigueur et les données du fabricant. Les formules sont des relations d'ingénierie du domaine public; les normes sont citées à titre de référence, aucun tableau de norme n'est reproduit. Vérifiez toutes les données et les résultats avant usage.">Estimation tool only — verify before use.</p>
+</div><script>
+function setLang(l){document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-fr').classList.toggle('active',l==='fr');document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset[l])e.innerHTML=e.dataset[l]});try{localStorage.setItem('ohmzone-lang',l)}catch(e){} if(window.calc)calc();}
+const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;
+const fmt=(x,d=1)=>isFinite(x)?x.toLocaleString('en-CA',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+function calc(){let d=num('d'),D=num('D'),Na=num('Na'),G=num('G'),x=num('x'),L0raw=$('L0').value.trim(),L0=L0raw===''?NaN:parseFloat(L0raw);
+let ok=d>0&&D>0&&Na>0&&G>0&&x>=0;
+let k=ok?G*1000*Math.pow(d,4)/(8*Math.pow(D,3)*Na):NaN;
+let F=isFinite(k)?k*x:NaN,C=d>0?D/d:NaN;
+let Kw=C>1?(4*C-1)/(4*C-4)+0.615/C:NaN;
+let tau=(isFinite(F)&&isFinite(Kw))?Kw*8*F*D/(Math.PI*Math.pow(d,3)):NaN;
+let tau0=isFinite(F)?8*F*D/(Math.PI*Math.pow(d,3)):NaN;
+let Hs=d>0&&Na>0?(Na+2)*d:NaN;
+let hasL0=isFinite(L0)&&L0>0;
+let Lload=hasL0?L0-x:NaN,travel=hasL0&&isFinite(Hs)?L0-Hs:NaN,remain=isFinite(travel)?travel-x:NaN;
+let pct=isFinite(travel)&&travel>0?x/travel*100:NaN;
+$('hero').innerHTML=fmt(k,k<10?3:2)+' <small>N/mm &nbsp;·&nbsp; F = '+fmt(F,1)+' N</small>';
+$('rows').innerHTML=
+row('Spring rate k / Raideur k',fmt(k,k<10?3:2)+' N/mm')+
+row('Force at deflection F = k·x / Force à la flèche F = k·x',fmt(F,1)+' N')+
+row('Spring index C = D/d / Indice du ressort C = D/d',fmt(C,2))+
+row('Wahl factor Kw / Facteur de Wahl Kw',fmt(Kw,3))+
+row('Corrected shear stress τ / Contrainte de cisaillement corrigée τ',fmt(tau,0)+' MPa')+
+row('Uncorrected shear stress / Contrainte non corrigée',fmt(tau0,0)+' MPa')+
+row('Solid height Hs ≈ (Na+2)·d / Hauteur à spires jointives Hs ≈ (Na+2)·d',fmt(Hs,1)+' mm')+
+row('Outside / inside diameter / Diamètres extérieur / intérieur',fmt(D+d,1)+' / '+fmt(D-d,1)+' mm')+
+row('Loaded length L0 − x / Longueur sous charge L0 − x',hasL0?fmt(Lload,1)+' mm':'—')+
+row('Travel to solid, remaining / Course jusqu\'aux spires jointives, restante',hasL0?fmt(travel,1)+' mm, '+fmt(remain,1)+' mm ('+fmt(pct,0)+'%)':'—');}
+function row(k,v){return '<div class="res-row"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>';}
+const IDS=['d','D','Na','G','x','L0'];
+function presetG(g){$('G').value=g;calc();document.dispatchEvent(new Event('input',{bubbles:true}));}
+function curLang(){return document.documentElement.lang==='fr'?'fr':'en';}
+function feedback(en,fr){const m=$('shareMsg');if(m)m.textContent=curLang()==='fr'?fr:en;}
+async function copyText(t,en,fr){try{await navigator.clipboard.writeText(t);}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_){}ta.remove();}feedback(en,fr);}
+function shareLink(){const u=new URL(location.href);u.search='';IDS.forEach(id=>u.searchParams.set(id,$(id).value));u.searchParams.set('lang',curLang());history.replaceState(null,'',u);copyText(u.toString(),'Link copied — it restores these inputs.','Lien copié — il restaure ces données.');}
+function copyResult(){const lines=[curLang()==='fr'?'Raideur d\'un ressort de compression hélicoïdal — OhmZone':'Helical Compression Spring Stiffness — OhmZone',$('hero').textContent.trim()];document.querySelectorAll('#rows .res-row').forEach(r=>lines.push(r.querySelector('.k').textContent.trim()+': '+r.querySelector('.v').textContent.trim()));lines.push(location.href.split('?')[0]);copyText(lines.join('\n'),(document.documentElement.lang==='fr'?'Résultat copié.':'Result copied.'),'Résultat copié.');}
+(function restore(){try{const q=new URLSearchParams(location.search);IDS.forEach(id=>{if(q.has(id)&&$(id))$(id).value=q.get(id);});if(q.get('lang')==='fr'||q.get('lang')==='en')localStorage.setItem('ohmzone-lang',q.get('lang'));}catch(e){}})();
+try{setLang(localStorage.getItem('ohmzone-lang')||'en')}catch(e){calc()}
+</script>
+<script>
+(function(){
+ document.querySelectorAll('input[type=number]').forEach(function(i){i.setAttribute('inputmode','decimal')});
+ var bar=document.createElement('div');bar.className='sticky-result';
+ bar.innerHTML='<span class="lab">Result / Résultat</span><span class="val" id="stickyVal">—</span>';
+ document.body.appendChild(bar);
+ var card=document.querySelector('.res-card');
+ var warn=document.createElement('div');warn.className='warn';warn.id='physWarn';if(card)card.appendChild(warn);
+ var optional=['x','L0'];
+ function sync(){
+  var hero=document.getElementById('hero');
+  if(hero)document.getElementById('stickyVal').innerHTML=hero.innerHTML;
+  var bad=[];
+  document.querySelectorAll('input[type=number]').forEach(function(i){
+   var v=parseFloat(i.value),opt=optional.indexOf(i.id)>=0;
+   var inv=(i.id==='L0'&&i.value.trim()==='')?false:(isNaN(v)||(!opt&&v<=0)||(opt&&v<0));
+   i.classList.toggle('invalid',inv); if(inv)bad.push(i.id);
+  });
+  var d=parseFloat(document.getElementById('d').value),D=parseFloat(document.getElementById('D').value);
+  var Na=parseFloat(document.getElementById('Na').value),x=parseFloat(document.getElementById('x').value);
+  var L0raw=document.getElementById('L0').value.trim(),L0=L0raw===''?NaN:parseFloat(L0raw);
+  var C=(d>0)?D/d:NaN,Hs=(d>0&&Na>0)?(Na+2)*d:NaN;
+  var msg='';
+  if(bad.length)msg='Check inputs: d, D, Na and G must be positive (x and L0 may be 0/blank). / Vérifiez les données : d, D, Na et G doivent être positifs (x et L0 peuvent être 0/vide).';
+  if(!msg&&isFinite(C)&&C<=1)msg='⚠ Mean coil diameter D must exceed wire diameter d (C > 1). / Le diamètre moyen D doit dépasser le diamètre du fil d (C > 1).';
+  if(!msg&&isFinite(L0)&&isFinite(Hs)&&L0<=Hs)msg='⚠ Free length L0 is at or below the approximate solid height — no usable travel. Check L0, Na and the end type. / La longueur libre L0 est égale ou inférieure à la hauteur approximative à spires jointives — aucune course utile. Vérifiez L0, Na et le type d\'extrémités.';
+  if(!msg&&isFinite(L0)&&isFinite(Hs)&&isFinite(x)&&x>=L0-Hs)msg='⚠ Deflection reaches or exceeds solid height (coil bind) — force and stress above are no longer valid. Reduce x or lengthen the spring. / La flèche atteint ou dépasse la hauteur à spires jointives (blocage des spires) — la force et la contrainte ci-dessus ne sont plus valides. Réduisez x ou allongez le ressort.';
+  if(!msg&&isFinite(C)&&(C<4||C>12))msg='⚠ Spring index C = '+C.toFixed(2)+' is outside the usual 4–12 range — manufacturability, stress concentration, tangling or buckling need a closer look. / L\'indice C = '+C.toFixed(2)+' est hors de la plage habituelle de 4 à 12 — fabricabilité, concentration de contrainte, emmêlement ou flambage à examiner de près.';
+  warn.textContent=msg;warn.classList.toggle('show',!!msg);
+ }
+ document.addEventListener('input',function(){setTimeout(sync,0)});
+ document.addEventListener('change',function(){setTimeout(sync,0)});
+ setInterval(sync,800);sync();
+})();
+</script>
+</body></html>

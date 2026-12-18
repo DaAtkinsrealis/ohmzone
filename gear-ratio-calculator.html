@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gear Ratio &amp; Centre Distance Calculator / Rapport d'engrenage et entraxe — OhmZone</title><meta name="description" content="Spur gear ratio i=z2/z1, pitch diameters, centre distance a=m(z1+z2)/2, output speed and torque, pitch-line velocity and tangential tooth force from module, teeth, rpm, torque and efficiency.">
+<link rel="canonical" href="https://www.ohmzone.space/gear-ratio-calculator.html">
+<meta property="og:title" content="Gear Ratio &amp; Centre Distance Calculator — OhmZone"><meta property="og:description" content="Spur gear ratio, pitch diameters, centre distance, output rpm/torque, pitch-line velocity and tangential force."><meta property="og:url" content="https://www.ohmzone.space/gear-ratio-calculator.html"><meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a1728">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<script defer src="/_vercel/insights/script.js"></script><style>
+*{box-sizing:border-box}body{background:#0d1420;color:#e7edf3;font-family:'IBM Plex Sans',system-ui,sans-serif;margin:0;line-height:1.55}
+a{color:#3b9eff;text-decoration:none}a:hover{text-decoration:underline}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,17,25,.94);border-bottom:1px solid #233248;backdrop-filter:blur(6px)}
+.topnav-in{max-width:1040px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px;color:#e7edf3}.brand span{color:#3b9eff}
+.navlinks{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.navlinks a{color:#8fa8c2;font-size:13.5px;padding:6px 12px;border-radius:16px;border:1px solid transparent}
+.navlinks a:hover{color:#e7edf3;text-decoration:none;border-color:#233248}
+.navlinks a.active{background:#f2a93b;color:#1a1000;font-weight:700}
+.lang-switch{display:flex;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px}
+.lang-switch button{border:none;background:transparent;color:#8fa8c2;padding:4px 12px;border-radius:13px;cursor:pointer;font:inherit;font-size:13px}
+.lang-switch button.active{background:#f2a93b;color:#1a1000;font-weight:700}
+.wrap{max-width:1040px;margin:0 auto;padding:34px 22px 90px}
+.crumb{font-family:monospace;font-size:12px;color:#7f93a8;text-transform:uppercase;letter-spacing:.08em}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(27px,4.4vw,42px);margin:8px 0 6px;line-height:1.15}h1 span{color:#f2a93b}
+.sub{color:#9db2c6;max-width:760px;margin:0 0 8px}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin:22px 0}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.panel{background:#121c2b;border:1px solid #233248;border-radius:12px;padding:22px}
+.panel h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 16px;color:#cfe0ef}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}
+label{display:block;font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#7f93a8;margin-bottom:6px}
+input,select{width:100%;background:#0a1119;border:1px solid #2b3f5c;color:#e7edf3;padding:10px;border-radius:7px;font:inherit}
+input:focus,select:focus{outline:2px solid #3b9eff;outline-offset:1px}
+.res-card{background:linear-gradient(160deg,#13263c,#101a29);border:1px solid #2f5678;border-radius:12px;padding:22px}
+.res-card h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 14px;color:#cfe0ef}
+.res-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #233248;font-size:14.5px}
+.res-row:last-child{border-bottom:none}
+.res-row .k{color:#8fa8c2}.res-row .v{font-family:monospace;color:#4fb8ae;font-weight:600;text-align:right}
+.res-hero{font-family:monospace;font-size:clamp(24px,3.6vw,34px);color:#f2a93b;font-weight:700;margin:2px 0 4px}
+.res-hero small{font-size:14px;color:#8fa8c2;font-weight:400}
+.formula{background:#0a1119;border:1px solid #233248;border-left:3px solid #f2a93b;border-radius:8px;padding:14px 18px;font-family:monospace;font-size:14px;color:#cfe0ef;margin:18px 0;overflow-x:auto}
+.refs{background:#101826;border:1px solid #233248;border-radius:12px;padding:20px 22px;margin:18px 0}
+.refs h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 10px}
+.refs li{margin:6px 0;color:#b9c9da;font-size:14px}.refs .src{color:#7f93a8}
+.related{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.related a{border:1px solid #2b3f5c;border-radius:18px;padding:7px 14px;font-size:13.5px;color:#cfe0ef;background:#121c2b}
+.related a:hover{border-color:#f2a93b;text-decoration:none}
+.disclaimer{font-family:monospace;font-size:11.5px;color:#7f93a8;border-left:2px solid #8a672a;padding:9px 13px;background:#0f1826;border-radius:0 8px 8px 0;margin-top:22px}
+.note{color:#8fa8c2;font-size:13.5px}
+
+/* Gemini P0 polish 2026-12-15 */
+:root{--canvas:#0D1015;--panel:#151A22;--input:#0B0E13;--text:#F3F5F7;--text2:#B8C0CC;--text3:#7E8896;--accent:#F2A93B;--line:#232B36}
+body{background:var(--canvas);color:var(--text)}
+.topnav{background:rgba(13,16,21,.94);border-bottom-color:var(--line)}
+.brand{color:var(--text)}.brand span{color:var(--accent)}
+.navlinks a{color:var(--text2)}.navlinks a:hover{color:var(--text);border-color:var(--line)}
+.navlinks a.active,.lang-switch button.active{background:var(--accent);color:#171106}
+.lang-switch{background:var(--input);border-color:var(--line)}.lang-switch button{color:var(--text2)}
+.wrap{max-width:1120px;padding-top:26px}
+.crumb{color:var(--text3)}h1{font-size:clamp(24px,3vw,28px);letter-spacing:-.01em}h1 span{color:var(--accent)}
+.sub,.note{color:var(--text2)}
+.cols{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+.panel,.refs{background:var(--panel);border-color:var(--line);border-radius:14px}
+.panel h2,.res-card h2,.refs h2{color:var(--text);font-size:15px;letter-spacing:.02em}
+label{color:var(--text3)}
+input,select{background:var(--input);border-color:#2A333F;color:var(--text);font-variant-numeric:tabular-nums;min-height:44px}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+input.invalid{border-color:#E5534B;outline:1px solid #E5534B}
+.res-card{background:linear-gradient(160deg,#181E28,#12161E);border-color:#2E3947;border-radius:14px;position:sticky;top:70px}
+.res-hero{font-size:clamp(28px,3.4vw,36px);color:var(--accent);font-variant-numeric:tabular-nums;font-family:ui-monospace,'IBM Plex Mono',monospace}
+.res-hero small{color:var(--text2)}
+.res-row{border-bottom-color:var(--line)}.res-row .k{color:var(--text2)}
+.res-row .v{color:var(--text);font-variant-numeric:tabular-nums;font-family:ui-monospace,monospace}
+.formula{background:var(--input);border-color:var(--line);border-left-color:var(--accent);color:var(--text2);font-variant-numeric:tabular-nums}
+.refs li{color:var(--text2)}.refs .src{color:var(--text3)}
+.related a{background:var(--panel);border-color:var(--line);color:var(--text2)}
+.disclaimer{background:#12161E;color:var(--text3);border-left-color:var(--accent)}
+.warn{display:none;margin-top:12px;padding:10px 12px;border-radius:8px;background:rgba(229,83,75,.12);border:1px solid rgba(229,83,75,.55);color:#FFB4AC;font-size:13.5px}
+.warn.show{display:block}
+.sticky-result{display:none}
+@media(max-width:820px){.cols{grid-template-columns:1fr}.res-card{position:static}
+.sticky-result{display:flex;justify-content:space-between;align-items:center;gap:12px;position:fixed;left:10px;right:10px;bottom:10px;z-index:20;background:rgba(21,26,34,.97);border:1px solid #2E3947;border-radius:12px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.sticky-result .lab{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}
+.sticky-result .val{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:19px;font-weight:700;color:var(--accent);text-align:right}
+.wrap{padding-bottom:110px}}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.chip{background:var(--input);border:1px solid #2A333F;color:var(--text2);border-radius:18px;padding:8px 12px;cursor:pointer;font:inherit;font-size:13px;min-height:40px;max-width:100%;overflow-wrap:anywhere;text-align:left}
+.chip:hover,.chip:focus{border-color:var(--accent);color:var(--text)}
+.chip b{color:var(--accent);font-weight:600}
+.preset-note,.temp-note{color:var(--text2);font-size:12.5px;margin:0 0 14px;overflow-wrap:anywhere}
+.temp-note{margin:8px 0 0;border-left:2px solid var(--accent);padding:6px 9px;background:rgba(242,169,59,.07);border-radius:0 6px 6px 0}
+.adv{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(0,0,0,.14);min-width:0}
+.adv summary{cursor:pointer;color:var(--text2);font-size:13.5px;font-weight:600;padding:4px 0;overflow-wrap:anywhere}
+.adv .grid{margin-top:12px}
+.panel,.res-card,.grid>div{min-width:0}
+input,select{min-width:0;max-width:100%}
+.res-row .k{min-width:0;overflow-wrap:anywhere}.res-row .v{overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.act-btn{background:var(--input);border:1px solid #2A333F;color:var(--text);border-radius:8px;padding:9px 13px;cursor:pointer;font:inherit;font-size:13.5px;min-height:42px;max-width:100%;overflow-wrap:anywhere}
+.act-btn:hover,.act-btn:focus{border-color:var(--accent)}
+.share-msg{color:var(--accent);font-size:13px;margin:8px 0 0;min-height:1.2em;overflow-wrap:anywhere}
+.faq{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0;min-width:0}
+.faq h2{font-family:'Space Grotesk',sans-serif;font-size:15px;margin:0 0 10px;color:var(--text)}
+.faq h3{font-size:14.5px;margin:14px 0 4px;color:var(--text);overflow-wrap:anywhere}
+.faq p{color:var(--text2);font-size:14px;margin:0;overflow-wrap:anywhere}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the gear ratio of a spur gear pair calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Ratio i = z2/z1, the gear teeth divided by the pinion teeth. Output speed n2 = n1/i, so a 20-tooth pinion driving a 60-tooth gear gives i = 3.00 and one third of the input speed. An external pair also reverses the direction of rotation."}}, {"@type": "Question", "name": "How do module and teeth set the centre distance?", "acceptedAnswer": {"@type": "Answer", "text": "Pitch diameter d = m·z for each gear, and centre distance a = m(z1+z2)/2 for a standard external spur pair without profile shift. Module 3 mm with 20 and 60 teeth gives pitch diameters of 60 and 180 mm and a centre distance of 120 mm."}}, {"@type": "Question", "name": "How are output torque and tangential tooth force found?", "acceptedAnswer": {"@type": "Answer", "text": "Output torque T2 = T1·i·η, where η is the mesh efficiency as a fraction. Tangential force at the pitch circle Ft = 2T1/d1, with T1 in N·m and d1 in metres. This page does not check tooth bending or contact strength."}}]}
+</script></head><body>
+
+<nav class="topnav"><div class="topnav-in">
+<a class="brand" href="index.html">Ohm<span>Zone</span></a>
+<div class="navlinks">
+<a href="index.html?cat=power"><span data-en="⚡ Power" data-fr="⚡ Puissance">⚡ Power</span></a>
+<a href="index.html?cat=mechanical" class="active"><span data-en="⚙ Mechanical" data-fr="⚙ Mécanique">⚙ Mechanical</span></a>
+<a href="index.html?cat=fire-alarm"><span data-en="🔥 Fire Alarm" data-fr="🔥 Alarme incendie">🔥 Fire Alarm</span></a>
+<a href="index.html?cat=fire-protection"><span data-en="💧 Fire Protection" data-fr="💧 Protection incendie">💧 Fire Protection</span></a>
+</div>
+<div class="lang-switch"><button id="btn-en" class="active" onclick="setLang('en')">EN</button><button id="btn-fr" onclick="setLang('fr')">FR</button></div>
+</div></nav>
+
+<div class="wrap">
+<p class="crumb"><a href="index.html">OhmZone</a> / <a href="index.html?cat=mechanical" data-en="Mechanical" data-fr="Mécanique">Mechanical</a> / <span data-en="Gear Ratio &amp; Centre Distance · GR·27" data-fr="Rapport d'engrenage et entraxe · GR·27">Gear Ratio &amp; Centre Distance · GR·27</span></p>
+<h1 data-en="Gear Ratio &amp; <span>Centre Distance</span>" data-fr="Rapport d'engrenage et <span>entraxe</span>">Gear Ratio &amp; <span>Centre Distance</span></h1>
+<p class="sub" data-en="Standard external spur gear pair: ratio, pitch diameters and centre distance from module and tooth counts, plus output speed and torque, pitch-line velocity and tangential tooth force." data-fr="Paire d'engrenages droits extérieurs standard : rapport, diamètres primitifs et entraxe à partir du module et des nombres de dents, plus la vitesse et le couple de sortie, la vitesse tangentielle au primitif et l'effort tangentiel sur la dent.">Standard external spur pair: ratio, pitch diameters, centre distance, output speed/torque, pitch-line velocity and tangential force.</p>
+
+<div class="cols"><div class="panel"><h2 data-en="Inputs" data-fr="Données">Inputs</h2>
+<div class="chips" role="group" aria-label="Module presets / Préréglages de module">
+<button type="button" class="chip" onclick="presetM(1)"><b data-en="Module" data-fr="Module">Module</b> <span>m 1 mm</span></button>
+<button type="button" class="chip" onclick="presetM(2)"><b data-en="Module" data-fr="Module">Module</b> <span>m 2 mm</span></button>
+<button type="button" class="chip" onclick="presetM(3)"><b data-en="Module" data-fr="Module">Module</b> <span>m 3 mm</span></button>
+<button type="button" class="chip" onclick="presetM(5)"><b data-en="Module" data-fr="Module">Module</b> <span>m 5 mm</span></button>
+</div>
+<p class="preset-note" data-en="Chips set common metric module values only — module alone does not prove tooth strength; material, face width, quality and load spectrum still govern." data-fr="Les boutons règlent seulement des modules métriques courants — le module seul ne prouve pas la résistance des dents; le matériau, la largeur de denture, la qualité et le spectre de charge gouvernent toujours.">Module presets only — strength still depends on material, face width, quality and load.</p>
+<div class="grid">
+<div><label for="m" data-en="Module m (mm)" data-fr="Module m (mm)">Module m (mm)</label><input id="m" type="number" value="3" step="any" oninput="calc()"></div>
+<div><label for="z1" data-en="Pinion teeth z1" data-fr="Dents du pignon z1">Pinion teeth z1</label><input id="z1" type="number" value="20" step="1" oninput="calc()">
+<p class="temp-note" data-en="Whole teeth only. Below about 17 teeth a standard 20° full-depth pinion is undercut unless profile-shifted." data-fr="Dents entières seulement. Sous environ 17 dents, un pignon standard à 20° et hauteur complète est détalonné sans déport de profil.">Whole teeth; &lt; ~17 undercut (20° standard).</p></div>
+<div><label for="z2" data-en="Gear teeth z2" data-fr="Dents de la roue z2">Gear teeth z2</label><input id="z2" type="number" value="60" step="1" oninput="calc()"></div>
+<div><label for="n1" data-en="Input speed n1 (rpm)" data-fr="Vitesse d'entrée n1 (tr/min)">Input speed n1 (rpm)</label><input id="n1" type="number" value="1450" step="any" oninput="calc()"></div>
+<div><label for="T1" data-en="Input torque T1 (N·m)" data-fr="Couple d'entrée T1 (N·m)">Input torque T1 (N·m)</label><input id="T1" type="number" value="100" step="any" oninput="calc()"></div>
+<div><label for="eta" data-en="Mesh efficiency η (%)" data-fr="Rendement de l'engrènement η (%)">Mesh efficiency η (%)</label><input id="eta" type="number" value="98" step="any" oninput="calc()">
+<p class="temp-note" data-en="One external spur mesh is often roughly 97–99% when well lubricated; bearings, seals and churning are extra. Confirm for the real gearbox." data-fr="Un engrènement droit extérieur bien lubrifié est souvent d'environ 97 à 99 %; les roulements, les joints et le barbotage s'ajoutent. Confirmez pour le réducteur réel.">Typical mesh ≈ 97–99%; bearings/seals extra.</p></div>
+</div>
+<p class="note" data-en="Worked example: m = 3 mm, z1 = 20, z2 = 60, n1 = 1450 rpm, T1 = 100 N·m, η = 98% → i = 3.00, d1 = 60 mm, d2 = 180 mm, a = 120 mm, n2 = 483 rpm, T2 = 294 N·m, pitch-line velocity 4.56 m/s, Ft = 3333 N." data-fr="Exemple : m = 3 mm, z1 = 20, z2 = 60, n1 = 1450 tr/min, T1 = 100 N·m, η = 98 % → i = 3,00, d1 = 60 mm, d2 = 180 mm, a = 120 mm, n2 = 483 tr/min, T2 = 294 N·m, vitesse tangentielle au primitif 4,56 m/s, Ft = 3333 N.">Worked example: m=3, 20/60, 1450 rpm, 100 N·m, 98% → i=3.00, a=120 mm, 483 rpm, 294 N·m.</p></div>
+<div class="res-card"><h2 data-en="Results" data-fr="Résultats">Results</h2>
+<div class="res-hero" id="hero">—</div><div id="rows"></div>
+<div class="actions"><button type="button" class="act-btn" id="shareBtn" onclick="shareLink()" data-en="🔗 Share link" data-fr="🔗 Partager le lien">🔗 Share link</button><button type="button" class="act-btn" id="copyBtn" onclick="copyResult()" data-en="📋 Copy result" data-fr="📋 Copier le résultat">📋 Copy result</button></div>
+<p class="share-msg" id="shareMsg" aria-live="polite"></p></div></div>
+<div class="formula">i = z<sub>2</sub>/z<sub>1</sub> &nbsp;·&nbsp; d = m·z &nbsp;·&nbsp; a = m(z<sub>1</sub>+z<sub>2</sub>)/2 &nbsp;·&nbsp; n<sub>2</sub> = n<sub>1</sub>/i &nbsp;·&nbsp; T<sub>2</sub> = T<sub>1</sub>·i·η &nbsp;·&nbsp; v = πd<sub>1</sub>n<sub>1</sub>/60 &nbsp;·&nbsp; F<sub>t</sub> = 2T<sub>1</sub>/d<sub>1</sub></div>
+<div class="refs"><h2 data-en="Caveats — read this" data-fr="Limites — à lire">Caveats — read this</h2><ul>
+<li data-en="Standard external spur gears, no profile shift (addendum modification), no helical angle. Helical gears use the transverse module and add axial thrust; internal gears use a = m(z2 − z1)/2 — neither is modelled here." data-fr="Engrenages droits extérieurs standard, sans déport de profil, sans angle d'hélice. Les engrenages hélicoïdaux utilisent le module apparent et ajoutent une poussée axiale; les engrenages intérieurs utilisent a = m(z2 − z1)/2 — ni l'un ni l'autre n'est modélisé ici.">External spur, no profile shift/helix; internal/helical differ.</li>
+<li data-en="Centre distance is the nominal pitch value. Real housings need backlash, tooth-thickness and centre-distance tolerances, thermal expansion and bearing play allowed for — do not machine to the nominal alone." data-fr="L'entraxe est la valeur primitive nominale. Les carters réels exigent le jeu entre dents, les tolérances d'épaisseur de dent et d'entraxe, la dilatation thermique et le jeu des roulements — n'usinez pas sur la seule valeur nominale.">Nominal centre distance only — backlash/tolerances extra.</li>
+<li data-en="Geometry and kinematics only: tooth bending, contact (pitting) strength, scuffing, wear, noise and service life are NOT checked. Rate the pair to the applicable gear standard and manufacturer data before use." data-fr="Géométrie et cinématique seulement : la flexion des dents, la résistance au contact (piqûres), le grippage, l'usure, le bruit et la durée de vie ne sont PAS vérifiés. Dimensionnez la paire selon la norme d'engrenages applicable et les données du fabricant avant usage.">No bending/contact/scuffing/life check.</li>
+<li data-en="Efficiency is a single assumed constant applied to torque. It varies with load, speed, lubricant and temperature, and excludes bearings, seals and oil churning unless you fold them into η." data-fr="Le rendement est une constante supposée appliquée au couple. Il varie avec la charge, la vitesse, le lubrifiant et la température, et exclut les roulements, les joints et le barbotage sauf si vous les incluez dans η.">η assumed constant; excludes bearings/seals/churning.</li>
+<li data-en="An external pair reverses rotation direction. Ft is the tangential component at the pitch circle only — radial separating force, bearing reactions and shaft deflection need the pressure angle and layout." data-fr="Une paire extérieure inverse le sens de rotation. Ft est seulement la composante tangentielle au cercle primitif — l'effort radial de séparation, les réactions de roulements et la flexion d'arbre exigent l'angle de pression et la disposition.">Direction reverses; Ft tangential only.</li>
+</ul></div>
+<div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements">References &amp; basis</h2><ul>
+<li><span data-en="Spur-gear geometry, ratio and centre-distance relations — standard machine-design references; tooth rating basis cited by number only: " data-fr="Géométrie des engrenages droits, rapport et relations d'entraxe — références standard de conception mécanique; base de calcul des dents citée par numéro seulement : ">Gear geometry/ratio/centre distance — rating basis by number only: </span><span class='src'>ISO 6336; AGMA 2001.</span></li>
+<li><span data-en="No tables, factors or rating procedures from those standards are reproduced here; use the current editions for any strength or life verification." data-fr="Aucun tableau, facteur ou procédure de calcul de ces normes n'est reproduit ici; utilisez les éditions en vigueur pour toute vérification de résistance ou de durée de vie.">No standard tables/factors reproduced — use current editions.</span></li>
+</ul></div>
+<p class="note" data-en="Related tools:" data-fr="Outils connexes :">Related tools:</p><div class="related"><a href="shaft-torque-power-calculator.html" data-en="Shaft Torque &amp; Power" data-fr="Couple et puissance d'arbre">Shaft Torque &amp; Power</a><a href="bearing-life-calculator.html" data-en="Bearing Life" data-fr="Durée de vie des roulements">Bearing Life</a><a href="fan-pump-affinity-calculator.html" data-en="Fan &amp; Pump Affinity Laws" data-fr="Lois d'affinité des ventilateurs et des pompes">Fan &amp; Pump Affinity Laws</a></div>
+<div class="faq"><h2 data-en="Frequently asked questions" data-fr="Questions fréquentes">Frequently asked questions</h2>
+<h3 data-en="How is the gear ratio of a spur gear pair calculated?" data-fr="Comment calcule-t-on le rapport d'une paire d'engrenages droits ?">How is the gear ratio of a spur gear pair calculated?</h3>
+<p data-en="Ratio i = z2/z1, the gear teeth divided by the pinion teeth. Output speed n2 = n1/i, so a 20-tooth pinion driving a 60-tooth gear gives i = 3.00 and one third of the input speed. An external pair also reverses the direction of rotation." data-fr="Rapport i = z2/z1, les dents de la roue divisées par celles du pignon. La vitesse de sortie n2 = n1/i, donc un pignon de 20 dents entraînant une roue de 60 dents donne i = 3,00 et le tiers de la vitesse d'entrée. Une paire extérieure inverse aussi le sens de rotation.">i = z2/z1; n2 = n1/i; direction reverses.</p>
+<h3 data-en="How do module and teeth set the centre distance?" data-fr="Comment le module et les dents fixent-ils l'entraxe ?">How do module and teeth set the centre distance?</h3>
+<p data-en="Pitch diameter d = m·z for each gear, and centre distance a = m(z1+z2)/2 for a standard external spur pair without profile shift. Module 3 mm with 20 and 60 teeth gives pitch diameters of 60 and 180 mm and a centre distance of 120 mm." data-fr="Diamètre primitif d = m·z pour chaque roue, et entraxe a = m(z1+z2)/2 pour une paire droite extérieure standard sans déport de profil. Un module de 3 mm avec 20 et 60 dents donne des diamètres primitifs de 60 et 180 mm et un entraxe de 120 mm.">d = m·z; a = m(z1+z2)/2.</p>
+<h3 data-en="How are output torque and tangential tooth force found?" data-fr="Comment trouve-t-on le couple de sortie et l'effort tangentiel sur la dent ?">How are output torque and tangential tooth force found?</h3>
+<p data-en="Output torque T2 = T1·i·η, where η is the mesh efficiency as a fraction. Tangential force at the pitch circle Ft = 2T1/d1, with T1 in N·m and d1 in metres. This page does not check tooth bending or contact strength." data-fr="Couple de sortie T2 = T1·i·η, où η est le rendement de l'engrènement en fraction. Effort tangentiel au cercle primitif Ft = 2T1/d1, avec T1 en N·m et d1 en mètres. Cette page ne vérifie ni la flexion ni la résistance au contact des dents.">T2 = T1·i·η; Ft = 2T1/d1; no strength check.</p>
+</div>
+<p class="disclaimer" data-en="Estimation / preliminary-screening tool only — not a substitute for design by a licensed engineer using the current applicable standard and manufacturer data. Formulas are public-domain engineering relations; standard references are cited for traceability, no standard tables are reproduced. Verify all inputs and results before use." data-fr="Outil d'estimation / de présélection seulement — ne remplace pas la conception par un ingénieur selon la norme applicable en vigueur et les données du fabricant. Les formules sont des relations d'ingénierie du domaine public; les normes sont citées à titre de référence, aucun tableau de norme n'est reproduit. Vérifiez toutes les données et les résultats avant usage.">Estimation tool only — verify before use.</p>
+</div><script>
+function setLang(l){document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-fr').classList.toggle('active',l==='fr');document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset[l])e.innerHTML=e.dataset[l]});try{localStorage.setItem('ohmzone-lang',l)}catch(e){} if(window.calc)calc();}
+const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;
+const fmt=(x,d=1)=>isFinite(x)?x.toLocaleString('en-CA',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+function calc(){let m=num('m'),z1=num('z1'),z2=num('z2'),n1=num('n1'),T1=num('T1'),eta=num('eta')/100;
+let i=z1>0?z2/z1:NaN,d1=m*z1,d2=m*z2,a=m*(z1+z2)/2;
+let n2=i>0?n1/i:NaN,T2=T1*i*eta;
+let v=Math.PI*(d1/1000)*n1/60,Ft=d1>0?2*T1/(d1/1000):NaN;
+let P1=T1*2*Math.PI*n1/60/1000,P2=P1*eta;
+$('hero').innerHTML='i = '+fmt(i,2)+' : 1 <small>·&nbsp; a = '+fmt(a,1)+' mm</small>';
+$('rows').innerHTML=
+row('Gear ratio i = z2/z1 / Rapport i = z2/z1',fmt(i,3)+' : 1')+
+row('Pinion pitch diameter d1 / Diamètre primitif du pignon d1',fmt(d1,1)+' mm')+
+row('Gear pitch diameter d2 / Diamètre primitif de la roue d2',fmt(d2,1)+' mm')+
+row('Centre distance a / Entraxe a',fmt(a,2)+' mm')+
+row('Output speed n2 / Vitesse de sortie n2',fmt(n2,1)+' rpm / tr/min')+
+row('Output torque T2 / Couple de sortie T2',fmt(T2,1)+' N·m')+
+row('Pitch-line velocity v / Vitesse tangentielle au primitif v',fmt(v,2)+' m/s')+
+row('Tangential force Ft / Effort tangentiel Ft',fmt(Ft,0)+' N ('+fmt(Ft/1000,2)+' kN)')+
+row('Power in → out / Puissance entrée → sortie',fmt(P1,2)+' → '+fmt(P2,2)+' kW');}
+function row(k,v){return '<div class="res-row"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>';}
+const IDS=['m','z1','z2','n1','T1','eta'];
+function presetM(v){$('m').value=v;calc();document.dispatchEvent(new Event('input',{bubbles:true}));}
+function curLang(){return document.documentElement.lang==='fr'?'fr':'en';}
+function feedback(en,fr){const m=$('shareMsg');if(m)m.textContent=curLang()==='fr'?fr:en;}
+async function copyText(t,en,fr){try{await navigator.clipboard.writeText(t);}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_){}ta.remove();}feedback(en,fr);}
+function shareLink(){const u=new URL(location.href);u.search='';IDS.forEach(id=>u.searchParams.set(id,$(id).value));u.searchParams.set('lang',curLang());history.replaceState(null,'',u);copyText(u.toString(),'Link copied — it restores these inputs.','Lien copié — il restaure ces données.');}
+function copyResult(){const lines=[curLang()==='fr'?"Rapport d'engrenage et entraxe — OhmZone":'Gear Ratio & Centre Distance — OhmZone',$('hero').textContent.trim()];document.querySelectorAll('#rows .res-row').forEach(r=>lines.push(r.querySelector('.k').textContent.trim()+': '+r.querySelector('.v').textContent.trim()));lines.push(location.href.split('?')[0]);copyText(lines.join('\n'),'Result copied.','Résultat copié.');}
+(function restore(){try{const q=new URLSearchParams(location.search);IDS.forEach(id=>{if(q.has(id)&&$(id))$(id).value=q.get(id);});if(q.get('lang')==='fr'||q.get('lang')==='en')localStorage.setItem('ohmzone-lang',q.get('lang'));}catch(e){}})();
+try{setLang(localStorage.getItem('ohmzone-lang')||'en')}catch(e){calc()}
+</script>
+<script>
+(function(){
+ document.querySelectorAll('input[type=number]').forEach(function(i){i.setAttribute('inputmode','decimal')});
+ var bar=document.createElement('div');bar.className='sticky-result';
+ bar.innerHTML='<span class="lab">Result / Résultat</span><span class="val" id="stickyVal">—</span>';
+ document.body.appendChild(bar);
+ var card=document.querySelector('.res-card');
+ var warn=document.createElement('div');warn.className='warn';warn.id='physWarn';if(card)card.appendChild(warn);
+ function sync(){
+  var hero=document.getElementById('hero');
+  if(hero)document.getElementById('stickyVal').innerHTML=hero.innerHTML;
+  var bad=[];
+  document.querySelectorAll('input[type=number]').forEach(function(i){
+   var v=parseFloat(i.value);
+   var inv=isNaN(v)||v<=0||(i.id==='eta'&&v>100)||((i.id==='z1'||i.id==='z2')&&Math.abs(v-Math.round(v))>1e-9);
+   i.classList.toggle('invalid',inv); if(inv)bad.push(i.id);
+  });
+  var msg='';
+  var z1=parseFloat(document.getElementById('z1').value),z2=parseFloat(document.getElementById('z2').value);
+  var m=parseFloat(document.getElementById('m').value),n1=parseFloat(document.getElementById('n1').value);
+  var v=Math.PI*(m*z1/1000)*n1/60;
+  if(bad.length)msg='Check inputs: positive values, whole teeth, efficiency at most 100%. / Vérifiez les données : valeurs positives, dents entières, rendement d\'au plus 100 %.';
+  if(!msg&&(z1<17||z2<17))msg='⚠ Under about 17 teeth a standard 20° pinion is undercut — profile shift or a different tooth form is normally needed. / Sous environ 17 dents, un pignon standard à 20° est détalonné — un déport de profil ou une autre denture est normalement requis.';
+  if(!msg&&isFinite(z1)&&isFinite(z2)&&z2<z1)msg='⚠ z2 < z1: this is a speed increaser (i < 1), output torque falls. / z2 < z1 : multiplicateur de vitesse (i < 1), le couple de sortie diminue.';
+  if(!msg&&isFinite(v)&&v>25)msg='⚠ Pitch-line velocity above 25 m/s — check gear quality, dynamics and lubrication carefully. / Vitesse tangentielle au primitif supérieure à 25 m/s — vérifiez soigneusement la qualité, la dynamique et la lubrification.';
+  warn.textContent=msg;warn.classList.toggle('show',!!msg);
+ }
+ document.addEventListener('input',function(){setTimeout(sync,0)});
+ document.addEventListener('change',function(){setTimeout(sync,0)});
+ setInterval(sync,800);sync();
+})();
+</script>
+</body></html>
