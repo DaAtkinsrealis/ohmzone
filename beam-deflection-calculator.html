@@ -119,20 +119,20 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <button type="button" class="chip" onclick="applyChip('w200')" data-en="W200 joist 5 m" data-fr="Solive W200 5 m">W200 joist 5 m</button>
 </div>
 <div class="cols"><div class="panel"><h2 data-en="Inputs" data-fr="Données">Inputs</h2><div class="grid">
-<div><label data-en="Load case" data-fr="Cas de charge">Load case</label><select id="case" onchange="calc()">
+<div><label for="case" data-en="Load case" data-fr="Cas de charge">Load case</label><select id="case" onchange="calc()">
 <option value="ss-udl" data-en="Simply supported — uniform load" data-fr="Appuis simples — charge uniforme">Simply supported — uniform load</option>
 <option value="ss-pt" data-en="Simply supported — centre point load" data-fr="Appuis simples — charge concentrée au centre">Simply supported — centre point load</option>
 <option value="cant-pt" data-en="Cantilever — end point load" data-fr="Console — charge concentrée en bout">Cantilever — end point load</option>
 <option value="cant-udl" data-en="Cantilever — uniform load" data-fr="Console — charge uniforme">Cantilever — uniform load</option>
 <option value="ss-combo" data-en="Simply supported — UDL + centre point (combined)" data-fr="Appuis simples — uniforme + concentrée (combinée)">Simply supported — UDL + centre point (combined)</option>
 <option value="ff-udl" data-en="Fixed–fixed — uniform load" data-fr="Encastrement — charge uniforme">Fixed–fixed — uniform load</option></select></div>
-<div><label data-en="Span L (m)" data-fr="Portée L (m)">Span L (m)</label><input id="L" type="number" value="6" step="any" oninput="calc()"></div>
-<div><label id="wlabel" data-en="Load w (kN/m) or P (kN)" data-fr="Charge w (kN/m) ou P (kN)">Load w (kN/m) or P (kN)</label><input id="w" type="number" value="10" step="any" oninput="calc()"></div>
-<div><label data-en="Material (E)" data-fr="Matériau (E)">Material (E)</label><select id="mat" onchange="calc()">
+<div><label for="L" data-en="Span L (m)" data-fr="Portée L (m)">Span L (m)</label><input id="L" type="number" value="6" step="any" oninput="calc()"></div>
+<div><label for="w" id="wlabel" data-en="Load w (kN/m) or P (kN)" data-fr="Charge w (kN/m) ou P (kN)">Load w (kN/m) or P (kN)</label><input id="w" type="number" value="10" step="any" oninput="calc()"></div>
+<div><label for="mat" data-en="Material (E)" data-fr="Matériau (E)">Material (E)</label><select id="mat" onchange="calc()">
 <option value="200" data-en="Steel — 200 GPa" data-fr="Acier — 200 GPa">Steel — 200 GPa</option><option value="69" data-en="Aluminium — 69 GPa" data-fr="Aluminium — 69 GPa">Aluminium — 69 GPa</option>
 <option value="110" data-en="Copper — 110 GPa" data-fr="Cuivre — 110 GPa">Copper — 110 GPa</option><option value="12" data-en="Wood (along grain) — 12 GPa" data-fr="Bois (dans le sens du fil) — 12 GPa">Wood (along grain) — 12 GPa</option>
 <option value="30" data-en="Concrete — 30 GPa" data-fr="Béton — 30 GPa">Concrete — 30 GPa</option></select></div>
-<div style="grid-column:1/-1"><label data-en="Section preset" data-fr="Profilé prédéfini">Section preset</label><select id="section" onchange="applySection()">
+<div style="grid-column:1/-1"><label for="section" data-en="Section preset" data-fr="Profilé prédéfini">Section preset</label><select id="section" onchange="applySection()">
 <option value="rect" data-en="Rectangular — custom b × h (below)" data-fr="Rectangulaire — b × h personnalisé (ci-dessous)">Rectangular — custom b × h (below)</option>
 <option value="round50" data-en="Solid round bar Ø50 mm — I = 0.307×10⁶ mm⁴ (30.7 cm⁴), depth 50 mm" data-fr="Barre ronde pleine Ø50 mm — I = 0,307×10⁶ mm⁴ (30,7 cm⁴), hauteur 50 mm">Solid round bar Ø50 mm — I = 0.307×10⁶ mm⁴ (30.7 cm⁴), depth 50 mm</option>
 <option value="round100" data-en="Solid round bar Ø100 mm — I = 4.909×10⁶ mm⁴ (490.9 cm⁴), depth 100 mm" data-fr="Barre ronde pleine Ø100 mm — I = 4,909×10⁶ mm⁴ (490,9 cm⁴), hauteur 100 mm">Solid round bar Ø100 mm — I = 4.909×10⁶ mm⁴ (490.9 cm⁴), depth 100 mm</option>
@@ -143,11 +143,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <option value="w250" data-en="W250x33 — I ≈ 49×10⁶ mm⁴ (4,900 cm⁴), depth ≈258 mm" data-fr="W250x33 — I ≈ 49×10⁶ mm⁴ (4 900 cm⁴), hauteur ≈258 mm">W250x33 — I ≈ 49×10⁶ mm⁴ (4,900 cm⁴), depth ≈258 mm</option>
 <option value="w310" data-en="W310x39 — I ≈ 85×10⁶ mm⁴ (8,500 cm⁴), depth ≈310 mm" data-fr="W310x39 — I ≈ 85×10⁶ mm⁴ (8 500 cm⁴), hauteur ≈310 mm">W310x39 — I ≈ 85×10⁶ mm⁴ (8,500 cm⁴), depth ≈310 mm</option>
 </select><p class="note" id="sectionNote" data-en="W-shapes: approx. catalogue I, verify with steel handbook (CISC/AISC). Round/pipe I computed from geometry (see formula note). Selecting a preset fills I and depth h — both remain editable." data-fr="Profilés W : inertie de catalogue approximative, à vérifier dans le manuel de l'acier (CISC/AISC). Inertie des barres rondes et tubes calculée par la géométrie. Le choix d'un profilé remplit I et la hauteur h — modifiables ensuite.">W-shapes: approx. catalogue I, verify with steel handbook (CISC/AISC).</p></div>
-<div><label data-en="Section width b (mm, rectangular)" data-fr="Largeur b (mm, rectangulaire)">Section width b (mm)</label><input id="b" type="number" value="100" step="any" oninput="calc()"></div>
-<div><label data-en="Section depth h (mm)" data-fr="Hauteur h (mm)">Section depth h (mm)</label><input id="h" type="number" value="300" step="any" oninput="calc()"></div>
+<div><label for="b" data-en="Section width b (mm, rectangular)" data-fr="Largeur b (mm, rectangulaire)">Section width b (mm)</label><input id="b" type="number" value="100" step="any" oninput="calc()"></div>
+<div><label for="h" data-en="Section depth h (mm)" data-fr="Hauteur h (mm)">Section depth h (mm)</label><input id="h" type="number" value="300" step="any" oninput="calc()"></div>
 <details class="adv" id="adv"><summary data-en="Advanced: custom I / secondary point load" data-fr="Avancé : inertie I personnalisée / charge concentrée secondaire">Advanced: custom I / secondary point load</summary><div class="grid">
-<div><label data-en="Moment of inertia I (×10⁶ mm⁴, overrides b×h)" data-fr="Inertie I (×10⁶ mm⁴, remplace b×h)">I (×10⁶ mm⁴, overrides b×h)</label><input id="I" type="number" step="any" placeholder="—" oninput="calc()"></div>
-<div><label data-en="Point load P (kN, combined case)" data-fr="Charge concentrée P (kN, cas combiné)">Point load P (kN, combined)</label><input id="p2" type="number" value="20" step="any" oninput="calc()"></div>
+<div><label for="I" data-en="Moment of inertia I (×10⁶ mm⁴, overrides b×h)" data-fr="Inertie I (×10⁶ mm⁴, remplace b×h)">I (×10⁶ mm⁴, overrides b×h)</label><input id="I" type="number" step="any" placeholder="—" oninput="calc()"></div>
+<div><label for="p2" data-en="Point load P (kN, combined case)" data-fr="Charge concentrée P (kN, cas combiné)">Point load P (kN, combined)</label><input id="p2" type="number" value="20" step="any" oninput="calc()"></div>
 </div></details>
 </div>
 <p class="note" data-en="Worked example: simply supported, 6 m, w = 10 kN/m, steel 100×300 mm → δ ≈ 3.8 mm (L/1600), M = 45 kN·m, σ ≈ 30 MPa. Check your code's serviceability limit (commonly L/240 to L/360 for floors)." data-fr="Exemple : appuis simples, 6 m, w = 10 kN/m, acier 100×300 mm → δ ≈ 3,8 mm (L/1600), M = 45 kN·m, σ ≈ 30 MPa. Vérifiez la limite de service de votre code (souvent L/240 à L/360 pour les planchers).">Worked example: 6 m, 10 kN/m, 100×300 steel → δ ≈ 3.8 mm.</p></div>

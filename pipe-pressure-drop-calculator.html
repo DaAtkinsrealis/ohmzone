@@ -131,18 +131,18 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 </div>
 <p class="preset-note" data-en="Chips set a typical absolute roughness ε for new pipe — actual roughness grows with corrosion, scaling and age; confirm for the real pipe condition." data-fr="Les boutons règlent une rugosité absolue typique ε pour une conduite neuve — la rugosité réelle augmente avec la corrosion, le tartre et l'âge; confirmez selon l'état réel de la conduite.">Typical new-pipe roughness — confirm actual condition.</p>
 <div class="grid">
-<div><label data-en="Flow Q (m³/h)" data-fr="Débit Q (m³/h)">Flow Q (m³/h)</label><input id="Q" type="number" value="50" step="any" oninput="calc()"></div>
-<div><label data-en="Inside diameter D (mm)" data-fr="Diamètre intérieur D (mm)">Inside diameter D (mm)</label><input id="D" type="number" value="100" step="any" oninput="calc()">
+<div><label for="Q" data-en="Flow Q (m³/h)" data-fr="Débit Q (m³/h)">Flow Q (m³/h)</label><input id="Q" type="number" value="50" step="any" oninput="calc()"></div>
+<div><label for="D" data-en="Inside diameter D (mm)" data-fr="Diamètre intérieur D (mm)">Inside diameter D (mm)</label><input id="D" type="number" value="100" step="any" oninput="calc()">
 <p class="temp-note" data-en="Use the true inside diameter, not the nominal size — head loss scales roughly with 1/D⁵, so a few mm matter." data-fr="Utilisez le vrai diamètre intérieur, pas la taille nominale — la perte de charge varie environ selon 1/D⁵, quelques mm comptent donc.">True ID, not nominal — loss ∝ 1/D⁵.</p></div>
-<div><label data-en="Pipe length L (m)" data-fr="Longueur de conduite L (m)">Pipe length L (m)</label><input id="L" type="number" value="100" step="any" oninput="calc()"></div>
-<div><label data-en="Roughness ε (mm)" data-fr="Rugosité ε (mm)">Roughness ε (mm)</label><input id="eps" type="number" value="0.045" step="any" oninput="calc()"></div>
-<div><label data-en="Fittings ΣK (minor losses)" data-fr="Raccords ΣK (pertes singulières)">Fittings ΣK</label><input id="K" type="number" value="5" step="any" oninput="calc()">
+<div><label for="L" data-en="Pipe length L (m)" data-fr="Longueur de conduite L (m)">Pipe length L (m)</label><input id="L" type="number" value="100" step="any" oninput="calc()"></div>
+<div><label for="eps" data-en="Roughness ε (mm)" data-fr="Rugosité ε (mm)">Roughness ε (mm)</label><input id="eps" type="number" value="0.045" step="any" oninput="calc()"></div>
+<div><label for="K" data-en="Fittings ΣK (minor losses)" data-fr="Raccords ΣK (pertes singulières)">Fittings ΣK</label><input id="K" type="number" value="5" step="any" oninput="calc()">
 <p class="temp-note" data-en="Sum of fitting loss coefficients (elbows, valves, entrance/exit). 0 = straight pipe only." data-fr="Somme des coefficients de perte des raccords (coudes, vannes, entrée/sortie). 0 = conduite droite seulement.">ΣK of elbows/valves/entrance; 0 = straight only.</p></div>
 <details class="adv" id="advBox"><summary data-en="Advanced — fluid properties, Hazen–Williams C" data-fr="Avancé — propriétés du fluide, C de Hazen–Williams">Advanced — fluid, Hazen–Williams C</summary><div class="grid">
-<div><label data-en="Density ρ (kg/m³)" data-fr="Masse volumique ρ (kg/m³)">Density ρ (kg/m³)</label><input id="rho" type="number" value="998" step="any" oninput="calc()"></div>
-<div><label data-en="Viscosity μ (mPa·s)" data-fr="Viscosité μ (mPa·s)">Viscosity μ (mPa·s)</label><input id="mu" type="number" value="1.002" step="any" oninput="calc()">
+<div><label for="rho" data-en="Density ρ (kg/m³)" data-fr="Masse volumique ρ (kg/m³)">Density ρ (kg/m³)</label><input id="rho" type="number" value="998" step="any" oninput="calc()"></div>
+<div><label for="mu" data-en="Viscosity μ (mPa·s)" data-fr="Viscosité μ (mPa·s)">Viscosity μ (mPa·s)</label><input id="mu" type="number" value="1.002" step="any" oninput="calc()">
 <p class="temp-note" data-en="Defaults are water at 20 °C (998 kg/m³, 1.002 mPa·s). Cold water is more viscous — at 5 °C μ ≈ 1.52 mPa·s." data-fr="Les valeurs par défaut sont l'eau à 20 °C (998 kg/m³, 1,002 mPa·s). L'eau froide est plus visqueuse — à 5 °C, μ ≈ 1,52 mPa·s.">Water 20 °C defaults; 5 °C μ ≈ 1.52.</p></div>
-<div><label data-en="Hazen–Williams C" data-fr="C de Hazen–Williams">Hazen–Williams C</label><input id="C" type="number" value="130" step="any" oninput="calc()">
+<div><label for="C" data-en="Hazen–Williams C" data-fr="C de Hazen–Williams">Hazen–Williams C</label><input id="C" type="number" value="130" step="any" oninput="calc()">
 <p class="temp-note" data-en="Water only, turbulent flow, roughly 5–25 °C. C ≈ 130 typical for steel, 150 for PVC, lower when aged/tuberculated." data-fr="Eau seulement, écoulement turbulent, environ 5 à 25 °C. C ≈ 130 typique pour l'acier, 150 pour le PVC, plus bas si vieilli ou tuberculé.">Water only; C≈130 steel, 150 PVC.</p></div>
 </div></details>
 </div>

@@ -121,21 +121,21 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <button type="button" class="chip" onclick="preset('imperial','1/2','gr8','0.20')" data-en="1/2 in · Grade 8 · dry" data-fr="1/2 po · Grade 8 · sec">1/2 in · Grade 8 · dry</button>
 </div>
 <div class="grid">
-<div><label data-en="System" data-fr="Système">System</label><select id="system" onchange="onSystem()">
+<div><label for="system" data-en="System" data-fr="Système">System</label><select id="system" onchange="onSystem()">
 <option value="metric" data-en="Metric (M6–M36)" data-fr="Métrique (M6 à M36)">Metric (M6–M36)</option>
 <option value="imperial" data-en="Imperial (1/4–1 in, UNC)" data-fr="Impérial (1/4 à 1 po, UNC)">Imperial (1/4–1 in, UNC)</option></select></div>
-<div><label data-en="Bolt size" data-fr="Dimension du boulon">Bolt size</label><select id="size" onchange="calc()"></select></div>
-<div><label data-en="Property class / grade" data-fr="Classe de qualité / grade">Property class / grade</label><select id="cls" onchange="calc()"></select></div>
-<div><label data-en="Preload target (% of basis: yield / proof / tensile)" data-fr="Précharge cible (% de la base : limite / épreuve / traction)">Preload target (% of basis: yield / proof / tensile)</label><input id="pct" type="number" value="70" step="5" min="10" max="90" oninput="calc()"></div>
-<div><label data-en="Friction condition (nut factor K)" data-fr="Friction (facteur d'écrou K)">Friction condition (nut factor K)</label><select id="k" onchange="calc()">
+<div><label for="size" data-en="Bolt size" data-fr="Dimension du boulon">Bolt size</label><select id="size" onchange="calc()"></select></div>
+<div><label for="cls" data-en="Property class / grade" data-fr="Classe de qualité / grade">Property class / grade</label><select id="cls" onchange="calc()"></select></div>
+<div><label for="pct" data-en="Preload target (% of basis: yield / proof / tensile)" data-fr="Précharge cible (% de la base : limite / épreuve / traction)">Preload target (% of basis: yield / proof / tensile)</label><input id="pct" type="number" value="70" step="5" min="10" max="90" oninput="calc()"></div>
+<div><label for="k" data-en="Friction condition (nut factor K)" data-fr="Friction (facteur d'écrou K)">Friction condition (nut factor K)</label><select id="k" onchange="calc()">
 <option value="0.20" data-en="Dry, as-received — K = 0.20" data-fr="Sec, tel quel — K = 0,20">Dry, as-received — K = 0.20</option>
 <option value="0.15" data-en="Oiled / lubricated — K = 0.15" data-fr="Huilé / lubrifié — K = 0,15">Oiled / lubricated — K = 0.15</option>
 <option value="0.12" data-en="Anti-seize / MoS₂ — K = 0.12" data-fr="Antigrippant / MoS₂ — K = 0,12">Anti-seize / MoS₂ — K = 0.12</option>
 <option value="0.25" data-en="Galvanized, dry — K = 0.25" data-fr="Galvanisé, sec — K = 0,25">Galvanized, dry — K = 0.25</option></select></div>
 <details class="adv"><summary data-en="Advanced — custom K &amp; friction scatter" data-fr="Avancé — K personnalisé et dispersion de friction">Advanced — custom K &amp; friction scatter</summary><div class="grid">
-<div><label data-en="Custom K (optional, overrides)" data-fr="K personnalisé (optionnel, prioritaire)">Custom K (optional, overrides)</label><input id="kc" type="number" step="0.01" placeholder="—" oninput="calc()"></div>
-<div><label data-en="Friction scatter on K (± %)" data-fr="Dispersion de friction sur K (± %)">Friction scatter on K (± %)</label><input id="scatterPct" type="number" value="25" step="5" min="0" max="60" oninput="calc()"></div>
-<div><label data-en="Flange bolt count (group)" data-fr="Nombre de boulons de bride (groupe)">Flange bolt count (group)</label><input id="nb" type="number" value="8" step="1" min="1" max="200" oninput="calc()"></div>
+<div><label for="kc" data-en="Custom K (optional, overrides)" data-fr="K personnalisé (optionnel, prioritaire)">Custom K (optional, overrides)</label><input id="kc" type="number" step="0.01" placeholder="—" oninput="calc()"></div>
+<div><label for="scatterPct" data-en="Friction scatter on K (± %)" data-fr="Dispersion de friction sur K (± %)">Friction scatter on K (± %)</label><input id="scatterPct" type="number" value="25" step="5" min="0" max="60" oninput="calc()"></div>
+<div><label for="nb" data-en="Flange bolt count (group)" data-fr="Nombre de boulons de bride (groupe)">Flange bolt count (group)</label><input id="nb" type="number" value="8" step="1" min="1" max="200" oninput="calc()"></div>
 </div></details>
 </div>
 <p class="note" data-en="Worked examples: M20 class 8.8 at 70 % of yield, dry (K = 0.20) → preload ≈ 110 kN, torque ≈ 439 N·m. Imperial: 1/2 in Grade 8 at 70 % of proof load (120 ksi), dry → preload ≈ 53 kN (11.9 kip), torque ≈ 135 N·m (99 lbf·ft). Torque control scatter is typically ±25 % or more — for critical joints use angle or tension control. Flange example: 8 × M20 above → total clamp ≈ 878 kN, star-pattern passes ≈ 132 → 263 → 439 N·m." data-fr="Exemples : M20 classe 8.8 à 70 % de la limite, sec (K = 0,20) → précharge ≈ 110 kN, couple ≈ 439 N·m. Impérial : 1/2 po Grade 8 à 70 % de la charge d'épreuve (120 ksi), sec → précharge ≈ 53 kN (11,9 kip), couple ≈ 135 N·m (99 lbf·ft). La dispersion du serrage au couple est typiquement de ±25 % ou plus — pour les joints critiques, utilisez le serrage angulaire ou la tension directe. Exemple bride : 8 × M20 ci-dessus → serrage total ≈ 878 kN, passes en étoile ≈ 132 → 263 → 439 N·m.">Worked examples: M20 8.8, 70 %, dry → ≈439 N·m. 1/2 in Grade 8, 70 % proof, dry → ≈135 N·m (99 lbf·ft).</p></div>

@@ -131,16 +131,16 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 </div>
 <p class="preset-note" data-en="Preset chips set the new speed n2 to that fraction of n1 and keep the other inputs. Enter the known operating point (Q1, H1, P1 at n1), then the new speed n2." data-fr="Les boutons règlent la nouvelle vitesse n2 à cette fraction de n1 et conservent les autres données. Entrez le point de fonctionnement connu (Q1, H1, P1 à n1), puis la nouvelle vitesse n2.">Preset chips set n2 to that fraction of n1.</p>
 <div class="grid">
-<div><label data-en="Flow Q1 (m³/h)" data-fr="Débit Q1 (m³/h)">Flow Q1 (m³/h)</label><input id="Q1" type="number" value="100" step="any" oninput="calc()"></div>
-<div><label data-en="Head / pressure rise H1 (m)" data-fr="Hauteur manométrique / pression H1 (m)">Head / pressure rise H1 (m)</label><input id="H1" type="number" value="40" step="any" oninput="calc()">
+<div><label for="Q1" data-en="Flow Q1 (m³/h)" data-fr="Débit Q1 (m³/h)">Flow Q1 (m³/h)</label><input id="Q1" type="number" value="100" step="any" oninput="calc()"></div>
+<div><label for="H1" data-en="Head / pressure rise H1 (m)" data-fr="Hauteur manométrique / pression H1 (m)">Head / pressure rise H1 (m)</label><input id="H1" type="number" value="40" step="any" oninput="calc()">
 <p class="temp-note" data-en="Fan users may enter pressure rise in Pa instead of metres — only the ratio matters, H2 comes out in the same unit." data-fr="Pour un ventilateur, on peut entrer l'élévation de pression en Pa plutôt qu'en mètres — seul le rapport compte, H2 sort dans la même unité.">Fan users may enter Pa — ratio only, H2 in the same unit.</p></div>
-<div><label data-en="Shaft power P1 (kW)" data-fr="Puissance à l'arbre P1 (kW)">Shaft power P1 (kW)</label><input id="P1" type="number" value="15" step="any" oninput="calc()"></div>
-<div><label data-en="Speed n1 (rpm)" data-fr="Vitesse n1 (tr/min)">Speed n1 (rpm)</label><input id="n1" type="number" value="1750" step="any" oninput="calc()"></div>
-<div><label data-en="New speed n2 (rpm)" data-fr="Nouvelle vitesse n2 (tr/min)">New speed n2 (rpm)</label><input id="n2" type="number" value="1400" step="any" oninput="calc()"></div>
+<div><label for="P1" data-en="Shaft power P1 (kW)" data-fr="Puissance à l'arbre P1 (kW)">Shaft power P1 (kW)</label><input id="P1" type="number" value="15" step="any" oninput="calc()"></div>
+<div><label for="n1" data-en="Speed n1 (rpm)" data-fr="Vitesse n1 (tr/min)">Speed n1 (rpm)</label><input id="n1" type="number" value="1750" step="any" oninput="calc()"></div>
+<div><label for="n2" data-en="New speed n2 (rpm)" data-fr="Nouvelle vitesse n2 (tr/min)">New speed n2 (rpm)</label><input id="n2" type="number" value="1400" step="any" oninput="calc()"></div>
 <details class="adv" id="advBox"><summary data-en="Advanced — hours, electricity price, impeller trim" data-fr="Avancé — heures, prix de l'électricité, roue retaillée">Advanced — hours, price, impeller trim</summary><div class="grid">
-<div><label data-en="Operating hours / year" data-fr="Heures de fonctionnement / an">Operating hours / year</label><input id="hpy" type="number" value="4000" step="any" oninput="calc()"></div>
-<div><label data-en="Electricity price ($/kWh)" data-fr="Prix de l'électricité ($/kWh)">Electricity price ($/kWh)</label><input id="price" type="number" value="0.12" step="any" oninput="calc()"></div>
-<div><label data-en="Impeller diameter ratio D2/D1" data-fr="Rapport de diamètre de roue D2/D1">Impeller diameter ratio D2/D1</label><input id="dRatio" type="number" value="1" step="any" oninput="calc()">
+<div><label for="hpy" data-en="Operating hours / year" data-fr="Heures de fonctionnement / an">Operating hours / year</label><input id="hpy" type="number" value="4000" step="any" oninput="calc()"></div>
+<div><label for="price" data-en="Electricity price ($/kWh)" data-fr="Prix de l'électricité ($/kWh)">Electricity price ($/kWh)</label><input id="price" type="number" value="0.12" step="any" oninput="calc()"></div>
+<div><label for="dRatio" data-en="Impeller diameter ratio D2/D1" data-fr="Rapport de diamètre de roue D2/D1">Impeller diameter ratio D2/D1</label><input id="dRatio" type="number" value="1" step="any" oninput="calc()">
 <p class="temp-note" data-en="Optional trim: combined ratio r = (n2/n1)·(D2/D1). Impeller trim follows the affinity laws only approximately — efficiency usually drops; confirm with the manufacturer curve." data-fr="Retaillage optionnel : rapport combiné r = (n2/n1)·(D2/D1). Le retaillage de la roue ne suit les lois d'affinité qu'approximativement — le rendement baisse habituellement; confirmez avec la courbe du fabricant.">Trim is an approximation — confirm with the manufacturer curve.</p></div>
 </div></details>
 </div>

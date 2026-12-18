@@ -132,26 +132,26 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 </div>
 <p class="preset-note" data-en="Common examples only — typical catalogue C — verify with SKF/NSK (or your manufacturer) for the exact bearing, seals and clearance. Clicking fills C, type and a sensible starting Fr / speed; adjust Fr to your actual load." data-fr="Exemples courants seulement — C typique de catalogue — vérifiez auprès de SKF/NSK (ou de votre fabricant) pour le roulement exact, les joints et le jeu. Un clic remplit C, le type et des valeurs de départ raisonnables pour Fr / la vitesse; ajustez Fr à votre charge réelle.">Common examples only — typical catalogue C — verify with SKF/NSK. Clicking fills C, type and a sensible starting Fr / speed.</p>
 <div class="grid">
-<div><label data-en="Bearing type" data-fr="Type de roulement">Bearing type</label><select id="type" onchange="calc()">
+<div><label for="type" data-en="Bearing type" data-fr="Type de roulement">Bearing type</label><select id="type" onchange="calc()">
 <option value="3" data-en="Ball bearing (p = 3)" data-fr="Roulement à billes (p = 3)">Ball bearing (p = 3)</option>
 <option value="3.3333" data-en="Roller bearing (p = 10/3)" data-fr="Roulement à rouleaux (p = 10/3)">Roller bearing (p = 10/3)</option></select></div>
-<div><label data-en="Dynamic rating C (kN)" data-fr="Charge dynamique C (kN)">Dynamic rating C (kN)</label><input id="C" type="number" value="50" step="any" oninput="calc()"></div>
-<div><label data-en="Radial load Fr (kN)" data-fr="Charge radiale Fr (kN)">Radial load Fr (kN)</label><input id="Fr" type="number" value="10" step="any" oninput="calc()"></div>
-<div><label data-en="Axial load Fa (kN)" data-fr="Charge axiale Fa (kN)">Axial load Fa (kN)</label><input id="Fa" type="number" value="0" step="any" oninput="calc()"></div>
-<div><label data-en="Speed (rpm)" data-fr="Vitesse (tr/min)">Speed (rpm)</label><input id="n" type="number" value="1500" step="any" oninput="calc()"></div>
-<div><label data-en="Lubrication / contamination" data-fr="Lubrification / contamination">Lubrication / contamination</label><select id="cond" onchange="calc()">
+<div><label for="C" data-en="Dynamic rating C (kN)" data-fr="Charge dynamique C (kN)">Dynamic rating C (kN)</label><input id="C" type="number" value="50" step="any" oninput="calc()"></div>
+<div><label for="Fr" data-en="Radial load Fr (kN)" data-fr="Charge radiale Fr (kN)">Radial load Fr (kN)</label><input id="Fr" type="number" value="10" step="any" oninput="calc()"></div>
+<div><label for="Fa" data-en="Axial load Fa (kN)" data-fr="Charge axiale Fa (kN)">Axial load Fa (kN)</label><input id="Fa" type="number" value="0" step="any" oninput="calc()"></div>
+<div><label for="n" data-en="Speed (rpm)" data-fr="Vitesse (tr/min)">Speed (rpm)</label><input id="n" type="number" value="1500" step="any" oninput="calc()"></div>
+<div><label for="cond" data-en="Lubrication / contamination" data-fr="Lubrification / contamination">Lubrication / contamination</label><select id="cond" onchange="calc()">
 <option value="1" data-en="Clean, well lubricated (κ≈1) — aISO≈1" data-fr="Propre, bien lubrifié — aISO≈1">Clean, well lubricated — aISO ≈ 1</option>
 <option value="0.5" data-en="Marginal film / light contamination — aISO≈0.5" data-fr="Film marginal / contamination légère — aISO≈0,5">Marginal film — aISO ≈ 0.5</option>
 <option value="0.2" data-en="Poor lubrication / dirty — aISO≈0.2" data-fr="Mauvaise lubrification / sale — aISO≈0,2">Poor / dirty — aISO ≈ 0.2</option>
 <option value="2" data-en="Excellent, clean oil bath — aISO≈2 (indicative)" data-fr="Excellent, bain d'huile propre — aISO≈2 (indicatif)">Excellent — aISO ≈ 2</option></select>
 <p class="temp-note" data-en="Temperature (rule of thumb): grease life roughly halves for each ~15 °C above about 70 °C — check the grease and bearing temperature limits; this note does not change the calculation. The aISO choices above are qualitative, indicative screening factors, not ISO 281 table values." data-fr="Température (règle empirique) : la durée de vie de la graisse diminue environ de moitié par tranche de ~15 °C au-dessus d'environ 70 °C — vérifiez les limites de la graisse et du roulement; cette note ne modifie pas le calcul. Les choix aISO ci-dessus sont des facteurs qualitatifs et indicatifs de présélection, et non des valeurs de tableau ISO 281.">Temperature (rule of thumb): grease life roughly halves per ~15 °C above ~70 °C. aISO choices are qualitative/indicative, not ISO 281 table values.</p></div>
 <details class="adv" id="advBox"><summary data-en="Advanced — X / Y factors, reliability a1, hours per year" data-fr="Avancé — facteurs X / Y, fiabilité a1, heures par an">Advanced — X / Y, a1, hours/year</summary><div class="grid">
-<div><label data-en="Factors X / Y (from catalogue)" data-fr="Facteurs X / Y (catalogue)">Factors X / Y</label>
+<div><label for="a1" data-en="Factors X / Y (from catalogue)" data-fr="Facteurs X / Y (catalogue)">Factors X / Y</label>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input id="X" type="number" value="1" step="0.01" oninput="calc()"><input id="Y" type="number" value="0" step="0.01" oninput="calc()"></div></div>
 <div><label data-en="Reliability" data-fr="Fiabilité">Reliability</label><select id="a1" onchange="calc()">
 <option value="1">90 % — L10 (a1 = 1.00)</option><option value="0.62">95 % (a1 = 0.62)</option>
 <option value="0.44">97 % (a1 = 0.44)</option><option value="0.21">99 % (a1 = 0.21)</option></select></div>
-<div><label data-en="Operating hours / year" data-fr="Heures de fonctionnement / an">Operating hours / year</label><input id="hpy" type="number" value="4000" step="any" oninput="calc()"></div>
+<div><label for="hpy" data-en="Operating hours / year" data-fr="Heures de fonctionnement / an">Operating hours / year</label><input id="hpy" type="number" value="4000" step="any" oninput="calc()"></div>
 </div></details>
 </div>
 <p class="note" data-en="Worked example: ball bearing C = 50 kN, P = 10 kN, 1500 rpm → L10 = 125 million rev ≈ 1,389 h. Get C, X and Y from the manufacturer's catalogue for your exact bearing (SKF, NSK, Timken, NTN…)." data-fr="Exemple : roulement à billes C = 50 kN, P = 10 kN, 1500 tr/min → L10 = 125 millions de tours ≈ 1 389 h. Obtenez C, X et Y du catalogue du fabricant pour votre roulement exact (SKF, NSK, Timken, NTN…).">Worked example: C=50, P=10 kN, 1500 rpm → 1,389 h.</p></div>

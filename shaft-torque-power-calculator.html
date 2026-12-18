@@ -126,33 +126,33 @@ details.advanced summary:hover{color:var(--accent)}
 <button type="button" class="chip" data-preset="3" data-en="Belt 200→500 mm · η 97%" data-fr="Courroie 200→500 mm · η 97 %">Belt 200→500 mm · η 97%</button>
 <button type="button" class="chip" data-preset="2" data-en="Gearbox i=10 · η 95%" data-fr="Réducteur i=10 · η 95 %">Gearbox i=10 · η 95%</button>
 </div><div class="grid">
-<div><label data-en="Solve for" data-fr="Résoudre pour">Solve for</label><select id="mode" onchange="calc()">
+<div><label for="mode" data-en="Solve for" data-fr="Résoudre pour">Solve for</label><select id="mode" onchange="calc()">
 <option value="t" data-en="Torque" data-fr="Couple">Torque</option>
 <option value="p" data-en="Power" data-fr="Puissance">Power</option>
 <option value="n" data-en="Speed" data-fr="Vitesse">Speed</option></select></div>
-<div><label data-en="Power" data-fr="Puissance">Power</label><input id="p" type="number" value="75" step="any" oninput="calc()"></div>
-<div><label data-en="Power unit" data-fr="Unité de puissance">Power unit</label><select id="pu" onchange="calc()"><option value="kw">kW</option><option value="hp">HP</option></select></div>
-<div><label data-en="Speed (rpm)" data-fr="Vitesse (tr/min)">Speed (rpm)</label><input id="n" type="number" value="1780" step="any" oninput="calc()"></div>
-<div><label data-en="Torque (N·m)" data-fr="Couple (N·m)">Torque (N·m)</label><input id="t" type="number" value="402" step="any" oninput="calc()"></div>
-<div><label data-en="Drive mode" data-fr="Mode d'entraînement">Drive mode</label><select id="drive" onchange="calc()">
+<div><label for="p" data-en="Power" data-fr="Puissance">Power</label><input id="p" type="number" value="75" step="any" oninput="calc()"></div>
+<div><label for="pu" data-en="Power unit" data-fr="Unité de puissance">Power unit</label><select id="pu" onchange="calc()"><option value="kw">kW</option><option value="hp">HP</option></select></div>
+<div><label for="n" data-en="Speed (rpm)" data-fr="Vitesse (tr/min)">Speed (rpm)</label><input id="n" type="number" value="1780" step="any" oninput="calc()"></div>
+<div><label for="t" data-en="Torque (N·m)" data-fr="Couple (N·m)">Torque (N·m)</label><input id="t" type="number" value="402" step="any" oninput="calc()"></div>
+<div><label for="drive" data-en="Drive mode" data-fr="Mode d'entraînement">Drive mode</label><select id="drive" onchange="calc()">
 <option value="direct" data-en="Direct / motor shaft" data-fr="Direct / arbre moteur">Direct / motor shaft</option>
 <option value="gear" data-en="Gearbox output" data-fr="Sortie de réducteur">Gearbox output</option>
 <option value="belt" data-en="Belt / chain (pulley or sprocket)" data-fr="Courroie / chaîne (poulie ou pignon)">Belt / chain (pulley or sprocket)</option></select></div>
 <details class="advanced" id="advanced"><summary data-en="Advanced" data-fr="Avancé">Advanced</summary><div class="grid advanced-grid">
-<div><label data-en="Gear ratio i (gearbox)" data-fr="Rapport i (réducteur)">Gear ratio i</label><input id="ratio" type="number" value="10" step="any" oninput="calc()"></div>
-<div><label data-en="Efficiency η (%)" data-fr="Rendement η (%)">Efficiency η (%)</label><input id="eta" type="number" value="95" step="any" oninput="calc()"></div>
-<div><label data-en="Driver pulley Ø / sprocket teeth" data-fr="Ø poulie menante / dents du pignon menant">Driver pulley Ø / sprocket teeth</label><input id="d1" type="number" value="200" step="any" oninput="calc()"></div>
-<div><label data-en="Driven pulley Ø / sprocket teeth" data-fr="Ø poulie menée / dents du pignon mené">Driven pulley Ø / sprocket teeth</label><input id="d2" type="number" value="500" step="any" oninput="calc()"></div>
-<div><label data-en="NEMA design letter (MG 1)" data-fr="Lettre de conception NEMA (MG 1)">NEMA design letter (MG 1)</label><select id="nema" onchange="calc()">
+<div><label for="ratio" data-en="Gear ratio i (gearbox)" data-fr="Rapport i (réducteur)">Gear ratio i</label><input id="ratio" type="number" value="10" step="any" oninput="calc()"></div>
+<div><label for="eta" data-en="Efficiency η (%)" data-fr="Rendement η (%)">Efficiency η (%)</label><input id="eta" type="number" value="95" step="any" oninput="calc()"></div>
+<div><label for="d1" data-en="Driver pulley Ø / sprocket teeth" data-fr="Ø poulie menante / dents du pignon menant">Driver pulley Ø / sprocket teeth</label><input id="d1" type="number" value="200" step="any" oninput="calc()"></div>
+<div><label for="d2" data-en="Driven pulley Ø / sprocket teeth" data-fr="Ø poulie menée / dents du pignon mené">Driven pulley Ø / sprocket teeth</label><input id="d2" type="number" value="500" step="any" oninput="calc()"></div>
+<div><label for="nema" data-en="NEMA design letter (MG 1)" data-fr="Lettre de conception NEMA (MG 1)">NEMA design letter (MG 1)</label><select id="nema" onchange="calc()">
 <option value="A" data-en="A — low slip, high locked-rotor current" data-fr="A — faible glissement, courant rotor bloqué élevé">A — low slip, high locked-rotor current</option>
 <option value="B" selected data-en="B — general purpose (most common)" data-fr="B — usage général (le plus courant)">B — general purpose (most common)</option>
 <option value="C" data-en="C — high starting torque" data-fr="C — couple de démarrage élevé">C — high starting torque</option>
 <option value="D" data-en="D — very high starting torque, high slip" data-fr="D — couple de démarrage très élevé, glissement élevé">D — very high starting torque, high slip</option></select></div>
-<div><label data-en="Required load torque (N·m)" data-fr="Couple de charge requis (N·m)">Required load torque (N·m)</label><input id="loadT" type="number" value="350" step="any" oninput="calc()"></div>
-<div><label data-en="Locked-rotor torque × rated (datasheet)" data-fr="Couple rotor bloqué × nominal (fiche technique)">Locked-rotor torque × rated (datasheet)</label><input id="lrt" type="number" value="1.5" step="any" oninput="calc()"></div>
-<div><label data-en="Breakdown torque × rated (datasheet)" data-fr="Couple de décrochage × nominal (fiche technique)">Breakdown torque × rated (datasheet)</label><input id="bdt" type="number" value="2.0" step="any" oninput="calc()"></div>
-<div><label data-en="Service factor" data-fr="Facteur de service">Service factor</label><input id="sf" type="number" value="1.0" step="0.05" min="1" oninput="calc()"></div>
-<div><label data-en="Allowable shear stress τ (MPa)" data-fr="Contrainte de cisaillement admissible τ (MPa)">Allowable shear stress τ (MPa)</label><input id="tau" type="number" value="40" step="any" oninput="calc()"></div>
+<div><label for="loadT" data-en="Required load torque (N·m)" data-fr="Couple de charge requis (N·m)">Required load torque (N·m)</label><input id="loadT" type="number" value="350" step="any" oninput="calc()"></div>
+<div><label for="lrt" data-en="Locked-rotor torque × rated (datasheet)" data-fr="Couple rotor bloqué × nominal (fiche technique)">Locked-rotor torque × rated (datasheet)</label><input id="lrt" type="number" value="1.5" step="any" oninput="calc()"></div>
+<div><label for="bdt" data-en="Breakdown torque × rated (datasheet)" data-fr="Couple de décrochage × nominal (fiche technique)">Breakdown torque × rated (datasheet)</label><input id="bdt" type="number" value="2.0" step="any" oninput="calc()"></div>
+<div><label for="sf" data-en="Service factor" data-fr="Facteur de service">Service factor</label><input id="sf" type="number" value="1.0" step="0.05" min="1" oninput="calc()"></div>
+<div><label for="tau" data-en="Allowable shear stress τ (MPa)" data-fr="Contrainte de cisaillement admissible τ (MPa)">Allowable shear stress τ (MPa)</label><input id="tau" type="number" value="40" step="any" oninput="calc()"></div>
 </div></details>
 </div>
 <p class="note" data-en="Worked example: 75 kW at 1780 rpm → 402 N·m (100.6 HP); at τ = 40 MPa the solid-shaft diameter from torsion alone is ≈ 37 mm — bending, keyways and fatigue usually govern the final size. Belt example: 200→500 mm pulleys (i = 2.5, η = 97%) → 712 rpm and ≈ 976 N·m out, belt speed 18.6 m/s. Motor check uses your datasheet locked-rotor / breakdown multiples — NEMA MG 1 design-letter minima depend on rating, so no standard table is reproduced here." data-fr="Exemple : 75 kW à 1780 tr/min → 402 N·m (100,6 HP); à τ = 40 MPa, le diamètre d'arbre plein en torsion seule est ≈ 37 mm — la flexion, les clavettes et la fatigue gouvernent habituellement la taille finale. Exemple courroie : poulies 200→500 mm (i = 2,5, η = 97 %) → 712 tr/min et ≈ 976 N·m en sortie, vitesse de courroie 18,6 m/s. La vérification moteur utilise vos multiples rotor bloqué / décrochage de fiche technique — les minima des lettres NEMA MG 1 dépendent de la puissance, aucun tableau de norme n'est donc reproduit ici.">Worked example: 75 kW at 1780 rpm → 402 N·m (100.6 HP); at τ = 40 MPa the solid-shaft diameter from torsion alone is ≈ 37 mm — bending, keyways and fatigue usually govern the final size. Belt example: 200→500 mm pulleys (i = 2.5, η = 97%) → 712 rpm and ≈ 976 N·m out, belt speed 18.6 m/s. Motor check uses your datasheet locked-rotor / breakdown multiples — NEMA MG 1 design-letter minima depend on rating, so no standard table is reproduced here.</p></div>
