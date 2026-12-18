@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaft Torsion &amp; Angle of Twist Calculator / Calcul de torsion d'arbre et d'angle de torsion — OhmZone</title><meta name="description" content="Solid or hollow round shaft torsion: polar moment J, maximum shear stress, angle of twist, twist per metre and torsional stiffness from torque, length, diameters and shear modulus.">
+<link rel="canonical" href="https://www.ohmzone.space/shaft-torsion-calculator.html">
+<meta property="og:title" content="Shaft Torsion &amp; Angle of Twist Calculator — OhmZone"><meta property="og:description" content="Shear stress and angle of twist for solid and hollow round shafts."><meta property="og:url" content="https://www.ohmzone.space/shaft-torsion-calculator.html"><meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a1728">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<script defer src="/_vercel/insights/script.js"></script><style>
+*{box-sizing:border-box}body{background:#0d1420;color:#e7edf3;font-family:'IBM Plex Sans',system-ui,sans-serif;margin:0;line-height:1.55}
+a{color:#3b9eff;text-decoration:none}a:hover{text-decoration:underline}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,17,25,.94);border-bottom:1px solid #233248;backdrop-filter:blur(6px)}
+.topnav-in{max-width:1040px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px;color:#e7edf3}.brand span{color:#3b9eff}
+.navlinks{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.navlinks a{color:#8fa8c2;font-size:13.5px;padding:6px 12px;border-radius:16px;border:1px solid transparent}
+.navlinks a:hover{color:#e7edf3;text-decoration:none;border-color:#233248}
+.navlinks a.active{background:#f2a93b;color:#1a1000;font-weight:700}
+.lang-switch{display:flex;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px}
+.lang-switch button{border:none;background:transparent;color:#8fa8c2;padding:4px 12px;border-radius:13px;cursor:pointer;font:inherit;font-size:13px}
+.lang-switch button.active{background:#f2a93b;color:#1a1000;font-weight:700}
+.wrap{max-width:1040px;margin:0 auto;padding:34px 22px 90px}
+.crumb{font-family:monospace;font-size:12px;color:#7f93a8;text-transform:uppercase;letter-spacing:.08em}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(27px,4.4vw,42px);margin:8px 0 6px;line-height:1.15}h1 span{color:#f2a93b}
+.sub{color:#9db2c6;max-width:760px;margin:0 0 8px}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin:22px 0}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.panel{background:#121c2b;border:1px solid #233248;border-radius:12px;padding:22px}
+.panel h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 16px;color:#cfe0ef}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}
+label{display:block;font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#7f93a8;margin-bottom:6px}
+input,select{width:100%;background:#0a1119;border:1px solid #2b3f5c;color:#e7edf3;padding:10px;border-radius:7px;font:inherit}
+input:focus,select:focus{outline:2px solid #3b9eff;outline-offset:1px}
+.res-card{background:linear-gradient(160deg,#13263c,#101a29);border:1px solid #2f5678;border-radius:12px;padding:22px}
+.res-card h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 14px;color:#cfe0ef}
+.res-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #233248;font-size:14.5px}
+.res-row:last-child{border-bottom:none}
+.res-row .k{color:#8fa8c2}.res-row .v{font-family:monospace;color:#4fb8ae;font-weight:600;text-align:right}
+.res-hero{font-family:monospace;font-size:clamp(24px,3.6vw,34px);color:#f2a93b;font-weight:700;margin:2px 0 4px}
+.res-hero small{font-size:14px;color:#8fa8c2;font-weight:400}
+.formula{background:#0a1119;border:1px solid #233248;border-left:3px solid #f2a93b;border-radius:8px;padding:14px 18px;font-family:monospace;font-size:14px;color:#cfe0ef;margin:18px 0;overflow-x:auto}
+.refs{background:#101826;border:1px solid #233248;border-radius:12px;padding:20px 22px;margin:18px 0}
+.refs h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 10px}
+.refs li{margin:6px 0;color:#b9c9da;font-size:14px}.refs .src{color:#7f93a8}
+.related{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.related a{border:1px solid #2b3f5c;border-radius:18px;padding:7px 14px;font-size:13.5px;color:#cfe0ef;background:#121c2b}
+.related a:hover{border-color:#f2a93b;text-decoration:none}
+.disclaimer{font-family:monospace;font-size:11.5px;color:#7f93a8;border-left:2px solid #8a672a;padding:9px 13px;background:#0f1826;border-radius:0 8px 8px 0;margin-top:22px}
+.note{color:#8fa8c2;font-size:13.5px}
+
+/* Gemini P0 polish 2026-12-15 */
+:root{--canvas:#0D1015;--panel:#151A22;--input:#0B0E13;--text:#F3F5F7;--text2:#B8C0CC;--text3:#7E8896;--accent:#F2A93B;--line:#232B36}
+body{background:var(--canvas);color:var(--text)}
+.topnav{background:rgba(13,16,21,.94);border-bottom-color:var(--line)}
+.brand{color:var(--text)}.brand span{color:var(--accent)}
+.navlinks a{color:var(--text2)}.navlinks a:hover{color:var(--text);border-color:var(--line)}
+.navlinks a.active,.lang-switch button.active{background:var(--accent);color:#171106}
+.lang-switch{background:var(--input);border-color:var(--line)}.lang-switch button{color:var(--text2)}
+.wrap{max-width:1120px;padding-top:26px}
+.crumb{color:var(--text3)}h1{font-size:clamp(24px,3vw,28px);letter-spacing:-.01em}h1 span{color:var(--accent)}
+.sub,.note{color:var(--text2)}
+.cols{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+.panel,.refs{background:var(--panel);border-color:var(--line);border-radius:14px}
+.panel h2,.res-card h2,.refs h2{color:var(--text);font-size:15px;letter-spacing:.02em}
+label{color:var(--text3)}
+input,select{background:var(--input);border-color:#2A333F;color:var(--text);font-variant-numeric:tabular-nums;min-height:44px}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+input.invalid{border-color:#E5534B;outline:1px solid #E5534B}
+.res-card{background:linear-gradient(160deg,#181E28,#12161E);border-color:#2E3947;border-radius:14px;position:sticky;top:70px}
+.res-hero{font-size:clamp(28px,3.4vw,36px);color:var(--accent);font-variant-numeric:tabular-nums;font-family:ui-monospace,'IBM Plex Mono',monospace}
+.res-hero small{color:var(--text2)}
+.res-row{border-bottom-color:var(--line)}.res-row .k{color:var(--text2)}
+.res-row .v{color:var(--text);font-variant-numeric:tabular-nums;font-family:ui-monospace,monospace}
+.formula{background:var(--input);border-color:var(--line);border-left-color:var(--accent);color:var(--text2);font-variant-numeric:tabular-nums}
+.refs li{color:var(--text2)}.refs .src{color:var(--text3)}
+.related a{background:var(--panel);border-color:var(--line);color:var(--text2)}
+.disclaimer{background:#12161E;color:var(--text3);border-left-color:var(--accent)}
+.warn{display:none;margin-top:12px;padding:10px 12px;border-radius:8px;background:rgba(229,83,75,.12);border:1px solid rgba(229,83,75,.55);color:#FFB4AC;font-size:13.5px}
+.warn.show{display:block}
+.sticky-result{display:none}
+@media(max-width:820px){.cols{grid-template-columns:1fr}.res-card{position:static}
+.sticky-result{display:flex;justify-content:space-between;align-items:center;gap:12px;position:fixed;left:10px;right:10px;bottom:10px;z-index:20;background:rgba(21,26,34,.97);border:1px solid #2E3947;border-radius:12px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.sticky-result .lab{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}
+.sticky-result .val{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:19px;font-weight:700;color:var(--accent);text-align:right}
+.wrap{padding-bottom:110px}}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.chip{background:var(--input);border:1px solid #2A333F;color:var(--text2);border-radius:18px;padding:8px 12px;cursor:pointer;font:inherit;font-size:13px;min-height:40px;max-width:100%;overflow-wrap:anywhere;text-align:left}
+.chip:hover,.chip:focus{border-color:var(--accent);color:var(--text)}
+.chip b{color:var(--accent);font-weight:600}
+.preset-note,.temp-note{color:var(--text2);font-size:12.5px;margin:0 0 14px;overflow-wrap:anywhere}
+.temp-note{margin:8px 0 0;border-left:2px solid var(--accent);padding:6px 9px;background:rgba(242,169,59,.07);border-radius:0 6px 6px 0}
+.adv{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(0,0,0,.14);min-width:0}
+.adv summary{cursor:pointer;color:var(--text2);font-size:13.5px;font-weight:600;padding:4px 0;overflow-wrap:anywhere}
+.adv .grid{margin-top:12px}
+.panel,.res-card,.grid>div{min-width:0}
+input,select{min-width:0;max-width:100%}
+.res-row .k{min-width:0;overflow-wrap:anywhere}.res-row .v{overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.act-btn{background:var(--input);border:1px solid #2A333F;color:var(--text);border-radius:8px;padding:9px 13px;cursor:pointer;font:inherit;font-size:13.5px;min-height:42px;max-width:100%;overflow-wrap:anywhere}
+.act-btn:hover,.act-btn:focus{border-color:var(--accent)}
+.share-msg{color:var(--accent);font-size:13px;margin:8px 0 0;min-height:1.2em;overflow-wrap:anywhere}
+.faq{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0;min-width:0}
+.faq h2{font-family:'Space Grotesk',sans-serif;font-size:15px;margin:0 0 10px;color:var(--text)}
+.faq h3{font-size:14.5px;margin:14px 0 4px;color:var(--text);overflow-wrap:anywhere}
+.faq p{color:var(--text2);font-size:14px;margin:0;overflow-wrap:anywhere}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the shear stress in a solid shaft calculated?", "acceptedAnswer": {"@type": "Answer", "text": "τmax = T·c/J with J = πD⁴/32 and c = D/2, i.e. τmax = 16T/(πD³). A Ø40 mm shaft at 500 N·m gives J = 251 327 mm⁴ and τmax = 39.8 MPa at the outer surface, falling linearly to zero at the centre."}}, {"@type": "Question", "name": "How much does a shaft twist under torque?", "acceptedAnswer": {"@type": "Answer", "text": "φ = TL/(GJ) in radians. The same Ø40 mm steel shaft (G = 79 GPa), 1 m long at 500 N·m, twists 0.0252 rad = 1.44°. Twist grows with length and torque and falls with the fourth power of diameter."}}, {"@type": "Question", "name": "Is a hollow shaft weaker than a solid one?", "acceptedAnswer": {"@type": "Answer", "text": "At the same outside diameter, slightly — but far lighter. Removing the core to di = 0.6·D keeps about 87% of J and strength while removing 36% of the mass, because stress is highest at the outer surface. Thin walls eventually risk local buckling."}}]}
+</script></head><body>
+
+<nav class="topnav"><div class="topnav-in">
+<a class="brand" href="index.html">Ohm<span>Zone</span></a>
+<div class="navlinks">
+<a href="index.html?cat=power"><span data-en="⚡ Power" data-fr="⚡ Puissance">⚡ Power</span></a>
+<a href="index.html?cat=mechanical" class="active"><span data-en="⚙ Mechanical" data-fr="⚙ Mécanique">⚙ Mechanical</span></a>
+<a href="index.html?cat=fire-alarm"><span data-en="🔥 Fire Alarm" data-fr="🔥 Alarme incendie">🔥 Fire Alarm</span></a>
+<a href="index.html?cat=fire-protection"><span data-en="💧 Fire Protection" data-fr="💧 Protection incendie">💧 Fire Protection</span></a>
+</div>
+<div class="lang-switch"><button id="btn-en" class="active" onclick="setLang('en')">EN</button><button id="btn-fr" onclick="setLang('fr')">FR</button></div>
+</div></nav>
+
+<div class="wrap">
+<p class="crumb"><a href="index.html">OhmZone</a> / <a href="index.html?cat=mechanical" data-en="Mechanical" data-fr="Mécanique">Mechanical</a> / <span data-en="Shaft Torsion &amp; Twist · TS·32" data-fr="Torsion d'arbre · TS·32">Shaft Torsion &amp; Twist · TS·32</span></p>
+<h1 data-en="Shaft Torsion &amp; <span>Angle of Twist</span>" data-fr="Torsion d'arbre et <span>angle de torsion</span>">Shaft Torsion &amp; <span>Angle of Twist</span></h1>
+<p class="sub" data-en="Solid or hollow round shaft in pure torsion: polar moment J, maximum shear stress at the outer surface, angle of twist over the length, and torsional stiffness." data-fr="Arbre rond plein ou creux en torsion pure : moment polaire J, cisaillement maximal à la surface extérieure, angle de torsion sur la longueur et rigidité en torsion.">Solid or hollow round shaft in pure torsion: polar moment J, maximum shear stress at the outer surface, angle of twist over the length, and torsional stiffness.</p>
+
+<div class="cols"><div class="panel"><h2 data-en="Inputs" data-fr="Données">Inputs</h2>
+<div class="chips" role="group" aria-label="Shear-modulus presets / Préréglages de module de cisaillement">
+<button type="button" class="chip" onclick="presetG(79)"><b data-en="Steel" data-fr="Acier">Steel</b> <span>G ≈ 79 GPa</span></button>
+<button type="button" class="chip" onclick="presetG(26)"><b data-en="Aluminium" data-fr="Aluminium">Aluminium</b> <span>G ≈ 26 GPa</span></button>
+<button type="button" class="chip" onclick="presetG(41)"><b data-en="Copper" data-fr="Cuivre">Copper</b> <span>G ≈ 41 GPa</span></button>
+<button type="button" class="chip" onclick="presetG(44)"><b data-en="Titanium" data-fr="Titane">Titanium</b> <span>G ≈ 44 GPa</span></button>
+</div>
+<p class="preset-note" data-en="Chips set typical room-temperature shear modulus G only. Alloy, temper and temperature move G a little — and G says nothing about allowable stress, which you set below from the material and duty." data-fr="Les boutons règlent seulement le module de cisaillement G typique à température ambiante. L'alliage, l'état et la température déplacent un peu G — et G ne dit rien de la contrainte admissible, que vous réglez ci-dessous selon le matériau et le service.">Typical G only — allowable stress is set separately.</p>
+<div class="grid">
+<div><label for="T" data-en="Torque T (N·m)" data-fr="Couple T (N·m)">Torque T (N·m)</label><input id="T" type="number" value="500" step="any" oninput="calc()"></div>
+<div><label for="L" data-en="Shaft length L (m)" data-fr="Longueur d'arbre L (m)">Shaft length L (m)</label><input id="L" type="number" value="1" step="any" oninput="calc()"></div>
+<div><label for="D" data-en="Outside diameter D (mm)" data-fr="Diamètre extérieur D (mm)">Outside diameter D (mm)</label><input id="D" type="number" value="40" step="any" oninput="calc()"></div>
+<div><label for="di" data-en="Inside diameter di (mm, 0 = solid)" data-fr="Diamètre intérieur di (mm, 0 = plein)">Inside diameter di (mm, 0 = solid)</label><input id="di" type="number" value="0" step="any" oninput="calc()"></div>
+<div><label for="G" data-en="Shear modulus G (GPa)" data-fr="Module de cisaillement G (GPa)">Shear modulus G (GPa)</label><input id="G" type="number" value="79" step="any" oninput="calc()"></div>
+<div><label for="ta" data-en="Allowable shear stress (MPa)" data-fr="Contrainte de cisaillement admissible (MPa)">Allowable shear stress (MPa)</label><input id="ta" type="number" value="40" step="any" oninput="calc()">
+<p class="temp-note" data-en="Your screening limit, not a code value. Static, fatigue, keyway and shock duty need very different allowables — set it from the material data and the applicable shaft-design basis." data-fr="Votre limite de présélection, et non une valeur de code. Le service statique, la fatigue, les rainures de clavette et les chocs exigent des admissibles très différents — réglez-la selon les données du matériau et la base de calcul d'arbre applicable.">Screening limit only — set from material/duty.</p></div>
+</div>
+<p class="note" data-en="Worked example: T = 500 N·m, L = 1 m, solid Ø40 mm, G = 79 GPa → J = 251 327 mm⁴, τmax = 39.8 MPa, twist φ = 0.0252 rad = 1.44° over the metre, stiffness 19 855 N·m/rad." data-fr="Exemple : T = 500 N·m, L = 1 m, plein Ø40 mm, G = 79 GPa → J = 251 327 mm⁴, τmax = 39,8 MPa, angle de torsion φ = 0,0252 rad = 1,44° sur le mètre, rigidité 19 855 N·m/rad.">Worked example: 500 N·m, Ø40 solid, 1 m → τ=39.8 MPa, φ=1.44°.</p>
+</div>
+<div class="res-card"><h2 data-en="Results" data-fr="Résultats">Results</h2>
+<div class="res-hero" id="hero">—</div><div id="rows"></div>
+<div class="actions"><button type="button" class="act-btn" id="shareBtn" onclick="shareLink()" data-en="🔗 Share link" data-fr="🔗 Partager le lien">🔗 Share link</button><button type="button" class="act-btn" id="copyBtn" onclick="copyResult()" data-en="📋 Copy result" data-fr="📋 Copier le résultat">📋 Copy result</button></div>
+<p class="share-msg" id="shareMsg" aria-live="polite"></p></div></div>
+<div class="formula">J = π(D⁴−d<sub>i</sub>⁴)/32 &nbsp;·&nbsp; τ<sub>max</sub> = T·c/J, c = D/2 &nbsp;·&nbsp; φ = TL/(GJ) &nbsp;·&nbsp; k = T/φ</div>
+<div class="refs"><h2 data-en="Caveats — read this" data-fr="Limites — à lire">Caveats — read this</h2><ul>
+<li data-en="Pure torsion of a straight, prismatic, circular section in the elastic range. Bending, axial load, transverse shear and combined stress (von Mises) are not included — most real shafts carry bending as well." data-fr="Torsion pure d'une section circulaire droite et prismatique dans le domaine élastique. La flexion, la charge axiale, le cisaillement transversal et la contrainte combinée (von Mises) ne sont pas inclus — la plupart des arbres réels portent aussi de la flexion.">Pure torsion of a straight, prismatic, circular section in the elastic range. Bending, axial load, transverse shear and combined stress (von Mises) are not included — most real shafts carry bending as well.</li>
+<li data-en="Keyways, shoulders, fillets, holes, press fits and surface finish concentrate stress and govern fatigue life; none is modelled. A smooth-bar τmax well under yield can still fail in fatigue at a keyway." data-fr="Les rainures de clavette, les épaulements, les congés, les trous, les ajustements serrés et le fini de surface concentrent les contraintes et gouvernent la durée de vie en fatigue; aucun n'est modélisé. Un τmax de barre lisse bien sous la limite d'élasticité peut quand même rompre en fatigue à une rainure de clavette.">Keyways, shoulders, fillets, holes, press fits and surface finish concentrate stress and govern fatigue life; none is modelled. A smooth-bar τmax well under yield can still fail in fatigue at a keyway.</li>
+<li data-en="The allowable you enter is a screening limit, not a code allowable. Static strength, reversed fatigue, shock / service factor and required life each need their own basis from material data." data-fr="L'admissible que vous entrez est une limite de présélection, et non un admissible de code. La résistance statique, la fatigue alternée, les chocs / le facteur de service et la durée de vie requise exigent chacun leur propre base tirée des données du matériau.">The allowable you enter is a screening limit, not a code allowable. Static strength, reversed fatigue, shock / service factor and required life each need their own basis from material data.</li>
+<li data-en="Twist is elastic and linear in T and L. Couplings, gear mesh, bearing and housing compliance add to the measured wind-up; long slender shafts may also need a torsional-vibration (critical speed) check." data-fr="La torsion est élastique et linéaire en T et L. Les accouplements, l'engrènement, les roulements et le carter ajoutent à l'enroulement mesuré; les arbres longs et élancés peuvent aussi exiger une vérification des vibrations de torsion (vitesse critique).">Twist is elastic and linear in T and L. Couplings, gear mesh, bearing and housing compliance add to the measured wind-up; long slender shafts may also need a torsional-vibration (critical speed) check.</li>
+<li data-en="Hollowing a shaft removes the least-stressed core material, so a tube keeps most of the strength and stiffness for much less mass — until the wall gets thin enough for local buckling, which is not checked here." data-fr="Évider un arbre enlève le matériau central le moins contraint, donc un tube garde l'essentiel de la résistance et de la rigidité pour beaucoup moins de masse — jusqu'à ce que la paroi devienne assez mince pour le voilement local, qui n'est pas vérifié ici.">Hollowing a shaft removes the least-stressed core material, so a tube keeps most of the strength and stiffness for much less mass — until the wall gets thin enough for local buckling, which is not checked here.</li>
+</ul></div>
+<div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements">References &amp; basis</h2><ul>
+<li><span data-en="Circular-shaft torsion relations — standard mechanics-of-materials / machine-design references; transmission-shafting design basis cited by number only: " data-fr="Relations de torsion d'arbre circulaire — références standard de résistance des matériaux / conception mécanique; base de calcul des arbres de transmission citée par numéro seulement : ">Circular-shaft torsion relations — standard mechanics-of-materials / machine-design references; transmission-shafting design basis cited by number only: </span><span class='src'>ASME B106.1M.</span></li>
+<li><span data-en="No allowable-stress tables, fatigue factors or service factors from that basis are reproduced here; use the current edition and material data for any design verification." data-fr="Aucun tableau de contraintes admissibles, facteur de fatigue ou facteur de service de cette base n'est reproduit ici; utilisez l'édition en vigueur et les données du matériau pour toute vérification de conception.">No allowable-stress tables, fatigue factors or service factors from that basis are reproduced here; use the current edition and material data for any design verification.</span><span class='src'></span></li>
+</ul></div>
+<p class="note" data-en="Related tools:" data-fr="Outils connexes :">Related tools:</p><div class="related"><a href="shaft-torque-power-calculator.html" data-en="Shaft Torque &amp; Power" data-fr="Couple et puissance d'arbre">Shaft Torque &amp; Power</a><a href="gear-ratio-calculator.html" data-en="Gear Ratio &amp; Centre Distance" data-fr="Rapport d'engrenage et entraxe">Gear Ratio &amp; Centre Distance</a><a href="bearing-life-calculator.html" data-en="Bearing Life" data-fr="Durée de vie des roulements">Bearing Life</a></div>
+<div class="faq"><h2 data-en="Frequently asked questions" data-fr="Questions fréquentes">Frequently asked questions</h2>
+<h3 data-en="How is the shear stress in a solid shaft calculated?" data-fr="Comment calcule-t-on le cisaillement dans un arbre plein ?">How is the shear stress in a solid shaft calculated?</h3>
+<p data-en="τmax = T·c/J with J = πD⁴/32 and c = D/2, i.e. τmax = 16T/(πD³). A Ø40 mm shaft at 500 N·m gives J = 251 327 mm⁴ and τmax = 39.8 MPa at the outer surface, falling linearly to zero at the centre." data-fr="τmax = T·c/J avec J = πD⁴/32 et c = D/2, soit τmax = 16T/(πD³). Un arbre Ø40 mm à 500 N·m donne J = 251 327 mm⁴ et τmax = 39,8 MPa à la surface extérieure, décroissant linéairement jusqu'à zéro au centre.">τmax = T·c/J with J = πD⁴/32 and c = D/2, i.e. τmax = 16T/(πD³). A Ø40 mm shaft at 500 N·m gives J = 251 327 mm⁴ and τmax = 39.8 MPa at the outer surface, falling linearly to zero at the centre.</p>
+<h3 data-en="How much does a shaft twist under torque?" data-fr="De combien un arbre se tord-il sous le couple ?">How much does a shaft twist under torque?</h3>
+<p data-en="φ = TL/(GJ) in radians. The same Ø40 mm steel shaft (G = 79 GPa), 1 m long at 500 N·m, twists 0.0252 rad = 1.44°. Twist grows with length and torque and falls with the fourth power of diameter." data-fr="φ = TL/(GJ) en radians. Le même arbre d'acier Ø40 mm (G = 79 GPa), long de 1 m à 500 N·m, se tord de 0,0252 rad = 1,44°. La torsion croît avec la longueur et le couple et décroît avec la quatrième puissance du diamètre.">φ = TL/(GJ) in radians. The same Ø40 mm steel shaft (G = 79 GPa), 1 m long at 500 N·m, twists 0.0252 rad = 1.44°. Twist grows with length and torque and falls with the fourth power of diameter.</p>
+<h3 data-en="Is a hollow shaft weaker than a solid one?" data-fr="Un arbre creux est-il plus faible qu'un arbre plein ?">Is a hollow shaft weaker than a solid one?</h3>
+<p data-en="At the same outside diameter, slightly — but far lighter. Removing the core to di = 0.6·D keeps about 87% of J and strength while removing 36% of the mass, because stress is highest at the outer surface. Thin walls eventually risk local buckling." data-fr="À diamètre extérieur égal, légèrement — mais beaucoup plus léger. Évider jusqu'à di = 0,6·D garde environ 87 % de J et de la résistance en enlevant 36 % de la masse, car la contrainte est maximale à la surface extérieure. Les parois minces risquent éventuellement le voilement local.">At the same outside diameter, slightly — but far lighter. Removing the core to di = 0.6·D keeps about 87% of J and strength while removing 36% of the mass, because stress is highest at the outer surface. Thin walls eventually risk local buckling.</p>
+</div>
+<p class="disclaimer" data-en="Estimation / preliminary-screening tool only — not a substitute for design by a licensed engineer using the current applicable standard and manufacturer data. Formulas are public-domain engineering relations; standard references are cited for traceability, no standard tables are reproduced. Verify all inputs and results before use." data-fr="Outil d'estimation / de présélection seulement — ne remplace pas la conception par un ingénieur selon la norme applicable en vigueur et les données du fabricant. Les formules sont des relations d'ingénierie du domaine public; les normes sont citées à titre de référence, aucun tableau de norme n'est reproduit. Vérifiez toutes les données et les résultats avant usage.">Estimation tool only — verify before use.</p>
+</div><script>
+function setLang(l){document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-fr').classList.toggle('active',l==='fr');document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset[l])e.innerHTML=e.dataset[l]});try{localStorage.setItem('ohmzone-lang',l)}catch(e){} if(window.calc)calc();}
+const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;
+const fmt=(x,d=1)=>isFinite(x)?x.toLocaleString('en-CA',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+function row(k,v){return '<div class="res-row"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>';}
+function presetG(v){$('G').value=v;calc();document.dispatchEvent(new Event('input',{bubbles:true}));}
+function calc(){let T=num('T'),L=num('L'),D=num('D'),di=num('di'),G=num('G')*1000,ta=num('ta');
+let J=Math.PI/32*(Math.pow(D,4)-Math.pow(di,4)),c=D/2,Wp=c>0?J/c:NaN;
+let tau=J>0?(T*1000)*c/J:NaN,phi=(G>0&&J>0)?(T*1000)*(L*1000)/(G*J):NaN;
+let deg=phi*180/Math.PI,k=phi>0?T/phi:NaN,util=ta>0?100*tau/ta:NaN;
+let A=Math.PI/4*(D*D-di*di);
+$('hero').innerHTML='τ<sub>max</sub> = '+fmt(tau,1)+' MPa <small>·&nbsp; φ = '+fmt(deg,2)+'°</small>';
+$('rows').innerHTML=
+row('Polar moment J / Moment polaire J',fmt(J,0)+' mm⁴')+
+row('Polar section modulus Wp = J/c / Module de section polaire Wp',fmt(Wp,0)+' mm³')+
+row('Max shear stress τmax / Cisaillement maximal τmax',fmt(tau,2)+' MPa')+
+row('Utilisation vs allowable / Utilisation vs admissible',fmt(util,0)+' %')+
+row('Angle of twist φ / Angle de torsion φ',fmt(phi,4)+' rad ('+fmt(deg,2)+'°)')+
+row('Twist per metre / Torsion par mètre',fmt(L>0?deg/L:NaN,2)+' °/m')+
+row('Torsional stiffness T/φ / Rigidité en torsion T/φ',fmt(k,0)+' N·m/rad')+
+row('Cross-section area / Aire de la section',fmt(A,0)+' mm²')+
+(di>0?row('Wall thickness / Épaisseur de paroi',fmt((D-di)/2,2)+' mm'):'');}
+const IDS=["T", "L", "D", "di", "G", "ta"];
+function curLang(){return document.documentElement.lang==='fr'?'fr':'en';}
+function feedback(en,fr){const m=$('shareMsg');if(m)m.textContent=curLang()==='fr'?fr:en;}
+async function copyText(t,en,fr){try{await navigator.clipboard.writeText(t);}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_){}ta.remove();}feedback(en,fr);}
+function shareLink(){const u=new URL(location.href);u.search='';IDS.forEach(id=>u.searchParams.set(id,$(id).value));u.searchParams.set('lang',curLang());history.replaceState(null,'',u);copyText(u.toString(),'Link copied — it restores these inputs.','Lien copié — il restaure ces données.');}
+function copyResult(){const lines=[curLang()==='fr'?"Torsion d'arbre et angle de torsion \u2014 OhmZone":"Shaft Torsion & Angle of Twist \u2014 OhmZone",$('hero').textContent.trim()];document.querySelectorAll('#rows .res-row').forEach(r=>lines.push(r.querySelector('.k').textContent.trim()+': '+r.querySelector('.v').textContent.trim()));lines.push(location.href.split('?')[0]);copyText(lines.join('\n'),'Result copied.','Résultat copié.');}
+(function restore(){try{const q=new URLSearchParams(location.search);IDS.forEach(id=>{if(q.has(id)&&$(id))$(id).value=q.get(id);});if(q.get('lang')==='fr'||q.get('lang')==='en')localStorage.setItem('ohmzone-lang',q.get('lang'));}catch(e){}})();
+try{setLang(localStorage.getItem('ohmzone-lang')||'en')}catch(e){calc()}
+</script>
+<script>
+(function(){
+ document.querySelectorAll('input[type=number]').forEach(function(i){i.setAttribute('inputmode','decimal')});
+ var bar=document.createElement('div');bar.className='sticky-result';
+ bar.innerHTML='<span class="lab">Result / Résultat</span><span class="val" id="stickyVal">—</span>';
+ document.body.appendChild(bar);
+ var card=document.querySelector('.res-card');
+ var warn=document.createElement('div');warn.className='warn';warn.id='physWarn';if(card)card.appendChild(warn);
+ function sync(){
+  var hero=document.getElementById('hero');
+  if(hero)document.getElementById('stickyVal').innerHTML=hero.innerHTML;
+  var bad=[];
+  document.querySelectorAll('input[type=number]').forEach(function(i){
+   var v=parseFloat(i.value);
+   var inv=isNaN(v)||(i.id==='di'?v<0:v<=0);
+   i.classList.toggle('invalid',inv); if(inv)bad.push(i.id);
+  });
+  var msg='';
+  var D=parseFloat(document.getElementById('D').value),di=parseFloat(document.getElementById('di').value);
+  var T=parseFloat(document.getElementById('T').value),ta=parseFloat(document.getElementById('ta').value);
+  var J=Math.PI/32*(Math.pow(D,4)-Math.pow(di,4)),tau=J>0?(T*1000)*(D/2)/J:NaN;
+  if(bad.length||!(di<D))msg='Check inputs: positive values and inside diameter smaller than outside (0 = solid). / Vérifiez les données : valeurs positives et diamètre intérieur plus petit que l\'extérieur (0 = plein).';
+  if(!msg&&isFinite(tau)&&ta>0&&tau>ta)msg='⚠ Shear stress exceeds your allowable — enlarge the shaft, shorten the torque path, or revisit the allowable with proper material/fatigue data. / Le cisaillement dépasse votre admissible — grossissez l\'arbre, raccourcissez le trajet du couple ou revoyez l\'admissible avec des données de matériau/fatigue appropriées.';
+  if(!msg&&di>0&&D/((D-di)/2)>50)msg='⚠ Thin wall (D/t above 50): torsional shell buckling and ovalisation are not checked here. / Paroi mince (D/t supérieur à 50) : le voilement en torsion et l\'ovalisation ne sont pas vérifiés ici.';
+  warn.textContent=msg;warn.classList.toggle('show',!!msg);
+ }
+ document.addEventListener('input',function(){setTimeout(sync,0)});
+ document.addEventListener('change',function(){setTimeout(sync,0)});
+ setInterval(sync,800);sync();
+})();
+</script>
+</body></html>

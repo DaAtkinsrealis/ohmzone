@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thermal Expansion Calculator (ΔL &amp; Restrained Stress) / Calcul de dilatation thermique (ΔL et contrainte de retenue) — OhmZone</title><meta name="description" content="Linear thermal expansion ΔL = α·L·ΔT, heated/cooled length, thermal strain and fully-restrained stress and force, with steel, aluminium, copper, concrete and PVC presets.">
+<link rel="canonical" href="https://www.ohmzone.space/thermal-expansion-calculator.html">
+<meta property="og:title" content="Thermal Expansion Calculator (ΔL &amp; Restrained Stress) — OhmZone"><meta property="og:description" content="ΔL = α·L·ΔT plus fully-restrained thermal stress E·α·ΔT and force."><meta property="og:url" content="https://www.ohmzone.space/thermal-expansion-calculator.html"><meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a1728">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<script defer src="/_vercel/insights/script.js"></script><style>
+*{box-sizing:border-box}body{background:#0d1420;color:#e7edf3;font-family:'IBM Plex Sans',system-ui,sans-serif;margin:0;line-height:1.55}
+a{color:#3b9eff;text-decoration:none}a:hover{text-decoration:underline}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,17,25,.94);border-bottom:1px solid #233248;backdrop-filter:blur(6px)}
+.topnav-in{max-width:1040px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px;color:#e7edf3}.brand span{color:#3b9eff}
+.navlinks{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.navlinks a{color:#8fa8c2;font-size:13.5px;padding:6px 12px;border-radius:16px;border:1px solid transparent}
+.navlinks a:hover{color:#e7edf3;text-decoration:none;border-color:#233248}
+.navlinks a.active{background:#f2a93b;color:#1a1000;font-weight:700}
+.lang-switch{display:flex;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px}
+.lang-switch button{border:none;background:transparent;color:#8fa8c2;padding:4px 12px;border-radius:13px;cursor:pointer;font:inherit;font-size:13px}
+.lang-switch button.active{background:#f2a93b;color:#1a1000;font-weight:700}
+.wrap{max-width:1040px;margin:0 auto;padding:34px 22px 90px}
+.crumb{font-family:monospace;font-size:12px;color:#7f93a8;text-transform:uppercase;letter-spacing:.08em}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(27px,4.4vw,42px);margin:8px 0 6px;line-height:1.15}h1 span{color:#f2a93b}
+.sub{color:#9db2c6;max-width:760px;margin:0 0 8px}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin:22px 0}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.panel{background:#121c2b;border:1px solid #233248;border-radius:12px;padding:22px}
+.panel h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 16px;color:#cfe0ef}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}
+label{display:block;font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#7f93a8;margin-bottom:6px}
+input,select{width:100%;background:#0a1119;border:1px solid #2b3f5c;color:#e7edf3;padding:10px;border-radius:7px;font:inherit}
+input:focus,select:focus{outline:2px solid #3b9eff;outline-offset:1px}
+.res-card{background:linear-gradient(160deg,#13263c,#101a29);border:1px solid #2f5678;border-radius:12px;padding:22px}
+.res-card h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 14px;color:#cfe0ef}
+.res-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #233248;font-size:14.5px}
+.res-row:last-child{border-bottom:none}
+.res-row .k{color:#8fa8c2}.res-row .v{font-family:monospace;color:#4fb8ae;font-weight:600;text-align:right}
+.res-hero{font-family:monospace;font-size:clamp(24px,3.6vw,34px);color:#f2a93b;font-weight:700;margin:2px 0 4px}
+.res-hero small{font-size:14px;color:#8fa8c2;font-weight:400}
+.formula{background:#0a1119;border:1px solid #233248;border-left:3px solid #f2a93b;border-radius:8px;padding:14px 18px;font-family:monospace;font-size:14px;color:#cfe0ef;margin:18px 0;overflow-x:auto}
+.refs{background:#101826;border:1px solid #233248;border-radius:12px;padding:20px 22px;margin:18px 0}
+.refs h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 10px}
+.refs li{margin:6px 0;color:#b9c9da;font-size:14px}.refs .src{color:#7f93a8}
+.related{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.related a{border:1px solid #2b3f5c;border-radius:18px;padding:7px 14px;font-size:13.5px;color:#cfe0ef;background:#121c2b}
+.related a:hover{border-color:#f2a93b;text-decoration:none}
+.disclaimer{font-family:monospace;font-size:11.5px;color:#7f93a8;border-left:2px solid #8a672a;padding:9px 13px;background:#0f1826;border-radius:0 8px 8px 0;margin-top:22px}
+.note{color:#8fa8c2;font-size:13.5px}
+
+/* Gemini P0 polish 2026-12-15 */
+:root{--canvas:#0D1015;--panel:#151A22;--input:#0B0E13;--text:#F3F5F7;--text2:#B8C0CC;--text3:#7E8896;--accent:#F2A93B;--line:#232B36}
+body{background:var(--canvas);color:var(--text)}
+.topnav{background:rgba(13,16,21,.94);border-bottom-color:var(--line)}
+.brand{color:var(--text)}.brand span{color:var(--accent)}
+.navlinks a{color:var(--text2)}.navlinks a:hover{color:var(--text);border-color:var(--line)}
+.navlinks a.active,.lang-switch button.active{background:var(--accent);color:#171106}
+.lang-switch{background:var(--input);border-color:var(--line)}.lang-switch button{color:var(--text2)}
+.wrap{max-width:1120px;padding-top:26px}
+.crumb{color:var(--text3)}h1{font-size:clamp(24px,3vw,28px);letter-spacing:-.01em}h1 span{color:var(--accent)}
+.sub,.note{color:var(--text2)}
+.cols{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+.panel,.refs{background:var(--panel);border-color:var(--line);border-radius:14px}
+.panel h2,.res-card h2,.refs h2{color:var(--text);font-size:15px;letter-spacing:.02em}
+label{color:var(--text3)}
+input,select{background:var(--input);border-color:#2A333F;color:var(--text);font-variant-numeric:tabular-nums;min-height:44px}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+input.invalid{border-color:#E5534B;outline:1px solid #E5534B}
+.res-card{background:linear-gradient(160deg,#181E28,#12161E);border-color:#2E3947;border-radius:14px;position:sticky;top:70px}
+.res-hero{font-size:clamp(28px,3.4vw,36px);color:var(--accent);font-variant-numeric:tabular-nums;font-family:ui-monospace,'IBM Plex Mono',monospace}
+.res-hero small{color:var(--text2)}
+.res-row{border-bottom-color:var(--line)}.res-row .k{color:var(--text2)}
+.res-row .v{color:var(--text);font-variant-numeric:tabular-nums;font-family:ui-monospace,monospace}
+.formula{background:var(--input);border-color:var(--line);border-left-color:var(--accent);color:var(--text2);font-variant-numeric:tabular-nums}
+.refs li{color:var(--text2)}.refs .src{color:var(--text3)}
+.related a{background:var(--panel);border-color:var(--line);color:var(--text2)}
+.disclaimer{background:#12161E;color:var(--text3);border-left-color:var(--accent)}
+.warn{display:none;margin-top:12px;padding:10px 12px;border-radius:8px;background:rgba(229,83,75,.12);border:1px solid rgba(229,83,75,.55);color:#FFB4AC;font-size:13.5px}
+.warn.show{display:block}
+.sticky-result{display:none}
+@media(max-width:820px){.cols{grid-template-columns:1fr}.res-card{position:static}
+.sticky-result{display:flex;justify-content:space-between;align-items:center;gap:12px;position:fixed;left:10px;right:10px;bottom:10px;z-index:20;background:rgba(21,26,34,.97);border:1px solid #2E3947;border-radius:12px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.sticky-result .lab{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}
+.sticky-result .val{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:19px;font-weight:700;color:var(--accent);text-align:right}
+.wrap{padding-bottom:110px}}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.chip{background:var(--input);border:1px solid #2A333F;color:var(--text2);border-radius:18px;padding:8px 12px;cursor:pointer;font:inherit;font-size:13px;min-height:40px;max-width:100%;overflow-wrap:anywhere;text-align:left}
+.chip:hover,.chip:focus{border-color:var(--accent);color:var(--text)}
+.chip b{color:var(--accent);font-weight:600}
+.preset-note,.temp-note{color:var(--text2);font-size:12.5px;margin:0 0 14px;overflow-wrap:anywhere}
+.temp-note{margin:8px 0 0;border-left:2px solid var(--accent);padding:6px 9px;background:rgba(242,169,59,.07);border-radius:0 6px 6px 0}
+.adv{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(0,0,0,.14);min-width:0}
+.adv summary{cursor:pointer;color:var(--text2);font-size:13.5px;font-weight:600;padding:4px 0;overflow-wrap:anywhere}
+.adv .grid{margin-top:12px}
+.panel,.res-card,.grid>div{min-width:0}
+input,select{min-width:0;max-width:100%}
+.res-row .k{min-width:0;overflow-wrap:anywhere}.res-row .v{overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.act-btn{background:var(--input);border:1px solid #2A333F;color:var(--text);border-radius:8px;padding:9px 13px;cursor:pointer;font:inherit;font-size:13.5px;min-height:42px;max-width:100%;overflow-wrap:anywhere}
+.act-btn:hover,.act-btn:focus{border-color:var(--accent)}
+.share-msg{color:var(--accent);font-size:13px;margin:8px 0 0;min-height:1.2em;overflow-wrap:anywhere}
+.faq{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0;min-width:0}
+.faq h2{font-family:'Space Grotesk',sans-serif;font-size:15px;margin:0 0 10px;color:var(--text)}
+.faq h3{font-size:14.5px;margin:14px 0 4px;color:var(--text);overflow-wrap:anywhere}
+.faq p{color:var(--text2);font-size:14px;margin:0;overflow-wrap:anywhere}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a 10 m steel member expand over 50 K?", "acceptedAnswer": {"@type": "Answer", "text": "ΔL = α·L·ΔT = 12×10⁻⁶ × 10 m × 50 K = 6.0 mm. The same run in aluminium (α ≈ 23 µm/m·K) moves about 11.5 mm, which is why mixed-material runs need slip or flexible connections."}}, {"@type": "Question", "name": "What stress develops if expansion is fully restrained?", "acceptedAnswer": {"@type": "Answer", "text": "σ = E·α·ΔT, independent of length and area. Steel at ΔT = 50 K gives 200 GPa × 12×10⁻⁶ × 50 = 120 MPa; the force is σ·A, so a 1000 mm² section pushes with 120 kN. Doubling the length doubles ΔL but not σ."}}, {"@type": "Question", "name": "Heating or cooling — does the sign matter?", "acceptedAnswer": {"@type": "Answer", "text": "The magnitude is the same: heating lengthens by ΔL and, if restrained, puts the member in compression; cooling shortens by ΔL and, if restrained, puts it in tension. Size expansion gaps and loops for the full install-to-extreme swing in each direction."}}]}
+</script></head><body>
+
+<nav class="topnav"><div class="topnav-in">
+<a class="brand" href="index.html">Ohm<span>Zone</span></a>
+<div class="navlinks">
+<a href="index.html?cat=power"><span data-en="⚡ Power" data-fr="⚡ Puissance">⚡ Power</span></a>
+<a href="index.html?cat=mechanical" class="active"><span data-en="⚙ Mechanical" data-fr="⚙ Mécanique">⚙ Mechanical</span></a>
+<a href="index.html?cat=fire-alarm"><span data-en="🔥 Fire Alarm" data-fr="🔥 Alarme incendie">🔥 Fire Alarm</span></a>
+<a href="index.html?cat=fire-protection"><span data-en="💧 Fire Protection" data-fr="💧 Protection incendie">💧 Fire Protection</span></a>
+</div>
+<div class="lang-switch"><button id="btn-en" class="active" onclick="setLang('en')">EN</button><button id="btn-fr" onclick="setLang('fr')">FR</button></div>
+</div></nav>
+
+<div class="wrap">
+<p class="crumb"><a href="index.html">OhmZone</a> / <a href="index.html?cat=mechanical" data-en="Mechanical" data-fr="Mécanique">Mechanical</a> / <span data-en="Thermal Expansion · TE·33" data-fr="Dilatation thermique · TE·33">Thermal Expansion · TE·33</span></p>
+<h1 data-en="Thermal <span>Expansion</span>" data-fr="Dilatation <span>thermique</span>">Thermal <span>Expansion</span></h1>
+<p class="sub" data-en="Free length change ΔL = α·L·ΔT over a temperature swing — and, if the member is fully restrained instead, the thermal stress E·α·ΔT and force it would develop." data-fr="Variation libre de longueur ΔL = α·L·ΔT sur un écart de température — et, si la pièce est plutôt totalement retenue, la contrainte thermique E·α·ΔT et la force qu'elle développerait.">Free length change ΔL = α·L·ΔT over a temperature swing — and, if the member is fully restrained instead, the thermal stress E·α·ΔT and force it would develop.</p>
+
+<div class="cols"><div class="panel"><h2 data-en="Inputs" data-fr="Données">Inputs</h2>
+<div class="chips" role="group" aria-label="Material presets / Préréglages de matériau">
+<button type="button" class="chip" onclick="presetA(12,200)"><b data-en="Steel" data-fr="Acier">Steel</b> <span>α ≈ 12</span></button>
+<button type="button" class="chip" onclick="presetA(23,69)"><b data-en="Aluminium" data-fr="Aluminium">Aluminium</b> <span>α ≈ 23</span></button>
+<button type="button" class="chip" onclick="presetA(17,117)"><b data-en="Copper" data-fr="Cuivre">Copper</b> <span>α ≈ 17</span></button>
+<button type="button" class="chip" onclick="presetA(10,30)"><b data-en="Concrete" data-fr="Béton">Concrete</b> <span>α ≈ 10</span></button>
+<button type="button" class="chip" onclick="presetA(50,3)"><b data-en="PVC" data-fr="PVC">PVC</b> <span>α ≈ 50</span></button>
+</div>
+<p class="preset-note" data-en="Chips set typical room-temperature α (µm/m·K) and E (GPa). α varies with alloy and temperature — for long runs, hot service or tight clearances use the material data at the actual temperature range." data-fr="Les boutons règlent α (µm/m·K) et E (GPa) typiques à température ambiante. α varie selon l'alliage et la température — pour les longues portées, le service chaud ou les jeux serrés, utilisez les données du matériau à la plage de température réelle.">Typical α and E only — check material data.</p>
+<div class="grid">
+<div><label for="L" data-en="Length L (m)" data-fr="Longueur L (m)">Length L (m)</label><input id="L" type="number" value="10" step="any" oninput="calc()"></div>
+<div><label for="alpha" data-en="Expansion coefficient α (µm/m·K)" data-fr="Coefficient de dilatation α (µm/m·K)">Expansion coefficient α (µm/m·K)</label><input id="alpha" type="number" value="12" step="any" oninput="calc()"></div>
+<div><label for="dT" data-en="Temperature change |ΔT| (K or °C)" data-fr="Variation de température |ΔT| (K ou °C)">Temperature change |ΔT| (K)</label><input id="dT" type="number" value="50" step="any" oninput="calc()">
+<p class="temp-note" data-en="Magnitude only: heating lengthens by ΔL, cooling shortens by the same ΔL. Use the full install-to-extreme swing, not the daily average." data-fr="Valeur absolue seulement : le chauffage allonge de ΔL, le refroidissement raccourcit du même ΔL. Utilisez l'écart complet installation–extrême, et non la moyenne quotidienne.">Heating +ΔL, cooling −ΔL.</p></div>
+<div><label for="E" data-en="Elastic modulus E (GPa)" data-fr="Module d'élasticité E (GPa)">Elastic modulus E (GPa)</label><input id="E" type="number" value="200" step="any" oninput="calc()"></div>
+<div><label for="A" data-en="Cross-section area A (mm²)" data-fr="Aire de la section A (mm²)">Cross-section area A (mm²)</label><input id="A" type="number" value="1000" step="any" oninput="calc()">
+<p class="temp-note" data-en="Only used for the fully-restrained force. A bar free to move develops no thermal stress at all — restraint, not expansion itself, creates the force." data-fr="Utilisée seulement pour la force en encastrement total. Une barre libre de bouger ne développe aucune contrainte thermique — c'est la retenue, et non la dilatation elle-même, qui crée la force.">Free bar: no thermal stress.</p></div>
+</div>
+<p class="note" data-en="Worked example: steel α = 12 µm/m·K, L = 10 m, ΔT = 50 K → ΔL = 6.0 mm. Fully restrained (E = 200 GPa) the stress would be E·α·ΔT = 120 MPa, i.e. 120 kN on a 1000 mm² section. Aluminium (α = 23) would move 11.5 mm over the same run." data-fr="Exemple : acier α = 12 µm/m·K, L = 10 m, ΔT = 50 K → ΔL = 6,0 mm. En encastrement total (E = 200 GPa), la contrainte serait E·α·ΔT = 120 MPa, soit 120 kN sur une section de 1000 mm². L'aluminium (α = 23) bougerait de 11,5 mm sur la même portée.">Worked example: steel 10 m, ΔT 50 K → ΔL = 6.0 mm, restrained 120 MPa.</p>
+</div>
+<div class="res-card"><h2 data-en="Results" data-fr="Résultats">Results</h2>
+<div class="res-hero" id="hero">—</div><div id="rows"></div>
+<div class="actions"><button type="button" class="act-btn" id="shareBtn" onclick="shareLink()" data-en="🔗 Share link" data-fr="🔗 Partager le lien">🔗 Share link</button><button type="button" class="act-btn" id="copyBtn" onclick="copyResult()" data-en="📋 Copy result" data-fr="📋 Copier le résultat">📋 Copy result</button></div>
+<p class="share-msg" id="shareMsg" aria-live="polite"></p></div></div>
+<div class="formula">ΔL = α·L·ΔT &nbsp;·&nbsp; ε = α·ΔT &nbsp;·&nbsp; σ<sub>restrained</sub> = E·α·ΔT &nbsp;·&nbsp; F = σ·A</div>
+<div class="refs"><h2 data-en="Caveats — read this" data-fr="Limites — à lire">Caveats — read this</h2><ul>
+<li data-en="α is treated as constant over the swing. In reality it rises with temperature (steel roughly 12 µm/m·K near ambient, higher when hot), so large ΔT or hot service needs the mean α for the actual range from material data." data-fr="α est traité comme constant sur l'écart. En réalité il croît avec la température (acier environ 12 µm/m·K près de l'ambiante, plus élevé à chaud), donc un grand ΔT ou un service chaud exige le α moyen pour la plage réelle, tiré des données du matériau.">α is treated as constant over the swing. In reality it rises with temperature (steel roughly 12 µm/m·K near ambient, higher when hot), so large ΔT or hot service needs the mean α for the actual range from material data.</li>
+<li data-en="Free expansion creates movement, not stress. Stress appears only where movement is restrained — anchors, stiff supports, connected equipment — and partial restraint gives partial stress; this page shows the two extremes (free ΔL, fully-restrained σ)." data-fr="La dilatation libre crée du mouvement, et non de la contrainte. La contrainte n'apparaît que là où le mouvement est retenu — ancrages, supports rigides, équipement raccordé — et une retenue partielle donne une contrainte partielle; cette page montre les deux extrêmes (ΔL libre, σ en encastrement total).">Free expansion creates movement, not stress. Stress appears only where movement is restrained — anchors, stiff supports, connected equipment — and partial restraint gives partial stress; this page shows the two extremes (free ΔL, fully-restrained σ).</li>
+<li data-en="A fully-restrained stress above yield does not really occur: the member yields, slips at connections, or buckles sideways (a heated rail or pipe with no expansion loop). Treat σ above yield as a warning to provide movement, not as a design force." data-fr="Une contrainte d'encastrement total au-delà de la limite d'élasticité ne se produit pas vraiment : la pièce plastifie, glisse aux assemblages ou flambe latéralement (rail ou tuyau chauffé sans boucle de dilatation). Traitez un σ au-delà de la limite comme un avertissement de prévoir du mouvement, et non comme une force de calcul.">A fully-restrained stress above yield does not really occur: the member yields, slips at connections, or buckles sideways (a heated rail or pipe with no expansion loop). Treat σ above yield as a warning to provide movement, not as a design force.</li>
+<li data-en="Differential expansion between joined materials (steel–aluminium, copper busbar on steel supports, dissimilar pipe runs) drives joint slip, bolt loosening and fatigue — compare ΔL of each side over the same ΔT, not just one material." data-fr="La dilatation différentielle entre matériaux assemblés (acier–aluminium, barre omnibus de cuivre sur supports d'acier, tuyauteries dissemblables) provoque glissement des joints, desserrage des boulons et fatigue — comparez le ΔL de chaque côté sur le même ΔT, et non un seul matériau.">Differential expansion between joined materials (steel–aluminium, copper busbar on steel supports, dissimilar pipe runs) drives joint slip, bolt loosening and fatigue — compare ΔL of each side over the same ΔT, not just one material.</li>
+<li data-en="Temperature is assumed uniform through the section. Gradients (sun on one face, hot fluid inside a cold pipe) bend the member and add surface stress that this uniform-ΔT model does not capture." data-fr="La température est supposée uniforme dans la section. Les gradients (soleil sur une face, fluide chaud dans un tuyau froid) courbent la pièce et ajoutent une contrainte de surface que ce modèle à ΔT uniforme ne capte pas.">Temperature is assumed uniform through the section. Gradients (sun on one face, hot fluid inside a cold pipe) bend the member and add surface stress that this uniform-ΔT model does not capture.</li>
+</ul></div>
+<div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements">References &amp; basis</h2><ul>
+<li><span data-en="Linear thermal expansion and restrained thermal stress — standard mechanics-of-materials / machine-design relations; piping flexibility and expansion-joint bases cited by number only: " data-fr="Dilatation thermique linéaire et contrainte thermique de retenue — relations standard de résistance des matériaux / conception mécanique; bases de flexibilité de tuyauterie et de joints de dilatation citées par numéro seulement : ">Linear thermal expansion and restrained thermal stress — standard mechanics-of-materials / machine-design relations; piping flexibility and expansion-joint bases cited by number only: </span><span class='src'>ASME B31.1 / B31.3; EJMA standards.</span></li>
+<li><span data-en="No expansion-loop, anchor-load or joint-rating tables from those bases are reproduced here; use the current editions and manufacturer data for any design verification." data-fr="Aucun tableau de boucles de dilatation, de charges d'ancrage ou de cotes de joints de ces bases n'est reproduit ici; utilisez les éditions en vigueur et les données du fabricant pour toute vérification de conception.">No expansion-loop, anchor-load or joint-rating tables from those bases are reproduced here; use the current editions and manufacturer data for any design verification.</span><span class='src'></span></li>
+</ul></div>
+<p class="note" data-en="Related tools:" data-fr="Outils connexes :">Related tools:</p><div class="related"><a href="pipe-pressure-drop-calculator.html" data-en="Pipe Pressure Drop" data-fr="Perte de charge de tuyau">Pipe Pressure Drop</a><a href="beam-deflection-calculator.html" data-en="Beam Deflection" data-fr="Flèche de poutre">Beam Deflection</a><a href="column-buckling-calculator.html" data-en="Column Buckling" data-fr="Flambement de colonne">Column Buckling</a></div>
+<div class="faq"><h2 data-en="Frequently asked questions" data-fr="Questions fréquentes">Frequently asked questions</h2>
+<h3 data-en="How much does a 10 m steel member expand over 50 K?" data-fr="De combien une pièce d'acier de 10 m se dilate-t-elle sur 50 K ?">How much does a 10 m steel member expand over 50 K?</h3>
+<p data-en="ΔL = α·L·ΔT = 12×10⁻⁶ × 10 m × 50 K = 6.0 mm. The same run in aluminium (α ≈ 23 µm/m·K) moves about 11.5 mm, which is why mixed-material runs need slip or flexible connections." data-fr="ΔL = α·L·ΔT = 12×10⁻⁶ × 10 m × 50 K = 6,0 mm. La même portée en aluminium (α ≈ 23 µm/m·K) bouge d'environ 11,5 mm, d'où le besoin de glissement ou de raccords flexibles pour les portées mixtes.">ΔL = α·L·ΔT = 12×10⁻⁶ × 10 m × 50 K = 6.0 mm. The same run in aluminium (α ≈ 23 µm/m·K) moves about 11.5 mm, which is why mixed-material runs need slip or flexible connections.</p>
+<h3 data-en="What stress develops if expansion is fully restrained?" data-fr="Quelle contrainte se développe si la dilatation est totalement retenue ?">What stress develops if expansion is fully restrained?</h3>
+<p data-en="σ = E·α·ΔT, independent of length and area. Steel at ΔT = 50 K gives 200 GPa × 12×10⁻⁶ × 50 = 120 MPa; the force is σ·A, so a 1000 mm² section pushes with 120 kN. Doubling the length doubles ΔL but not σ." data-fr="σ = E·α·ΔT, indépendante de la longueur et de l'aire. L'acier à ΔT = 50 K donne 200 GPa × 12×10⁻⁶ × 50 = 120 MPa; la force est σ·A, donc une section de 1000 mm² pousse avec 120 kN. Doubler la longueur double ΔL, mais pas σ.">σ = E·α·ΔT, independent of length and area. Steel at ΔT = 50 K gives 200 GPa × 12×10⁻⁶ × 50 = 120 MPa; the force is σ·A, so a 1000 mm² section pushes with 120 kN. Doubling the length doubles ΔL but not σ.</p>
+<h3 data-en="Heating or cooling — does the sign matter?" data-fr="Chauffage ou refroidissement — le signe compte-t-il ?">Heating or cooling — does the sign matter?</h3>
+<p data-en="The magnitude is the same: heating lengthens by ΔL and, if restrained, puts the member in compression; cooling shortens by ΔL and, if restrained, puts it in tension. Size expansion gaps and loops for the full install-to-extreme swing in each direction." data-fr="La valeur absolue est la même : le chauffage allonge de ΔL et, si retenu, met la pièce en compression; le refroidissement raccourcit de ΔL et, si retenu, la met en traction. Dimensionnez les jeux et boucles de dilatation pour l'écart complet installation–extrême dans chaque sens.">The magnitude is the same: heating lengthens by ΔL and, if restrained, puts the member in compression; cooling shortens by ΔL and, if restrained, puts it in tension. Size expansion gaps and loops for the full install-to-extreme swing in each direction.</p>
+</div>
+<p class="disclaimer" data-en="Estimation / preliminary-screening tool only — not a substitute for design by a licensed engineer using the current applicable standard and manufacturer data. Formulas are public-domain engineering relations; standard references are cited for traceability, no standard tables are reproduced. Verify all inputs and results before use." data-fr="Outil d'estimation / de présélection seulement — ne remplace pas la conception par un ingénieur selon la norme applicable en vigueur et les données du fabricant. Les formules sont des relations d'ingénierie du domaine public; les normes sont citées à titre de référence, aucun tableau de norme n'est reproduit. Vérifiez toutes les données et les résultats avant usage.">Estimation tool only — verify before use.</p>
+</div><script>
+function setLang(l){document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-fr').classList.toggle('active',l==='fr');document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset[l])e.innerHTML=e.dataset[l]});try{localStorage.setItem('ohmzone-lang',l)}catch(e){} if(window.calc)calc();}
+const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;
+const fmt=(x,d=1)=>isFinite(x)?x.toLocaleString('en-CA',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+function row(k,v){return '<div class="res-row"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>';}
+function presetA(a,e){$('alpha').value=a;$('E').value=e;calc();document.dispatchEvent(new Event('input',{bubbles:true}));}
+function calc(){let L=num('L'),al=num('alpha')*1e-6,dT=num('dT'),E=num('E')*1000,A=num('A');
+let dL=al*L*dT*1000,strain=al*dT,sig=E*strain,F=sig*A/1000;
+$('hero').innerHTML='ΔL = '+fmt(dL,2)+' mm <small>·&nbsp; '+fmt(L>0?dL/L:NaN,2)+' mm/m</small>';
+$('rows').innerHTML=
+row('Length change ΔL / Variation de longueur ΔL',fmt(dL,2)+' mm')+
+row('New length, heated / Nouvelle longueur, chauffée',fmt(L+dL/1000,4)+' m')+
+row('New length, cooled / Nouvelle longueur, refroidie',fmt(L-dL/1000,4)+' m')+
+row('Thermal strain α·ΔT / Déformation thermique α·ΔT',fmt(strain*1e6,0)+' µm/m')+
+row('Movement per metre / Mouvement par mètre',fmt(L>0?dL/L:NaN,3)+' mm/m')+
+row('Fully-restrained stress E·α·ΔT / Contrainte en encastrement total',fmt(sig,1)+' MPa')+
+row('Fully-restrained force σ·A / Force en encastrement total σ·A',fmt(F,1)+' kN');}
+const IDS=["L", "alpha", "dT", "E", "A"];
+function curLang(){return document.documentElement.lang==='fr'?'fr':'en';}
+function feedback(en,fr){const m=$('shareMsg');if(m)m.textContent=curLang()==='fr'?fr:en;}
+async function copyText(t,en,fr){try{await navigator.clipboard.writeText(t);}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_){}ta.remove();}feedback(en,fr);}
+function shareLink(){const u=new URL(location.href);u.search='';IDS.forEach(id=>u.searchParams.set(id,$(id).value));u.searchParams.set('lang',curLang());history.replaceState(null,'',u);copyText(u.toString(),'Link copied — it restores these inputs.','Lien copié — il restaure ces données.');}
+function copyResult(){const lines=[curLang()==='fr'?"Dilatation thermique \u2014 OhmZone":"Thermal Expansion \u2014 OhmZone",$('hero').textContent.trim()];document.querySelectorAll('#rows .res-row').forEach(r=>lines.push(r.querySelector('.k').textContent.trim()+': '+r.querySelector('.v').textContent.trim()));lines.push(location.href.split('?')[0]);copyText(lines.join('\n'),'Result copied.','Résultat copié.');}
+(function restore(){try{const q=new URLSearchParams(location.search);IDS.forEach(id=>{if(q.has(id)&&$(id))$(id).value=q.get(id);});if(q.get('lang')==='fr'||q.get('lang')==='en')localStorage.setItem('ohmzone-lang',q.get('lang'));}catch(e){}})();
+try{setLang(localStorage.getItem('ohmzone-lang')||'en')}catch(e){calc()}
+</script>
+<script>
+(function(){
+ document.querySelectorAll('input[type=number]').forEach(function(i){i.setAttribute('inputmode','decimal')});
+ var bar=document.createElement('div');bar.className='sticky-result';
+ bar.innerHTML='<span class="lab">Result / Résultat</span><span class="val" id="stickyVal">—</span>';
+ document.body.appendChild(bar);
+ var card=document.querySelector('.res-card');
+ var warn=document.createElement('div');warn.className='warn';warn.id='physWarn';if(card)card.appendChild(warn);
+ function sync(){
+  var hero=document.getElementById('hero');
+  if(hero)document.getElementById('stickyVal').innerHTML=hero.innerHTML;
+  var bad=[];
+  document.querySelectorAll('input[type=number]').forEach(function(i){
+   var v=parseFloat(i.value);
+   var inv=isNaN(v)||(i.id==='di'?v<0:v<=0);
+   i.classList.toggle('invalid',inv); if(inv)bad.push(i.id);
+  });
+  var msg='';
+  var sig=parseFloat(document.getElementById('E').value)*1000*parseFloat(document.getElementById('alpha').value)*1e-6*parseFloat(document.getElementById('dT').value);
+  if(bad.length)msg='Check inputs: all values must be positive (enter |ΔT| as a magnitude). / Vérifiez les données : toutes les valeurs doivent être positives (entrez |ΔT| en valeur absolue).';
+  if(!msg&&isFinite(sig)&&sig>250)msg='⚠ Fully-restrained stress above 250 MPa — near or past yield for common structural steel. Real assemblies relieve this by yielding, slipping or buckling; provide expansion room instead of relying on restraint. / Contrainte en encastrement total supérieure à 250 MPa — près ou au-delà de la limite d\'élasticité de l\'acier de construction courant. Les assemblages réels soulagent par plastification, glissement ou flambement; prévoyez du jeu de dilatation plutôt que de compter sur la retenue.';
+  warn.textContent=msg;warn.classList.toggle('show',!!msg);
+ }
+ document.addEventListener('input',function(){setTimeout(sync,0)});
+ document.addEventListener('change',function(){setTimeout(sync,0)});
+ setInterval(sync,800);sync();
+})();
+</script>
+</body></html>

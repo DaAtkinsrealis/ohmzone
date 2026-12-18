@@ -165,6 +165,23 @@
   .cat-btn:hover{ border-color: var(--panel-border-hover); color: var(--text-primary); }
   .cat-btn.active{ background: var(--bus); border-color: var(--bus); color: #04101c; font-weight:600; }
   .breaker.cat-hidden{ display:none; }
+  /* category colours 2026-12-18 */
+  .cat-head{display:flex;align-items:center;gap:10px;margin:18px 0 2px;font-family:'Inter',sans-serif;font-weight:700;font-size:15px;color:var(--text-primary)}
+  .cat-head:first-child{margin-top:0}
+  .cat-dot{width:10px;height:10px;border-radius:50%;background:var(--cat);box-shadow:0 0 10px var(--cat)}
+  .cat-count{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--cat);border:1px solid var(--cat);border-radius:12px;padding:1px 8px}
+  .cat-head.cat-hidden{display:none}
+  .cat-btn{border-left:3px solid var(--cat,transparent)}
+  .cat-btn.active{background:var(--cat,var(--bus));border-color:var(--cat,var(--bus))}
+  .breaker[data-cat="power"]{--cat:#38bdf8}.breaker[data-cat="fire-alarm"]{--cat:#fb7185}
+  .breaker[data-cat="fire-protection"]{--cat:#f97316}.breaker[data-cat="mechanical"]{--cat:#f2a93b}
+  .breaker[data-cat="fluids"]{--cat:#2dd4bf}.breaker[data-cat="thermal"]{--cat:#a78bfa}
+  .breaker[data-cat="hvac"]{--cat:#4ade80}.breaker[data-cat="civil"]{--cat:#eab308}
+  .breaker .card{border-left:3px solid var(--cat,var(--panel-border))}
+  .breaker .code{color:var(--cat)}
+  .breaker .breaker-icon rect,.breaker .breaker-icon line:last-child{stroke:var(--cat)}
+  .breaker .drop{background:linear-gradient(90deg,var(--bus) 0%,var(--cat) 100%)}
+
   .cat-empty-note{ font-family:'Inter', sans-serif; font-size:13px; color: var(--text-tertiary); padding: 20px 4px; }
 
   /* ---------- Tool search ---------- */
@@ -334,10 +351,14 @@
 
   <div class="cat-filter no-print" role="group" aria-label="Category filter">
     <button type="button" class="cat-btn active" data-cat="all" data-i18n="cat-all">All</button>
-    <button type="button" class="cat-btn" data-cat="power" data-i18n="cat-power">⚡ Power</button>
-    <button type="button" class="cat-btn" data-cat="mechanical" data-i18n="cat-mech">⚙ Mechanical</button>
-    <button type="button" class="cat-btn" data-cat="fire-alarm" data-i18n="cat-fire">🔥 Fire Alarm</button>
-    <button type="button" class="cat-btn" data-cat="fire-protection" data-i18n="cat-fireprot">💧 Fire Protection</button>
+    <button type="button" class="cat-btn" data-cat="power" data-i18n="cat-power" style="--cat:#38bdf8">⚡ Power</button>
+    <button type="button" class="cat-btn" data-cat="fire-alarm" data-i18n="cat-fire-alarm" style="--cat:#fb7185">🔥 Fire Alarm</button>
+    <button type="button" class="cat-btn" data-cat="fire-protection" data-i18n="cat-fire-protection" style="--cat:#f97316">💧 Fire Protection</button>
+    <button type="button" class="cat-btn" data-cat="mechanical" data-i18n="cat-mechanical" style="--cat:#f2a93b">⚙ Mechanical</button>
+    <button type="button" class="cat-btn" data-cat="fluids" data-i18n="cat-fluids" style="--cat:#2dd4bf">🌊 Fluids & Hydraulics</button>
+    <button type="button" class="cat-btn" data-cat="thermal" data-i18n="cat-thermal" style="--cat:#a78bfa">🌡 Thermal & Pressure</button>
+    <button type="button" class="cat-btn" data-cat="hvac" data-i18n="cat-hvac" style="--cat:#4ade80">❄ HVAC</button>
+    <button type="button" class="cat-btn" data-cat="civil" data-i18n="cat-civil" style="--cat:#eab308">🏗 Civil & Structural</button>
   </div>
 
   <div class="switchboard">
@@ -349,7 +370,8 @@
 
     <div class="feeders">
 
-      <div class="breaker" data-href="cable-tray-calculator.html" data-cat="power">
+      <div class="cat-head" data-cat-head="power" style="--cat:#38bdf8"><span class="cat-dot"></span><span data-i18n="cat-power">⚡ Power</span><span class="cat-count">15</span></div>
+<div class="breaker" data-href="cable-tray-calculator.html" data-cat="power">
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
@@ -358,7 +380,7 @@
               <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
               <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
             </svg>
-            <span class="code">CT&nbsp;·&nbsp;01</span>
+            <span class="code">CT · 01</span>
           </div>
           <div class="card-main">
             <h2 class="card-title" data-i18n="ct-title">Cable Tray Fill</h2>
@@ -370,8 +392,7 @@
           </div>
         </div>
       </div>
-
-      <div class="breaker" data-href="voltage_drop_calculator.html" data-cat="power">
+<div class="breaker" data-href="voltage_drop_calculator.html" data-cat="power">
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
@@ -380,7 +401,7 @@
               <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
               <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
             </svg>
-            <span class="code">VD&nbsp;·&nbsp;02</span>
+            <span class="code">VD · 02</span>
           </div>
           <div class="card-main">
             <h2 class="card-title" data-i18n="vd-title">Voltage Drop</h2>
@@ -392,8 +413,7 @@
           </div>
         </div>
       </div>
-
-      <div class="breaker" data-href="load-diagram.html" data-cat="power">
+<div class="breaker" data-href="load-diagram.html" data-cat="power">
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
@@ -402,7 +422,7 @@
               <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
               <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
             </svg>
-            <span class="code">LD&nbsp;·&nbsp;03</span>
+            <span class="code">LD · 03</span>
           </div>
           <div class="card-main">
             <h2 class="card-title" data-i18n="ld-title">Plant Load Single-Line</h2>
@@ -414,8 +434,7 @@
           </div>
         </div>
       </div>
-
-      <div class="breaker" data-href="transformer_sizing_tool.html" data-cat="power">
+<div class="breaker" data-href="transformer_sizing_tool.html" data-cat="power">
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
@@ -424,7 +443,7 @@
               <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
               <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
             </svg>
-            <span class="code">TR&nbsp;·&nbsp;04</span>
+            <span class="code">TR · 04</span>
           </div>
           <div class="card-main">
             <h2 class="card-title" data-i18n="tr-title">Small Transformer — Cable Sizing &amp; Protection</h2>
@@ -436,8 +455,7 @@
           </div>
         </div>
       </div>
-
-      <div class="breaker" data-href="motor-circuit-calculator.html" data-cat="power">
+<div class="breaker" data-href="motor-circuit-calculator.html" data-cat="power">
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
@@ -446,7 +464,7 @@
               <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
               <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
             </svg>
-            <span class="code">MC&nbsp;·&nbsp;05</span>
+            <span class="code">MC · 05</span>
           </div>
           <div class="card-main">
             <h2 class="card-title" data-i18n="mc-title">Motor Circuit — Cable, Protection &amp; Starting Current</h2>
@@ -458,17 +476,6 @@
           </div>
         </div>
       </div>
-
-      <div class="breaker" data-href="shaft-torque-power-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">ST · 21</span></div><div class="card-main"><h2 class="card-title" data-i18n="st-title">Shaft Torque & Power</h2><p class="card-desc" data-i18n="st-desc">Torque from power and speed T=9550·P/n, HP/kW conversion.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="shaft-torque-power-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="bolt-torque-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">BT · 22</span></div><div class="card-main"><h2 class="card-title" data-i18n="bt-title">Bolt Tightening Torque</h2><p class="card-desc" data-i18n="bt-desc">T=K·F·d from preload, nut factor and diameter.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="bolt-torque-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="beam-deflection-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">BD · 23</span></div><div class="card-main"><h2 class="card-title" data-i18n="bd-title">Beam Deflection</h2><p class="card-desc" data-i18n="bd-desc">Simply supported beam deflection and moment, UDL and centre point load.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="beam-deflection-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="bearing-life-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">BL · 24</span></div><div class="card-main"><h2 class="card-title" data-i18n="bl-title">Bearing Life L10</h2><p class="card-desc" data-i18n="bl-desc">Basic rating life (C/P)^p in million revolutions and hours.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="bearing-life-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="fan-pump-affinity-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">FP · 25</span></div><div class="card-main"><h2 class="card-title" data-i18n="fp-title">Fan & Pump Affinity Laws</h2><p class="card-desc" data-i18n="fp-desc">Flow ∝ speed, head ∝ speed², power ∝ speed³ — VFD energy estimate.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="fan-pump-affinity-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="pipe-pressure-drop-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">HY · 26</span></div><div class="card-main"><h2 class="card-title" data-i18n="hy-title">Pipe Pressure Drop</h2><p class="card-desc" data-i18n="hy-desc">Darcy–Weisbach friction + fitting losses, Hazen–Williams cross-check.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="pipe-pressure-drop-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="gear-ratio-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">GR · 27</span></div><div class="card-main"><h2 class="card-title" data-i18n="gr-title">Gear Ratio & Centre Distance</h2><p class="card-desc" data-i18n="gr-desc">Ratio, pitch diameters, centre distance, output speed/torque and tangential force.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="gear-ratio-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="spring-stiffness-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">SP · 28</span></div><div class="card-main"><h2 class="card-title" data-i18n="sp-title">Spring Stiffness</h2><p class="card-desc" data-i18n="sp-desc">Helical compression spring rate, force, Wahl factor and corrected shear stress.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="spring-stiffness-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="belt-length-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">BLT · 29</span></div><div class="card-main"><h2 class="card-title" data-i18n="blt-title">Belt Length & Centre Distance</h2><p class="card-desc" data-i18n="blt-desc">Open-belt exact length, wrap angle, ratio and solved centre distance.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="belt-length-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="hydraulic-cylinder-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">HC · 30</span></div><div class="card-main"><h2 class="card-title" data-i18n="hc-title">Hydraulic Cylinder Force & Speed</h2><p class="card-desc" data-i18n="hc-desc">Extend/retract force and speed from bore, rod, pressure and flow.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="hydraulic-cylinder-calculator.html">Open →</a></div></div></div>
 <div class="breaker" data-href="short-circuit-calculator.html" data-cat="power">
         <div class="drop"></div>
         <div class="card">
@@ -478,7 +485,7 @@
               <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
               <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
             </svg>
-            <span class="code">SC&nbsp;·&nbsp;06</span>
+            <span class="code">SC · 06</span>
           </div>
           <div class="card-main">
             <h2 class="card-title" data-i18n="sc-title">Maximum Short-Circuit Current Study</h2>
@@ -490,8 +497,7 @@
           </div>
         </div>
       </div>
-
-      <div class="breaker" data-href="pfc-capacitor-calculator.html" data-cat="power">
+<div class="breaker" data-href="pfc-capacitor-calculator.html" data-cat="power">
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
@@ -500,7 +506,7 @@
               <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
               <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
             </svg>
-            <span class="code">PFC&nbsp;·&nbsp;07</span>
+            <span class="code">PFC · 07</span>
           </div>
           <div class="card-main">
             <h2 class="card-title" data-i18n="pfc-title">Power Factor Correction — Capacitor Sizing</h2>
@@ -512,8 +518,7 @@
           </div>
         </div>
       </div>
-
-      <div class="breaker" data-href="conduit-fill-calculator.html" data-cat="power">
+<div class="breaker" data-href="conduit-fill-calculator.html" data-cat="power">
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
@@ -522,7 +527,7 @@
               <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
               <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
             </svg>
-            <span class="code">CF&nbsp;·&nbsp;08</span>
+            <span class="code">CF · 08</span>
           </div>
           <div class="card-main">
             <h2 class="card-title" data-i18n="cf-title">Conduit Fill Calculator</h2>
@@ -534,8 +539,7 @@
           </div>
         </div>
       </div>
-
-      <div class="breaker" data-href="mv-transformer-cable-calculator.html" data-cat="power">
+<div class="breaker" data-href="mv-transformer-cable-calculator.html" data-cat="power">
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
@@ -544,7 +548,7 @@
               <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
               <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
             </svg>
-            <span class="code">MV&nbsp;·&nbsp;09</span>
+            <span class="code">MV · 09</span>
           </div>
           <div class="card-main">
             <h2 class="card-title" data-i18n="mv-title">MV Transformer — Primary Cable Sizing</h2>
@@ -556,8 +560,7 @@
           </div>
         </div>
       </div>
-
-      <div class="breaker" data-href="battery-sizing-calculator.html" data-cat="power">
+<div class="breaker" data-href="battery-sizing-calculator.html" data-cat="power">
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
@@ -566,7 +569,7 @@
               <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
               <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
             </svg>
-            <span class="code">BAT&nbsp;·&nbsp;10</span>
+            <span class="code">BAT · 10</span>
           </div>
           <div class="card-main">
             <h2 class="card-title" data-i18n="bat-title">Battery Bank Sizing</h2>
@@ -578,8 +581,7 @@
           </div>
         </div>
       </div>
-
-      <div class="breaker" data-href="lv-cable-selection-calculator.html" data-cat="power">
+<div class="breaker" data-href="lv-cable-selection-calculator.html" data-cat="power">
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
@@ -588,7 +590,7 @@
               <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
               <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
             </svg>
-            <span class="code">LV&nbsp;·&nbsp;11</span>
+            <span class="code">LV · 11</span>
           </div>
           <div class="card-main">
             <h2 class="card-title" data-i18n="lv-title">LV Equipment Cable Selection</h2>
@@ -600,8 +602,7 @@
           </div>
         </div>
       </div>
-
-      <div class="breaker" data-href="harmonic-emission-calculator.html" data-cat="power">
+<div class="breaker" data-href="harmonic-emission-calculator.html" data-cat="power">
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
@@ -610,7 +611,7 @@
               <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
               <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
             </svg>
-            <span class="code">THD&nbsp;·&nbsp;12</span>
+            <span class="code">THD · 12</span>
           </div>
           <div class="card-main">
             <h2 class="card-title" data-i18n="thd-title">Harmonic Emission Assessment</h2>
@@ -622,8 +623,7 @@
           </div>
         </div>
       </div>
-
-      <div class="breaker" data-href="protection-coordination-calculator.html" data-cat="power">
+<div class="breaker" data-href="protection-coordination-calculator.html" data-cat="power">
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
@@ -632,7 +632,7 @@
               <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
               <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
             </svg>
-            <span class="code">TCC&nbsp;·&nbsp;13</span>
+            <span class="code">TCC · 13</span>
           </div>
           <div class="card-main">
             <h2 class="card-title" data-i18n="tcc-title">Protection Coordination / TCC Study</h2>
@@ -644,8 +644,7 @@
           </div>
         </div>
       </div>
-
-      <div class="breaker" data-href="fire-alarm-battery-calculator.html" data-cat="fire-alarm">
+<div class="breaker" data-href="grounding-calculator.html" data-cat="power">
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
@@ -654,95 +653,7 @@
               <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
               <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
             </svg>
-            <span class="code">FA&nbsp;·&nbsp;14</span>
-          </div>
-          <div class="card-main">
-            <h2 class="card-title" data-i18n="fa-title">Fire Alarm Battery Sizing</h2>
-            <p class="card-desc" data-i18n="fa-desc">Secondary (standby) power calculation per NFPA 72 §10.6.7.2 — 2019/2022 correction factor, device load list, 48h recharge check, UL 1989/2054 reminder.</p>
-          </div>
-          <div class="card-foot">
-            <span class="status" data-i18n="status-stable">Stable</span>
-            <a class="go" data-i18n="open" href="fire-alarm-battery-calculator.html">Open →</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="breaker" data-href="fire-alarm-voltage-drop-calculator.html" data-cat="fire-alarm">
-        <div class="drop"></div>
-        <div class="card">
-          <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
-            <span class="code">FA&nbsp;·&nbsp;15</span>
-          </div>
-          <div class="card-main">
-            <h2 class="card-title" data-i18n="favd-title">Fire Alarm Voltage Drop &amp; NAC Load</h2>
-            <p class="card-desc" data-i18n="favd-desc">NAC circuit end-of-line voltage drop per NFPA 72 §18.3.7 — NEC Table 8 wire resistance, CUSTV/UL 464 minimums, NAC loading check, max length solver.</p>
-          </div>
-          <div class="card-foot">
-            <span class="status" data-i18n="status-stable">Stable</span>
-            <a class="go" data-i18n="open" href="fire-alarm-voltage-drop-calculator.html">Open →</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="breaker" data-href="fire-alarm-audibility-calculator.html" data-cat="fire-alarm">
-        <div class="drop"></div>
-        <div class="card">
-          <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
-            <span class="code">FA&nbsp;·&nbsp;16</span>
-          </div>
-          <div class="card-main">
-            <h2 class="card-title" data-i18n="faaud-title">Fire Alarm Audibility &amp; Line Loss</h2>
-            <p class="card-desc" data-i18n="faaud-desc">NFPA 72 Ch.18 audibility (public/private/sleeping mode), inverse-square distance attenuation, wall loss, and audio circuit dB loss for 25V/70.7V speaker lines.</p>
-          </div>
-          <div class="card-foot">
-            <span class="status" data-i18n="status-stable">Stable</span>
-            <a class="go" data-i18n="open" href="fire-alarm-audibility-calculator.html">Open →</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="breaker" data-href="fire-alarm-detector-spacing-calculator.html" data-cat="fire-alarm">
-        <div class="drop"></div>
-        <div class="card">
-          <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
-            <span class="code">FA&nbsp;·&nbsp;17</span>
-          </div>
-          <div class="card-main">
-            <h2 class="card-title" data-i18n="fadet-title">Fire Alarm Detector Spacing &amp; Coverage</h2>
-            <p class="card-desc" data-i18n="fadet-desc">NFPA 72 Ch.17 smooth-ceiling spacing — 0.7× rule, wall clearance, corridor centerline mode, high-ceiling performance-design flag, to-scale layout diagram.</p>
-          </div>
-          <div class="card-foot">
-            <span class="status" data-i18n="status-stable">Stable</span>
-            <a class="go" data-i18n="open" href="fire-alarm-detector-spacing-calculator.html">Open →</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="breaker" data-href="grounding-calculator.html" data-cat="power">
-        <div class="drop"></div>
-        <div class="card">
-          <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
-            <span class="code">GRD&nbsp;·&nbsp;18</span>
+            <span class="code">GRD · 14</span>
           </div>
           <div class="card-main">
             <h2 class="card-title" data-i18n="grd-title">Grounding System Design</h2>
@@ -754,8 +665,7 @@
           </div>
         </div>
       </div>
-
-      <div class="breaker" data-href="cable-ampacity-calculator.html" data-cat="power">
+<div class="breaker" data-href="cable-ampacity-calculator.html" data-cat="power">
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
@@ -764,7 +674,7 @@
               <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
               <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
             </svg>
-            <span class="code">AMP&nbsp;·&nbsp;19</span>
+            <span class="code">AMP · 15</span>
           </div>
           <div class="card-main">
             <h2 class="card-title" data-i18n="amp-title">Cable Ampacity — CEC Tables 1–5</h2>
@@ -776,8 +686,8 @@
           </div>
         </div>
       </div>
-
-      <div class="breaker" data-href="sprinkler-hydraulic-calculator.html" data-cat="fire-protection">
+<div class="cat-head" data-cat-head="fire-alarm" style="--cat:#fb7185"><span class="cat-dot"></span><span data-i18n="cat-fire-alarm">🔥 Fire Alarm</span><span class="cat-count">4</span></div>
+<div class="breaker" data-href="fire-alarm-battery-calculator.html" data-cat="fire-alarm">
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
@@ -786,7 +696,92 @@
               <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
               <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
             </svg>
-            <span class="code">SPR&nbsp;·&nbsp;20</span>
+            <span class="code">FA · 16</span>
+          </div>
+          <div class="card-main">
+            <h2 class="card-title" data-i18n="fa-title">Fire Alarm Battery Sizing</h2>
+            <p class="card-desc" data-i18n="fa-desc">Secondary (standby) power calculation per NFPA 72 §10.6.7.2 — 2019/2022 correction factor, device load list, 48h recharge check, UL 1989/2054 reminder.</p>
+          </div>
+          <div class="card-foot">
+            <span class="status" data-i18n="status-stable">Stable</span>
+            <a class="go" data-i18n="open" href="fire-alarm-battery-calculator.html">Open →</a>
+          </div>
+        </div>
+      </div>
+<div class="breaker" data-href="fire-alarm-voltage-drop-calculator.html" data-cat="fire-alarm">
+        <div class="drop"></div>
+        <div class="card">
+          <div class="card-icon-col">
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
+              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
+              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
+              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
+            </svg>
+            <span class="code">FA · 17</span>
+          </div>
+          <div class="card-main">
+            <h2 class="card-title" data-i18n="favd-title">Fire Alarm Voltage Drop &amp; NAC Load</h2>
+            <p class="card-desc" data-i18n="favd-desc">NAC circuit end-of-line voltage drop per NFPA 72 §18.3.7 — NEC Table 8 wire resistance, CUSTV/UL 464 minimums, NAC loading check, max length solver.</p>
+          </div>
+          <div class="card-foot">
+            <span class="status" data-i18n="status-stable">Stable</span>
+            <a class="go" data-i18n="open" href="fire-alarm-voltage-drop-calculator.html">Open →</a>
+          </div>
+        </div>
+      </div>
+<div class="breaker" data-href="fire-alarm-audibility-calculator.html" data-cat="fire-alarm">
+        <div class="drop"></div>
+        <div class="card">
+          <div class="card-icon-col">
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
+              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
+              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
+              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
+            </svg>
+            <span class="code">FA · 18</span>
+          </div>
+          <div class="card-main">
+            <h2 class="card-title" data-i18n="faaud-title">Fire Alarm Audibility &amp; Line Loss</h2>
+            <p class="card-desc" data-i18n="faaud-desc">NFPA 72 Ch.18 audibility (public/private/sleeping mode), inverse-square distance attenuation, wall loss, and audio circuit dB loss for 25V/70.7V speaker lines.</p>
+          </div>
+          <div class="card-foot">
+            <span class="status" data-i18n="status-stable">Stable</span>
+            <a class="go" data-i18n="open" href="fire-alarm-audibility-calculator.html">Open →</a>
+          </div>
+        </div>
+      </div>
+<div class="breaker" data-href="fire-alarm-detector-spacing-calculator.html" data-cat="fire-alarm">
+        <div class="drop"></div>
+        <div class="card">
+          <div class="card-icon-col">
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
+              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
+              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
+              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
+            </svg>
+            <span class="code">FA · 19</span>
+          </div>
+          <div class="card-main">
+            <h2 class="card-title" data-i18n="fadet-title">Fire Alarm Detector Spacing &amp; Coverage</h2>
+            <p class="card-desc" data-i18n="fadet-desc">NFPA 72 Ch.17 smooth-ceiling spacing — 0.7× rule, wall clearance, corridor centerline mode, high-ceiling performance-design flag, to-scale layout diagram.</p>
+          </div>
+          <div class="card-foot">
+            <span class="status" data-i18n="status-stable">Stable</span>
+            <a class="go" data-i18n="open" href="fire-alarm-detector-spacing-calculator.html">Open →</a>
+          </div>
+        </div>
+      </div>
+<div class="cat-head" data-cat-head="fire-protection" style="--cat:#f97316"><span class="cat-dot"></span><span data-i18n="cat-fire-protection">💧 Fire Protection</span><span class="cat-count">1</span></div>
+<div class="breaker" data-href="sprinkler-hydraulic-calculator.html" data-cat="fire-protection">
+        <div class="drop"></div>
+        <div class="card">
+          <div class="card-icon-col">
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
+              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
+              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
+              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
+            </svg>
+            <span class="code">SPR · 20</span>
           </div>
           <div class="card-main">
             <h2 class="card-title" data-i18n="spr-title">Sprinkler Hydraulics — NFPA 13 (Simplified)</h2>
@@ -798,6 +793,30 @@
           </div>
         </div>
       </div>
+<div class="cat-head" data-cat-head="mechanical" style="--cat:#f2a93b"><span class="cat-dot"></span><span data-i18n="cat-mechanical">⚙ Mechanical</span><span class="cat-count">9</span></div>
+<div class="breaker" data-href="shaft-torque-power-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">ST · 21</span></div><div class="card-main"><h2 class="card-title" data-i18n="st-title">Shaft Torque & Power</h2><p class="card-desc" data-i18n="st-desc">Torque from power and speed T=9550·P/n, HP/kW conversion.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="shaft-torque-power-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="bolt-torque-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">BT · 22</span></div><div class="card-main"><h2 class="card-title" data-i18n="bt-title">Bolt Tightening Torque</h2><p class="card-desc" data-i18n="bt-desc">T=K·F·d from preload, nut factor and diameter.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="bolt-torque-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="beam-deflection-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">BD · 23</span></div><div class="card-main"><h2 class="card-title" data-i18n="bd-title">Beam Deflection</h2><p class="card-desc" data-i18n="bd-desc">Simply supported beam deflection and moment, UDL and centre point load.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="beam-deflection-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="bearing-life-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">BL · 24</span></div><div class="card-main"><h2 class="card-title" data-i18n="bl-title">Bearing Life L10</h2><p class="card-desc" data-i18n="bl-desc">Basic rating life (C/P)^p in million revolutions and hours.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="bearing-life-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="gear-ratio-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">GR · 25</span></div><div class="card-main"><h2 class="card-title" data-i18n="gr-title">Gear Ratio & Centre Distance</h2><p class="card-desc" data-i18n="gr-desc">Ratio, pitch diameters, centre distance, output speed/torque and tangential force.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="gear-ratio-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="spring-stiffness-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">SP · 26</span></div><div class="card-main"><h2 class="card-title" data-i18n="sp-title">Spring Stiffness</h2><p class="card-desc" data-i18n="sp-desc">Helical compression spring rate, force, Wahl factor and corrected shear stress.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="spring-stiffness-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="belt-length-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">BLT · 27</span></div><div class="card-main"><h2 class="card-title" data-i18n="blt-title">Belt Length & Centre Distance</h2><p class="card-desc" data-i18n="blt-desc">Open-belt exact length, wrap angle, ratio and solved centre distance.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="belt-length-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="column-buckling-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">CB · 28</span></div><div class="card-main"><h2 class="card-title" data-i18n="cb-title">Column Buckling</h2><p class="card-desc" data-i18n="cb-desc">Euler and Johnson critical load for round solid and tube columns, slenderness KL/r.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="column-buckling-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="shaft-torsion-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">TS · 29</span></div><div class="card-main"><h2 class="card-title" data-i18n="ts-title">Shaft Torsion & Twist</h2><p class="card-desc" data-i18n="ts-desc">Shear stress and angle of twist for solid and hollow round shafts.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="shaft-torsion-calculator.html">Open →</a></div></div></div>
+<div class="cat-head" data-cat-head="fluids" style="--cat:#2dd4bf"><span class="cat-dot"></span><span data-i18n="cat-fluids">🌊 Fluids & Hydraulics</span><span class="cat-count">4</span></div>
+<div class="breaker" data-href="fan-pump-affinity-calculator.html" data-cat="fluids"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">FP · 30</span></div><div class="card-main"><h2 class="card-title" data-i18n="fp-title">Fan & Pump Affinity Laws</h2><p class="card-desc" data-i18n="fp-desc">Flow ∝ speed, head ∝ speed², power ∝ speed³ — VFD energy estimate.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="fan-pump-affinity-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="pipe-pressure-drop-calculator.html" data-cat="fluids"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">HY · 31</span></div><div class="card-main"><h2 class="card-title" data-i18n="hy-title">Pipe Pressure Drop</h2><p class="card-desc" data-i18n="hy-desc">Darcy–Weisbach friction + fitting losses, Hazen–Williams cross-check.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="pipe-pressure-drop-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="hydraulic-cylinder-calculator.html" data-cat="fluids"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">HC · 32</span></div><div class="card-main"><h2 class="card-title" data-i18n="hc-title">Hydraulic Cylinder Force & Speed</h2><p class="card-desc" data-i18n="hc-desc">Extend/retract force and speed from bore, rod, pressure and flow.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="hydraulic-cylinder-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="pump-head-power-calculator.html" data-cat="fluids"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none"><line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/><rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/><line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/></svg><span class="code">PH · 33</span></div><div class="card-main"><h2 class="card-title" data-i18n="ph-title">Pump Head & Power</h2><p class="card-desc" data-i18n="ph-desc">Total head, hydraulic and shaft power from flow, lift, losses and efficiency.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="pump-head-power-calculator.html">Open →</a></div></div></div>
+<div class="cat-head" data-cat-head="thermal" style="--cat:#a78bfa"><span class="cat-dot"></span><span data-i18n="cat-thermal">🌡 Thermal & Pressure</span><span class="cat-count">3</span></div>
+<div class="breaker" data-href="thermal-expansion-calculator.html" data-cat="thermal"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">TE · 34</span></div><div class="card-main"><h2 class="card-title" data-i18n="te-title">Thermal Expansion</h2><p class="card-desc" data-i18n="te-desc">Free length change ΔL = α·L·ΔT and fully-restrained thermal stress and force.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="thermal-expansion-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="pressure-vessel-calculator.html" data-cat="thermal"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">PV · 35</span></div><div class="card-main"><h2 class="card-title" data-i18n="pv-title">Thin-Wall Pressure Vessel</h2><p class="card-desc" data-i18n="pv-desc">Hoop and longitudinal membrane stress, von Mises and screening wall thickness.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="pressure-vessel-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="heat-conduction-calculator.html" data-cat="thermal"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none"><line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/><rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/><line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/></svg><span class="code">HT · 36</span></div><div class="card-main"><h2 class="card-title" data-i18n="ht-title">Heat Conduction (Fourier)</h2><p class="card-desc" data-i18n="ht-desc">Steady conduction through a flat wall: heat rate, flux and thermal resistance.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="heat-conduction-calculator.html">Open →</a></div></div></div>
+<div class="cat-head" data-cat-head="hvac" style="--cat:#4ade80"><span class="cat-dot"></span><span data-i18n="cat-hvac">❄ HVAC</span><span class="cat-count">1</span></div>
+<div class="breaker" data-href="duct-sizing-calculator.html" data-cat="hvac"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none"><line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/><rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/><line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/></svg><span class="code">DUCT · 37</span></div><div class="card-main"><h2 class="card-title" data-i18n="duct-title">HVAC Duct Sizing</h2><p class="card-desc" data-i18n="duct-desc">Round duct diameter and velocity from airflow; rectangular equivalent diameter.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="duct-sizing-calculator.html">Open →</a></div></div></div>
+<div class="cat-head" data-cat-head="civil" style="--cat:#eab308"><span class="cat-dot"></span><span data-i18n="cat-civil">🏗 Civil & Structural</span><span class="cat-count">2</span></div>
+<div class="breaker" data-href="slope-grade-calculator.html" data-cat="civil"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none"><line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/><rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/><line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/></svg><span class="code">SL · 38</span></div><div class="card-main"><h2 class="card-title" data-i18n="sl-title">Slope & Grade</h2><p class="card-desc" data-i18n="sl-desc">Grade %, angle, ratio and rise/run conversion for ramps, roads and drainage.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="slope-grade-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="concrete-volume-calculator.html" data-cat="civil"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none"><line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/><rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/><line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/></svg><span class="code">CONC · 39</span></div><div class="card-main"><h2 class="card-title" data-i18n="conc-title">Concrete Volume</h2><p class="card-desc" data-i18n="conc-desc">Slab, footing and column volume with waste allowance and truck loads.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="concrete-volume-calculator.html">Open →</a></div></div></div>
 
     </div>
   </div>
@@ -816,7 +835,7 @@ const translations = {
   en: {
     eyebrow: "Online · Electrical Engineering Toolboard",
     tagline: "Electrical Engineering Toolboard",
-    "cat-all": "All", "cat-power": "⚡ Power", "cat-fire": "🔥 Fire Alarm", "cat-fireprot": "💧 Fire Protection", "cat-mech": "⚙ Mechanical",
+    "cat-all": "All", "cat-power": "⚡ Power", "cat-fire": "🔥 Fire Alarm", "cat-fireprot": "💧 Fire Protection", "cat-mech": "⚙ Mechanical", "cat-fluids":"🌊 Fluids & Hydraulics","cat-thermal":"🌡 Thermal & Pressure","cat-hvac":"❄ HVAC","cat-civil":"🏗 Civil & Structural","cat-power":"⚡ Power","cat-mechanical":"⚙ Mechanical","cat-fire-alarm":"🔥 Fire Alarm","cat-fire-protection":"💧 Fire Protection",
     "search-ph": "Search tools…", "search-clear": "Clear",
     subtitle: "A working panelboard for the calculations I run all the time — each tool is its own feeder breaker, one click to open it. New feeders get added over time, and existing ones keep getting refined.",
     busLabel: "MAIN BUS",
@@ -872,6 +891,10 @@ const translations = {
     "sp-title": "Spring Stiffness", "sp-desc": "Helical compression spring rate, force, Wahl factor and corrected shear stress.",
     "blt-title": "Belt Length & Centre Distance", "blt-desc": "Open-belt exact length, wrap angle, ratio and solved centre distance.",
     "hc-title": "Hydraulic Cylinder Force & Speed", "hc-desc": "Extend/retract force and speed from bore, rod, pressure and flow.",
+    "cb-title": "Column Buckling", "cb-desc": "Euler and Johnson critical load for round solid and tube columns, slenderness KL/r.",
+    "ts-title": "Shaft Torsion & Twist", "ts-desc": "Shear stress and angle of twist for solid and hollow round shafts.",
+    "te-title": "Thermal Expansion", "te-desc": "Free length change ΔL = α·L·ΔT and fully-restrained thermal stress and force.",
+    "pv-title": "Thin-Wall Pressure Vessel", "pv-desc": "Hoop and longitudinal membrane stress, von Mises and screening wall thickness.",
     "status-new": "New",
     "status-stable": "Stable",
     "open": "Open →",
@@ -881,7 +904,7 @@ const translations = {
   fr: {
     eyebrow: "En ligne · Plateforme d'outils de génie électrique",
     tagline: "Plateforme d'outils de génie électrique",
-    "cat-all": "Tous", "cat-power": "⚡ Puissance", "cat-fire": "🔥 Alarme incendie", "cat-fireprot": "💧 Protection incendie", "cat-mech": "⚙ Mécanique",
+    "cat-all": "Tous", "cat-power": "⚡ Puissance", "cat-fire": "🔥 Alarme incendie", "cat-fireprot": "💧 Protection incendie", "cat-mech": "⚙ Mécanique", "cat-fluids":"🌊 Fluides et hydraulique","cat-thermal":"🌡 Thermique et pression","cat-hvac":"❄ CVC","cat-civil":"🏗 Génie civil et structure","cat-power":"⚡ Puissance","cat-mechanical":"⚙ Mécanique","cat-fire-alarm":"🔥 Alarme incendie","cat-fire-protection":"💧 Protection incendie",
     "search-ph": "Rechercher un outil…", "search-clear": "Effacer",
     subtitle: "Un tableau de distribution regroupant les calculs que j'utilise régulièrement — chaque outil est un départ protégé par son propre disjoncteur, accessible en un clic. De nouveaux départs s'ajoutent avec le temps, et les existants continuent d'être améliorés.",
     busLabel: "BUS PRINCIPAL",
@@ -937,6 +960,10 @@ const translations = {
     "sp-title": "Raideur de ressort", "sp-desc": "Raideur, force, facteur de Wahl et contrainte de cisaillement corrigée d'un ressort hélicoïdal de compression.",
     "blt-title": "Longueur de courroie et entraxe", "blt-desc": "Longueur exacte de courroie ouverte, angle d'enroulement, rapport et entraxe résolu.",
     "hc-title": "Force et vitesse de vérin hydraulique", "hc-desc": "Force et vitesse en extension/rétraction selon alésage, tige, pression et débit.",
+    "cb-title": "Flambement de colonne", "cb-desc": "Charge critique d'Euler et de Johnson pour colonnes rondes pleines et tubulaires, élancement KL/r.",
+    "ts-title": "Torsion d'arbre", "ts-desc": "Cisaillement et angle de torsion pour arbres ronds pleins et creux.",
+    "te-title": "Dilatation thermique", "te-desc": "Variation libre ΔL = α·L·ΔT et contrainte/force en encastrement total.",
+    "pv-title": "Appareil sous pression à paroi mince", "pv-desc": "Contraintes membranaires circonférentielle et longitudinale, von Mises et épaisseur de présélection.",
     "status-new": "Nouveau",
     "status-stable": "Stable",
     "open": "Ouvrir →",
@@ -1007,6 +1034,7 @@ function applyFilters(){
     c.classList.toggle('cat-hidden', !show);
     if(show) visibleCount++;
   });
+  feeders.querySelectorAll('.cat-head').forEach(h=>{const any=[...cards].some(c=>c.dataset.cat===h.dataset.catHead && !c.classList.contains('cat-hidden'));h.classList.toggle('cat-hidden',!any);});
   const placeholder = feeders.querySelector('.breaker.placeholder');
   if(placeholder) placeholder.classList.toggle('cat-hidden', filterState.cat !== 'all' || q !== '');
   let note = feeders.querySelector('.cat-empty-note');
