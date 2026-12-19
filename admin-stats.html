@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>访问统计（管理员）</title>
+<style>
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b1220;color:#e8eef7;margin:0;padding:24px}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:22px} h2{font-size:16px;margin:28px 0 10px;color:#9fd0ff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.card{background:#141e33;border:1px solid #24365a;border-radius:12px;padding:16px}
+.card .n{font-size:30px;font-weight:700}.card .l{color:#93a7c4;font-size:13px;margin-top:4px}
+table{width:100%;border-collapse:collapse;background:#141e33;border-radius:12px;overflow:hidden}
+td,th{padding:9px 12px;border-bottom:1px solid #24365a;text-align:left;font-size:14px}
+th{color:#93a7c4;font-weight:600}
+.bar{height:8px;background:#1d2c4a;border-radius:4px;min-width:80px}
+.bar i{display:block;height:100%;background:#38bdf8;border-radius:4px}
+input,button{font-size:16px;padding:12px 16px;border-radius:10px;border:1px solid #24365a}
+input{background:#141e33;color:#e8eef7;width:min(320px,70%)}
+button{background:#0369a1;color:#fff;cursor:pointer}
+.err{color:#fda4af;white-space:pre-wrap}.muted{color:#93a7c4;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>访问统计（管理员）</h1>
+<div id="login">
+<p class="muted">输入管理员密码查看。数据来自 Vercel Web Analytics。</p>
+<input id="pw" type="password" autocomplete="current-password" placeholder="管理员密码">
+<button id="go">查看</button>
+<p class="err" id="err"></p>
+</div>
+<div id="out" hidden></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function table(title,rows,key){
+  if(!rows||!rows.length)return '<h2>'+title+'</h2><p class="muted">无数据</p>';
+  const max=Math.max(...rows.map(r=>r.pageviews||0),1);
+  return '<h2>'+title+'</h2><table><tr><th>项目</th><th>浏览量</th><th>访客</th><th></th></tr>'+
+    rows.map(r=>'<tr><td>'+esc(r[key]??(r.timestamp||'').slice(0,10)||'—')+'</td><td>'+(r.pageviews??0)+'</td><td>'+(r.visitors??0)+'</td><td><div class="bar"><i style="width:'+Math.round((r.pageviews||0)/max*100)+'%"></i></div></td></tr>').join('')+'</table>';
+}
+async function load(){
+  $('err').textContent='加载中…';
+  try{
+    const r=await fetch('/api/admin-stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('pw').value})});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.error||('HTTP '+r.status));
+    $('login').hidden=true;$('out').hidden=false;
+    $('out').innerHTML=
+      '<div class="cards">'+
+      '<div class="card"><div class="n">'+d.last7.pageviews+'</div><div class="l">近7天浏览量</div></div>'+
+      '<div class="card"><div class="n">'+d.last7.visitors+'</div><div class="l">近7天访客</div></div>'+
+      '<div class="card"><div class="n">'+d.last30.pageviews+'</div><div class="l">近30天浏览量</div></div>'+
+      '<div class="card"><div class="n">'+d.last30.visitors+'</div><div class="l">近30天访客</div></div></div>'+
+      '<p class="muted">'+esc(d.note)+' 生成于 '+esc(d.generatedAt)+'</p>'+
+      table('每日趋势（近30天）',d.daily,'timestamp')+
+      table('热门页面 Top 10（近30天）',d.topPages,'requestPath')+
+      table('来源（近30天）',d.referrers,'referrerHostname')+
+      table('国家/地区（近30天）',d.countries,'country')+
+      table('设备（近30天）',d.devices,'deviceType');
+  }catch(e){$('err').textContent=String(e.message||e);}
+}
+$('go').onclick=load;
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')load();});
+</script>
+</body>
+</html>
