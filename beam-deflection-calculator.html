@@ -155,7 +155,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="res-hero" id="hero">—</div><div id="rows"></div>
 <div class="actions"><button type="button" class="actbtn" id="shareBtn" onclick="shareLink()" data-en="Copy share link" data-fr="Copier le lien de partage" data-zh="复制分享链接" data-es="Copiar enlace para compartir">Copy share link</button><button type="button" class="actbtn" id="copyBtn" onclick="copyResult()" data-en="Copy result" data-fr="Copier le résultat" data-zh="复制结果" data-es="Copiar resultado">Copy result</button></div>
 <p class="note" id="copyMsg" role="status" aria-live="polite"></p></div></div>
-<div class="panel" style="margin:18px 0"><h2 data-en="Shear · Moment · Deflection diagrams" data-fr="Diagrammes effort tranchant · moment · flèche" data-zh="剪力 · 弯矩 · 挠度图" data-es="Diagramas de corte · momento · deflexión">Shear · Moment · Deflection diagrams</h2><canvas id="diag" width="960" height="430" style="width:100%;height:auto;display:block"></canvas><p class="note" data-en="Elastic-theory diagrams (superposition for the combined case). Deflection shape exaggerated; values from formulas above. This is not a CSA S16 / AISC code design check." data-fr="Diagrammes en théorie élastique (superposition pour le cas combiné). Forme de flèche exagérée; valeurs selon les formules ci-dessus. Ceci n'est pas une vérification de conception CSA S16 / AISC." data-zh="弹性理论图（组合工况采用叠加法）。挠度形状已夸大；数值取自上方公式。这不是 CSA S16 / AISC 规范设计校核。" data-es="Diagramas de teoría elástica (superposición para el caso combinado). Forma de la deflexión exagerada; valores de las fórmulas anteriores. Esto no es una verificación de diseño según el código CSA S16 / AISC.">Elastic diagrams; not a code design check.</p></div>
+<div class="panel" style="margin:18px auto;max-width:640px"><h2 data-en="Shear · Moment · Deflection diagrams" data-fr="Diagrammes effort tranchant · moment · flèche" data-zh="剪力 · 弯矩 · 挠度图" data-es="Diagramas de corte · momento · deflexión">Shear · Moment · Deflection diagrams</h2><canvas id="diag" width="560" height="412" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto"></canvas><p class="note" data-en="Elastic-theory diagrams (superposition for the combined case). Deflection shape exaggerated; values from formulas above. This is not a CSA S16 / AISC code design check." data-fr="Diagrammes en théorie élastique (superposition pour le cas combiné). Forme de flèche exagérée; valeurs selon les formules ci-dessus. Ceci n'est pas une vérification de conception CSA S16 / AISC." data-zh="弹性理论图（组合工况采用叠加法）。挠度形状已夸大；数值取自上方公式。这不是 CSA S16 / AISC 规范设计校核。" data-es="Diagramas de teoría elástica (superposición para el caso combinado). Forma de la deflexión exagerada; valores de las fórmulas anteriores. Esto no es una verificación de diseño según el código CSA S16 / AISC.">Elastic diagrams; not a code design check.</p></div>
 <div class="formula">δ<sub>SS,UDL</sub> = 5wL⁴/384EI &nbsp;·&nbsp; δ<sub>SS,pt</sub> = PL³/48EI &nbsp;·&nbsp; δ<sub>cant,pt</sub> = PL³/3EI &nbsp;·&nbsp; δ<sub>cant,UDL</sub> = wL⁴/8EI &nbsp;·&nbsp; δ<sub>FF,UDL</sub> = wL⁴/384EI &nbsp;·&nbsp; σ = M·c/I &nbsp;·&nbsp; I<sub>rect</sub>=bh³/12 &nbsp;·&nbsp; I<sub>round</sub>=πD⁴/64 &nbsp;·&nbsp; I<sub>pipe</sub>=π(D⁴−d⁴)/64, d=D−2t</div>
 <div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements" data-zh="参考与依据" data-es="Referencias y base">References &amp; basis</h2><ul><li>Beam deflection &amp; moment formulas — <span class='src'>Roark's Formulas for Stress and Strain (McGraw Hill), Table 8.1; AISC Steel Construction Manual, beam diagrams.</span></li><li>Steel design &amp; serviceability context — <span class='src'>CSA S16, Design of Steel Structures (Canada); NBCC serviceability limits.</span></li><li>Steel section properties (W-shape I, approx. catalogue values) — <span class='src'>CISC Steel Handbook (Canadian Institute of Steel Construction); AISC Steel Construction Manual. Verify exact section before design.</span></li><li>Material moduli — <span class='src'>Machinery's Handbook material tables (typical E values; confirm grade-specific data).</span></li></ul></div><p class="note" data-en="More mechanical tools:" data-fr="Autres outils mécaniques :" data-zh="更多机械工具：" data-es="Más herramientas mecánicas:">More mechanical tools:</p><div class="related"><a href="shaft-torque-power-calculator.html" data-en="Shaft Torque &amp; Power" data-fr="Couple et puissance d'arbre" data-zh="轴扭矩 &amp; 功率" data-es="Par y potencia en el eje">Shaft Torque &amp; Power</a><a href="bolt-torque-calculator.html" data-en="Bolt Tightening Torque" data-fr="Couple de serrage des boulons" data-zh="螺栓拧紧扭矩" data-es="Par de apriete de pernos">Bolt Tightening Torque</a><a href="bearing-life-calculator.html" data-en="Bearing Life L10" data-fr="Durée de vie des roulements L10" data-zh="轴承寿命 L10" data-es="Vida útil del rodamiento L10">Bearing Life L10</a><a href="motor-circuit-calculator.html" data-en="⚡ Motor Circuit (electrical)" data-fr="⚡ Circuit moteur (électrique)" data-zh="⚡ 电动机回路（电气）" data-es="⚡ Circuito del motor (eléctrico)">⚡ Motor Circuit (electrical)</a></div>
 <section class="faq"><h2 data-en="Frequently asked questions" data-fr="Questions fréquentes" data-zh="常见问题" data-es="Preguntas frecuentes">Frequently asked questions</h2>
@@ -201,12 +201,12 @@ for(var i=0;i<=N;i++){var x=L*i/N,v=0,m=0,d=0;
  if(c==='ff-udl'){v=w*(L/2-x);m=-w*L*L/12+w*L*x/2-w*x*x/2;d=w*1000*x*x*(L-x)*(L-x)/(24*E*I);}
  xs.push(x);V.push(v);M.push(m);D.push(d*1000);}
 var series=[[V,'V (kN)','#3b9eff'],[M,'M (kN·m)','#f2a93b'],[D,'δ (mm)','#4fb8ae']];
-series.forEach(function(s,si){var top=18+si*138,h=104,left=86,right=W-30;
+series.forEach(function(s,si){var top=18+si*138,h=104,left=98,right=W-24;
  var mx=Math.max.apply(null,s[0].map(Math.abs))||1;
  ctx.strokeStyle='#233248';ctx.beginPath();ctx.moveTo(left,top+h/2);ctx.lineTo(right,top+h/2);ctx.stroke();
- ctx.fillStyle=s[2];ctx.font='600 15px monospace';ctx.fillText(s[1],8,top+h/2);
- ctx.font='12px monospace';ctx.fillText('max '+mx.toFixed(Math.abs(mx)<10?2:1),8,top+h/2+18);
- ctx.strokeStyle=s[2];ctx.lineWidth=2.4;ctx.beginPath();
+ ctx.fillStyle=s[2];ctx.font='600 13px monospace';ctx.textBaseline='middle';ctx.fillText(s[1],8,top+h/2-8);
+ ctx.font='11.5px monospace';ctx.fillText('max '+mx.toFixed(Math.abs(mx)<10?2:1),8,top+h/2+12);
+ ctx.strokeStyle=s[2];ctx.lineWidth=2;ctx.beginPath();
  for(var i=0;i<=N;i++){var px=left+(right-left)*i/N,py=top+h/2-(s[0][i]/mx)*(h/2-6);i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
  ctx.stroke();ctx.lineWidth=1;
  ctx.fillStyle='rgba(120,160,200,.14)';ctx.lineTo(right,top+h/2);ctx.lineTo(left,top+h/2);ctx.closePath();ctx.fill();});
@@ -293,4 +293,83 @@ try{setLang(_urlLang||localStorage.getItem('ohmzone-lang')||'en')}catch(e){calc(
 })();
 </script>
 <script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 </body></html>

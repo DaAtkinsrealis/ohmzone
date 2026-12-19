@@ -102,6 +102,7 @@ input,select{min-width:0;max-width:100%}
 .faq h3{font-size:14.5px;margin:14px 0 4px;color:var(--text);overflow-wrap:anywhere}
 .faq p{color:var(--text2);font-size:14px;margin:0;overflow-wrap:anywhere}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.diagram{background:linear-gradient(160deg,#151E2A,#0F141C);border:1px solid #232B36;border-left:4px solid var(--accent);border-radius:14px;padding:14px 18px;margin:18px 0;max-width:640px;margin-left:auto;margin-right:auto}.diagram svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}.diagram figcaption{color:#7E8896;font-size:12px;font-family:monospace;text-transform:uppercase;letter-spacing:.08em}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is hoop stress in a thin cylinder calculated?", "acceptedAnswer": {"@type": "Answer", "text": "σh = p·r/t with p in MPa (bar ÷ 10), r the inside radius and t the wall. At 10 bar (1.0 MPa) in a Ø1000 mm shell with a 10 mm wall, σh = 1.0 × 500 / 10 = 50 MPa, and the longitudinal stress is half of that, 25 MPa."}}, {"@type": "Question", "name": "Why is hoop stress twice the longitudinal stress?", "acceptedAnswer": {"@type": "Answer", "text": "Pressure on the projected diametral area (2r·L) is carried by two wall sections (2t·L), giving p·r/t; pressure on the circular end (πr²) is carried by the wall annulus (≈2πr·t), giving p·r/2t. Hence longitudinal seams see the higher stress."}}, {"@type": "Question", "name": "When is a wall no longer thin?", "acceptedAnswer": {"@type": "Answer", "text": "Below roughly D/t = 10 the stress varies appreciably through the wall and peaks at the bore; membrane formulas then understate it. Thick cylinders need Lamé relations, and any real pressure vessel needs the governing design code regardless of D/t."}}]}
@@ -122,6 +123,23 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <p class="crumb"><a href="index.html">OhmZone</a> / <a href="index.html?cat=mechanical" data-en="Mechanical" data-fr="Mécanique" data-zh="机械" data-es="Mecánica">Mechanical</a> / <span data-en="Pressure Vessel · PV·42" data-fr="Appareil sous pression · PV·42" data-zh="压力容器 · PV·42" data-es="Recipiente a presión · PV·42">Pressure Vessel · PV·42</span></p>
 <h1 data-en="Thin-Wall <span>Pressure Vessel</span>" data-fr="Appareil sous pression <span>à paroi mince</span>" data-zh="薄壁&lt;span&gt;压力容器&lt;/span&gt;" data-es="Recipiente a presión &lt;span&gt;de pared delgada&lt;/span&gt;">Thin-Wall <span>Pressure Vessel</span></h1>
 <p class="sub" data-en="Membrane stresses in a thin cylindrical shell under internal pressure: hoop stress (twice the longitudinal), von Mises, utilisation against your S·E, and a screening wall thickness." data-fr="Contraintes membranaires dans une coque cylindrique mince sous pression interne : contrainte circonférentielle (le double de la longitudinale), von Mises, utilisation par rapport à votre S·E et épaisseur de paroi de présélection." data-zh="内压下薄壁圆柱壳的膜应力：环向应力（为纵向应力的两倍）、von Mises 应力、相对于您的 S·E 的利用率，以及筛查用壁厚。" data-es="Esfuerzos de membrana en una envolvente cilíndrica delgada bajo presión interna: esfuerzo circunferencial (el doble del longitudinal), von Mises, utilización frente a su S·E y un espesor de pared de cribado.">Membrane stresses in a thin cylindrical shell under internal pressure: hoop stress (twice the longitudinal), von Mises, utilisation against your S·E, and a screening wall thickness.</p>
+
+<figure class="diagram"><svg viewBox="0 0 560 260" role="img" aria-label="Thin-wall cylindrical pressure vessel under internal pressure" preserveAspectRatio="xMidYMid meet">
+<defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F2A93B"/></marker></defs>
+<path d="M190 72 H370 A58 58 0 0 1 370 188 H190 A58 58 0 0 1 190 72 Z" fill="#F2A93B" fill-opacity=".07" stroke="#F2A93B" stroke-width="1.8"/>
+<path d="M196 84 H364 A46 46 0 0 1 364 176 H196 A46 46 0 0 1 196 84 Z" fill="none" stroke="#F2A93B" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="212" y1="130" x2="178" y2="130" stroke="#F6C87E" stroke-width="1.6" marker-end="url(#arw)"/>
+<line x1="348" y1="130" x2="382" y2="130" stroke="#F6C87E" stroke-width="1.6" marker-end="url(#arw)"/>
+<line x1="340" y1="108" x2="340" y2="90" stroke="#F6C87E" stroke-width="1.6" marker-end="url(#arw)"/>
+<line x1="220" y1="152" x2="220" y2="170" stroke="#F6C87E" stroke-width="1.6" marker-end="url(#arw)"/>
+<line x1="280" y1="130" x2="280" y2="74" stroke="#7E8896" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="280" cy="130" r="2.5" fill="#C7D0DB"/>
+<text x='252' y='136' fill='#F3F5F7' font-size='14' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' letter-spacing='.04em' font-weight='600' text-anchor='middle'>p</text>
+<text x='290' y='106' fill='#C7D0DB' font-size='13' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' letter-spacing='.04em' font-weight='400' text-anchor='start'>r</text>
+<path d="M410 122 V138 M428 122 V138 M410 130 H428" stroke="#7E8896" stroke-width="1" fill="none"/>
+<text x='438' y='135' fill='#C7D0DB' font-size='13' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' letter-spacing='.04em' font-weight='400' text-anchor='start'>t</text>
+<text x='280' y='232' fill='#9FB0C0' font-size='12' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' letter-spacing='.04em' font-weight='400' text-anchor='middle'>σh = p · r / t · σl = p · r / (2t)</text>
+</svg><figcaption data-en="Schematic — not to scale" data-fr="Schéma — sans échelle" data-zh="示意图 — 不按比例" data-es="Esquema — no a escala">Schematic — not to scale</figcaption></figure>
 
 <div class="cols"><div class="panel"><h2 data-en="Inputs" data-fr="Données" data-zh="输入" data-es="Entradas">Inputs</h2>
 <div class="chips" role="group" aria-label="Pressure presets / Préréglages de pression">
@@ -236,4 +254,83 @@ try{setLang(localStorage.getItem('ohmzone-lang')||'en')}catch(e){calc()}
 })();
 </script>
 <script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 </body></html>

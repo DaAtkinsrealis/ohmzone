@@ -212,7 +212,7 @@
       <section>
         <h3 id="lblTitleBlock">Design brief / title block</h3>
         <label class="field" id="lblCompany">Company / logo text
-          <input type="text" id="fieldCompany" value="AtkinsRéalis" />
+          <input type="text" id="fieldCompany" placeholder="e.g. Your company" />
         </label>
         <label class="field">Élément / Element
           <input type="text" id="fieldElement" placeholder="e.g. Tray CT-104 fill check" />
@@ -567,15 +567,15 @@ function buildTeckSymbol(id){
 
 /* ---------------- SVG drawing (open-top tray, bottom-up stacking) ---------------- */
 function buildDrawing(layout, trayWidth, trayDepth, trayType, forPrint){
-  const px = 480/trayWidth;
+  const px = 460/trayWidth;
   const svgW = trayWidth*px+90;
   const svgH = Math.max(trayDepth, layout.totalHeightUsed)*px+90;
   const strokeMain = forPrint? "#333" : "#8B96A8";
   const strokeLine = forPrint? "#bbb" : "#303B4A";
-  const topPad = 30;
+  const topPad = 36;
   const svg = svgNS("svg");
   svg.setAttribute("width", svgW); svg.setAttribute("height", svgH);
-  svg.style.display="block"; svg.style.margin="0 auto";
+  svg.style.display="block"; svg.style.margin="0 auto"; svg.style.maxWidth="100%"; svg.style.height="auto";
 
   const symId = "teck90-"+(forPrint?"print":"screen");
   const defs = svgNS("defs");
@@ -621,7 +621,7 @@ function buildDrawing(layout, trayWidth, trayDepth, trayType, forPrint){
   wLine.setAttribute("x1",left); wLine.setAttribute("y1",top-16); wLine.setAttribute("x2",right); wLine.setAttribute("y2",top-16);
   wLine.setAttribute("stroke",dimColor); wLine.setAttribute("stroke-width","1"); svg.appendChild(wLine);
   const wText = svgNS("text");
-  wText.setAttribute("x", left+(right-left)/2); wText.setAttribute("y", top-22); wText.setAttribute("text-anchor","middle");
+  wText.setAttribute("x", left+(right-left)/2); wText.setAttribute("y", top-24); wText.setAttribute("text-anchor","middle");
   wText.setAttribute("font-family","monospace"); wText.setAttribute("font-size","11"); wText.setAttribute("fill",dimColor);
   wText.textContent = lenStr(trayWidth,0); svg.appendChild(wText);
 
@@ -655,9 +655,12 @@ function buildDrawing(layout, trayWidth, trayDepth, trayType, forPrint){
     zone.setAttribute("stroke", dimColor); zone.setAttribute("stroke-width","1"); zone.setAttribute("stroke-dasharray","3 3");
     svg.appendChild(zone);
     const gLabel = svgNS("text");
-    gLabel.setAttribute("x", (gx1+gx2)/2); gLabel.setAttribute("y", top-4); gLabel.setAttribute("text-anchor","middle");
-    gLabel.setAttribute("font-family","monospace"); gLabel.setAttribute("font-size","9"); gLabel.setAttribute("fill",dimColor);
-    gLabel.textContent = UI[currentLang].clearanceZoneLbl.replace("{d}", lenStr(layout.boundaryGap,0));
+    const gText = UI[currentLang].clearanceZoneLbl.replace("{d}", lenStr(layout.boundaryGap,0));
+    const gHalf = gText.length*3; // 10px monospace, ~0.6em/char
+    const gCx = Math.max(62+gHalf, Math.min(svgW-62-gHalf, (gx1+gx2)/2));
+    gLabel.setAttribute("x", gCx); gLabel.setAttribute("y", top-5); gLabel.setAttribute("text-anchor","middle");
+    gLabel.setAttribute("font-family","monospace"); gLabel.setAttribute("font-size","10"); gLabel.setAttribute("fill",dimColor);
+    gLabel.textContent = gText;
     svg.appendChild(gLabel);
   }
 
@@ -679,12 +682,15 @@ function buildDrawing(layout, trayWidth, trayDepth, trayType, forPrint){
 
   if(!layout.fitsDepth || layout.spacedOverflow || layout.bundleWidthOverflow){
     const warn = svgNS("text");
-    warn.setAttribute("x", left+6); warn.setAttribute("y", top+14);
-    warn.setAttribute("font-family","monospace"); warn.setAttribute("font-size","11"); warn.setAttribute("fill","#E2584F");
     const Ld = UI[currentLang];
-    warn.textContent = layout.spacedOverflow ? Ld.svgWarnSpaced
+    const warnText = layout.spacedOverflow ? Ld.svgWarnSpaced
       : layout.bundleWidthOverflow ? Ld.svgWarnBundle
       : Ld.svgWarnDepth;
+    // below the tray floor (clear of the cables), shrunk to fit the drawing width
+    const warnFs = Math.min(11, (svgW-20)/(warnText.length*0.6));
+    warn.setAttribute("x", svgW/2); warn.setAttribute("y", svgH-12); warn.setAttribute("text-anchor","middle");
+    warn.setAttribute("font-family","monospace"); warn.setAttribute("font-size", warnFs.toFixed(1)); warn.setAttribute("fill","#E2584F");
+    warn.textContent = warnText;
     svg.appendChild(warn);
   }
   return svg;
@@ -1508,5 +1514,84 @@ function setLang(lang){
 })();
 </script>
 <script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 </body>
 </html>

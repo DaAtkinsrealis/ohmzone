@@ -7,7 +7,7 @@
 <div class="lang-switch"><button id="btn-en" class="active" onclick="setLang('en')">EN</button><button id="btn-fr" onclick="setLang('fr')">FR</button><button type="button" id="btn-zh" onclick="setLang('zh')">中文</button><button type="button" id="btn-es" onclick="setLang('es')">ES</button></div></div></nav>
 <div class="wrap"><p class="crumb"><a href="index.html">OhmZone</a> / VFD · 19 / <span data-en="VFD Sizing &amp; Derating" data-fr="Dimensionnement et déclassement de variateur" data-zh="变频器选型与降额" data-es="Dimensionamiento y reducción de variador">VFD Sizing &amp; Derating</span></p>
 <h1 data-en="VFD Sizing &amp; Derating" data-fr="Dimensionnement et déclassement de variateur" data-zh="变频器选型与降额" data-es="Dimensionamiento y reducción de variador">VFD Sizing &amp; Derating</h1><p class="sub" data-en="Required drive output current with temperature/altitude derating, overload duty, and NEC/CEC conductor ampacity checks." data-fr="Courant de sortie requis du variateur avec déclassement température/altitude, surcharge, et vérification d&#x27;ampacité NEC/CEC." data-zh="计算含温度/海拔降额和过载工况的变频器所需输出电流，并核查 NEC/CEC 导线载流量。" data-es="Corriente de salida requerida del variador con reducción por temperatura/altitud, sobrecarga y chequeo de ampacidad NEC/CEC.">Required drive output current with temperature/altitude derating, overload duty, and NEC/CEC conductor ampacity checks.</p>
-<figure class="diagram"><svg viewBox="0 0 520 150" role="img" aria-label="Drive feeding motor"><g font-family="monospace" font-size="11" fill="#B8C0CC"><rect x="40" y="45" width="110" height="60" rx="6" fill="none" stroke="#3a4656"/><text x="95" y="80" text-anchor="middle">LINE</text><rect x="205" y="35" width="110" height="80" rx="6" fill="none" stroke="#22d3ee" stroke-width="2"/><text x="260" y="72" text-anchor="middle" fill="#F3F5F7">VFD</text><text x="260" y="92" text-anchor="middle">ND / HD</text><circle cx="420" cy="75" r="38" fill="none" stroke="#3a4656" stroke-width="2"/><text x="420" y="80" text-anchor="middle">M</text></g><line x1="150" y1="75" x2="205" y2="75" stroke="#22d3ee" stroke-width="2"/><line x1="315" y1="75" x2="382" y2="75" stroke="#22d3ee" stroke-width="2"/><text x="150" y="60" fill="#7E8896" font-size="10" font-family="monospace">1.25×Iin</text><text x="322" y="60" fill="#7E8896" font-size="10" font-family="monospace">1.25×FLA</text></svg><figcaption data-en="Schematic — not to scale" data-fr="Schéma — sans échelle" data-zh="示意图——不按比例" data-es="Esquema — sin escala">Schematic — not to scale</figcaption></figure>
+<figure class="diagram"><svg viewBox="0 0 520 150" role="img" aria-label="Drive feeding motor"><g font-family="monospace" font-size="11" fill="#B8C0CC"><rect x="40" y="45" width="110" height="60" rx="6" fill="none" stroke="#3a4656"/><text x="95" y="80" text-anchor="middle">LINE</text><rect x="205" y="35" width="110" height="80" rx="6" fill="none" stroke="#22d3ee" stroke-width="2"/><text x="260" y="72" text-anchor="middle" fill="#F3F5F7">VFD</text><text x="260" y="92" text-anchor="middle">ND / HD</text><circle cx="420" cy="75" r="38" fill="none" stroke="#3a4656" stroke-width="2"/><text x="420" y="80" text-anchor="middle">M</text></g><line x1="150" y1="75" x2="205" y2="75" stroke="#22d3ee" stroke-width="2"/><line x1="315" y1="75" x2="382" y2="75" stroke="#22d3ee" stroke-width="2"/><text x="178" y="60" fill="#7E8896" font-size="11" font-family="monospace" text-anchor="middle">1.25×Iin</text><text x="349" y="60" fill="#7E8896" font-size="11" font-family="monospace" text-anchor="middle">1.25×FLA</text></svg><figcaption data-en="Schematic — not to scale" data-fr="Schéma — sans échelle" data-zh="示意图——不按比例" data-es="Esquema — sin escala">Schematic — not to scale</figcaption></figure>
 <div class="cols"><section class="panel"><div class="grid"><div><label for="fla" data-en="Motor nameplate FLA (A)" data-fr="FLA plaque moteur (A)" data-zh="电机铭牌 FLA (A)" data-es="FLA de placa del motor (A)">Motor nameplate FLA (A)</label><input id="fla" type="number" step="any" min="0" value="52" oninput="calc()"></div><div><label for="kw" data-en="Motor rated power (kW)" data-fr="Puissance nominale moteur (kW)" data-zh="电机额定功率 (kW)" data-es="Potencia nominal del motor (kW)">Motor rated power (kW)</label><input id="kw" type="number" step="any" min="0" value="30" oninput="calc()"></div><div><label for="duty" data-en="Overload duty" data-fr="Régime de surcharge" data-zh="过载工况" data-es="Régimen de sobrecarga">Overload duty</label><select id="duty" onchange="calc()"><option value="1.1">Normal duty 110% / 60 s</option><option value="1.5" selected>Heavy duty 150% / 60 s</option></select></div><div><label for="temp" data-en="Ambient temperature (°C)" data-fr="Température ambiante (°C)" data-zh="环境温度 (°C)" data-es="Temperatura ambiente (°C)">Ambient temperature (°C)</label><input id="temp" type="number" step="any" min="0" value="45" oninput="calc()"></div><div><label for="alt" data-en="Altitude (m)" data-fr="Altitude (m)" data-zh="海拔 (m)" data-es="Altitud (m)">Altitude (m)</label><input id="alt" type="number" step="1" min="0" value="1500" oninput="calc()"></div><div><label for="iin" data-en="Drive rated input current (A)" data-fr="Courant d&#x27;entrée nominal du variateur (A)" data-zh="变频器额定输入电流 (A)" data-es="Corriente nominal de entrada del variador (A)">Drive rated input current (A)</label><input id="iin" type="number" step="any" min="0" value="55" oninput="calc()"></div></div>
 <div class="tools"><button type="button" onclick="copyResult()" data-en="Copy result" data-fr="Copier le résultat" data-zh="复制结果" data-es="Copiar resultado">Copy result</button></div></section>
 <section class="res-card"><div class="res-label" id="hero-label"></div><div class="res-hero" id="hero">—</div><div id="rows"></div><div class="warn" id="warn" role="alert"></div></section></div>
@@ -30,4 +30,83 @@ function copyResult(){const txt=document.getElementById('hero-label').textConten
 function setLang(l){LANG=l;document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset[l])e.textContent=e.dataset[l];});['en','fr','zh','es'].forEach(x=>document.getElementById('btn-'+x).classList.toggle('active',x===l));try{localStorage.setItem('ohmzone-lang',l)}catch(e){}calc();}
 function calc(){const kt=$('temp')>40?Math.max(.6,1-($('temp')-40)*.01):1;const ka=$('alt')>1000?Math.max(.6,1-Math.ceil(($('alt')-1000)/100)*.01):1;const req=$('fla')/(kt*ka);const frames=[4,6,9,12,16,23,31,38,45,52,62,72,85,105,135,160,200,250];const pick=frames.find(s=>s>=req)||250;hero(fmt(req,1)+' A',t('req'));rows([[t('frame'),fmt(pick,0)+' A'],[t('over'),fmt($('fla')*+$('duty'),1)+' A / 60 s'],[t('kt'),fmt(kt*100,0)+' %'],[t('ka'),fmt(ka*100,0)+' %'],[t('incond'),fmt(1.25*$('iin'),1)+' A'],[t('outcond'),fmt(1.25*$('fla'),1)+' A'],[t('disc'),fmt(1.15*$('iin'),1)+' A']]);warn(req>$('fla')*1.15?t('wder'):'');}
 try{const s=localStorage.getItem('ohmzone-lang');if(s&&s!=='en')setLang(s);else calc();}catch(e){calc();}
-</script></body></html>
+</script><!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body></html>

@@ -150,7 +150,7 @@ input:focus,select:focus{border-color:var(--trace);}
 .cite b{color:var(--ink-dim);font-weight:500;}
 
 .sld-wrap{border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;background:var(--panel-soft);}
-#bankDiagram{display:block;width:100%;height:auto;max-height:340px;}
+#bankDiagram{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;}
 
 footer.note{max-width:1480px;margin:22px auto 60px;padding:0 16px;font-size:10.5px;color:var(--ink-faint);line-height:1.7;}
 footer.note b{color:var(--ink-dim);}
@@ -619,24 +619,26 @@ function renderDiagram(d){
   const L = UI[currentLang];
   const svg = $("bankDiagram");
   if(state.periods.length===0){
+    svg.setAttribute("viewBox", "0 0 640 240");
     svg.innerHTML = `<text x="320" y="120" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#516085">${L.diagramEmpty}</text>`;
     return;
   }
   const maxShowSeries = Math.min(d.seriesCells, 8);
   const maxShowPar = Math.min(d.parallelStrings, 4);
   const cw = 42, ch = 26, gapX = 10, gapY = 20;
-  const startX = 60, startY = 40;
+  const cellsW = maxShowSeries*cw + (maxShowSeries-1)*gapX;
+  const startX = Math.max(44, (640 - cellsW - (d.seriesCells>maxShowSeries?76:0))/2 + 10), startY = 40;
   let s = "";
 
   for(let p=0;p<maxShowPar;p++){
     const y = startY + p*(ch+gapY);
-    s += `<text x="${startX-12}" y="${y+ch/2+4}" text-anchor="end" font-family="IBM Plex Mono" font-size="9" fill="#516085">S${p+1}</text>`;
+    s += `<text x="${startX-12}" y="${y+ch/2+4}" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#516085">S${p+1}</text>`;
     for(let i=0;i<maxShowSeries;i++){
       const x = startX + i*(cw+gapX);
       s += `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="2" fill="#0f2036" stroke="#3b9eff" stroke-width="1"/>`;
       s += `<line x1="${x+8}" y1="${y+6}" x2="${x+8}" y2="${y+ch-6}" stroke="#3b9eff" stroke-width="2"/>`;
       s += `<line x1="${x+14}" y1="${y+9}" x2="${x+14}" y2="${y+ch-9}" stroke="#8497b8" stroke-width="1.5"/>`;
-      s += `<text x="${x+28}" y="${y+ch/2+3.5}" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#8497b8">${fmt(d.cellV,1)}V</text>`;
+      s += `<text x="${x+29}" y="${y+ch/2+3.5}" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#8497b8">${fmt(d.cellV,1)}V</text>`;
       if(i < maxShowSeries-1) s += `<line x1="${x+cw}" y1="${y+ch/2}" x2="${x+cw+gapX}" y2="${y+ch/2}" stroke="#3b9eff" stroke-width="1.2"/>`;
     }
     if(d.seriesCells > maxShowSeries){
@@ -648,7 +650,7 @@ function renderDiagram(d){
     s += `<text x="${startX}" y="${startY + maxShowPar*(ch+gapY) + 14}" font-family="IBM Plex Mono" font-size="10" fill="#e8b545">… ${d.parallelStrings} ${L.stringsTotal}</text>`;
   }
   const capY = startY + Math.min(maxShowPar,4)*(ch+gapY) + 34;
-  s += `<text x="320" y="${capY}" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">${d.seriesCells} ${L.inSeries} × ${d.parallelStrings} ${L.inParallel} = ${d.totalCells} ${L.cellsTotal} · ${fmt(d.installedAh,0)} Ah @ ${fmt(d.seriesCells*d.cellV,1)} V</text>`;
+  s += `<text x="320" y="${capY}" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#8497b8">${d.seriesCells} ${L.inSeries} × ${d.parallelStrings} ${L.inParallel} = ${d.totalCells} ${L.cellsTotal} · ${fmt(d.installedAh,0)} Ah @ ${fmt(d.seriesCells*d.cellV,1)} V</text>`;
   svg.setAttribute("viewBox", `0 0 640 ${capY+20}`);
   svg.innerHTML = s;
 }
@@ -1056,5 +1058,84 @@ function setLang(lang){
 </script>
 <div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;">© 2026 OhmZone. All rights reserved.</div>
 <script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 </body>
 </html>

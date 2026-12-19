@@ -25,7 +25,7 @@ input:focus,select:focus{outline:2px solid #4ade80}
 .panel,.res-card,.sec{box-shadow:0 12px 32px rgba(0,0,0,.35);background:linear-gradient(160deg,#18202B,#12161E)}
 input,select{transition:border-color .15s,box-shadow .15s}input:hover,select:hover{border-color:#34d399}
 .res-hero{text-shadow:0 0 24px #34d39955}.diagram{background:linear-gradient(160deg,#151E2A,#0F141C);border:1px solid #232B36;border-left:4px solid #34d399;border-radius:14px;padding:14px 18px;margin:18px 0}
-.diagram{max-width:640px;margin-left:auto;margin-right:auto}.diagram svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}.diagram figcaption{color:#7E8896;font-size:12px;font-family:monospace;text-transform:uppercase;letter-spacing:.08em}
+.diagram{max-width:640px;margin-left:auto;margin-right:auto}.diagram svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}.diagram figcaption{color:#7E8896;font-size:11px;font-family:monospace;text-transform:uppercase;letter-spacing:.08em}
 h1{letter-spacing:-.02em}.formula{box-shadow:inset 0 0 0 1px #232B36}.res-label{font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#7E8896}
 .warn{display:none;margin-top:12px;padding:10px 12px;border-radius:8px;background:#3a2410;border:1px solid #b45309;color:#fcd9a8;font-size:14px}
 .warn.show{display:block}.interp{margin-top:12px;color:#B8C0CC;font-size:14px;border-left:3px solid #2dd4bf;padding:6px 12px;background:#10161f;border-radius:0 8px 8px 0}
@@ -49,9 +49,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 9px;b
 <path d="M280 35 L150 185 A 290 290 0 0 0 410 185 Z" fill="#fb7185" fill-opacity=".10" stroke="none"/>
 <rect x="268" y="27" width="24" height="14" rx="2" fill="#151A22" stroke="#fb7185" stroke-width="2"/>
 <circle cx="280" cy="34" r="3.5" fill="#fb7185"/>
-<line x1="150" y1="205" x2="410" y2="205" stroke="#7E8896" stroke-width="1" marker-start="url(#arw)" marker-end="url(#arw)"/>
+<line x1="150" y1="190" x2="150" y2="211" stroke="#7E8896" stroke-width="1"/><line x1="410" y1="190" x2="410" y2="211" stroke="#7E8896" stroke-width="1"/><line x1="150" y1="205" x2="410" y2="205" stroke="#7E8896" stroke-width="1" marker-start="url(#arw)" marker-end="url(#arw)"/>
 <text x="280" y="224" fill="#C7D0DB" font-size="12" font-family="ui-monospace,Menlo,Consolas,monospace" letter-spacing=".04em" text-anchor="middle">L (longest wall governs)</text>
-<text x="280" y="118" fill="#F3F5F7" font-size="15" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="600" letter-spacing=".04em" text-anchor="middle">cd</text>
+<text x="280" y="118" fill="#F3F5F7" font-size="14" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="600" letter-spacing=".04em" text-anchor="middle">cd</text>
 <text x="280" y="138" fill="#7E8896" font-size="11" font-family="ui-monospace,Menlo,Consolas,monospace" letter-spacing=".08em" text-anchor="middle">WALL STROBE · 80–96 in AFF</text>
 </svg><figcaption data-en="Schematic — not to scale" data-fr="Schéma — sans échelle" data-zh="示意图 — 不按比例" data-es="Esquema — no a escala">Schematic — not to scale</figcaption></figure>
 <div class="cols"><div class="panel"><div class="grid"><div><label for="mode" data-en="Space type" data-fr="Type d&#x27;espace" data-zh="空间类型" data-es="Tipo de espacio">Space type</label><select id="mode"><option value="room">Room</option><option value="corridor">Corridor</option><option value="sleeping">Sleeping room</option></select></div><div><label for="unit" data-en="Length unit" data-fr="Unité de longueur" data-zh="长度单位" data-es="Unidad">Length unit</label><select id="unit"><option value="ft">ft</option><option value="m">m</option></select></div><div><label for="L" data-en="Room length / corridor length" data-fr="Longueur" data-zh="房间长 / 走廊长" data-es="Longitud">Room length / corridor length</label><input id="L" type="number" step="any" value="40"></div><div><label for="W" data-en="Room width / corridor width" data-fr="Largeur" data-zh="房间宽 / 走廊宽" data-es="Ancho">Room width / corridor width</label><input id="W" type="number" step="any" value="30"></div><div><label for="mount" data-en="Mounting" data-fr="Montage" data-zh="安装方式" data-es="Montaje">Mounting</label><select id="mount"><option value="wall">Wall</option><option value="ceiling">Ceiling</option></select></div><div><label for="ceil" data-en="Ceiling height (ft)" data-fr="Hauteur de plafond (pi)" data-zh="天花高度 (ft)" data-es="Altura de techo (ft)">Ceiling height (ft)</label><input id="ceil" type="number" step="any" value="10"></div><div><label for="napp" data-en="Wall appliances in room" data-fr="Appareils muraux" data-zh="墙装闪灯数量" data-es="Aparatos de pared">Wall appliances in room</label><select id="napp"><option value="1">1</option><option value="4">4 (one per wall)</option></select></div><div><label for="below" data-en="Sleeping: lens top below ceiling (in)" data-fr="Sommeil : sous plafond (po)" data-zh="睡眠：镜面距天花 (in)" data-es="Dormitorio: bajo techo (pulg)">Sleeping: lens top below ceiling (in)</label><input id="below" type="number" step="any" value="30"></div></div></div>
@@ -111,4 +111,83 @@ function calc(){
 }
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
 try{var _l=localStorage.getItem('ohmzone-lang');if(_l&&_l!=='en')setLang(_l);else calc();}catch(e){calc();}
-</script></body></html>
+</script><!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body></html>

@@ -249,8 +249,8 @@ select.pwr-select:focus{outline:2px solid var(--copper);outline-offset:1px;}
 
 /* ---- Schematic ---- */
 .diagram-wrap{padding:26px 20px 10px;overflow-x:auto;}
-.diagram-wrap svg{display:block;margin:0 auto;min-width:680px;width:100%;max-width:1040px;height:auto;}
-.diagram-caption{padding:0 20px 20px;font-size:12px;color:var(--text-dim);line-height:1.6;max-width:900px;margin:0 auto;}
+.diagram-wrap svg{display:block;margin:0 auto;width:100%;max-width:760px;height:auto;}
+.diagram-caption{padding:0 20px 20px;font-size:12px;color:var(--text-dim);line-height:1.6;max-width:760px;margin:0 auto;}
 .diagram-caption b{color:var(--text-mid);}
 .sld-line{stroke:var(--line);stroke-width:2;}
 .sld-line-live{stroke:var(--copper);stroke-width:2;}
@@ -705,9 +705,9 @@ function windingSymbols(block){
   // Purely graphical winding-connection symbols (no in-SVG text) placed inside the transformer box.
   // Labels explaining them live in the caption below the diagram, to avoid any text/graphic overlap.
   if(block.phase === 3){
-    const px=305, py=100, pr=15;
+    const px=262, py=100, pr=15;
     const primary = `<path d="M ${px} ${py-pr} L ${px-pr*0.87} ${py+pr*0.5} L ${px+pr*0.87} ${py+pr*0.5} Z" fill="none" style="stroke:var(--copper)" stroke-width="2"/>`;
-    const sx=430, sy=94, sr=15;
+    const sx=338, sy=94, sr=15;
     const secondary = `
       <line x1="${sx}" y1="${sy}" x2="${sx-sr*0.87}" y2="${sy-sr*0.5}" style="stroke:var(--copper-bright)" stroke-width="2"/>
       <line x1="${sx}" y1="${sy}" x2="${sx+sr*0.87}" y2="${sy-sr*0.5}" style="stroke:var(--copper-bright)" stroke-width="2"/>
@@ -716,11 +716,11 @@ function windingSymbols(block){
       <line x1="${sx}" y1="${sy+sr}" x2="${sx}" y2="225" class="sld-line" stroke-dasharray="3,3"/>`;
     return {primary, secondary, groundX: sx};
   } else {
-    const px=305, py=100;
+    const px=262, py=100;
     const primary = `
       <line x1="${px-16}" y1="${py-8}" x2="${px+16}" y2="${py-8}" style="stroke:var(--copper)" stroke-width="2"/>
       <line x1="${px-16}" y1="${py+8}" x2="${px+16}" y2="${py+8}" style="stroke:var(--copper)" stroke-width="2"/>`;
-    const sx=430, sy=100;
+    const sx=338, sy=100;
     const secondary = `
       <line x1="${sx-16}" y1="${sy-8}" x2="${sx+16}" y2="${sy-8}" style="stroke:var(--copper-bright)" stroke-width="2"/>
       <line x1="${sx-16}" y1="${sy+8}" x2="${sx+16}" y2="${sy+8}" style="stroke:var(--copper-bright)" stroke-width="2"/>
@@ -742,87 +742,87 @@ function buildDiagram(entry, block, isc){
   if(dual){
     // Source -> Primary O/C -> Transformer -> Secondary O/C -> Panel -> Load
     return `
-    <svg viewBox="0 0 1040 300" xmlns="http://www.w3.org/2000/svg">
-      <text x="20" y="80" class="sld-label">SOURCE</text>
-      <text x="20" y="125" class="sld-value">${block.primary}V \u00b7 ${phaseLabel(block)}</text>
-      <line x1="20" y1="100" x2="100" y2="100" class="sld-line-live"/>
+    <svg viewBox="0 0 760 275" xmlns="http://www.w3.org/2000/svg">
+      <text x="10" y="80" class="sld-label">SOURCE</text>
+      <text x="10" y="125" class="sld-value" style="font-size:11px">${block.primary}V \u00b7 ${phaseLabel(block)}</text>
+      <line x1="10" y1="100" x2="72" y2="100" class="sld-line-live"/>
 
-      <text x="157" y="45" class="sld-label" text-anchor="middle" font-size="9.5">${priHeader}</text>
-      <rect x="100" y="55" width="115" height="90" class="sld-node"/>
-      <text x="157" y="94" class="sld-tag" text-anchor="middle" font-size="12">Fuse \u2264 ${pri.fuse}A</text>
-      <text x="157" y="116" class="sld-tag" text-anchor="middle" font-size="12">CB \u2264 ${pri.brk}A</text>
+      <text x="124" y="45" class="sld-label" text-anchor="middle">${priHeader}</text>
+      <rect x="72" y="55" width="104" height="90" class="sld-node"/>
+      <text x="124" y="94" class="sld-tag" text-anchor="middle">Fuse \u2264 ${pri.fuse}A</text>
+      <text x="124" y="116" class="sld-tag" text-anchor="middle">CB \u2264 ${pri.brk}A</text>
 
-      <line x1="215" y1="100" x2="265" y2="100" class="sld-line-live"/>
+      <line x1="176" y1="100" x2="208" y2="100" class="sld-line-live"/>
 
-      <text x="362" y="45" class="sld-label" text-anchor="middle">TRANSFORMER \u2014 ${entry.power} kVA</text>
-      <rect x="265" y="55" width="195" height="90" class="sld-node"/>
+      <text x="292" y="45" class="sld-label" text-anchor="middle">TRANSFORMER \u2014 ${entry.power} kVA</text>
+      <rect x="208" y="55" width="168" height="90" class="sld-node"/>
       ${sym.primary}
       ${sym.secondary}
 
-      <line x1="460" y1="100" x2="510" y2="100" class="sld-line-live"/>
+      <line x1="376" y1="100" x2="408" y2="100" class="sld-line-live"/>
 
-      <text x="567" y="45" class="sld-label" text-anchor="middle" font-size="9.5">SECONDARY O/C \u2264125%</text>
-      <rect x="510" y="55" width="115" height="90" class="sld-node"/>
-      <text x="567" y="94" class="sld-tag" text-anchor="middle" font-size="12">Fuse \u2264 ${sec.fuse.value}A</text>
-      <text x="567" y="116" class="sld-tag" text-anchor="middle" font-size="12">CB \u2264 ${sec.brk.value}A</text>
+      <text x="460" y="45" class="sld-label" text-anchor="middle">SECONDARY O/C \u2264125%</text>
+      <rect x="408" y="55" width="104" height="90" class="sld-node"/>
+      <text x="460" y="94" class="sld-tag" text-anchor="middle">Fuse \u2264 ${sec.fuse.value}A</text>
+      <text x="460" y="116" class="sld-tag" text-anchor="middle">CB \u2264 ${sec.brk.value}A</text>
 
-      <line x1="625" y1="100" x2="675" y2="100" class="sld-line-live"/>
+      <line x1="512" y1="100" x2="544" y2="100" class="sld-line-live"/>
 
-      <text x="737" y="45" class="sld-label" text-anchor="middle">PANEL (MLO)</text>
-      <rect x="675" y="55" width="125" height="90" class="sld-node"/>
-      <text x="737" y="104" class="sld-tag" text-anchor="middle">${entry.panel_min}A bus</text>
+      <text x="600" y="45" class="sld-label" text-anchor="middle">PANEL (MLO)</text>
+      <rect x="544" y="55" width="112" height="90" class="sld-node"/>
+      <text x="600" y="104" class="sld-tag" text-anchor="middle">${entry.panel_min}A bus</text>
 
-      <line x1="800" y1="100" x2="870" y2="100" class="sld-line-live"/>
-      <text x="878" y="80" class="sld-label">LOAD</text>
+      <line x1="656" y1="100" x2="706" y2="100" class="sld-line-live"/>
+      <text x="714" y="80" class="sld-label">LOAD</text>
 
       <line x1="${sym.groundX-14}" y1="225" x2="${sym.groundX+14}" y2="225" class="sld-line"/>
       <line x1="${sym.groundX-9}" y1="231" x2="${sym.groundX+9}" y2="231" class="sld-line"/>
       <line x1="${sym.groundX-4}" y1="237" x2="${sym.groundX+4}" y2="237" class="sld-line"/>
       <text x="${sym.groundX}" y="258" class="sld-label" text-anchor="middle">GND ${entry.ground_cu}</text>
 
-      <line x1="567" y1="145" x2="567" y2="180" class="sld-line" stroke-dasharray="3,3"/>
-      <text x="567" y="200" class="sld-value amber" text-anchor="middle" font-size="13">Isc ${round(isc,2)} kA</text>
-      <text x="567" y="217" class="sld-label" text-anchor="middle">@ Z=${round(state.impedance,2)}%</text>
+      <line x1="460" y1="145" x2="460" y2="180" class="sld-line" stroke-dasharray="3,3"/>
+      <text x="460" y="200" class="sld-value amber" text-anchor="middle">Isc ${round(isc,2)} kA</text>
+      <text x="460" y="217" class="sld-label" text-anchor="middle">@ Z=${round(state.impedance,2)}%</text>
     </svg>`;
   }
 
   // Primary protected only -> no Secondary O/C box; Isc annotated near the transformer's
   // secondary side, ahead of the panel.
   return `
-  <svg viewBox="0 0 1040 300" xmlns="http://www.w3.org/2000/svg">
-    <text x="20" y="80" class="sld-label">SOURCE</text>
-    <text x="20" y="125" class="sld-value">${block.primary}V \u00b7 ${phaseLabel(block)}</text>
-    <line x1="20" y1="100" x2="100" y2="100" class="sld-line-live"/>
+  <svg viewBox="0 0 760 275" xmlns="http://www.w3.org/2000/svg">
+    <text x="10" y="80" class="sld-label">SOURCE</text>
+    <text x="10" y="125" class="sld-value" style="font-size:11px">${block.primary}V \u00b7 ${phaseLabel(block)}</text>
+    <line x1="10" y1="100" x2="72" y2="100" class="sld-line-live"/>
 
-    <text x="157" y="45" class="sld-label" text-anchor="middle" font-size="9.5">${priHeader}</text>
-    <rect x="100" y="55" width="115" height="90" class="sld-node"/>
-    <text x="157" y="94" class="sld-tag" text-anchor="middle" font-size="12">Fuse \u2264 ${pri.fuse}A</text>
-    <text x="157" y="116" class="sld-tag" text-anchor="middle" font-size="12">CB \u2264 ${pri.brk}A</text>
+    <text x="124" y="45" class="sld-label" text-anchor="middle">${priHeader}</text>
+    <rect x="72" y="55" width="104" height="90" class="sld-node"/>
+    <text x="124" y="94" class="sld-tag" text-anchor="middle">Fuse \u2264 ${pri.fuse}A</text>
+    <text x="124" y="116" class="sld-tag" text-anchor="middle">CB \u2264 ${pri.brk}A</text>
 
-    <line x1="215" y1="100" x2="265" y2="100" class="sld-line-live"/>
+    <line x1="176" y1="100" x2="208" y2="100" class="sld-line-live"/>
 
-    <text x="362" y="45" class="sld-label" text-anchor="middle">TRANSFORMER \u2014 ${entry.power} kVA</text>
-    <rect x="265" y="55" width="195" height="90" class="sld-node"/>
+    <text x="292" y="45" class="sld-label" text-anchor="middle">TRANSFORMER \u2014 ${entry.power} kVA</text>
+    <rect x="208" y="55" width="168" height="90" class="sld-node"/>
     ${sym.primary}
     ${sym.secondary}
 
-    <line x1="460" y1="100" x2="640" y2="100" class="sld-line-live"/>
+    <line x1="376" y1="100" x2="544" y2="100" class="sld-line-live"/>
 
-    <text x="737" y="45" class="sld-label" text-anchor="middle">PANEL (MLO)</text>
-    <rect x="675" y="55" width="125" height="90" class="sld-node"/>
-    <text x="737" y="104" class="sld-tag" text-anchor="middle">${entry.panel_min}A bus</text>
+    <text x="600" y="45" class="sld-label" text-anchor="middle">PANEL (MLO)</text>
+    <rect x="544" y="55" width="112" height="90" class="sld-node"/>
+    <text x="600" y="104" class="sld-tag" text-anchor="middle">${entry.panel_min}A bus</text>
 
-    <line x1="800" y1="100" x2="870" y2="100" class="sld-line-live"/>
-    <text x="878" y="80" class="sld-label">LOAD</text>
+    <line x1="656" y1="100" x2="706" y2="100" class="sld-line-live"/>
+    <text x="714" y="80" class="sld-label">LOAD</text>
 
     <line x1="${sym.groundX-14}" y1="225" x2="${sym.groundX+14}" y2="225" class="sld-line"/>
     <line x1="${sym.groundX-9}" y1="231" x2="${sym.groundX+9}" y2="231" class="sld-line"/>
     <line x1="${sym.groundX-4}" y1="237" x2="${sym.groundX+4}" y2="237" class="sld-line"/>
     <text x="${sym.groundX}" y="258" class="sld-label" text-anchor="middle">GND ${entry.ground_cu}</text>
 
-    <line x1="565" y1="100" x2="565" y2="135" class="sld-line" stroke-dasharray="3,3"/>
-    <text x="565" y="155" class="sld-value amber" text-anchor="middle" font-size="13">Isc ${round(isc,2)} kA</text>
-    <text x="565" y="172" class="sld-label" text-anchor="middle">@ Z=${round(state.impedance,2)}%</text>
+    <line x1="460" y1="100" x2="460" y2="135" class="sld-line" stroke-dasharray="3,3"/>
+    <text x="460" y="155" class="sld-value amber" text-anchor="middle">Isc ${round(isc,2)} kA</text>
+    <text x="460" y="172" class="sld-label" text-anchor="middle">@ Z=${round(state.impedance,2)}%</text>
   </svg>`;
 }
 
@@ -1148,5 +1148,84 @@ document.getElementById('exportExcelBtn').addEventListener('click', () => {
 </script>
 <div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;">© 2026 OhmZone. All rights reserved.</div>
 <script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 </body>
 </html>

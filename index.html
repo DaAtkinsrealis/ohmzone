@@ -77,6 +77,8 @@
     display:flex;
     align-items:center;
     justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px 16px;
     margin-bottom: 40px;
   }
   .eyebrow{
@@ -160,13 +162,13 @@
   .cat-btn{
     font-family:'Inter', sans-serif; font-weight:500; font-size: 12.5px; color: var(--text-secondary);
     background: var(--panel); border: 1px solid var(--panel-border); border-radius: 20px;
-    padding: 7px 15px; cursor:pointer; transition: all 0.15s ease; white-space:nowrap;
+    padding: 7px 15px; cursor:pointer; transition: all 0.15s ease; max-width:100%; text-align:center; overflow-wrap:anywhere;
   }
   .cat-btn:hover{ border-color: var(--panel-border-hover); color: var(--text-primary); }
   .cat-btn.active{ background: var(--bus); border-color: var(--bus); color: #04101c; font-weight:600; }
   .breaker.cat-hidden{ display:none; }
   /* category colours 2026-12-18 */
-  .cat-head{display:flex;align-items:center;gap:10px;margin:18px 0 2px;font-family:'Inter',sans-serif;font-weight:700;font-size:15px;color:var(--text-primary)}
+  .cat-head{display:flex;align-items:center;gap:10px;margin:18px 0 2px;padding-left:22px;font-family:'Inter',sans-serif;font-weight:700;font-size:15px;color:var(--text-primary)}
   .cat-head:first-child{margin-top:0}
   .cat-dot{width:10px;height:10px;border-radius:50%;background:var(--cat);box-shadow:0 0 10px var(--cat)}
   .cat-count{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--cat);border:1px solid var(--cat);border-radius:12px;padding:1px 8px}
@@ -234,7 +236,7 @@
 
   .breaker{ position:relative; padding-left: 22px; }
   .breaker .drop{
-    position:absolute; top: 50%; left: -26px; width: 26px; height:1px; transform:translateY(-50%);
+    position:absolute; top: 50%; left: -26px; width: 48px; height:1px; transform:translateY(-50%);
     background: linear-gradient(90deg, var(--bus) 0%, var(--dim) 100%); opacity:0.7;
   }
 
@@ -257,7 +259,7 @@
   .code{ font-family:'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.06em; color: var(--text-tertiary); white-space:nowrap; }
 
   .card-main{ flex:1; min-width:0; }
-  .card-title{ font-family:'Inter', sans-serif; font-weight:600; font-size: 15px; margin: 0 0 3px; letter-spacing: -0.003em; line-height:1.3; }
+  .card-title{ font-family:'Inter', sans-serif; font-weight:600; font-size: 15px; margin: 0 0 3px; letter-spacing: -0.003em; line-height:1.3; overflow-wrap:break-word; }
   .card-desc{
     font-family:'Inter', sans-serif; font-size: 12.5px; color: var(--text-secondary); line-height:1.5; margin: 0;
     display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
@@ -305,7 +307,8 @@
     .bus-label-v, .bus-voltage-v{ font-size: 8.5px; }
     .feeders{ gap: 8px; }
     .breaker{ padding-left: 12px; }
-    .breaker .drop{ left: -14px; width: 14px; }
+    .breaker .drop{ left: -14px; width: 26px; }
+    .cat-head{ padding-left:12px; }
 
     .card{ padding: 10px 12px; gap: 10px; }
     .card-icon-col{ width: 26px; gap:3px; }

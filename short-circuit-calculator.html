@@ -203,7 +203,7 @@ input[type=number]:focus, select:focus{border-color:var(--trace);}
   repeating-linear-gradient(0deg, transparent, transparent 27px, var(--grid-line) 28px),
   repeating-linear-gradient(90deg, transparent, transparent 27px, var(--grid-line) 28px), var(--panel-soft);
 }
-#sld{display:block; width:100%; height:auto;}
+#sld{display:block; width:100%; max-width:560px; height:auto; margin:0 auto;}
 .sld-cap{
   display:flex; justify-content:space-between; padding:7px 12px; border-top:1px solid var(--line-soft);
   font-family:'IBM Plex Mono'; font-size:9.5px; color:var(--ink-faint);
@@ -1009,8 +1009,8 @@ function renderGauge(kA){
     ${ticks}
     <line x1="${cx}" y1="${cy}" x2="${needleX}" y2="${needleY}" stroke="#ff5d77" stroke-width="3" stroke-linecap="round"/>
     <circle cx="${cx}" cy="${cy}" r="6" fill="#ff5d77"/>
-    <text x="${cx-r}" y="${cy+18}" fill="#516085" font-family="IBM Plex Mono" font-size="9">0</text>
-    <text x="${cx+r-16}" y="${cy+18}" fill="#516085" font-family="IBM Plex Mono" font-size="9">${max}kA</text>
+    <text x="${cx-r-2}" y="${cy+17}" fill="#516085" font-family="IBM Plex Mono" font-size="10">0</text>
+    <text x="${cx+r+2}" y="${cy+17}" text-anchor="end" fill="#516085" font-family="IBM Plex Mono" font-size="10">${max}kA</text>
   `;
 }
 function polarToCartesian(cx,cy,r,angDeg){
@@ -1028,28 +1028,28 @@ function describeArc(cx,cy,r,startAngle,endAngle){
 /* ======================= single-line diagram ======================= */
 function renderDiagram(d){
   const svg = $('sld');
-  const W=1000,H=300,midY=140;
-  let x=60;
+  const H=208,midY=118;
+  let x=52;
   const nodes=[];
   const segs=[];
 
   nodes.push({x, label:'POI', sub:fmt(d.srcV,0)+' V'});
-  segs.push({type:'source', x0:x, x1:x+70}); x+=70;
+  segs.push({type:'source', x0:x, x1:x+64}); x+=64;
   nodes.push({x});
 
   if(d.c1on){
-    segs.push({type:'cable', x0:x, x1:x+150, size:d.c1.row.size}); x+=150;
+    segs.push({type:'cable', x0:x, x1:x+110, size:d.c1.row.size}); x+=110;
     nodes.push({x});
   }
 
-  segs.push({type:'xfmr', x0:x, x1:x+110, kva:d.kva}); x+=110;
+  segs.push({type:'xfmr', x0:x, x1:x+96, kva:d.kva}); x+=96;
   nodes.push({x, label:'XFMR SEC', sub:fmt(d.V2,0)+' V · '+fmt(d.IscBus/1000,2)+' kA'});
 
   if(d.c2on){
-    segs.push({type:'cable', x0:x, x1:x+150, size:d.c2.row.size}); x+=150;
+    segs.push({type:'cable', x0:x, x1:x+110, size:d.c2.row.size}); x+=110;
     nodes.push({x});
   }
-  segs.push({type:'fault', x0:x, x1:x+50}); x+=50;
+  segs.push({type:'fault', x0:x, x1:x+44}); x+=44;
   const endX = x;
 
   let s = `<defs>
@@ -1059,7 +1059,7 @@ function renderDiagram(d){
   </defs>`;
 
   // main bus line
-  s += `<line x1="60" y1="${midY}" x2="${endX-30}" y2="${midY}" stroke="#3b9eff" stroke-width="2.2"/>`;
+  s += `<line x1="52" y1="${midY}" x2="${endX-18}" y2="${midY}" stroke="#3b9eff" stroke-width="2"/>`;
 
   segs.forEach(seg=>{
     if(seg.type==='source'){
@@ -1074,22 +1074,22 @@ function renderDiagram(d){
   });
 
   // labels
-  s += textLbl(60, midY-58, 'POI', 12, '#e7edf7', 700);
-  s += textLbl(60, midY-42, fmt(d.srcV,0)+' V', 10.5, '#8497b8');
+  s += textLbl(62, midY-58, 'POI', 12, '#e7edf7', 700);
+  s += textLbl(62, midY-42, fmt(d.srcV,0)+' V', 10.5, '#8497b8');
 
   let xf_x = segs.find(sg=>sg.type==='xfmr').x1;
   s += textLbl(xf_x, midY-58, 'SECONDARY BUS', 11, '#e7edf7', 700);
   s += textLbl(xf_x, midY-42, fmt(d.V2,0)+' V  ·  '+fmt(d.IscBus/1000,2)+' kA', 10.5, '#e8b545');
 
-  s += textLbl(endX-45, midY+46, 'FAULT POINT', 11, '#ff5d77', 700);
-  s += textLbl(endX-45, midY+62, fmt(d.IscFinal/1000,2)+' kA sym.', 12, '#ff5d77', 700);
+  s += textLbl(endX-22, midY+46, 'FAULT POINT', 11, '#ff5d77', 700);
+  s += textLbl(endX-22, midY+62, fmt(d.IscFinal/1000,2)+' kA sym.', 12, '#ff5d77', 700);
 
-  svg.setAttribute('viewBox', `0 0 ${Math.max(W,endX+40)} ${H}`);
+  svg.setAttribute('viewBox', `0 0 ${endX+34} ${H}`);
   svg.innerHTML = s;
   $('sldVoltTag').textContent = fmt(d.srcV,0)+' V → '+fmt(d.V2,0)+' V';
 }
 function textLbl(x,y,t,size,color,weight){
-  return `<text x="${x}" y="${y}" font-family="IBM Plex Mono" font-size="${size}" fill="${color}" font-weight="${weight||500}">${t}</text>`;
+  return `<text x="${x}" y="${y}" text-anchor="middle" font-family="IBM Plex Mono" font-size="${size}" fill="${color}" font-weight="${weight||500}">${t}</text>`;
 }
 function sourceSymbol(cx,cy){
   return `<g>
@@ -1108,14 +1108,14 @@ function cableSymbol(x0,x1,cy,label){
   }
   path += ` L ${x1} ${cy}`;
   return `<path d="${path}" fill="none" stroke="#3b9eff" stroke-width="1.6"/>
-    ${textLbl((x0+x1)/2-24, cy-18, label, 9.5, '#8497b8')}`;
+    ${textLbl((x0+x1)/2, cy-18, label, 10, '#8497b8')}`;
 }
 function xfmrSymbol(x0,x1,cy,kva){
   const cx=(x0+x1)/2, r=17;
   return `
     <circle cx="${cx-9}" cy="${cy}" r="${r}" fill="#0c1220" stroke="#3b9eff" stroke-width="2"/>
     <circle cx="${cx+9}" cy="${cy}" r="${r}" fill="none" stroke="#3b9eff" stroke-width="2"/>
-    ${textLbl(cx-24, cy+38, kva+' kVA', 10.5, '#e7edf7', 600)}
+    ${textLbl(cx, cy+38, kva+' kVA', 10.5, '#e7edf7', 600)}
   `;
 }
 function faultSymbol(cx,cy){
@@ -1675,5 +1675,84 @@ function setLang(lang){
 </script>
 <div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;">© 2026 OhmZone. All rights reserved.</div>
 <script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 </body>
 </html>
