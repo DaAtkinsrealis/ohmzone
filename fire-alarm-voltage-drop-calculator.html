@@ -669,7 +669,8 @@ $("printBtn").addEventListener("click", ()=>{
   const w = window.open("", "_blank");
   w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${$('titleH1').textContent}</title>
   <style>body{margin:0;padding:18px;} @media print{body{padding:0;}}</style></head>
-  <body>${html}<script>window.onload=()=>window.print();<\/script></body></html>`);
+  <body>${html}<script>window.onload=()=>window.print();<\/script><div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a></div>
+</body></html>`);
   w.document.close();
 });
 
