@@ -122,6 +122,17 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .io-sub{font-size:12px!important}
 @media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the fan and pump affinity laws?", "acceptedAnswer": {"@type": "Answer", "text": "For the same machine at a different speed (or impeller trim), flow varies with the speed ratio r, head or pressure rise with r², and shaft power with r³: Q2 = Q1·r, H2 = H1·r², P2 = P1·r³. At 80 % speed, flow is 80 %, head 64 % and power about 51 % of the original."}}, {"@type": "Question", "name": "Why is the real saving often smaller than the cubic law suggests?", "acceptedAnswer": {"@type": "Answer", "text": "The cubic saving assumes a friction-dominated system curve passing through the origin and roughly constant efficiency. Static head or a fixed pressure requirement must still be overcome at reduced speed, so flow falls faster and the real power saving is smaller. VFD and motor part-load losses, also not included here, reduce the net electrical saving further."}}, {"@type": "Question", "name": "What should be checked before slowing a fan or pump with a VFD?", "acceptedAnswer": {"@type": "Answer", "text": "Check the minimum speed for the process and for motor cooling (shaft-mounted fan), NPSH and cavitation margin for pumps, and fan stall or surge at low flow. Also confirm the motor and VFD ratings if speed is increased, since power rises with the cube of speed."}}]}

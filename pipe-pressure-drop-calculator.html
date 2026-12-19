@@ -122,6 +122,17 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .io-sub{font-size:12px!important}
 @media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is pipe friction head loss calculated with Darcy-Weisbach?", "acceptedAnswer": {"@type": "Answer", "text": "Head loss hf = f · (L/D) · v²/(2g), where v is mean velocity, L pipe length, D inside diameter and f the Darcy friction factor from the Colebrook equation (Haaland approximation here), using Reynolds number and relative roughness. Minor losses from fittings add K · v²/(2g)."}}, {"@type": "Question", "name": "Darcy-Weisbach or Hazen-Williams — which should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Darcy-Weisbach is dimensionally consistent and works for any fluid and temperature when density and viscosity are known. Hazen-Williams is an empirical water-only formula (about 5-25 °C, turbulent flow) using a roughness coefficient C; it is common in municipal and fire-protection practice. This page shows both so they can be cross-checked."}}, {"@type": "Question", "name": "Why does head loss rise so fast with flow or smaller pipe?", "acceptedAnswer": {"@type": "Answer", "text": "Velocity rises with flow and with 1/D², and head loss varies with v² and 1/D, so at fixed flow it scales roughly with 1/D⁵. Halving the diameter multiplies friction loss by about 32. That is why one size up often saves far more pumping energy than expected."}}]}

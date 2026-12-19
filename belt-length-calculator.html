@@ -122,6 +122,17 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .io-sub{font-size:12px!important}
 @media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the exact open-belt length for two pulleys?", "acceptedAnswer": {"@type": "Answer", "text": "With pitch diameters d1 and d2 and centre distance C, let alpha = asin(|d2-d1|/(2C)). The exact open-belt length is L = 2·sqrt(C² - ((d2-d1)/2)²) + pi·(d1+d2)/2 + alpha·|d2-d1|. The common approximation L approx 2C + pi(d1+d2)/2 + (d2-d1)²/(4C) is very close when C is large compared with the diameter difference."}}, {"@type": "Question", "name": "How do I find the centre distance from a standard belt length?", "acceptedAnswer": {"@type": "Answer", "text": "Solve the exact length equation for C. There is no simple closed form, so this page solves it iteratively (bisection on the exact geometry) for the target belt length you enter. You still need the belt maker's centre-distance adjustment and take-up range to install and tension the belt."}}, {"@type": "Question", "name": "Why does the small-pulley wrap angle matter?", "acceptedAnswer": {"@type": "Answer", "text": "Wrap angle is the contact arc on the small pulley: 180 degrees minus 2·asin(|d2-d1|/(2C)) for an open belt. Less wrap means less grip and less power capacity for a given belt section, so a wrap below about 120 degrees is flagged here as a screening warning to check with the belt manufacturer — increase centre distance, reduce the ratio, or use an idler/backside arrangement as the maker allows."}}]}

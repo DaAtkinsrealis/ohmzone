@@ -122,6 +122,17 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .io-sub{font-size:12px!important}
 @media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is retract force lower but retract speed higher than extend?", "acceptedAnswer": {"@type": "Answer", "text": "On extension pressure acts on the full bore (cap) area. On retraction it acts only on the annulus area — bore area minus rod cross-section — so force falls in the ratio of the areas, while the same flow fills a smaller volume and the rod moves faster by the inverse ratio."}}, {"@type": "Question", "name": "How are hydraulic cylinder force and speed calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Force F = p · A · efficiency, with p in bar and A in cm² giving F in daN (1 bar = 0.1 N/mm²). Speed v = Q / A, with flow Q divided by the pressurised area. Hydraulic power is p (bar) · Q (L/min) / 600 in kW."}}, {"@type": "Question", "name": "What are rod buckling and pressure intensification in a hydraulic cylinder?", "acceptedAnswer": {"@type": "Answer", "text": "Rod buckling is lateral failure of a long, slender rod under compressive (push) load; it depends on stroke, mounting/end fixity, rod diameter and material and must be checked with Euler-based or manufacturer charts — it is not calculated here. Pressure intensification occurs when the cap side is pressurised while the rod-side port is blocked: rod-side pressure rises to supply pressure times cap area divided by annulus area, which can exceed hose, seal and tube ratings."}}]}

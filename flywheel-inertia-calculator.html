@@ -122,6 +122,17 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .io-sub{font-size:12px!important}
 @media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the inertia of a flywheel disc or ring calculated?", "acceptedAnswer": {"@type": "Answer", "text": "For a uniform disc or ring of mass m, outer diameter D and inner diameter d (d = 0 for a solid disc), the mass moment of inertia about its shaft is J = m(D² + d²)/8 in kg·m². The flywheel moment GD² used in motor-starting data is GD² = 4J, and the imperial WK² in lb·ft² is about 23.73 × J."}}, {"@type": "Question", "name": "How much inertia do I need to limit speed fluctuation?", "acceptedAnswer": {"@type": "Answer", "text": "With an energy fluctuation ΔE per cycle, mean angular speed ω and allowable coefficient of speed fluctuation Cs = (ωmax − ωmin)/ωmean, the required inertia is J = ΔE/(Cs·ω²). ΔE comes from the torque–angle (turning-moment) diagram of the actual machine; this page does not derive it."}}, {"@type": "Question", "name": "How much energy does a flywheel store?", "acceptedAnswer": {"@type": "Answer", "text": "Stored kinetic energy is E = ½Jω² with ω = 2πn/60. Only the fraction released between the maximum and minimum speeds is usable: ΔE ≈ Cs·J·ω² for small Cs."}}, {"@type": "Question", "name": "What limits flywheel speed?", "acceptedAnswer": {"@type": "Answer", "text": "Rim speed v = πDn/60 drives the centrifugal stress, which grows with v² and depends on material, geometry, hub and keyway stress concentration, balance quality and overspeed margin. This page flags rim speed as a screening value only; the allowable speed must come from the flywheel manufacturer or a stress analysis."}}]}</script></head><body>
 

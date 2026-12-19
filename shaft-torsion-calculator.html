@@ -122,6 +122,17 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .io-sub{font-size:12px!important}
 @media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the shear stress in a solid shaft calculated?", "acceptedAnswer": {"@type": "Answer", "text": "τmax = T·c/J with J = πD⁴/32 and c = D/2, i.e. τmax = 16T/(πD³). A Ø40 mm shaft at 500 N·m gives J = 251 327 mm⁴ and τmax = 39.8 MPa at the outer surface, falling linearly to zero at the centre."}}, {"@type": "Question", "name": "How much does a shaft twist under torque?", "acceptedAnswer": {"@type": "Answer", "text": "φ = TL/(GJ) in radians. The same Ø40 mm steel shaft (G = 79 GPa), 1 m long at 500 N·m, twists 0.0252 rad = 1.44°. Twist grows with length and torque and falls with the fourth power of diameter."}}, {"@type": "Question", "name": "Is a hollow shaft weaker than a solid one?", "acceptedAnswer": {"@type": "Answer", "text": "At the same outside diameter, slightly — but far lighter. Removing the core to di = 0.6·D keeps about 87% of J and strength while removing 36% of the mass, because stress is highest at the outer surface. Thin walls eventually risk local buckling."}}]}
