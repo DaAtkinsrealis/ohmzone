@@ -1593,5 +1593,13 @@ function setLang(lang){
   else init();
 })();
 </script>
+<script>
+/* Native date-input format follows the element lang in supporting browsers; keep it in sync with the page language. */
+(function(){
+  function upd(){var l=(document.documentElement.lang||'en').slice(0,2);document.querySelectorAll('input[type="date"]').forEach(function(el){el.setAttribute('lang',l);});}
+  new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  upd();
+})();
+</script>
 </body>
 </html>
