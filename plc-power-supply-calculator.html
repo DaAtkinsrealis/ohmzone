@@ -21,9 +21,10 @@
 
 <section class="sec io-sec" data-no-autosave>
 <h2 data-en="I/O card list — by manufacturer & model" data-fr="Liste de cartes E/S — par fabricant et modèle" data-zh="I/O 卡清单——按厂家与型号" data-es="Lista de tarjetas E/S — por fabricante y modelo">I/O card list — by manufacturer &amp; model</h2>
-<p data-en="Pick the actual cards (Allen-Bradley 5069, Siemens ET 200SP / S7-1200, GE / Emerson RX3i, ABB AC500 S500, Omron NX). Module self-consumption is built in; you set quantity, channels ON, and whether the field side is passive or active. Values are typical/maximum datasheet figures — verify your exact revision. GE RX3i modules are backplane-powered, so their self-consumption is shown as a 24 V equivalent (dissipation ÷ 24 V)." data-fr="Choisissez les cartes réelles (Allen-Bradley 5069, Siemens ET 200SP / S7-1200, GE / Emerson RX3i, ABB AC500 S500, Omron NX). La consommation propre du module est intégrée; réglez quantité, voies actives et côté terrain passif ou actif. Valeurs typiques/maximales des fiches techniques — vérifiez votre révision exacte. Les modules GE RX3i sont alimentés par le fond de panier : consommation propre en équivalent 24 V (dissipation ÷ 24 V)." data-zh="选实际用的卡（Allen-Bradley 5069、Siemens ET 200SP / S7-1200、GE / Emerson RX3i、ABB AC500 S500、Omron NX）。模块自身功耗已内置；你设数量、同时 ON 的通道数、现场侧是有源还是无源。数值为数据手册典型/最大值——请核对你的具体版本。GE RX3i 卡由背板供电，自身功耗按 24 V 等效（耗散功率 ÷ 24 V）计。" data-es="Elija las tarjetas reales (Allen-Bradley 5069, Siemens ET 200SP / S7-1200, GE / Emerson RX3i, ABB AC500 S500, Omron NX). El consumo propio está integrado; ajuste cantidad, canales activos y lado de campo pasivo o activo. Valores típicos/máximos de hoja de datos: verifique su revisión exacta. GE RX3i se alimenta por backplane: consumo propio como equivalente 24 V (disipación ÷ 24 V).">Pick the actual cards.</p>
+<p data-en="Pick your PLC family first, then the actual CPU / interface / I/O cards — 136 models: Allen-Bradley (CompactLogix 5069, ControlLogix 1756, POINT I/O, FLEX 5000, Micro800), Siemens (S7-1200, S7-1500 / ET 200MP, ET 200SP), GE / Emerson (RX3i, VersaMax, RSTi-EP), ABB (AC500, AC500-eCo, S500, safety), Omron (NX/NJ, CP2E, CJ), Mitsubishi (iQ-F FX5, iQ-R, Q) and Schneider (Modicon M241/M251/M262 + TM3, M580/X80). CPU/controller self-consumption is in the list too — if you add the CPU here, keep only HMI/comms/other in the controller box above. Backplane-powered modules are shown as 24 V equivalents (W ÷ 24 V) before rack-PSU losses; AC-powered variants are excluded and flagged. Values are typical/maximum datasheet figures (~ = estimate) — verify your exact revision." data-fr="Choisissez d'abord la famille d'automate, puis l'UC / l'interface / les cartes E/S réelles — 136 modèles : Allen-Bradley, Siemens, GE / Emerson, ABB, Omron, Mitsubishi et Schneider. La consommation propre de l'UC est incluse — si vous l'ajoutez ici, ne gardez que IHM/comms/autre dans la case automate ci-dessus. Modules sur fond de panier en équivalent 24 V (W ÷ 24 V) avant pertes de l'alimentation de rack; variantes CA exclues et signalées. Valeurs typiques/maximales (~ = estimation) — vérifiez votre révision exacte." data-zh="先选 PLC 家族，再选实际的 CPU / 接口 / I/O 卡——136 个型号：Allen-Bradley（CompactLogix 5069、ControlLogix 1756、POINT I/O、FLEX 5000、Micro800）、Siemens（S7-1200、S7-1500 / ET 200MP、ET 200SP）、GE / Emerson（RX3i、VersaMax、RSTi-EP）、ABB（AC500、AC500-eCo、S500、安全）、Omron（NX/NJ、CP2E、CJ）、Mitsubishi 三菱（iQ-F FX5、iQ-R、Q）、Schneider 施耐德（Modicon M241/M251/M262 + TM3、M580/X80）。CPU/控制器自身功耗也在清单里——在这里加了 CPU，上面控制器框只留 HMI/通讯/其他。背板供电模块按 24 V 等效（W ÷ 24 V）计，未含机架电源损耗；交流供电型号已排除并注明。数值为数据手册典型/最大值（~＝估算）——请核对具体版本。" data-es="Elija primero la familia de PLC y luego la CPU / interfaz / tarjetas E/S reales: 136 modelos de Allen-Bradley, Siemens, GE / Emerson, ABB, Omron, Mitsubishi y Schneider. El consumo propio de la CPU está incluido: si la añade aquí, deje solo HMI/comunicaciones/otros en la casilla de controlador. Módulos de backplane como equivalente 24 V (W ÷ 24 V) antes de pérdidas de la fuente de rack; variantes CA excluidas y señaladas. Valores típicos/máximos (~ = estimación): verifique su revisión exacta.">Pick the actual cards.</p>
 <p data-en="Passive vs active: DI passive = dry contact / 2-wire device, panel only supplies the input current; DI active = 3-wire PNP/NPN sensor, panel also supplies the sensor itself. AI passive = 2-wire loop-powered 4–20 mA transmitter fed from the panel (up to 20 mA/ch); AI active = 4-wire transmitter with its own supply, panel supplies ~0. Relay passive = dry contact switching an external/AC load (0 from 24 V); relay/transistor active = 24 V load (solenoid, lamp, interposing relay) fed from this supply. Do not count the same sensors/solenoids again in the field/simultaneous boxes above." data-fr="Passif vs actif : DI passif = contact sec / appareil 2 fils, le panneau ne fournit que le courant d'entrée; DI actif = capteur 3 fils PNP/NPN, le panneau alimente aussi le capteur. AI passif = transmetteur 4–20 mA 2 fils alimenté par le panneau (jusqu'à 20 mA/voie); AI actif = transmetteur 4 fils avec sa propre alimentation, ~0 du panneau. Relais passif = contact sec sur charge externe/CA (0 du 24 V); relais/transistor actif = charge 24 V alimentée par cette source. Ne recomptez pas les mêmes capteurs/électrovannes ci-dessus." data-zh="有源 vs 无源：DI 无源＝干接点/2 线器件，柜内只供输入电流；DI 有源＝3 线 PNP/NPN 传感器，柜内还要供传感器本身。AI 无源＝2 线回路供电 4–20 mA 变送器由柜内供电（每通道最高 20 mA）；AI 有源＝4 线变送器自带电源，柜内供约 0。继电器无源＝干接点切外部/交流负载（24 V 出 0）；继电器/晶体管有源＝24 V 负载（电磁阀、指示灯、中间继电器）由本电源供。同一批传感器/电磁阀不要再在上面现场/同时动作框里重复计。" data-es="Pasivo vs activo: DI pasivo = contacto seco / 2 hilos, solo corriente de entrada; DI activo = sensor 3 hilos PNP/NPN, el panel también alimenta el sensor. AI pasivo = transmisor 4–20 mA 2 hilos alimentado del panel (hasta 20 mA/canal); AI activo = 4 hilos con fuente propia, ~0 del panel. Relé pasivo = contacto seco a carga externa/CA (0 de 24 V); activo = carga 24 V de esta fuente. No cuente dos veces los mismos sensores/solenoides arriba.">Passive vs active.</p>
 <label class="chk"><input id="useDetail" type="checkbox" checked onchange="calc()"><span data-en="Use this card list instead of the generic “modules × per-module draw” above" data-fr="Utiliser cette liste au lieu du calcul générique « modules × consommation » ci-dessus" data-zh="用这张卡清单代替上面通用的「模块数 × 每模块电流」" data-es="Usar esta lista en lugar del cálculo genérico «módulos × consumo»">Use this card list instead of the generic module estimate</span></label>
+<div style="max-width:420px;margin:10px 0"><label for="ioFamily" data-en="PLC family filter" data-fr="Filtre famille d&#x27;automate" data-zh="PLC 家族筛选" data-es="Filtro de familia de PLC">PLC family filter</label><select id="ioFamily" onchange="renderRows()"></select></div>
 <div id="ioRows"></div>
 <div class="tools"><button type="button" onclick="addRow()" data-en="+ Add card" data-fr="+ Ajouter une carte" data-zh="+ 加一张卡" data-es="+ Añadir tarjeta">+ Add card</button></div>
 <p class="io-sub" id="ioSummary"></p>
@@ -31,7 +32,7 @@
 <div class="formula">I_load = I_cpu + Σ cards(qty × [self + ch_ON × (input + active field)]) + I_field + I_simultaneous   ·   I_design = I_load × (1 + margin) ÷ derating</div>
 <section class="sec"><h2 data-en="Worked example" data-fr="Exemple calculé" data-zh="算例" data-es="Ejemplo calculado">Worked example</h2><p data-en="Worked example: 1.2 A controller/HMI + 8 modules × 0.15 A + 1.5 A field + 2.0 A simultaneous = 5.9 A. With 25% margin the design current is 7.4 A, so a standard 10 A supply is suggested (59% loaded). Card-list default: 2×5069-IB16 active (2×[75+16×(6+20)]=0.98 A) + 5069-OB16 8 ch×100 mA (0.88 A) + 5069-IF8 loop-powered (0.34 A) = 2.19 A for I/O cards." data-fr="Exemple : 1,2 A automate/IHM + 8 modules × 0,15 A + 1,5 A terrain + 2,0 A simultané = 5,9 A. Avec 25 % de marge, le courant de conception est 7,4 A, donc une alimentation normalisée de 10 A est suggérée (59 % de charge)." data-zh="算例：控制器/HMI 1.2 A + 8 模块×0.15 A + 现场 1.5 A + 同时动作 2.0 A = 5.9 A。加 25% 备用量设计电流 7.4 A，建议标准 10 A 电源（负载率 59%）。卡清单默认：2×5069-IB16 有源（2×[75+16×(6+20)]=0.98 A）+ 5069-OB16 8通道×100 mA（0.88 A）+ 5069-IF8 回路供电（0.34 A），I/O 卡合计 2.19 A。" data-es="Ejemplo: 1,2 A controlador/HMI + 8 módulos × 0,15 A + 1,5 A campo + 2,0 A simultáneo = 5,9 A. Con 25 % de margen, la corriente de diseño es 7,4 A, por lo que se sugiere una fuente estándar de 10 A (59 % de carga).">Worked example: 1.2 A controller/HMI + 8 modules × 0.15 A + 1.5 A field + 2.0 A simultaneous = 5.9 A. With 25% margin the design current is 7.4 A, so a standard 10 A supply is suggested (59% loaded).</p></section>
 <section class="sec"><h2 data-en="Standards & references" data-fr="Normes et références" data-zh="标准与参考" data-es="Normas y referencias">Standards &amp; references</h2><p>CSA C22.1 (CEC) · CSA C22.2 No. 107.1 · NFPA 79 · IEC 60204-1 · UL 508A</p>
-<p data-en="Brand-neutral engineering check in the spirit of Allen-Bradley / Siemens / GE / ABB / Omron configurators — not affiliated with or copied from any manufacturer. Canadian CSA requirements govern in Canada; NEC/IEEE references are for comparison." data-fr="Vérification d'ingénierie neutre, dans l'esprit des configurateurs Allen-Bradley / Siemens / GE / ABB / Omron — sans affiliation ni copie d'un fabricant. Au Canada, les exigences CSA gouvernent; NEC/IEEE sont des références de comparaison." data-zh="品牌中立的工程核查，思路参考 Allen-Bradley / Siemens / GE / ABB / Omron 配置工具——与任何厂家无关、未抄录其内容。加拿大以 CSA 要求为准；NEC/IEEE 为对照参考。" data-es="Chequeo de ingeniería neutral, en el espíritu de los configuradores Allen-Bradley / Siemens / GE / ABB / Omron, sin afiliación ni copia de ningún fabricante. En Canadá gobiernan los requisitos CSA; NEC/IEEE son referencia comparativa.">Brand-neutral engineering check in the spirit of Allen-Bradley / Siemens / GE / ABB / Omron configurators — not affiliated with or copied from any manufacturer. Canadian CSA requirements govern in Canada; NEC/IEEE references are for comparison.</p></section>
+<p data-en="Brand-neutral engineering check in the spirit of Allen-Bradley / Siemens / GE / ABB / Omron / Mitsubishi / Schneider configurators — not affiliated with or copied from any manufacturer. Canadian CSA requirements govern in Canada; NEC/IEEE references are for comparison." data-fr="Vérification d'ingénierie neutre, dans l'esprit des configurateurs Allen-Bradley / Siemens / GE / ABB / Omron / Mitsubishi / Schneider — sans affiliation ni copie d'un fabricant. Au Canada, les exigences CSA gouvernent; NEC/IEEE sont des références de comparaison." data-zh="品牌中立的工程核查，思路参考 Allen-Bradley / Siemens / GE / ABB / Omron / Mitsubishi / Schneider 配置工具——与任何厂家无关、未抄录其内容。加拿大以 CSA 要求为准；NEC/IEEE 为对照参考。" data-es="Chequeo de ingeniería neutral, en el espíritu de los configuradores Allen-Bradley / Siemens / GE / ABB / Omron / Mitsubishi / Schneider, sin afiliación ni copia de ningún fabricante. En Canadá gobiernan los requisitos CSA; NEC/IEEE son referencia comparativa.">Brand-neutral engineering check in the spirit of Allen-Bradley / Siemens / GE / ABB / Omron / Mitsubishi / Schneider configurators — not affiliated with or copied from any manufacturer. Canadian CSA requirements govern in Canada; NEC/IEEE references are for comparison.</p></section>
 <section class="sec"><h2>FAQ</h2><p><strong>Why 25% margin?</strong><br>It covers future I/O, inrush and ageing, and keeps a continuous-duty supply near or below 80% load. Vendor configurators (Allen-Bradley / Siemens / ABB class tools) sum the same consumer list — this page does that sum brand-neutrally.</p><p><strong>Does branch protection matter?</strong><br>Yes. A large supply can collapse on one shorted sensor. Split 24 V branches with electronic circuit protectors or fuses sized to the smallest conductor, per IEC 60204-1 / NFPA 79 practice.</p><p><strong>Active or passive — why does it change the PSU size?</strong><br>A passive DI/AI/relay channel draws only its input/loop current (a few mA, or up to 20 mA for a loop-powered transmitter). An active 3-wire sensor, a 24 V solenoid on a transistor/relay output, or a loop-powered transmitter fed from the panel adds its full field current per channel — 16 active sensors at 20 mA is 0.32 A before the card itself. That is why the card list asks passive/active per card.</p></section>
 <p class="disclaimer" data-en="Preliminary sizing only. Use datasheet currents at worst case (all channels on), check inrush of capacitive loads, redundancy and UPS hold-up separately, and confirm derating from the chosen manufacturer&#x27;s curve." data-fr="Dimensionnement préliminaire seulement. Utilisez les courants des fiches techniques au pire cas, vérifiez l&#x27;appel des charges capacitives, la redondance et le maintien UPS séparément." data-zh="仅初步选型。须用数据手册最坏情况电流，另行核查容性负载涌流、冗余和 UPS 保持时间，并按所选厂家曲线确认降额。" data-es="Dimensionamiento preliminar. Use corrientes de hoja de datos en el peor caso y verifique por separado irrupción, redundancia y autonomía UPS.">Preliminary sizing only. Use datasheet currents at worst case (all channels on), check inrush of capacitive loads, redundancy and UPS hold-up separately, and confirm derating from the chosen manufacturer&#x27;s curve.</p>
 </div>
@@ -47,67 +48,169 @@ function copyResult(){const txt=document.getElementById('hero-label').textConten
 
 const CARDS=[
  // [brand, model, type, channels, self_mA@24V, input_mA_per_ch, note]
- ["Allen-Bradley","5069-IB16 · DI 16 sink","DI",16,75,6,"MOD 75 mA, 6 mA/ch"],
- ["Allen-Bradley","5069-IB32 · DI 32 sink","DI",32,75,6,"MOD 75 mA, 6 mA/ch"],
- ["Allen-Bradley","5069-OB16 · DO 16 source 0.5 A/ch","DO",16,75,0,"MOD 75 mA, max 8 A/module"],
- ["Allen-Bradley","5069-OB8 · DO 8 source 2 A/ch","DO",8,75,0,"MOD 75 mA, high-current"],
- ["Allen-Bradley","5069-OW16 · Relay 16","RLY",16,75,0,"MOD 75 mA, dry contact"],
- ["Allen-Bradley","5069-IF8 · AI 8 V/mA","AI",8,175,0,"MOD 75 + SA 100 mA"],
- ["Allen-Bradley","5069-OF8 · AO 8 V/mA","AO",8,175,0,"MOD 75 + SA ~100 mA"],
- ["Allen-Bradley","5069-IY4 · AI 4 RTD/TC/mA","AI",4,175,0,"MOD 75 + SA ~100 mA"],
- ["Siemens","ET 200SP DI 16×24 V ST (6ES7131-6BH01)","DI",16,90,2.5,"max 90 mA, 2.5 mA/ch"],
- ["Siemens","ET 200SP DQ 16×24 V/0.5 A ST (6ES7132-6BH01)","DO",16,30,0,"max 30 mA w/o load, max 8 A/module"],
- ["Siemens","ET 200SP DQ 8×24 V/2 A HF","DO",8,30,0,"~30 mA w/o load"],
- ["Siemens","ET 200SP AI 4×I ST (6ES7134-6GD01)","AI",4,40,0,"~40 mA w/o sensor supply"],
- ["Siemens","ET 200SP AQ 4×U/I ST (6ES7135-6HD00)","AO",4,40,0,"~40 mA w/o load"],
- ["Siemens","ET 200SP RQ 4×120–230 V relay","RLY",4,35,0,"~35 mA, dry contact"],
- ["Siemens","S7-1200 SM 1221 DI 16 (6ES7221-1BH32)","DI",16,105,4,"~105 mA, 4 mA/ch"],
- ["Siemens","S7-1200 SM 1222 DQ 16 relay (6ES7222-1HH32)","RLY",16,150,0,"~150 mA incl. coils"],
- ["Siemens","S7-1200 SM 1231 AI 4 (6ES7231-4HD32)","AI",4,45,0,"~45 mA"],
- ["Siemens","S7-1200 SM 1232 AQ 4 (6ES7232-4HD32)","AO",4,45,0,"~45 mA"],
- ["GE / Emerson","RX3i IC694MDL645 · DI 16 pos. logic","DI",16,35,7,"backplane equiv., 7 mA/ch"],
- ["GE / Emerson","RX3i IC694MDL655 · DI 32 pos. logic","DI",32,55,7,"backplane equiv., 7 mA/ch"],
- ["GE / Emerson","RX3i IC694MDL742 · DO 16 pos. logic 1 A/pt","DO",16,27,0,"130 mA @5 V backplane equiv., max 4 A/group @50°C"],
- ["GE / Emerson","RX3i IC694MDL930 · Relay 8","RLY",8,60,0,"backplane equiv. incl. coils"],
- ["GE / Emerson","RX3i IC695ALG608 · AI 8","AI",8,200,0,"4.83 W dissipation ÷24 V equiv."],
- ["GE / Emerson","RX3i IC695ALG704 · AO 4","AO",4,200,0,"160 mA @24 V isolated + backplane, 4.8 W"],
- ["ABB","AC500 S500 DI524 · DI 32","DI",32,10,5,"UP 0.15 A typ. total, 5 mA/ch"],
- ["ABB","AC500 S500 DO524 · DO 32 transistor 0.5 A/ch","DO",32,70,0,"~70 mA w/o load"],
- ["ABB","AC500 S500 DC532 · DI 16 / DO 16","DO",16,70,5,"~70 mA + 5 mA/DI ch (count DI in ch ON approx.)"],
- ["ABB","AC500 S500 DX522 · DI 8 / Relay 8","RLY",8,90,5,"~90 mA incl. coils"],
- ["ABB","AC500 S500 AI523 · AI 16","AI",16,200,0,"~200 mA"],
- ["ABB","AC500 S500 AO523 · AO 16","AO",16,200,0,"~200 mA w/o load"],
- ["ABB","AC500 S500 AX522 · AI 8 / AO 8","AI",8,200,0,"~200 mA"],
- ["Omron","NX-ID5442 · DI 16 PNP","DI",16,30,3.5,"30 mA self, 3.5 mA/ch"],
- ["Omron","NX-ID6142 · DI 32 PNP","DI",32,40,3.5,"~40 mA self, 3.5 mA/ch"],
- ["Omron","NX-OD5256 · DO 16 PNP 0.5 A/ch","DO",16,30,0,"30 mA self"],
- ["Omron","NX-OD6256 · DO 32 PNP 0.5 A/ch","DO",32,40,0,"~40 mA self"],
- ["Omron","NX-OC4633 · Relay 8","RLY",8,60,0,"~60 mA incl. coils"],
- ["Omron","NX-AD4203 · AI 8 (4–20 mA)","AI",8,50,0,"~50 mA self"],
- ["Omron","NX-AD3203 · AI 4 (4–20 mA)","AI",4,40,0,"~40 mA self"],
- ["Omron","NX-DA3603 · AO 4","AO",4,40,0,"~40 mA self"],
+ ["Allen-Bradley · CompactLogix 5069","5069-IB16 · DI 16 sink","DI",16,75,6,"MOD 75 mA, 6 mA/ch"],
+ ["Allen-Bradley · CompactLogix 5069","5069-IB32 · DI 32 sink","DI",32,75,6,"MOD 75 mA, 6 mA/ch"],
+ ["Allen-Bradley · CompactLogix 5069","5069-OB16 · DO 16 source 0.5 A/ch","DO",16,75,0,"MOD 75 mA, max 8 A/module"],
+ ["Allen-Bradley · CompactLogix 5069","5069-OB8 · DO 8 source 2 A/ch","DO",8,75,0,"MOD 75 mA, high-current"],
+ ["Allen-Bradley · CompactLogix 5069","5069-OW16 · Relay 16","RLY",16,75,0,"MOD 75 mA, dry contact"],
+ ["Allen-Bradley · CompactLogix 5069","5069-IF8 · AI 8 V/mA","AI",8,175,0,"MOD 75 + SA 100 mA"],
+ ["Allen-Bradley · CompactLogix 5069","5069-OF8 · AO 8 V/mA","AO",8,175,0,"MOD 75 + SA ~100 mA"],
+ ["Allen-Bradley · CompactLogix 5069","5069-IY4 · AI 4 RTD/TC/mA","AI",4,175,0,"MOD 75 + SA ~100 mA"],
+ ["Siemens · ET 200SP","ET 200SP DI 16×24 V ST (6ES7131-6BH01)","DI",16,90,2.5,"max 90 mA, 2.5 mA/ch"],
+ ["Siemens · ET 200SP","ET 200SP DQ 16×24 V/0.5 A ST (6ES7132-6BH01)","DO",16,30,0,"max 30 mA w/o load, max 8 A/module"],
+ ["Siemens · ET 200SP","ET 200SP DQ 8×24 V/2 A HF","DO",8,30,0,"~30 mA w/o load"],
+ ["Siemens · ET 200SP","ET 200SP AI 4×I ST (6ES7134-6GD01)","AI",4,40,0,"~40 mA w/o sensor supply"],
+ ["Siemens · ET 200SP","ET 200SP AQ 4×U/I ST (6ES7135-6HD00)","AO",4,40,0,"~40 mA w/o load"],
+ ["Siemens · ET 200SP","ET 200SP RQ 4×120–230 V relay","RLY",4,35,0,"~35 mA, dry contact"],
+ ["Siemens · S7-1200","S7-1200 SM 1221 DI 16 (6ES7221-1BH32)","DI",16,105,4,"~105 mA, 4 mA/ch"],
+ ["Siemens · S7-1200","S7-1200 SM 1222 DQ 16 relay (6ES7222-1HH32)","RLY",16,150,0,"~150 mA incl. coils"],
+ ["Siemens · S7-1200","S7-1200 SM 1231 AI 4 (6ES7231-4HD32)","AI",4,45,0,"~45 mA"],
+ ["Siemens · S7-1200","S7-1200 SM 1232 AQ 4 (6ES7232-4HD32)","AO",4,45,0,"~45 mA"],
+ ["GE / Emerson · RX3i","RX3i IC694MDL645 · DI 16 pos. logic","DI",16,35,7,"backplane equiv., 7 mA/ch"],
+ ["GE / Emerson · RX3i","RX3i IC694MDL655 · DI 32 pos. logic","DI",32,55,7,"backplane equiv., 7 mA/ch"],
+ ["GE / Emerson · RX3i","RX3i IC694MDL742 · DO 16 pos. logic 1 A/pt","DO",16,27,0,"130 mA @5 V backplane equiv., max 4 A/group @50°C"],
+ ["GE / Emerson · RX3i","RX3i IC694MDL930 · Relay 8","RLY",8,60,0,"backplane equiv. incl. coils"],
+ ["GE / Emerson · RX3i","RX3i IC695ALG608 · AI 8","AI",8,200,0,"4.83 W dissipation ÷24 V equiv."],
+ ["GE / Emerson · RX3i","RX3i IC695ALG704 · AO 4","AO",4,200,0,"160 mA @24 V isolated + backplane, 4.8 W"],
+ ["ABB · AC500 S500","AC500 S500 DI524 · DI 32","DI",32,152,5,"UP 150 + bus 2 mA, sensor 5 mA/ch"],
+ ["ABB · AC500 S500","AC500 S500 DO524 · DO 32 transistor 0.5 A/ch","DO",32,102,0,"UP 100 + bus 2 mA w/o load"],
+ ["ABB · AC500 S500","AC500 S500 DC532 · DI 16 / DO 16","DO",16,102,5,"UP 100 + bus 2 mA + 5 mA/DI ch approx."],
+ ["ABB · AC500 S500","AC500 S500 DX522 · DI 8 / Relay 8","RLY",8,52,5,"UP 50 + bus 2 mA incl. coils"],
+ ["ABB · AC500 S500","AC500 S500 AI523 · AI 16","AI",16,200,0,"~200 mA"],
+ ["ABB · AC500 S500","AC500 S500 AO523 · AO 16","AO",16,152,0,"UP 150 + bus 2 mA w/o load"],
+ ["ABB · AC500 S500","AC500 S500 AX522 · AI 8 / AO 8","AI",8,200,0,"~200 mA"],
+ ["Omron · NX","NX-ID5442 · DI 16 PNP","DI",16,30,3.5,"30 mA self, 3.5 mA/ch"],
+ ["Omron · NX","NX-ID6142 · DI 32 PNP","DI",32,40,3.5,"~40 mA self, 3.5 mA/ch"],
+ ["Omron · NX","NX-OD5256 · DO 16 PNP 0.5 A/ch","DO",16,30,0,"30 mA self"],
+ ["Omron · NX","NX-OD6256 · DO 32 PNP 0.5 A/ch","DO",32,40,0,"~40 mA self"],
+ ["Omron · NX","NX-OC4633 · Relay 8","RLY",8,60,0,"~60 mA incl. coils"],
+ ["Omron · NX","NX-AD4203 · AI 8 (4–20 mA)","AI",8,50,0,"~50 mA self"],
+ ["Omron · NX","NX-AD3203 · AI 4 (4–20 mA)","AI",4,40,0,"~40 mA self"],
+ ["Omron · NX","NX-DA3603 · AO 4","AO",4,40,0,"~40 mA self"],
+ // --- expansion 2026-12-18: CPUs/controllers + more families (appended, old indices preserved) ---
+ ["Allen-Bradley · CompactLogix 5069","5069-L306ER · CompactLogix 5380 CPU","CPU",0,450,0,"MOD 450 mA max + SA 10 mA, inrush 850 mA"],
+ ["Allen-Bradley · CompactLogix 5069","5069-L320ER · CompactLogix 5380 CPU","CPU",0,450,0,"MOD 450 mA max + SA 10 mA"],
+ ["Allen-Bradley · ControlLogix 1756","1756-L81E…L85E · ControlLogix 5580 CPU","CPU",0,260,0,"backplane 6.2 W ÷24 equiv., chassis PS separate"],
+ ["Allen-Bradley · ControlLogix 1756","1756-IB16 · DI 16 sink","DI",16,25,7,"backplane equiv., ~7 mA/ch typ."],
+ ["Allen-Bradley · ControlLogix 1756","1756-OB16E · DO 16 source 1 A/pt","DO",16,55,0,"backplane equiv. excl. loads, max 8 A/module"],
+ ["Allen-Bradley · ControlLogix 1756","1756-OW16I · Relay 16 isolated","RLY",16,185,0,"all coils ON max equiv., dry contact"],
+ ["Allen-Bradley · ControlLogix 1756","1756-IF16 · AI 16 SE / 8 diff","AI",16,100,0,"backplane equiv."],
+ ["Allen-Bradley · ControlLogix 1756","1756-OF8 · AO 8 V/mA","AO",8,300,0,"~max equiv. Ser.A/B, output drive incl.",0],
+ ["Allen-Bradley · POINT I/O 1734","1734-AENT · EtherNet/IP adapter","CPU",0,200,0,"~200 typ / 400 max self, POINTBus to modules extra"],
+ ["Allen-Bradley · POINT I/O 1734","1734-IB8 · DI 8 sink","DI",8,16,5,"POINTBus equiv., max 5 mA/ch"],
+ ["Allen-Bradley · POINT I/O 1734","1734-OB8 · DO 8 source 1 A/ch","DO",8,50,0,"equiv. excl. loads, max 3 A/module"],
+ ["Allen-Bradley · POINT I/O 1734","1734-IE8C · AI 8 mA","AI",8,25,0,"equiv., loop current extra"],
+ ["Allen-Bradley · POINT I/O 1734","1734-OE4C · AO 4 mA","AO",4,155,0,"equiv. excl. output loops"],
+ ["Allen-Bradley · FLEX 5000 5094","5094-AENTR · EtherNet/IP adapter","CPU",0,215,0,"self only; MOD max 1250 incl. backplane to modules"],
+ ["Allen-Bradley · FLEX 5000 5094","5094-IB16 · DI 16 sink","DI",16,55,6,"backplane equiv., 6 mA/ch nom."],
+ ["Allen-Bradley · FLEX 5000 5094","5094-OB16 · DO 16 source","DO",16,65,0,"backplane equiv. excl. loads"],
+ ["Allen-Bradley · FLEX 5000 5094","5094-IF8 · AI 8 V/mA","AI",8,100,0,"~typ equiv., loop current extra"],
+ ["Allen-Bradley · Micro800","Micro850 2080-LC50-24Qxx · CPU 14 DI/10 DO","CPU",14,335,7.6,"8 W max w/o expansion, onboard DI 7.6 mA/ch"],
+ ["Allen-Bradley · Micro800","Micro870 2080-LC70-24Qxx · CPU 14 DI/10 DO","CPU",14,335,7.6,"8 W max w/o expansion, onboard DI 7.6 mA/ch"],
+ ["Siemens · S7-1200","CPU 1212C DC/DC/DC · 8 DI/6 DO/2 AI","CPU",8,400,3,"rated CPU only, max 1200 with expansion"],
+ ["Siemens · S7-1200","CPU 1214C DC/DC/DC · 14 DI/10 DO/2 AI","CPU",14,500,3,"rated CPU only, max 1500 with expansion; AC variant not 24 V load"],
+ ["Siemens · S7-1200","CPU 1215C DC/DC/DC · 14 DI/10 DO/2 AI/2 AO","CPU",14,500,3,"rated CPU only, max 1500 with expansion"],
+ ["Siemens · S7-1500 / ET 200MP","CPU 1511-1 PN · S7-1500 CPU","CPU",0,145,0,"self only; rated 560 incl. backplane infeed"],
+ ["Siemens · S7-1500 / ET 200MP","CPU 1516-3 PN/DP · S7-1500 CPU","CPU",0,170,0,"self only; rated 690 incl. backplane infeed"],
+ ["Siemens · S7-1500 / ET 200MP","DI 32×24 VDC HF (6ES7521-1BL00)","DI",32,85,2.5,"max equiv., 2.5 mA/ch typ."],
+ ["Siemens · S7-1500 / ET 200MP","DQ 32×24 VDC/0.5 A HF (6ES7522-1BL01)","DO",32,105,0,"max equiv. excl. loads"],
+ ["Siemens · S7-1500 / ET 200MP","AI 8×U/I/RTD/TC ST (6ES7531-7KF00)","AI",8,150,0,"~typ; max 270 incl. transmitter supply"],
+ ["Siemens · S7-1500 / ET 200MP","AQ 4×U/I ST (6ES7532-5HD00)","AO",4,215,0,"max equiv., output drive incl.",0],
+ ["Siemens · ET 200SP","CPU 1510SP-1 PN · ET 200SP CPU","CPU",0,145,0,"self only; rated 480 incl. backplane infeed"],
+ ["Siemens · ET 200SP","CPU 1512SP-1 PN · ET 200SP CPU","CPU",0,145,0,"self only; rated 480 incl. backplane infeed"],
+ ["Siemens · ET 200SP","IM 155-6 PN ST · interface module","CPU",0,75,0,"self only; rated 350 incl. backplane supply"],
+ ["Siemens · S7-1500 / ET 200MP","IM 155-5 PN ST/HF · ET 200MP interface","CPU",0,190,0,"self only; backplane infeed 14 W to modules"],
+ ["GE / Emerson · RX3i","IC695CPE305 · RX3i CPU","CPU",0,490,0,"backplane rails 11.7 W ÷24 equiv."],
+ ["GE / Emerson · RX3i","IC695CPE330 · RX3i CPU","CPU",0,625,0,"24 V relay rail 0.625 A, 0.750 with Energy Pack"],
+ ["GE / Emerson · RX3i","IC695CPE400 · RX3i edge CPU 24 VDC","CPU",0,700,0,"direct 18–30 VDC, 20 W max = 833 mA max"],
+ ["GE / Emerson · VersaMax","IC200UDD110 · VersaMax Micro 16 DI/12 DO","CPU",16,200,7.5,"direct 24 V typ., sensor supply 200 mA max shared"],
+ ["GE / Emerson · VersaMax","IC200NDD101 · VersaMax Nano 6 DI/4 DO","CPU",6,125,7.5,"direct 24 V, 3 W max equiv."],
+ ["GE / Emerson · RSTi-EP","EPX adapter (PN/MB/EIP/EC/PB) · interface","CPU",0,115,0,"~115 ISYS, feed-in pass-through excl."],
+ ["GE / Emerson · RSTi-EP","EPSCPE100/115 · RSTi-EP CPU","CPU",0,250,0,"250 mA @24 V excl. slices"],
+ ["GE / Emerson · RSTi-EP","EP-1214 · DI 4","DI",4,26,0,"input current incl. in self, sensor extra",20],
+ ["GE / Emerson · RSTi-EP","EP-1218/1318 · DI 8","DI",8,38,0,"input current incl. in self, sensor extra",20],
+ ["GE / Emerson · RSTi-EP","EP-125F · DI 16","DI",16,60,0,"input current incl. in self, 1-wire",0],
+ ["GE / Emerson · RSTi-EP","EP-2214 · DO 4×0.5 A","DO",4,28,0,"excl. actuator loads"],
+ ["GE / Emerson · RSTi-EP","EP-2218 · DO 8×0.5 A","DO",8,43,0,"excl. actuator loads"],
+ ["GE / Emerson · RSTi-EP","EP-225F · DO 16×0.5 A","DO",16,33,0,"excl. actuator loads"],
+ ["GE / Emerson · RSTi-EP","EP-3124/3164/3264 · AI 4","AI",4,33,0,"loop/sensor supply extra"],
+ ["GE / Emerson · RSTi-EP","EP-3368/3468 · AI 8 current","AI",8,28,0,"loop current extra"],
+ ["GE / Emerson · RSTi-EP","EP-4164/4264 · AO 4","AO",4,93,0,"output drive incl. in self",0],
+ ["ABB · AC500","PM5650-2ETH · AC500 CPU","CPU",0,120,0,"typ. alone; system-through-CPU cap 600 excl."],
+ ["ABB · AC500","PM5670-2ETH · AC500 CPU","CPU",0,140,0,"typ. alone; system-through-CPU cap 800 excl."],
+ ["ABB · AC500-eCo","PM5012 · CPU 6 DI/4 DO","CPU",6,200,4.6,"max, onboard DI 4.6 mA/ch typ."],
+ ["ABB · AC500-eCo","PM5032 · CPU 12 DI/8 DO","CPU",12,340,4.6,"max, onboard DI 4.6 mA/ch typ."],
+ ["ABB · AC500-eCo","PM5072 · CPU 12 DI/8 DO","CPU",12,420,4.6,"max, onboard DI 4.6 mA/ch typ."],
+ ["ABB · AC500 S500","AC500 S500 AI531 · AI 8 U/I/RTD/TC","AI",8,132,0,"UP 130 + bus 2 mA, loop extra"],
+ ["ABB · AC500-S safety","DI581-S · Safety DI 16","DI",16,180,7,"UP 0.18 A, 7 mA/ch typ."],
+ ["ABB · AC500-S safety","DX581-S · Safety DI 8 / DO 8","DO",8,180,7,"UP 0.18 A + DO loads, DI 7 mA/ch approx."],
+ ["Omron · NX/NJ","NX102 · CPU","CPU",0,242,0,"5.80 W max @24 VDC"],
+ ["Omron · NX/NJ","NJ501 · CPU","CPU",0,396,0,"backplane 9.5 W ÷24 equiv., rack PS AC or DC"],
+ ["Omron · NX/NJ","NX-EIC202 · EtherNet/IP coupler","CPU",0,77,0,"unit + I/O supply"],
+ ["Omron · NX/NJ","NX-ECC202 · EtherCAT coupler","CPU",0,70,0,"unit + I/O supply"],
+ ["Omron · CP2E","CP2E-N30DT-D · CPU 18 DI/12 DO (DC type)","CPU",18,200,4.3,"~est. DC variant only; -A type is AC, excluded"],
+ ["Omron · CJ","CJ2M-CPU3x · CPU + EtherNet/IP","CPU",0,146,0,"backplane equiv., rack PS AC or DC"],
+ ["Omron · CJ","CJ1W-ID211 · DI 16","DI",16,17,7,"backplane equiv., 7 mA/ch"],
+ ["Omron · CJ","CJ1W-ID231 · DI 32","DI",32,19,4.1,"backplane equiv., 4.1 mA/ch"],
+ ["Omron · CJ","CJ1W-OD211 · DO 16 transistor","DO",16,21,0,"backplane equiv. excl. loads"],
+ ["Omron · CJ","CJ1W-OC211 · Relay 16","RLY",16,119,0,"incl. coils all ON, dry contact"],
+ ["Omron · CJ","CJ1W-AD081-V1 · AI 8","AI",8,88,0,"backplane equiv., loop extra"],
+ ["Omron · CJ","CJ1W-DA041 · AO 4","AO",4,225,0,"incl. ext. 24 V max, drive incl.",0],
+ ["Mitsubishi · iQ-F FX5","FX5UC-32MT/DS · CPU 16 DI/16 DO (DC type)","CPU",16,208,5,"CPU-alone 5 W; /ES type is AC, excluded"],
+ ["Mitsubishi · iQ-F FX5","FX5U-32M/DS · CPU 16 DI/16 DO (DC type)","CPU",16,425,5,"~est. CPU alone; 30 W is max configured system"],
+ ["Mitsubishi · iQ-F FX5","FX5-16EX/ES · DI 16","DI",16,42,4,"equiv., 4 mA/ch"],
+ ["Mitsubishi · iQ-F FX5","FX5-16EYR/EYT · DO 16 relay/transistor","RLY",16,146,0,"incl. drive/coils all ON, load excl."],
+ ["Mitsubishi · iQ-F FX5","FX5-4AD · AI 4","AI",4,61,0,"equiv., transmitter power extra"],
+ ["Mitsubishi · iQ-F FX5","FX5-4DA · AO 4","AO",4,171,0,"incl. ext. 24 V, drive incl.",0],
+ ["Mitsubishi · iQ-R","R04CPU/R08CPU · iQ-R CPU","CPU",0,140,0,"backplane equiv.; rack PS R63P=DC in, R61P=AC in"],
+ ["Mitsubishi · iQ-R","RX42C4 · DI 64","DI",64,38,4,"backplane equiv., 4 mA/ch typ."],
+ ["Mitsubishi · iQ-R","RY41NT2P · DO 32 transistor","DO",32,47,0,"~equiv. excl. loads"],
+ ["Mitsubishi · iQ-R","R60AD4 · AI 4","AI",4,46,0,"backplane equiv., loop extra"],
+ ["Mitsubishi · iQ-R","R60DA4 · AO 4","AO",4,153,0,"~incl. ext. 24 V, drive incl.",0],
+ ["Mitsubishi · Q","Q03UDECPU · Q CPU + Ethernet","CPU",0,96,0,"backplane equiv., rack PS AC or DC"],
+ ["Mitsubishi · Q","QX40 · DI 16","DI",16,10,4,"backplane equiv., ~4 mA/ch"],
+ ["Mitsubishi · Q","QY40P · DO 16 transistor","DO",16,24,0,"equiv. excl. loads"],
+ ["Mitsubishi · Q","Q64AD · AI 4","AI",4,131,0,"backplane equiv., loop extra"],
+ ["Mitsubishi · Q","Q64DAN · AO 4","AO",4,311,0,"incl. ext. 24 V, drive incl.",0],
+ ["Schneider · Modicon M2xx/TM3","TM241CE24T · M241 CPU 14 DI/10 DO","CPU",14,500,5,"~est. alone; max-expansion figure excl."],
+ ["Schneider · Modicon M2xx/TM3","TM251MESE · M251 CPU (no built-in I/O)","CPU",0,450,0,"~est. alone"],
+ ["Schneider · Modicon M2xx/TM3","TM262L10MESE8T · M262 CPU 4 DI/4 DO fast","CPU",4,625,7.5,"~est. alone, fast DI 7.5 mA/ch"],
+ ["Schneider · Modicon M2xx/TM3","TM3DI16 · DI 16","DI",16,8,7,"bus equiv., 7 mA/ch"],
+ ["Schneider · Modicon M2xx/TM3","TM3DQ16T · DO 16 transistor","DO",16,23,0,"bus equiv. excl. loads"],
+ ["Schneider · Modicon M2xx/TM3","TM3DQ16R · Relay 16","RLY",16,83,0,"incl. coils, dry contact"],
+ ["Schneider · Modicon M2xx/TM3","TM3AI4 · AI 4","AI",4,38,0,"bus + ext. 24 V, loop extra"],
+ ["Schneider · Modicon M2xx/TM3","TM3AQ4 · AO 4","AO",4,90,0,"~mid load; 58 no-load / 135 full",0],
+ ["Schneider · Modicon M580/X80","BMEP582040 · M580 CPU","CPU",0,270,0,"rack 24 V consumption, rack PS AC or DC"],
+ ["Schneider · Modicon M580/X80","BMXDDI1602 · DI 16","DI",16,12,3.5,"rack equiv., 3.5 mA/ch"],
+ ["Schneider · Modicon M580/X80","BMXDDO1602 · DO 16 transistor","DO",16,14,0,"rack equiv. excl. loads"],
+ ["Schneider · Modicon M580/X80","BMXAMI0410 · AI 4 isolated","AI",4,62,0,"rack equiv., loop extra"],
+ ["Schneider · Modicon M580/X80","BMXAMO0210 · AO 2 isolated","AO",2,119,0,"rack equiv., drive incl.",0],
 ];
 const IO_T={
- en:{model:"Card (brand · model)",qty:"Qty",chon:"Ch. ON",mode:"Field side",extra:"Field/load mA per ch.",del:"Remove",self:"self",total:"I/O cards total",cards:"cards",passiveDI:"Passive — dry contact / 2-wire",activeDI:"Active — 3-wire sensor (panel feeds sensor)",passiveAI:"Passive — 2-wire loop-powered (panel feeds loop)",activeAI:"Active — 4-wire, own supply",activeDO:"Active — 24 V load from this PSU",passiveRLY:"Passive — dry contact, external/AC load",activeRLY:"Active — 24 V load from this PSU",ao:"Output loop/load from this PSU"},
- fr:{model:"Carte (marque · modèle)",qty:"Qté",chon:"Voies ON",mode:"Côté terrain",extra:"Terrain/charge mA par voie",del:"Retirer",self:"propre",total:"Total cartes E/S",cards:"cartes",passiveDI:"Passif — contact sec / 2 fils",activeDI:"Actif — capteur 3 fils (panneau alimente)",passiveAI:"Passif — boucle 2 fils alimentée panneau",activeAI:"Actif — 4 fils, alimentation propre",activeDO:"Actif — charge 24 V de cette source",passiveRLY:"Passif — contact sec, charge externe/CA",activeRLY:"Actif — charge 24 V de cette source",ao:"Boucle/charge de sortie de cette source"},
- zh:{model:"卡（厂家 · 型号）",qty:"数量",chon:"ON 通道",mode:"现场侧",extra:"每通道现场/负载 mA",del:"删除",self:"自身",total:"I/O 卡合计",cards:"张卡",passiveDI:"无源——干接点/2 线",activeDI:"有源——3 线传感器（柜内供电）",passiveAI:"无源——2 线回路供电（柜内供回路）",activeAI:"有源——4 线自带电源",activeDO:"有源——24 V 负载由本电源供",passiveRLY:"无源——干接点切外部/交流负载",activeRLY:"有源——24 V 负载由本电源供",ao:"输出回路/负载由本电源供"},
- es:{model:"Tarjeta (marca · modelo)",qty:"Cant.",chon:"Canales ON",mode:"Lado de campo",extra:"Campo/carga mA por canal",del:"Quitar",self:"propio",total:"Total tarjetas E/S",cards:"tarjetas",passiveDI:"Pasivo — contacto seco / 2 hilos",activeDI:"Activo — sensor 3 hilos (panel alimenta)",passiveAI:"Pasivo — lazo 2 hilos alimentado del panel",activeAI:"Activo — 4 hilos, fuente propia",activeDO:"Activo — carga 24 V de esta fuente",passiveRLY:"Pasivo — contacto seco, carga externa/CA",activeRLY:"Activo — carga 24 V de esta fuente",ao:"Lazo/carga de salida de esta fuente"}};
+ en:{model:"Card (brand · model)",qty:"Qty",chon:"Ch. ON",mode:"Field side",extra:"Field/load mA per ch.",del:"Remove",self:"self",total:"I/O cards total",cards:"cards",passiveDI:"Passive — dry contact / 2-wire",activeDI:"Active — 3-wire sensor (panel feeds sensor)",passiveAI:"Passive — 2-wire loop-powered (panel feeds loop)",activeAI:"Active — 4-wire, own supply",activeDO:"Active — 24 V load from this PSU",passiveRLY:"Passive — dry contact, external/AC load",activeRLY:"Active — 24 V load from this PSU",ao:"Output loop/load from this PSU",familyAll:"All PLC families",cpuPassive:"CPU — onboard DI passive (dry/2-wire)",cpuActive:"CPU — onboard DI active (3-wire sensors)"},
+ fr:{model:"Carte (marque · modèle)",qty:"Qté",chon:"Voies ON",mode:"Côté terrain",extra:"Terrain/charge mA par voie",del:"Retirer",self:"propre",total:"Total cartes E/S",cards:"cartes",passiveDI:"Passif — contact sec / 2 fils",activeDI:"Actif — capteur 3 fils (panneau alimente)",passiveAI:"Passif — boucle 2 fils alimentée panneau",activeAI:"Actif — 4 fils, alimentation propre",activeDO:"Actif — charge 24 V de cette source",passiveRLY:"Passif — contact sec, charge externe/CA",activeRLY:"Actif — charge 24 V de cette source",ao:"Boucle/charge de sortie de cette source",familyAll:"Toutes les familles",cpuPassive:"UC — DI intégrées passives (contact sec/2 fils)",cpuActive:"UC — DI intégrées actives (capteurs 3 fils)"},
+ zh:{model:"卡（厂家 · 型号）",qty:"数量",chon:"ON 通道",mode:"现场侧",extra:"每通道现场/负载 mA",del:"删除",self:"自身",total:"I/O 卡合计",cards:"张卡",passiveDI:"无源——干接点/2 线",activeDI:"有源——3 线传感器（柜内供电）",passiveAI:"无源——2 线回路供电（柜内供回路）",activeAI:"有源——4 线自带电源",activeDO:"有源——24 V 负载由本电源供",passiveRLY:"无源——干接点切外部/交流负载",activeRLY:"有源——24 V 负载由本电源供",ao:"输出回路/负载由本电源供",familyAll:"全部 PLC 家族",cpuPassive:"CPU——本体 DI 无源（干接点/2 线）",cpuActive:"CPU——本体 DI 有源（3 线传感器）"},
+ es:{model:"Tarjeta (marca · modelo)",qty:"Cant.",chon:"Canales ON",mode:"Lado de campo",extra:"Campo/carga mA por canal",del:"Quitar",self:"propio",total:"Total tarjetas E/S",cards:"tarjetas",passiveDI:"Pasivo — contacto seco / 2 hilos",activeDI:"Activo — sensor 3 hilos (panel alimenta)",passiveAI:"Pasivo — lazo 2 hilos alimentado del panel",activeAI:"Activo — 4 hilos, fuente propia",activeDO:"Activo — carga 24 V de esta fuente",passiveRLY:"Pasivo — contacto seco, carga externa/CA",activeRLY:"Activo — carga 24 V de esta fuente",ao:"Lazo/carga de salida de esta fuente",familyAll:"Todas las familias",cpuPassive:"CPU — DI integradas pasivas (contacto seco/2 hilos)",cpuActive:"CPU — DI integradas activas (sensores 3 hilos)"}};
 const iot=k=>(IO_T[LANG]&&IO_T[LANG][k])||IO_T.en[k]||k;
 let ioState=null;
-function defaultExtra(type,mode){if(type==="DI")return mode==="active"?20:0;if(type==="DO")return 100;if(type==="RLY")return mode==="active"?100:0;if(type==="AI")return mode==="passive"?20:0;return 20;}
-function modesFor(type){if(type==="DI")return[["passive",iot("passiveDI")],["active",iot("activeDI")]];if(type==="AI")return[["passive",iot("passiveAI")],["active",iot("activeAI")]];if(type==="RLY")return[["passive",iot("passiveRLY")],["active",iot("activeRLY")]];if(type==="DO")return[["active",iot("activeDO")]];return[["active",iot("ao")]];}
+function defaultExtra(type,mode,card){if(card&&card[7]!==undefined)return card[7];if(type==="DI"||type==="CPU")return mode==="active"?20:0;if(type==="DO")return 100;if(type==="RLY")return mode==="active"?100:0;if(type==="AI")return mode==="passive"?20:0;return 20;}
+function modesFor(type){if(type==="CPU")return[["passive",iot("cpuPassive")],["active",iot("cpuActive")]];if(type==="DI")return[["passive",iot("passiveDI")],["active",iot("activeDI")]];if(type==="AI")return[["passive",iot("passiveAI")],["active",iot("activeAI")]];if(type==="RLY")return[["passive",iot("passiveRLY")],["active",iot("activeRLY")]];if(type==="DO")return[["active",iot("activeDO")]];return[["active",iot("ao")]];}
 function rowCurrent(r){const c=CARDS[r.card];if(!c)return 0;const ch=Math.min(Math.max(r.chon||0,0),c[3]);let per=0;
- if(c[2]==="DI")per=c[5]+(r.mode==="active"?(r.extra||0):0);
+ if(c[2]==="DI"||c[2]==="CPU")per=c[5]+(r.mode==="active"?(r.extra||0):0);
  else if(c[2]==="AI")per=(r.mode==="passive"?(r.extra||0):0);
  else if(c[2]==="RLY")per=(r.mode==="active"?(r.extra||0):0);
  else per=(r.extra||0);
  return (r.qty||0)*(c[4]+ch*per)/1000;}
 function readRows(){const out=[];document.querySelectorAll("#ioRows .io-row").forEach(el=>{out.push({card:+el.querySelector(".io-card").value,qty:parseFloat(el.querySelector(".io-qty").value)||0,chon:parseFloat(el.querySelector(".io-chon").value)||0,mode:el.querySelector(".io-mode").value,extra:parseFloat(el.querySelector(".io-extra").value)||0});});return out;}
 function saveRows(){try{localStorage.setItem("ohmzone:plc-io-rows",JSON.stringify(ioState));}catch(e){}}
-function renderRows(){const box=document.getElementById("ioRows");if(!box)return;box.innerHTML="";
+function families(){const f=[];CARDS.forEach(c=>{if(!f.includes(c[0]))f.push(c[0]);});return f;}
+function renderRows(){const box=document.getElementById("ioRows");if(!box)return;
+ const famSel=document.getElementById("ioFamily");let fam="";
+ if(famSel){fam=famSel.value||"";const cur=fam;famSel.innerHTML='<option value="">'+iot("familyAll")+" ("+CARDS.length+')</option>'+families().map(f=>'<option value="'+f+'"'+(f===cur?" selected":"")+">"+f+" ("+CARDS.filter(c=>c[0]===f).length+")</option>").join("");fam=famSel.value||"";}
+ box.innerHTML="";
  ioState.forEach((r,i)=>{const c=CARDS[r.card];const div=document.createElement("div");div.className="io-row";
   let opts="",brand="";
-  CARDS.forEach((x,j)=>{if(x[0]!==brand){if(brand)opts+="</optgroup>";brand=x[0];opts+='<optgroup label="'+brand+'">';}opts+='<option value="'+j+'"'+(j===r.card?" selected":"")+">"+x[1]+"</option>";});
+  CARDS.forEach((x,j)=>{if(fam&&x[0]!==fam&&j!==r.card)return;if(x[0]!==brand){if(brand)opts+="</optgroup>";brand=x[0];opts+='<optgroup label="'+brand+'">';}opts+='<option value="'+j+'"'+(j===r.card?" selected":"")+">"+x[1]+"</option>";});
   opts+="</optgroup>";
   const modes=modesFor(c[2]).map(m=>'<option value="'+m[0]+'"'+(m[0]===r.mode?" selected":"")+">"+m[1]+"</option>").join("");
   div.innerHTML='<div class="io-model"><label>'+iot("model")+'</label><select class="io-card">'+opts+'</select><div class="io-sub">'+c[2]+" · "+c[3]+" ch · "+iot("self")+" "+c[4]+" mA"+(c[5]?" · "+c[5]+" mA/ch":"")+" · "+c[6]+"</div></div>"
@@ -117,14 +220,14 @@ function renderRows(){const box=document.getElementById("ioRows");if(!box)return
    +'<div><label>'+iot("extra")+'</label><input class="io-extra" type="number" min="0" step="any" value="'+r.extra+'"></div>'
    +'<div class="io-total">'+fmt(rowCurrent(r),2)+' A</div>'
    +'<button type="button" class="io-del">'+iot("del")+'</button>';
-  div.querySelector(".io-card").onchange=e=>{ioState=readRows();const nc=CARDS[+e.target.value];ioState[i].card=+e.target.value;ioState[i].chon=Math.min(ioState[i].chon,nc[3]);ioState[i].mode=modesFor(nc[2])[0][0];if(nc[2]==="DI")ioState[i].mode="active";ioState[i].extra=defaultExtra(nc[2],ioState[i].mode);saveRows();renderRows();calc();};
-  div.querySelector(".io-mode").onchange=e=>{ioState=readRows();ioState[i].extra=defaultExtra(CARDS[ioState[i].card][2],e.target.value);saveRows();renderRows();calc();};
+  div.querySelector(".io-card").onchange=e=>{ioState=readRows();const nc=CARDS[+e.target.value];ioState[i].card=+e.target.value;ioState[i].chon=ioState[i].chon?Math.min(ioState[i].chon,nc[3]):nc[3];ioState[i].mode=modesFor(nc[2])[0][0];if(nc[2]==="DI"||nc[2]==="CPU")ioState[i].mode="active";ioState[i].extra=defaultExtra(nc[2],ioState[i].mode,nc);saveRows();renderRows();calc();};
+  div.querySelector(".io-mode").onchange=e=>{ioState=readRows();ioState[i].extra=defaultExtra(CARDS[ioState[i].card][2],e.target.value,CARDS[ioState[i].card]);saveRows();renderRows();calc();};
   div.querySelectorAll(".io-qty,.io-chon,.io-extra").forEach(inp=>inp.oninput=()=>{ioState=readRows();saveRows();const tot=div.querySelector(".io-total");if(tot)tot.textContent=fmt(rowCurrent(ioState[i]),2)+" A";calc();});
   div.querySelector(".io-del").onclick=()=>{ioState=readRows();ioState.splice(i,1);saveRows();renderRows();calc();};
   box.appendChild(div);});
  const tot=ioState.reduce((a,r)=>a+rowCurrent(r),0);const n=ioState.reduce((a,r)=>a+(r.qty||0),0);
  const sm=document.getElementById("ioSummary");if(sm)sm.textContent=iot("total")+": "+fmt(tot,2)+" A · "+n+" "+iot("cards");}
-function addRow(){ioState=readRows();ioState.push({card:0,qty:1,chon:16,mode:"active",extra:20});saveRows();renderRows();calc();}
+function addRow(){ioState=readRows();const fam=(document.getElementById("ioFamily")||{}).value||"";let idx=CARDS.findIndex(c=>!fam||c[0]===fam);if(idx<0)idx=0;const nc=CARDS[idx];ioState.push({card:idx,qty:1,chon:nc[3],mode:(nc[2]==="DI"||nc[2]==="CPU")?"active":modesFor(nc[2])[0][0],extra:defaultExtra(nc[2],"active",nc)});saveRows();renderRows();calc();}
 function ioDetail(){if(!ioState)ioState=[];return ioState.reduce((a,r)=>a+rowCurrent(r),0);}
 try{ioState=JSON.parse(localStorage.getItem("ohmzone:plc-io-rows"));}catch(e){ioState=null;}
 if(!Array.isArray(ioState)||!ioState.length)ioState=[{card:0,qty:2,chon:16,mode:"active",extra:20},{card:2,qty:1,chon:8,mode:"active",extra:100},{card:5,qty:1,chon:8,mode:"passive",extra:20}];
