@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Control Transformer Fuse Sizing — OhmZone</title><meta name="description" content="Primary and secondary fuse sizing for control transformers: CEC Rule 26-254, NEC Table 450.3(B), CSA C22.2 No. 286 panel rules and NEC 430.72(C) — primary-only vs primary+secondary, with Class CC / midget / Class J time-delay series and inrush check.">
+<link rel="canonical" href="https://www.ohmzone.space/control-transformer-fuse-calculator.html"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><meta name="theme-color" content="#0a1728">
+<script defer src="/_vercel/insights/script.js"></script><style>*{box-sizing:border-box}body{background:#0D1015;color:#F3F5F7;font-family:system-ui,sans-serif;margin:0;line-height:1.55}a{color:#22d3ee;text-decoration:none}.topnav{position:sticky;top:0;background:rgba(13,16,21,.94);border-bottom:1px solid #232B36}.topnav-in{max-width:1040px;margin:auto;padding:10px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.brand{font-weight:700;font-size:19px;color:#F3F5F7}.brand span{color:#22d3ee}.lang-switch{margin-left:auto;display:flex;border:1px solid #232B36;border-radius:16px;padding:3px}.lang-switch button{border:none;background:transparent;color:#B8C0CC;padding:4px 12px;border-radius:13px;cursor:pointer}.lang-switch button.active{background:#22d3ee;color:#111;font-weight:700}.wrap{max-width:1040px;margin:auto;padding:30px 22px 80px}.crumb{font-family:monospace;font-size:12px;color:#7E8896;text-transform:uppercase}h1{font-size:clamp(24px,3vw,32px);margin:8px 0;letter-spacing:-.02em}h1 span{color:#22d3ee}.sub{color:#B8C0CC;max-width:780px}.cols{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin:22px 0}@media(max-width:820px){.cols{grid-template-columns:1fr}}.panel,.res-card,.sec{background:linear-gradient(160deg,#18202B,#12161E);border:1px solid #232B36;border-radius:14px;padding:22px;box-shadow:0 12px 32px rgba(0,0,0,.35)}.res-card{border-top:3px solid #22d3ee}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}label{display:block;font-family:monospace;font-size:11px;text-transform:uppercase;color:#7E8896;margin-bottom:6px}input,select{width:100%;background:#0B0E13;border:1px solid #2A333F;color:#F3F5F7;padding:10px;border-radius:7px;min-height:44px}input:focus,select:focus{outline:2px solid #22d3ee}.res-hero{font-family:monospace;font-size:32px;color:#22d3ee;font-weight:700;text-shadow:0 0 24px #22d3ee55}.res-label{font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#7E8896}.res-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #232B36}.res-row .k{color:#B8C0CC}.res-row .v{font-family:monospace;font-weight:600;text-align:right}.formula{background:#0B0E13;border-left:3px solid #22d3ee;border-radius:8px;padding:14px 18px;font-family:monospace;margin:18px 0;overflow-x:auto}.sec{margin:18px 0}.sec h2{font-size:18px;margin:0 0 10px}.sec p,.sec li{color:#B8C0CC}.sec ul{padding-left:20px}.disclaimer{font-size:12px;color:#7E8896;border-left:2px solid #22d3ee;padding:9px 13px;background:#12161E}.diagram{background:linear-gradient(160deg,#151E2A,#0F141C);border:1px solid #232B36;border-left:4px solid #22d3ee;border-radius:14px;padding:14px 18px;margin:18px auto;max-width:640px}.diagram svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}.diagram figcaption{color:#7E8896;font-size:11px;font-family:monospace;text-transform:uppercase;letter-spacing:.08em}.warn{display:none;margin-top:12px;padding:10px 12px;border-radius:8px;background:#3a2410;border:1px solid #b45309;color:#fcd9a8;font-size:14px}.warn.show{display:block}.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.tools button{background:#0B0E13;border:1px solid #22d3ee;color:#22d3ee;padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:600;min-height:44px}.tools button:hover{background:#22d3ee;color:#111}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #232B36;text-align:left}th{color:#7E8896;font-family:monospace;font-size:11px;text-transform:uppercase}td.v{font-family:monospace;font-weight:600}tr.hl td{background:#22d3ee14}</style></head><body>
+<nav class="topnav"><div class="topnav-in"><a class="brand" href="index.html">Ohm<span>Zone</span></a>
+<a href="index.html?cat=automation"><span data-en="🤖 Automation" data-fr="🤖 Automatisation" data-zh="🤖 自动化" data-es="🤖 Automatización">🤖 Automation</span></a>
+<div class="lang-switch"><button id="btn-en" class="active" onclick="setLang('en')">EN</button><button id="btn-fr" onclick="setLang('fr')">FR</button><button type="button" id="btn-zh" onclick="setLang('zh')">中文</button><button type="button" id="btn-es" onclick="setLang('es')">ES</button></div></div></nav>
+<div class="wrap"><p class="crumb"><a href="index.html">OhmZone</a> / XFMR · 22 / <span data-en="Control Transformer Fuse Sizing" data-fr="Dimensionnement des fusibles de transformateur de commande" data-zh="控制变压器熔断器选型" data-es="Dimensionamiento de fusibles de transformador de control">Control Transformer Fuse Sizing</span></p>
+<h1 data-en="Control Transformer Fuse Sizing" data-fr="Dimensionnement des fusibles de transformateur de commande" data-zh="控制变压器熔断器选型" data-es="Dimensionamiento de fusibles de transformador de control">Control Transformer Fuse Sizing</h1>
+<p class="sub" data-en="All three protection schemes side by side — primary only, primary + secondary, secondary with feeder — under CEC, NEC and panel rules, with the actual time-delay fuse series to buy and a magnetizing-inrush check. Manufacturer charts give one scheme; this gives the comparison." data-fr="Les trois schémas de protection côte à côte — primaire seul, primaire + secondaire, secondaire avec artère — selon CEC, NEC et règles de panneau, avec les séries de fusibles temporisés à acheter et un contrôle du courant d'appel. Les tableaux des fabricants donnent un schéma; ici la comparaison." data-zh="三种保护方案同屏对比——仅一次侧、一次+二次、二次+馈线——按 CEC、NEC 与柜内规范，给出具体延时熔断器系列和励磁涌流校核。厂家表只给一种方案，这里给对比。" data-es="Los tres esquemas de protección lado a lado — solo primario, primario + secundario, secundario con alimentador — según CEC, NEC y reglas de panel, con las series de fusibles con retardo a comprar y chequeo de corriente de inserción.">All three protection schemes side by side — primary only, primary + secondary, secondary with feeder — under CEC, NEC and panel rules, with the actual time-delay fuse series to buy and a magnetizing-inrush check. Manufacturer charts give one scheme; this gives the comparison.</p>
+<figure class="diagram"><svg viewBox="0 0 520 150" role="img" aria-label="Control transformer primary and secondary fuses">
+<path d="M20 75h70" stroke="#22d3ee" stroke-width="2"/><rect x="90" y="62" width="46" height="26" rx="4" fill="none" stroke="#22d3ee" stroke-width="2"/><path d="M96 75h34" stroke="#22d3ee" stroke-width="2"/>
+<path d="M136 75h44" stroke="#B8C0CC" stroke-width="2"/><circle cx="212" cy="75" r="30" fill="none" stroke="#F3F5F7" stroke-width="2"/><circle cx="268" cy="75" r="30" fill="none" stroke="#F3F5F7" stroke-width="2"/>
+<path d="M298 75h44" stroke="#B8C0CC" stroke-width="2"/><rect x="342" y="62" width="46" height="26" rx="4" fill="none" stroke="#f59e0b" stroke-width="2"/><path d="M348 75h34" stroke="#f59e0b" stroke-width="2"/><path d="M388 75h70" stroke="#f59e0b" stroke-width="2"/>
+<text x="113" y="50" fill="#22d3ee" font-size="12" font-family="monospace" text-anchor="middle">F1</text>
+<text x="365" y="50" fill="#f59e0b" font-size="12" font-family="monospace" text-anchor="middle">F2</text>
+<text x="240" y="130" fill="#7E8896" font-size="11" font-family="monospace" text-anchor="middle">VA · V1 → V2</text></svg>
+<figcaption data-en="Schematic — not to scale" data-fr="Schéma — sans échelle" data-zh="示意图 — 不按比例" data-es="Esquema — sin escala">Schematic — not to scale</figcaption></figure>
+<div class="cols"><div class="panel"><div class="grid">
+<div><label data-en="Transformer rating (VA)" data-fr="Puissance du transformateur (VA)" data-zh="变压器容量 (VA)" data-es="Potencia del transformador (VA)">Transformer rating (VA)</label><input id="va" type="number" value="500" min="10" step="10" oninput="calc()"></div>
+<div><label data-en="Primary voltage (V)" data-fr="Tension primaire (V)" data-zh="一次电压 (V)" data-es="Tensión primaria (V)">Primary voltage (V)</label><select id="vp" onchange="calc()"><option>120</option><option>208</option><option>240</option><option>347</option><option>480</option><option selected>600</option><option>690</option></select></div>
+<div><label data-en="Secondary voltage (V)" data-fr="Tension secondaire (V)" data-zh="二次电压 (V)" data-es="Tensión secundaria (V)">Secondary voltage (V)</label><select id="vs" onchange="calc()"><option>12</option><option>24</option><option>48</option><option selected>120</option><option>208</option><option>240</option></select></div>
+<div><label data-en="Phases" data-fr="Phases" data-zh="相数" data-es="Fases">Phases</label><select id="ph" onchange="calc()"><option value="1" selected>1φ</option><option value="3">3φ</option></select></div>
+<div><label data-en="Code basis" data-fr="Base normative" data-zh="规范口径" data-es="Base normativa">Code basis</label><select id="code" onchange="calc()">
+<option value="cec" selected>CSA C22.1 Rule 26-254 (CEC, dry-type ≤750 V)</option>
+<option value="nec">NEC Table 450.3(B) (≤1000 V)</option>
+<option value="panel">CSA C22.2 No. 286 / UL 508A (inside panel)</option>
+<option value="motor">NEC 430.72(C) (motor control circuit)</option></select></div>
+<div><label data-en="Protection scheme" data-fr="Schéma de protection" data-zh="保护方案" data-es="Esquema de protección">Protection scheme</label><select id="scheme" onchange="calc()">
+<option value="both" selected>Primary + secondary</option><option value="pri">Primary only</option><option value="sec">Secondary only (feeder protects primary)</option></select></div>
+<div><label data-en="Magnetizing inrush (× primary FLA)" data-fr="Courant d'appel (× FLA primaire)" data-zh="励磁涌流 (× 一次 FLA)" data-es="Corriente de inserción (× FLA primario)">Magnetizing inrush (× primary FLA)</label><input id="inr" type="number" value="15" min="1" max="40" step="1" oninput="calc()"></div>
+<div><label data-en="Available fault current (kA)" data-fr="Courant de défaut disponible (kA)" data-zh="可用短路电流 (kA)" data-es="Corriente de falla disponible (kA)">Available fault current (kA)</label><input id="scc" type="number" value="10" min="0" step="1" oninput="calc()"></div>
+</div><div class="formula">I = VA / V (1φ) · VA / (√3·V) (3φ)</div>
+<p class="disclaimer" data-en="Percentages are code maximums, not targets. Round up to the next standard rating only where the rule allows it (125% cells); every other limit rounds down. Verify against the adopted code edition and AHJ." data-fr="Les pourcentages sont des maximums du code, pas des cibles. Arrondir au calibre normalisé supérieur seulement où la règle le permet (cellules 125 %); les autres limites arrondissent vers le bas." data-zh="百分比是规范上限，不是目标值。只有规则允许处（125% 档）可向上取标准规格，其余一律向下取。按当地采用版本与 AHJ 核实。" data-es="Los porcentajes son máximos del código. Redondear hacia arriba solo donde la regla lo permite (125 %); los demás límites redondean hacia abajo.">Percentages are code maximums, not targets. Round up to the next standard rating only where the rule allows it (125% cells); every other limit rounds down. Verify against the adopted code edition and AHJ.</p></div>
+<div class="res-card"><div class="res-label" data-en="Recommended primary fuse F1" data-fr="Fusible primaire recommandé F1" data-zh="推荐一次熔断器 F1" data-es="Fusible primario recomendado F1">Recommended primary fuse F1</div>
+<div class="res-hero" id="rF1">—</div><div id="rows"></div>
+<div class="warn" id="warn"></div>
+<div class="tools"><button onclick="copyRes()" data-en="Copy result" data-fr="Copier le résultat" data-zh="复制结果" data-es="Copiar resultado">Copy result</button></div></div></div>
+<div class="sec"><h2 data-en="All three schemes compared" data-fr="Comparaison des trois schémas" data-zh="三种方案对比" data-es="Comparación de los tres esquemas">All three schemes compared</h2><div id="tbl"></div></div>
+<div class="sec"><h2 data-en="Worked example" data-fr="Exemple calculé" data-zh="算例" data-es="Ejemplo calculado">Worked example</h2>
+<p data-en="500 VA, 600 V → 120 V, single-phase: primary FLA 0.83 A, secondary FLA 4.17 A. CEC Rule 26-254 with primary + secondary: secondary fuse ≤125% × 4.17 = 5.21 A → 5 A; primary feeder ≤300% × 0.83 = 2.50 A → 2-1/2 A Class CC time-delay. Under NEC 450.3(B) the same unit allows primary 250% → 2 A and secondary 167% → 6-1/4 A — Canada is stricter on the secondary, looser on the primary feeder." data-fr="500 VA, 600 V → 120 V, monophasé : FLA primaire 0,83 A, secondaire 4,17 A. CEC règle 26-254 primaire + secondaire : fusible secondaire ≤125 % × 4,17 = 5,21 A → 5 A; artère primaire ≤300 % × 0,83 = 2,50 A → 2,5 A classe CC temporisé. Selon NEC 450.3(B) : primaire 250 % → 2 A, secondaire 167 % → 6,25 A — le Canada est plus strict au secondaire, plus souple à l'artère primaire." data-zh="500 VA、600 V → 120 V 单相：一次 FLA 0.83 A，二次 FLA 4.17 A。CEC 26-254 一次+二次：二次熔断器 ≤125%×4.17=5.21 A → 5 A；一次馈线 ≤300%×0.83=2.50 A → 2.5 A Class CC 延时型。按 NEC 450.3(B)：一次 250% → 2 A，二次 167% → 6.25 A——加拿大二次更严、一次馈线更宽。" data-es="500 VA, 600 V → 120 V, monofásico: FLA primario 0,83 A, secundario 4,17 A. CEC 26-254 primario + secundario: fusible secundario ≤125 % × 4,17 = 5,21 A → 5 A; alimentador primario ≤300 % × 0,83 = 2,50 A → 2,5 A clase CC con retardo. Según NEC 450.3(B): primario 250 % → 2 A, secundario 167 % → 6,25 A.">500 VA, 600 V → 120 V, single-phase: primary FLA 0.83 A, secondary FLA 4.17 A. CEC Rule 26-254 with primary + secondary: secondary fuse ≤125% × 4.17 = 5.21 A → 5 A; primary feeder ≤300% × 0.83 = 2.50 A → 2-1/2 A Class CC time-delay. Under NEC 450.3(B) the same unit allows primary 250% → 2 A and secondary 167% → 6-1/4 A — Canada is stricter on the secondary, looser on the primary feeder.</p></div>
+<div class="sec"><h2 data-en="Standards &amp; selection notes" data-fr="Normes et notes de sélection" data-zh="标准与选型说明" data-es="Normas y notas de selección">Standards &amp; selection notes</h2><ul>
+<li>CSA C22.1 Rule 26-254 (dry-type ≤750 V): primary ≤125% (next standard rating permitted); with secondary ≤125%, primary feeder ≤300% and no individual primary device required. Rule 26-256: conductors ≥125% rated current both sides.</li>
+<li>NEC Table 450.3(B) (≤1000 V): primary-only 125/167/300% by primary current (≥9 / 2–9 / &lt;2 A); primary+secondary 250% primary, secondary 125% (≥9 A) or 167% (&lt;9 A). Note 1 round-up applies to 125% cells only.</li>
+<li>CSA C22.2 No. 286 / UL 508A (control transformer inside a panel): primary-only 500% (&lt;2 A), 167% (2–9 A), 125% (≥9 A); with secondary protection the secondary is held to 125%.</li>
+<li>NEC 430.72(C): motor-control-circuit transformer primary &lt;2 A may be fused to 500%; otherwise Article 450 applies.</li>
+<li data-en="Use time-delay fuses on the primary — magnetizing inrush is typically 10–20× FLA for the first half-cycle; a fast-acting fuse at the code maximum nuisance-opens. Class CC (≤30 A, 600 V, 200 kA IR): Mersen ATQR, Littelfuse KLDR, Bussmann FNQ-R. Secondary midget (supplementary, 10 kA IR): Mersen ATQ, Littelfuse FLQ, Bussmann FNQ — only where supplementary protection is acceptable and fault current allows. Above 30 A: Class J time-delay (Mersen AJT, Littelfuse JTD, Bussmann LPJ)." data-fr="Fusibles temporisés au primaire — l'appel magnétisant atteint 10–20× FLA au premier demi-cycle. Classe CC (≤30 A, 600 V, 200 kA) : Mersen ATQR, Littelfuse KLDR, Bussmann FNQ-R. Midget au secondaire (supplémentaire, 10 kA) : Mersen ATQ, Littelfuse FLQ, Bussmann FNQ. Au-delà de 30 A : classe J temporisée (Mersen AJT, Littelfuse JTD, Bussmann LPJ)." data-zh="一次侧用延时型——励磁涌流首半周可达 10–20× FLA，快速型在规范上限也会误熔。Class CC（≤30 A、600 V、200 kA 分断）：Mersen ATQR、Littelfuse KLDR、Bussmann FNQ-R。二次 midget（补充保护、10 kA）：Mersen ATQ、Littelfuse FLQ、Bussmann FNQ，仅在允许补充保护且短路电流够时。30 A 以上用 Class J 延时型（Mersen AJT、Littelfuse JTD、Bussmann LPJ）。" data-es="Fusibles con retardo en el primario — la inserción llega a 10–20× FLA. Clase CC (≤30 A, 600 V, 200 kA): Mersen ATQR, Littelfuse KLDR, Bussmann FNQ-R. Midget secundario (suplementario, 10 kA): Mersen ATQ, Littelfuse FLQ, Bussmann FNQ. Sobre 30 A: clase J con retardo (Mersen AJT, Littelfuse JTD, Bussmann LPJ).">Use time-delay fuses on the primary — magnetizing inrush is typically 10–20× FLA for the first half-cycle; a fast-acting fuse at the code maximum nuisance-opens. Class CC (≤30 A, 600 V, 200 kA IR): Mersen ATQR, Littelfuse KLDR, Bussmann FNQ-R. Secondary midget (supplementary, 10 kA IR): Mersen ATQ, Littelfuse FLQ, Bussmann FNQ — only where supplementary protection is acceptable and fault current allows. Above 30 A: Class J time-delay (Mersen AJT, Littelfuse JTD, Bussmann LPJ).</li>
+<li data-en="This tool sizes transformer protection only. Conductor protection, secondary conductor rules, SCCR and selective coordination must be checked separately; fuse voltage rating must be ≥ circuit voltage." data-fr="Cet outil dimensionne seulement la protection du transformateur. Protection des conducteurs, SCCR et coordination sélective à vérifier séparément; tension assignée du fusible ≥ tension du circuit." data-zh="本工具只算变压器保护。导线保护、SCCR 与选择性配合须另行校核；熔断器额定电压须 ≥ 回路电压。" data-es="Esta herramienta solo dimensiona la protección del transformador. Conductores, SCCR y coordinación selectiva se verifican aparte.">This tool sizes transformer protection only. Conductor protection, secondary conductor rules, SCCR and selective coordination must be checked separately; fuse voltage rating must be ≥ circuit voltage.</li></ul>
+<p class="disclaimer" data-en="French/Spanish machine-translated, not yet proofed. Preliminary design aid — final selection by a qualified person against the adopted code and manufacturer data." data-fr="Français/espagnol traduits par machine, non relus. Aide de conception préliminaire." data-zh="法语/西语机器译未校对。初步设计辅助，最终选型由合格人员按采用规范与厂家数据确认。" data-es="Francés/español por máquina, sin revisar. Ayuda de diseño preliminar.">French/Spanish machine-translated, not yet proofed. Preliminary design aid — final selection by a qualified person against the adopted code and manufacturer data.</p></div>
+</div><script>
+let LANG='en';const L={en:{ip:'Primary FLA',is:'Secondary FLA',f1:'Primary fuse F1 (max)',f2:'Secondary fuse F2 (max)',ser:'Series to buy',cond:'Conductor min ampacity (125%)',inr:'Inrush check',none:'— not required —',scheme:'Scheme',pri:'Primary only',both:'Primary + secondary',sec:'Secondary only (feeder)',lim:'Code limit',warnInr:'Inrush screening: fuse may nuisance-open — use time-delay Class CC and consider the primary+secondary scheme, which allows a larger primary fuse.',warnScc:'Available fault current exceeds 10 kA — midget supplementary fuses are not acceptable on the secondary; use Class CC (200 kA IR).',ok:'OK'},fr:{ip:'FLA primaire',is:'FLA secondaire',f1:'Fusible primaire F1 (max)',f2:'Fusible secondaire F2 (max)',ser:'Séries à acheter',cond:'Ampacité min. conducteurs (125 %)',inr:"Contrôle d'appel",none:'— non requis —',scheme:'Schéma',pri:'Primaire seul',both:'Primaire + secondaire',sec:'Secondaire seul (artère)',lim:'Limite du code',warnInr:"Appel : risque d'ouverture intempestive — classe CC temporisée, envisager primaire + secondaire.",warnScc:'Défaut disponible > 10 kA — midget supplémentaire inacceptable au secondaire; classe CC (200 kA).',ok:'OK'},zh:{ip:'一次 FLA',is:'二次 FLA',f1:'一次熔断器 F1（上限）',f2:'二次熔断器 F2（上限）',ser:'可采购系列',cond:'导线最小载流量 (125%)',inr:'涌流校核',none:'— 不要求 —',scheme:'方案',pri:'仅一次侧',both:'一次+二次',sec:'仅二次（馈线保护）',lim:'规范上限',warnInr:'涌流筛查：可能误熔——用 Class CC 延时型，并考虑一次+二次方案（一次熔断器可更大）。',warnScc:'可用短路电流超过 10 kA——二次不能用 midget 补充型，改 Class CC（200 kA 分断）。',ok:'通过'},es:{ip:'FLA primario',is:'FLA secundario',f1:'Fusible primario F1 (máx)',f2:'Fusible secundario F2 (máx)',ser:'Series a comprar',cond:'Ampacidad mín. conductores (125 %)',inr:'Chequeo de inserción',none:'— no requerido —',scheme:'Esquema',pri:'Solo primario',both:'Primario + secundario',sec:'Solo secundario (alimentador)',lim:'Límite del código',warnInr:'Inserción: riesgo de apertura — clase CC con retardo, considerar primario + secundario.',warnScc:'Falla disponible > 10 kA — midget suplementario no aceptable; clase CC (200 kA).',ok:'OK'}};
+const STD=[0.1,0.125,0.15,0.2,0.25,0.3,0.375,0.4,0.5,0.6,0.75,0.8,1,1.125,1.25,1.5,1.6,1.8,2,2.25,2.5,2.8,3,3.2,3.5,4,4.5,5,5.6,6,6.25,7,7.5,8,9,10,12,15,17.5,20,25,30,35,40,45,50,60,70,80,90,100,110,125,150,175,200,225,250,300,350,400,450,500,600];
+const fmt=x=>x>=100?x.toFixed(0):x>=10?x.toFixed(1):x>=1?x.toFixed(2):x.toFixed(3);
+const down=lim=>{let r=null;for(const s of STD)if(s<=lim+1e-9)r=s;return r;};
+const up=lim=>{for(const s of STD)if(s>=lim-1e-9)return s;return null;};
+// returns [priPct,priRoundUp,secPct,secRoundUp] ; pct null = not required
+function pcts(code,scheme,ip,is){
+ if(code==='cec'){ if(scheme==='pri')return[125,1,null,0]; if(scheme==='both')return[300,0,125,0]; return[300,0,125,0]; }
+ if(code==='nec'){ if(scheme==='pri')return[ip>=9?125:ip>=2?167:300,ip>=9?1:0,null,0]; return[250,0,is>=9?125:167,is>=9?1:0]; }
+ if(code==='panel'){ if(scheme==='pri')return[ip<2?500:ip<9?167:125,ip>=9?1:0,null,0]; return[250,0,125,0]; }
+ // motor
+ if(scheme==='pri')return[ip<2?500:(ip>=9?125:167),ip>=9?1:0,null,0];
+ return[250,0,is>=9?125:167,is>=9?1:0];
+}
+function series(amps,side,scc){ if(amps==null)return'—'; if(amps>30)return'Class J TD: Mersen AJT / Littelfuse JTD / Bussmann LPJ';
+ if(side==='sec'&&scc<=10)return'Class CC TD: ATQR/KLDR/FNQ-R · or midget TD ATQ/FLQ/FNQ (suppl.)';
+ return'Class CC TD: Mersen ATQR / Littelfuse KLDR / Bussmann FNQ-R'; }
+let last='';
+function calc(){const va=+document.getElementById('va').value||0,vp=+document.getElementById('vp').value,vs=+document.getElementById('vs').value,ph=+document.getElementById('ph').value,code=document.getElementById('code').value,scheme=document.getElementById('scheme').value,inr=+document.getElementById('inr').value||15,scc=+document.getElementById('scc').value||0;
+ const k=ph===3?Math.sqrt(3):1,ip=va/(k*vp),is=va/(k*vs),t=L[LANG];
+ const pick=(pct,ru,fla)=>pct==null?null:(ru?up(pct/100*fla):down(pct/100*fla));
+ const [pp,pru,sp,sru]=pcts(code,scheme,ip,is);
+ const f1=pick(pp,pru,ip),f2=pick(sp,sru,is);
+ document.getElementById('rF1').textContent=f1==null?t.none:fmt(f1)+' A';
+ const inrA=inr*ip, inrOk=f1==null||f1*10>=inrA;
+ const row=(a,b)=>`<div class="res-row"><span class="k">${a}</span><span class="v">${b}</span></div>`;
+ document.getElementById('rows').innerHTML=
+  row(t.ip,fmt(ip)+' A')+row(t.is,fmt(is)+' A')+
+  row(t.f1+(pp?' ('+pp+'%)':''),f1==null?t.none:fmt(f1)+' A')+
+  row(t.f2+(sp?' ('+sp+'%)':''),f2==null?t.none:fmt(f2)+' A')+
+  row(t.ser+' F1',series(f1,'pri',scc))+(f2!=null?row(t.ser+' F2',series(f2,'sec',scc)):'')+
+  row(t.cond,fmt(1.25*ip)+' A / '+fmt(1.25*is)+' A')+
+  row(t.inr,fmt(inrA)+' A ('+inr+'×) — '+(inrOk?t.ok:'⚠'));
+ let w=''; if(!inrOk)w+=t.warnInr+' '; if(scc>10&&f2!=null&&f2<=30)w+=t.warnScc;
+ const we=document.getElementById('warn');we.textContent=w;we.classList.toggle('show',!!w);
+ let h=`<table><tr><th>${t.scheme}</th><th>F1</th><th>F2</th></tr>`;
+ for(const sc of ['pri','both','sec']){const [a,b,c,d]=pcts(code,sc,ip,is);const x=pick(a,b,ip),y=pick(c,d,is);
+  h+=`<tr class="${sc===scheme?'hl':''}"><td>${t[sc]}</td><td class="v">${x==null?t.none:fmt(x)+' A ('+a+'%)'}</td><td class="v">${y==null?t.none:fmt(y)+' A ('+c+'%)'}</td></tr>`;}
+ document.getElementById('tbl').innerHTML=h+'</table>';
+ last=`Control transformer ${va} VA ${vp}→${vs} V ${ph}φ | FLA ${fmt(ip)}/${fmt(is)} A | F1 ${f1==null?'-':fmt(f1)+' A'} F2 ${f2==null?'-':fmt(f2)+' A'} (${code}, ${scheme})`;}
+function copyRes(){navigator.clipboard&&navigator.clipboard.writeText(last);}
+function setLang(l){LANG=l;document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset[l])e.textContent=e.dataset[l];});['en','fr','zh','es'].forEach(x=>document.getElementById('btn-'+x).classList.toggle('active',x===l));try{localStorage.setItem('ohmzone-lang',l)}catch(e){}calc();}
+try{const s=localStorage.getItem('ohmzone-lang');if(s&&s!=='en')setLang(s);else calc();}catch(e){calc();}
+</script>
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body></html>
