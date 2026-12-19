@@ -173,13 +173,14 @@
   .cat-head.cat-hidden{display:none}
   .cat-btn{border-left:3px solid var(--cat,transparent)}
   .cat-btn.active{background:var(--cat,var(--bus));border-color:var(--cat,var(--bus))}
-  .breaker[data-cat="power"]{--cat:#38bdf8}.breaker[data-cat="fire-alarm"]{--cat:#fb7185}
+  .breaker[data-cat="power"]{--cat:#38bdf8}.breaker[data-cat="automation"]{--cat:#22d3ee}.breaker[data-cat="fire-alarm"]{--cat:#fb7185}
   .breaker[data-cat="fire-protection"]{--cat:#f97316}.breaker[data-cat="mechanical"]{--cat:#f2a93b}
   .breaker[data-cat="fluids"]{--cat:#2dd4bf}.breaker[data-cat="thermal"]{--cat:#a78bfa}
   .breaker[data-cat="hvac"]{--cat:#4ade80}.breaker[data-cat="civil"]{--cat:#eab308}
   .breaker .card{border-left:3px solid var(--cat,var(--panel-border))}
   .breaker .code{color:var(--cat)}
-  .breaker .breaker-icon rect,.breaker .breaker-icon line:last-child{stroke:var(--cat)}
+  .breaker-icon{color:var(--cat)}
+  .breaker-icon .fill{fill:currentColor;stroke:none}
   .breaker .drop{background:linear-gradient(90deg,var(--bus) 0%,var(--cat) 100%)}
 
   .cat-empty-note{ font-family:'Inter', sans-serif; font-size:13px; color: var(--text-tertiary); padding: 20px 4px; }
@@ -252,7 +253,7 @@
   }
 
   .card-icon-col{ flex:none; display:flex; flex-direction:column; align-items:center; gap:5px; width:38px; }
-  .breaker-icon{ width: 24px; height: 24px; flex:none; }
+  .breaker-icon{ width: 28px; height: 28px; flex:none; }
   .code{ font-family:'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.06em; color: var(--text-tertiary); white-space:nowrap; }
 
   .card-main{ flex:1; min-width:0; }
@@ -308,7 +309,7 @@
 
     .card{ padding: 10px 12px; gap: 10px; }
     .card-icon-col{ width: 26px; gap:3px; }
-    .breaker-icon{ width: 19px; height: 19px; }
+    .breaker-icon{ width: 22px; height: 22px; }
     .code{ font-size: 8px; }
     .card-title{ font-size: 13px; margin: 0 0 2px; }
     .card-desc{ font-size: 11px; -webkit-line-clamp: 2; }
@@ -376,11 +377,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v9h22v-9"/><circle cx="10" cy="15" r="2.4"/><circle cx="15.5" cy="15" r="2.4"/><circle cx="21" cy="15" r="2.4"/><path d="M4 23h22"/></svg>
             <span class="code">CT · 01</span>
           </div>
           <div class="card-main">
@@ -397,11 +394,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h7v6h7v6h8"/><circle cx="4" cy="7" r="1.6" class="fill"/><circle cx="26" cy="19" r="1.6" class="fill"/><path d="M7 24h16" stroke-dasharray="2.5 2.5"/></svg>
             <span class="code">VD · 02</span>
           </div>
           <div class="card-main">
@@ -418,11 +411,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v22"/><path d="M8 9h9M8 15h13M8 21h9"/><rect x="17" y="6.5" width="5" height="5" rx="1"/><rect x="21" y="12.5" width="5" height="5" rx="1"/><rect x="17" y="18.5" width="5" height="5" rx="1"/></svg>
             <span class="code">LD · 03</span>
           </div>
           <div class="card-main">
@@ -439,11 +428,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11.5" cy="15" r="6.5"/><circle cx="18.5" cy="15" r="6.5"/><path d="M5 15H2.5M27.5 15H25"/></svg>
             <span class="code">TR · 04</span>
           </div>
           <div class="card-main">
@@ -460,11 +445,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="M10 18V10l4 5 4-5v8"/><path d="M22 14h4M8 25h12"/></svg>
             <span class="code">MC · 05</span>
           </div>
           <div class="card-main">
@@ -481,11 +462,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3 7 16.5h6L11 27l10-14h-6.5z"/></svg>
             <span class="code">SC · 06</span>
           </div>
           <div class="card-main">
@@ -502,11 +479,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15c3-6 6-6 9 0s6 6 9 0"/><path d="M13 20v5M17 20v5M10 25h10"/></svg>
             <span class="code">PFC · 07</span>
           </div>
           <div class="card-main">
@@ -523,11 +496,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="15" r="10"/><circle cx="11" cy="12" r="2.6"/><circle cx="18.5" cy="12" r="2.6"/><circle cx="14.8" cy="18.5" r="2.6"/></svg>
             <span class="code">CF · 08</span>
           </div>
           <div class="card-main">
@@ -544,11 +513,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="18" r="5.5"/><circle cx="16" cy="18" r="5.5"/><path d="M21 7l5-3M18 10l6-4M15 13l5-3"/></svg>
             <span class="code">MV · 09</span>
           </div>
           <div class="card-main">
@@ -565,11 +530,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="19" height="11" rx="2"/><path d="M26 13.5v4"/><path d="M8 13.5v4M12 13.5v4M16 13.5v4"/></svg>
             <span class="code">BAT · 10</span>
           </div>
           <div class="card-main">
@@ -586,11 +547,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="15" r="10"/><circle cx="15" cy="15" r="6"/><circle cx="15" cy="15" r="1.8" class="fill"/><path d="M15 5v4M15 21v4M5 15h4M21 15h4"/></svg>
             <span class="code">LV · 11</span>
           </div>
           <div class="card-main">
@@ -607,11 +564,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 25h22"/><path d="M7 25V15M12 25V7M17 25V12M22 25V18"/><path d="M4 10c4-4 7 3 11 0s7 3 11 0"/></svg>
             <span class="code">THD · 12</span>
           </div>
           <div class="card-main">
@@ -628,11 +581,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v20h20"/><path d="M8 7c6 1 7 5 8 9s3 6 8 7"/><path d="M8 12c4 .8 5 3.5 6 6"/></svg>
             <span class="code">TCC · 13</span>
           </div>
           <div class="card-main">
@@ -649,11 +598,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4v11"/><path d="M6 15h18M9 19.5h12M12 24h6"/></svg>
             <span class="code">GRD · 14</span>
           </div>
           <div class="card-main">
@@ -670,11 +615,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21c6-9 14-9 20 0"/><path d="M9 14c-1-3 1-4 0-7M15 12c-1-3 1-4 0-7M21 14c-1-3 1-4 0-7"/></svg>
             <span class="code">AMP · 15</span>
           </div>
           <div class="card-main">
@@ -688,21 +629,17 @@
         </div>
       </div>
 <div class="cat-head" data-cat-head="automation" style="--cat:#22d3ee"><span class="cat-dot"></span><span data-i18n="cat-automation">🤖 Automation</span><span class="cat-count">5</span></div>
-<div class="breaker" data-href="plc-power-supply-calculator.html" data-cat="automation"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none"><line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/><rect x="6" y="7" width="18" height="18" rx="1" stroke="#22d3ee" stroke-width="1.5"/><line x1="10" y1="21" x2="20" y2="11" stroke="#22d3ee" stroke-width="1.5"/></svg><span class="code">PLC · 16</span></div><div class="card-main"><h2 class="card-title" data-i18n="plcpsu-title">PLC 24 V DC Power Supply Sizing</h2><p class="card-desc" data-i18n="plcpsu-desc">Size a 24 V DC control supply from controller, I/O, field devices and simultaneous loads, with spare margin.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="plc-power-supply-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="analog-scaling-calculator.html" data-cat="automation"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none"><line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/><rect x="6" y="7" width="18" height="18" rx="1" stroke="#22d3ee" stroke-width="1.5"/><line x1="10" y1="21" x2="20" y2="11" stroke="#22d3ee" stroke-width="1.5"/></svg><span class="code">AI · 17</span></div><div class="card-main"><h2 class="card-title" data-i18n="analog-title">Analog Scaling 4–20 mA / 0–10 V</h2><p class="card-desc" data-i18n="analog-desc">Convert loop signal to engineering units and PLC raw counts, with NAMUR NE 43 fault-band check.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="analog-scaling-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="encoder-speed-calculator.html" data-cat="automation"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none"><line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/><rect x="6" y="7" width="18" height="18" rx="1" stroke="#22d3ee" stroke-width="1.5"/><line x1="10" y1="21" x2="20" y2="11" stroke="#22d3ee" stroke-width="1.5"/></svg><span class="code">ENC · 18</span></div><div class="card-main"><h2 class="card-title" data-i18n="encoder-title">Encoder Pulse &amp; Line Speed</h2><p class="card-desc" data-i18n="encoder-desc">Counts per revolution, pulse frequency, resolution and line speed from PPR, quadrature, gear ratio and wheel diameter.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="encoder-speed-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="vfd-sizing-calculator.html" data-cat="automation"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none"><line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/><rect x="6" y="7" width="18" height="18" rx="1" stroke="#22d3ee" stroke-width="1.5"/><line x1="10" y1="21" x2="20" y2="11" stroke="#22d3ee" stroke-width="1.5"/></svg><span class="code">VFD · 19</span></div><div class="card-main"><h2 class="card-title" data-i18n="vfd-title">VFD Sizing &amp; Derating</h2><p class="card-desc" data-i18n="vfd-desc">Required drive output current with temperature/altitude derating, overload duty, and NEC/CEC conductor ampacity checks.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="vfd-sizing-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="plc-io-planner-calculator.html" data-cat="automation"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none"><line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/><rect x="6" y="7" width="18" height="18" rx="1" stroke="#22d3ee" stroke-width="1.5"/><line x1="10" y1="21" x2="20" y2="11" stroke="#22d3ee" stroke-width="1.5"/></svg><span class="code">IO · 20</span></div><div class="card-main"><h2 class="card-title" data-i18n="ioplan-title">PLC I/O Spare &amp; Module Planner</h2><p class="card-desc" data-i18n="ioplan-desc">Required I/O points with spare allowance, module count and installed spare capacity for DI/DO/AI/AO.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="plc-io-planner-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="plc-power-supply-calculator.html" data-cat="automation"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="20" height="16" rx="2"/><path d="M15.8 10 12 16h3l-1 4 4.2-6.5h-3z"/><path d="M9 7V4M21 7V4"/></svg><span class="code">PLC · 16</span></div><div class="card-main"><h2 class="card-title" data-i18n="plcpsu-title">PLC 24 V DC Power Supply Sizing</h2><p class="card-desc" data-i18n="plcpsu-desc">Size a 24 V DC control supply from controller, I/O, field devices and simultaneous loads, with spare margin.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="plc-power-supply-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="analog-scaling-calculator.html" data-cat="automation"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v20h20"/><path d="M8 21 23 8"/><circle cx="11" cy="18.4" r="1.5" class="fill"/><circle cx="20" cy="10.6" r="1.5" class="fill"/><path d="M8 8h5M8 8v5"/></svg><span class="code">AI · 17</span></div><div class="card-main"><h2 class="card-title" data-i18n="analog-title">Analog Scaling 4–20 mA / 0–10 V</h2><p class="card-desc" data-i18n="analog-desc">Convert loop signal to engineering units and PLC raw counts, with NAMUR NE 43 fault-band check.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="analog-scaling-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="encoder-speed-calculator.html" data-cat="automation"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="15" r="10"/><circle cx="15" cy="15" r="3"/><path d="M15 5v4M15 21v4M5 15h4M21 15h4M8 8l2.8 2.8M19.2 19.2 22 22M22 8l-2.8 2.8M10.8 19.2 8 22"/></svg><span class="code">ENC · 18</span></div><div class="card-main"><h2 class="card-title" data-i18n="encoder-title">Encoder Pulse &amp; Line Speed</h2><p class="card-desc" data-i18n="encoder-desc">Counts per revolution, pulse frequency, resolution and line speed from PPR, quadrature, gear ratio and wheel diameter.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="encoder-speed-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="vfd-sizing-calculator.html" data-cat="automation"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="22" height="16" rx="2"/><path d="M7 12c2.5-3.5 5-3.5 7.5 0"/><path d="M16 19h3v-4h4"/></svg><span class="code">VFD · 19</span></div><div class="card-main"><h2 class="card-title" data-i18n="vfd-title">VFD Sizing &amp; Derating</h2><p class="card-desc" data-i18n="vfd-desc">Required drive output current with temperature/altitude derating, overload duty, and NEC/CEC conductor ampacity checks.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="vfd-sizing-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="plc-io-planner-calculator.html" data-cat="automation"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="20" height="20" rx="2"/><path d="M5 12h20M5 19h20M12 5v20M19 5v20"/><circle cx="8.5" cy="8.5" r="1.3" class="fill"/><circle cx="15.5" cy="15.5" r="1.3" class="fill"/><circle cx="22" cy="22" r="1.3" class="fill"/></svg><span class="code">IO · 20</span></div><div class="card-main"><h2 class="card-title" data-i18n="ioplan-title">PLC I/O Spare &amp; Module Planner</h2><p class="card-desc" data-i18n="ioplan-desc">Required I/O points with spare allowance, module count and installed spare capacity for DI/DO/AI/AO.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="plc-io-planner-calculator.html">Open →</a></div></div></div>
 <div class="cat-head" data-cat-head="fire-alarm" style="--cat:#fb7185"><span class="cat-dot"></span><span data-i18n="cat-fire-alarm">🔥 Fire Alarm</span><span class="cat-count">6</span></div>
 <div class="breaker" data-href="fire-alarm-battery-calculator.html" data-cat="fire-alarm">
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="17" height="10" rx="2"/><path d="M24 14v4"/><path d="M12.5 9c-2 2.6-2 4.6 0 6 2-1.4 2-3.4 0-6z"/></svg>
             <span class="code">FA · 21</span>
           </div>
           <div class="card-main">
@@ -719,11 +656,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12"/><circle cx="20" cy="8" r="3"/><path d="M4 8v12h9"/><path d="M16 23h8M20 19v8" stroke-dasharray="2.5 2.5"/></svg>
             <span class="code">FA · 22</span>
           </div>
           <div class="card-main">
@@ -740,11 +673,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12v6h4l6 5V7l-6 5z"/><path d="M18.5 10.5a6 6 0 0 1 0 9M21.5 7.5a10 10 0 0 1 0 15"/></svg>
             <span class="code">FA · 23</span>
           </div>
           <div class="card-main">
@@ -761,11 +690,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h22"/><path d="M9 6a6 4.5 0 0 0 12 0"/><circle cx="15" cy="12.5" r="1.4" class="fill"/><path d="M5 21h20M5 19v4M15 19v4M25 19v4"/></svg>
             <span class="code">FA · 24</span>
           </div>
           <div class="card-main">
@@ -782,11 +707,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#fb7185" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#fb7185" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="10" width="8" height="10" rx="1.5"/><circle cx="15" cy="15" r="2"/><path d="M15 3v3.5M6 6l2.5 2.5M24 6l-2.5 2.5M3.5 15H7M23 15h3.5M6 24l2.5-2.5M24 24l-2.5-2.5"/></svg>
             <span class="code">FA · 25</span>
           </div>
           <div class="card-main">
@@ -803,11 +724,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#fb7185" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#fb7185" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="15" r="9.5"/><circle cx="15" cy="5.5" r="2" class="fill"/><circle cx="24" cy="19" r="2" class="fill"/><circle cx="6" cy="19" r="2" class="fill"/><circle cx="15" cy="15" r="2.2"/></svg>
             <span class="code">FA · 26</span>
           </div>
           <div class="card-main">
@@ -825,11 +742,7 @@
         <div class="drop"></div>
         <div class="card">
           <div class="card-icon-col">
-            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none">
-              <line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/>
-              <rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/>
-              <line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/>
-            </svg>
+            <svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h22M15 6v5"/><path d="M10 14h10M12 11h6"/><path d="M9 19l-1.5 3M15 19v3.5M21 19l1.5 3"/></svg>
             <span class="code">SPR · 27</span>
           </div>
           <div class="card-main">
@@ -843,29 +756,29 @@
         </div>
       </div>
 <div class="cat-head" data-cat-head="mechanical" style="--cat:#f2a93b"><span class="cat-dot"></span><span data-i18n="cat-mechanical">⚙ Mechanical</span><span class="cat-count">9</span></div>
-<div class="breaker" data-href="shaft-torque-power-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">ST · 28</span></div><div class="card-main"><h2 class="card-title" data-i18n="st-title">Shaft Torque & Power</h2><p class="card-desc" data-i18n="st-desc">Torque from power and speed T=9550·P/n, HP/kW conversion.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="shaft-torque-power-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="bolt-torque-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">BT · 29</span></div><div class="card-main"><h2 class="card-title" data-i18n="bt-title">Bolt Tightening Torque</h2><p class="card-desc" data-i18n="bt-desc">T=K·F·d from preload, nut factor and diameter.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="bolt-torque-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="beam-deflection-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">BD · 30</span></div><div class="card-main"><h2 class="card-title" data-i18n="bd-title">Beam Deflection</h2><p class="card-desc" data-i18n="bd-desc">Simply supported beam deflection and moment, UDL and centre point load.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="beam-deflection-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="bearing-life-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">BL · 31</span></div><div class="card-main"><h2 class="card-title" data-i18n="bl-title">Bearing Life L10</h2><p class="card-desc" data-i18n="bl-desc">Basic rating life (C/P)^p in million revolutions and hours.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="bearing-life-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="gear-ratio-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">GR · 32</span></div><div class="card-main"><h2 class="card-title" data-i18n="gr-title">Gear Ratio & Centre Distance</h2><p class="card-desc" data-i18n="gr-desc">Ratio, pitch diameters, centre distance, output speed/torque and tangential force.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="gear-ratio-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="spring-stiffness-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">SP · 33</span></div><div class="card-main"><h2 class="card-title" data-i18n="sp-title">Spring Stiffness</h2><p class="card-desc" data-i18n="sp-desc">Helical compression spring rate, force, Wahl factor and corrected shear stress.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="spring-stiffness-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="belt-length-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">BLT · 34</span></div><div class="card-main"><h2 class="card-title" data-i18n="blt-title">Belt Length & Centre Distance</h2><p class="card-desc" data-i18n="blt-desc">Open-belt exact length, wrap angle, ratio and solved centre distance.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="belt-length-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="column-buckling-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">CB · 35</span></div><div class="card-main"><h2 class="card-title" data-i18n="cb-title">Column Buckling</h2><p class="card-desc" data-i18n="cb-desc">Euler and Johnson critical load for round solid and tube columns, slenderness KL/r.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="column-buckling-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="shaft-torsion-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">TS · 36</span></div><div class="card-main"><h2 class="card-title" data-i18n="ts-title">Shaft Torsion & Twist</h2><p class="card-desc" data-i18n="ts-desc">Shear stress and angle of twist for solid and hollow round shafts.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="shaft-torsion-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="shaft-torque-power-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="16" r="6"/><circle cx="13" cy="16" r="1.6" class="fill"/><path d="M19 16h7"/><path d="M7.5 7.5A10 10 0 0 1 20 6"/><path d="M20.5 2.8 20 6.2 16.8 5.4"/></svg><span class="code">ST · 28</span></div><div class="card-main"><h2 class="card-title" data-i18n="st-title">Shaft Torque & Power</h2><p class="card-desc" data-i18n="st-desc">Torque from power and speed T=9550·P/n, HP/kW conversion.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="shaft-torque-power-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="bolt-torque-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l9.5 5.5v11L15 26l-9.5-5.5v-11z"/><circle cx="15" cy="15" r="4.5"/></svg><span class="code">BT · 29</span></div><div class="card-main"><h2 class="card-title" data-i18n="bt-title">Bolt Tightening Torque</h2><p class="card-desc" data-i18n="bt-desc">T=K·F·d from preload, nut factor and diameter.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="bolt-torque-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="beam-deflection-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10c7 6 15 6 22 0"/><path d="M6 16l-2.5 6h5zM24 16l-2.5 6h5z"/><path d="M15 4v5M12.8 7 15 9.4 17.2 7"/></svg><span class="code">BD · 30</span></div><div class="card-main"><h2 class="card-title" data-i18n="bd-title">Beam Deflection</h2><p class="card-desc" data-i18n="bd-desc">Simply supported beam deflection and moment, UDL and centre point load.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="beam-deflection-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="bearing-life-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="15" r="10"/><circle cx="15" cy="15" r="4"/><circle cx="15" cy="8" r="1.7"/><circle cx="21" cy="18.5" r="1.7"/><circle cx="9" cy="18.5" r="1.7"/></svg><span class="code">BL · 31</span></div><div class="card-main"><h2 class="card-title" data-i18n="bl-title">Bearing Life L10</h2><p class="card-desc" data-i18n="bl-desc">Basic rating life (C/P)^p in million revolutions and hours.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="bearing-life-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="gear-ratio-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="12" r="5"/><circle cx="11" cy="12" r="1.5" class="fill"/><path d="M11 4v3M11 17v3M3 12h3M16 12h3M5.3 6.3l2.1 2.1M14.6 15.6l2.1 2.1M16.7 6.3l-2.1 2.1M7.4 15.6l-2.1 2.1"/><circle cx="21.5" cy="21" r="4"/><circle cx="21.5" cy="21" r="1.3" class="fill"/></svg><span class="code">GR · 32</span></div><div class="card-main"><h2 class="card-title" data-i18n="gr-title">Gear Ratio & Centre Distance</h2><p class="card-desc" data-i18n="gr-desc">Ratio, pitch diameters, centre distance, output speed/torque and tangential force.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="gear-ratio-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="spring-stiffness-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h12"/><path d="M15 4v3l-6 3 12 3.5L9 17l12 3.5-6 2.5v3"/><path d="M9 26h12"/></svg><span class="code">SP · 33</span></div><div class="card-main"><h2 class="card-title" data-i18n="sp-title">Spring Stiffness</h2><p class="card-desc" data-i18n="sp-desc">Helical compression spring rate, force, Wahl factor and corrected shear stress.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="spring-stiffness-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="belt-length-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="15" r="5"/><circle cx="22" cy="15" r="3.5"/><path d="M9.8 10.1 21.4 11.6M9.8 19.9l11.6-1.5"/><circle cx="9" cy="15" r="1.3" class="fill"/><circle cx="22" cy="15" r="1.1" class="fill"/></svg><span class="code">BLT · 34</span></div><div class="card-main"><h2 class="card-title" data-i18n="blt-title">Belt Length & Centre Distance</h2><p class="card-desc" data-i18n="blt-desc">Open-belt exact length, wrap angle, ratio and solved centre distance.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="belt-length-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="column-buckling-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4v22M20 4v22" stroke-dasharray="2.5 2.5"/><path d="M16.5 4c-6 6-6 16 0 22"/><path d="M9 4h15M9 26h15"/></svg><span class="code">CB · 35</span></div><div class="card-main"><h2 class="card-title" data-i18n="cb-title">Column Buckling</h2><p class="card-desc" data-i18n="cb-desc">Euler and Johnson critical load for round solid and tube columns, slenderness KL/r.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="column-buckling-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="shaft-torsion-calculator.html" data-cat="mechanical"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12h16M7 18h16"/><ellipse cx="7" cy="15" rx="2.5" ry="5"/><ellipse cx="23" cy="15" rx="2.5" ry="5"/><path d="M12 7a7 7 0 0 1 7 3M18 23a7 7 0 0 1-7-3"/></svg><span class="code">TS · 36</span></div><div class="card-main"><h2 class="card-title" data-i18n="ts-title">Shaft Torsion & Twist</h2><p class="card-desc" data-i18n="ts-desc">Shear stress and angle of twist for solid and hollow round shafts.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="shaft-torsion-calculator.html">Open →</a></div></div></div>
 <div class="cat-head" data-cat-head="fluids" style="--cat:#2dd4bf"><span class="cat-dot"></span><span data-i18n="cat-fluids">🌊 Fluids & Hydraulics</span><span class="cat-count">4</span></div>
-<div class="breaker" data-href="fan-pump-affinity-calculator.html" data-cat="fluids"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">FP · 37</span></div><div class="card-main"><h2 class="card-title" data-i18n="fp-title">Fan & Pump Affinity Laws</h2><p class="card-desc" data-i18n="fp-desc">Flow ∝ speed, head ∝ speed², power ∝ speed³ — VFD energy estimate.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="fan-pump-affinity-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="pipe-pressure-drop-calculator.html" data-cat="fluids"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">HY · 38</span></div><div class="card-main"><h2 class="card-title" data-i18n="hy-title">Pipe Pressure Drop</h2><p class="card-desc" data-i18n="hy-desc">Darcy–Weisbach friction + fitting losses, Hazen–Williams cross-check.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="pipe-pressure-drop-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="hydraulic-cylinder-calculator.html" data-cat="fluids"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">HC · 39</span></div><div class="card-main"><h2 class="card-title" data-i18n="hc-title">Hydraulic Cylinder Force & Speed</h2><p class="card-desc" data-i18n="hc-desc">Extend/retract force and speed from bore, rod, pressure and flow.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="hydraulic-cylinder-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="pump-head-power-calculator.html" data-cat="fluids"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none"><line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/><rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/><line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/></svg><span class="code">PH · 40</span></div><div class="card-main"><h2 class="card-title" data-i18n="ph-title">Pump Head & Power</h2><p class="card-desc" data-i18n="ph-desc">Total head, hydraulic and shaft power from flow, lift, losses and efficiency.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="pump-head-power-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="fan-pump-affinity-calculator.html" data-cat="fluids"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="15" r="10"/><path d="M15 15c-1-5 1-8 5-9 .5 4.5-1.5 8-5 9zM15 15c5-1 8 1 9 5-4.5.5-8-1.5-9-5zM15 15c1 5-1 8-5 9-.5-4.5 1.5-8 5-9zM15 15c-5 1-8-1-9-5 4.5-.5 8 1.5 9 5z"/></svg><span class="code">FP · 37</span></div><div class="card-main"><h2 class="card-title" data-i18n="fp-title">Fan & Pump Affinity Laws</h2><p class="card-desc" data-i18n="fp-desc">Flow ∝ speed, head ∝ speed², power ∝ speed³ — VFD energy estimate.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="fan-pump-affinity-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="pipe-pressure-drop-calculator.html" data-cat="fluids"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h24M3 19h24"/><path d="M7 12v7M23 12v7"/><circle cx="15" cy="8" r="4"/><path d="M15 8l2-2.2"/></svg><span class="code">HY · 38</span></div><div class="card-main"><h2 class="card-title" data-i18n="hy-title">Pipe Pressure Drop</h2><p class="card-desc" data-i18n="hy-desc">Darcy–Weisbach friction + fitting losses, Hazen–Williams cross-check.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="pipe-pressure-drop-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="hydraulic-cylinder-calculator.html" data-cat="fluids"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="14" height="9" rx="1.5"/><path d="M18 15.5h8M23 12.5l3 3-3 3"/><path d="M9 11v9"/></svg><span class="code">HC · 39</span></div><div class="card-main"><h2 class="card-title" data-i18n="hc-title">Hydraulic Cylinder Force & Speed</h2><p class="card-desc" data-i18n="hc-desc">Extend/retract force and speed from bore, rod, pressure and flow.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="hydraulic-cylinder-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="pump-head-power-calculator.html" data-cat="fluids"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="18" r="7"/><circle cx="12" cy="18" r="2.2"/><path d="M17 13V5h6M20 2.5 23 5l-3 2.5"/><path d="M5 25h14"/></svg><span class="code">PH · 40</span></div><div class="card-main"><h2 class="card-title" data-i18n="ph-title">Pump Head & Power</h2><p class="card-desc" data-i18n="ph-desc">Total head, hydraulic and shaft power from flow, lift, losses and efficiency.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="pump-head-power-calculator.html">Open →</a></div></div></div>
 <div class="cat-head" data-cat-head="thermal" style="--cat:#a78bfa"><span class="cat-dot"></span><span data-i18n="cat-thermal">🌡 Thermal & Pressure</span><span class="cat-count">3</span></div>
-<div class="breaker" data-href="thermal-expansion-calculator.html" data-cat="thermal"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">TE · 41</span></div><div class="card-main"><h2 class="card-title" data-i18n="te-title">Thermal Expansion</h2><p class="card-desc" data-i18n="te-desc">Free length change ΔL = α·L·ΔT and fully-restrained thermal stress and force.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="thermal-expansion-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="pressure-vessel-calculator.html" data-cat="thermal"><div class="drop"></div><div class="card"><div class="card-icon-col"><span class="code">PV · 42</span></div><div class="card-main"><h2 class="card-title" data-i18n="pv-title">Thin-Wall Pressure Vessel</h2><p class="card-desc" data-i18n="pv-desc">Hoop and longitudinal membrane stress, von Mises and screening wall thickness.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="pressure-vessel-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="heat-conduction-calculator.html" data-cat="thermal"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none"><line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/><rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/><line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/></svg><span class="code">HT · 43</span></div><div class="card-main"><h2 class="card-title" data-i18n="ht-title">Heat Conduction (Fourier)</h2><p class="card-desc" data-i18n="ht-desc">Steady conduction through a flat wall: heat rate, flux and thermal resistance.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="heat-conduction-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="thermal-expansion-calculator.html" data-cat="thermal"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="13" width="16" height="5" rx="1"/><path d="M4 9h22M4 9l3-2.5M4 9l3 2.5M26 9l-3-2.5M26 9l-3 2.5"/><path d="M11 24c-1-2 1-2.5 0-4M16 24c-1-2 1-2.5 0-4M21 24c-1-2 1-2.5 0-4"/></svg><span class="code">TE · 41</span></div><div class="card-main"><h2 class="card-title" data-i18n="te-title">Thermal Expansion</h2><p class="card-desc" data-i18n="te-desc">Free length change ΔL = α·L·ΔT and fully-restrained thermal stress and force.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="thermal-expansion-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="pressure-vessel-calculator.html" data-cat="thermal"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="22" height="12" rx="6"/><path d="M10 9v12M20 9v12"/><path d="M13 21v3M9 24h8"/></svg><span class="code">PV · 42</span></div><div class="card-main"><h2 class="card-title" data-i18n="pv-title">Thin-Wall Pressure Vessel</h2><p class="card-desc" data-i18n="pv-desc">Hoop and longitudinal membrane stress, von Mises and screening wall thickness.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="pressure-vessel-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="heat-conduction-calculator.html" data-cat="thermal"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4v22M18 4v22"/><path d="M4 15h17M17.5 11 21 15l-3.5 4"/><path d="M7 8c-1-2 1-2.5 0-4M7 25c-1-2 1-2.5 0-4"/></svg><span class="code">HT · 43</span></div><div class="card-main"><h2 class="card-title" data-i18n="ht-title">Heat Conduction (Fourier)</h2><p class="card-desc" data-i18n="ht-desc">Steady conduction through a flat wall: heat rate, flux and thermal resistance.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="heat-conduction-calculator.html">Open →</a></div></div></div>
 <div class="cat-head" data-cat-head="hvac" style="--cat:#4ade80"><span class="cat-dot"></span><span data-i18n="cat-hvac">❄ HVAC</span><span class="cat-count">1</span></div>
-<div class="breaker" data-href="duct-sizing-calculator.html" data-cat="hvac"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none"><line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/><rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/><line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/></svg><span class="code">DUCT · 44</span></div><div class="card-main"><h2 class="card-title" data-i18n="duct-title">HVAC Duct Sizing</h2><p class="card-desc" data-i18n="duct-desc">Round duct diameter and velocity from airflow; rectangular equivalent diameter.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="duct-sizing-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="duct-sizing-calculator.html" data-cat="hvac"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="15" r="9"/><path d="M4 15h18"/><path d="M23 10h4v10h-4"/></svg><span class="code">DUCT · 44</span></div><div class="card-main"><h2 class="card-title" data-i18n="duct-title">HVAC Duct Sizing</h2><p class="card-desc" data-i18n="duct-desc">Round duct diameter and velocity from airflow; rectangular equivalent diameter.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="duct-sizing-calculator.html">Open →</a></div></div></div>
 <div class="cat-head" data-cat-head="civil" style="--cat:#eab308"><span class="cat-dot"></span><span data-i18n="cat-civil">🏗 Civil & Structural</span><span class="cat-count">2</span></div>
-<div class="breaker" data-href="slope-grade-calculator.html" data-cat="civil"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none"><line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/><rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/><line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/></svg><span class="code">SL · 45</span></div><div class="card-main"><h2 class="card-title" data-i18n="sl-title">Slope & Grade</h2><p class="card-desc" data-i18n="sl-desc">Grade %, angle, ratio and rise/run conversion for ramps, roads and drainage.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="slope-grade-calculator.html">Open →</a></div></div></div>
-<div class="breaker" data-href="concrete-volume-calculator.html" data-cat="civil"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none"><line x1="15" y1="0" x2="15" y2="7" stroke="#4d6b8a" stroke-width="1.5"/><rect x="6" y="7" width="18" height="18" rx="1" stroke="#43c17e" stroke-width="1.5"/><line x1="10" y1="21" x2="20" y2="11" stroke="#43c17e" stroke-width="1.5"/></svg><span class="code">CONC · 46</span></div><div class="card-main"><h2 class="card-title" data-i18n="conc-title">Concrete Volume</h2><p class="card-desc" data-i18n="conc-desc">Slab, footing and column volume with waste allowance and truck loads.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="concrete-volume-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="slope-grade-calculator.html" data-cat="civil"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24h22L4 9z"/><path d="M4 24a12 12 0 0 0 8.5-3.2"/><path d="M4 24v-6"/></svg><span class="code">SL · 45</span></div><div class="card-main"><h2 class="card-title" data-i18n="sl-title">Slope & Grade</h2><p class="card-desc" data-i18n="sl-desc">Grade %, angle, ratio and rise/run conversion for ramps, roads and drainage.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="slope-grade-calculator.html">Open →</a></div></div></div>
+<div class="breaker" data-href="concrete-volume-calculator.html" data-cat="civil"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l10-4 10 4v10l-10 4-10-4z"/><path d="M5 11l10 4 10-4M15 15v10"/><circle cx="10" cy="18" r="1" class="fill"/><circle cx="20" cy="18" r="1" class="fill"/></svg><span class="code">CONC · 46</span></div><div class="card-main"><h2 class="card-title" data-i18n="conc-title">Concrete Volume</h2><p class="card-desc" data-i18n="conc-desc">Slab, footing and column volume with waste allowance and truck loads.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="concrete-volume-calculator.html">Open →</a></div></div></div>
 
 
     </div>
