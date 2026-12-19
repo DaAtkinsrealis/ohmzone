@@ -133,6 +133,25 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .chk input{margin:0;flex:none}
 @media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
 @media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the gear ratio of a spur gear pair calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Ratio i = z2/z1, the gear teeth divided by the pinion teeth. Output speed n2 = n1/i, so a 20-tooth pinion driving a 60-tooth gear gives i = 3.00 and one third of the input speed. An external pair also reverses the direction of rotation."}}, {"@type": "Question", "name": "How do module and teeth set the centre distance?", "acceptedAnswer": {"@type": "Answer", "text": "Pitch diameter d = m·z for each gear, and centre distance a = m(z1+z2)/2 for a standard external spur pair without profile shift. Module 3 mm with 20 and 60 teeth gives pitch diameters of 60 and 180 mm and a centre distance of 120 mm."}}, {"@type": "Question", "name": "How are output torque and tangential tooth force found?", "acceptedAnswer": {"@type": "Answer", "text": "Output torque T2 = T1·i·η, where η is the mesh efficiency as a fraction. Tangential force at the pitch circle Ft = 2T1/d1, with T1 in N·m and d1 in metres. This page does not check tooth bending or contact strength."}}]}

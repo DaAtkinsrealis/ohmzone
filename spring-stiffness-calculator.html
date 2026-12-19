@@ -133,6 +133,25 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .chk input{margin:0;flex:none}
 @media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
 @media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the rate of a helical compression spring calculated?", "acceptedAnswer": {"@type": "Answer", "text": "For a round-wire helical compression spring, k = G·d^4/(8·D^3·Na), where G is the shear modulus, d the wire diameter, D the mean coil diameter and Na the number of active coils. With G in GPa (1 GPa = 1000 N/mm²) and d and D in mm, k comes out in N/mm. Force at a deflection x is F = k·x."}}, {"@type": "Question", "name": "What are the spring index and the Wahl factor?", "acceptedAnswer": {"@type": "Answer", "text": "The spring index C = D/d compares mean coil diameter with wire diameter; about 4 to 12 is the usual practical range. The Wahl factor Kw = (4C-1)/(4C-4) + 0.615/C corrects the nominal torsional shear stress for wire curvature and direct shear, giving the corrected stress tau = Kw·8·F·D/(pi·d^3), which peaks at the inside of the coil."}}, {"@type": "Question", "name": "Does the corrected shear stress tell me the spring is safe?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page computes the stress but does not check it against a material allowable. The allowable depends on the wire material and grade, wire diameter, static versus fatigue duty, presetting or shot peening, and temperature. Compare the stress — including at solid height — with the spring manufacturer's data or the applicable standard for the actual material before using the spring."}}]}

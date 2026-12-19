@@ -133,6 +133,25 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .chk input{margin:0;flex:none}
 @media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
 @media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the fan and pump affinity laws?", "acceptedAnswer": {"@type": "Answer", "text": "For the same machine at a different speed (or impeller trim), flow varies with the speed ratio r, head or pressure rise with r², and shaft power with r³: Q2 = Q1·r, H2 = H1·r², P2 = P1·r³. At 80 % speed, flow is 80 %, head 64 % and power about 51 % of the original."}}, {"@type": "Question", "name": "Why is the real saving often smaller than the cubic law suggests?", "acceptedAnswer": {"@type": "Answer", "text": "The cubic saving assumes a friction-dominated system curve passing through the origin and roughly constant efficiency. Static head or a fixed pressure requirement must still be overcome at reduced speed, so flow falls faster and the real power saving is smaller. VFD and motor part-load losses, also not included here, reduce the net electrical saving further."}}, {"@type": "Question", "name": "What should be checked before slowing a fan or pump with a VFD?", "acceptedAnswer": {"@type": "Answer", "text": "Check the minimum speed for the process and for motor cooling (shaft-mounted fan), NPSH and cavitation margin for pumps, and fan stall or surge at low flow. Also confirm the motor and VFD ratings if speed is increased, since power rises with the cube of speed."}}]}

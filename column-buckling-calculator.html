@@ -133,6 +133,25 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .chk input{margin:0;flex:none}
 @media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
 @media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the Euler critical load of a column calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Critical stress σcr = π²E/λ² with slenderness λ = KL/r, and Pcr = σcr·A. A solid Ø60 mm steel bar, 3 m long, K = 1, has r = 15 mm, λ = 200, σcr = 49.3 MPa and Pcr = 139.5 kN — far below its 1004 kN squash load."}}, {"@type": "Question", "name": "When does Johnson's formula replace Euler?", "acceptedAnswer": {"@type": "Answer", "text": "For stockier columns, λ below λc = √(2π²E/fy), yielding interacts with buckling and Johnson's parabola σcr = fy − fy²λ²/(4π²E) gives a lower, more realistic stress than Euler. Above λc the column buckles elastically and Euler governs."}}, {"@type": "Question", "name": "Does higher yield strength raise the buckling load?", "acceptedAnswer": {"@type": "Answer", "text": "Only for stocky columns. A slender Euler column depends on E and geometry alone, so going from 355 MPa to 690 MPa steel barely changes Pcr; a larger diameter or shorter unbraced length helps far more."}}]}
