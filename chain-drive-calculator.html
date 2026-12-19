@@ -102,6 +102,24 @@ input,select{min-width:0;max-width:100%}
 .faq h3{font-size:14.5px;margin:14px 0 4px;color:var(--text);overflow-wrap:anywhere}
 .faq p{color:var(--text2);font-size:14px;margin:0;overflow-wrap:anywhere}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* OhmZone aesthetic unification 2026-12-19 — inject before </style> on calculator pages */
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+body{font-size:15px;line-height:1.6;letter-spacing:.002em}
+.panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+.sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
+label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
+input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+input{padding-right:14px;font-family:var(--mono)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
+.io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
+.io-row label{min-height:2.7em}
+.io-total{padding-top:34px;text-align:right;font-size:17px}
+.io-del{margin-top:30px;height:48px;border-color:rgba(248,113,113,.45);color:#FCA5A5;background:rgba(127,29,29,.14)}
+.io-del:hover{background:rgba(127,29,29,.3)}
+.io-sub{font-size:12px!important}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many pitches of roller chain do I need?", "acceptedAnswer": {"@type": "Answer", "text": "With pitch p, sprocket teeth z1 and z2 and centre distance C, the length in pitches is Lp = 2C/p + (z1+z2)/2 + ((z2-z1)/(2pi))^2 x p/C. Round up to the next even number of pitches so a standard connecting link can be used without an offset link, then recompute the actual centre distance for that pitch count."}}, {"@type": "Question", "name": "Why round to an even number of chain pitches?", "acceptedAnswer": {"@type": "Answer", "text": "An even pitch count closes with a standard connecting (master) link. An odd count needs an offset (half) link, which is weaker and should be avoided on power drives where possible; adjusting the centre distance to suit an even count is preferred."}}, {"@type": "Question", "name": "What centre distance should a chain drive use?", "acceptedAnswer": {"@type": "Answer", "text": "A common screening range is about 30 to 50 pitches, with the actual centre distance set by the even pitch count and take-up adjustment for wear. Confirm the range, sag and adjustment with the chain manufacturer's catalogue for the selected chain."}}, {"@type": "Question", "name": "How fast is the chain and what is the tight-side tension?", "acceptedAnswer": {"@type": "Answer", "text": "Chain speed v = z1 x p x n1 / 60000 in m/s with p in mm and n1 in rpm. The effective tight-side pull is approximately F = 1000 x P / v newtons with P in kW, before service factors, centrifugal and sag effects from the manufacturer rating procedure."}}]}</script></head><body>
 

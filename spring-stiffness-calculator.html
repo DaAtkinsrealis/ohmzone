@@ -102,6 +102,24 @@ input,select{min-width:0;max-width:100%}
 .faq h3{font-size:14.5px;margin:14px 0 4px;color:var(--text);overflow-wrap:anywhere}
 .faq p{color:var(--text2);font-size:14px;margin:0;overflow-wrap:anywhere}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* OhmZone aesthetic unification 2026-12-19 — inject before </style> on calculator pages */
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+body{font-size:15px;line-height:1.6;letter-spacing:.002em}
+.panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+.sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
+label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
+input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+input{padding-right:14px;font-family:var(--mono)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
+.io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
+.io-row label{min-height:2.7em}
+.io-total{padding-top:34px;text-align:right;font-size:17px}
+.io-del{margin-top:30px;height:48px;border-color:rgba(248,113,113,.45);color:#FCA5A5;background:rgba(127,29,29,.14)}
+.io-del:hover{background:rgba(127,29,29,.3)}
+.io-sub{font-size:12px!important}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the rate of a helical compression spring calculated?", "acceptedAnswer": {"@type": "Answer", "text": "For a round-wire helical compression spring, k = G·d^4/(8·D^3·Na), where G is the shear modulus, d the wire diameter, D the mean coil diameter and Na the number of active coils. With G in GPa (1 GPa = 1000 N/mm²) and d and D in mm, k comes out in N/mm. Force at a deflection x is F = k·x."}}, {"@type": "Question", "name": "What are the spring index and the Wahl factor?", "acceptedAnswer": {"@type": "Answer", "text": "The spring index C = D/d compares mean coil diameter with wire diameter; about 4 to 12 is the usual practical range. The Wahl factor Kw = (4C-1)/(4C-4) + 0.615/C corrects the nominal torsional shear stress for wire curvature and direct shear, giving the corrected stress tau = Kw·8·F·D/(pi·d^3), which peaks at the inside of the coil."}}, {"@type": "Question", "name": "Does the corrected shear stress tell me the spring is safe?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page computes the stress but does not check it against a material allowable. The allowable depends on the wire material and grade, wire diameter, static versus fatigue duty, presetting or shot peening, and temperature. Compare the stress — including at solid height — with the spring manufacturer's data or the applicable standard for the actual material before using the spring."}}]}
