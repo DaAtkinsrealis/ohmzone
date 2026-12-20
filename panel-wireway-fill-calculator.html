@@ -149,7 +149,7 @@ function calc(){const W=parseFloat($s('dw')),H=parseFloat($s('dh')),lim=parseFlo
 const wa=$('n1')*parseFloat($s('a1'))+$('n2')*parseFloat($s('a2'))+$('n3')*parseFloat($s('a3'));
 const da=W*H,fill=da>0?wa/da*100:0,fillsp=fill*(1+$('spare')/100);
 const sizes=[[25,40],[25,60],[40,40],[40,60],[40,80],[60,60],[60,80],[80,60],[80,80],[100,80],[100,100],[120,100]];
-let rec='—';for(const s of sizes){if(wa*(1+$('spare')/100)/(s[0]*s[1])*100<=lim){rec=s[0]+'×'+s[1]+' mm';break;}}
+sizes.sort((a,b)=>a[0]*a[1]-b[0]*b[1]);let rec='—';for(const s of sizes){if(wa*(1+$('spare')/100)/(s[0]*s[1])*100<=lim){rec=s[0]+'×'+s[1]+' mm';break;}}
 hero(pct(fill,1),t('fill'));
 rows([[t('wirearea'),fmt(wa,0)+' mm²'],[t('ductarea'),fmt(da,0)+' mm²'],[t('fillspare'),pct(fillsp,1)],[t('sparearea'),fmt(Math.max(da*lim/100-wa,0),0)+' mm²'],[t('rec'),rec]]);
 warn(fillsp>lim?t('wfill'):'');}
