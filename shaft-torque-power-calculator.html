@@ -236,8 +236,8 @@ row('Power / Puissance',fmt(kw,2)+' kW · '+fmt(kw*1.34102,1)+' HP')+
 row('Speed / Vitesse',fmt(n,0)+' rpm · ω = '+fmt(2*Math.PI*n/60,1)+' rad/s')+
 row('Design torque (× SF) / Couple de calcul',fmt(td,1)+' N·m')+
 row('Min. solid shaft Ø (torsion) / Ø min. arbre plein',fmt(dmm,1)+' mm · '+fmt(dmm/25.4,2)+' in')+
-($('drive').value==='gear'?row('Gearbox output / Sortie réducteur',fmt(n/Math.max(num('ratio'),0.01),1)+' rpm · '+fmt(t*Math.max(num('ratio'),0.01)*Math.min(num('eta'),100)/100,0)+' N·m')+row('Output power (η) / Puissance sortie',fmt(kw*Math.min(num('eta'),100)/100,2)+' kW'):'')+
-($('drive').value==='belt'&&num('d1')>0&&num('d2')>0?row('Belt/chain ratio i = d₂/d₁ / Rapport i',fmt(num('d2')/num('d1'),3))+row('Driven shaft / Arbre mené',fmt(n*num('d1')/num('d2'),1)+' rpm · '+fmt(t*num('d2')/num('d1')*Math.min(num('eta'),100)/100,0)+' N·m')+row('Belt speed (Ø in mm) / Vitesse courroie',fmt(Math.PI*(num('d1')/1000)*n/60,1)+' m/s · ΔF = '+fmt(2*t/(num('d1')/1000)/1000,2)+' kN'):'')+
+($('drive').value==='gear'?row('Gearbox output / Sortie réducteur',fmt(n/Math.max(num('ratio'),0.01),1)+' rpm · '+fmt(t*Math.max(num('ratio'),0.01)*Math.min(Math.max(num('eta'),0),100)/100,0)+' N·m')+row('Output power (η) / Puissance sortie',fmt(kw*Math.min(Math.max(num('eta'),0),100)/100,2)+' kW'):'')+
+($('drive').value==='belt'&&num('d1')>0&&num('d2')>0?row('Belt/chain ratio i = d₂/d₁ / Rapport i',fmt(num('d2')/num('d1'),3))+row('Driven shaft / Arbre mené',fmt(n*num('d1')/num('d2'),1)+' rpm · '+fmt(t*num('d2')/num('d1')*Math.min(Math.max(num('eta'),0),100)/100,0)+' N·m')+row('Belt speed (Ø in mm) / Vitesse courroie',fmt(Math.PI*(num('d1')/1000)*n/60,1)+' m/s · ΔF = '+fmt(2*t/(num('d1')/1000)/1000,2)+' kN'):'')+
 row('Motor rated torque (NEMA '+$('nema').value+') / Couple nominal moteur',fmt(t,1)+' N·m')+
 row('Load vs rated / Charge vs nominal',fmt(num('loadT')/t*100,0)+'% · '+(num('loadT')<=t?'within rated / dans le nominal':'⚠ above rated / au-dessus du nominal'))+
 row('Starting (locked-rotor) torque / Couple de démarrage',fmt(t*num('lrt'),0)+' N·m ('+fmt(num('lrt'),2)+'× rated)')+

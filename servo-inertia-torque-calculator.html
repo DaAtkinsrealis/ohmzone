@@ -144,10 +144,11 @@ const TITLES={en:"Servo Inertia Ratio & Acceleration Torque — OhmZone",fr:"Rap
 const ARIA={en:"Servo motor gear and load inertia",fr:"Servomoteur, réducteur et inertie de charge",zh:"伺服电机、齿轮与负载惯量",es:"Servomotor, reductor e inercia de carga"};
 function setLang(l){LANG=l;document.documentElement.lang=l;document.title=TITLES[l]||TITLES.en;const _svg=document.querySelector('.diagram svg');if(_svg)_svg.setAttribute('aria-label',ARIA[l]||ARIA.en);document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset[l])e.textContent=e.dataset[l];});['en','fr','zh','es'].forEach(x=>document.getElementById('btn-'+x).classList.toggle('active',x===l));try{localStorage.setItem('ohmzone-lang',l)}catch(e){}calc();}
 function calc(){const i=Math.max($('gear'),0.01),jm=$('jm'),jlref=$('jl')/(i*i),ratio=jm>0?jlref/jm:0;
+if(!(jm>0&&$('jl')>=0&&$('gear')>0&&$('dn')>=0&&$('ta')>0&&$('trated')>=0&&$('tpeak')>=0)){hero('—',t('ratio'));rows([]);warn('⚠ Check inputs: Jm and accel time > 0, other values ≥ 0. / Vérifiez les données.');return}
 const dw=$('dn')*2*Math.PI/60,ta=Math.max($('ta'),0.001),alpha=dw/ta;
 const tacc=(jm+jlref)*1e-4*alpha,treq=tacc+$('tl');
 const lim=$s('app')==='precision'?3:($s('app')==='general'?5:12);
-const verdict=ratio<=3?t('vex'):ratio<=5?t('vgood'):ratio<=lim?t('vok'):t('vpoor');
+const verdict=ratio>lim?t('vpoor'):ratio<=3?t('vex'):ratio<=5?t('vgood'):t('vok');
 hero(fmt(ratio,2)+' : 1',t('ratio'));
 rows([[t('jlref'),fmt(jlref,2)+' kg·cm²'],[t('jtot'),fmt(jm+jlref,2)+' kg·cm²'],[t('alpha'),fmt(alpha,0)+' rad/s²'],[t('tacc'),fmt(tacc,2)+' N·m'],[t('treq'),fmt(treq,2)+' N·m'],[t('peakuse'),fmt($('tpeak')>0?treq/$('tpeak')*100:0,0)+' %'],[t('rateduse'),fmt($('trated')>0?treq/$('trated')*100:0,0)+' %'],[t('verdict'),verdict]]);
 warn(treq>$('tpeak')?t('wpeak'):'');}

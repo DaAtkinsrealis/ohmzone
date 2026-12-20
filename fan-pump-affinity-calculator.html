@@ -228,7 +228,7 @@ const fmt=(x,d=1)=>isFinite(x)?x.toLocaleString('en-CA',{minimumFractionDigits:d
 const sgn=(x,d=2)=>isFinite(x)?(x>0?'+':'')+fmt(x,d):'—';
 
 function calc(){let Q1=num('Q1'),H1=num('H1'),P1=num('P1'),n1=num('n1'),n2=num('n2'),hpy=num('hpy'),price=num('price'),dR=num('dRatio');
-let r=n1>0?(n2/n1)*dR:NaN, Q2=Q1*r, H2=H1*r*r, P2=P1*Math.pow(r,3);
+let r=(n1>0&&n2>=0&&dR>0&&Q1>=0&&H1>=0&&P1>=0)?(n2/n1)*dR:NaN, Q2=Q1*r, H2=H1*r*r, P2=P1*Math.pow(r,3);
 let dP=P2-P1, dPct=P1>0?100*dP/P1:NaN, dE=dP*hpy, dC=dE*price;
 $('hero').innerHTML=fmt(P2,2)+' <small>kW &nbsp;·&nbsp; '+fmt(P1>0?100*P2/P1:NaN,1)+' % of P1</small>';
 $('rows').innerHTML=

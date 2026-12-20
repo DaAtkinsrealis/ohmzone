@@ -232,7 +232,7 @@ let A=Math.PI*D*D/4,v=D>0?Q/A:NaN,Re=mu>0?rho*v*D/mu:NaN;
 let f=Re<2300?(Re>0?64/Re:NaN):Math.pow(-1.8*Math.log10(Math.pow(eps/D/3.7,1.11)+6.9/Re),-2);
 let vh=v*v/(2*g),hf=f*(L/D)*vh,hm=K*vh,ht=hf+hm,dp=rho*g*ht/1000;
 let hw=(C>0&&D>0)?10.67*L*Math.pow(Q,1.852)/(Math.pow(C,1.852)*Math.pow(D,4.87)):NaN;
-let regime=Re<2300?'laminar / laminaire':(Re<4000?'transition':'turbulent');
+let regime=!(Re>0)?'—':(Re<2300?'laminar / laminaire':(Re<4000?'transition':'turbulent'));
 $('hero').innerHTML=fmt(ht,2)+' <small>m &nbsp;·&nbsp; '+fmt(dp,1)+' kPa</small>';
 $('rows').innerHTML=
 row('Velocity v / Vitesse v',fmt(v,2)+' m/s')+

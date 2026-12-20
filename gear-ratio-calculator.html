@@ -222,7 +222,7 @@ img,svg{max-width:100%}
 function setLang(l){document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-fr').classList.toggle('active',l==='fr');document.getElementById('btn-zh').classList.toggle('active',l==='zh');document.getElementById('btn-es').classList.toggle('active',l==='es');document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset[l])e.innerHTML=e.dataset[l]});try{localStorage.setItem('ohmzone-lang',l)}catch(e){} if(window.calc)calc();}
 const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value)||0;
 const fmt=(x,d=1)=>isFinite(x)?x.toLocaleString('en-CA',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
-function calc(){let m=num('m'),z1=num('z1'),z2=num('z2'),n1=num('n1'),T1=num('T1'),eta=num('eta')/100;
+function calc(){let m=num('m'),z1=num('z1'),z2=num('z2'),n1=num('n1'),T1=num('T1'),eta=Math.min(1,Math.max(0,num('eta')/100));
 let i=z1>0?z2/z1:NaN,d1=m*z1,d2=m*z2,a=m*(z1+z2)/2;
 let n2=i>0?n1/i:NaN,T2=T1*i*eta;
 let v=Math.PI*(d1/1000)*n1/60,Ft=d1>0?2*T1/(d1/1000):NaN;
