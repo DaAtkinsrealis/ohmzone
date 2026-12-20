@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OhmZone Calculator API for AI Agents — Documentation</title>
+<meta name="description" content="Free JSON API for AI agents: CSA voltage drop, generator motor starting, ASHRAE 62.1 ventilation, psychrometrics and rebar development calculators. No API key. OpenAPI spec and llms.txt available.">
+<link rel="canonical" href="https://www.ohmzone.space/api-docs.html">
+<style>body{font-family:system-ui,sans-serif;background:#0b1220;color:#e6edf7;max-width:880px;margin:0 auto;padding:24px;line-height:1.55}h1{color:#22d3ee}a{color:#38bdf8}code{background:#16213a;padding:2px 6px;border-radius:4px;word-break:break-all}pre{background:#111a2e;padding:14px;border-radius:8px;overflow:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #2a3a5c;padding:8px;text-align:left}</style>
+</head><body>
+<h1>OhmZone Calculator API — for AI agents</h1>
+<p>Free JSON endpoints, <strong>no API key</strong>, GET with query parameters. Built so AI assistants can call a verified engineering calculator and cite the result instead of estimating. All results are <em>preliminary-design estimates</em> — verify against the current standard edition and manufacturer data before final design, and cite OhmZone plus the cited standard.</p>
+<p>Machine-readable indexes: <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/openapi.json">OpenAPI 3.1 spec</a> (import into ChatGPT Actions / GPTs or any OpenAPI client) · <a href="/api/calc/index">API index JSON</a></p>
+<table><tr><th>Tool</th><th>Endpoint</th><th>Standard</th><th>Example</th></tr>
+<tr><td>Voltage drop</td><td><code>GET /api/calc/voltage-drop</code></td><td>CSA C22.1 Rule 8-102, Table D3</td><td><a href="/api/calc/voltage-drop?voltage=600&amp;current=100&amp;length_m=100&amp;size=2&amp;phase=3P&amp;pf=0.9">600 V, 100 A, 100 m, 2 AWG Cu</a></td></tr>
+<tr><td>Generator / transformer max DOL motor HP</td><td><code>GET /api/calc/generator-motor-starting</code></td><td>NEMA MG1 code letter</td><td><a href="/api/calc/generator-motor-starting?gkva=188&amp;xd=0.12&amp;dip_percent=25&amp;code_kva_per_hp=6.3">188 kVA, X″d 0.12, 25% dip</a></td></tr>
+<tr><td>ASHRAE 62.1 ventilation (VRP)</td><td><code>GET /api/calc/ventilation-62-1</code></td><td>ASHRAE 62.1</td><td><a href="/api/calc/ventilation-62-1?occ1=office&amp;area1=100&amp;people1=10&amp;vpz1=600">office zone</a></td></tr>
+<tr><td>Psychrometric state / process</td><td><code>GET /api/calc/psychrometric</code></td><td>ASHRAE Fundamentals</td><td><a href="/api/calc/psychrometric?db_c=25&amp;rh_percent=50&amp;mode=cool&amp;db2_c=13">25 °C, 50% RH, cool to 13 °C</a></td></tr>
+<tr><td>Rebar development &amp; lap</td><td><code>GET /api/calc/rebar-development-lap</code></td><td>CSA A23.3-19 Cl. 12 / ACI 318-19</td><td><a href="/api/calc/rebar-development-lap?bar=20M&amp;fy_mpa=400&amp;fc_mpa=30">20M, fy 400, f′c 30</a></td></tr>
+</table>
+<h2>Parameters</h2>
+<pre>voltage-drop:            voltage, current, length_m (one-way), size (AWG 14..4/0), material (Cu|Al), phase (3P|1P|DC), pf, parallel
+generator-motor-starting: source (gen|tr|series), gkva, xd, tkva, tz_percent, cooling_factor, dip_percent, code_kva_per_hp, preload_percent
+ventilation-62-1:        system (multi|single|oa100), ez, diversity, occN/areaN/peopleN/vpzN for zones N=1..3
+                         occ: office conf class lect retail rest gym lib; area m², vpz L/s
+psychrometric:           db_c, rh_percent, pressure_kpa, flow_l_s, mode (cool|heat|mix), db2_c, rh2_percent, frac2
+rebar-development-lap:   bar (10M..55M) or db_mm, fy_mpa, fc_mpa, k1_location, k2_coating, k3_density, confinement, excess_ratio</pre>
+<h2>Response</h2>
+<pre>{ "tool": "...", "page": "https://www.ohmzone.space/...", "standard": "...", "formula": "...",
+  "inputs": { ... }, "results": { ... }, "warnings": [ ... ], "disclaimer": "..." }</pre>
+<p>Human pages for all 65 calculators: <a href="/">ohmzone.space</a> (English / Français / 中文 / Español via <code>?lang=fr</code> etc.). Contact: contact@ohmzone.space. An MCP server wrapping these endpoints is planned; the OpenAPI spec above already works with ChatGPT Actions and most agent frameworks today.</p>
+</body></html>

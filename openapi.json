@@ -1,0 +1,286 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "OhmZone Calculator API",
+  "version": "1.0.0",
+  "description": "Free engineering calculators (CSA/CEC/ASHRAE context) callable by AI agents. Preliminary-design estimates only.",
+  "contact": {
+   "email": "contact@ohmzone.space"
+  }
+ },
+ "servers": [
+  {
+   "url": "https://www.ohmzone.space"
+  }
+ ],
+ "paths": {
+  "/api/calc/voltage-drop": {
+   "get": {
+    "operationId": "calc_voltage_drop",
+    "summary": "OhmZone voltage-drop calculator (CSA C22.1 Rule 8-102, Table D3)",
+    "parameters": [
+     {
+      "name": "voltage",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "current",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "length_m",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "phase",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "pf",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON calculation result with inputs, results, formula, standard, warnings",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/calc/generator-motor-starting": {
+   "get": {
+    "operationId": "calc_generator_motor_starting",
+    "summary": "OhmZone generator-motor-starting calculator (NEMA MG1 code letter; Kohler dip model)",
+    "parameters": [
+     {
+      "name": "gkva",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "xd",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "dip_percent",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "code_kva_per_hp",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON calculation result with inputs, results, formula, standard, warnings",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/calc/ventilation-62-1": {
+   "get": {
+    "operationId": "calc_ventilation_62_1",
+    "summary": "OhmZone ventilation-62-1 calculator (ASHRAE 62.1 VRP)",
+    "parameters": [
+     {
+      "name": "occ1",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "area1",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "people1",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "vpz1",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON calculation result with inputs, results, formula, standard, warnings",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/calc/psychrometric": {
+   "get": {
+    "operationId": "calc_psychrometric",
+    "summary": "OhmZone psychrometric calculator (ASHRAE Fundamentals)",
+    "parameters": [
+     {
+      "name": "db_c",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "rh_percent",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "mode",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "db2_c",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON calculation result with inputs, results, formula, standard, warnings",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/calc/rebar-development-lap": {
+   "get": {
+    "operationId": "calc_rebar_development_lap",
+    "summary": "OhmZone rebar-development-lap calculator (CSA A23.3-19 Cl.12 / ACI 318-19)",
+    "parameters": [
+     {
+      "name": "bar",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "fy_mpa",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "fc_mpa",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON calculation result with inputs, results, formula, standard, warnings",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

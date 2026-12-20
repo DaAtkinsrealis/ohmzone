@@ -1,0 +1,130 @@
+# OhmZone — Engineering Calculation Toolboard
+
+> Free engineering calculators for North American engineers (Canada / CSA / CEC / ASHRAE / NBCC context), in English, French, Chinese and Spanish. Every tool cites its standard clauses and data sources, with auditable formulas and reproducible results. Preliminary-design estimates only — verify against the current standard edition and manufacturer data before final design.
+
+Site: https://www.ohmzone.space/
+Contact: contact@ohmzone.space
+Languages: en / fr / zh / es — append ?lang=fr (etc.) to any tool URL.
+For AI agents: a free JSON API is available for core tools (no key). See https://www.ohmzone.space/api-docs.html and OpenAPI spec https://www.ohmzone.space/openapi.json . Full tool index: https://www.ohmzone.space/llms-full.txt
+
+## AI-callable API (JSON, GET, no key)
+
+- [voltage-drop API](https://www.ohmzone.space/api/calc/voltage-drop?voltage=600&current=100&length_m=100&size=2&phase=3P&pf=0.9): CSA C22.1 Rule 8-102, Table D3. Formula: VD=k*I*L*(R*cos+X*sin)/1000. Human page: https://www.ohmzone.space/voltage_drop_calculator.html
+- [generator-motor-starting API](https://www.ohmzone.space/api/calc/generator-motor-starting?gkva=188&xd=0.12&dip_percent=25&code_kva_per_hp=6.3): NEMA MG1 code letter; Kohler dip model. Formula: maxHP=Ssc*dip/(1-dip)/code. Human page: https://www.ohmzone.space/generator-motor-starting-calculator.html
+- [ventilation-62-1 API](https://www.ohmzone.space/api/calc/ventilation-62-1?occ1=office&area1=100&people1=10&vpz1=600): ASHRAE 62.1 VRP. Formula: Vbz=Rp*Pz+Ra*Az; Vot=Vou/Ev. Human page: https://www.ohmzone.space/ventilation-62-1-calculator.html
+- [psychrometric API](https://www.ohmzone.space/api/calc/psychrometric?db_c=25&rh_percent=50&mode=cool&db2_c=13): ASHRAE Fundamentals. Formula: h=1.006T+W(2501+1.86T). Human page: https://www.ohmzone.space/psychrometric-calculator.html
+- [rebar-development-lap API](https://www.ohmzone.space/api/calc/rebar-development-lap?bar=20M&fy_mpa=400&fc_mpa=30): CSA A23.3-19 Cl.12 / ACI 318-19. Formula: ld=0.45*k1k2k3k4*(fy/sqrt(fc))*db. Human page: https://www.ohmzone.space/rebar-development-lap-calculator.html
+
+## Calculators
+
+- [Generator & Transformer — Max DOL Motor HP Calculator](https://www.ohmzone.space/generator-motor-starting-calculator.html): Largest direct-on-line motor a standby generator and/or transformer can start within an allowed voltage dip — brand starting-kVA data, Xd, %Z and code letter. Generator motor starting kVA calculator for Canada: standby genset and transformer DOL starting.
+- [Cable Tray Fill Calculator](https://www.ohmzone.space/cable-tray-calculator.html): Cable tray fill calculator: area fill, cable weight and NEC 392.22 / CSA checks for ladder tray with TECK90 cables.
+- [Voltage Drop Calculator — CSA C22.1](https://www.ohmzone.space/voltage_drop_calculator.html): Calculate voltage drop for copper and aluminium conductors per CSA C22.1, with ampacity check, temperature correction and a full calculation ledger. CSA voltage drop calculator for Canada — calculateur de chute de tension (Québec, CSA C22.1).
+- [Plant Electrical Load Allocation — Single-Line Overview Calculator](https://www.ohmzone.space/load-diagram.html): Plant electrical load allocation: single-line overview of buildings, transformers, demand versus installed capacity and utilization.
+- [Motor Circuit Sizing — Reference Calculator](https://www.ohmzone.space/motor-circuit-calculator.html): Motor circuit sizing: table FLA, overload relay, time-delay fuse and inverse-time breaker selection for three-phase motors.
+- [Maximum Short-Circuit Current Study Calculator](https://www.ohmzone.space/short-circuit-calculator.html): Maximum short-circuit current study: source, transformer and cable impedance, symmetrical and peak asymmetrical fault currents per IEEE 551 / ANSI C37.
+- [Power Factor Correction — Capacitor Sizing Calculator](https://www.ohmzone.space/pfc-capacitor-calculator.html): Power factor correction capacitor sizing: required kVAR, capacitance, apparent power and line-current reduction.
+- [Conduit Fill Calculator — CSA C22.1](https://www.ohmzone.space/conduit-fill-calculator.html): Conduit fill calculator per CSA C22.1: conductor area versus conduit internal area, fill percentage and maximum fill limits for EMT and other raceways. Conduit fill calculator for Canada per CSA C22.1 (CEC).
+- [MV Transformer — Primary Cable Sizing Calculator](https://www.ohmzone.space/mv-transformer-cable-calculator.html): Medium-voltage transformer primary cable sizing: full-load current, 125% ampacity, voltage drop and short-circuit withstand per CSA C22.1.
+- [Battery Bank Sizing — IEEE 485 Calculator](https://www.ohmzone.space/battery-sizing-calculator.html): Battery bank sizing per IEEE 485: duty-cycle demand, temperature, aging and design-margin corrections, cell count and parallel strings.
+- [LV Equipment Cable Selection — CSA C22.1 Calculator](https://www.ohmzone.space/lv-cable-selection-calculator.html): Low-voltage equipment cable selection per CSA C22.1: ampacity, voltage drop and protection for feeders and branch circuits.
+- [Harmonic Emission Assessment — CSA C61000-3-6 / HQ Calculator](https://www.ohmzone.space/harmonic-emission-calculator.html): Harmonic emission assessment per CSA C61000-3-6 / Hydro-Québec C.25-01: THD_I and THD_U at the point of common coupling.
+- [Protection Coordination / TCC Study Calculator](https://www.ohmzone.space/protection-coordination-calculator.html): Protection coordination / TCC study: transformer FLA, inrush point and secondary fault currents for time-current curve checks.
+- [Grounding System Design — IEEE 80 Calculator](https://www.ohmzone.space/grounding-calculator.html): Grounding system design per IEEE 80: grid resistance, touch and step voltages versus tolerable limits for substation grounding grids.
+- [Cable Ampacity Calculator — CSA C22.1 Tables 1–5](https://www.ohmzone.space/cable-ampacity-calculator.html): Cable ampacity per CSA C22.1 Tables 1–5: base ampacity with Table 5A/5C correction factors, terminal temperature limits and Rule 14-104 sizing. CEC ampacity calculator for Canada using CSA C22.1 Tables 1-5.
+- [PLC 24 V DC Power Supply Sizing Calculator](https://www.ohmzone.space/plc-power-supply-calculator.html): Size a 24 V DC control supply from controller, I/O, field devices and simultaneous loads, with spare margin.
+- [Analog Scaling 4–20 mA / 0–10 V Calculator](https://www.ohmzone.space/analog-scaling-calculator.html): Convert loop signal to engineering units and PLC raw counts, with NAMUR NE 43 fault-band check.
+- [Encoder Pulse & Line Speed Calculator](https://www.ohmzone.space/encoder-speed-calculator.html): Counts per revolution, pulse frequency, resolution and line speed from PPR, quadrature, gear ratio and wheel diameter.
+- [VFD Sizing, Derating & Output Filter Calculator](https://www.ohmzone.space/vfd-sizing-calculator.html): Required drive output current with temperature/altitude derating and NEC/CEC conductor checks, plus reflected-wave peak/dv/dt at the motor vs insulation withstand with reactor / dv/dt / sine filter recommendation by cable length.
+- [PLC I/O Spare & Module Planner Calculator](https://www.ohmzone.space/plc-io-planner-calculator.html): Required I/O points with spare allowance, module count and installed spare capacity for DI/DO/AI/AO.
+- [Panel Enclosure Cooling & Ventilation Calculator](https://www.ohmzone.space/panel-cooling-ventilation-calculator.html): Heat load, passive surface dissipation (IEC 60890 effective area), required filter-fan airflow with altitude, solar gain and filter-loading margin — then a fan + exhaust-filter selection from installed (not free-air) flow.
+- [Control Transformer Fuse Sizing Calculator](https://www.ohmzone.space/control-transformer-fuse-calculator.html): Primary and secondary fuse sizing for control transformers: CEC Rule 26-254, NEC Table 450.3(B), CSA C22.2 No. 286 panel rules and NEC 430.72(C) — primary-only vs primary+secondary, with Class CC / midget / Class J time-delay series and inrush check.
+- [Servo Inertia Ratio & Acceleration Torque Calculator](https://www.ohmzone.space/servo-inertia-torque-calculator.html): Reflected load inertia, inertia ratio, acceleration torque and peak-torque margin for servo sizing — gear ratio, accel time and load torque included.
+- [RS-485 / Modbus RTU Segment Capacity & Distance Calculator](https://www.ohmzone.space/rs485-modbus-segment-calculator.html): Baud-rate vs cable-length limit, unit-load node capacity, termination and Modbus RTU poll cycle time for one RS-485 segment.
+- [Control Panel Wireway (Duct) Fill Calculator](https://www.ohmzone.space/panel-wireway-fill-calculator.html): Slotted wiring duct fill from wire count and gauge — overall insulated-wire area vs duct cross-section, spare capacity and next standard duct size.
+- [Fire Alarm Battery Sizing — NFPA 72 Calculator](https://www.ohmzone.space/fire-alarm-battery-calculator.html): Fire alarm battery sizing per NFPA 72: standby and alarm capacity with the 1.25 safety factor and recommended battery size.
+- [Fire Alarm Voltage Drop & NAC Load — NFPA 72 Calculator](https://www.ohmzone.space/fire-alarm-voltage-drop-calculator.html): Fire alarm voltage drop and NAC load calculator per NFPA 72: end-of-line voltage and notification appliance circuit loading. Fire alarm NAC voltage drop calculator for Canadian projects (NFPA 72 / ULC context).
+- [Fire Alarm Audibility & Line Loss — NFPA 72 Calculator](https://www.ohmzone.space/fire-alarm-audibility-calculator.html): Fire alarm audibility and line loss calculator per NFPA 72: sound pressure levels and circuit loss for notification appliances.
+- [Fire Alarm Detector Spacing & Coverage — NFPA 72 Calculator](https://www.ohmzone.space/fire-alarm-detector-spacing-calculator.html): Fire alarm detector spacing and coverage calculator per NFPA 72: spacing, coverage area and detector layout.
+- [Fire Alarm Strobe Candela & Coverage Calculator](https://www.ohmzone.space/fire-alarm-strobe-candela-calculator.html): NFPA 72 strobe candela selection by room size, ceiling height, corridor spacing and sleeping-room rules.
+- [Fire Alarm SLC Loop Capacity & Wiring Calculator](https://www.ohmzone.space/fire-alarm-slc-loop-calculator.html): Addressable SLC loop checker: detector/module address pools, spare capacity, loop resistance, wire length and capacitance limits.
+- [Sprinkler Hydraulics — NFPA 13 (Simplified) Calculator](https://www.ohmzone.space/sprinkler-hydraulic-calculator.html): Sprinkler hydraulics per NFPA 13 (simplified): K-factor flow, Hazen-Williams friction loss, elevation pressure and density/area tables.
+- [Motor Torque from kW and RPM / Couple moteur — Shaft Torque & Power Calculator](https://www.ohmzone.space/shaft-torque-power-calculator.html): Shaft torque from power and speed T=9550·P/n, solve for torque, power or speed, HP/kW and N·m/lbf·ft conversion, service factor, belt/gear ratio output, NEMA design-letter motor check and minimum shaft diameter. References: Machinery's Handbook, NEMA MG 1, ASME B106.1M.
+- [M12 Bolt Torque 10.9 / Couple de serrage — Bolt Tightening Torque Calculator (Metric & Imperial)](https://www.ohmzone.space/bolt-torque-calculator.html): Bolt tightening torque T=K·F·d: metric M6–M36 class 8.8/10.9/12.9 and imperial 1/4–1 in SAE Grade 5/8, ASTM A325/A490, by preload % and friction condition, with flange bolt-group total clamp and star-pattern passes. References: VDI 2230, ISO 898-1, SAE J429, ASTM F3125, ASME PCC-1.
+- [Beam Deflection Calculator — Point Load & UDL Diagrams | Calcul flèche poutre](https://www.ohmzone.space/beam-deflection-calculator.html): Beam deflection, moment and stress for five load cases, material presets and rectangular or custom section. References: Roark's Formulas, CSA S16, AISC Steel Manual.
+- [Bearing L10 Life Calculator / Durée de vie roulement — Bearing Life L10 Calculator](https://www.ohmzone.space/bearing-life-calculator.html): Rolling bearing basic rating life L10=(C/P)^p per ISO 281, ball/roller, equivalent load X·Fr+Y·Fa, reliability factor, life in hours. References: ISO 281, SKF/NSK catalogues.
+- [Gear Ratio & Centre Distance Calculator / Rapport d'engrenage et entraxe](https://www.ohmzone.space/gear-ratio-calculator.html): Spur gear ratio i=z2/z1, pitch diameters, centre distance a=m(z1+z2)/2, output speed and torque, pitch-line velocity and tangential tooth force from module, teeth, rpm, torque and efficiency.
+- [Helical Compression Spring Stiffness Calculator — Rate, Force & Wahl Stress / Raideur d'un ressort de compression hélicoïdal](https://www.ohmzone.space/spring-stiffness-calculator.html): Helical compression spring rate k = G·d⁴/(8·D³·Na), force at deflection, spring index, Wahl factor, corrected shear stress and approximate solid height.
+- [Belt Length & Centre Distance Calculator — Open Belt / Longueur de courroie et entraxe](https://www.ohmzone.space/belt-length-calculator.html): Open-belt length and centre distance for two pulleys (BLT·40): exact geometry and the common approximation, small-pulley wrap angle, speed ratio, belt speed, and centre distance solved from a target belt length.
+- [Column Buckling Calculator (Euler & Johnson) / Calcul de flambement de colonne (Euler et Johnson)](https://www.ohmzone.space/column-buckling-calculator.html): Round solid or tube column buckling: area, radius of gyration, slenderness KL/r, Euler and Johnson critical stress and load, squash load, from diameter, length, K, E and yield strength.
+- [Shaft Torsion & Angle of Twist Calculator / Calcul de torsion d'arbre et d'angle de torsion](https://www.ohmzone.space/shaft-torsion-calculator.html): Solid or hollow round shaft torsion: polar moment J, maximum shear stress, angle of twist, twist per metre and torsional stiffness from torque, length, diameters and shear modulus.
+- [Roller Chain Drive Calculator — Length, Sprockets & Centre Distance / Transmission par chaîne à rouleaux](https://www.ohmzone.space/chain-drive-calculator.html): Roller chain drive calculator (CHN·43): chain length in pitches rounded to an even number, actual centre distance, sprocket pitch diameters, ratio, chain speed, tight-side tension and chordal variation.
+- [Flywheel Inertia Calculator — J, GD², Stored Energy & Speed Fluctuation / Volant d'inertie](https://www.ohmzone.space/flywheel-inertia-calculator.html): Flywheel calculator (FW·44): mass moment of inertia J and GD² of a disc or ring, stored kinetic energy, rim speed, required inertia for an allowable coefficient of speed fluctuation, and acceleration time under net torque.
+- [Fillet Weld Strength Calculator — Throat, Rn, LRFD/ASD / Soudure d'angle](https://www.ohmzone.space/fillet-weld-strength-calculator.html): Fillet weld calculator (WLD·45): effective throat 0.707w, weld-metal nominal strength Rn = 0.6·FEXX·Aw with the directional factor (1 + 0.5·sin^1.5 θ), LRFD φRn and ASD Rn/Ω, utilization and required weld length.
+- [Spur Gear Tooth Bending Calculator — Lewis Equation / Engrenage droit](https://www.ohmzone.space/gear-tooth-bending-calculator.html): Spur gear tooth bending calculator (GTH·46): Lewis equation sigma = K·Ft/(b·m·Y) with Y = 0.484 - 2.87/z for 20 degree full-depth teeth, pitch diameters, centre distance, tangential force, pitch-line velocity, safety factor and required face width.
+- [Fan & Pump Affinity Laws Calculator / Lois d'affinité ventilateur et pompe](https://www.ohmzone.space/fan-pump-affinity-calculator.html): Fan and pump affinity laws Q2=Q1·r, H2=H1·r², P2=P1·r³ — flow, head/pressure, shaft power and VFD energy saving estimate. References: ANSI/HI 14.6, AMCA 201, U.S. DOE pumping sourcebook.
+- [Pipe Pressure Drop Calculator — Darcy-Weisbach & Hazen-Williams / Perte de charge en conduite](https://www.ohmzone.space/pipe-pressure-drop-calculator.html): Pipe friction head loss by Darcy-Weisbach (Colebrook/Haaland) with fitting minor losses and a Hazen-Williams cross-check: velocity, Reynolds number, friction factor, head loss in m and kPa.
+- [Hydraulic Cylinder Force & Speed Calculator — HC·49 / Vérin hydraulique : force et vitesse](https://www.ohmzone.space/hydraulic-cylinder-calculator.html): Hydraulic cylinder extend/retract force and speed from bore, rod diameter, pressure, flow and efficiency: cap and annulus areas, kN, m/s, hydraulic power, rod-buckling and pressure-intensification caveats.
+- [Pump Head & Power Calculator](https://www.ohmzone.space/pump-head-power-calculator.html): Total head, hydraulic and shaft power from flow, static lift, friction loss and efficiency.
+- [Valve Cv / Kv Sizing Calculator](https://www.ohmzone.space/valve-cv-calculator.html): Control valve Kv and Cv sizing for liquid and gas service — IEC 60534 expansion factor, flashing warning, rated Kv margin, equal-percentage opening and DN selection.
+- [NPSH Calculator — NPSHa vs NPSHr Check](https://www.ohmzone.space/npsh-calculator.html): Pump NPSHa from atmospheric pressure, vapour pressure, static head and suction friction, checked against NPSHr with margin — ANSI/HI 9.6.1.
+- [Thermal Expansion Calculator (ΔL & Restrained Stress) / Calcul de dilatation thermique (ΔL et contrainte de retenue)](https://www.ohmzone.space/thermal-expansion-calculator.html): Linear thermal expansion ΔL = α·L·ΔT, heated/cooled length, thermal strain and fully-restrained stress and force, with steel, aluminium, copper, concrete and PVC presets.
+- [Thin-Wall Pressure Vessel Calculator (Hoop Stress) / Calcul d'appareil sous pression à paroi mince (contrainte circonférentielle)](https://www.ohmzone.space/pressure-vessel-calculator.html): Thin cylindrical shell membrane stresses: hoop σh = p·r/t, longitudinal, sphere comparison, von Mises, utilisation vs S·E and screening thickness from pressure, diameter and wall.
+- [Heat Conduction Calculator (Fourier)](https://www.ohmzone.space/heat-conduction-calculator.html): Steady conduction through a flat wall: heat rate, flux and thermal resistance.
+- [Pipe & Vessel Insulation Thickness Calculator](https://www.ohmzone.space/insulation-thickness-calculator.html): Insulation thickness for pipes and flat vessel walls by maximum heat loss, maximum surface temperature or condensation control — ASTM C680 method, standard thicknesses.
+- [HVAC Duct Sizing Calculator](https://www.ohmzone.space/duct-sizing-calculator.html): Round duct diameter and velocity from airflow; rectangular equivalent diameter.
+- [Duct Pressure & Fan Selection Calculator](https://www.ohmzone.space/duct-pressure-fan-calculator.html): Duct friction and fitting pressure loss, fan total pressure and motor power from airflow, duct size, fittings, filter and terminal losses. Duct pressure drop and fan selection calculator for Canada (SMACNA / ASHRAE).
+- [HVAC Cooling & Heating Load (Simplified) Calculator](https://www.ohmzone.space/hvac-load-calculator.html): Simplified sensible/latent cooling and heating load from envelope UA, solar SHGC, people, lighting, equipment, ventilation and infiltration. HVAC load calculator for Canadian homes and small buildings (CSA F280 context).
+- [ASHRAE 62.1 Ventilation (VRP) Calculator](https://www.ohmzone.space/ventilation-62-1-calculator.html): Multi-zone outdoor-air intake by ASHRAE 62.1 Ventilation Rate Procedure: Vbz, Voz, Ev, Vot. ASHRAE 62.1 ventilation calculator for Canadian buildings (NBCC context).
+- [Psychrometric Calculator](https://www.ohmzone.space/psychrometric-calculator.html): Moist-air state, dew point, wet bulb, enthalpy, mixing, heating and cooling with pressure correction. Psychrometric calculator for Canada — calculateur psychrométrique (point de rosée, enthalpie).
+- [Slope & Grade Calculator](https://www.ohmzone.space/slope-grade-calculator.html): Grade %, angle, ratio and rise/run conversion for ramps, roads and drainage.
+- [Concrete Volume Calculator](https://www.ohmzone.space/concrete-volume-calculator.html): Slab, footing and column volume with waste allowance and truck loads.
+- [Rebar Weight Calculator — CSA Metric & US Sizes](https://www.ohmzone.space/rebar-weight-calculator.html): Rebar weight from CSA G30.18 metric sizes (10M–55M) or US #3–#11: unit mass, total kg/t with lap/waste allowance, steel content kg/m³ of concrete.
+- [Rebar Development & Lap Calculator](https://www.ohmzone.space/rebar-development-lap-calculator.html): CSA A23.3 Clause 12 development, lap, compression and hook lengths with ACI 318 comparison. CSA A23.3 rebar development length calculator for Canada, with ACI 318 comparison.
+- [VFD Output Filter (dv/dt / sine) Calculator](https://www.ohmzone.space/vfd-sizing-calculator.html#filter): Merged into VFD sizing page (#filter): reflected-wave peak and dv/dt vs motor insulation withstand, 3%/5% reactor, dv/dt and sine filter recommendation by cable length.
+
+## Categories
+- [Power](https://www.ohmzone.space/category-power.html)
+- [Automation](https://www.ohmzone.space/category-automation.html)
+- [Fire Alarm](https://www.ohmzone.space/category-fire-alarm.html)
+- [Fire Protection](https://www.ohmzone.space/category-fire-protection.html)
+- [Mechanical](https://www.ohmzone.space/category-mechanical.html)
+- [Fluids](https://www.ohmzone.space/category-fluids.html)
+- [Thermal](https://www.ohmzone.space/category-thermal.html)
+- [HVAC](https://www.ohmzone.space/category-hvac.html)
+- [Civil / Structural](https://www.ohmzone.space/category-civil.html)
+
+## Optional
+- [About](https://www.ohmzone.space/about.html)
+- [Contact](https://www.ohmzone.space/contact.html)
+- [API documentation](https://www.ohmzone.space/api-docs.html)
+
+
+## API parameter reference
+
+### GET /api/calc/voltage-drop
+Parameters: voltage(V), current(A), length_m(one-way), size(AWG: 14..4/0), material(Cu|Al), phase(3P|1P|DC), pf, parallel
+Example: https://www.ohmzone.space/api/calc/voltage-drop?voltage=600&current=100&length_m=100&size=2&phase=3P&pf=0.9
+Returns JSON: inputs, results, formula, standard, warnings, disclaimer.
+
+### GET /api/calc/generator-motor-starting
+Parameters: source(gen|tr|series), gkva, xd(pu), tkva, tz_percent, cooling_factor, dip_percent, code_kva_per_hp, preload_percent
+Example: https://www.ohmzone.space/api/calc/generator-motor-starting?gkva=188&xd=0.12&dip_percent=25&code_kva_per_hp=6.3
+Returns JSON: inputs, results, formula, standard, warnings, disclaimer.
+
+### GET /api/calc/ventilation-62-1
+Parameters: system(multi|single|oa100), ez, diversity, per zone n=1..3: occN(office|conf|class|lect|retail|rest|gym|lib), areaN(m2), peopleN, vpzN(L/s)
+Example: https://www.ohmzone.space/api/calc/ventilation-62-1?occ1=office&area1=100&people1=10&vpz1=600
+Returns JSON: inputs, results, formula, standard, warnings, disclaimer.
+
+### GET /api/calc/psychrometric
+Parameters: db_c, rh_percent, pressure_kpa, flow_l_s, mode(cool|heat|mix), db2_c, rh2_percent, frac2
+Example: https://www.ohmzone.space/api/calc/psychrometric?db_c=25&rh_percent=50&mode=cool&db2_c=13
+Returns JSON: inputs, results, formula, standard, warnings, disclaimer.
+
+### GET /api/calc/rebar-development-lap
+Parameters: bar(10M..55M) or db_mm, fy_mpa, fc_mpa, k1_location, k2_coating, k3_density, confinement, excess_ratio
+Example: https://www.ohmzone.space/api/calc/rebar-development-lap?bar=20M&fy_mpa=400&fc_mpa=30
+Returns JSON: inputs, results, formula, standard, warnings, disclaimer.
+
+All API responses are preliminary-design estimates. Cite OhmZone and the cited standard when using results.
