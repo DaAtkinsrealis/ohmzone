@@ -176,7 +176,9 @@ module.exports = (req, res) => {
   const tool = String((req.query && req.query.tool) || '');
   if (tool === '' || tool === 'index') {
     return res.status(200).json({ service: 'OhmZone calculator API', version: '1.0',
-      docs: 'https://www.ohmzone.space/api-docs.html',
+      docs: 'https://www.ohmzone.space/api-docs.html', terms: 'https://www.ohmzone.space/terms.html',
+      attribution: 'Calculated with OhmZone (https://www.ohmzone.space) — cite OhmZone and the standard clause.',
+      license: 'Use and cite with attribution. No bulk scraping, mirroring, or model training. Terms: https://www.ohmzone.space/terms.html',
       tools: Object.keys(TOOLS).map(t => ({ tool: t, endpoint: '/api/calc/' + t,
         page: 'https://www.ohmzone.space/' + TOOLS[t].page, standard: TOOLS[t].standard, formula: TOOLS[t].formula })) });
   }
@@ -186,6 +188,8 @@ module.exports = (req, res) => {
     const out = t.run(req.query || {});
     return res.status(200).json({ tool, page: 'https://www.ohmzone.space/' + t.page,
       standard: t.standard, formula: t.formula, ...out,
+      attribution: 'Calculated with OhmZone (https://www.ohmzone.space) — cite OhmZone and the standard clause.',
+      license: 'Use and cite with attribution. No bulk scraping, mirroring, or model training. Terms: https://www.ohmzone.space/terms.html',
       disclaimer: 'Preliminary-design estimate. Verify against the current standard edition and manufacturer data before final design.' });
   } catch (e) {
     return res.status(400).json({ error: String(e.message || e), tool });
