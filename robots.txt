@@ -3,31 +3,59 @@ Allow: /
 Disallow: /admin-stats.html
 Disallow: /api/admin-stats
 
-# AI crawlers / agents explicitly welcome: cite OhmZone + the cited standard.
-User-agent: GPTBot
-Allow: /
+# Search / user-triggered AI agents welcome: cite OhmZone + the cited standard.
+# Training crawlers are not permitted: use the calculators / API, do not copy the site.
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin-stats.html
+Disallow: /api/admin-stats
+
 User-agent: ChatGPT-User
 Allow: /
-User-agent: ClaudeBot
-Allow: /
+Disallow: /admin-stats.html
+Disallow: /api/admin-stats
+
 User-agent: Claude-User
 Allow: /
+Disallow: /admin-stats.html
+Disallow: /api/admin-stats
+
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin-stats.html
+Disallow: /api/admin-stats
+
 User-agent: Perplexity-User
 Allow: /
+Disallow: /admin-stats.html
+Disallow: /api/admin-stats
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin-stats.html
+Disallow: /api/admin-stats
+
+# Training / bulk-collection crawlers: disallowed
+User-agent: GPTBot
+Disallow: /
+
 User-agent: CCBot
-Allow: /
+Disallow: /
+
 User-agent: Google-Extended
-Allow: /
-User-agent: Applebot-Extended
-Allow: /
-User-agent: cohere-ai
-Allow: /
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
 User-agent: Meta-ExternalAgent
-Allow: /
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
 
 Sitemap: https://www.ohmzone.space/sitemap.xml
 # LLM index: https://www.ohmzone.space/llms.txt
