@@ -1,38 +1,110 @@
 # OhmZone
 
-Engineering calculation toolboard — a collection of browser-based calculation tools for electrical, mechanical, HVAC, plumbing, structural, fire protection and lighting work.
+Engineering calculation toolboard — free browser-based calculators for North American engineers, with Canadian CSA/CEC, ASHRAE and NBCC code basis, auditable formulas, worked examples and cited data sources.
 
 Live site: https://www.ohmzone.space/
 
-## Tools (20)
+- 65 tools across electrical, automation, fire alarm/protection, mechanical, fluids, thermal, HVAC and civil/structural
+- Four languages: English / Français / 中文 / Español (add `?lang=fr` etc. to any URL)
+- No sign-up; each tool is a self-contained HTML file with inline CSS/JS, no build step
+- Category hubs: [Electrical Power](https://www.ohmzone.space/category-power.html) · [Automation & Controls](https://www.ohmzone.space/category-automation.html) · [Fire Alarm](https://www.ohmzone.space/category-fire-alarm.html) · [Fire Protection](https://www.ohmzone.space/category-fire-protection.html) · [Mechanical](https://www.ohmzone.space/category-mechanical.html) · [Fluids & Hydraulics](https://www.ohmzone.space/category-fluids.html) · [Thermal & Pressure](https://www.ohmzone.space/category-thermal.html) · [HVAC](https://www.ohmzone.space/category-hvac.html) · [Civil & Structural](https://www.ohmzone.space/category-civil.html)
 
-Electrical: Cable Tray Fill, Voltage Drop, Plant Load Single-Line, Small Transformer — Cable Sizing & Protection, Motor Circuit — Cable, Protection & Starting Current, Maximum Short-Circuit Current Study, Power Factor Correction — Capacitor Sizing, Conduit Fill Calculator, MV Transformer — Primary Cable Sizing, Battery Bank Sizing, LV Equipment Cable Selection, Harmonic Emission Assessment, Protection Coordination / TCC Study, Grounding System Design, Cable Ampacity — CEC Tables 1–5.
+## Tools
 
-Fire alarm (NFPA 72): Battery Sizing, Voltage Drop & NAC Load, Audibility & Line Loss, Detector Spacing & Coverage.
+### Electrical Power (16)
 
-Fire protection (NFPA 13): Sprinkler Hydraulics (Simplified).
+- [Generator & Transformer — Max DOL Motor HP Calculator](https://www.ohmzone.space/generator-motor-starting-calculator.html)
+- [Cable Tray Fill Calculator](https://www.ohmzone.space/cable-tray-calculator.html)
+- [Voltage Drop Calculator — CSA C22.1](https://www.ohmzone.space/voltage_drop_calculator.html)
+- [Plant Electrical Load Allocation — Single-Line Overview Calculator](https://www.ohmzone.space/load-diagram.html)
+- [Small Transformer — Cable Sizing & Protection Setup Calculator](https://www.ohmzone.space/transformer_sizing_tool.html)
+- [Motor Circuit Sizing — Reference Calculator](https://www.ohmzone.space/motor-circuit-calculator.html)
+- [Maximum Short-Circuit Current Study Calculator](https://www.ohmzone.space/short-circuit-calculator.html)
+- [Power Factor Correction — Capacitor Sizing Calculator](https://www.ohmzone.space/pfc-capacitor-calculator.html)
+- [Conduit Fill Calculator — CSA C22.1](https://www.ohmzone.space/conduit-fill-calculator.html)
+- [MV Transformer — Primary Cable Sizing Calculator](https://www.ohmzone.space/mv-transformer-cable-calculator.html)
+- [Battery Bank Sizing — IEEE 485 Calculator](https://www.ohmzone.space/battery-sizing-calculator.html)
+- [LV Equipment Cable Selection — CSA C22.1 Calculator](https://www.ohmzone.space/lv-cable-selection-calculator.html)
+- [Harmonic Emission Assessment — CSA C61000-3-6 / HQ Calculator](https://www.ohmzone.space/harmonic-emission-calculator.html)
+- [Protection Coordination / TCC Study Calculator](https://www.ohmzone.space/protection-coordination-calculator.html)
+- [Grounding System Design — IEEE 80 Calculator](https://www.ohmzone.space/grounding-calculator.html)
+- [Cable Ampacity Calculator — CSA C22.1 Tables 1–5](https://www.ohmzone.space/cable-ampacity-calculator.html)
+
+### Automation & Controls (10)
+
+- [PLC 24 V DC Power Supply Sizing Calculator](https://www.ohmzone.space/plc-power-supply-calculator.html)
+- [Analog Scaling 4–20 mA / 0–10 V Calculator](https://www.ohmzone.space/analog-scaling-calculator.html)
+- [Encoder Pulse & Line Speed Calculator](https://www.ohmzone.space/encoder-speed-calculator.html)
+- [VFD Sizing, Derating & Output Filter Calculator](https://www.ohmzone.space/vfd-sizing-calculator.html)
+- [PLC I/O Spare & Module Planner Calculator](https://www.ohmzone.space/plc-io-planner-calculator.html)
+- [Panel Enclosure Cooling & Ventilation Calculator](https://www.ohmzone.space/panel-cooling-ventilation-calculator.html)
+- [Control Transformer Fuse Sizing Calculator](https://www.ohmzone.space/control-transformer-fuse-calculator.html)
+- [Servo Inertia Ratio & Acceleration Torque Calculator](https://www.ohmzone.space/servo-inertia-torque-calculator.html)
+- [RS-485 / Modbus RTU Segment Capacity & Distance Calculator](https://www.ohmzone.space/rs485-modbus-segment-calculator.html)
+- [Control Panel Wireway (Duct) Fill Calculator](https://www.ohmzone.space/panel-wireway-fill-calculator.html)
+
+### Fire Alarm (6)
+
+- [Fire Alarm Battery Sizing — NFPA 72 Calculator](https://www.ohmzone.space/fire-alarm-battery-calculator.html)
+- [Fire Alarm Voltage Drop & NAC Load — NFPA 72 Calculator](https://www.ohmzone.space/fire-alarm-voltage-drop-calculator.html)
+- [Fire Alarm Audibility & Line Loss — NFPA 72 Calculator](https://www.ohmzone.space/fire-alarm-audibility-calculator.html)
+- [Fire Alarm Detector Spacing & Coverage — NFPA 72 Calculator](https://www.ohmzone.space/fire-alarm-detector-spacing-calculator.html)
+- [Fire Alarm Strobe Candela & Coverage Calculator](https://www.ohmzone.space/fire-alarm-strobe-candela-calculator.html)
+- [Fire Alarm SLC Loop Capacity & Wiring Calculator](https://www.ohmzone.space/fire-alarm-slc-loop-calculator.html)
+
+### Fire Protection (1)
+
+- [Sprinkler Hydraulics — NFPA 13 (Simplified) Calculator](https://www.ohmzone.space/sprinkler-hydraulic-calculator.html)
+
+### Mechanical (13)
+
+- [Motor Torque from kW and RPM / Couple moteur — Shaft Torque & Power Calculator](https://www.ohmzone.space/shaft-torque-power-calculator.html)
+- [M12 Bolt Torque 10.9 / Couple de serrage — Bolt Tightening Torque Calculator (Metric & Imperial)](https://www.ohmzone.space/bolt-torque-calculator.html)
+- [Beam Deflection Calculator — Point Load & UDL Diagrams | Calcul flèche poutre](https://www.ohmzone.space/beam-deflection-calculator.html)
+- [Bearing L10 Life Calculator / Durée de vie roulement — Bearing Life L10 Calculator](https://www.ohmzone.space/bearing-life-calculator.html)
+- [Gear Ratio & Centre Distance Calculator / Rapport d'engrenage et entraxe](https://www.ohmzone.space/gear-ratio-calculator.html)
+- [Helical Compression Spring Stiffness Calculator — Rate, Force & Wahl Stress / Raideur d'un ressort de compression hélicoïdal](https://www.ohmzone.space/spring-stiffness-calculator.html)
+- [Belt Length & Centre Distance Calculator — Open Belt / Longueur de courroie et entraxe](https://www.ohmzone.space/belt-length-calculator.html)
+- [Column Buckling Calculator (Euler & Johnson) / Calcul de flambement de colonne (Euler et Johnson)](https://www.ohmzone.space/column-buckling-calculator.html)
+- [Shaft Torsion & Angle of Twist Calculator / Calcul de torsion d'arbre et d'angle de torsion](https://www.ohmzone.space/shaft-torsion-calculator.html)
+- [Roller Chain Drive Calculator — Length, Sprockets & Centre Distance / Transmission par chaîne à rouleaux](https://www.ohmzone.space/chain-drive-calculator.html)
+- [Flywheel Inertia Calculator — J, GD², Stored Energy & Speed Fluctuation / Volant d'inertie](https://www.ohmzone.space/flywheel-inertia-calculator.html)
+- [Fillet Weld Strength Calculator — Throat, Rn, LRFD/ASD / Soudure d'angle](https://www.ohmzone.space/fillet-weld-strength-calculator.html)
+- [Spur Gear Tooth Bending Calculator — Lewis Equation / Engrenage droit](https://www.ohmzone.space/gear-tooth-bending-calculator.html)
+
+### Fluids & Hydraulics (6)
+
+- [Fan & Pump Affinity Laws Calculator / Lois d'affinité ventilateur et pompe](https://www.ohmzone.space/fan-pump-affinity-calculator.html)
+- [Pipe Pressure Drop Calculator — Darcy-Weisbach & Hazen-Williams / Perte de charge en conduite](https://www.ohmzone.space/pipe-pressure-drop-calculator.html)
+- [Hydraulic Cylinder Force & Speed Calculator — HC·49 / Vérin hydraulique : force et vitesse](https://www.ohmzone.space/hydraulic-cylinder-calculator.html)
+- [Pump Head & Power Calculator](https://www.ohmzone.space/pump-head-power-calculator.html)
+- [Valve Cv / Kv Sizing Calculator](https://www.ohmzone.space/valve-cv-calculator.html)
+- [NPSH Calculator — NPSHa vs NPSHr Check](https://www.ohmzone.space/npsh-calculator.html)
+
+### Thermal & Pressure (4)
+
+- [Thermal Expansion Calculator (ΔL & Restrained Stress) / Calcul de dilatation thermique (ΔL et contrainte de retenue)](https://www.ohmzone.space/thermal-expansion-calculator.html)
+- [Thin-Wall Pressure Vessel Calculator (Hoop Stress) / Calcul d'appareil sous pression à paroi mince (contrainte circonférentielle)](https://www.ohmzone.space/pressure-vessel-calculator.html)
+- [Heat Conduction Calculator (Fourier)](https://www.ohmzone.space/heat-conduction-calculator.html)
+- [Pipe & Vessel Insulation Thickness Calculator](https://www.ohmzone.space/insulation-thickness-calculator.html)
+
+### HVAC (5)
+
+- [HVAC Duct Sizing Calculator](https://www.ohmzone.space/duct-sizing-calculator.html)
+- [Duct Pressure & Fan Selection Calculator](https://www.ohmzone.space/duct-pressure-fan-calculator.html)
+- [HVAC Cooling & Heating Load (Simplified) Calculator](https://www.ohmzone.space/hvac-load-calculator.html)
+- [ASHRAE 62.1 Ventilation (VRP) Calculator](https://www.ohmzone.space/ventilation-62-1-calculator.html)
+- [Psychrometric Calculator](https://www.ohmzone.space/psychrometric-calculator.html)
+
+### Civil & Structural (4)
+
+- [Slope & Grade Calculator](https://www.ohmzone.space/slope-grade-calculator.html)
+- [Concrete Volume Calculator](https://www.ohmzone.space/concrete-volume-calculator.html)
+- [Rebar Weight Calculator — CSA Metric & US Sizes](https://www.ohmzone.space/rebar-weight-calculator.html)
+- [Rebar Development & Lap Calculator](https://www.ohmzone.space/rebar-development-lap-calculator.html)
 
 ## Notes
 
-- Static site: each tool is a self-contained HTML file with inline CSS/JS. No build step, no backend.
-- Standards referenced: CSA C22.1, IEEE 80-2013, IEEE 485 / 551 / 242 / C57.109, NFPA 13, NFPA 72, NEMA VE1, ICEA P-32-382, CSA C61000-3-6, Hydro-Québec C.25-01.
-- Tools are preliminary-design aids, not stamped calculations. Always verify against manufacturer data and the current code edition.
-- Deployed on Vercel with automatic deployments from this repository (main branch).
-
-## Changelog
-
-- 2026-11-14: New tool — Grounding System Design (GRD·18): IEEE 80-2013 grid resistance (Sverak), mesh/step voltages, tolerable voltages, single-rod Dwight check, m/ft toggle. Verified: 40×30 m grid example Cs=0.7021, Etol=806.59 V, Em=1804.66 V (FAIL), Es=945.90 V (PASS), Rg=1.5458 Ω, GPR=7729.9 V.
-- 2026-11-14: New tool — Cable Ampacity (AMP·19): CEC Tables 2/4 with Table 5A temperature and Table 5C bundling corrections, termination-temperature cap (Rule 4-006), Rule 14-104 and 8-104. Verified: 3/0 Cu 75 °C, 40 °C, 6 CCC, 150 A continuous → 140.8 A FAIL; 300 kcmil → 200.64 A PASS. Table 1 free-air 90 °C column only (12 sizes); 60/75 °C columns and Table 3 aluminum free-air values are not included — shown as "— / to be verified", because published sources disagree (see verification log).
-- 2026-11-14: New tool — Sprinkler Hydraulics (SPR·20): NFPA 13 simplified — density/area, K-factor head flow, Hazen-Williams friction, riser pressure vs supply, US/SI toggle. Verified: OH1 12×12 ft spacing → 11 heads, 225 gpm, 14.88 psi head pressure, ~25.35 psi riser required.
-- 2026-11-14: Cable tray — NEC Table 392.22(A) check implemented (ladder Col. 1 / solid Col. 3, mixed-tray deduction 1.2/1.0 in² per inch of ≥4/0 diameter, single-layer diameter rule). Verified: 30× #4 Cu in 600 mm ladder tray fails NEC (36.93 in² used vs 27.56 allowed) while the 40% guideline passes it — the two checks now disagree visibly, as they should.
-- 2026-11-14: Unit toggle — added m/ft length toggle to Voltage Drop and mm/in trade-size toggle to Conduit Fill; short-circuit already had per-run m/ft toggles. Shared `ohmzone-unit` localStorage key is now validated per page so one page's saved value cannot confuse another.
-- 2026-11-14: Mobile — homepage filter buttons tightened at ≤680 px; conduit-fill and short-circuit form rows collapse 3→2→1 columns and the title stamp 4→2 columns; voltage drop adds a ≤480 px pass (result stats stack, report padding, full-width export buttons).
-- 2026-11-14: Homepage — three new cards (GRD·18, AMP·19, SPR·20) plus a new 💧 Fire Protection category filter; placeholder renumbered to ··21.
-
-- 2026-11-11: Added global tool search on the homepage (search box + clear button, combines with the category filter, EN/FR).
-- 2026-11-11: Conduit fill — added rigid PVC Schedule 40 / Schedule 80 conduit types (ASTM D1785 IDs; 4 in Sch 40 uses 8091 mm² to match the project calculation book) and corrected PVC outside diameters to IPS values.
-- 2026-11-11: Voltage drop — conductor resistance R is now corrected to the selected temperature rating (75 °C table basis; Cu ×1.048 / Al ×1.050 at 90 °C).
-- 2026-11-11: Cable tray — corrected the 40% fill note: it is a conservative design guideline, not the NEC rule (NEC 392.22 sets fill by Table 392.22(A) areas for ladder/ventilated trays; 40% applies to solid-bottom trays).
-- 2026-11-11: Battery sizing — temperature correction factors replaced with IEEE 485-1997 Table 1 values (old table was 3–7% low at 0–5 °C and unmarked extrapolation below −3.9 °C); factor floored at 1.00 above 25 °C per IEEE 485-2020 §6.3.2 (no credit for warm electrolyte).
-- 2026-11-11: Small transformer — fixed one data error: block E (480 V 1-phase) 5 kVA primary fuse was 8 A, below the 10.42 A rated primary current; corrected to 15 A per CEC 26-254(1)+(3) (125% = 13.02 A, next higher standard rating permitted).
-- 2026-11-11: MV transformer — the CSA/NEC standard selector was cosmetic: protection limits were always NEC 450.3(A) (fuse 300%/250%, breaker 600%/400%) even when CSA was selected. CSA now uses CEC Rule 26-250(1) (fuse 150% FLA, breaker 300% FLA, flat); NEC values unchanged; the CSA ledger note now states the correct rule.
+- Standards referenced include CSA C22.1, CSA A23.3, ASHRAE 62.1, NFPA 72/13, IEEE 80/485 and manufacturer data; each page cites its clauses and sources.
+- Tools are preliminary-design aids, not stamped calculations. Verify against manufacturer data and the current code edition.
+- Contact: contact@ohmzone.space
