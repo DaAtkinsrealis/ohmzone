@@ -142,7 +142,7 @@ const TOOLS = {
   'rebar-development-lap': {
     page: 'rebar-development-lap-calculator.html',
     standard: 'CSA A23.3-19 Clause 12 (simplified) with ACI 318-19 general equation comparison',
-    formula: 'CSA ld = 0.45*k1*k2*k3*k4*(fy/sqrt(fc))*db (k1k2<=1.7, sqrt(fc)<=8), min 300 mm',
+    formula: 'CSA ld = coef*k1*k2*k3*k4*(fy/sqrt(fc))*db, coef 0.45 (min ties or slab/wall spacing>=2db) or 0.6 other cases, Cl. 12.2.3 (k1k2<=1.7, sqrt(fc)<=8), min 300 mm; ACI 318-19 ld min 305 mm',
     run(q) {
       const BARS = { '10M': 11.3, '15M': 16.0, '20M': 19.5, '25M': 25.2, '30M': 29.9, '35M': 35.7, '45M': 43.7, '55M': 56.4 };
       const bar = (q.bar || '20M').toUpperCase();
@@ -151,21 +151,21 @@ const TOOLS = {
       const fy = num(q, 'fy_mpa', 400, 200, 600), fc = num(q, 'fc_mpa', 30, 10, 100),
         k1 = num(q, 'k1_location', 1, 1, 1.3), k2 = num(q, 'k2_coating', 1, 1, 1.5),
         k3 = num(q, 'k3_density', 1, 1, 1.3), conf = num(q, 'confinement', 2.5, 0.5, 2.5),
-        ex = num(q, 'excess_ratio', 1, 0.1, 1);
+        ex = num(q, 'excess_ratio', 1, 0.1, 1), coef = num(q, 'coef', 0.45, 0.45, 0.6);
       const k12 = Math.min(1.7, k1 * k2), k4 = db <= 19.5 ? 0.8 : 1.0, sq = Math.min(8, Math.sqrt(fc));
-      const ldFull = 0.45 * k12 * k3 * k4 * (fy / sq) * db;
+      const ldFull = coef * k12 * k3 * k4 * (fy / sq) * db;
       const ldC = Math.max(300, ldFull * ex);
       const lapA = Math.max(300, ldFull), lapB = Math.max(300, 1.3 * ldFull);
       const ldc = Math.max(200, Math.max(0.24 * fy / sq, 0.044 * fy) * db);
-      const ldh = Math.max(150, 8 * db, 100 * db / sq * (fy / 400) * (k2 > 1 ? 1.2 : 1) * (k3 >= 1.3 ? 1.3 : 1));
-      const psig = fy <= 420 ? 1.0 : 1.15, lam = k3 > 1 ? 0.75 : 1.0;
-      const ldA = Math.max(300, 0.36 * (k12 * k4 * psig / lam) * (fy / sq) * db * (2.5 / conf) * ex);
-      return { inputs: { bar, db_mm: db, fy_mpa: fy, fc_mpa: fc, k1_location: k1, k2_coating: k2, k3_density: k3, k4_size: k4, confinement: conf, excess_ratio: ex },
+      const ldh = Math.max(150, 8 * db, 100 * db / sq * (fy / 400) * (k2 > 1 ? 1.2 : 1) * (k3 >= 1.3 ? 1.3 : 1) * ex);
+      const psig = fy <= 420 ? 1.0 : 1.15, lam = k3 >= 1.3 ? 0.75 : (k3 > 1 ? 0.85 : 1.0);
+      const ldA = Math.max(305, 0.3613 * (k12 * k4 * psig / lam) * (fy / sq) * db * (2.5 / conf) * ex);
+      return { inputs: { bar, db_mm: db, fy_mpa: fy, fc_mpa: fc, k1_location: k1, k2_coating: k2, k3_density: k3, k4_size: k4, confinement: conf, excess_ratio: ex, coef },
         results: { governing_ld_mm: R(Math.max(ldC, ldA), 0), csa_ld_mm: R(ldC, 0), aci_ld_mm: R(ldA, 0),
-          csa_lap_class_a_mm: R(lapA, 0), csa_lap_class_b_mm: R(lapB, 0),
+          csa_lap_class_a_mm: db > 35.7 ? null : R(lapA, 0), csa_lap_class_b_mm: db > 35.7 ? null : R(lapB, 0),
           compression_ldc_mm: R(ldc, 0), hook_ldh_mm: R(ldh, 0),
           ld_in_bar_diameters: { csa: R(ldC / db, 1), aci: R(ldA / db, 1) } },
-        warnings: fc > 64 ? ['REVIEW: high-strength concrete; check code limits on sqrt(fc).'] : [] };
+        warnings: [...(fc > 64 ? ['REVIEW: high-strength concrete; check code limits on sqrt(fc).'] : []), ...(db > 35.7 ? ['Tension lap splices not permitted for bars larger than 35M (CSA A23.3 Cl. 12.14.2.1); use couplers/welding.'] : [])] };
     },
   },
 };
