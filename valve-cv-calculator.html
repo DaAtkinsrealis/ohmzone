@@ -221,7 +221,7 @@ function calc(){
  let rows=[[L[0],fmt(kv,2)],[L[1],fmt(kv*1.156,1)],[L[2],fmt(rated,1)],[L[3],fmt(rated*1.156,1)],
   [L[4],dn?('DN'+dn[0]+' · Kv ≈ '+dn[1]):'> DN150'],
   [L[5],dn?fmt(Math.max(0,Math.min(1,opening))*100,0)+' %':'—']].concat(extra);
- $('rows').innerHTML=rows.map(r=>'<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
+ $('rows').innerHTML=rows.map(r=>'<div class="res-row"><span class="k">'+r[0]+' :</span><span class="v">'+r[1]+'</span></div>').join('');
  $('warn').className='warn'+(warns.length?' show':'');
  $('warn').innerHTML=warns.join('<br>');
 }

@@ -31,6 +31,8 @@ input.invalid{border-color:#F87171;outline:2px solid rgba(248,113,113,.33)}
 .res-row{display:flex;justify-content:space-between;gap:16px;font-size:14.5px;padding:10px 0;border-bottom:1px dashed var(--line-soft)}
 .res-row .k{color:var(--text-2)}.res-row .v{font-family:var(--mono);font-weight:600;text-align:right}
 .res-row:first-child .v{color:var(--accent);font-size:16px}
+.hero{font-family:var(--mono);font-weight:700;font-size:38px;letter-spacing:-.02em;color:var(--accent);margin:4px 0 8px}
+.res-row .k{flex:1 1 auto;padding-right:8px}.res-row .v{flex:0 1 auto;white-space:normal;word-break:break-word}
 .formula{background:var(--inset);border:1px solid var(--line-soft);border-left:3px solid var(--accent);border-radius:10px;padding:16px 18px;font-family:var(--mono);font-size:13.5px;line-height:1.65;margin:20px 0;overflow-x:auto}
 .diagram{background:linear-gradient(180deg,#12202F,var(--panel-2));border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius);padding:18px 20px 14px;margin:24px auto;max-width:600px}
 .diagram svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
@@ -161,10 +163,10 @@ function calc(){
  let std=[1,1.5,2,3,5,7.5,10,15,20,25,30,40,50,60,75,100,125,150,200,250,300,350,400,450,500,600,700,800,1000];
  let rec=[...std].reverse().find(x=>x<=hp)||0;
  $('hero').textContent=fmt(Math.floor(hp))+' hp';
- let L={en:['Max starting kVA (SkVA)','Source short-circuit kVA Ssc','Recommended standard motor ≤','Locked-rotor kVA/hp used','Residual voltage at dip'],fr:['kVA démarrage max (SkVA)','kVA court-circuit source Ssc','Moteur standard recommandé ≤','kVA/hp rotor bloqué','Tension résiduelle'],zh:['最大启动 kVA (SkVA)','电源短路 kVA Ssc','推荐标准电机 ≤','堵转 kVA/hp','跌落后残压'],es:['kVA arranque máx (SkVA)','kVA cortocircuito fuente Ssc','Motor estándar recomendado ≤','kVA/hp rotor bloqueado','Tensión residual']}[lang];
+ let L={en:['Max starting kVA (SkVA)','Source short-circuit kVA Ssc','Recommended standard motor','Locked-rotor kVA/hp used','Residual voltage at dip'],fr:['kVA démarrage max (SkVA)','kVA court-circuit source Ssc','Moteur standard recommandé','kVA/hp rotor bloqué','Tension résiduelle'],zh:['最大启动 kVA (SkVA)','电源短路 kVA Ssc','推荐标准电机','堵转 kVA/hp','跌落后残压'],es:['kVA arranque máx (SkVA)','kVA cortocircuito fuente Ssc','Motor estándar recomendado','kVA/hp rotor bloqueado','Tensión residual']}[lang];
  let T={en:['Transformer base → fan-cooled','Ssc check = eff. kVA ÷ eff. %Z','Fans raise thermal kVA and %Z (on new base) together — Ssc & max HP unchanged'],fr:['Transfo base → ventilé','Ssc = kVA eff. ÷ %Z eff.','Ventilateurs: kVA thermique et %Z montent ensemble — Ssc et HP max inchangés'],zh:['变压器 基准 → 带风机','Ssc 校核 = 有效 kVA ÷ 有效 %Z','风机使热容量 kVA 与 %Z（新基准）同步增大——Ssc 与最大 HP 不变'],es:['Trafo base → ventilado','Ssc = kVA ef. ÷ %Z ef.','Ventiladores: kVA térmico y %Z suben juntos — Ssc y HP máx sin cambio']}[lang];
  let trRows=src=='gen'?[]:[[T[0],fmt(tk)+' kVA / '+fmt(tz*100,2)+'% → '+fmt(tkEff)+' kVA / '+fmt(tzEff*100,2)+'% (×'+cool+')'],[T[1],fmt(tkEff)+' ÷ '+fmt(tzEff*100,2)+'% = '+fmt(tkEff/tzEff)+' kVA']];
- $('rows').innerHTML=[[L[0],fmt(maxSk)+' kVA'],[L[1],fmt(ssc)+' kVA'],[L[2],rec+' hp'],[L[3],code],[L[4],fmt((1-dip)*100)+'%'],...trRows].map(r=>'<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('')+(src=='gen'||cool<=1?'':'<div style="font-size:12px;opacity:.8;margin-top:6px">'+T[2]+'</div>');
+ $('rows').innerHTML=[[L[0],fmt(maxSk)+' kVA'],[L[1],fmt(ssc)+' kVA'],[L[2],'≤ '+fmt(rec)+' hp'],[L[3],fmt(code,2)],[L[4],fmt((1-dip)*100)+'%'],...trRows].map(r=>'<div class="res-row"><span class="k">'+r[0]+' :</span><span class="v">'+r[1]+'</span></div>').join('')+(src=='gen'||cool<=1?'':'<div style="font-size:12px;opacity:.8;margin-top:6px">'+T[2]+'</div>');
  let ch=$('coolHint');if(ch)ch.textContent=src=='gen'?'':(fmt(tk)+' kVA / '+fmt(tz*100,2)+'% → '+fmt(tkEff)+' kVA / '+fmt(tzEff*100,2)+'%');
 }
 $('model').addEventListener('change',e=>{if(e.target.value!='custom'){let[a,b]=e.target.value.split('|');$('gkva').value=a;$('xd').value=b}calc()});
