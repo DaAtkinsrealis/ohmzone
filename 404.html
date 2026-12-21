@@ -22,7 +22,7 @@ a.btn:focus-visible{outline:3px solid var(--text);outline-offset:3px}
 </head>
 <body>
 <main class="card">
-<div class="brand">OhmZone · Engineering Calculation Toolboard</div>
+<div class="brand">OhmZone · <span id="g">Engineering Calculation Toolboard</span></div>
 <p class="code">404</p>
 <h1 id="t">Page not found</h1>
 <p id="d">This page does not exist or may have moved. Browse the calculation tools from the homepage.</p>
@@ -30,14 +30,15 @@ a.btn:focus-visible{outline:3px solid var(--text);outline-offset:3px}
 </main>
 <script>
 (function(){
-var L={en:['Page not found','This page does not exist or may have moved. Browse the calculation tools from the homepage.','Back to homepage'],
-fr:['Page introuvable','Cette page n’existe pas ou a été déplacée. Parcourez les outils de calcul depuis la page d’accueil.','Retour à l’accueil'],
-zh:['页面未找到','该页面不存在或已移动。请从首页浏览计算工具。','返回首页'],
-es:['Página no encontrada','Esta página no existe o se ha movido. Explore las herramientas de cálculo desde la página principal.','Volver al inicio']};
+var L={en:['Page not found','This page does not exist or may have moved. Browse the calculation tools from the homepage.','Back to homepage','Engineering Calculation Toolboard'],
+fr:['Page introuvable','Cette page n’existe pas ou a été déplacée. Parcourez les outils de calcul depuis la page d’accueil.','Retour à l’accueil','Planche d’outils de calcul en ingénierie'],
+zh:['页面未找到','该页面不存在或已移动。请从首页浏览计算工具。','返回首页','工程计算工具板'],
+es:['Página no encontrada','Esta página no existe o se ha movido. Explore las herramientas de cálculo desde la página principal.','Volver al inicio','Panel de herramientas de cálculo de ingeniería']};
 var lang='en';
-try{var s=localStorage.getItem('ohmzone-lang')||'';if(L[s])lang=s;}catch(e){}
-if(lang==='en'){var n=(navigator.language||'en').slice(0,2);if(L[n])lang=n;}
-document.documentElement.lang=lang;
+try{var q=new URLSearchParams(location.search).get('lang');if(q&&L[q]){lang=q;localStorage.setItem('ohmzone-lang',q);}else{var s=localStorage.getItem('ohmzone-lang')||'';if(L[s])lang=s;}}catch(e){}
+document.documentElement.lang=lang==='zh'?'zh-CN':lang;
+document.title=L[lang][0]+' · OhmZone';
+document.getElementById('g').textContent=L[lang][3];
 document.getElementById('t').textContent=L[lang][0];
 document.getElementById('d').textContent=L[lang][1];
 document.getElementById('b').textContent=L[lang][2];
