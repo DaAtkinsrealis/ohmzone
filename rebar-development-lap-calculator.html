@@ -133,7 +133,7 @@ img,svg{max-width:100%}
 let lang='en';
 function setLang(l){lang=l;document.querySelectorAll('[data-en]').forEach(e=>{let v=e.dataset[l];if(v)e.textContent=v});document.querySelectorAll('.lang-switch button').forEach(b=>b.classList.toggle('active',b.id=='btn-'+l));document.documentElement.lang=l=='zh'?'zh':l;try{localStorage.setItem('ohmzone-lang',l)}catch(e){}calc()}
 const $=id=>document.getElementById(id);
-function fmt(n,d=0){if(!isFinite(n))n=0;return n.toLocaleString(lang=='fr'||lang=='es'?'fr-CA':'en-CA',{maximumFractionDigits:d,minimumFractionDigits:d})}
+function fmt(n,d=0){if(!isFinite(n))return '—';return n.toLocaleString(lang=='fr'||lang=='es'?'fr-CA':'en-CA',{maximumFractionDigits:d,minimumFractionDigits:d})}
 function num(id,def,min,max){let v=parseFloat($(id).value);if(!isFinite(v))v=def;if(min!==undefined&&min!==null)v=Math.max(min,v);if(max!==undefined&&max!==null)v=Math.min(max,v);return v}
 function rows(el,arr){el.innerHTML=arr.map(r=>'<div class="row res-row"><span class="k">'+r[0]+' :</span><span class="v">'+r[1]+'</span></div>').join('')}
 function autosave(key,ids){try{let saved=JSON.parse(localStorage.getItem(key)||'{}');ids.forEach(id=>{if(saved[id]!==undefined&&$(id))$(id).value=saved[id]});calc();let save=()=>{let o={};ids.forEach(id=>o[id]=$(id).value);try{localStorage.setItem(key,JSON.stringify(o))}catch(e){}};document.addEventListener('input',save);document.addEventListener('change',save)}catch(e){calc()}}
@@ -161,6 +161,7 @@ function calc(){
  if(fc>64)msgs.push({en:'REVIEW: high-strength concrete — check code limits on √f′c.',fr:'À VÉRIFIER : béton à haute résistance — vérifiez les limites du code sur √f′c.',zh:'复核：高强混凝土——核规范对√f′c的上限。',es:'REVISAR: hormigón alta resistencia — límites √f′c.'}[lang]);
  if(db>35.7)msgs.push({en:'Tension lap splices are not permitted for bars larger than 35M (CSA A23.3 Cl. 12.14.2.1) — use mechanical couplers or welding.',fr:'Recouvrement en traction non permis pour barres >35M (CSA A23.3 art. 12.14.2.1) — coupleurs mécaniques ou soudage.',zh:'>35M钢筋不允许受拉搭接（CSA A23.3 12.14.2.1）——用机械套筒或焊接。',es:'Solape en tracción no permitido en barras >35M (CSA A23.3 art. 12.14.2.1) — manguitos mecánicos o soldadura.'}[lang]);
  if(k2>1)msgs.push({en:'Epoxy factor depends on cover/spacing in ACI; CSA k2 applied as entered.',fr:'Le facteur époxy d’ACI dépend de l’enrobage et de l’espacement ; k2 de CSA appliqué tel que saisi.',zh:'ACI环氧系数与保护层/间距有关；CSA k2按输入计。',es:'Factor epoxi ACI según recubrimiento/separación; k2 CSA aplicado.'}[lang]);
+ if(fy>400)msgs.push({en:'⚠ fy 500: CSA A23.3:24 adds grade factor kg≈1.12 (ld ≈ +12 % vs this A23.3-19 result) and revises hook/compression equations — confirm the edition in force for the project.',fr:'⚠ fy 500 : CSA A23.3:24 ajoute le facteur de nuance kg≈1,12 (ld ≈ +12 % vs ce résultat A23.3-19) et révise les équations crochet/compression — confirmez l’édition en vigueur du projet.',zh:'⚠ fy 500：CSA A23.3:24 新增等级系数 kg≈1.12（ld 比本页 A23.3-19 结果约 +12%），且弯钩/受压公式改版——确认项目现行版本。',es:'⚠ fy 500: CSA A23.3:24 añade factor de grado kg≈1,12 (ld ≈ +12 % vs este resultado A23.3-19) y revisa ecuaciones de gancho/compresión: confirme la edición vigente del proyecto.'}[lang]);
  let w=$('warn');if(msgs.length){w.textContent=msgs.join(' ');w.classList.add('show')}else{w.textContent='';w.classList.remove('show')}
 }
 
