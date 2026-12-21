@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found · OhmZone</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/ohmzone-logo.png">
+<style>
+:root{--bg:#0a1728;--panel:#0f2036;--border:#1e3a56;--bus:#3b9eff;--text:#eef4fa;--muted:#8fa8c2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px}
+.card{max-width:520px;width:100%;text-align:center;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:40px 28px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--bus);margin-bottom:18px}
+.code{font-size:64px;font-weight:800;line-height:1;margin:0 0 12px}
+h1{font-size:22px;margin:0 0 10px}
+p{color:var(--muted);line-height:1.55;margin:0 0 24px}
+a.btn{display:inline-block;background:var(--bus);color:#04101f;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px}
+a.btn:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="brand">OhmZone · Engineering Calculation Toolboard</div>
+<p class="code">404</p>
+<h1 id="t">Page not found</h1>
+<p id="d">This page does not exist or may have moved. Browse the calculation tools from the homepage.</p>
+<a class="btn" href="/" id="b">Back to homepage</a>
+</main>
+<script>
+(function(){
+var L={en:['Page not found','This page does not exist or may have moved. Browse the calculation tools from the homepage.','Back to homepage'],
+fr:['Page introuvable','Cette page n’existe pas ou a été déplacée. Parcourez les outils de calcul depuis la page d’accueil.','Retour à l’accueil'],
+zh:['页面未找到','该页面不存在或已移动。请从首页浏览计算工具。','返回首页'],
+es:['Página no encontrada','Esta página no existe o se ha movido. Explore las herramientas de cálculo desde la página principal.','Volver al inicio']};
+var lang='en';
+try{var s=localStorage.getItem('ohmzone-lang')||'';if(L[s])lang=s;}catch(e){}
+if(lang==='en'){var n=(navigator.language||'en').slice(0,2);if(L[n])lang=n;}
+document.documentElement.lang=lang;
+document.getElementById('t').textContent=L[lang][0];
+document.getElementById('d').textContent=L[lang][1];
+document.getElementById('b').textContent=L[lang][2];
+})();
+</script>
+</body>
+</html>
