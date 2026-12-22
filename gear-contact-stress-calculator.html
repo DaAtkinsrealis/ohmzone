@@ -298,8 +298,9 @@ try{setLang(localStorage.getItem('ohmzone-lang')||'en')}catch(e){calc()}
    var inv=opt?(i.value.trim()!==''&&!(v>0)):(isNaN(v)||v<=0);
    i.classList.toggle('invalid',inv); if(inv)bad.push(i.id);
   });
-  var d1=parseFloat(document.getElementById('d1').value),d2=parseFloat(document.getElementById('d2').value),C=parseFloat(document.getElementById('C').value);
-  var Lt=parseFloat(document.getElementById('Lt').value),rpm=parseFloat(document.getElementById('rpm').value);
+  var gv=function(id){var e=document.getElementById(id);return e?parseFloat(e.value):NaN;};
+  var d1=gv('d1'),d2=gv('d2'),C=gv('C');
+  var Lt=gv('Lt'),rpm=gv('rpm');
   var delta=Math.abs(d2-d1)/2;
   var ws=(C>delta)?180-2*Math.asin(delta/C)*180/Math.PI:NaN;
   var v=(rpm>0&&d1>0)?Math.PI*(d1/1000)*rpm/60:NaN;
