@@ -42,7 +42,7 @@ input:focus,select:focus{outline:2px solid #3b9eff;outline-offset:1px}
 .related{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .related a{border:1px solid #2b3f5c;border-radius:18px;padding:7px 14px;font-size:13.5px;color:#cfe0ef;background:#121c2b}
 .related a:hover{border-color:#f2a93b;text-decoration:none}
-.disclaimer{font-family:monospace;font-size:11.5px;color:#7f93a8;border-left:2px solid #8a672a;padding:9px 13px;background:#0f1826;border-radius:0 8px 8px 0;margin-top:22px}
+.disclaimer{font-family:monospace;font-size:13px;line-height:1.6;color:#7f93a8;border-left:2px solid #8a672a;padding:9px 13px;background:#0f1826;border-radius:0 8px 8px 0;margin-top:22px}
 .note{color:#8fa8c2;font-size:13.5px}
 
 /* Gemini P0 polish 2026-12-15 */
@@ -171,14 +171,17 @@ img,svg{max-width:100%}
 <h1 data-en="Pt100 &lt;span&gt;RTD&lt;/span&gt;" data-fr="Sonde &lt;span&gt;Pt100&lt;/span&gt;" data-zh="Pt100 &lt;span&gt;热电阻&lt;/span&gt;" data-es="RTD &lt;span&gt;Pt100&lt;/span&gt;">Pt100 <span>RTD</span></h1>
 <p class="sub" data-en="Platinum RTD (RTD·28) — IEC 60751 Callendar–Van Dusen resistance vs temperature for Pt100/Pt500/Pt1000, measured resistance back to temperature, 2/3/4-wire lead-resistance error, tolerance class and self-heating." data-fr="Sonde platine (RTD·28) — résistance selon la température par Callendar–Van Dusen (IEC 60751) pour Pt100/Pt500/Pt1000, conversion inverse, erreur des fils de liaison en 2/3/4 fils, classe de tolérance et autoéchauffement." data-zh="铂热电阻（RTD·28）——Pt100/Pt500/Pt1000 按 IEC 60751 Callendar–Van Dusen 的电阻-温度关系、实测电阻反算温度、2/3/4 线制引线电阻误差、容差等级与自热。" data-es="RTD de platino (RTD·28): resistencia frente a temperatura según Callendar–Van Dusen (IEC 60751) para Pt100/Pt500/Pt1000, conversión inversa, error de cables en 2/3/4 hilos, clase de tolerancia y autocalentamiento.">IEC 60751 conversion with lead-wire error, tolerance class and self-heating.</p>
 <svg viewBox="0 0 640 210" role="img" aria-label="RTD sensor with lead wires to a transmitter" style="width:100%;max-width:640px;height:auto;display:block;margin:6px 0 2px">
-<rect x="70" y="55" width="150" height="100" fill="none" stroke="#8fa8c2" stroke-width="3"/>
+<rect x="78" y="63" width="134" height="84" rx="6" fill="none" stroke="#8fa8c2" stroke-width="3"/>
 <text x="145" y="100" fill="#9db2c6" font-size="15" text-anchor="middle" data-en="transmitter / PLC AI" data-fr="transmetteur / EA API" data-zh="变送器 / PLC AI" data-es="transmisor / EA PLC">transmitter / PLC AI</text>
-<text x="145" y="126" fill="#9db2c6" font-size="13" text-anchor="middle">2 / 3 / 4-wire</text>
-<path d="M220 80 H430 M220 105 H430 M220 130 H430" stroke="#f2a93b" stroke-width="3"/>
-<text x="325" y="64" fill="#9db2c6" font-size="14" text-anchor="middle" data-en="lead resistance" data-fr="résistance des fils" data-zh="引线电阻" data-es="resistencia de cables">lead resistance</text>
-<path d="M430 105 H470 l8 -14 l16 28 l16 -28 l16 28 l8 -14 H560" fill="none" stroke="#4fb8ae" stroke-width="3"/>
-<text x="495" y="64" fill="#9db2c6" font-size="15" text-anchor="middle">Pt100</text>
-<text x="495" y="168" fill="#9db2c6" font-size="14" text-anchor="middle">R(T) · T °C</text>
+<text x="145" y="124" fill="#9db2c6" font-size="13" text-anchor="middle">2 / 3 / 4-wire</text>
+<path d="M212 82 H408 L446 98 M212 105 H446 M212 128 H408 L446 112" fill="none" stroke="#f2a93b" stroke-width="3"/>
+<circle cx="212" cy="82" r="3.5" fill="#f2a93b"/><circle cx="212" cy="105" r="3.5" fill="#f2a93b"/><circle cx="212" cy="128" r="3.5" fill="#f2a93b"/>
+<text x="310" y="64" fill="#9db2c6" font-size="14" text-anchor="middle" data-en="lead resistance" data-fr="résistance des fils" data-zh="引线电阻" data-es="resistencia de cables">lead resistance</text>
+<rect x="446" y="86" width="18" height="38" rx="3" fill="none" stroke="#8fa8c2" stroke-width="3"/>
+<path d="M464 88 H584 a17 17 0 0 1 0 34 H464 Z" fill="rgba(79,184,174,.10)" stroke="#4fb8ae" stroke-width="3"/>
+<path d="M478 105 H494 l7 -12 l14 24 l14 -24 l14 24 l7 -12 H572" fill="none" stroke="#4fb8ae" stroke-width="3"/>
+<text x="532" y="64" fill="#9db2c6" font-size="15" text-anchor="middle">Pt100</text>
+<text x="532" y="156" fill="#9db2c6" font-size="14" text-anchor="middle">R(T) · T °C</text>
 </svg>
 <div class="cols"><div class="panel"><h2 data-en="Inputs" data-fr="Données" data-zh="输入" data-es="Entradas">Inputs</h2>
 <div class="chips" role="group" aria-label="RTD presets">
