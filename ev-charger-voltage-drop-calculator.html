@@ -42,11 +42,29 @@ th,td{border:1px solid #d9e2ec;padding:7px 9px;text-align:left}th{background:#ea
 details{border-top:1px solid #e3eaf1;padding:10px 0}summary{font-weight:700;cursor:pointer}
 .rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #bcccdc;border-radius:999px;color:#0b4f71;text-decoration:none;background:#fff}
 .mono{font-family:ui-monospace,Consolas,monospace}.small{font-size:.88rem;color:#486581}
-@media(max-width:560px){h1{font-size:1.35rem}}</style><meta property="og:description" content="Voltage drop, conductor loss and yearly energy waste on a 240 V Level 2 EV charging circuit (32/40/48 A continuous)."><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><script type="application/ld+json" data-oz-structured="software">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EV Charger Voltage Drop Calculator — 240 V Level 2","description":"Voltage drop, conductor loss and yearly energy waste on a 240 V Level 2 EV charging circuit (32/40/48 A continuous).","abstract":"Voltage drop, conductor loss and yearly energy waste on a 240 V Level 2 EV charging circuit (32/40/48 A continuous).","url":"https://www.ohmzone.space/ev-charger-voltage-drop-calculator.html","inLanguage":"en","applicationCategory":"EngineeringApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"OhmZone","url":"https://www.ohmzone.space/"},"creditText":"OhmZone","dateModified":"2026-12-23"}</script><script type="application/ld+json" data-oz-structured="faq">{"@context":"https://schema.org","@type":"FAQPage","url":"https://www.ohmzone.space/ev-charger-voltage-drop-calculator.html","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Does voltage drop slow charging?","acceptedAnswer":{"@type":"Answer","text":"Slightly: the vehicle draws its set current, so delivered power falls with voltage, and the lost watts heat the feeder instead of charging."}},{"@type":"Question","name":"40 A charger on a 50 A breaker — which current for drop?","acceptedAnswer":{"@type":"Answer","text":"40 A, the actual continuous charging current. The 125 % factor (50 A) sizes the breaker and conductors, not the drop."}},{"@type":"Question","name":"When is upsizing worth it?","acceptedAnswer":{"@type":"Answer","text":"When drop exceeds about 3 % or the run is long and used nightly: compare one size up in copper against years of I²R loss at your tariff."}}]}</script></head>
+@media(max-width:560px){h1{font-size:1.35rem}}</style><meta property="og:description" content="Voltage drop, conductor loss and yearly energy waste on a 240 V Level 2 EV charging circuit (32/40/48 A continuous)."><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><script type="application/ld+json" data-oz-structured="software">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EV Charger Voltage Drop Calculator — 240 V Level 2","description":"Voltage drop, conductor loss and yearly energy waste on a 240 V Level 2 EV charging circuit (32/40/48 A continuous).","abstract":"Voltage drop, conductor loss and yearly energy waste on a 240 V Level 2 EV charging circuit (32/40/48 A continuous).","url":"https://www.ohmzone.space/ev-charger-voltage-drop-calculator.html","inLanguage":"en","applicationCategory":"EngineeringApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"OhmZone","url":"https://www.ohmzone.space/"},"creditText":"OhmZone","dateModified":"2026-12-23"}</script><script type="application/ld+json" data-oz-structured="faq">{"@context":"https://schema.org","@type":"FAQPage","url":"https://www.ohmzone.space/ev-charger-voltage-drop-calculator.html","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Does voltage drop slow charging?","acceptedAnswer":{"@type":"Answer","text":"Slightly: the vehicle draws its set current, so delivered power falls with voltage, and the lost watts heat the feeder instead of charging."}},{"@type":"Question","name":"40 A charger on a 50 A breaker — which current for drop?","acceptedAnswer":{"@type":"Answer","text":"40 A, the actual continuous charging current. The 125 % factor (50 A) sizes the breaker and conductors, not the drop."}},{"@type":"Question","name":"When is upsizing worth it?","acceptedAnswer":{"@type":"Answer","text":"When drop exceeds about 3 % or the run is long and used nightly: compare one size up in copper against years of I²R loss at your tariff."}}]}</script><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0a1728"><link rel="apple-touch-icon" href="/icon-180.png"><style data-oz-retention-style="">
+.oz-favbar{margin:10px 0 4px}
+.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
+.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
+.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#2DD4EE));outline-offset:2px}
+.oz-retention{margin:36px 0 0;border-top:1px solid var(--panel-border,var(--line,#22344E));padding-top:20px;font-family:'Inter',sans-serif}
+.oz-retention h2{font-size:17px;margin:0 0 4px;color:var(--text-primary,var(--text,#EAF0F7))}
+.oz-ret-group{margin:14px 0 0}
+.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#8CA3BB));margin:0 0 8px}
+.oz-ret-chips{display:flex;flex-wrap:wrap;gap:8px}
+.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
+.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#B7C6D8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
+.oz-ret-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-install{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
+@media (max-width:680px){.oz-fav-btn,.oz-ret-chip{font-size:12px;padding:6px 12px}}
+</style></head>
 <body data-engine="vd-ev" data-slug="ev-charger-voltage-drop-calculator">
 <header><a href="/" data-k="ui_home"></a>
 <nav class="lang"><a id="btn-en" href="/ev-charger-voltage-drop-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}" class="active" aria-current="true">EN</a><a id="btn-fr" href="/fr/ev-charger-voltage-drop-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" href="/zh/ev-charger-voltage-drop-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" href="/es/ev-charger-voltage-drop-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a></nav></header>
-<main><h1 data-k="h1"></h1><p class="oz-updated" data-oz-updated="2026-12-23" data-no-autosave="">Last updated: <time datetime="2026-12-23">2026-12-23</time></p><p data-k="intro"></p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Often used together</h2><p>Pair this calculator with <a href="/12v-dc-voltage-drop-calculator.html">12 V DC Voltage Drop Calculator — RV, Marine, Solar</a> and <a href="/24v-dc-voltage-drop-calculator.html">24 V DC Voltage Drop Calculator — Control Power</a>. For adjacent checks, see <a href="/600v-voltage-drop-calculator.html">600 V Voltage Drop Calculator (Canada) — 575 V Motors</a> and <a href="/cec-voltage-drop-limit-calculator.html">CEC Voltage Drop Limit Checker — 3 % / 5 % Rule 8-102</a>.</p></section>
+<main><h1 data-k="h1"></h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="EV Charger Voltage Drop Calculator — 240 V Level 2">☆ Add to favorites</button></div><p class="oz-updated" data-oz-updated="2026-12-23" data-no-autosave="">Last updated: <time datetime="2026-12-23">2026-12-23</time></p><p data-k="intro"></p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Often used together</h2><p>Pair this calculator with <a href="/12v-dc-voltage-drop-calculator.html">12 V DC Voltage Drop Calculator — RV, Marine, Solar</a> and <a href="/24v-dc-voltage-drop-calculator.html">24 V DC Voltage Drop Calculator — Control Power</a>. For adjacent checks, see <a href="/600v-voltage-drop-calculator.html">600 V Voltage Drop Calculator (Canada) — 575 V Motors</a> and <a href="/cec-voltage-drop-limit-calculator.html">CEC Voltage Drop Limit Checker — 3 % / 5 % Rule 8-102</a>.</p></section>
 <div class="card"><div class="grid"><div><label><span data-k="ui_voltage"></span><input id="voltage" type="number" step="any" value="240"></label></div><div><label><span data-k="ui_current"></span><input id="current" type="number" step="any" value="40"></label></div><div><label><span data-k="ui_length"></span><input id="length" type="number" step="any" value="35"></label></div><div><label><span data-k="ui_size"></span><select id="size"><option value="14 AWG">14 AWG</option><option value="12 AWG">12 AWG</option><option value="10 AWG">10 AWG</option><option value="8 AWG">8 AWG</option><option value="6 AWG" selected="">6 AWG</option><option value="4 AWG">4 AWG</option><option value="3 AWG">3 AWG</option><option value="2 AWG">2 AWG</option><option value="1 AWG">1 AWG</option><option value="1/0 AWG">1/0 AWG</option><option value="2/0 AWG">2/0 AWG</option><option value="3/0 AWG">3/0 AWG</option><option value="4/0 AWG">4/0 AWG</option><option value="250 kcmil">250 kcmil</option><option value="300 kcmil">300 kcmil</option><option value="350 kcmil">350 kcmil</option><option value="400 kcmil">400 kcmil</option><option value="500 kcmil">500 kcmil</option></select></label></div><div><label><span data-k="ui_material"></span><select id="material"><option value="Cu" selected="">Cu</option><option value="Al">Al</option></select></label></div><div><label><span data-k="ui_hours"></span><input id="hours" type="number" step="any" value="3"></label></div><div><label><span data-k="ui_limit"></span><input id="limit" type="number" step="any" value="3"></label></div></div><button class="calc" onclick="calc()" data-k="ui_calc"></button><div id="result" aria-live="polite"></div></div>
 <div class="card"><h2 data-k="ui_formula"></h2><p class="mono" data-k="formula"></p><p data-k="angle"></p></div>
 
@@ -174,4 +192,95 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 else done(fallback(text));});
 var s0=document.querySelector('[data-oz-cite]');
 if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
-if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script><script data-oz-retention-script="">(function(){try{
+var LANG="en",PAGE="ev-charger-voltage-drop-calculator.html",IS_TOOL=true,IS_HOME=false;
+var S={"favAdd":"Add to favorites","favRemove":"Remove from favorites","yourTools":"Your tools","favorites":"Favorites","recent":"Recently used","empty":"Star a tool to pin it here. Tools you open will also appear here, stored only on this device.","clear":"Clear list","install":"Install the OhmZone app"};
+var PREFIX=(LANG==='en'?'':'/'+LANG);
+function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function pageTitle(){
+  var h=document.querySelector('h1');
+  var t=h?h.textContent.replace(/\s+/g,' ').trim():'';
+  if(!t||t==='OhmZone'){var b=document.querySelector('[data-oz-retention-title]');t=b?b.getAttribute('data-oz-retention-title'):'';}
+  return t||PAGE;
+}
+function recordRecent(){
+  if(!IS_TOOL)return;
+  var list=load('ohmzone-recent').filter(function(x){return x&&x.p!==PAGE;});
+  list.unshift({p:PAGE,t:pageTitle(),ts:Date.now()});
+  save('ohmzone-recent',list.slice(0,8));
+}
+function isFav(){return load('ohmzone-favorites').some(function(x){return x&&x.p===PAGE;});}
+function paintFav(btn){
+  var on=isFav();
+  btn.setAttribute('aria-pressed',on?'true':'false');
+  btn.textContent=(on?'\u2605 ':'\u2606 ')+(on?S.favRemove:S.favAdd);
+}
+function wireFav(){
+  var btn=document.querySelector('.oz-fav-btn');
+  if(!btn)return;
+  paintFav(btn);
+  btn.addEventListener('click',function(){
+    var list=load('ohmzone-favorites');
+    if(isFav()){list=list.filter(function(x){return x&&x.p!==PAGE;});}
+    else{list=list.filter(function(x){return x&&x.p!==PAGE;});list.unshift({p:PAGE,t:pageTitle(),ts:Date.now()});list=list.slice(0,24);}
+    save('ohmzone-favorites',list);
+    paintFav(btn);
+  });
+}
+function chip(item){
+  var a=document.createElement('a');
+  a.className='oz-ret-chip';
+  a.href=PREFIX+'/'+item.p;
+  a.textContent=item.t||item.p;
+  return a;
+}
+function renderHome(){
+  var root=document.querySelector('.oz-retention');
+  if(!root)return;
+  var favs=load('ohmzone-favorites').filter(function(x){return x&&x.p;});
+  var favSet={};favs.forEach(function(x){favSet[x.p]=1;});
+  var recents=load('ohmzone-recent').filter(function(x){return x&&x.p&&!favSet[x.p];});
+  var body=root.querySelector('.oz-ret-body');
+  body.textContent='';
+  if(!favs.length&&!recents.length){
+    var p=document.createElement('p');p.className='oz-ret-empty';p.textContent=S.empty;body.appendChild(p);
+  }
+  [[S.favorites,favs],[S.recent,recents]].forEach(function(pair){
+    if(!pair[1].length)return;
+    var g=document.createElement('div');g.className='oz-ret-group';
+    var h=document.createElement('h3');h.textContent=pair[0];g.appendChild(h);
+    var wrap=document.createElement('div');wrap.className='oz-ret-chips';
+    pair[1].forEach(function(x){wrap.appendChild(chip(x));});
+    g.appendChild(wrap);body.appendChild(g);
+  });
+  var clear=root.querySelector('.oz-ret-clear');
+  if(clear)clear.style.display=(favs.length||recents.length)?'':'none';
+}
+function wireHome(){
+  if(!IS_HOME)return;
+  renderHome();
+  var clear=document.querySelector('.oz-ret-clear');
+  if(clear)clear.addEventListener('click',function(){
+    save('ohmzone-favorites',[]);save('ohmzone-recent',[]);renderHome();
+  });
+  var deferred=null;
+  var installBtn=document.querySelector('.oz-ret-install');
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferred=e;
+    if(installBtn)installBtn.style.display='';
+  });
+  if(installBtn)installBtn.addEventListener('click',function(){
+    if(!deferred)return;
+    deferred.prompt();
+    if(deferred.userChoice)deferred.userChoice.then(function(){deferred=null;installBtn.style.display='none';});
+  });
+}
+function init(){recordRecent();wireFav();wireHome();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('/sw.js').catch(function(){});
+  });
+}
+}catch(e){}})();</script></body></html>
