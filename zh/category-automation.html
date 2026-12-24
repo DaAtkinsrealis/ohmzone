@@ -35,7 +35,25 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
 <meta property="og:url" content="https://www.ohmzone.space/zh/category-automation.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"自动化与控制计算器 — OhmZone","numberOfItems":13,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.ohmzone.space/zh/plc-power-supply-calculator.html","name":"PLC 24 V 直流电源选型计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":2,"url":"https://www.ohmzone.space/zh/analog-scaling-calculator.html","name":"模拟量换算 4–20 mA / 0–10 V 计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":3,"url":"https://www.ohmzone.space/zh/encoder-speed-calculator.html","name":"编码器脉冲与线速度计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":4,"url":"https://www.ohmzone.space/zh/vfd-sizing-calculator.html","name":"VFD 选型、降额与输出滤波器计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":5,"url":"https://www.ohmzone.space/zh/plc-io-planner-calculator.html","name":"PLC I/O 备用与模块规划计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":6,"url":"https://www.ohmzone.space/zh/panel-cooling-ventilation-calculator.html","name":"控制柜冷却与通风计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":7,"url":"https://www.ohmzone.space/zh/control-transformer-fuse-calculator.html","name":"控制变压器熔断器选型计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":8,"url":"https://www.ohmzone.space/zh/servo-inertia-torque-calculator.html","name":"伺服惯量比与加速转矩计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":9,"url":"https://www.ohmzone.space/zh/rs485-modbus-segment-calculator.html","name":"RS-485 / Modbus RTU 网段容量与距离计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":10,"url":"https://www.ohmzone.space/zh/panel-wireway-fill-calculator.html","name":"控制柜线槽（走线槽）填充率计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":11,"url":"https://www.ohmzone.space/zh/vfd-braking-resistor-calculator.html","name":"变频器制动电阻计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":12,"url":"https://www.ohmzone.space/zh/pt100-rtd-calculator.html","name":"Pt100 RTD 计算器 — 电阻与引线误差","inLanguage":"zh-CN"},{"@type":"ListItem","position":13,"url":"https://www.ohmzone.space/zh/current-transformer-burden-calculator.html","name":"电流互感器负荷计算器 — 二次引线与饱和","inLanguage":"zh-CN"}],"inLanguage":"zh-CN"}</script>
 <style>body{background:#0b1220;color:#e5edf7;font-family:system-ui,sans-serif;margin:0;padding:24px;line-height:1.55}main{max-width:880px;margin:auto}a{color:#38bdf8}h1{font-size:28px}.alt{color:#94a3b8}ul{list-style:none;padding:0}li{background:#111c30;border:1px solid #1e2c47;border-radius:12px;padding:14px 16px;margin:10px 0}li a{font-weight:600;text-decoration:none;font-size:17px}li span{display:block;color:#a8b8cc;font-size:14px;margin-top:4px}nav a{margin-right:14px}</style>
-<meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style></head><body><main>
+<meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><link rel="manifest" href="/manifest-zh.json"><meta name="theme-color" content="#0a1728"><link rel="apple-touch-icon" href="/icon-180.png"><style data-oz-retention-style="">
+.oz-favbar{margin:10px 0 4px}
+.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
+.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
+.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#2DD4EE));outline-offset:2px}
+.oz-retention{margin:36px 0 0;border-top:1px solid var(--panel-border,var(--line,#22344E));padding-top:20px;font-family:'Inter',sans-serif}
+.oz-retention h2{font-size:17px;margin:0 0 4px;color:var(--text-primary,var(--text,#EAF0F7))}
+.oz-ret-group{margin:14px 0 0}
+.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#8CA3BB));margin:0 0 8px}
+.oz-ret-chips{display:flex;flex-wrap:wrap;gap:8px}
+.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
+.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#B7C6D8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
+.oz-ret-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-install{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
+@media (max-width:680px){.oz-fav-btn,.oz-ret-chip{font-size:12px;padding:6px 12px}}
+</style></head><body><main>
 <nav><a href="/zh/">OhmZone</a><a href="/zh/about.html">关于</a><a href="/zh/contact.html">联系</a><div class="lang-switch" style="display:inline-block;margin-left:14px"><a id="btn-en" href="/category-automation.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}" style="margin-right:8px">EN</a><a id="btn-fr" href="/fr/category-automation.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}" style="margin-right:8px">FR</a><a id="btn-zh" href="/zh/category-automation.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" style="margin-right:8px;font-weight:700;text-decoration:underline" class="active" aria-current="true">中文</a><a id="btn-es" href="/es/category-automation.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}" style="margin-right:8px">ES</a></div></nav>
 <h1>自动化与控制计算器</h1>
 <p class="alt">自动化与控制计算器</p>
@@ -43,4 +61,95 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
 <p>13 个工具：</p>
 <ul><li><a href="/zh/plc-power-supply-calculator.html">PLC 24 V 直流电源选型计算器</a><span>根据控制器、I/O、现场设备与同时运行负载，计算 24 V 直流控制电源容量，并留有余量。</span></li><li><a href="/zh/analog-scaling-calculator.html">模拟量换算 4–20 mA / 0–10 V 计算器</a><span>将回路信号换算为工程单位与 PLC 原始计数，并按 NAMUR NE 43 检查故障区间。</span></li><li><a href="/zh/encoder-speed-calculator.html">编码器脉冲与线速度计算器</a><span>根据 PPR、正交编码、齿轮比与轮径计算每转计数、脉冲频率、分辨率与线速度。</span></li><li><a href="/zh/vfd-sizing-calculator.html">VFD 选型、降额与输出滤波器计算器</a><span>所需变频器输出电流，含温度/海拔降额与 NEC/CEC 导体校核；并计算电机端反射波峰值/dv/dt 与绝缘耐受的对比，按电缆长度推荐电抗器 / dv/dt 滤波器 / 正弦滤波器。</span></li><li><a href="/zh/plc-io-planner-calculator.html">PLC I/O 备用与模块规划计算器</a><span>DI/DO/AI/AO 所需 I/O 点数（含备用裕量）、模块数量与已安装备用容量。</span></li><li><a href="/zh/panel-cooling-ventilation-calculator.html">控制柜冷却与通风计算器</a><span>热负荷、无源表面散热（IEC 60890 有效面积）、所需过滤风机风量（含海拔、太阳得热与过滤器堵塞裕量）——再按安装风量（而非自由空气风量）选型风机 + 排风过滤器。</span></li><li><a href="/zh/control-transformer-fuse-calculator.html">控制变压器熔断器选型计算器</a><span>控制变压器一次侧与二次侧熔断器选型：CEC 规则 26-254、NEC 表 450.3(B)、CSA C22.2 No. 286 控制柜规则与 NEC 430.72(C)——仅一次侧与一次+二次侧两种方案，含 Class CC / midget / Class J 延时系列与励磁涌流校核。</span></li><li><a href="/zh/servo-inertia-torque-calculator.html">伺服惯量比与加速转矩计算器</a><span>伺服选型的折算负载惯量、惯量比、加速转矩与峰值转矩裕量——含齿轮比、加速时间与负载转矩。</span></li><li><a href="/zh/rs485-modbus-segment-calculator.html">RS-485 / Modbus RTU 网段容量与距离计算器</a><span>单个 RS-485 网段的波特率与电缆长度上限、单位负载节点容量、终端匹配与 Modbus RTU 轮询周期时间。</span></li><li><a href="/zh/panel-wireway-fill-calculator.html">控制柜线槽（走线槽）填充率计算器</a><span>根据导线数量与线规计算开槽走线槽填充率——绝缘导线总截面积与线槽截面积对比、剩余容量与下一档标准线槽尺寸。</span></li><li><a href="/zh/vfd-braking-resistor-calculator.html">变频器制动电阻计算器</a><span>负载惯量的再生能量、峰值制动功率、变频器 Rmin 与 Rmax 之间的电阻窗口、占空比及所需连续功率。</span></li><li><a href="/zh/pt100-rtd-calculator.html">Pt100 RTD 计算器 — 电阻与引线误差</a><span>Pt100 / Pt500 / Pt1000 RTD 计算器（RTD·28）：IEC 60751 Callendar–Van Dusen 换算、2/3/4 线制引线电阻误差、AA/A/B/C 容差等级与自热。参考：IEC 60751、ASTM E1137。</span></li><li><a href="/zh/current-transformer-burden-calculator.html">电流互感器负荷计算器 — 二次引线与饱和</a><span>电流互感器负荷计算器（CTB·29）：二次引线回路 VA、总负荷对额定、最大引线长度与拐点饱和筛查。参考：IEEE C57.13、IEC 61869-2。</span></li></ul>
 <p class="alt">仅作初步设计辅助——请按现行规范版本和制造商数据核实。</p>
-</main></body></html>
+</main><script data-oz-retention-script="">(function(){try{
+var LANG="zh",PAGE="category-automation.html",IS_TOOL=false,IS_HOME=false;
+var S={"favAdd":"加入收藏","favRemove":"取消收藏","yourTools":"你的工具","favorites":"收藏","recent":"最近使用","empty":"给工具点星即可固定在这里；打开过的工具也会出现在这里，仅保存在本机。","clear":"清除列表","install":"安装 OhmZone 应用"};
+var PREFIX=(LANG==='en'?'':'/'+LANG);
+function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function pageTitle(){
+  var h=document.querySelector('h1');
+  var t=h?h.textContent.replace(/\s+/g,' ').trim():'';
+  if(!t||t==='OhmZone'){var b=document.querySelector('[data-oz-retention-title]');t=b?b.getAttribute('data-oz-retention-title'):'';}
+  return t||PAGE;
+}
+function recordRecent(){
+  if(!IS_TOOL)return;
+  var list=load('ohmzone-recent').filter(function(x){return x&&x.p!==PAGE;});
+  list.unshift({p:PAGE,t:pageTitle(),ts:Date.now()});
+  save('ohmzone-recent',list.slice(0,8));
+}
+function isFav(){return load('ohmzone-favorites').some(function(x){return x&&x.p===PAGE;});}
+function paintFav(btn){
+  var on=isFav();
+  btn.setAttribute('aria-pressed',on?'true':'false');
+  btn.textContent=(on?'\u2605 ':'\u2606 ')+(on?S.favRemove:S.favAdd);
+}
+function wireFav(){
+  var btn=document.querySelector('.oz-fav-btn');
+  if(!btn)return;
+  paintFav(btn);
+  btn.addEventListener('click',function(){
+    var list=load('ohmzone-favorites');
+    if(isFav()){list=list.filter(function(x){return x&&x.p!==PAGE;});}
+    else{list=list.filter(function(x){return x&&x.p!==PAGE;});list.unshift({p:PAGE,t:pageTitle(),ts:Date.now()});list=list.slice(0,24);}
+    save('ohmzone-favorites',list);
+    paintFav(btn);
+  });
+}
+function chip(item){
+  var a=document.createElement('a');
+  a.className='oz-ret-chip';
+  a.href=PREFIX+'/'+item.p;
+  a.textContent=item.t||item.p;
+  return a;
+}
+function renderHome(){
+  var root=document.querySelector('.oz-retention');
+  if(!root)return;
+  var favs=load('ohmzone-favorites').filter(function(x){return x&&x.p;});
+  var favSet={};favs.forEach(function(x){favSet[x.p]=1;});
+  var recents=load('ohmzone-recent').filter(function(x){return x&&x.p&&!favSet[x.p];});
+  var body=root.querySelector('.oz-ret-body');
+  body.textContent='';
+  if(!favs.length&&!recents.length){
+    var p=document.createElement('p');p.className='oz-ret-empty';p.textContent=S.empty;body.appendChild(p);
+  }
+  [[S.favorites,favs],[S.recent,recents]].forEach(function(pair){
+    if(!pair[1].length)return;
+    var g=document.createElement('div');g.className='oz-ret-group';
+    var h=document.createElement('h3');h.textContent=pair[0];g.appendChild(h);
+    var wrap=document.createElement('div');wrap.className='oz-ret-chips';
+    pair[1].forEach(function(x){wrap.appendChild(chip(x));});
+    g.appendChild(wrap);body.appendChild(g);
+  });
+  var clear=root.querySelector('.oz-ret-clear');
+  if(clear)clear.style.display=(favs.length||recents.length)?'':'none';
+}
+function wireHome(){
+  if(!IS_HOME)return;
+  renderHome();
+  var clear=document.querySelector('.oz-ret-clear');
+  if(clear)clear.addEventListener('click',function(){
+    save('ohmzone-favorites',[]);save('ohmzone-recent',[]);renderHome();
+  });
+  var deferred=null;
+  var installBtn=document.querySelector('.oz-ret-install');
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferred=e;
+    if(installBtn)installBtn.style.display='';
+  });
+  if(installBtn)installBtn.addEventListener('click',function(){
+    if(!deferred)return;
+    deferred.prompt();
+    if(deferred.userChoice)deferred.userChoice.then(function(){deferred=null;installBtn.style.display='none';});
+  });
+}
+function init(){recordRecent();wireFav();wireHome();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('/sw.js').catch(function(){});
+  });
+}
+}catch(e){}})();</script></body></html>
