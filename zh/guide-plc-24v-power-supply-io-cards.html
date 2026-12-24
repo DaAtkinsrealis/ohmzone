@@ -42,11 +42,29 @@ th,td{border:1px solid #d9e2ec;padding:7px 9px;text-align:left}th{background:#ea
 details{border-top:1px solid #e3eaf1;padding:10px 0}summary{font-weight:700;cursor:pointer}
 .rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #bcccdc;border-radius:999px;color:#0b4f71;text-decoration:none;background:#fff}
 .mono{font-family:ui-monospace,Consolas,monospace}.small{font-size:.88rem;color:#486581}
-@media(max-width:560px){h1{font-size:1.35rem}}</style><meta property="og:description" content="PLC 24 V 电源死于上千个小负载：CPU、背板、每张 IO 卡的电子电路、现场设备、HMI 与网络设备。按实际卡件清单选型——不只按 CPU、不按经验瓦数——才能满载时把母线稳在 24 V。"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><script type="application/ld+json" data-oz-structured="faq">{"@context":"https://schema.org","@type":"FAQPage","url":"https://www.ohmzone.space/zh/guide-plc-24v-power-supply-io-cards.html","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"为什么所有输出打开时 24 V 母线下陷？","acceptedAnswer":{"@type":"Answer","text":"电源按卡件电子电路选、没算经输出切换的现场负载，或共用未熔断的现场支路过载。逐卡求和输出负载，现场支路与逻辑电源分开熔断。"}},{"@type":"Question","name":"一台大电源还是逻辑/现场分开？","acceptedAnswer":{"@type":"Answer","text":"逻辑（CPU/卡件）与现场电源分开，或至少支路分别熔断，现场短路不会复位 CPU，排障也简单。关键柜可用二极管 OR 冗余电源。"}},{"@type":"Question","name":"余量留多少够？","acceptedAnswer":{"@type":"Answer","text":"温度降额前在求和负载上加约 25% 是常见起点，另明确预留备用槽位与未来现场设备。按柜内环境温度核电源降额曲线。"}}]}</script></head>
+@media(max-width:560px){h1{font-size:1.35rem}}</style><meta property="og:description" content="PLC 24 V 电源死于上千个小负载：CPU、背板、每张 IO 卡的电子电路、现场设备、HMI 与网络设备。按实际卡件清单选型——不只按 CPU、不按经验瓦数——才能满载时把母线稳在 24 V。"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><script type="application/ld+json" data-oz-structured="faq">{"@context":"https://schema.org","@type":"FAQPage","url":"https://www.ohmzone.space/zh/guide-plc-24v-power-supply-io-cards.html","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"为什么所有输出打开时 24 V 母线下陷？","acceptedAnswer":{"@type":"Answer","text":"电源按卡件电子电路选、没算经输出切换的现场负载，或共用未熔断的现场支路过载。逐卡求和输出负载，现场支路与逻辑电源分开熔断。"}},{"@type":"Question","name":"一台大电源还是逻辑/现场分开？","acceptedAnswer":{"@type":"Answer","text":"逻辑（CPU/卡件）与现场电源分开，或至少支路分别熔断，现场短路不会复位 CPU，排障也简单。关键柜可用二极管 OR 冗余电源。"}},{"@type":"Question","name":"余量留多少够？","acceptedAnswer":{"@type":"Answer","text":"温度降额前在求和负载上加约 25% 是常见起点，另明确预留备用槽位与未来现场设备。按柜内环境温度核电源降额曲线。"}}]}</script><link rel="manifest" href="/manifest-zh.json"><meta name="theme-color" content="#0a1728"><link rel="apple-touch-icon" href="/icon-180.png"><style data-oz-retention-style="">
+.oz-favbar{margin:10px 0 4px}
+.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
+.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
+.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#2DD4EE));outline-offset:2px}
+.oz-retention{margin:36px 0 0;border-top:1px solid var(--panel-border,var(--line,#22344E));padding-top:20px;font-family:'Inter',sans-serif}
+.oz-retention h2{font-size:17px;margin:0 0 4px;color:var(--text-primary,var(--text,#EAF0F7))}
+.oz-ret-group{margin:14px 0 0}
+.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#8CA3BB));margin:0 0 8px}
+.oz-ret-chips{display:flex;flex-wrap:wrap;gap:8px}
+.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
+.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#B7C6D8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
+.oz-ret-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-install{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
+@media (max-width:680px){.oz-fav-btn,.oz-ret-chip{font-size:12px;padding:6px 12px}}
+</style></head>
 <body data-engine="guide" data-slug="guide-plc-24v-power-supply-io-cards">
 <header><a href="/zh/" data-k="ui_home">← OhmZone</a>
 <nav class="lang"><a id="btn-en" href="/guide-plc-24v-power-supply-io-cards.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a><a id="btn-fr" href="/fr/guide-plc-24v-power-supply-io-cards.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" class="active" href="/zh/guide-plc-24v-power-supply-io-cards.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" aria-current="true">中文</a><a id="btn-es" href="/es/guide-plc-24v-power-supply-io-cards.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a></nav></header>
-<main><h1 data-k="h1">从 IO 卡往上算 PLC 24 V 电源</h1><p class="oz-updated" data-oz-updated="2026-12-23" data-no-autosave="">最后更新：<time datetime="2026-12-23">2026-12-23</time></p><p data-k="intro">PLC 24 V 电源死于上千个小负载：CPU、背板、每张 IO 卡的电子电路、现场设备、HMI 与网络设备。按实际卡件清单选型——不只按 CPU、不按经验瓦数——才能满载时把母线稳在 24 V。</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p>常与<a href="/zh/data-plc-io-card-24v-current.html">PLC 模块 24 V 电流——136 个 CPU 与 I/O 模块</a>、<a href="/zh/cec-wire-size-calculator.html">CEC 线径选择计算器（加拿大）</a>配合使用。 相邻校核可看<a href="/zh/copper-aluminum-wire-size-calculator.html">铜铝线径等效换算计算器</a>。</p></section>
+<main><h1 data-k="h1">从 IO 卡往上算 PLC 24 V 电源</h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="从 IO 卡往上算 PLC 24 V 电源">☆ 加入收藏</button></div><p class="oz-updated" data-oz-updated="2026-12-23" data-no-autosave="">最后更新：<time datetime="2026-12-23">2026-12-23</time></p><p data-k="intro">PLC 24 V 电源死于上千个小负载：CPU、背板、每张 IO 卡的电子电路、现场设备、HMI 与网络设备。按实际卡件清单选型——不只按 CPU、不按经验瓦数——才能满载时把母线稳在 24 V。</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p>常与<a href="/zh/data-plc-io-card-24v-current.html">PLC 模块 24 V 电流——136 个 CPU 与 I/O 模块</a>、<a href="/zh/cec-wire-size-calculator.html">CEC 线径选择计算器（加拿大）</a>配合使用。 相邻校核可看<a href="/zh/copper-aluminum-wire-size-calculator.html">铜铝线径等效换算计算器</a>。</p></section>
 <div class="card"><div id="result" aria-live="polite">要点：列出每张卡与每个现场负载，分三桶求和，加余量与降额，再核到最远设备的配电压降。逐卡求和就是选型，其余都是猜。</div></div>
 <div class="card"><h2 data-k="ui_formula">公式与方法</h2><p class="mono" data-k="formula">所需电源电流 =（CPU + Σ 卡件电子电路 + Σ 现场设备 + 辅助）× 余量（典型 1.25），再核电源温度降额与 24 V 配电压降：去回双线 VD = 2·I·L·R。OhmZone PLC 电源计算器收录七大家族 136 个 IO 卡/CPU 型号做逐卡求和。</p><p data-k="angle">分三个桶。逻辑/背板电源：CPU 与卡件电子电路，常以每模块瓦数给出——换算为 24 V 等效电流（W ÷ 24），并记得机架电源自身损耗与限值。现场电源：传感器、编码器、电磁阀、继电器线圈，逐台按实际电流计，含模拟量回路供电（4–20 mA 回路每通道最高 20 mA 加卡件开销）。辅助：HMI、交换机、网关、警示灯。输出卡是经典陷阱——卡本身电子电路电流小，经其输出切换的负载却可能大得多；两者都计、放对桶，并给现场支路加熔断，一个传感器短路不拖垮 CPU 母线。再留电源温度降额、涌流与备用 IO 槽位的余量。</p></div>
 <div class="card"><h2 data-k="ui_compare">对照表</h2><table><tbody><tr><th data-k="th0">桶（类别）</th><th data-k="th1">怎么计</th><th data-k="th2">算例</th></tr><tr><td data-k="td0_0">CPU + 卡件电子电路</td><td data-k="td0_1">每模块数据表 W 或 A；W ÷ 24</td><td data-k="td0_2">0.80 + 0.60 + 0.75 + 0.40 = 2.55 A</td></tr><tr><td data-k="td1_0">现场设备</td><td data-k="td1_1">逐台实际电流；回路 ≤20 mA + 开销</td><td data-k="td1_2">2.00 A</td></tr><tr><td data-k="td2_0">辅助（HMI、网络）</td><td data-k="td2_1">铭牌电流</td><td data-k="td2_2">1.20 A</td></tr><tr><td data-k="td3_0">余量+降额</td><td data-k="td3_1">典型 ×1.25，再温度降额</td><td data-k="td3_2">5.75 A → 7.19 A → 10 A 级</td></tr><tr><td data-k="td4_0">配电压降</td><td data-k="td4_1">VD = 2·I·L·R 到最远支路</td><td data-k="td4_2">2 A、30 m、14 AWG → ≈1.26 V</td></tr></tbody></table></div>
@@ -174,4 +192,95 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 else done(fallback(text));});
 var s0=document.querySelector('[data-oz-cite]');
 if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
-if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script><script data-oz-retention-script="">(function(){try{
+var LANG="zh",PAGE="guide-plc-24v-power-supply-io-cards.html",IS_TOOL=true,IS_HOME=false;
+var S={"favAdd":"加入收藏","favRemove":"取消收藏","yourTools":"你的工具","favorites":"收藏","recent":"最近使用","empty":"给工具点星即可固定在这里；打开过的工具也会出现在这里，仅保存在本机。","clear":"清除列表","install":"安装 OhmZone 应用"};
+var PREFIX=(LANG==='en'?'':'/'+LANG);
+function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function pageTitle(){
+  var h=document.querySelector('h1');
+  var t=h?h.textContent.replace(/\s+/g,' ').trim():'';
+  if(!t||t==='OhmZone'){var b=document.querySelector('[data-oz-retention-title]');t=b?b.getAttribute('data-oz-retention-title'):'';}
+  return t||PAGE;
+}
+function recordRecent(){
+  if(!IS_TOOL)return;
+  var list=load('ohmzone-recent').filter(function(x){return x&&x.p!==PAGE;});
+  list.unshift({p:PAGE,t:pageTitle(),ts:Date.now()});
+  save('ohmzone-recent',list.slice(0,8));
+}
+function isFav(){return load('ohmzone-favorites').some(function(x){return x&&x.p===PAGE;});}
+function paintFav(btn){
+  var on=isFav();
+  btn.setAttribute('aria-pressed',on?'true':'false');
+  btn.textContent=(on?'\u2605 ':'\u2606 ')+(on?S.favRemove:S.favAdd);
+}
+function wireFav(){
+  var btn=document.querySelector('.oz-fav-btn');
+  if(!btn)return;
+  paintFav(btn);
+  btn.addEventListener('click',function(){
+    var list=load('ohmzone-favorites');
+    if(isFav()){list=list.filter(function(x){return x&&x.p!==PAGE;});}
+    else{list=list.filter(function(x){return x&&x.p!==PAGE;});list.unshift({p:PAGE,t:pageTitle(),ts:Date.now()});list=list.slice(0,24);}
+    save('ohmzone-favorites',list);
+    paintFav(btn);
+  });
+}
+function chip(item){
+  var a=document.createElement('a');
+  a.className='oz-ret-chip';
+  a.href=PREFIX+'/'+item.p;
+  a.textContent=item.t||item.p;
+  return a;
+}
+function renderHome(){
+  var root=document.querySelector('.oz-retention');
+  if(!root)return;
+  var favs=load('ohmzone-favorites').filter(function(x){return x&&x.p;});
+  var favSet={};favs.forEach(function(x){favSet[x.p]=1;});
+  var recents=load('ohmzone-recent').filter(function(x){return x&&x.p&&!favSet[x.p];});
+  var body=root.querySelector('.oz-ret-body');
+  body.textContent='';
+  if(!favs.length&&!recents.length){
+    var p=document.createElement('p');p.className='oz-ret-empty';p.textContent=S.empty;body.appendChild(p);
+  }
+  [[S.favorites,favs],[S.recent,recents]].forEach(function(pair){
+    if(!pair[1].length)return;
+    var g=document.createElement('div');g.className='oz-ret-group';
+    var h=document.createElement('h3');h.textContent=pair[0];g.appendChild(h);
+    var wrap=document.createElement('div');wrap.className='oz-ret-chips';
+    pair[1].forEach(function(x){wrap.appendChild(chip(x));});
+    g.appendChild(wrap);body.appendChild(g);
+  });
+  var clear=root.querySelector('.oz-ret-clear');
+  if(clear)clear.style.display=(favs.length||recents.length)?'':'none';
+}
+function wireHome(){
+  if(!IS_HOME)return;
+  renderHome();
+  var clear=document.querySelector('.oz-ret-clear');
+  if(clear)clear.addEventListener('click',function(){
+    save('ohmzone-favorites',[]);save('ohmzone-recent',[]);renderHome();
+  });
+  var deferred=null;
+  var installBtn=document.querySelector('.oz-ret-install');
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferred=e;
+    if(installBtn)installBtn.style.display='';
+  });
+  if(installBtn)installBtn.addEventListener('click',function(){
+    if(!deferred)return;
+    deferred.prompt();
+    if(deferred.userChoice)deferred.userChoice.then(function(){deferred=null;installBtn.style.display='none';});
+  });
+}
+function init(){recordRecent();wireFav();wireHome();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('/sw.js').catch(function(){});
+  });
+}
+}catch(e){}})();</script></body></html>
