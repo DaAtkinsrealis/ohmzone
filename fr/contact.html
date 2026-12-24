@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — OhmZone, outils de calcul en ingénierie</title>
+<meta name="description" content="Questions, corrections et demandes d’outils sont bienvenues. Joignez le mainteneur d’OhmZone par courriel ci-dessous, ou via le suivi public des problèmes du dépôt du projet sur GitHub.">
+<link rel="canonical" href="https://www.ohmzone.space/fr/contact.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/contact.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/contact.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/contact.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/contact.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Contact — OhmZone, outils de calcul en ingénierie">
+<meta property="og:description" content="Questions, corrections et demandes d’outils sont bienvenues. Joignez le mainteneur d’OhmZone par courriel ci-dessous, ou via le suivi public des problèmes du dépôt du projet sur GitHub.">
+<meta property="og:url" content="https://www.ohmzone.space/fr/contact.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Contact — OhmZone, outils de calcul en ingénierie">
+<meta name="twitter:description" content="Questions, corrections et demandes d’outils sont bienvenues. Joignez le mainteneur d’OhmZone par courriel ci-dessous, ou via le suivi public des problèmes du dépôt du projet sur GitHub.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Contact — OhmZone, outils de calcul en ingénierie","url":"https://www.ohmzone.space/fr/contact.html","description":"Questions, corrections et demandes d’outils sont bienvenues. Joignez le mainteneur d’OhmZone par courriel ci-dessous, ou via le suivi public des problèmes du dépôt du projet sur GitHub.","inLanguage":"fr"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OhmZone">
+<meta name="theme-color" content="#0a1728">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#0a1120; --panel:#111a2a; --line:#233350; --ink:#e7edf7; --ink-dim:#8497b8; --trace:#3b9eff; --gold:#e8b545; }
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.7;}
+a{color:var(--trace);}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px;}
+@media (max-width:680px){
+  .wrap{padding:64px 16px 48px;}
+  h1{font-size:21px;}
+  h2{font-size:15px;margin:26px 0 8px;}
+  p,li{font-size:13.5px;}
+  .lang-switch{top:10px;right:10px;padding:2px;}
+  .lang-switch button, .lang-switch a {padding:4px 10px;font-size:10px;}
+  .back{font-size:11px;padding:5px 12px;}
+}
+h1{font-size:26px;margin-bottom:6px;}
+.updated{color:var(--ink-dim);font-size:13px;margin-bottom:32px;font-family:'IBM Plex Mono',monospace;}
+h2{font-size:17px;color:var(--gold);margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:8px;}
+p, li{color:var(--ink-dim);font-size:14.5px;}
+ul{padding-left:22px;}
+.back{display:inline-block;margin-bottom:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-dim);text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:6px 14px;}
+.back:hover{color:var(--trace);border-color:var(--trace);}
+.lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:14px;right:14px;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button.active, .lang-switch a.active {background:var(--trace);color:#04120f;font-weight:700;}
+a:focus-visible,button:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
+code{background:#0d1420;border:1px solid var(--line);border-radius:3px;padding:1px 6px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gold);}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+</style>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="fr_CA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style></head>
+<body>
+<div class="lang-switch">
+  <a id="btn-en" class="" href="/contact.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
+  <a id="btn-fr" class="active" href="/fr/contact.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}" aria-current="true">FR</a><a id="btn-zh" href="/zh/contact.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" href="/es/contact.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
+</div>
+<div class="wrap">
+  <a class="back" href="/fr/" data-i18n="back">← OhmZone</a>
+
+  <h1 data-i18n="title">Contact</h1>
+  <p data-i18n="intro">Questions, corrections et demandes d’outils sont bienvenues. Joignez le mainteneur d’OhmZone par courriel ci-dessous, ou via le suivi public des problèmes du dépôt du projet sur GitHub.</p>
+  <h2 data-i18n="het">Courriel</h2><p data-i18n="heb">Écrivez à <a href="mailto:contact@ohmzone.space">contact@ohmzone.space</a> pour vos questions, corrections et demandes d’outils.</p>
+  <h2 data-i18n="h1t">Signaler une erreur ou demander un outil</h2><p data-i18n="h1b">Écrivez à <a href="mailto:contact@ohmzone.space">contact@ohmzone.space</a>. Pour une erreur de calcul, incluez le nom de l’outil, vos entrées, le résultat obtenu et celui attendu, avec l’article du code si vous l’avez.</p>
+  <h2 data-i18n="h2t">Questions de confidentialité</h2><p data-i18n="h2b">Consultez d’abord la <a href="/fr/privacy.html">Politique de confidentialité</a>; les questions peuvent aussi passer par le même suivi.</p>
+  <h2 data-i18n="h3t">Délai de réponse</h2><p data-i18n="h3b">OhmZone est maintenu à temps partiel. Les problèmes sont révisés par lots; les erreurs liées à la sécurité sont prioritaires.</p>
+
+  <p style="margin-top:40px"><a href="/fr/about.html" data-i18n="nav-about">À propos</a> · <a href="/fr/contact.html" data-i18n="nav-contact">Contact</a> · <a href="/fr/privacy.html" data-i18n="nav-privacy">Politique de confidentialité</a> · <a href="/fr/terms.html">Terms of Use</a></p>
+</div>
+<script>
+const translations = {"en": {"nav-about": "About", "nav-contact": "Contact", "nav-privacy": "Privacy Policy", "back": "← OhmZone", "title": "Contact", "intro": "Questions, corrections and tool requests are welcome. Reach the OhmZone maintainer by email below, or through the public issue tracker of the project repository on GitHub.", "het": "Email", "heb": "Write to <a href=\"mailto:contact@ohmzone.space\">contact@ohmzone.space</a> for questions, corrections and tool requests.", "h1t": "Report an error or request a tool", "h1b": "Email <a href=\"mailto:contact@ohmzone.space\">contact@ohmzone.space</a>. For a calculation error, include the tool name, your inputs, the result you got and the result you expected, with the code clause if you have it.", "h2t": "Privacy questions", "h2b": "See the <a href=\"privacy.html\">Privacy Policy</a> first; privacy questions can also be raised through the same issue tracker.", "h3t": "Response time", "h3b": "OhmZone is maintained part-time. Issues are reviewed in batches; safety-related calculation errors are prioritized."}, "fr": {"nav-about": "À propos", "nav-contact": "Contact", "nav-privacy": "Politique de confidentialité", "back": "← OhmZone", "title": "Contact", "intro": "Questions, corrections et demandes d’outils sont bienvenues. Joignez le mainteneur d’OhmZone par courriel ci-dessous, ou via le suivi public des problèmes du dépôt du projet sur GitHub.", "het": "Courriel", "heb": "Écrivez à <a href=\"mailto:contact@ohmzone.space\">contact@ohmzone.space</a> pour vos questions, corrections et demandes d’outils.", "h1t": "Signaler une erreur ou demander un outil", "h1b": "Écrivez à <a href=\"mailto:contact@ohmzone.space\">contact@ohmzone.space</a>. Pour une erreur de calcul, incluez le nom de l’outil, vos entrées, le résultat obtenu et celui attendu, avec l’article du code si vous l’avez.", "h2t": "Questions de confidentialité", "h2b": "Consultez d’abord la <a href=\"privacy.html\">Politique de confidentialité</a>; les questions peuvent aussi passer par le même suivi.", "h3t": "Délai de réponse", "h3b": "OhmZone est maintenu à temps partiel. Les problèmes sont révisés par lots; les erreurs liées à la sécurité sont prioritaires."}, "zh": {"nav-about": "关于", "nav-contact": "联系", "nav-privacy": "隐私政策", "back": "← OhmZone", "title": "联系", "intro": "欢迎提问、纠错与工具需求。可通过下方邮箱联系 OhmZone 维护者，或通过 GitHub 上项目仓库的公开问题跟踪。", "het": "邮箱", "heb": "提问、纠错与工具需求请写信至 <a href=\"mailto:contact@ohmzone.space\">contact@ohmzone.space</a>。", "h1t": "报告错误或请求新工具", "h1b": "发邮件至 <a href=\"mailto:contact@ohmzone.space\">contact@ohmzone.space</a>。计算错误请附工具名、输入值、得到的结果与期望结果，如有规范条款一并注明。", "h2t": "隐私问题", "h2b": "请先看<a href=\"privacy.html\">隐私政策</a>；隐私问题也可通过同一跟踪渠道提出。", "h3t": "回复时间", "h3b": "OhmZone 为业余维护，issue 分批处理；涉及安全的计算错误优先。"}, "es": {"nav-about": "Acerca de", "nav-contact": "Contacto", "nav-privacy": "Política de privacidad", "back": "← OhmZone", "title": "Contacto", "intro": "Preguntas, correcciones y solicitudes de herramientas son bienvenidas. Contacte al mantenedor de OhmZone por correo abajo, o mediante el rastreador público de problemas del repositorio en GitHub.", "het": "Correo electrónico", "heb": "Escriba a <a href=\"mailto:contact@ohmzone.space\">contact@ohmzone.space</a> para preguntas, correcciones y solicitudes de herramientas.", "h1t": "Reportar un error o pedir una herramienta", "h1b": "Escriba a <a href=\"mailto:contact@ohmzone.space\">contact@ohmzone.space</a>. Para un error de cálculo incluya la herramienta, sus entradas, el resultado obtenido y el esperado, con la cláusula del código si la tiene.", "h2t": "Preguntas de privacidad", "h2b": "Consulte primero la <a href=\"privacy.html\">Política de privacidad</a>; también puede usar el mismo rastreador.", "h3t": "Tiempo de respuesta", "h3b": "OhmZone se mantiene a tiempo parcial. Los problemas se revisan por lotes; los errores de seguridad tienen prioridad."}};
+function setLang(lang){
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var key=el.getAttribute('data-i18n');
+    if(translations[lang] && translations[lang][key]!==undefined) el.innerHTML=translations[lang][key];
+  });
+  ['en','fr','zh','es'].forEach(function(l){document.getElementById('btn-'+l).classList.toggle('active',lang===l);});
+  document.documentElement.lang=lang;
+  try{localStorage.setItem('ohmzone-lang',lang);}catch(e){}
+}
+(function(){var s='en';try{s=localStorage.getItem('ohmzone-lang')||'en';}catch(e){} if(!translations[s])s='en'; setLang(s);})();
+</script>
+<div style="position:fixed;bottom:6px;right:12px;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;">© 2026 OhmZone. All rights reserved.</div>
+
+
+</body></html>
