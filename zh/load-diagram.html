@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工厂电气负荷分配 — OhmZone</title>
+<meta name="description" content="工厂电气负荷分配：建筑、变压器、需量与装机容量对比及利用率的单线图总览。">
+<link rel="canonical" href="https://www.ohmzone.space/zh/load-diagram.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/load-diagram.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/load-diagram.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/load-diagram.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/load-diagram.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/load-diagram.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="工厂电气负荷分配 — OhmZone">
+<meta property="og:description" content="工厂电气负荷分配：建筑、变压器、需量与装机容量对比及利用率的单线图总览。">
+<meta property="og:url" content="https://www.ohmzone.space/zh/load-diagram.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="工厂电气负荷分配 — OhmZone">
+<meta name="twitter:description" content="工厂电气负荷分配：建筑、变压器、需量与装机容量对比及利用率的单线图总览。">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"工厂电气负荷分配 — OhmZone","url":"https://www.ohmzone.space/zh/load-diagram.html","description":"工厂电气负荷分配：建筑、变压器、需量与装机容量对比及利用率的单线图总览。","inLanguage":"zh-CN","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OhmZone">
+<meta name="theme-color" content="#0a1728">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<style>
+  :root{
+    --bg:#0d1117;
+    --panel:#151b23;
+    --line:#2a3441;
+    --ink:#d7dee6;
+    --dim:#8b98a8;
+    --amber:#3b9eff;
+    --trf:#5b9bd5;
+    --mcc:#c98a4b;
+    --vfd:#a679d2;
+    --dpp:#4fb0a5;
+    --mtr:#6fbf73;
+    --danger:#e0655a;
+    --danger-bg:#3a1f1f;
+    --mono: 'JetBrains Mono','Consolas',monospace;
+    --sans: 'Segoe UI', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    padding:28px 20px 60px;
+  }
+  h1{
+    font-family:var(--mono); font-size:20px; letter-spacing:0.5px; margin:0 0 4px;
+    color:#fff; font-weight:700;
+  }
+  .sub{color:var(--dim); font-size:13px; margin-bottom:20px;}
+  .summary{
+    display:flex; gap:0; background:var(--panel); border:1px solid var(--line);
+    border-radius:6px; overflow:hidden; margin-bottom:26px; flex-wrap:wrap;
+  }
+  .summary div{padding:14px 22px; border-right:1px solid var(--line); min-width:150px;}
+  .summary div:last-child{border-right:none;}
+  .summary .num{font-family:var(--mono); font-size:22px; font-weight:700; color:#fff;}
+  .summary .lbl{font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:0.6px; margin-top:2px;}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:22px;}
+  .building{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px;}
+  .building h2{
+    font-family:var(--mono); font-size:14px; color:var(--amber); margin:0 0 12px;
+    text-transform:uppercase; letter-spacing:0.8px; border-bottom:1px dashed var(--line); padding-bottom:8px;
+  }
+  .trf-block{margin-bottom:16px;}
+  .trf-block:last-child{margin-bottom:0;}
+
+  .trf-box{
+    border:2px solid var(--trf); border-radius:6px; padding:10px 12px; margin-bottom:8px;
+    background:rgba(91,155,213,0.07);
+  }
+  .trf-box.low{border-color:var(--danger); background:var(--danger-bg);}
+  .tag-row{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;}
+  .tag{font-family:var(--mono); font-weight:700; font-size:14px; color:#fff;
+       border-bottom:1px dotted var(--dim); cursor:text; outline:none;}
+  .desc{font-size:11px; color:var(--dim); cursor:text; outline:none; border-bottom:1px dotted transparent;}
+  .desc:hover, .tag:hover, .kva-val:hover{border-bottom-color:var(--amber);}
+  .bar-wrap{margin-top:8px; background:#0a0e13; border-radius:4px; height:8px; overflow:hidden;}
+  .bar{height:100%; background:var(--trf); }
+  .trf-box.low .bar{background:var(--danger);}
+  .pct-row{display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; margin-top:4px; color:var(--dim);}
+  .pct-row .pct{font-weight:700; color:var(--ink);}
+  .trf-box.low .pct-row .pct{color:var(--danger);}
+  .flag{font-size:10px; color:var(--danger); font-family:var(--mono); margin-top:3px;}
+
+  .loads{display:flex; flex-direction:column; gap:5px; margin-left:14px; padding-left:12px; border-left:2px solid var(--line);}
+  .load{
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+    background:#0f141b; border:1px solid var(--line); border-radius:4px; padding:5px 9px; font-size:12px;
+  }
+  .load .l-left{display:flex; flex-direction:column;}
+  .load .l-tag{font-family:var(--mono); font-weight:700; font-size:12px;}
+  .load.mcc .l-tag{color:var(--mcc);}
+  .load.vfd .l-tag{color:var(--vfd);}
+  .load.dpp .l-tag{color:var(--dpp);}
+  .load.mtr .l-tag{color:var(--mtr);}
+  .load .l-desc{color:var(--dim); font-size:10px; cursor:text; outline:none;}
+  .load .l-right{font-family:var(--mono); text-align:right; white-space:nowrap;}
+  .kva-val{cursor:text; outline:none; border-bottom:1px dotted transparent;}
+  .count{color:var(--dim); font-size:10px; margin-left:4px;}
+  .warn-icon{color:var(--danger); font-weight:700; margin-left:4px; cursor:help;}
+
+  .note{font-size:10px; color:var(--dim); margin-top:10px; line-height:1.5;}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:11px; color:var(--dim); margin:16px 0 24px; font-family:var(--mono);}
+  .legend span{display:inline-flex; align-items:center; gap:5px;}
+  .dot{width:9px;height:9px;border-radius:2px;display:inline-block;}
+
+  .reco{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px 20px; margin-top:26px;}
+
+  .export-btn{
+    font-family:var(--mono); font-size:12px; color:var(--ink); background:var(--panel);
+    border:1px solid var(--line); border-radius:6px; padding:9px 14px; cursor:pointer;
+  }
+  .export-btn:hover{border-color:var(--amber); color:var(--amber);}
+  .low-util-box{
+    background:var(--danger-bg); border:1px solid var(--danger); border-radius:8px;
+    padding:14px 18px; margin-bottom:20px; font-size:13px;
+  }
+  .low-util-box h3{margin:0 0 8px; font-family:var(--mono); font-size:13px; color:var(--danger); text-transform:uppercase; letter-spacing:0.5px;}
+  .low-util-box ul{margin:0; padding-left:18px;}
+  .low-util-box li{margin-bottom:4px;}
+  @media print{
+    .no-print{display:none !important;}
+    body{background:#fff; color:#111;}
+  }
+  .reco h2{font-family:var(--mono); color:var(--amber); font-size:14px; margin:0 0 10px; text-transform:uppercase; letter-spacing:0.8px;}
+  .reco ol{margin:0; padding-left:20px; font-size:13px; line-height:1.7; color:var(--ink);}
+  .reco li{margin-bottom:6px; display:flex; align-items:flex-start; gap:8px;}
+  .reco li .reco-text{flex:1; outline:none; border-bottom:1px dotted transparent;}
+  .reco li .reco-text:hover{border-bottom-color:var(--amber);}
+  .reco li .reco-remove{
+    background:transparent; border:none; color:var(--dim); cursor:pointer; font-size:13px;
+    padding:0 2px; flex:none; line-height:1.7;
+  }
+  .reco li .reco-remove:hover{color:var(--danger);}
+  .reco .tag-i{font-family:var(--mono); color:var(--amber);}
+
+  .editable-hint{font-size:10px; color:var(--dim); margin-bottom:18px; font-style:italic;}
+
+  .topbar{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .home-link{font-family:var(--mono); font-size:11px; color:var(--dim); text-decoration:none; border-bottom:1px dotted var(--dim);}
+  .home-link:hover{color:var(--amber); border-bottom-color:var(--amber);}
+  .lang-switch{display:flex; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:3px; gap:2px; font-family:var(--mono); font-size:11px;}
+  .lang-switch button, .lang-switch a {border:none; background:transparent; color:var(--dim); padding:5px 12px; border-radius:13px; cursor:pointer; font-family:inherit; font-size:inherit;}
+  .lang-switch button.active, .lang-switch a.active {background:var(--amber); color:#1a1000; font-weight:700;}
+  .seg{display:flex; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:3px; gap:2px; font-family:var(--mono); font-size:11px; width:max-content;}
+  .seg button{border:none; background:transparent; color:var(--dim); padding:5px 12px; border-radius:13px; cursor:pointer; font-family:inherit; font-size:inherit;}
+  .seg button.active{background:var(--amber); color:#1a1000; font-weight:700;}
+  .modal-unit-row{display:flex; align-items:center; gap:10px; margin:2px 0 12px; font-size:11px; color:var(--dim);}
+
+  /* ===== CRUD controls ===== */
+  .project-panel{
+    background:var(--panel); border:1px solid var(--line); border-radius:8px;
+    padding:12px 14px; margin-bottom:16px;
+  }
+  .project-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .project-status{
+    font-family:var(--mono); font-size:11px; color:var(--amber); background:rgba(59, 158, 255,0.08);
+    border:1px solid rgba(59, 158, 255,0.3); border-radius:5px; padding:6px 10px; margin-right:4px;
+  }
+  .project-list-item{
+    display:flex; align-items:center; gap:8px; padding:8px 10px; background:#0a0e13;
+    border:1px solid var(--line); border-radius:5px; margin-bottom:6px; font-size:12px;
+  }
+  .project-list-item .pname{flex:1; color:var(--txt); font-weight:600;}
+  .project-list-item .pmeta{font-family:var(--mono); font-size:10px; color:var(--dim);}
+  .project-list-item button{
+    font-family:var(--mono); font-size:10.5px; color:var(--dim); background:transparent;
+    border:1px solid var(--line); border-radius:4px; padding:3px 8px; cursor:pointer;
+  }
+  .project-list-item button:hover{color:var(--amber); border-color:var(--amber);}
+  .project-list-item button.danger:hover{color:var(--danger); border-color:var(--danger);}
+  .add-building-btn{
+    font-family:var(--mono); font-size:12px; color:var(--amber); background:transparent;
+    border:1px dashed var(--amber); border-radius:6px; padding:9px 14px; cursor:pointer; margin-bottom:18px;
+  }
+  .add-building-btn:hover{background:rgba(59, 158, 255,0.08);}
+  .building-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; border-bottom:1px dashed var(--line); padding-bottom:8px;}
+  .building-head h2{margin:0; border:none; padding:0; flex:1; cursor:text; outline:none;}
+  .icon-btn{
+    font-family:var(--mono); font-size:11px; color:var(--dim); background:transparent; border:1px solid var(--line);
+    border-radius:4px; padding:3px 7px; cursor:pointer; white-space:nowrap; flex:none;
+  }
+  .icon-btn:hover{color:var(--amber); border-color:var(--amber);}
+  .icon-btn.danger:hover{color:var(--danger); border-color:var(--danger);}
+  .add-trf-btn{margin-top:4px;}
+  .trf-actions{display:flex; gap:5px; flex:none;}
+  .add-load-row{margin:6px 0 0 14px; padding-left:12px;}
+  .load .l-tag{cursor:pointer; text-decoration:underline; text-decoration-style:dotted; text-underline-offset:2px;}
+  .load .l-tag:hover{filter:brightness(1.3);}
+  .type-sel{
+    font-family:var(--mono); font-size:9.5px; background:#0a0e13; color:var(--dim); border:1px solid var(--line);
+    border-radius:3px; padding:1px 3px; margin-right:5px;
+  }
+  .count{cursor:text; outline:none; border-bottom:1px dotted transparent;}
+  .count:hover{border-bottom-color:var(--amber);}
+  .l-remove{background:transparent; border:none; color:var(--dim); cursor:pointer; font-size:13px; padding:0 0 0 6px; flex:none;}
+  .l-remove:hover{color:var(--danger);}
+
+  /* ===== modal ===== */
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(5,8,12,0.78); z-index:9998;
+    display:none; align-items:flex-start; justify-content:center; padding:32px 16px; overflow-y:auto;
+  }
+  .modal-backdrop.open{display:flex;}
+  .modal-box{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px; max-width:720px; width:100%;
+    padding:22px 24px 26px; position:relative;
+  }
+  .modal-close{
+    position:absolute; top:14px; right:16px; background:transparent; border:none; color:var(--dim);
+    font-size:20px; cursor:pointer; line-height:1;
+  }
+  .modal-close:hover{color:var(--danger);}
+  .modal-head{display:flex; align-items:baseline; gap:10px; margin-bottom:4px; flex-wrap:wrap;}
+  .modal-tag-edit{
+    font-family:var(--mono); font-weight:700; font-size:17px; color:#fff; background:#0a0e13;
+    border:1px solid var(--line); border-radius:4px; padding:4px 8px;
+  }
+  .modal-subtitle{font-size:11px; color:var(--dim); margin-bottom:16px;}
+  .modal-section-title{font-family:var(--mono); font-size:11px; color:var(--amber); text-transform:uppercase; letter-spacing:0.6px; margin:18px 0 8px;}
+  .modal-hint{font-size:10.5px; color:var(--dim); line-height:1.6; margin-bottom:10px; font-style:italic;}
+  .mtable{width:100%; border-collapse:collapse; font-size:12px;}
+  .mtable th{font-family:var(--mono); font-size:9.5px; color:var(--dim); text-transform:uppercase; text-align:left; padding:4px 6px; border-bottom:1px solid var(--line);}
+  .mtable td{padding:4px 6px; border-bottom:1px solid var(--line);}
+  .mtable input{width:100%; background:#0a0e13; border:1px solid var(--line); color:var(--ink); border-radius:3px; padding:3px 5px; font-family:var(--mono); font-size:11.5px;}
+  .mtable input:focus{border-color:var(--amber); outline:none;}
+  .mtable input:focus-visible{outline:2px solid var(--amber);outline-offset:1px;}
+  .mfield-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px 16px;}
+  .mfield{display:flex; flex-direction:column; gap:4px; font-size:10.5px; color:var(--dim);}
+  .mfield b{color:var(--ink); font-weight:500; font-size:11px;}
+  .mfield input, .mfield select{background:#0a0e13; border:1px solid var(--line); color:var(--ink); border-radius:4px; padding:6px 8px; font-family:var(--mono); font-size:12px;}
+  .mfield input:focus, .mfield select:focus{border-color:var(--amber); outline:none;}
+  .mfield input:focus-visible,.mfield select:focus-visible{outline:2px solid var(--amber);outline-offset:1px;}
+  input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+  .modal-add-row-btn{font-family:var(--mono); font-size:11px; color:var(--amber); background:transparent; border:1px dashed var(--amber); border-radius:5px; padding:5px 10px; cursor:pointer; margin-top:8px;}
+  .modal-add-row-btn:hover{background:rgba(59, 158, 255,0.08);}
+  .row-remove{background:transparent; border:none; color:var(--dim); cursor:pointer; font-size:12px;}
+  .row-remove:hover{color:var(--danger);}
+  .total-line{font-family:var(--mono); font-size:11.5px; color:var(--dim); margin-top:8px; display:flex; justify-content:space-between;}
+
+  @media (max-width:680px){
+    body{padding:16px 12px 44px;}
+    h1{font-size:14px;letter-spacing:0.2px;}
+    .sub{font-size:11.5px;margin-bottom:14px;}
+    .summary div{padding:10px 12px;min-width:44%;flex:1 1 44%;}
+    .summary .num{font-size:17px;}
+    .summary .lbl{font-size:9.5px;}
+    .grid{grid-template-columns:1fr;gap:14px;}
+    .building{padding:12px;}
+    .loads{margin-left:8px;padding-left:8px;}
+    .load{font-size:12px;}
+    .legend{font-size:9.5px;gap:8px;margin:12px 0 18px;}
+    .project-row{gap:6px;}
+    .export-row{gap:6px;}
+    .export-btn{font-size:10.5px;padding:6px 9px;}
+    .modal-box{padding:16px 14px 18px;max-height:88vh;overflow-y:auto;}
+    .mfield-grid{grid-template-columns:1fr;}
+    .panel-visual svg{min-width:0;}
+  }
+  .total-line b{color:var(--ink);}
+  .sync-btn{font-family:var(--mono); font-size:10.5px; color:var(--amber); background:transparent; border:1px solid var(--amber); border-radius:4px; padding:3px 8px; cursor:pointer;}
+  .panel-visual{background:#0a0e13; border:1px solid var(--line); border-radius:8px; padding:14px; margin-bottom:12px;}
+  .panel-visual svg{width:100%; max-width:500px; height:auto; display:block; margin:0 auto;}
+  @media print{ .modal-backdrop{display:none !important;} }
+/* OhmZone aesthetic unification 2026-12-19 */
+.diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+body{font-size:15px;line-height:1.6;letter-spacing:.002em}
+.panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+.sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
+label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
+input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+input{padding-right:14px;font-family:var(--mono)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
+.io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
+.io-row label{min-height:2.7em}
+.io-total{padding-top:34px;text-align:right;font-size:17px}
+.io-del{margin-top:30px;height:48px;border-color:rgba(248,113,113,.45);color:#FCA5A5;background:rgba(127,29,29,.14)}
+.io-del:hover{background:rgba(127,29,29,.3)}
+.io-sub{font-size:12px!important}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
+</style>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Plant Load Single-Line","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/zh/load-diagram.html","description":"工厂电气负荷分配：建筑、变压器、需量与装机容量对比及利用率的单线图总览。","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"zh-CN"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/zh/","inLanguage":"zh-CN"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
+<body>
+
+<div class="topbar">
+  <a class="home-link no-print" href="/zh/">← OhmZone</a>
+  <div class="lang-switch no-print" role="group" aria-label="Language">
+    <a id="btn-en" class="" href="/load-diagram.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
+    <a id="btn-fr" href="/fr/load-diagram.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" class="active" href="/zh/load-diagram.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" aria-current="true">中文</a><a id="btn-es" href="/es/load-diagram.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
+  </div>
+</div>
+
+<h1 data-i18n="h1">工厂电气负荷分配</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">最后更新：<time datetime="2026-12-22">2026-12-22</time></p>
+<div class="sub" data-i18n="sub">13.8kV / 0.6kV 配电 — 变压器负荷研究（按范围不包括应急/ATS 支路）</div><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p>常与<a href="/zh/cable-ampacity-calculator.html">电缆载流量 — 查询与修正</a>、<a href="/zh/generator-motor-starting-calculator.html">发电机与变压器最大直接启动电机 HP</a>、<a href="/zh/grounding-calculator.html">接地系统设计——IEEE 80-2013</a>、<a href="/zh/battery-sizing-calculator.html">电池组选型计算</a>配合使用。 相邻校核可看<a href="/zh/cable-tray-calculator.html">电缆桥架填充</a>、<a href="/zh/conduit-fill-calculator.html">导管填充率计算器</a>、<a href="/zh/harmonic-emission-calculator.html">谐波发射评估</a>。</p></section>
+
+<div class="summary">
+  <div><div class="num" id="grandKva">18,593</div><div class="lbl" data-i18n="lbl-demand">总需量 (kVA)</div></div>
+  <div><div class="num" id="grandCap">29,750</div><div class="lbl" data-i18n="lbl-capacity">已安装容量 (kVA)</div></div>
+  <div><div class="num" id="grandPct">62.5%</div><div class="lbl" data-i18n="lbl-util">总利用率</div></div>
+  <div><div class="num" style="color:var(--danger)" id="lowCount">2</div><div class="lbl" data-i18n="lbl-flagged">标记为低利用率的变压器 (&lt;40%)</div></div>
+</div>
+
+<div class="legend">
+  <span><span class="dot" style="background:var(--trf)"></span><span data-i18n="leg-trf">变压器</span></span>
+  <span><span class="dot" style="background:var(--mcc)"></span><span data-i18n="leg-mcc">MCC (Eaton)</span></span>
+  <span><span class="dot" style="background:var(--vfd)"></span><span data-i18n="leg-vfd">VFD MCC</span></span>
+  <span><span class="dot" style="background:var(--dpp)"></span><span data-i18n="leg-dpp">DPP (Schneider)</span></span>
+  <span><span class="dot" style="background:var(--mtr)"></span><span data-i18n="leg-mtr">新增电动机（研究）</span></span>
+  <span><span class="dot" style="background:var(--danger)"></span><span data-i18n="leg-low">利用率低 — 已标记待人工复核</span></span>
+</div>
+<div class="editable-hint" data-i18n="hint">位号、说明和 kVA 值可编辑（点击文字）。百分比和高亮实时重新计算。</div>
+
+<div class="project-panel no-print" id="projectPanel">
+  <div class="project-row">
+    <span class="project-status" id="projectStatusTxt">未保存 — 在您保存项目之前，编辑仅保存在此浏览器中</span>
+    <button class="export-btn" id="btnSaveProject" data-i18n="btn-save-project">💾 保存项目</button>
+    <button class="export-btn" id="btnOpenProject" data-i18n="btn-open-project">📂 打开项目</button>
+    <button class="export-btn" id="btnExportJson" data-i18n="btn-export-json">⬇ 导出 (.json)</button>
+    <label class="export-btn" id="btnImportJson" style="cursor:pointer;"><span data-i18n="btn-import-json">⬆ 导入 (.json)</span>
+      <input type="file" id="importJsonInput" accept=".json" style="display:none;">
+    </label>
+    <button class="export-btn" id="btnNewProject" data-i18n="btn-new-project">➕ 新建项目</button>
+  </div>
+  <div class="hint" id="projectHint" data-i18n="project-hint" style="margin-top:6px;">项目仅保存在此浏览器中——本页背后没有服务器，因此不会在设备间自动同步。使用导出 (.json) 备份项目或将其移至另一台计算机，使用导入 (.json) 将其带回。</div>
+  <div id="projectListBox" style="display:none;margin-top:10px;"></div>
+</div>
+
+<div class="export-row no-print" style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
+  <button class="export-btn" onclick="window.print()" id="btnPrint" data-i18n="btn-print">🖨 打印 / 保存为 PDF</button>
+  <button class="export-btn" onclick="exportWord()" id="btnWord" data-i18n="btn-word">📄 导出负荷表 (Word)</button>
+  <button class="export-btn" onclick="exportExcel()" id="btnExcel" data-i18n="btn-excel">📊 导出负荷表 (Excel)</button>
+</div>
+
+<div class="low-util-box" id="lowUtilBox" style="display: block;"><h3>利用率低于 40% 的变压器——审查清单</h3><ul><li>Flotation Building — <b>62TRF56501</b>: 36.9% (922 / 2500 kVA)</li><li>Flotation Building — <b>62TRF56502</b>: 39.4% (986 / 2500 kVA)</li></ul></div>
+
+<button class="add-building-btn no-print" id="addBuildingBtn">+ <span id="addBuildingTxt">Add Building</span></button>
+
+<div class="grid" id="gridRoot"><div class="building">
+      <div class="building-head">
+        <h2 contenteditable="true" data-bi="0" class="b-name">Flotation Building</h2>
+        <div class="trf-actions no-print">
+          <button class="icon-btn" data-act="add-trf" data-bi="0">+ 添加变压器</button>
+          <button class="icon-btn danger" data-act="remove-building" data-bi="0">✕ 移除建筑</button>
+        </div>
+      </div><div class="trf-block">
+        <div class="trf-box low" data-bi="0" data-ti="0">
+          <div class="tag-row">
+            <span class="tag" contenteditable="true">62TRF56501</span>
+            <span class="desc" contenteditable="true">13.8kV-0.6kV, 2.5MVA</span>
+            <input type="number" class="cap-val no-print" value="2500" style="width:70px;font-family:var(--mono);font-size:11px;background:#0a0e13;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:2px 4px;" title="变压器容量 (kVA)" aria-label="变压器容量 (kVA)"> kVA
+            <button class="icon-btn danger no-print" data-act="remove-trf" data-bi="0" data-ti="0" style="margin-left:auto;">✕ 移除变压器</button>
+          </div>
+          <div class="bar-wrap"><div class="bar" style="width: 36.9%;"></div></div>
+          <div class="pct-row">
+            <span><span class="assigned-lbl">已分配：</span> <span class="assigned-kva">922</span> kVA / <span class="cap-echo">2500</span> kVA</span>
+            <span class="pct">36.9%</span>
+          </div>
+          <div class="flag" style="display: block;">⚠ <span class="flag-txt">利用率低 — 已标记待人工复核</span></div>
+        </div>
+        <div class="loads">
+          
+            <div class="load vfd" data-bi="0" data-ti="0" data-li="0">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc">MCC</option><option value="vfd" selected="">VFD</option><option value="dpp">DPP</option><option value="mtr">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MCC56503</span>
+                <span class="l-desc" contenteditable="true">VFD MCC</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">382</span> kVA
+                <span class="count" contenteditable="true">(22)</span>
+                
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+            <div class="load mtr" data-bi="0" data-ti="0" data-li="1">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc">MCC</option><option value="vfd">VFD</option><option value="dpp">DPP</option><option value="mtr" selected="">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MLL56701</span>
+                <span class="l-desc" contenteditable="true">600HP, 600V — added per study</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">540</span> kVA
+                <span class="count" contenteditable="true">(1)</span>
+                
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+          <div class="add-load-row no-print"><button class="icon-btn" data-act="add-load" data-bi="0" data-ti="0">+ 添加负荷</button></div>
+        </div>
+      </div><div class="trf-block">
+        <div class="trf-box low" data-bi="0" data-ti="1">
+          <div class="tag-row">
+            <span class="tag" contenteditable="true">62TRF56502</span>
+            <span class="desc" contenteditable="true">13.8kV-0.6kV, 2.5MVA</span>
+            <input type="number" class="cap-val no-print" value="2500" style="width:70px;font-family:var(--mono);font-size:11px;background:#0a0e13;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:2px 4px;" title="变压器容量 (kVA)" aria-label="变压器容量 (kVA)"> kVA
+            <button class="icon-btn danger no-print" data-act="remove-trf" data-bi="0" data-ti="1" style="margin-left:auto;">✕ 移除变压器</button>
+          </div>
+          <div class="bar-wrap"><div class="bar" style="width: 39.4%;"></div></div>
+          <div class="pct-row">
+            <span><span class="assigned-lbl">已分配：</span> <span class="assigned-kva">986</span> kVA / <span class="cap-echo">2500</span> kVA</span>
+            <span class="pct">39.4%</span>
+          </div>
+          <div class="flag" style="display: block;">⚠ <span class="flag-txt">利用率低 — 已标记待人工复核</span></div>
+        </div>
+        <div class="loads">
+          
+            <div class="load mcc" data-bi="0" data-ti="1" data-li="0">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc" selected="">MCC</option><option value="vfd">VFD</option><option value="dpp">DPP</option><option value="mtr">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MCC58501</span>
+                <span class="l-desc" contenteditable="true">Eaton, 1200Amps</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">313</span> kVA
+                <span class="count" contenteditable="true">(67)</span>
+                
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+            <div class="load mcc" data-bi="0" data-ti="1" data-li="1">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc" selected="">MCC</option><option value="vfd">VFD</option><option value="dpp">DPP</option><option value="mtr">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MCC56501</span>
+                <span class="l-desc" contenteditable="true">Eaton, 1200Amps</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">78</span> kVA
+                <span class="count" contenteditable="true">(11)</span>
+                
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+            <div class="load dpp" data-bi="0" data-ti="1" data-li="2">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc">MCC</option><option value="vfd">VFD</option><option value="dpp" selected="">DPP</option><option value="mtr">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62DPP56501</span>
+                <span class="l-desc" contenteditable="true">Schneider, I-line panel 400Amps</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">55</span> kVA
+                <span class="count" contenteditable="true">(12)</span>
+                
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+            <div class="load mtr" data-bi="0" data-ti="1" data-li="3">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc">MCC</option><option value="vfd">VFD</option><option value="dpp">DPP</option><option value="mtr" selected="">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MLL56702</span>
+                <span class="l-desc" contenteditable="true">600HP, 600V — added per study</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">540</span> kVA
+                <span class="count" contenteditable="true">(1)</span>
+                
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+          <div class="add-load-row no-print"><button class="icon-btn" data-act="add-load" data-bi="0" data-ti="1">+ 添加负荷</button></div>
+        </div>
+      </div><div class="note">注： Now two 600HP motors (62MLL56701/56702, one per transformer). Rebalanced to 922kVA / 986kVA — both still under 40% (≈37% / 39%) since building demand is only ≈1.9MVA against 5.0MVA installed. Both transformers remain flagged; consider whether the 2nd 2.5MVA unit is needed as N+1 spare or could be reassigned.</div></div><div class="building">
+      <div class="building-head">
+        <h2 contenteditable="true" data-bi="1" class="b-name">Grinding Building</h2>
+        <div class="trf-actions no-print">
+          <button class="icon-btn" data-act="add-trf" data-bi="1">+ 添加变压器</button>
+          <button class="icon-btn danger" data-act="remove-building" data-bi="1">✕ 移除建筑</button>
+        </div>
+      </div><div class="trf-block">
+        <div class="trf-box" data-bi="1" data-ti="0">
+          <div class="tag-row">
+            <span class="tag" contenteditable="true">62TRF56202</span>
+            <span class="desc" contenteditable="true">13.8kV-0.6kV, 2.5MVA</span>
+            <input type="number" class="cap-val no-print" value="2500" style="width:70px;font-family:var(--mono);font-size:11px;background:#0a0e13;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:2px 4px;" title="变压器容量 (kVA)" aria-label="变压器容量 (kVA)"> kVA
+            <button class="icon-btn danger no-print" data-act="remove-trf" data-bi="1" data-ti="0" style="margin-left:auto;">✕ 移除变压器</button>
+          </div>
+          <div class="bar-wrap"><div class="bar" style="width: 73.7%;"></div></div>
+          <div class="pct-row">
+            <span><span class="assigned-lbl">已分配：</span> <span class="assigned-kva">1843</span> kVA / <span class="cap-echo">2500</span> kVA</span>
+            <span class="pct">73.7%</span>
+          </div>
+          <div class="flag" style="display:none;">⚠ <span class="flag-txt">利用率低 — 已标记待人工复核</span></div>
+        </div>
+        <div class="loads">
+          
+            <div class="load mcc" data-bi="1" data-ti="0" data-li="0">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc" selected="">MCC</option><option value="vfd">VFD</option><option value="dpp">DPP</option><option value="mtr">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MCC56201</span>
+                <span class="l-desc" contenteditable="true">Eaton, 1200Amps</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">380</span> kVA
+                <span class="count" contenteditable="true">(19)</span>
+                
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+            <div class="load mcc" data-bi="1" data-ti="0" data-li="1">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc" selected="">MCC</option><option value="vfd">VFD</option><option value="dpp">DPP</option><option value="mtr">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MCC56202</span>
+                <span class="l-desc" contenteditable="true">Eaton, 1200Amps</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">284</span> kVA
+                <span class="count" contenteditable="true">(18)</span>
+                
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+            <div class="load vfd" data-bi="1" data-ti="0" data-li="2">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc">MCC</option><option value="vfd" selected="">VFD</option><option value="dpp">DPP</option><option value="mtr">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MCC56203</span>
+                <span class="l-desc" contenteditable="true">VFD MCC</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">126</span> kVA
+                <span class="count" contenteditable="true">(6)</span>
+                <span class="warn-icon" title="Recommended for consolidation with 62MCC56204 — see Recommendations.">⚠</span>
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+            <div class="load vfd" data-bi="1" data-ti="0" data-li="3">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc">MCC</option><option value="vfd" selected="">VFD</option><option value="dpp">DPP</option><option value="mtr">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MCC56204</span>
+                <span class="l-desc" contenteditable="true">VFD MCC</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">42</span> kVA
+                <span class="count" contenteditable="true">(5)</span>
+                <span class="warn-icon" title="Recommended for consolidation with 62MCC56203 — see Recommendations.">⚠</span>
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+            <div class="load mcc" data-bi="1" data-ti="0" data-li="4">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc" selected="">MCC</option><option value="vfd">VFD</option><option value="dpp">DPP</option><option value="mtr">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MCC55701</span>
+                <span class="l-desc" contenteditable="true">Eaton, 1200Amps</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">291</span> kVA
+                <span class="count" contenteditable="true">(9)</span>
+                
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+            <div class="load mtr" data-bi="1" data-ti="0" data-li="5">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc">MCC</option><option value="vfd">VFD</option><option value="dpp">DPP</option><option value="mtr" selected="">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">MTR-GRD-01</span>
+                <span class="l-desc" contenteditable="true">400HP, 600V — Grinding cyclone feed pump #1</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">360</span> kVA
+                <span class="count" contenteditable="true">(1)</span>
+                
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+            <div class="load mtr" data-bi="1" data-ti="0" data-li="6">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc">MCC</option><option value="vfd">VFD</option><option value="dpp">DPP</option><option value="mtr" selected="">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">MTR-GRD-02</span>
+                <span class="l-desc" contenteditable="true">400HP, 600V — Grinding cyclone feed pump #2</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">360</span> kVA
+                <span class="count" contenteditable="true">(1)</span>
+                
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+          <div class="add-load-row no-print"><button class="icon-btn" data-act="add-load" data-bi="1" data-ti="0">+ 添加负荷</button></div>
+        </div>
+      </div><div class="note">注： Only one transformer serves this building, so no rebalancing applies. Loading reaches ≈74% after adding both 400HP motors — healthy, but leaves limited headroom for further additions.</div></div><div class="building">
+      <div class="building-head">
+        <h2 contenteditable="true" data-bi="2" class="b-name">SAG Mill Building</h2>
+        <div class="trf-actions no-print">
+          <button class="icon-btn" data-act="add-trf" data-bi="2">+ 添加变压器</button>
+          <button class="icon-btn danger" data-act="remove-building" data-bi="2">✕ 移除建筑</button>
+        </div>
+      </div><div class="trf-block">
+        <div class="trf-box" data-bi="2" data-ti="0">
+          <div class="tag-row">
+            <span class="tag" contenteditable="true">62TRF5620X</span>
+            <span class="desc" contenteditable="true">13.8kV primary — sized for MV mill motor (ONAN/ONAF; final unit no. TBD)</span>
+            <input type="number" class="cap-val no-print" value="12000" style="width:70px;font-family:var(--mono);font-size:11px;background:#0a0e13;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:2px 4px;" title="变压器容量 (kVA)" aria-label="变压器容量 (kVA)"> kVA
+            <button class="icon-btn danger no-print" data-act="remove-trf" data-bi="2" data-ti="0" style="margin-left:auto;">✕ 移除变压器</button>
+          </div>
+          <div class="bar-wrap"><div class="bar" style="width: 75.8%;"></div></div>
+          <div class="pct-row">
+            <span><span class="assigned-lbl">已分配：</span> <span class="assigned-kva">9090</span> kVA / <span class="cap-echo">12000</span> kVA</span>
+            <span class="pct">75.8%</span>
+          </div>
+          <div class="flag" style="display:none;">⚠ <span class="flag-txt">利用率低 — 已标记待人工复核</span></div>
+        </div>
+        <div class="loads">
+          
+            <div class="load mtr" data-bi="2" data-ti="0" data-li="0">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc">MCC</option><option value="vfd">VFD</option><option value="dpp">DPP</option><option value="mtr" selected="">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">MTR-SAG-01</span>
+                <span class="l-desc" contenteditable="true">SAG Mill motor, 13.8kV direct-fed</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">9090</span> kVA
+                <span class="count" contenteditable="true">(1)</span>
+                <span class="warn-icon" title="kVA estimated at ~0.9 kVA/HP (10,100HP) — confirm against vendor motor/starting data before finalizing transformer size.">⚠</span>
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+          <div class="add-load-row no-print"><button class="icon-btn" data-act="add-load" data-bi="2" data-ti="0">+ 添加负荷</button></div>
+        </div>
+      </div><div class="note">注： New building. Motor operates at 13.8kV (no step-down), so this transformer is sized for the MV motor's supply/starting duty rather than a downstream MCC lineup. 9,090kVA estimated demand against a recommended 12MVA ONAN/ONAF standard rating (~76% loaded, allowing headroom for starting inrush) — verify with motor/VFD vendor data.</div></div><div class="building">
+      <div class="building-head">
+        <h2 contenteditable="true" data-bi="3" class="b-name">Ball Mill Building</h2>
+        <div class="trf-actions no-print">
+          <button class="icon-btn" data-act="add-trf" data-bi="3">+ 添加变压器</button>
+          <button class="icon-btn danger" data-act="remove-building" data-bi="3">✕ 移除建筑</button>
+        </div>
+      </div><div class="trf-block">
+        <div class="trf-box" data-bi="3" data-ti="0">
+          <div class="tag-row">
+            <span class="tag" contenteditable="true">62TRF5620X</span>
+            <span class="desc" contenteditable="true">13.8kV primary — sized for MV mill motor (ONAN/ONAF; final unit no. TBD)</span>
+            <input type="number" class="cap-val no-print" value="3750" style="width:70px;font-family:var(--mono);font-size:11px;background:#0a0e13;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:2px 4px;" title="变压器容量 (kVA)" aria-label="变压器容量 (kVA)"> kVA
+            <button class="icon-btn danger no-print" data-act="remove-trf" data-bi="3" data-ti="0" style="margin-left:auto;">✕ 移除变压器</button>
+          </div>
+          <div class="bar-wrap"><div class="bar" style="width: 72%;"></div></div>
+          <div class="pct-row">
+            <span><span class="assigned-lbl">已分配：</span> <span class="assigned-kva">2700</span> kVA / <span class="cap-echo">3750</span> kVA</span>
+            <span class="pct">72.0%</span>
+          </div>
+          <div class="flag" style="display:none;">⚠ <span class="flag-txt">利用率低 — 已标记待人工复核</span></div>
+        </div>
+        <div class="loads">
+          
+            <div class="load mtr" data-bi="3" data-ti="0" data-li="0">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc">MCC</option><option value="vfd">VFD</option><option value="dpp">DPP</option><option value="mtr" selected="">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">MTR-BALL-01</span>
+                <span class="l-desc" contenteditable="true">Ball Mill motor, 13.8kV direct-fed</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">2700</span> kVA
+                <span class="count" contenteditable="true">(1)</span>
+                <span class="warn-icon" title="kVA estimated at ~0.9 kVA/HP (3,000HP) — confirm against vendor motor/starting data before finalizing transformer size.">⚠</span>
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+          <div class="add-load-row no-print"><button class="icon-btn" data-act="add-load" data-bi="3" data-ti="0">+ 添加负荷</button></div>
+        </div>
+      </div><div class="note">注： New building. 2,700kVA estimated demand against a recommended 3.75MVA standard rating (~72% loaded). Same motor operates at 13.8kV directly — confirm starting method (autotransformer/soft-start/VFD) since it can drive up the required transformer size.</div></div><div class="building">
+      <div class="building-head">
+        <h2 contenteditable="true" data-bi="4" class="b-name">Gold Recovery Building</h2>
+        <div class="trf-actions no-print">
+          <button class="icon-btn" data-act="add-trf" data-bi="4">+ 添加变压器</button>
+          <button class="icon-btn danger" data-act="remove-building" data-bi="4">✕ 移除建筑</button>
+        </div>
+      </div><div class="trf-block">
+        <div class="trf-box" data-bi="4" data-ti="0">
+          <div class="tag-row">
+            <span class="tag" contenteditable="true">62TRF58001</span>
+            <span class="desc" contenteditable="true">13.8kV-0.6kV, 2.5MVA</span>
+            <input type="number" class="cap-val no-print" value="2500" style="width:70px;font-family:var(--mono);font-size:11px;background:#0a0e13;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:2px 4px;" title="变压器容量 (kVA)" aria-label="变压器容量 (kVA)"> kVA
+            <button class="icon-btn danger no-print" data-act="remove-trf" data-bi="4" data-ti="0" style="margin-left:auto;">✕ 移除变压器</button>
+          </div>
+          <div class="bar-wrap"><div class="bar" style="width: 45.7%;"></div></div>
+          <div class="pct-row">
+            <span><span class="assigned-lbl">已分配：</span> <span class="assigned-kva">1143</span> kVA / <span class="cap-echo">2500</span> kVA</span>
+            <span class="pct">45.7%</span>
+          </div>
+          <div class="flag" style="display:none;">⚠ <span class="flag-txt">利用率低 — 已标记待人工复核</span></div>
+        </div>
+        <div class="loads">
+          
+            <div class="load mcc" data-bi="4" data-ti="0" data-li="0">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc" selected="">MCC</option><option value="vfd">VFD</option><option value="dpp">DPP</option><option value="mtr">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MCC58801</span>
+                <span class="l-desc" contenteditable="true">Eaton, 1200Amps</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">827</span> kVA
+                <span class="count" contenteditable="true">(20)</span>
+                <span class="warn-icon" title="Avg ≈41kVA/way for 20 ways — high; verify feeder list/large single loads.">⚠</span>
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+            <div class="load mcc" data-bi="4" data-ti="0" data-li="1">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc" selected="">MCC</option><option value="vfd">VFD</option><option value="dpp">DPP</option><option value="mtr">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MCC58006</span>
+                <span class="l-desc" contenteditable="true">Eaton, 1200Amps</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">316</span> kVA
+                <span class="count" contenteditable="true">(30)</span>
+                
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+          <div class="add-load-row no-print"><button class="icon-btn" data-act="add-load" data-bi="4" data-ti="0">+ 添加负荷</button></div>
+        </div>
+      </div><div class="trf-block">
+        <div class="trf-box" data-bi="4" data-ti="1">
+          <div class="tag-row">
+            <span class="tag" contenteditable="true">62TRF58002</span>
+            <span class="desc" contenteditable="true">13.8kV-0.6kV, 2.5MVA</span>
+            <input type="number" class="cap-val no-print" value="2500" style="width:70px;font-family:var(--mono);font-size:11px;background:#0a0e13;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:2px 4px;" title="变压器容量 (kVA)" aria-label="变压器容量 (kVA)"> kVA
+            <button class="icon-btn danger no-print" data-act="remove-trf" data-bi="4" data-ti="1" style="margin-left:auto;">✕ 移除变压器</button>
+          </div>
+          <div class="bar-wrap"><div class="bar" style="width: 47.6%;"></div></div>
+          <div class="pct-row">
+            <span><span class="assigned-lbl">已分配：</span> <span class="assigned-kva">1189</span> kVA / <span class="cap-echo">2500</span> kVA</span>
+            <span class="pct">47.6%</span>
+          </div>
+          <div class="flag" style="display:none;">⚠ <span class="flag-txt">利用率低 — 已标记待人工复核</span></div>
+        </div>
+        <div class="loads">
+          
+            <div class="load mcc" data-bi="4" data-ti="1" data-li="0">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc" selected="">MCC</option><option value="vfd">VFD</option><option value="dpp">DPP</option><option value="mtr">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MCC58001</span>
+                <span class="l-desc" contenteditable="true">Eaton, 1200Amps</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">69</span> kVA
+                <span class="count" contenteditable="true">(13)</span>
+                
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+            <div class="load mcc" data-bi="4" data-ti="1" data-li="1">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc" selected="">MCC</option><option value="vfd">VFD</option><option value="dpp">DPP</option><option value="mtr">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MCC58002</span>
+                <span class="l-desc" contenteditable="true">Eaton, 1200Amps</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">107</span> kVA
+                <span class="count" contenteditable="true">(16)</span>
+                
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+            <div class="load vfd" data-bi="4" data-ti="1" data-li="2">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc">MCC</option><option value="vfd" selected="">VFD</option><option value="dpp">DPP</option><option value="mtr">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MCC58004</span>
+                <span class="l-desc" contenteditable="true">VFD MCC</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">233</span> kVA
+                <span class="count" contenteditable="true">(21)</span>
+                
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+            <div class="load vfd" data-bi="4" data-ti="1" data-li="3">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc">MCC</option><option value="vfd" selected="">VFD</option><option value="dpp">DPP</option><option value="mtr">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MCC58007</span>
+                <span class="l-desc" contenteditable="true">VFD MCC</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">312</span> kVA
+                <span class="count" contenteditable="true">(5)</span>
+                <span class="warn-icon" title="5×200HP ≈62kVA/motor — low vs nameplate (~150-175kVA/motor); confirm diversity/duty factor used.">⚠</span>
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+            <div class="load vfd" data-bi="4" data-ti="1" data-li="4">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc">MCC</option><option value="vfd" selected="">VFD</option><option value="dpp">DPP</option><option value="mtr">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MCC58008</span>
+                <span class="l-desc" contenteditable="true">VFD MCC</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">468</span> kVA
+                <span class="count" contenteditable="true">(5)</span>
+                <span class="warn-icon" title="5×200HP ≈94kVA/motor — still below nameplate expectation; confirm basis with vendor data.">⚠</span>
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+          <div class="add-load-row no-print"><button class="icon-btn" data-act="add-load" data-bi="4" data-ti="1">+ 添加负荷</button></div>
+        </div>
+      </div><div class="note">注： Rebalanced to 1143kVA / 1189kVA (≈46-48%) — a good split. Flag the two 200HP VFD MCCs (58007/58008) for a nameplate-vs-demand check before finalizing.</div></div><div class="building">
+      <div class="building-head">
+        <h2 contenteditable="true" data-bi="5" class="b-name">Crushing Building</h2>
+        <div class="trf-actions no-print">
+          <button class="icon-btn" data-act="add-trf" data-bi="5">+ 添加变压器</button>
+          <button class="icon-btn danger" data-act="remove-building" data-bi="5">✕ 移除建筑</button>
+        </div>
+      </div><div class="trf-block">
+        <div class="trf-box" data-bi="5" data-ti="0">
+          <div class="tag-row">
+            <span class="tag" contenteditable="true">62TRF55401</span>
+            <span class="desc" contenteditable="true">13.8kV-0.6kV, 1.5MVA</span>
+            <input type="number" class="cap-val no-print" value="1500" style="width:70px;font-family:var(--mono);font-size:11px;background:#0a0e13;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:2px 4px;" title="变压器容量 (kVA)" aria-label="变压器容量 (kVA)"> kVA
+            <button class="icon-btn danger no-print" data-act="remove-trf" data-bi="5" data-ti="0" style="margin-left:auto;">✕ 移除变压器</button>
+          </div>
+          <div class="bar-wrap"><div class="bar" style="width: 48%;"></div></div>
+          <div class="pct-row">
+            <span><span class="assigned-lbl">已分配：</span> <span class="assigned-kva">720</span> kVA / <span class="cap-echo">1500</span> kVA</span>
+            <span class="pct">48.0%</span>
+          </div>
+          <div class="flag" style="display:none;">⚠ <span class="flag-txt">利用率低 — 已标记待人工复核</span></div>
+        </div>
+        <div class="loads">
+          
+            <div class="load mcc" data-bi="5" data-ti="0" data-li="0">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type"><option value="mcc" selected="">MCC</option><option value="vfd">VFD</option><option value="dpp">DPP</option><option value="mtr">MTR</option></select>
+                <span class="l-tag" data-act="open-detail" title="点击查看/编辑详情">62MCC55401</span>
+                <span class="l-desc" contenteditable="true">Eaton, 2000Amps</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">720</span> kVA
+                <span class="count" contenteditable="true">(21)</span>
+                
+                <button class="l-remove no-print" data-act="remove-load" title="移除负荷">✕</button>
+              </div>
+            </div>
+          
+          <div class="add-load-row no-print"><button class="icon-btn" data-act="add-load" data-bi="5" data-ti="0">+ 添加负荷</button></div>
+        </div>
+      </div><div class="note">注： Single transformer, single MCC. ≈48% loaded — reasonable, no rebalancing needed.</div></div></div>
+
+<div class="modal-backdrop no-print" id="detailModal">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<div class="reco">
+  <h2 data-i18n="reco-title">建议</h2>
+  <ol id="recoList"><li>
+    <span class="reco-text" contenteditable="true" data-i="0"><span class="tag-i">Flotation:</span> with both 600HP motors now in (62MLL56701/56702), the building still sits at ≈38% of installed 5.0MVA. Recommend confirming whether the 2nd 2.5MVA transformer is intentionally kept as N+1 spare capacity, or could be reassigned elsewhere if redundancy isn't required.</span>
+    <button class="reco-remove no-print" data-i="0" title="移除">✕</button>
+  </li><li>
+    <span class="reco-text" contenteditable="true" data-i="1"><span class="tag-i">62MCC56203 and 62MCC56204 建议合并 (recommend consolidating)</span> — combined they total only ~168kVA across 11 ways, well within a single 1200A Eaton VFD MCC; merging frees a spare MCC section/cubicle and simplifies the Grinding lineup.</span>
+    <button class="reco-remove no-print" data-i="1" title="移除">✕</button>
+  </li><li>
+    <span class="reco-text" contenteditable="true" data-i="2"><span class="tag-i">Gold Recovery:</span> the 5×200HP entries under 62MCC58007/58008 show demand well below typical nameplate kVA for 200HP motors at 600V — confirm whether a diversity/duty-cycle factor was applied, since this materially changes the balancing result if corrected.</span>
+    <button class="reco-remove no-print" data-i="2" title="移除">✕</button>
+  </li><li>
+    <span class="reco-text" contenteditable="true" data-i="3"><span class="tag-i">62MCC58801 (20 ways, 827kVA):</span> average load per way (~41kVA) is notably higher than comparable MCCs in the same building — worth a quick feeder-list check to confirm no large motor was mis-grouped here.</span>
+    <button class="reco-remove no-print" data-i="3" title="移除">✕</button>
+  </li><li>
+    <span class="reco-text" contenteditable="true" data-i="4"><span class="tag-i">Grinding:</span> single-transformer building now at ~74% after adding both 400HP cyclone feed pump motors — fine for now, but leaves little room for future load growth without a 2nd transformer or upsize.</span>
+    <button class="reco-remove no-print" data-i="4" title="移除">✕</button>
+  </li><li>
+    <span class="reco-text" contenteditable="true" data-i="5"><span class="tag-i">SAG Mill (new):</span> recommend a 12MVA ONAN/ONAF unit for the 10,100HP motor (~76% loaded on the estimated 9,090kVA demand) — standard increment with headroom for starting duty; confirm against actual motor/starting data.</span>
+    <button class="reco-remove no-print" data-i="5" title="移除">✕</button>
+  </li><li>
+    <span class="reco-text" contenteditable="true" data-i="6"><span class="tag-i">Ball Mill (new):</span> recommend a 3.75MVA unit for the 3,000HP motor (~72% loaded on the estimated 2,700kVA demand) — next standard size above the bare estimate; confirm starting method before finalizing.</span>
+    <button class="reco-remove no-print" data-i="6" title="移除">✕</button>
+  </li><li>
+    <span class="reco-text" contenteditable="true" data-i="7"><span class="tag-i">Crushing:</span> well-matched (1.5MVA transformer, ~48% loaded, 21 ways) — no changes recommended.</span>
+    <button class="reco-remove no-print" data-i="7" title="移除">✕</button>
+  </li><li>
+    <span class="reco-text" contenteditable="true" data-i="8">Motor kVA for all added/new motors (600HP, 400HP, 10,100HP, 3,000HP) was estimated at ~0.9 kVA/HP (assumed 0.9 PF / large-motor efficiency) since no vendor nameplate was provided — replace with actual nameplate kVA once available and the tool recomputes automatically.</span>
+    <button class="reco-remove no-print" data-i="8" title="移除">✕</button>
+  </li></ol>
+  <button class="add-building-btn no-print" id="addRecoBtn" style="margin-top:10px;">+ <span id="addRecoTxt" data-i18n="add-reco">添加建议</span></button>
+</div>
+
+<script>
+const DATA = [
+  {
+    name:"Flotation Building",
+    trfs:[
+      { tag:"62TRF56501", cap:2500, desc:"13.8kV-0.6kV, 2.5MVA",
+        loads:[
+          {tag:"62MCC56503", type:"vfd", desc:"VFD MCC", kva:382, count:22},
+          {tag:"62MLL56701", type:"mtr", desc:"600HP, 600V — added per study", kva:540, count:1},
+        ]},
+      { tag:"62TRF56502", cap:2500, desc:"13.8kV-0.6kV, 2.5MVA",
+        loads:[
+          {tag:"62MCC58501", type:"mcc", desc:"Eaton, 1200Amps", kva:313, count:67},
+          {tag:"62MCC56501", type:"mcc", desc:"Eaton, 1200Amps", kva:78, count:11},
+          {tag:"62DPP56501", type:"dpp", desc:"Schneider, I-line panel 400Amps", kva:55, count:12},
+          {tag:"62MLL56702", type:"mtr", desc:"600HP, 600V — added per study", kva:540, count:1},
+        ]},
+    ],
+    note:"Now two 600HP motors (62MLL56701/56702, one per transformer). Rebalanced to 922kVA / 986kVA — both still under 40% (≈37% / 39%) since building demand is only ≈1.9MVA against 5.0MVA installed. Both transformers remain flagged; consider whether the 2nd 2.5MVA unit is needed as N+1 spare or could be reassigned."
+  },
+  {
+    name:"Grinding Building",
+    trfs:[
+      { tag:"62TRF56202", cap:2500, desc:"13.8kV-0.6kV, 2.5MVA",
+        loads:[
+          {tag:"62MCC56201", type:"mcc", desc:"Eaton, 1200Amps", kva:380, count:19},
+          {tag:"62MCC56202", type:"mcc", desc:"Eaton, 1200Amps", kva:284, count:18},
+          {tag:"62MCC56203", type:"vfd", desc:"VFD MCC", kva:126, count:6, warn:"Recommended for consolidation with 62MCC56204 — see Recommendations."},
+          {tag:"62MCC56204", type:"vfd", desc:"VFD MCC", kva:42, count:5, warn:"Recommended for consolidation with 62MCC56203 — see Recommendations."},
+          {tag:"62MCC55701", type:"mcc", desc:"Eaton, 1200Amps", kva:291, count:9},
+          {tag:"MTR-GRD-01", type:"mtr", desc:"400HP, 600V — Grinding cyclone feed pump #1", kva:360, count:1},
+          {tag:"MTR-GRD-02", type:"mtr", desc:"400HP, 600V — Grinding cyclone feed pump #2", kva:360, count:1},
+        ]},
+    ],
+    note:"Only one transformer serves this building, so no rebalancing applies. Loading reaches ≈74% after adding both 400HP motors — healthy, but leaves limited headroom for further additions."
+  },
+  {
+    name:"SAG Mill Building",
+    trfs:[
+      { tag:"62TRF5620X", cap:12000, desc:"13.8kV primary — sized for MV mill motor (ONAN/ONAF; final unit no. TBD)",
+        loads:[
+          {tag:"MTR-SAG-01", type:"mtr", desc:"SAG Mill motor, 13.8kV direct-fed", kva:9090, count:1, warn:"kVA estimated at ~0.9 kVA/HP (10,100HP) — confirm against vendor motor/starting data before finalizing transformer size."},
+        ]},
+    ],
+    note:"New building. Motor operates at 13.8kV (no step-down), so this transformer is sized for the MV motor's supply/starting duty rather than a downstream MCC lineup. 9,090kVA estimated demand against a recommended 12MVA ONAN/ONAF standard rating (~76% loaded, allowing headroom for starting inrush) — verify with motor/VFD vendor data."
+  },
+  {
+    name:"Ball Mill Building",
+    trfs:[
+      { tag:"62TRF5620X", cap:3750, desc:"13.8kV primary — sized for MV mill motor (ONAN/ONAF; final unit no. TBD)",
+        loads:[
+          {tag:"MTR-BALL-01", type:"mtr", desc:"Ball Mill motor, 13.8kV direct-fed", kva:2700, count:1, warn:"kVA estimated at ~0.9 kVA/HP (3,000HP) — confirm against vendor motor/starting data before finalizing transformer size."},
+        ]},
+    ],
+    note:"New building. 2,700kVA estimated demand against a recommended 3.75MVA standard rating (~72% loaded). Same motor operates at 13.8kV directly — confirm starting method (autotransformer/soft-start/VFD) since it can drive up the required transformer size."
+  },
+  {
+    name:"Gold Recovery Building",
+    trfs:[
+      { tag:"62TRF58001", cap:2500, desc:"13.8kV-0.6kV, 2.5MVA",
+        loads:[
+          {tag:"62MCC58801", type:"mcc", desc:"Eaton, 1200Amps", kva:827, count:20, warn:"Avg ≈41kVA/way for 20 ways — high; verify feeder list/large single loads."},
+          {tag:"62MCC58006", type:"mcc", desc:"Eaton, 1200Amps", kva:316, count:30},
+        ]},
+      { tag:"62TRF58002", cap:2500, desc:"13.8kV-0.6kV, 2.5MVA",
+        loads:[
+          {tag:"62MCC58001", type:"mcc", desc:"Eaton, 1200Amps", kva:69, count:13},
+          {tag:"62MCC58002", type:"mcc", desc:"Eaton, 1200Amps", kva:107, count:16},
+          {tag:"62MCC58004", type:"vfd", desc:"VFD MCC", kva:233, count:21},
+          {tag:"62MCC58007", type:"vfd", desc:"VFD MCC", kva:312, count:5, warn:"5×200HP ≈62kVA/motor — low vs nameplate (~150-175kVA/motor); confirm diversity/duty factor used."},
+          {tag:"62MCC58008", type:"vfd", desc:"VFD MCC", kva:468, count:5, warn:"5×200HP ≈94kVA/motor — still below nameplate expectation; confirm basis with vendor data."},
+        ]},
+    ],
+    note:"Rebalanced to 1143kVA / 1189kVA (≈46-48%) — a good split. Flag the two 200HP VFD MCCs (58007/58008) for a nameplate-vs-demand check before finalizing."
+  },
+  {
+    name:"Crushing Building",
+    trfs:[
+      { tag:"62TRF55401", cap:1500, desc:"13.8kV-0.6kV, 1.5MVA",
+        loads:[
+          {tag:"62MCC55401", type:"mcc", desc:"Eaton, 2000Amps", kva:720, count:21},
+        ]},
+    ],
+    note:"Single transformer, single MCC. ≈48% loaded — reasonable, no rebalancing needed."
+  },
+];
+
+const LOW_THRESHOLD = 40; // % below which a transformer is flagged
+
+function buildLoadTableRows(){
+  const L = STR();
+  const rows = [[L.xlsBuilding, L.xlsTrfTag, L.xlsTrfDesc, L.xlsCapKva, L.xlsLoadTag, L.xlsLoadDesc, L.xlsLoadKva, L.xlsLoadCount]];
+  document.querySelectorAll('.building').forEach(bEl=>{
+    const bname = bEl.querySelector('h2').textContent;
+    bEl.querySelectorAll('.trf-block').forEach(block=>{
+      const trfTag = block.querySelector('.tag').textContent;
+      const trfDesc = block.querySelector('.desc').textContent;
+      const box = block.querySelector('.trf-box');
+      const bi = box.dataset.bi, ti = box.dataset.ti;
+      const cap = DATA[bi].trfs[ti].cap;
+      const loadEls = block.querySelectorAll('.load');
+      if(loadEls.length===0){
+        rows.push([bname, trfTag, trfDesc, cap, "", "", "", ""]);
+      } else {
+        loadEls.forEach(l=>{
+          const ltag = l.querySelector('.l-tag').textContent;
+          const ldesc = l.querySelector('.l-desc').textContent;
+          const lkva = l.querySelector('.kva-val').textContent;
+          const lcount = l.querySelector('.count').textContent.replace(/[()]/g,'');
+          rows.push([bname, trfTag, trfDesc, cap, ltag, ldesc, lkva, lcount]);
+        });
+      }
+    });
+  });
+  return rows;
+}
+
+function exportExcel(){
+  const rows = buildLoadTableRows();
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Load Allocation");
+  XLSX.writeFile(wb, "plant-load-allocation.xlsx");
+}
+
+function downloadBlob(content, mime, filename){
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+}
+
+function exportWord(){
+  const rows = buildLoadTableRows();
+  const header = rows[0];
+  const bodyRows = rows.slice(1);
+  const theadHtml = `<tr>${header.map(h=>`<th style="padding:6px 10px;background:#1a2f4a;color:#fff;font-weight:600;border:1px solid #ccc;text-align:left;">${h}</th>`).join("")}</tr>`;
+  const tbodyHtml = bodyRows.map(r=>`<tr>${r.map(c=>`<td style="padding:5px 10px;border:1px solid #ccc;">${c}</td>`).join("")}</tr>`).join("");
+  const doc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><meta charset="utf-8"><title>Plant Load Allocation</title>
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
+  </head><body style="font-family:Calibri,Arial,sans-serif;color:#1a1a1a;background:#fff;">
+  <h2 style="font-family:Calibri,Arial,sans-serif;">PLANT ELECTRICAL LOAD ALLOCATION</h2>
+  <table style="border-collapse:collapse;width:100%;font-size:10pt;"><thead>${theadHtml}</thead><tbody>${tbodyHtml}</tbody></table>
+  <p style="font-size:9pt;color:#777;margin-top:16px;">© 2026 OhmZone. All rights reserved.</p>
+  <div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></div>
+<nav class="seo-related" aria-label="Related calculators" style="max-width:1040px;margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25)"><h2 style="font-size:16px;margin:0 0 8px" data-en="Related calculators" data-fr="Calculateurs connexes" data-zh="相关计算器" data-es="Calculadoras relacionadas">Related calculators</h2><ul style="margin:0;padding-left:18px;line-height:1.9"><li><a href="generator-motor-starting-calculator.html" data-en="Generator &amp; Transformer — Max DOL Motor HP" data-fr="Génératrice et transformateur — HP max démarrage direct" data-zh="发电机与变压器最大直接启动电机 HP" data-es="Generador y transformador — HP máx arranque directo">Generator &amp; Transformer — Max DOL Motor HP</a></li><li><a href="cable-tray-calculator.html" data-en="Cable Tray Fill" data-fr="Remplissage des chemins de câbles" data-zh="电缆桥架填充" data-es="Llenado de bandeja portacables">Cable Tray Fill</a></li><li><a href="voltage_drop_calculator.html" data-en="Voltage Drop" data-fr="Chute de tension" data-zh="电压降" data-es="Caída de tensión">Voltage Drop</a></li><li><a href="transformer_sizing_tool.html" data-en="Small Transformer — Cable Sizing &amp; Protection" data-fr="Petit transformateur — Câbles et protection" data-zh="小型变压器 — 电缆选型 &amp; 保护" data-es="Transformador pequeño — dimensionamiento de cables &amp; protección">Small Transformer — Cable Sizing &amp; Protection</a></li><li><a href="motor-circuit-calculator.html" data-en="Motor Circuit — Cable, Protection &amp; Starting Current" data-fr="Circuit moteur — Câbles, protection et démarrage" data-zh="电动机回路 — 电缆、保护 &amp; 起动电流" data-es="Circuito del motor — cable, protección &amp; corriente de arranque">Motor Circuit — Cable, Protection &amp; Starting Current</a></li><li><a href="index.html" data-en="All OhmZone calculators — Canada / CSA / ASHRAE" data-fr="Tous les calculateurs OhmZone — Canada / CSA / ASHRAE" data-zh="全部 OhmZone 计算器 — Canada / CSA / ASHRAE" data-es="Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav></body></html>`;
+  downloadBlob(doc, "application/msword", "plant-load-allocation.doc");
+}
+
+function typeLabel(t){
+  return {mcc:"mcc", vfd:"vfd", dpp:"dpp", mtr:"mtr"}[t] || "mcc";
+}
+const TYPE_OPTIONS = ["mcc","vfd","dpp","mtr"];
+
+function render(){
+  const root = document.getElementById('gridRoot');
+  root.innerHTML = "";
+  DATA.forEach((b, bi) => {
+    const bEl = document.createElement('div');
+    bEl.className = 'building';
+    bEl.innerHTML = `
+      <div class="building-head">
+        <h2 contenteditable="true" data-bi="${bi}" class="b-name">${b.name}</h2>
+        <div class="trf-actions no-print">
+          <button class="icon-btn" data-act="add-trf" data-bi="${bi}">+ ${STR().addTrf}</button>
+          <button class="icon-btn danger" data-act="remove-building" data-bi="${bi}">✕ ${STR().removeBuilding}</button>
+        </div>
+      </div>`;
+    b.trfs.forEach((t, ti) => {
+      const block = document.createElement('div');
+      block.className = 'trf-block';
+      const total = t.loads.reduce((s,l)=>s+l.kva,0);
+      block.innerHTML = `
+        <div class="trf-box" data-bi="${bi}" data-ti="${ti}">
+          <div class="tag-row">
+            <span class="tag" contenteditable="true">${t.tag}</span>
+            <span class="desc" contenteditable="true">${t.desc}</span>
+            <input type="number" class="cap-val no-print" value="${t.cap}" style="width:70px;font-family:var(--mono);font-size:11px;background:#0a0e13;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:2px 4px;" title="${STR().capLbl}" aria-label="${STR().capLbl}"> kVA
+            <button class="icon-btn danger no-print" data-act="remove-trf" data-bi="${bi}" data-ti="${ti}" style="margin-left:auto;">✕ ${STR().removeTrf}</button>
+          </div>
+          <div class="bar-wrap"><div class="bar" style="width:0%"></div></div>
+          <div class="pct-row">
+            <span><span class="assigned-lbl">${STR().assigned}</span> <span class="assigned-kva">${total}</span> kVA / <span class="cap-echo">${t.cap}</span> kVA</span>
+            <span class="pct">0%</span>
+          </div>
+          <div class="flag" style="display:none;">⚠ <span class="flag-txt">${STR().lowFlag}</span></div>
+        </div>
+        <div class="loads">
+          ${t.loads.map((l,li)=>`
+            <div class="load ${typeLabel(l.type)}" data-bi="${bi}" data-ti="${ti}" data-li="${li}">
+              <div class="l-left">
+                <select class="type-sel no-print" data-act="type-sel" aria-label="Load type">${TYPE_OPTIONS.map(o=>`<option value="${o}" ${o===l.type?'selected':''}>${o.toUpperCase()}</option>`).join('')}</select>
+                <span class="l-tag" data-act="open-detail" title="${STR().clickForDetail}">${l.tag}</span>
+                <span class="l-desc" contenteditable="true">${l.desc}</span>
+              </div>
+              <div class="l-right">
+                <span class="kva-val" contenteditable="true">${l.kva}</span> kVA
+                <span class="count" contenteditable="true">(${l.count})</span>
+                ${l.warn ? `<span class="warn-icon" title="${l.warn}">⚠</span>` : ""}
+                <button class="l-remove no-print" data-act="remove-load" title="${STR().removeLoad}">✕</button>
+              </div>
+            </div>
+          `).join("")}
+          <div class="add-load-row no-print"><button class="icon-btn" data-act="add-load" data-bi="${bi}" data-ti="${ti}">+ ${STR().addLoad}</button></div>
+        </div>
+      `;
+      bEl.appendChild(block);
+    });
+    if(b.note){
+      const n = document.createElement('div');
+      n.className = 'note';
+      n.textContent = STR().noteLbl + " " + b.note;
+      bEl.appendChild(n);
+    }
+    root.appendChild(bEl);
+  });
+
+  attachListeners();
+  recompute();
+  autosave();
+  updateProjectStatus();
+}
+
+function attachListeners(){
+  document.querySelectorAll('.kva-val').forEach(el=>{
+    el.addEventListener('input', recompute);
+    el.addEventListener('blur', ()=>{
+      const v = parseFloat(el.textContent.replace(/[^0-9.]/g,''));
+      el.textContent = isNaN(v) ? 0 : v;
+      const {bi,ti,li} = el.closest('.load').dataset;
+      DATA[bi].trfs[ti].loads[li].kva = isNaN(v) ? 0 : v;
+      recompute();
+    });
+  });
+  document.querySelectorAll('.count').forEach(el=>{
+    el.addEventListener('blur', ()=>{
+      const v = parseInt(el.textContent.replace(/[^0-9]/g,''));
+      el.textContent = '('+(isNaN(v)?0:v)+')';
+      const {bi,ti,li} = el.closest('.load').dataset;
+      DATA[bi].trfs[ti].loads[li].count = isNaN(v) ? 0 : v;
+    });
+  });
+  document.querySelectorAll('.l-desc').forEach(el=>{
+    el.addEventListener('blur', ()=>{
+      const {bi,ti,li} = el.closest('.load').dataset;
+      DATA[bi].trfs[ti].loads[li].desc = el.textContent;
+    });
+  });
+  document.querySelectorAll('.trf-box .tag').forEach(el=>{
+    el.addEventListener('blur', ()=>{
+      const {bi,ti} = el.closest('.trf-box').dataset;
+      DATA[bi].trfs[ti].tag = el.textContent;
+    });
+  });
+  document.querySelectorAll('.trf-box .desc').forEach(el=>{
+    el.addEventListener('blur', ()=>{
+      const {bi,ti} = el.closest('.trf-box').dataset;
+      DATA[bi].trfs[ti].desc = el.textContent;
+    });
+  });
+  document.querySelectorAll('.cap-val').forEach(el=>{
+    el.addEventListener('input', ()=>{
+      const {bi,ti} = el.closest('.trf-box').dataset;
+      const v = parseFloat(el.value)||0;
+      DATA[bi].trfs[ti].cap = v;
+      el.closest('.trf-box').querySelector('.cap-echo').textContent = v;
+      recompute();
+    });
+  });
+  document.querySelectorAll('.b-name').forEach(el=>{
+    el.addEventListener('blur', ()=>{
+      DATA[el.dataset.bi].name = el.textContent;
+    });
+  });
+  document.querySelectorAll('.type-sel').forEach(el=>{
+    el.addEventListener('change', ()=>{
+      const {bi,ti,li} = el.closest('.load').dataset;
+      DATA[bi].trfs[ti].loads[li].type = el.value;
+      render();
+    });
+  });
+  document.querySelectorAll('.l-tag[data-act="open-detail"]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const {bi,ti,li} = el.closest('.load').dataset;
+      openDetailModal(bi,ti,li);
+    });
+  });
+  document.querySelectorAll('[data-act="remove-load"]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const {bi,ti,li} = el.closest('.load').dataset;
+      DATA[bi].trfs[ti].loads.splice(li,1);
+      render();
+    });
+  });
+  document.querySelectorAll('[data-act="add-load"]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const {bi,ti} = el.dataset;
+      DATA[bi].trfs[ti].loads.push({tag:STR().newLoadTag, type:"mcc", desc:STR().newLoadDesc, kva:0, count:1});
+      render();
+    });
+  });
+  document.querySelectorAll('[data-act="add-trf"]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const bi = el.dataset.bi;
+      DATA[bi].trfs.push({tag:STR().newTrfTag, cap:2500, desc:"13.8kV-0.6kV, 2.5MVA", loads:[]});
+      render();
+    });
+  });
+  document.querySelectorAll('[data-act="remove-trf"]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const {bi,ti} = el.dataset;
+      if(!confirm(STR().confirmRemoveTrf)) return;
+      DATA[bi].trfs.splice(ti,1);
+      render();
+    });
+  });
+  document.querySelectorAll('[data-act="remove-building"]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const bi = el.dataset.bi;
+      if(!confirm(STR().confirmRemoveBuilding)) return;
+      DATA.splice(bi,1);
+      render();
+    });
+  });
+}
+
+document.getElementById('addBuildingBtn').addEventListener('click', ()=>{
+  DATA.push({name:STR().newBuildingName, trfs:[{tag:STR().newTrfTag, cap:2500, desc:"13.8kV-0.6kV, 2.5MVA", loads:[]}]});
+  render();
+});
+
+function recompute(){
+  let grandKva = 0, grandCap = 0, lowCount = 0;
+  const lowItems = [];
+  document.querySelectorAll('.trf-box').forEach(box=>{
+    const bi = box.dataset.bi, ti = box.dataset.ti;
+    const cap = DATA[bi].trfs[ti].cap;
+    const tag = DATA[bi].trfs[ti].tag;
+    const bname = DATA[bi].name;
+    let sum = 0;
+    document.querySelectorAll(`.load[data-bi="${bi}"][data-ti="${ti}"] .kva-val`).forEach(v=>{
+      sum += parseFloat(v.textContent) || 0;
+    });
+    const pct = cap ? (sum/cap*100) : 0;
+    box.querySelector('.assigned-kva').textContent = Math.round(sum);
+    box.querySelector('.bar').style.width = Math.min(pct,100).toFixed(1)+'%';
+    box.querySelector('.pct').textContent = pct.toFixed(1)+'%';
+    const isLow = pct < LOW_THRESHOLD;
+    box.classList.toggle('low', isLow);
+    box.querySelector('.flag').style.display = isLow ? 'block' : 'none';
+    if(isLow){ lowCount++; lowItems.push({bname, tag, pct, sum, cap}); }
+    grandKva += sum;
+    grandCap += cap;
+  });
+  document.getElementById('grandKva').textContent = Math.round(grandKva).toLocaleString();
+  document.getElementById('grandCap').textContent = grandCap.toLocaleString();
+  document.getElementById('grandPct').textContent = (grandCap? (grandKva/grandCap*100):0).toFixed(1)+'%';
+  document.getElementById('lowCount').textContent = lowCount;
+
+  const box = document.getElementById('lowUtilBox');
+  if(lowItems.length){
+    box.style.display = 'block';
+    box.innerHTML = `<h3>${STR().lowListTitle}</h3><ul>${lowItems.map(it=>
+      `<li>${it.bname} — <b>${it.tag}</b>: ${it.pct.toFixed(1)}% (${Math.round(it.sum)} / ${it.cap} kVA)</li>`
+    ).join('')}</ul>`;
+  } else {
+    box.style.display = 'none';
+  }
+}
+
+let RECO = [
+  `<span class="tag-i">Flotation:</span> with both 600HP motors now in (62MLL56701/56702), the building still sits at ≈38% of installed 5.0MVA. Recommend confirming whether the 2nd 2.5MVA transformer is intentionally kept as N+1 spare capacity, or could be reassigned elsewhere if redundancy isn't required.`,
+  `<span class="tag-i">62MCC56203 and 62MCC56204 建议合并 (recommend consolidating)</span> — combined they total only ~168kVA across 11 ways, well within a single 1200A Eaton VFD MCC; merging frees a spare MCC section/cubicle and simplifies the Grinding lineup.`,
+  `<span class="tag-i">Gold Recovery:</span> the 5×200HP entries under 62MCC58007/58008 show demand well below typical nameplate kVA for 200HP motors at 600V — confirm whether a diversity/duty-cycle factor was applied, since this materially changes the balancing result if corrected.`,
+  `<span class="tag-i">62MCC58801 (20 ways, 827kVA):</span> average load per way (~41kVA) is notably higher than comparable MCCs in the same building — worth a quick feeder-list check to confirm no large motor was mis-grouped here.`,
+  `<span class="tag-i">Grinding:</span> single-transformer building now at ~74% after adding both 400HP cyclone feed pump motors — fine for now, but leaves little room for future load growth without a 2nd transformer or upsize.`,
+  `<span class="tag-i">SAG Mill (new):</span> recommend a 12MVA ONAN/ONAF unit for the 10,100HP motor (~76% loaded on the estimated 9,090kVA demand) — standard increment with headroom for starting duty; confirm against actual motor/starting data.`,
+  `<span class="tag-i">Ball Mill (new):</span> recommend a 3.75MVA unit for the 3,000HP motor (~72% loaded on the estimated 2,700kVA demand) — next standard size above the bare estimate; confirm starting method before finalizing.`,
+  `<span class="tag-i">Crushing:</span> well-matched (1.5MVA transformer, ~48% loaded, 21 ways) — no changes recommended.`,
+  `Motor kVA for all added/new motors (600HP, 400HP, 10,100HP, 3,000HP) was estimated at ~0.9 kVA/HP (assumed 0.9 PF / large-motor efficiency) since no vendor nameplate was provided — replace with actual nameplate kVA once available and the tool recomputes automatically.`,
+];
+
+function renderReco(){
+  const list = document.getElementById('recoList');
+  list.innerHTML = RECO.map((r,i)=>`<li>
+    <span class="reco-text" contenteditable="true" data-i="${i}">${r}</span>
+    <button class="reco-remove no-print" data-i="${i}" title="${STR()['remove-reco']||'Remove'}">✕</button>
+  </li>`).join('');
+  list.querySelectorAll('.reco-text').forEach(el=>{
+    el.addEventListener('blur', ()=>{
+      RECO[parseInt(el.dataset.i)] = el.innerHTML;
+      autosave();
+    });
+  });
+  list.querySelectorAll('.reco-remove').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      RECO.splice(parseInt(btn.dataset.i),1);
+      renderReco();
+      autosave();
+    });
+  });
+}
+document.getElementById('addRecoBtn').addEventListener('click', ()=>{
+  RECO.push(STR()['new-reco-text'] || 'New recommendation — click to edit.');
+  renderReco();
+  autosave();
+});
+
+/* ===================== detail modal system ===================== */
+const STD_BREAKERS = [15,20,25,30,35,40,45,50,60,70,80,90,100,110,125,150,175,200,225,250];
+function nextStdBreaker(a){ return STD_BREAKERS.find(s=>s>=a) || STD_BREAKERS[STD_BREAKERS.length-1]; }
+
+function ensureSubloads(l){
+  if(l.subloads) return l.subloads;
+  const n = Math.max(1, l.count||1);
+  const each = n>0 ? Math.round((l.kva/n)*10)/10 : 0;
+  l.subloads = Array.from({length:n}, (_,i)=>({
+    tag: `${l.tag}-${String(i+1).padStart(2,'0')}`,
+    desc: STR().genericFeeder,
+    hp: "",
+    kva: each,
+    qty: 1
+  }));
+  return l.subloads;
+}
+
+function ensurePanel(l){
+  if(l.panel) return l.panel;
+  const mainCalc = l.kva>0 ? (l.kva*1000)/(Math.sqrt(3)*600) : 0;
+  const mainBreaker = nextStdBreaker(mainCalc || 100);
+  const n = Math.max(1, Math.min(l.count||6, 42));
+  l.panel = {
+    mainBreaker,
+    busRating: nextStdBreaker(mainBreaker),
+    enclosure: "NEMA 1",
+    mounting: "Surface",
+    branches: Array.from({length:n}, (_,i)=>({
+      slot: i+1, poles: (i%3===0)?3:1, size: (i%3===0)?60:20, desc: STR().genericCircuit+" "+(i+1)
+    }))
+  };
+  return l.panel;
+}
+
+function estimateHpFromDesc(desc, kva){
+  const m = desc && desc.match(/(\d{2,5})\s*HP/i);
+  if(m) return parseInt(m[1]);
+  return kva>0 ? Math.round(kva*1.1) : 0;
+}
+function ensureMotor(l){
+  if(l.motor) return l.motor;
+  const hp = estimateHpFromDesc(l.desc, l.kva);
+  const isMV = /13\.8kV|13800V|MV direct/i.test(l.desc||"");
+  const voltage = isMV ? 13800 : 600;
+  const poles = hp>2000 ? 8 : (hp>500 ? 6 : 4);
+  const freq = 60;
+  const syncRpm = Math.round(120*freq/poles);
+  const slipPct = 1.5;
+  const ratedRpm = Math.round(syncRpm*(1-slipPct/100));
+  const flTorque = ratedRpm>0 ? Math.round(hp*5252/ratedRpm) : 0;
+  l.motor = {
+    hp, voltage, freq, poles, syncRpm, ratedRpm, slipPct, flTorque,
+    serviceFactor: hp>1000 ? 1.0 : 1.15,
+    frame: "",
+    pf25: 0.55, pf50: 0.76, pf75: 0.83, pf100: 0.86,
+    eff25: 0.85, eff50: 0.91, eff75: 0.93, eff100: 0.93
+  };
+  return l.motor;
+}
+
+/* Motor nameplate power unit: 'hp' | 'kw' (display/entry only — stored
+   m.hp stays HP and m.flTorque stays lb-ft, same as the PFC kW/HP switch). */
+const HP_KW = 0.7457;    // 1 HP = 0.7457 kW (HP = kW x 1.341, as in the MCC estimating rules)
+const LBFT_NM = 1.35582; // 1 lb-ft = 1.35582 N-m
+let motorPwrUnit = 'hp';
+function dispHp(hp){ return motorPwrUnit==='kw' ? Math.round(hp*HP_KW*10)/10 : hp; }
+function dispTorque(t){ return motorPwrUnit==='kw' ? Math.round(t*LBFT_NM*10)/10 : t; }
+function storeHp(v){ return motorPwrUnit==='kw' ? Math.round(v/HP_KW) : Math.trunc(v); }
+function storeTorque(v){ return motorPwrUnit==='kw' ? Math.round(v/LBFT_NM) : Math.trunc(v); }
+function pickMotorUnit(u){
+  if(u!=='hp' && u!=='kw') return;
+  if(u===motorPwrUnit) return;
+  motorPwrUnit = u;
+  const hpBtn = document.getElementById('mUnitHp'), kwBtn = document.getElementById('mUnitKw');
+  if(hpBtn) hpBtn.classList.toggle('active', u==='hp');
+  if(kwBtn) kwBtn.classList.toggle('active', u==='kw');
+  if(!modalCtx) return;
+  const m = DATA[modalCtx.bi].trfs[modalCtx.ti].loads[modalCtx.li].motor;
+  if(!m) return;
+  const hpLbl = document.getElementById('mHpLbl'), tqLbl = document.getElementById('mTorqueLbl');
+  const hpEl = document.getElementById('mHp'), tqEl = document.getElementById('mTorque');
+  if(hpLbl) hpLbl.textContent = u==='kw' ? STR().mKw : STR().mHp;
+  if(tqLbl) tqLbl.textContent = u==='kw' ? STR().mTorqueNm : STR().mTorque;
+  if(hpEl){ hpEl.value = dispHp(m.hp); hpEl.step = u==='kw' ? '0.1' : '1'; }
+  if(tqEl){ tqEl.value = dispTorque(m.flTorque); tqEl.step = u==='kw' ? '0.1' : '1'; }
+}
+let modalCtx = null;
+function openDetailModal(bi,ti,li){
+  modalCtx = {bi,ti,li};
+  const l = DATA[bi].trfs[ti].loads[li];
+  const box = document.getElementById('modalBox');
+  const type = l.type;
+  let bodyHtml = "";
+  if(type==='mtr'){
+    bodyHtml = renderMotorModalContent(l);
+  } else if(type==='dpp'){
+    bodyHtml = renderPanelModalContent(l);
+  } else {
+    bodyHtml = renderMccModalContent(l);
+  }
+  box.innerHTML = `
+    <button class="modal-close" id="modalCloseBtn">✕</button>
+    <div class="modal-head">
+      <input type="text" class="modal-tag-edit" id="modalTagInput" value="${l.tag}" aria-label="Load tag">
+    </div>
+    <div class="modal-subtitle">${l.desc}</div>
+    ${bodyHtml}
+  `;
+  document.getElementById('modalCloseBtn').addEventListener('click', closeDetailModal);
+  document.getElementById('modalTagInput').addEventListener('blur', (e)=>{
+    DATA[bi].trfs[ti].loads[li].tag = e.target.value;
+    render();
+  });
+  wireModalBody(type, l);
+  document.getElementById('detailModal').classList.add('open');
+}
+function closeDetailModal(){
+  document.getElementById('detailModal').classList.remove('open');
+  modalCtx = null;
+}
+document.getElementById('detailModal').addEventListener('click', (e)=>{
+  if(e.target.id === 'detailModal') closeDetailModal();
+});
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeDetailModal(); });
+
+/* ---- MCC / VFD detail: itemized sub-loads ---- */
+function renderMccModalContent(l){
+  const L = STR();
+  const subs = ensureSubloads(l);
+  const total = subs.reduce((s,r)=>s+(parseFloat(r.kva)||0),0);
+  return `
+    <div class="modal-hint">${L.mccHint}</div>
+    <div class="modal-section-title">${L.mccSectionTitle}</div>
+    <table class="mtable" id="mccTable">
+      <thead><tr><th>${L.thTag}</th><th>${L.thDesc}</th><th>${L.thHp}</th><th>${L.thKva}</th><th>${L.thQty}</th><th></th></tr></thead>
+      <tbody>${subs.map((r,i)=>`
+        <tr data-i="${i}">
+          <td><input class="sub-tag" value="${r.tag}" aria-label="Sub-load tag"></td>
+          <td><input class="sub-desc" value="${r.desc}" aria-label="Sub-load description"></td>
+          <td><input class="sub-hp" value="${r.hp}" style="width:50px;" aria-label="Sub-load HP"></td>
+          <td><input class="sub-kva" type="number" step="0.1" value="${r.kva}" style="width:65px;" aria-label="Sub-load kVA"></td>
+          <td><input class="sub-qty" type="number" step="1" value="${r.qty}" style="width:45px;" aria-label="Sub-load quantity"></td>
+          <td><button class="row-remove" data-i="${i}">✕</button></td>
+        </tr>`).join("")}
+      </tbody>
+    </table>
+    <button class="modal-add-row-btn" id="mccAddRow">+ ${L.addFeeder}</button>
+    <div class="total-line"><span>${L.subTotalLbl}</span><b id="mccSubTotal">${total.toFixed(1)} kVA</b></div>
+    <div class="total-line"><span>${L.parentKvaLbl}</span><b>${l.kva} kVA</b>
+      <button class="sync-btn" id="mccSyncBtn">${L.syncToParent}</button>
+    </div>`;
+}
+
+/* ---- I-Line panel: editable breaker schedule + schematic ---- */
+function buildPanelSVG(panel){
+  const rows = panel.branches.length;
+  const rowH = 16, w = 380, h = 40 + rows*rowH;
+  let s = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">`;
+  s += `<rect x="4" y="4" width="${w-8}" height="${h-8}" rx="4" fill="none" stroke="#5b9bd5" stroke-width="1.5"/>`;
+  s += `<text x="${w/2}" y="18" text-anchor="middle" font-family="monospace" font-size="10" fill="#3b9eff">MAIN ${panel.mainBreaker}A · BUS ${panel.busRating}A · ${panel.enclosure}</text>`;
+  panel.branches.forEach((b,i)=>{
+    const y = 30 + i*rowH;
+    const leftCol = i%2===0;
+    const x = leftCol ? 14 : w/2+6;
+    const bw = w/2 - 22;
+    const color = b.poles===3 ? "#4fb0a5" : (b.poles===2 ? "#a679d2" : "#c98a4b");
+    s += `<rect x="${x}" y="${y}" width="${bw}" height="${rowH-3}" rx="2" fill="${color}" fill-opacity="0.18" stroke="${color}" stroke-width="1"/>`;
+    s += `<text x="${x+4}" y="${y+11}" font-family="monospace" font-size="8.5" fill="#d7dee6">${b.slot}: ${b.size}A/${b.poles}P ${b.desc.slice(0,16)}</text>`;
+  });
+  s += `</svg>`;
+  return s;
+}
+function renderPanelModalContent(l){
+  const L = STR();
+  const p = ensurePanel(l);
+  return `
+    <div class="modal-hint">${L.panelHint}</div>
+    <div class="mfield-grid">
+      <label class="mfield"><b>${L.mainBreakerLbl}</b><input type="number" id="panelMain" value="${p.mainBreaker}"></label>
+      <label class="mfield"><b>${L.busRatingLbl}</b><input type="number" id="panelBus" value="${p.busRating}"></label>
+      <label class="mfield"><b>${L.enclosureLbl}</b>
+        <select id="panelEnclosure">
+          <option ${p.enclosure==='NEMA 1'?'selected':''}>NEMA 1</option>
+          <option ${p.enclosure==='NEMA 3R'?'selected':''}>NEMA 3R</option>
+          <option ${p.enclosure==='NEMA 12'?'selected':''}>NEMA 12</option>
+        </select>
+      </label>
+      <label class="mfield"><b>${L.mountingLbl}</b>
+        <select id="panelMounting">
+          <option ${p.mounting==='Surface'?'selected':''}>Surface</option>
+          <option ${p.mounting==='Flush'?'selected':''}>Flush</option>
+        </select>
+      </label>
+    </div>
+    <div class="modal-section-title">${L.panelVisualTitle}</div>
+    <div class="panel-visual" id="panelVisual">${buildPanelSVG(p)}</div>
+    <div class="modal-section-title">${L.branchScheduleTitle}</div>
+    <table class="mtable" id="panelTable">
+      <thead><tr><th>${L.thSlot}</th><th>${L.thPoles}</th><th>${L.thAmps}</th><th>${L.thDesc}</th><th></th></tr></thead>
+      <tbody>${p.branches.map((b,i)=>`
+        <tr data-i="${i}">
+          <td><input class="br-slot" type="number" value="${b.slot}" style="width:40px;" aria-label="Branch slot"></td>
+          <td><select class="br-poles" aria-label="Branch poles"><option value="1" ${b.poles===1?'selected':''}>1P</option><option value="2" ${b.poles===2?'selected':''}>2P</option><option value="3" ${b.poles===3?'selected':''}>3P</option></select></td>
+          <td><input class="br-amps" type="number" value="${b.size}" style="width:55px;" aria-label="Branch size (A)"></td>
+          <td><input class="br-desc" value="${b.desc}" aria-label="Branch description"></td>
+          <td><button class="row-remove" data-i="${i}">✕</button></td>
+        </tr>`).join("")}
+      </tbody>
+    </table>
+    <button class="modal-add-row-btn" id="panelAddRow">+ ${L.addBranch}</button>`;
+}
+
+/* ---- Motor nameplate detail ---- */
+function renderMotorModalContent(l){
+  const L = STR();
+  const m = ensureMotor(l);
+  return `
+    <div class="modal-hint">${L.motorHint}</div>
+    <div class="modal-unit-row no-print"><span>${L.mUnitLbl}</span><span class="seg" id="mUnitSeg" role="group"><button type="button" id="mUnitHp" class="${motorPwrUnit==='hp'?'active':''}">HP</button><button type="button" id="mUnitKw" class="${motorPwrUnit==='kw'?'active':''}">kW</button></span></div>
+    <div class="mfield-grid">
+      <label class="mfield"><b id="mHpLbl">${motorPwrUnit==='kw'?L.mKw:L.mHp}</b><input type="number" id="mHp" value="${dispHp(m.hp)}" step="${motorPwrUnit==='kw'?'0.1':'1'}"></label>
+      <label class="mfield"><b>${L.mVoltage}</b><input type="number" id="mVoltage" value="${m.voltage}"></label>
+      <label class="mfield"><b>${L.mFreq}</b><select id="mFreq">${[50,60].map(f=>`<option value="${f}" ${f===m.freq?'selected':''}>${f} Hz</option>`).join('')}</select></label>
+      <label class="mfield"><b>${L.mPoles}</b><select id="mPoles">${[2,4,6,8,10,12].map(p=>`<option value="${p}" ${p===m.poles?'selected':''}>${p}</option>`).join('')}</select></label>
+      <label class="mfield"><b>${L.mSyncRpm}</b><input type="number" id="mSyncRpm" value="${m.syncRpm}"></label>
+      <label class="mfield"><b>${L.mSlip}</b><input type="number" id="mSlip" value="${m.slipPct}" step="0.1"></label>
+      <label class="mfield"><b>${L.mRatedRpm}</b><input type="number" id="mRatedRpm" value="${m.ratedRpm}"></label>
+      <label class="mfield"><b id="mTorqueLbl">${motorPwrUnit==='kw'?L.mTorqueNm:L.mTorque}</b><input type="number" id="mTorque" value="${dispTorque(m.flTorque)}" step="${motorPwrUnit==='kw'?'0.1':'1'}"></label>
+      <label class="mfield"><b>${L.mSf}</b><input type="number" id="mSf" value="${m.serviceFactor}" step="0.01"></label>
+      <label class="mfield"><b>${L.mFrame}</b><input type="text" id="mFrame" value="${m.frame}" placeholder="e.g. 5013Z"></label>
+    </div>
+    <div class="modal-section-title">${L.pfEffTitle}</div>
+    <table class="mtable">
+      <thead><tr><th></th><th>25%</th><th>50%</th><th>75%</th><th>100%</th></tr></thead>
+      <tbody>
+        <tr><td>${L.pfRow}</td>
+          <td><input id="mPf25" type="number" step="0.01" value="${m.pf25}" aria-label="Power factor at 25% load"></td>
+          <td><input id="mPf50" type="number" step="0.01" value="${m.pf50}" aria-label="Power factor at 50% load"></td>
+          <td><input id="mPf75" type="number" step="0.01" value="${m.pf75}" aria-label="Power factor at 75% load"></td>
+          <td><input id="mPf100" type="number" step="0.01" value="${m.pf100}" aria-label="Power factor at 100% load"></td>
+        </tr>
+        <tr><td>${L.effRow}</td>
+          <td><input id="mEff25" type="number" step="0.01" value="${m.eff25}" aria-label="Efficiency at 25% load"></td>
+          <td><input id="mEff50" type="number" step="0.01" value="${m.eff50}" aria-label="Efficiency at 50% load"></td>
+          <td><input id="mEff75" type="number" step="0.01" value="${m.eff75}" aria-label="Efficiency at 75% load"></td>
+          <td><input id="mEff100" type="number" step="0.01" value="${m.eff100}" aria-label="Efficiency at 100% load"></td>
+        </tr>
+      </tbody>
+    </table>`;
+}
+
+function wireModalBody(type, l){
+  if(type==='mtr'){
+    const m = l.motor;
+    const bind = (id,key,isFloat)=>{
+      document.getElementById(id).addEventListener('blur', (e)=>{
+        const v = isFloat ? parseFloat(e.target.value) : parseInt(e.target.value);
+        m[key] = isNaN(v) ? m[key] : v;
+        if(['poles','freq'].includes(key)){
+          m.syncRpm = Math.round(120*m.freq/m.poles);
+          document.getElementById('mSyncRpm').value = m.syncRpm;
+        }
+        if(['poles','freq','slipPct'].includes(key)){
+          m.ratedRpm = Math.round(m.syncRpm*(1-m.slipPct/100));
+          document.getElementById('mRatedRpm').value = m.ratedRpm;
+          m.flTorque = m.ratedRpm>0 ? Math.round(m.hp*5252/m.ratedRpm) : 0;
+          document.getElementById('mTorque').value = dispTorque(m.flTorque);
+        }
+        if(key==='hp'){
+          m.flTorque = m.ratedRpm>0 ? Math.round(m.hp*5252/m.ratedRpm) : 0;
+          document.getElementById('mTorque').value = dispTorque(m.flTorque);
+        }
+      });
+    };
+    const bindSelect = (id,key)=>{
+      document.getElementById(id).addEventListener('change', (e)=>{
+        const v = parseInt(e.target.value);
+        m[key] = isNaN(v) ? m[key] : v;
+        if(['poles','freq'].includes(key)){
+          m.syncRpm = Math.round(120*m.freq/m.poles);
+          document.getElementById('mSyncRpm').value = m.syncRpm;
+        }
+        if(['poles','freq','slipPct'].includes(key)){
+          m.ratedRpm = Math.round(m.syncRpm*(1-m.slipPct/100));
+          document.getElementById('mRatedRpm').value = m.ratedRpm;
+          m.flTorque = m.ratedRpm>0 ? Math.round(m.hp*5252/m.ratedRpm) : 0;
+          document.getElementById('mTorque').value = dispTorque(m.flTorque);
+        }
+      });
+    };
+    document.getElementById('mHp').addEventListener('blur', (e)=>{
+      const v = parseFloat(e.target.value);
+      if(!isNaN(v)){
+        m.hp = storeHp(v);
+        m.flTorque = m.ratedRpm>0 ? Math.round(m.hp*5252/m.ratedRpm) : 0;
+        document.getElementById('mTorque').value = dispTorque(m.flTorque);
+        e.target.value = dispHp(m.hp);
+      }
+    });
+    document.getElementById('mTorque').addEventListener('blur', (e)=>{
+      const v = parseFloat(e.target.value);
+      if(!isNaN(v)){ m.flTorque = storeTorque(v); e.target.value = dispTorque(m.flTorque); }
+    });
+    document.getElementById('mUnitHp').addEventListener('click', ()=>pickMotorUnit('hp'));
+    document.getElementById('mUnitKw').addEventListener('click', ()=>pickMotorUnit('kw'));
+    bind('mVoltage','voltage');
+    bindSelect('mFreq','freq'); bindSelect('mPoles','poles');
+    bind('mSyncRpm','syncRpm'); bind('mSlip','slipPct',true);
+    bind('mRatedRpm','ratedRpm'); bind('mSf','serviceFactor',true);
+    document.getElementById('mFrame').addEventListener('blur', e=>{ m.frame = e.target.value; });
+    ['25','50','75','100'].forEach(p=>{
+      bind('mPf'+p, 'pf'+p, true);
+      bind('mEff'+p, 'eff'+p, true);
+    });
+  } else if(type==='dpp'){
+    const p = l.panel;
+    document.getElementById('panelMain').addEventListener('blur', e=>{ p.mainBreaker = parseFloat(e.target.value)||p.mainBreaker; refreshPanelVisual(p); });
+    document.getElementById('panelBus').addEventListener('blur', e=>{ p.busRating = parseFloat(e.target.value)||p.busRating; refreshPanelVisual(p); });
+    document.getElementById('panelEnclosure').addEventListener('change', e=>{ p.enclosure = e.target.value; refreshPanelVisual(p); });
+    document.getElementById('panelMounting').addEventListener('change', e=>{ p.mounting = e.target.value; });
+    document.getElementById('panelAddRow').addEventListener('click', ()=>{
+      p.branches.push({slot:p.branches.length+1, poles:1, size:20, desc:STR().genericCircuit+" "+(p.branches.length+1)});
+      refreshPanelTable(p);
+    });
+    wirePanelTableRows(p);
+  } else {
+    document.getElementById('mccAddRow').addEventListener('click', ()=>{
+      l.subloads.push({tag:l.tag+"-"+String(l.subloads.length+1).padStart(2,'0'), desc:STR().genericFeeder, hp:"", kva:0, qty:1});
+      refreshMccTable(l);
+    });
+    document.getElementById('mccSyncBtn').addEventListener('click', ()=>{
+      const total = l.subloads.reduce((s,r)=>s+(parseFloat(r.kva)||0),0);
+      l.kva = Math.round(total*10)/10;
+      closeDetailModal();
+      render();
+    });
+    wireMccTableRows(l);
+  }
+}
+
+function refreshPanelVisual(p){ document.getElementById('panelVisual').innerHTML = buildPanelSVG(p); }
+function refreshPanelTable(p){
+  const box = document.getElementById('modalBox');
+  const l = DATA[modalCtx.bi].trfs[modalCtx.ti].loads[modalCtx.li];
+  box.querySelector('#panelTable tbody').outerHTML = '<tbody>'+p.branches.map((b,i)=>`
+        <tr data-i="${i}">
+          <td><input class="br-slot" type="number" value="${b.slot}" style="width:40px;" aria-label="Branch slot"></td>
+          <td><select class="br-poles" aria-label="Branch poles"><option value="1" ${b.poles===1?'selected':''}>1P</option><option value="2" ${b.poles===2?'selected':''}>2P</option><option value="3" ${b.poles===3?'selected':''}>3P</option></select></td>
+          <td><input class="br-amps" type="number" value="${b.size}" style="width:55px;" aria-label="Branch size (A)"></td>
+          <td><input class="br-desc" value="${b.desc}" aria-label="Branch description"></td>
+          <td><button class="row-remove" data-i="${i}">✕</button></td>
+        </tr>`).join("")+'</tbody>';
+  refreshPanelVisual(p);
+  wirePanelTableRows(p);
+}
+function wirePanelTableRows(p){
+  const tbody = document.querySelector('#panelTable tbody');
+  tbody.querySelectorAll('tr').forEach(tr=>{
+    const i = parseInt(tr.dataset.i);
+    tr.querySelector('.br-slot').addEventListener('blur', e=>{ p.branches[i].slot = parseInt(e.target.value)||p.branches[i].slot; refreshPanelVisual(p); });
+    tr.querySelector('.br-poles').addEventListener('change', e=>{ p.branches[i].poles = parseInt(e.target.value); refreshPanelVisual(p); });
+    tr.querySelector('.br-amps').addEventListener('blur', e=>{ p.branches[i].size = parseFloat(e.target.value)||p.branches[i].size; refreshPanelVisual(p); });
+    tr.querySelector('.br-desc').addEventListener('blur', e=>{ p.branches[i].desc = e.target.value; refreshPanelVisual(p); });
+    tr.querySelector('.row-remove').addEventListener('click', ()=>{ p.branches.splice(i,1); refreshPanelTable(p); });
+  });
+}
+function refreshMccTable(l){
+  const total = l.subloads.reduce((s,r)=>s+(parseFloat(r.kva)||0),0);
+  const box = document.getElementById('modalBox');
+  box.querySelector('#mccTable tbody').outerHTML = '<tbody>'+l.subloads.map((r,i)=>`
+        <tr data-i="${i}">
+          <td><input class="sub-tag" value="${r.tag}" aria-label="Sub-load tag"></td>
+          <td><input class="sub-desc" value="${r.desc}" aria-label="Sub-load description"></td>
+          <td><input class="sub-hp" value="${r.hp}" style="width:50px;" aria-label="Sub-load HP"></td>
+          <td><input class="sub-kva" type="number" step="0.1" value="${r.kva}" style="width:65px;" aria-label="Sub-load kVA"></td>
+          <td><input class="sub-qty" type="number" step="1" value="${r.qty}" style="width:45px;" aria-label="Sub-load quantity"></td>
+          <td><button class="row-remove" data-i="${i}">✕</button></td>
+        </tr>`).join("")+'</tbody>';
+  document.getElementById('mccSubTotal').textContent = total.toFixed(1)+' kVA';
+  wireMccTableRows(l);
+}
+function wireMccTableRows(l){
+  const tbody = document.querySelector('#mccTable tbody');
+  tbody.querySelectorAll('tr').forEach(tr=>{
+    const i = parseInt(tr.dataset.i);
+    tr.querySelector('.sub-tag').addEventListener('blur', e=>{ l.subloads[i].tag = e.target.value; });
+    tr.querySelector('.sub-desc').addEventListener('blur', e=>{ l.subloads[i].desc = e.target.value; });
+    tr.querySelector('.sub-hp').addEventListener('blur', e=>{ l.subloads[i].hp = e.target.value; });
+    tr.querySelector('.sub-kva').addEventListener('blur', e=>{
+      l.subloads[i].kva = parseFloat(e.target.value)||0;
+      const total = l.subloads.reduce((s,r)=>s+(parseFloat(r.kva)||0),0);
+      document.getElementById('mccSubTotal').textContent = total.toFixed(1)+' kVA';
+    });
+    tr.querySelector('.sub-qty').addEventListener('blur', e=>{ l.subloads[i].qty = parseInt(e.target.value)||1; });
+    tr.querySelector('.row-remove').addEventListener('click', ()=>{ l.subloads.splice(i,1); refreshMccTable(l); });
+  });
+}
+
+const UI = {
+  en: {
+    h1: "PLANT ELECTRICAL LOAD ALLOCATION",
+    sub: "13.8kV / 0.6kV distribution — transformer loading study (Emergency/ATS branch excluded per scope)",
+    "lbl-demand": "Total Demand (kVA)",
+    "lbl-capacity": "Installed Capacity (kVA)",
+    "lbl-util": "Overall Utilization",
+    "lbl-flagged": "Transformers Flagged Low (&lt;40%)",
+    "leg-trf": "Transformer",
+    "leg-mcc": "MCC (Eaton)",
+    "leg-vfd": "VFD MCC",
+    "leg-dpp": "DPP (Schneider)",
+    "leg-mtr": "Added motor (study)",
+    "leg-low": "Low utilization — flagged for manual review",
+    hint: "Tags, descriptions and kVA values are editable (click text). Percentages and highlighting recompute live.",
+    "reco-title": "Recommendations", "add-reco": "Add Recommendation", "remove-reco": "Remove", "new-reco-text": "New recommendation — click to edit.",
+    assigned: "Assigned:",
+    lowFlag: "Low utilization — flagged for manual review",
+    noteLbl: "Note:",
+    "btn-print": "🖨 Print / Save as PDF", "btn-word": "📄 Export load table (Word)", "btn-excel": "📊 Export load table (Excel)",
+    "btn-save-project": "💾 Save Project", "btn-open-project": "📂 Open Project", "btn-export-json": "⬇ Export (.json)",
+    "btn-import-json": "⬆ Import (.json)", "btn-new-project": "➕ New Project",
+    "project-current": "Project", "project-unsaved": "Unsaved — edits are kept in this browser only until you Save Project",
+    "project-name-prompt": "Name this project:", "project-saved-msg": "Saved as \"{name}\".",
+    "project-none-saved": "No saved projects yet in this browser. Click Save Project to create one.",
+    "project-load-btn": "Open", "project-delete-btn": "Delete",
+    "project-load-confirm": "Load \"{name}\"? Any unsaved changes to the current project will be replaced (they remain recoverable from this browser's autosave until you load something else).",
+    "project-delete-confirm": "Delete the saved project \"{name}\"? This cannot be undone.",
+    "project-import-ok": "Project imported.", "project-import-error": "Could not read this file as an OhmZone load allocation project.",
+    "project-new-confirm": "Start a new blank project? The current project stays saved under its name (if you've saved it) and remains in this browser's autosave until you load something else.",
+    "project-hint": "Projects are saved in this browser only — there is no server behind this page, so nothing syncs automatically between devices. Use Export (.json) to back up a project or move it to another computer, and Import (.json) to bring it back in.",
+    lowListTitle: "Transformers below 40% utilization — review list",
+    xlsBuilding: "Building", xlsTrfTag: "Transformer Tag", xlsTrfDesc: "Transformer Description", xlsCapKva: "Capacity (kVA)",
+    xlsLoadTag: "Load Tag", xlsLoadDesc: "Load Description", xlsLoadKva: "Load (kVA)", xlsLoadCount: "Ways/Count",
+    addTrf: "Add Transformer", removeBuilding: "Remove Building", removeTrf: "Remove Transformer",
+    addLoad: "Add Load", removeLoad: "Remove load", clickForDetail: "Click to view/edit details",
+    newBuildingName: "New Building", newTrfTag: "NEW-TRF", newLoadTag: "NEW-LOAD", newLoadDesc: "New load — click to edit",
+    confirmRemoveTrf: "Remove this transformer and all its loads?", confirmRemoveBuilding: "Remove this entire building?",
+    capLbl: "Transformer capacity (kVA)",
+    genericFeeder: "Feeder — click to edit", genericCircuit: "Circuit",
+    mccHint: "Itemized feeder breakdown for this MCC/VFD lineup. Starting values are split evenly across the way count entered — edit each row to match the actual feeder schedule. Use \"Sync to parent kVA\" to push the itemized total back up to the summary card.",
+    mccSectionTitle: "Feeder Schedule",
+    thTag: "Tag", thDesc: "Description", thHp: "HP", thKva: "kVA", thQty: "Qty",
+    addFeeder: "Add feeder", subTotalLbl: "Itemized subtotal:", parentKvaLbl: "Summary card shows:", syncToParent: "Sync to parent kVA →",
+    panelHint: "Schneider I-Line style panelboard layout. Main/bus ratings are estimated from the load's kVA at 600V — verify against the actual panel schedule. Branch breakers alternate left/right columns in the visual, matching typical I-Line construction.",
+    mainBreakerLbl: "Main breaker (A)", busRatingLbl: "Bus rating (A)", enclosureLbl: "Enclosure", mountingLbl: "Mounting",
+    panelVisualTitle: "Panel Schematic", branchScheduleTitle: "Branch Breaker Schedule",
+    thSlot: "Slot", thPoles: "Poles", thAmps: "Amps", addBranch: "Add branch breaker",
+    motorHint: "Nameplate-style parameters. HP is parsed from the description where possible; voltage, poles, slip, PF and efficiency curves are typical representative defaults — replace with the actual manufacturer nameplate/datasheet values once available.",
+    mHp: "Horsepower (HP)", mKw: "Power (kW)", mUnitLbl: "Power unit", mVoltage: "Voltage (V)", mFreq: "Frequency (Hz)", mPoles: "Poles",
+    mSyncRpm: "Synchronous speed (RPM)", mSlip: "Slip (%)", mRatedRpm: "Rated speed (RPM)",
+    mTorque: "Full-load torque (lb·ft)", mTorqueNm: "Full-load torque (N·m)", mSf: "Service factor", mFrame: "Frame",
+    pfEffTitle: "Power Factor &amp; Efficiency by Load", pfRow: "Power factor", effRow: "Efficiency",
+  },
+  fr: {
+    h1: "RÉPARTITION DES CHARGES ÉLECTRIQUES DE L'USINE",
+    sub: "Distribution 13,8 kV / 0,6 kV — étude de charge des transformateurs (départ Urgence/ASI exclu de la portée)",
+    "lbl-demand": "Demande totale (kVA)",
+    "lbl-capacity": "Capacité installée (kVA)",
+    "lbl-util": "Taux d'utilisation global",
+    "lbl-flagged": "Transformateurs sous-utilisés (&lt;40 %)",
+    "leg-trf": "Transformateur",
+    "leg-mcc": "MCC (Eaton)",
+    "leg-vfd": "MCC à VFD",
+    "leg-dpp": "DPP (Schneider)",
+    "leg-mtr": "Moteur ajouté (étude)",
+    "leg-low": "Sous-utilisation — à réviser manuellement",
+    hint: "Les repères, descriptions et valeurs kVA sont modifiables (cliquer sur le texte). Les pourcentages et la mise en évidence se recalculent en direct.",
+    "reco-title": "Recommandations", "add-reco": "Ajouter une recommandation", "remove-reco": "Supprimer", "new-reco-text": "Nouvelle recommandation — cliquer pour modifier.",
+    assigned: "Assigné :",
+    lowFlag: "Sous-utilisation — à réviser manuellement",
+    noteLbl: "Note :",
+    "btn-print": "🖨 Imprimer / Enregistrer en PDF", "btn-word": "📄 Exporter le tableau des charges (Word)", "btn-excel": "📊 Exporter le tableau des charges (Excel)",
+    "btn-save-project": "💾 Enregistrer le projet", "btn-open-project": "📂 Ouvrir un projet", "btn-export-json": "⬇ Exporter (.json)",
+    "btn-import-json": "⬆ Importer (.json)", "btn-new-project": "➕ Nouveau projet",
+    "project-current": "Projet", "project-unsaved": "Non enregistré — les modifications restent dans ce navigateur seulement jusqu'à ce que vous enregistriez le projet",
+    "project-name-prompt": "Nommez ce projet :", "project-saved-msg": "Enregistré sous « {name} ».",
+    "project-none-saved": "Aucun projet enregistré pour l'instant dans ce navigateur. Cliquez sur Enregistrer le projet pour en créer un.",
+    "project-load-btn": "Ouvrir", "project-delete-btn": "Supprimer",
+    "project-load-confirm": "Charger « {name} » ? Toute modification non enregistrée du projet actuel sera remplacée (elle reste récupérable depuis la sauvegarde automatique de ce navigateur jusqu'à ce que vous chargiez autre chose).",
+    "project-delete-confirm": "Supprimer le projet enregistré « {name} » ? Cette action est irréversible.",
+    "project-import-ok": "Projet importé.", "project-import-error": "Impossible de lire ce fichier comme projet d'allocation de charges OhmZone.",
+    "project-new-confirm": "Démarrer un nouveau projet vierge ? Le projet actuel reste enregistré sous son nom (si vous l'avez enregistré) et demeure dans la sauvegarde automatique de ce navigateur jusqu'à ce que vous chargiez autre chose.",
+    "project-hint": "Les projets sont enregistrés dans ce navigateur seulement — il n'y a pas de serveur derrière cette page, donc rien ne se synchronise automatiquement entre les appareils. Utilisez Exporter (.json) pour sauvegarder un projet ou le transférer vers un autre ordinateur, et Importer (.json) pour le récupérer.",
+    lowListTitle: "Transformateurs sous 40 % d'utilisation — liste à réviser",
+    xlsBuilding: "Bâtiment", xlsTrfTag: "Repère du transformateur", xlsTrfDesc: "Description du transformateur", xlsCapKva: "Capacité (kVA)",
+    xlsLoadTag: "Repère de la charge", xlsLoadDesc: "Description de la charge", xlsLoadKva: "Charge (kVA)", xlsLoadCount: "Départs/Nombre",
+    addTrf: "Ajouter un transformateur", removeBuilding: "Retirer le bâtiment", removeTrf: "Retirer le transformateur",
+    addLoad: "Ajouter une charge", removeLoad: "Retirer la charge", clickForDetail: "Cliquer pour voir/modifier les détails",
+    newBuildingName: "Nouveau bâtiment", newTrfTag: "NOUV-TRF", newLoadTag: "NOUV-CHARGE", newLoadDesc: "Nouvelle charge — cliquer pour modifier",
+    confirmRemoveTrf: "Retirer ce transformateur et toutes ses charges?", confirmRemoveBuilding: "Retirer ce bâtiment au complet?",
+    capLbl: "Capacité du transformateur (kVA)",
+    genericFeeder: "Départ — cliquer pour modifier", genericCircuit: "Circuit",
+    mccHint: "Répartition détaillée des départs pour ce MCC/lignée VFD. Les valeurs de départ sont réparties également selon le nombre de départs saisi — modifiez chaque ligne selon la liste réelle des départs. Utilisez « Synchroniser vers le kVA parent » pour reporter le total détaillé vers la carte sommaire.",
+    mccSectionTitle: "Liste des départs",
+    thTag: "Repère", thDesc: "Description", thHp: "HP", thKva: "kVA", thQty: "Qté",
+    addFeeder: "Ajouter un départ", subTotalLbl: "Sous-total détaillé :", parentKvaLbl: "La carte sommaire affiche :", syncToParent: "Synchroniser vers le kVA parent →",
+    panelHint: "Disposition de panneau de type Schneider I-Line. Les calibres principal/bus sont estimés à partir du kVA de la charge à 600 V — vérifiez auprès de la liste réelle du panneau. Les disjoncteurs de départ alternent entre colonnes gauche/droite dans le schéma, conformément à la construction I-Line typique.",
+    mainBreakerLbl: "Disjoncteur principal (A)", busRatingLbl: "Calibre du bus (A)", enclosureLbl: "Armoire", mountingLbl: "Montage",
+    panelVisualTitle: "Schéma du panneau", branchScheduleTitle: "Liste des disjoncteurs de départ",
+    thSlot: "Emplacement", thPoles: "Pôles", thAmps: "Ampères", addBranch: "Ajouter un disjoncteur de départ",
+    motorHint: "Paramètres de type plaque signalétique. Le HP est extrait de la description lorsque possible; la tension, le nombre de pôles, le glissement, le facteur de puissance et les courbes de rendement sont des valeurs par défaut représentatives typiques — remplacez par les valeurs réelles de la plaque signalétique/fiche technique du fabricant une fois disponibles.",
+    mHp: "Puissance (HP)", mKw: "Puissance (kW)", mUnitLbl: "Unité de puissance", mVoltage: "Tension (V)", mFreq: "Fréquence (Hz)", mPoles: "Pôles",
+    mSyncRpm: "Vitesse synchrone (RPM)", mSlip: "Glissement (%)", mRatedRpm: "Vitesse nominale (RPM)",
+    mTorque: "Couple à pleine charge (lb·pi)", mTorqueNm: "Couple à pleine charge (N·m)", mSf: "Facteur de service", mFrame: "Carcasse",
+    pfEffTitle: "Facteur de puissance et rendement selon la charge", pfRow: "Facteur de puissance", effRow: "Rendement",
+  }
+,zh:{"h1":"工厂电气负荷分配","sub":"13.8kV / 0.6kV 配电 — 变压器负荷研究（按范围不包括应急/ATS 支路）","lbl-demand":"总需量 (kVA)","lbl-capacity":"已安装容量 (kVA)","lbl-util":"总利用率","lbl-flagged":"标记为低利用率的变压器 (&lt;40%)","leg-trf":"变压器","leg-mcc":"MCC (Eaton)","leg-vfd":"VFD MCC","leg-dpp":"DPP (Schneider)","leg-mtr":"新增电动机（研究）","leg-low":"利用率低 — 已标记待人工复核","hint":"位号、说明和 kVA 值可编辑（点击文字）。百分比和高亮实时重新计算。","reco-title":"建议","add-reco":"添加建议","remove-reco":"移除","new-reco-text":"新建议 — 点击编辑。","assigned":"已分配：","lowFlag":"利用率低 — 已标记待人工复核","noteLbl":"注：","btn-print":"🖨 打印 / 保存为 PDF","btn-word":"📄 导出负荷表 (Word)","btn-excel":"📊 导出负荷表 (Excel)","btn-save-project":"💾 保存项目","btn-open-project":"📂 打开项目","btn-export-json":"⬇ 导出 (.json)","btn-import-json":"⬆ 导入 (.json)","btn-new-project":"➕ 新建项目","project-current":"项目","project-unsaved":"未保存 — 在您保存项目之前，编辑仅保存在此浏览器中","project-name-prompt":"为此项目命名：","project-saved-msg":"已保存为 \"{name}\"。","project-none-saved":"此浏览器中尚无已保存项目。点击保存项目以创建一个。","project-load-btn":"打开","project-delete-btn":"删除","project-load-confirm":"加载“{name}”？当前项目任何未保存的更改将被替换（在您加载其他内容之前，它们仍可从此浏览器的自动保存中恢复）。","project-delete-confirm":"删除已保存的项目 \"{name}\"？此操作无法撤销。","project-import-ok":"项目已导入。","project-import-error":"无法将此文件读取为 OhmZone 负荷分配项目。","project-new-confirm":"开始一个新的空白项目？当前项目仍以其名称保存（如果您已保存），并保留在此浏览器的自动保存中，直到您加载其他内容。","project-hint":"项目仅保存在此浏览器中——本页背后没有服务器，因此不会在设备间自动同步。使用导出 (.json) 备份项目或将其移至另一台计算机，使用导入 (.json) 将其带回。","lowListTitle":"利用率低于 40% 的变压器——审查清单","xlsBuilding":"建筑","xlsTrfTag":"变压器位号","xlsTrfDesc":"变压器说明","xlsCapKva":"容量 (kVA)","xlsLoadTag":"负荷位号","xlsLoadDesc":"负荷描述","xlsLoadKva":"负荷 (kVA)","xlsLoadCount":"路数/数量","addTrf":"添加变压器","removeBuilding":"移除建筑","removeTrf":"移除变压器","addLoad":"添加负荷","removeLoad":"移除负荷","clickForDetail":"点击查看/编辑详情","newBuildingName":"新建筑","newTrfTag":"NEW-TRF","newLoadTag":"NEW-LOAD","newLoadDesc":"新负荷 — 点击编辑","confirmRemoveTrf":"移除此变压器及其全部负荷？","confirmRemoveBuilding":"移除整栋建筑？","capLbl":"变压器容量 (kVA)","genericFeeder":"馈线——点击编辑","genericCircuit":"回路","mccHint":"该 MCC/VFD 柜列的逐项馈线明细。起始值按输入的回路数平均分配 — 请编辑每一行以与实际馈线表一致。使用“同步到上级 kVA”将逐项总计回推到汇总卡。","mccSectionTitle":"馈线表","thTag":"位号","thDesc":"描述","thHp":"HP","thKva":"kVA","thQty":"数量","addFeeder":"添加馈线","subTotalLbl":"逐项小计：","parentKvaLbl":"摘要卡显示：","syncToParent":"同步到上级 kVA →","panelHint":"Schneider I-Line 式配电盘布置。主开关/母线额定值根据负荷在 600V 下的 kVA 估算——请对照实际配电盘表核实。支路断路器在图中左右列交替，符合典型 I-Line 结构。","mainBreakerLbl":"主断路器 (A)","busRatingLbl":"母线额定电流 (A)","enclosureLbl":"外壳","mountingLbl":"安装方式","panelVisualTitle":"配电盘原理图","branchScheduleTitle":"支路断路器表","thSlot":"槽","thPoles":"极数","thAmps":"安培","addBranch":"添加支路断路器","motorHint":"铭牌式参数。HP 尽可能从描述中解析；电压、极数、滑差、PF 和效率曲线为典型代表性默认值——获得实际制造商铭牌/数据表值后请予以替换。","mHp":"马力（HP）","mKw":"功率 (kW)","mUnitLbl":"功率单位","mVoltage":"电压 (V)","mFreq":"频率（Hz）","mPoles":"极数","mSyncRpm":"同步转速（RPM）","mSlip":"转差率 (%)","mRatedRpm":"额定转速 (RPM)","mTorque":"满载扭矩（lb·ft）","mTorqueNm":"满载扭矩（N·m）","mSf":"服务系数","mFrame":"框架","pfEffTitle":"功率因数 &amp; 按负荷的效率","pfRow":"功率因数","effRow":"效率"},es:{"h1":"ASIGNACIÓN DE CARGA ELÉCTRICA DE LA PLANTA","sub":"Distribución de 13.8kV / 0.6kV — estudio de carga del transformador (rama de emergencia/ATS excluida según el alcance)","lbl-demand":"Demanda total (kVA)","lbl-capacity":"Capacidad instalada (kVA)","lbl-util":"Utilización general","lbl-flagged":"Transformadores marcados como bajos (&lt;40%)","leg-trf":"Transformador","leg-mcc":"MCC (Eaton)","leg-vfd":"VFD MCC","leg-dpp":"DPP (Schneider)","leg-mtr":"Motor añadido (estudio)","leg-low":"Utilización baja — marcada para revisión manual","hint":"Las etiquetas, descripciones y valores kVA son editables (haga clic en el texto). Los porcentajes y el resaltado se recalculan en vivo.","reco-title":"Recomendaciones","add-reco":"Añadir recomendación","remove-reco":"Quitar","new-reco-text":"Nueva recomendación — haga clic para editar.","assigned":"Asignado:","lowFlag":"Utilización baja — marcada para revisión manual","noteLbl":"Nota:","btn-print":"🖨 Imprimir / Guardar como PDF","btn-word":"📄 Exportar tabla de cargas (Word)","btn-excel":"📊 Exportar tabla de cargas (Excel)","btn-save-project":"💾 Guardar proyecto","btn-open-project":"📂 Abrir proyecto","btn-export-json":"⬇ Exportar (.json)","btn-import-json":"⬆ Importar (.json)","btn-new-project":"➕ Nuevo proyecto","project-current":"Proyecto","project-unsaved":"Sin guardar — las ediciones se conservan solo en este navegador hasta que guarde el proyecto","project-name-prompt":"Nombre este proyecto:","project-saved-msg":"Guardado como \"{name}\".","project-none-saved":"Aún no hay proyectos guardados en este navegador. Haga clic en Guardar proyecto para crear uno.","project-load-btn":"Abrir","project-delete-btn":"Eliminar","project-load-confirm":"¿Cargar «{name}»? Cualquier cambio no guardado del proyecto actual será reemplazado (sigue siendo recuperable desde el guardado automático de este navegador hasta que cargue otra cosa).","project-delete-confirm":"¿Eliminar el proyecto guardado \"{name}\"? Esto no se puede deshacer.","project-import-ok":"Proyecto importado.","project-import-error":"No se pudo leer este archivo como proyecto de asignación de cargas de OhmZone.","project-new-confirm":"¿Iniciar un proyecto nuevo en blanco? El proyecto actual permanece guardado con su nombre (si lo guardó) y sigue en el guardado automático de este navegador hasta que cargue otra cosa.","project-hint":"Los proyectos se guardan solo en este navegador: no hay servidor detrás de esta página, por lo que nada se sincroniza automáticamente entre dispositivos. Use Exportar (.json) para respaldar un proyecto o moverlo a otra computadora, e Importar (.json) para traerlo de vuelta.","lowListTitle":"Transformadores por debajo del 40% de utilización: lista de revisión","xlsBuilding":"Edificio","xlsTrfTag":"Etiqueta del transformador","xlsTrfDesc":"Descripción del transformador","xlsCapKva":"Capacidad (kVA)","xlsLoadTag":"Etiqueta de carga","xlsLoadDesc":"Descripción de la carga","xlsLoadKva":"Carga (kVA)","xlsLoadCount":"Vías/Cantidad","addTrf":"Añadir transformador","removeBuilding":"Quitar edificio","removeTrf":"Quitar transformador","addLoad":"Añadir carga","removeLoad":"Quitar carga","clickForDetail":"Haga clic para ver/editar detalles","newBuildingName":"Edificio nuevo","newTrfTag":"NEW-TRF","newLoadTag":"NEW-LOAD","newLoadDesc":"Nueva carga — haga clic para editar","confirmRemoveTrf":"¿Quitar este transformador y todas sus cargas?","confirmRemoveBuilding":"¿Quitar todo este edificio?","capLbl":"Capacidad del transformador (kVA)","genericFeeder":"Alimentador: haga clic para editar","genericCircuit":"Circuito","mccHint":"Desglose detallado de alimentadores para esta alineación MCC/VFD. Los valores iniciales se reparten por igual entre el número de vías ingresado — edite cada fila para que coincida con el cuadro real de alimentadores. Use «Sincronizar con kVA principal» para devolver el total detallado a la tarjeta de resumen.","mccSectionTitle":"Cuadro de alimentadores","thTag":"Etiqueta","thDesc":"Descripción","thHp":"HP","thKva":"kVA","thQty":"Cant.","addFeeder":"Añadir alimentador","subTotalLbl":"Subtotal detallado:","parentKvaLbl":"La tarjeta resumen muestra:","syncToParent":"Sincronizar con kVA principal →","panelHint":"Distribución de tablero estilo Schneider I-Line. Las clasificaciones principal/de barra se estiman a partir de los kVA de la carga a 600V; verifique contra el cuadro real del tablero. Los interruptores automáticos de ramal alternan columnas izquierda/derecha en la vista, como en la construcción típica I-Line.","mainBreakerLbl":"Interruptor automático principal (A)","busRatingLbl":"Corriente nominal de la barra (A)","enclosureLbl":"Caja","mountingLbl":"Montaje","panelVisualTitle":"Esquema del tablero","branchScheduleTitle":"Lista de interruptores automáticos de ramal","thSlot":"Ranura","thPoles":"Polos","thAmps":"Amperios","addBranch":"Añadir interruptor automático de derivación","motorHint":"Parámetros tipo placa de características. HP se extrae de la descripción cuando es posible; las curvas de tensión, polos, deslizamiento, PF y eficiencia son valores predeterminados típicos representativos — reemplácelos con los valores reales de la placa/hoja de datos del fabricante cuando estén disponibles.","mHp":"Caballos de fuerza (HP)","mKw":"Potencia (kW)","mUnitLbl":"Unidad de potencia","mVoltage":"Tensión (V)","mFreq":"Frecuencia (Hz)","mPoles":"Polos","mSyncRpm":"Velocidad síncrona (RPM)","mSlip":"Deslizamiento (%)","mRatedRpm":"Velocidad nominal (RPM)","mTorque":"Par a plena carga (lb·ft)","mTorqueNm":"Par a plena carga (N·m)","mSf":"Factor de servicio","mFrame":"Marco","pfEffTitle":"Factor de potencia &amp; eficiencia por carga","pfRow":"Factor de potencia","effRow":"Eficiencia"}};
+
+let currentLang = 'en';
+function STR(){ return UI[currentLang]; }
+
+function setLang(lang){
+  currentLang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if (UI[lang][key] !== undefined) el.innerHTML = UI[lang][key];
+  });
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  document.getElementById('btn-fr').classList.toggle('active', lang==='fr');document.getElementById('btn-zh').classList.toggle('active',lang==='zh');document.getElementById('btn-es').classList.toggle('active',lang==='es');
+  document.documentElement.lang = lang;
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang !== 'en') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
+  try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
+  updateProjectStatus();
+  renderReco();
+  render();
+}
+
+/* ===================== project save / load system ===================== */
+/* Saved locally in this browser only — there is no server behind this site,
+   so this is not a multi-device cloud sync. Use Export/Import (.json) to
+   move a project between devices or keep an off-site backup. */
+const PROJECTS_KEY = 'ohmzone-load-diagram-projects';
+const AUTOSAVE_KEY = 'ohmzone-load-diagram-autosave';
+let currentProjectName = null;
+
+function getProjects(){
+  try { return JSON.parse(localStorage.getItem(PROJECTS_KEY) || '[]'); } catch(e){ return []; }
+}
+function setProjects(arr){
+  try { localStorage.setItem(PROJECTS_KEY, JSON.stringify(arr)); } catch(e){}
+}
+function autosave(){
+  try { localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({name: currentProjectName, savedAt: new Date().toISOString(), data: DATA, reco: RECO})); } catch(e){}
+}
+function tryRestoreAutosave(){
+  try {
+    const raw = localStorage.getItem(AUTOSAVE_KEY);
+    if(!raw) return false;
+    const snap = JSON.parse(raw);
+    if(!snap.data || !Array.isArray(snap.data) || snap.data.length===0) return false;
+    DATA.length = 0;
+    snap.data.forEach(b=>DATA.push(b));
+    if(Array.isArray(snap.reco)){
+      RECO.length = 0;
+      snap.reco.forEach(r=>RECO.push(r));
+      renderReco();
+    }
+    currentProjectName = snap.name || null;
+    return true;
+  } catch(e){ return false; }
+}
+function updateProjectStatus(){
+  const el = document.getElementById('projectStatusTxt');
+  if(!el) return;
+  const L = UI[currentLang];
+  el.textContent = currentProjectName ? (L['project-current']+': '+currentProjectName) : L['project-unsaved'];
+}
+
+document.getElementById('btnSaveProject').addEventListener('click', ()=>{
+  const L = UI[currentLang];
+  const name = prompt(L['project-name-prompt'], currentProjectName || '');
+  if(!name) return;
+  const projects = getProjects();
+  const existingIdx = projects.findIndex(p=>p.name===name);
+  const snapshot = { name, savedAt: new Date().toISOString(), data: JSON.parse(JSON.stringify(DATA)), reco: JSON.parse(JSON.stringify(RECO)) };
+  if(existingIdx>=0) projects[existingIdx] = snapshot; else projects.push(snapshot);
+  setProjects(projects);
+  currentProjectName = name;
+  autosave();
+  updateProjectStatus();
+  alert(L['project-saved-msg'].replace('{name}', name));
+});
+
+function renderProjectList(){
+  const L = UI[currentLang];
+  const box = document.getElementById('projectListBox');
+  if(box.style.display === 'block'){ box.style.display='none'; return; }
+  const projects = getProjects();
+  if(projects.length===0){
+    box.innerHTML = `<div class="hint">${L['project-none-saved']}</div>`;
+  } else {
+    box.innerHTML = projects.map((p,i)=>`
+      <div class="project-list-item">
+        <span class="pname">${p.name}</span>
+        <span class="pmeta">${new Date(p.savedAt).toLocaleString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'))}</span>
+        <button data-act="load" data-i="${i}">${L['project-load-btn']}</button>
+        <button data-act="delete" data-i="${i}" class="danger">${L['project-delete-btn']}</button>
+      </div>
+    `).join('');
+    box.querySelectorAll('[data-act="load"]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const p = projects[parseInt(btn.dataset.i)];
+        if(!confirm(L['project-load-confirm'].replace('{name}', p.name))) return;
+        DATA.length = 0;
+        p.data.forEach(b=>DATA.push(b));
+        if(Array.isArray(p.reco)){ RECO.length = 0; p.reco.forEach(r=>RECO.push(r)); renderReco(); }
+        currentProjectName = p.name;
+        autosave();
+        box.style.display = 'none';
+        render();
+      });
+    });
+    box.querySelectorAll('[data-act="delete"]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const p = projects[parseInt(btn.dataset.i)];
+        if(!confirm(L['project-delete-confirm'].replace('{name}', p.name))) return;
+        setProjects(projects.filter((_,idx)=>idx!==parseInt(btn.dataset.i)));
+        box.style.display = 'none';
+        renderProjectList();
+      });
+    });
+  }
+  box.style.display = 'block';
+}
+document.getElementById('btnOpenProject').addEventListener('click', renderProjectList);
+
+document.getElementById('btnExportJson').addEventListener('click', ()=>{
+  const snapshot = { name: currentProjectName || 'OhmZone Load Allocation', savedAt: new Date().toISOString(), data: DATA, reco: RECO };
+  const blob = new Blob([JSON.stringify(snapshot, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = (currentProjectName || 'load-allocation').replace(/[^a-z0-9-_]+/gi,'-') + '.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+});
+
+document.getElementById('importJsonInput').addEventListener('change', (e)=>{
+  const L = UI[currentLang];
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev)=>{
+    try {
+      const snap = JSON.parse(ev.target.result);
+      if(!snap.data || !Array.isArray(snap.data)) throw new Error('bad format');
+      DATA.length = 0;
+      snap.data.forEach(b=>DATA.push(b));
+      if(Array.isArray(snap.reco)){ RECO.length = 0; snap.reco.forEach(r=>RECO.push(r)); renderReco(); }
+      currentProjectName = snap.name || null;
+      autosave();
+      render();
+      alert(L['project-import-ok']);
+    } catch(err){
+      alert(L['project-import-error']);
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+document.getElementById('btnNewProject').addEventListener('click', ()=>{
+  const L = UI[currentLang];
+  if(!confirm(L['project-new-confirm'])) return;
+  DATA.length = 0;
+  DATA.push({name: L.newBuildingName, trfs:[{tag:L.newTrfTag, cap:2500, desc:"13.8kV-0.6kV, 2.5MVA", loads:[]}]});
+  RECO.length = 0;
+  renderReco();
+  currentProjectName = null;
+  autosave();
+  render();
+});
+
+(function(){
+  let saved = 'en';
+  try { saved = localStorage.getItem('ohmzone-lang') || 'en'; } catch(e) {}
+  tryRestoreAutosave();
+  currentLang = saved;
+  setLang(saved);
+})();
+</script>
+
+<div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;" data-oz-foot="© 2026 OhmZone. All rights reserved.">© 2026 OhmZone. 版权所有。</div>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en],.seo-related [data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+
+
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/load-diagram.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p>选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">工厂电气负荷分配。OhmZone。网址：https://www.ohmzone.space/zh/load-diagram.html（访问日期：2026-12-24）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">工厂电气负荷分配。OhmZone。网址：https://www.ohmzone.space/zh/load-diagram.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/load-diagram.html"&gt;工厂电气负荷分配 — OhmZone&lt;/a&gt;。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-load-diagram,
+  author   = {{OhmZone}},
+  title    = {{工厂电气负荷分配}},
+  url      = {https://www.ohmzone.space/zh/load-diagram.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="相关计算器"><h2>相关计算器</h2><ul><li><a href="/zh/lv-cable-selection-calculator.html">低压设备电缆选型</a></li><li><a href="/zh/motor-circuit-calculator.html">⚡ 电动机回路（电气）</a></li><li><a href="/zh/mv-transformer-cable-calculator.html">中压变压器 — 一次侧电缆选型</a></li><li><a href="/zh/pfc-capacitor-calculator.html">功率因数校正 — 电容器选型</a></li><li><a href="/zh/protection-coordination-calculator.html">保护配合 / TCC 研究</a></li><li><a href="/zh/short-circuit-calculator.html">最大短路电流研究</a></li><li><a href="/zh/transformer_sizing_tool.html">小型变压器 — 电缆选型 &amp; 保护</a></li><li><a href="/zh/voltage_drop_calculator.html">电压降</a></li><li><a href="/zh/">全部 OhmZone 计算器 — Canada / CSA / ASHRAE</a></li></ul></nav><script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>
