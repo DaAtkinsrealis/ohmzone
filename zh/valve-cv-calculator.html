@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阀门 Cv / Kv 选型 — OhmZone</title><meta name="description" content="液体与气体工况下调节阀 Kv 与 Cv 选型——IEC 60534 膨胀系数、闪蒸警告、额定 Kv 裕量、等百分比开度及 DN 选型。">
+<link rel="canonical" href="https://www.ohmzone.space/zh/valve-cv-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/valve-cv-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/valve-cv-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/valve-cv-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/valve-cv-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/valve-cv-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="OhmZone"><meta property="og:title" content="阀门 Cv / Kv 选型 — OhmZone"><meta property="og:description" content="液体与气体工况下调节阀 Kv 与 Cv 选型——IEC 60534 膨胀系数、闪蒸警告、额定 Kv 裕量、等百分比开度及 DN 选型。"><meta property="og:url" content="https://www.ohmzone.space/zh/valve-cv-calculator.html"><meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png"><link rel="manifest" href="/manifest.json"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"><meta name="theme-color" content="#0a1728">
+<script defer="" src="/_vercel/insights/script.js"></script><style>/*review-fix*/body{overflow-x:hidden}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.table-wrap table{min-width:520px}td{overflow-wrap:anywhere}.row,.res-row{display:flex;gap:12px}.row span:first-child,.res-row .k{min-width:0}.row b,.res-row .v{flex:none;white-space:nowrap}h1{font-size:clamp(24px,6vw,36px)!important}@media(max-width:560px){.grid{grid-template-columns:1fr 1fr!important}}@media(max-width:400px){.grid{grid-template-columns:1fr!important}}</style><style>:root{--bg:#0D1420;--panel:#121C2B;--panel-2:#0F1826;--inset:#0A1119;--line:#233248;--line-soft:#1A2536;--line-hover:#2F5678;--text:#E7EDF3;--text-2:#B9C7D6;--muted:#8FA8C2;--muted-2:#7F93A8;--accent:#22D3EE;--pass:#4ADE80;--fail:#FB7185;--warn:#F59E0B;--sans:'Inter',system-ui,sans-serif;--disp:'Space Grotesk','Inter',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--radius:12px}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.55;margin:0;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.topnav{position:sticky;top:0;z-index:20;background:rgba(13,20,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-soft)}
+.topnav-in{max-width:1040px;margin:auto;padding:10px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.01em;color:var(--text)}
+.brand img{width:26px;height:26px;border-radius:6px;display:block}.brand span{color:var(--accent)}
+.lang-switch{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:var(--text-2);font:500 13px var(--sans);padding:6px 12px;min-height:32px;border-radius:999px;cursor:pointer}
+.lang-switch button.active, .lang-switch a.active {background:var(--accent);color:#0A1119;font-weight:700}
+.wrap{max-width:1040px;margin:auto;padding:34px 22px 90px}
+.crumb{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--muted);margin:0}
+h1{font-family:var(--disp);font-weight:600;font-size:clamp(27px,3.6vw,36px);line-height:1.15;letter-spacing:-.015em;margin:10px 0 8px}
+h1 span{color:var(--accent)}.sub{color:var(--text-2);font-size:15px;max-width:760px;margin:0}
+.cols{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin:24px 0}
+.panel,.res-card,.sec{background:linear-gradient(180deg,#131E2E,var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.res-card{border-top:3px solid var(--accent)}.res-card h2{font-family:var(--disp);font-size:16px;margin:0 0 14px;color:#cfe0ef}.sec{margin:20px 0}
+.sec h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.01em;margin:0 0 10px}
+.sec p,.sec li{color:var(--text-2)}.sec ul{padding-left:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);margin-bottom:7px}
+input,select{width:100%;background:var(--inset);border:1px solid var(--line);color:var(--text);font:400 15px var(--sans);padding:11px 12px;border-radius:8px;min-height:46px;transition:border-color .15s}
+input:hover,select:hover{border-color:var(--line-hover)}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+input.invalid{border-color:#F87171;outline:2px solid rgba(248,113,113,.33)}
+.res-label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.res-hero{font-family:var(--mono);font-weight:600;font-size:34px;letter-spacing:-.02em;color:var(--accent);margin:4px 0 6px}
+.res-row{display:flex;justify-content:space-between;gap:16px;font-size:14.5px;padding:10px 0;border-bottom:1px dashed var(--line-soft)}
+.res-row .k{color:var(--text-2)}.res-row .v{font-family:var(--mono);font-weight:600;text-align:right}
+.res-row:first-child .v{color:var(--accent);font-size:16px}
+.formula{background:var(--inset);border:1px solid var(--line-soft);border-left:3px solid var(--accent);border-radius:10px;padding:16px 18px;font-family:var(--mono);font-size:13.5px;line-height:1.65;margin:20px 0;overflow-x:auto}
+.diagram{background:linear-gradient(180deg,#12202F,var(--panel-2));border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius);padding:18px 20px 14px;margin:24px auto;max-width:600px}
+.diagram svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.diagram figcaption{color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-align:center;margin-top:10px}
+.disclaimer{font-size:12.5px;color:var(--muted);border-left:2px solid var(--accent);padding:10px 14px;background:var(--panel-2);border-radius:0 8px 8px 0}
+.note{font-size:13px;color:var(--text-2);border-left:3px solid var(--accent);padding:8px 12px;background:var(--panel-2);border-radius:0 8px 8px 0;margin:14px 0}
+.warn{display:none;margin-top:12px;padding:10px 12px;border-radius:8px;background:#3A2410;border:1px solid #B45309;color:#FCD9A8;font-size:14px}
+.warn.show{display:block}
+.interp{margin-top:12px;color:var(--text-2);font-size:14px;border-left:3px solid var(--accent);padding:6px 12px;background:var(--panel-2);border-radius:0 8px 8px 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tools button{background:var(--inset);border:1px solid var(--accent);color:var(--accent);font:600 13.5px var(--sans);padding:10px 16px;border-radius:8px;cursor:pointer;min-height:44px}
+.tools button:hover{background:var(--accent);color:#0A1119}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line-soft);text-align:left}
+th{color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+td{color:var(--text-2)}td.v{font-family:var(--mono);font-weight:600;color:var(--text)}
+tr.hl td{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.pass{color:var(--pass);font-weight:700}.fail{color:var(--fail);font-weight:700}
+.io-sec{margin:20px 0}.io-row{display:grid;grid-template-columns:2.2fr .55fr .7fr 1.5fr .9fr .8fr auto;gap:8px;align-items:end;margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)}
+.io-row label{margin-bottom:4px}.io-row .io-sub{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:4px;line-height:1.4}
+.io-total{font-family:var(--mono);color:var(--accent);font-weight:700;white-space:nowrap;padding-bottom:12px}
+.io-del{background:var(--inset);border:1px solid #7F1D1D;color:#FCA5A5;border-radius:8px;min-height:44px;padding:8px 12px;cursor:pointer}
+.io-filter{max-width:420px;margin:10px 0}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--text-2);margin:10px 0}.chk input{width:20px;min-height:20px;flex:none;margin-top:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:900px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model{grid-column:1/-1}}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{padding:22px 16px 64px}.topnav-in{padding:8px 16px}.panel,.res-card,.sec{padding:18px}.diagram{padding:12px 10px 10px;margin:18px auto}.res-hero{font-size:30px}.grid{grid-template-columns:1fr 1fr;gap:12px}.io-row{grid-template-columns:1fr auto}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.topnav,.tools,.lang-switch{display:none}body{background:#fff;color:#111}.panel,.res-card,.sec,.diagram{box-shadow:none}}/* OhmZone aesthetic unification 2026-12-19 */
+.diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+body{font-size:15px;line-height:1.6;letter-spacing:.002em}
+.panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+.sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
+label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
+input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+input{padding-right:14px;font-family:var(--mono)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
+.io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
+.io-row label{min-height:2.7em}
+.io-total{padding-top:34px;text-align:right;font-size:17px}
+.io-del{margin-top:30px;height:48px;border-color:rgba(248,113,113,.45);color:#FCA5A5;background:rgba(127,29,29,.14)}
+.io-del:hover{background:rgba(127,29,29,.3)}
+.io-sub{font-size:12px!important}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
+
+.card{background:linear-gradient(180deg,#131E2E,var(--panel));border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03);margin:20px 0}
+.grid>.card{margin:0}
+.card h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.01em;margin:0 0 14px}
+.card p{color:var(--text-2);max-width:72ch;line-height:1.65}
+.hero{font-family:var(--mono);font-weight:600;font-size:36px;letter-spacing:-.02em;color:var(--accent);margin:4px 0 8px}
+.row{display:flex;justify-content:space-between;gap:16px;font-size:14.5px;padding:10px 0;border-bottom:1px dashed var(--line-soft)}
+.row span{color:var(--text-2)}.row b{font-family:var(--mono);font-weight:600;text-align:right}
+@media(max-width:560px){.card{padding:20px 18px}.hero{font-size:30px}}
+</style><!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Valve Cv / Kv Sizing","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/zh/valve-cv-calculator.html","description":"液体与气体工况下调节阀 Kv 与 Cv 选型——IEC 60534 膨胀系数、闪蒸警告、额定 Kv 裕量、等百分比开度及 DN 选型。","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"zh-CN"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/zh/","inLanguage":"zh-CN"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head><body>
+<nav class="topnav"><div class="topnav-in"><a class="brand" href="/zh/"><img src="/icon-32.png" alt="" width="26" height="26">Ohm<span>Zone</span></a>
+<a href="/zh/?cat=fluids"><span data-en="🌊 Fluids &amp; Hydraulics" data-fr="🌊 Fluides et hydraulique" data-zh="🌊 流体与液压" data-es="🌊 Fluidos e hidráulica">🌊 流体与液压</span></a>
+<div class="lang-switch"><a id="btn-en" class="" href="/valve-cv-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a><a id="btn-fr" href="/fr/valve-cv-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" class="active" href="/zh/valve-cv-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" aria-current="true">中文</a><a id="btn-es" href="/es/valve-cv-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a></div></div></nav>
+<div class="wrap"><p class="crumb"><a href="/zh/">OhmZone</a> / CV · 57 / <span data-en="Valve Cv / Kv Sizing" data-fr="Dimensionnement vanne Cv / Kv" data-zh="阀门 Cv / Kv 选型" data-es="Dimensionamiento de válvula Cv / Kv">阀门 Cv / Kv 选型</span></p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p>常与<a href="/zh/shaft-torque-power-calculator.html">轴扭矩 &amp; 功率</a>、<a href="/zh/bearing-life-calculator.html">轴承寿命 L10</a>、<a href="/zh/gear-ratio-calculator.html">齿轮比与中心距</a>、<a href="/zh/beam-deflection-calculator.html">梁 挠度</a>配合使用。 相邻校核可看<a href="/zh/bolt-torque-calculator.html">螺栓拧紧扭矩</a>、<a href="/zh/analog-scaling-calculator.html">模拟量缩放 4–20 mA / 0–10 V</a>、<a href="/zh/plc-io-planner-calculator.html">PLC I/O 备用量与模块规划</a>。</p></section>
+<h1><span data-en="Valve Cv / Kv Sizing" data-fr="Dimensionnement vanne Cv / Kv" data-zh="阀门 Cv / Kv 选型" data-es="Dimensionamiento de válvula Cv / Kv">阀门 Cv / Kv 选型</span></h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">最后更新：<time datetime="2026-12-22">2026-12-22</time></p>
+<p class="sub"><span data-en="Required Kv/Cv for liquid or gas service, with flashing/cavitation screening, expansion factor Y, a margin factor rated-Kv margin, equal-percentage opening estimate and a typical DN selection." data-fr="Kv/Cv requis en liquide ou gaz, avec contrôle de vaporisation éclair / cavitation, facteur d'expansion Y, marge Kv nominal configurable (défaut 1,25×), ouverture égal-pourcentage estimée et choix DN typique." data-zh="液体或气体工况所需 Kv/Cv：含闪蒸/汽蚀筛查、膨胀系数 Y、额定 Kv 1.25 倍裕量、等百分比特性开度估算与典型 DN 选型。" data-es="Kv/Cv requerido en líquido o gas, con verificación de vaporización instantánea/cavitación, factor de expansión Y, margen Kv nominal configurable (def. 1,25×), apertura igual-porcentaje estimada y selección DN típica.">液体或气体工况所需 Kv/Cv：含闪蒸/汽蚀筛查、膨胀系数 Y、额定 Kv 1.25 倍裕量、等百分比特性开度估算与典型 DN 选型。</span></p>
+<figure class="diagram"><svg viewBox="0 0 560 130" role="img" aria-label="Control valve" preserveAspectRatio="xMidYMid meet"><path d="M30 65h150M380 65h150" stroke="#5B7189" stroke-width="3"></path><path d="M180 35v60l100-30zM380 35v60L280 65z" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"></path><path d="M280 65V28" stroke="#f59e0b" stroke-width="2"></path><path d="M245 28a35 16 0 0 1 70 0z" fill="none" stroke="#f59e0b" stroke-width="2"></path><text x="105" y="50" fill="#E7EDF3" text-anchor="middle" font-size="14">P1 · Q →</text><text x="455" y="50" fill="#E7EDF3" text-anchor="middle" font-size="14">P2</text><text x="280" y="112" fill="#8FA8C2" text-anchor="middle" font-size="11">Δp = P1 − P2 · Kv · Cv = 1.156 Kv</text></svg><figcaption><span data-en="Globe control valve, flow left to right. Diagram not to scale." data-fr="Vanne de régulation à soupape, écoulement gauche → droite. Sans échelle." data-zh="截止式调节阀，流向左→右。不按比例。" data-es="Válvula de control de globo, flujo izquierda → derecha. Sin escala.">截止式调节阀，流向左→右。不按比例。</span></figcaption></figure>
+<div class="grid"><section class="card"><h2><span data-en="Inputs" data-fr="Entrées" data-zh="输入" data-es="Entradas">输入</span></h2>
+<label><span data-en="Service" data-fr="Service" data-zh="工况" data-es="Servicio">工况</span></label><select id="mode"><option value="liq" selected="" data-en="Liquid" data-fr="Liquide" data-zh="液体" data-es="Líquido">液体</option><option value="gas" data-en="Gas" data-fr="Gaz" data-zh="气体" data-es="Gas">气体</option></select>
+<div id="liqFields">
+<label><span data-en="Flow Q (m³/h)" data-fr="Débit Q (m³/h)" data-zh="流量 Q (m³/h)" data-es="Caudal Q (m³/h)">流量 Q (m³/h)</span></label><input id="qLiq" type="number" value="20" min="0" step="any">
+<label><span data-en="Pressure drop Δp (bar)" data-fr="Chute de pression Δp (bar)" data-zh="压差 Δp (bar)" data-es="Caída de presión Δp (bar)">压差 Δp (bar)</span></label><input id="dpLiq" type="number" value="1" min="0" step="any">
+<label><span data-en="Upstream pressure P1 (bar abs)" data-fr="Pression amont P1 (bar abs)" data-zh="上游压力 P1 (bar abs)" data-es="Presión aguas arriba P1 (bar abs)">上游压力 P1 (bar abs)</span></label><input id="p1Liq" type="number" value="6" min="0" step="any">
+<label><span data-en="Density ρ (kg/m³)" data-fr="Masse volumique ρ (kg/m³)" data-zh="密度 ρ (kg/m³)" data-es="Densidad ρ (kg/m³)">密度 ρ (kg/m³)</span></label><input id="rho" type="number" value="1000" min="1" step="any">
+<label><span data-en="Viscosity (cP) — correction hint only" data-fr="Viscosité (cP) — indication de correction" data-zh="粘度 (cP)——仅修正提示" data-es="Viscosidad (cP) — solo indicación">粘度 (cP)——仅修正提示</span></label><input id="visc" type="number" value="1" min="0" step="any">
+<label><span data-en="Rated Cv/Kv margin factor (default 1.25)" data-fr="Facteur de marge Cv/Kv nominal (défaut 1,25)" data-zh="额定Cv/Kv裕量系数（默认1.25）" data-es="Factor de margen Cv/Kv nominal (def. 1,25)">额定Cv/Kv裕量系数（默认1.25）</span></label><input id="margin" type="number" value="1.25" step="0.05" min="1">
+</div>
+<div id="gasFields" style="display:none">
+<label><span data-en="Normal flow Qn (Nm³/h)" data-fr="Débit normal Qn (Nm³/h)" data-zh="标况流量 Qn (Nm³/h)" data-es="Caudal normal Qn (Nm³/h)">标况流量 Qn (Nm³/h)</span></label><input id="qGas" type="number" value="1000" min="0" step="any">
+<label><span data-en="Upstream pressure P1 (bar abs)" data-fr="Pression amont P1 (bar abs)" data-zh="上游压力 P1 (bar abs)" data-es="Presión aguas arriba P1 (bar abs)">上游压力 P1 (bar abs)</span></label><input id="p1Gas" type="number" value="7" min="0" step="any">
+<label><span data-en="Pressure drop Δp (bar)" data-fr="Chute de pression Δp (bar)" data-zh="压差 Δp (bar)" data-es="Caída de presión Δp (bar)">压差 Δp (bar)</span></label><input id="dpGas" type="number" value="1" min="0" step="any">
+<label><span data-en="Temperature T (K)" data-fr="Température T (K)" data-zh="温度 T (K)" data-es="Temperatura T (K)">温度 T (K)</span></label><input id="tempK" type="number" value="293" min="1" step="any">
+<label><span data-en="Gas specific gravity (air = 1)" data-fr="Densité relative du gaz (air = 1)" data-zh="气体比重（空气=1）" data-es="Densidad relativa del gas (aire = 1)">气体比重（空气=1）</span></label><input id="sg" type="number" value="0.6" min="0.01" step="any">
+</div>
+</section>
+<section class="card"><h2><span data-en="Result" data-fr="Résultat" data-zh="结果" data-es="Resultado">结果</span></h2><div class="hero" id="hero">Kv 20.0</div><div id="rows"><div class="res-row"><span class="k">所需 Kv :</span><span class="v">20.00</span></div><div class="res-row"><span class="k">所需 Cv :</span><span class="v">23.1</span></div><div class="res-row"><span class="k">推荐额定 Kv (×1.25) :</span><span class="v">25.0</span></div><div class="res-row"><span class="k">推荐额定 Cv :</span><span class="v">28.9</span></div><div class="res-row"><span class="k">建议 DN（典型 Kv） :</span><span class="v">DN40 · Kv ≈ 25</span></div><div class="res-row"><span class="k">等百分比 R=50 开度（按建议 DN） :</span><span class="v">94 %</span></div><div class="res-row"><span class="k">Δp / P1 :</span><span class="v">17 %</span></div></div><div class="warn show" id="warn">⚠ 开度 &gt; 90%——调节余量小，考虑大一号 DN。</div>
+<p class="note"><span data-en="Worked example: liquid 20 m³/h, Δp 1 bar, water ρ 1000 kg/m³ → Kv = 20·√(1/1) = 20.0, Cv = 1.156·20 = 23.1. Rated Kv recommended (×1.25) = 25; smallest typical DN covering it is DN40 (Kv ≈ 25, opening ≈ 94 % — little control margin; DN50 Kv ≈ 40 gives ≈ 82 %)." data-fr="Exemple : liquide 20 m³/h, Δp 1 bar, eau ρ 1000 kg/m³ → Kv = 20·√(1/1) = 20,0, Cv = 1,156·20 = 23,1. Kv nominal recommandé (×1,25) = 25; plus petit DN typique : DN40 (Kv ≈ 25, ouverture ≈ 94 % — peu de marge ; DN50 Kv ≈ 40 donne ≈ 82 %)." data-zh="算例：液体 20 m³/h、Δp 1 bar、水 ρ 1000 kg/m³ → Kv = 20·√(1/1) = 20.0，Cv = 1.156·20 = 23.1。推荐额定 Kv（×1.25）= 25；最小典型 DN40（Kv≈25，开度约94%——调节余量小；DN50 Kv≈40 约82%）。" data-es="Ejemplo: líquido 20 m³/h, Δp 1 bar, agua ρ 1000 kg/m³ → Kv = 20·√(1/1) = 20,0, Cv = 1,156·20 = 23,1. Kv nominal recomendado (×1,25) = 25; menor DN típico: DN40 (Kv ≈ 25, apertura ≈ 94 % — poco margen; DN50 Kv ≈ 40 da ≈ 82 %).">算例：液体 20 m³/h、Δp 1 bar、水 ρ 1000 kg/m³ → Kv = 20·√(1/1) = 20.0，Cv = 1.156·20 = 23.1。推荐额定 Kv（×1.25）= 25；最小典型 DN40（Kv≈25，开度约94%——调节余量小；DN50 Kv≈40 约82%）。</span></p></section></div>
+<div class="formula"><span data-en="Liquid: Kv = Q·√[(ρ/1000)/Δp] · Gas: Kv = Qn/(457·Y)·√[SG·T/(P1·Δp)], Y = 1 − x/(3·xT), x = Δp/P1, xT ≈ 0.7 · Cv = 1.156·Kv · Opening (equal-%, R = 50): l = 1 + ln(Kv_req/Kv_rated)/ln R" data-fr="Liquide : Kv = Q·√[(ρ/1000)/Δp] · Gaz : Kv = Qn/(457·Y)·√[SG·T/(P1·Δp)], Y = 1 − x/(3·xT), x = Δp/P1, xT ≈ 0,7 · Cv = 1,156·Kv · Ouverture (égal-%, R = 50) : l = 1 + ln(Kv_req/Kv_nominal)/ln R" data-zh="液体：Kv = Q·√[(ρ/1000)/Δp] · 气体：Kv = Qn/(457·Y)·√[SG·T/(P1·Δp)]，Y = 1 − x/(3·xT)，x = Δp/P1，xT ≈ 0.7 · Cv = 1.156·Kv · 开度（等百分比，R = 50）：l = 1 + ln(Kv_req/Kv_rated)/ln R" data-es="Líquido: Kv = Q·√[(ρ/1000)/Δp] · Gas: Kv = Qn/(457·Y)·√[SG·T/(P1·Δp)], Y = 1 − x/(3·xT), x = Δp/P1, xT ≈ 0,7 · Cv = 1,156·Kv · Apertura (igual-%, R = 50): l = 1 + ln(Kv_req/Kv_nominal)/ln R">液体：Kv = Q·√[(ρ/1000)/Δp] · 气体：Kv = Qn/(457·Y)·√[SG·T/(P1·Δp)]，Y = 1 − x/(3·xT)，x = Δp/P1，xT ≈ 0.7 · Cv = 1.156·Kv · 开度（等百分比，R = 50）：l = 1 + ln(Kv_req/Kv_rated)/ln R</span></div>
+<section class="card"><h2><span data-en="Typical DN vs rated Kv (full open)" data-fr="DN typique contre Kv nominal (pleine ouverture)" data-zh="典型 DN 与额定 Kv（全开）" data-es="DN típico frente a Kv nominal (apertura total)">典型 DN 与额定 Kv（全开）</span></h2>
+<div class="table-wrap"><table><tbody><tr><th>DN</th><th><span data-en="Typical rated Kv" data-fr="Kv nominal typique" data-zh="典型额定 Kv" data-es="Kv nominal típico">典型额定 Kv</span></th><th><span data-en="Typical rated Cv" data-fr="Cv nominal typique" data-zh="典型额定 Cv" data-es="Cv nominal típico">典型额定 Cv</span></th></tr>
+<tr id="dn15"><td class="v">DN15</td><td class="v">≈ 4</td><td class="v">≈ 4.6</td></tr>
+<tr id="dn25"><td class="v">DN25</td><td class="v">≈ 10</td><td class="v">≈ 11.6</td></tr>
+<tr id="dn40" class="hl"><td class="v">DN40</td><td class="v">≈ 25</td><td class="v">≈ 28.9</td></tr>
+<tr id="dn50"><td class="v">DN50</td><td class="v">≈ 40</td><td class="v">≈ 46.2</td></tr>
+<tr id="dn65"><td class="v">DN65</td><td class="v">≈ 63</td><td class="v">≈ 72.8</td></tr>
+<tr id="dn80"><td class="v">DN80</td><td class="v">≈ 100</td><td class="v">≈ 115.6</td></tr>
+<tr id="dn100"><td class="v">DN100</td><td class="v">≈ 160</td><td class="v">≈ 185.0</td></tr>
+<tr id="dn125"><td class="v">DN125</td><td class="v">≈ 250</td><td class="v">≈ 289.0</td></tr>
+<tr id="dn150"><td class="v">DN150</td><td class="v">≈ 400</td><td class="v">≈ 462.4</td></tr>
+</tbody></table></div>
+<p class="note"><span data-en="Typical globe-valve values only (Fisher / Samson / Belimo class) — actual rated Kv depends on trim, characteristic and manufacturer; always confirm against the selected valve datasheet. Highlighted row = smallest DN whose typical Kv covers the margin factor rated requirement." data-fr="Valeurs typiques de vannes à soupape seulement (classe Fisher / Samson / Belimo) — le Kv nominal réel dépend du trim et du fabricant; confirmer sur la fiche de la vanne choisie. Ligne surlignée = plus petit DN couvrant le besoin nominal (marge par défaut 1,25×)." data-zh="仅为截止阀典型值（Fisher / Samson / Belimo 级别）——实际额定 Kv 取决于阀芯与厂家，务必以所选阀门数据表为准。高亮行 = 典型 Kv 覆盖 1.25 倍额定需求的最小 DN。" data-es="Valores típicos de válvula de globo (clase Fisher / Samson / Belimo) — el Kv nominal real depende del trim y del fabricante; confirmar en la hoja de datos. Fila resaltada = menor DN que cubre el requisito nominal (margen def. 1,25×).">仅为截止阀典型值（Fisher / Samson / Belimo 级别）——实际额定 Kv 取决于阀芯与厂家，务必以所选阀门数据表为准。高亮行 = 典型 Kv 覆盖 1.25 倍额定需求的最小 DN。</span></p></section>
+<section class="card"><h2><span data-en="Data basis &amp; sources" data-fr="Données et sources" data-zh="数据依据与出处" data-es="Datos y fuentes">数据依据与出处</span></h2>
+<div class="table-wrap"><table><tbody><tr><th><span data-en="Item" data-fr="Élément" data-zh="项目" data-es="Elemento">项目</span></th><th><span data-en="Value / method used" data-fr="Valeur / méthode" data-zh="采用值/方法" data-es="Valor / método">采用值/方法</span></th><th><span data-en="Source" data-fr="Source" data-zh="出处" data-es="Fuente">出处</span></th></tr>
+<tr><td><span data-en="Liquid Kv equation" data-fr="Équation Kv liquide" data-zh="液体 Kv 公式" data-es="Ecuación Kv líquido">液体 Kv 公式</span></td><td>Kv = Q·√[(ρ/1000)/Δp], Q m³/h, Δp bar</td><td>IEC 60534-2-1; ISA 75.01</td></tr>
+<tr><td><span data-en="Cv ↔ Kv conversion" data-fr="Conversion Cv ↔ Kv" data-zh="Cv ↔ Kv 换算" data-es="Conversión Cv ↔ Kv">Cv ↔ Kv 换算</span></td><td>Cv = 1.156·Kv</td><td>ISA 75.01; Fisher Control Valve Handbook</td></tr>
+<tr><td><span data-en="Gas expansion factor Y" data-fr="Facteur d'expansion Y (gaz)" data-zh="气体膨胀系数 Y" data-es="Factor de expansión Y (gas)">气体膨胀系数 Y</span></td><td>Y = 1 − x/(3·Fk·xT), Fk ≈ 1, xT ≈ 0.7, x capped at xT (choked)</td><td>IEC 60534-2-1 simplified; Fisher Control Valve Handbook</td></tr>
+<tr><td><span data-en="Flashing / cavitation screen" data-fr="Criblage flash / cavitation" data-zh="闪蒸/汽蚀筛查" data-es="Cribado flashing / cavitación">闪蒸/汽蚀筛查</span></td><td><span data-en="Warn when Δp &gt; 0.5·P1 (screening only; check FL, vapour pressure, Δp_choked)" data-fr="Alerte si Δp &gt; 0,5·P1 (criblage; vérifier FL, tension de vapeur)" data-zh="Δp &gt; 0.5·P1 时警告（仅筛查；须核 FL、蒸汽压、阻塞压差）" data-es="Aviso si Δp &gt; 0,5·P1 (cribado; verificar FL, presión de vapor)">Δp &gt; 0.5·P1 时警告（仅筛查；须核 FL、蒸汽压、阻塞压差）</span></td><td>Fisher Control Valve Handbook; IEC 60534-2-1</td></tr>
+<tr><td><span data-en="Viscosity correction" data-fr="Correction de viscosité" data-zh="粘度修正" data-es="Corrección por viscosidad">粘度修正</span></td><td><span data-en="Hint only above ~20 cP: FR &lt; 1 raises required Kv — apply IEC viscosity correction" data-fr="Indication au-delà de ~20 cP : FR &lt; 1 augmente le Kv requis" data-zh="约 20 cP 以上仅提示：FR &lt; 1 使所需 Kv 增大，须按 IEC 粘度修正" data-es="Indicación sobre ~20 cP: FR &lt; 1 aumenta el Kv requerido">约 20 cP 以上仅提示：FR &lt; 1 使所需 Kv 增大，须按 IEC 粘度修正</span></td><td>IEC 60534-2-1 (FR factor)</td></tr>
+<tr><td><span data-en="DN typical Kv table" data-fr="Table DN / Kv typique" data-zh="DN 典型 Kv 表" data-es="Tabla DN / Kv típico">DN 典型 Kv 表</span></td><td>DN15≈4 · 25≈10 · 40≈25 · 50≈40 · 80≈100 · 100≈160</td><td><span data-en="Typical estimate, Fisher / Samson / Belimo class — verify datasheet" data-fr="Estimation typique, classe Fisher / Samson / Belimo — vérifier la fiche" data-zh="典型估算，Fisher / Samson / Belimo 级别——以数据表为准" data-es="Estimación típica, clase Fisher / Samson / Belimo — verificar hoja de datos">典型估算，Fisher / Samson / Belimo 级别——以数据表为准</span></td></tr>
+<tr><td><span data-en="Equal-percentage opening" data-fr="Ouverture égal-pourcentage" data-zh="等百分比开度" data-es="Apertura igual-porcentaje">等百分比开度</span></td><td>Kv(l) = Kv_rated·R^(l−1), R = 50</td><td>IEC 60534-2-4 inherent characteristic</td></tr></tbody></table></div>
+<p class="note"><span data-en="Preliminary sizing only. Final selection needs the manufacturer sizing program with trim FL/xT, vapour pressure, noise, actuator thrust and fail action. Above DN150 or Kv 400, consult the manufacturer." data-fr="Dimensionnement préliminaire seulement. Sélection finale avec le logiciel du fabricant : FL/xT du trim, tension de vapeur, bruit, poussée d'actionneur, position de repli. Au-delà de DN150 / Kv 400, consulter le fabricant." data-zh="仅初步选型。最终选型须厂家软件核阀芯 FL/xT、蒸汽压、噪声、执行机构推力与失效位置。DN150 / Kv 400 以上请咨询厂家。" data-es="Dimensionamiento preliminar. Selección final con el software del fabricante: FL/xT, presión de vapor, ruido, empuje del actuador, posición de fallo. Sobre DN150 / Kv 400, consultar al fabricante.">仅初步选型。最终选型须厂家软件核阀芯 FL/xT、蒸汽压、噪声、执行机构推力与失效位置。DN150 / Kv 400 以上请咨询厂家。</span></p></section>
+<section class="card"><h2>FAQ</h2>
+<p><b><span data-en="Kv or Cv — which do I order?" data-fr="Kv ou Cv — lequel commander ?" data-zh="订货用 Kv 还是 Cv？" data-es="¿Kv o Cv para pedir?">订货用 Kv 还是 Cv？</span></b> <span data-en="Kv is metric (m³/h, bar), Cv is imperial (US gpm, psi); Cv = 1.156·Kv. North-American datasheets (Fisher, Emerson) usually quote Cv, European (Samson, Belimo) Kv." data-fr="Kv métrique (m³/h, bar), Cv impérial (gpm US, psi); Cv = 1,156·Kv. Fiches nord-américaines (Fisher) en Cv, européennes (Samson, Belimo) en Kv." data-zh="Kv 为公制（m³/h、bar），Cv 为英制（US gpm、psi）；Cv = 1.156·Kv。北美数据表（Fisher）多用 Cv，欧洲（Samson、Belimo）多用 Kv。" data-es="Kv métrico (m³/h, bar), Cv imperial (gpm US, psi); Cv = 1,156·Kv. Hojas norteamericanas (Fisher) en Cv, europeas (Samson, Belimo) en Kv.">Kv 为公制（m³/h、bar），Cv 为英制（US gpm、psi）；Cv = 1.156·Kv。北美数据表（Fisher）多用 Cv，欧洲（Samson、Belimo）多用 Kv。</span></p>
+<p><b><span data-en="Why can opening be ~94% with a 1.25× margin?" data-fr="Pourquoi ~94 % d’ouverture avec marge 1,25× ?" data-zh="1.25 倍裕量开度为何可达约 94%？" data-es="¿Por qué ~94 % de apertura con margen 1,25×?">1.25 倍裕量开度为何可达约 94%？</span></b> <span data-en="Equal-percentage Kv falls fast below full travel: at 90% travel Kv ≈ 0.68×rated (R = 50). For 60–85% working opening, pick the next DN up or a larger rated Kv. Note: Cv margin ≠ valve opening — actual travel depends on trim characteristic (linear/equal-percentage), installed Δp and positioner; verify at min/normal/max flow with manufacturer data." data-fr="En égal-pourcentage, Kv chute vite sous la pleine course : à 90 %, Kv ≈ 0,68×nominal (R = 50). Pour travailler à 60–85 %, prendre le DN supérieur." data-zh="等百分比在全行程以下 Kv 降得快：90% 行程时 Kv ≈ 0.68×额定（R = 50）。要工作开度 60–85%，应选大一号 DN 或更大额定 Kv。" data-es="En igual-porcentaje Kv cae rápido: al 90 % de carrera Kv ≈ 0,68×nominal (R = 50). Para trabajar al 60–85 %, elegir el DN siguiente.">等百分比在全行程以下 Kv 降得快：90% 行程时 Kv ≈ 0.68×额定（R = 50）。要工作开度 60–85%，应选大一号 DN 或更大额定 Kv。</span></p>
+<p><b><span data-en="What if Δp is very small?" data-fr="Et si Δp est très faible ?" data-zh="Δp 很小怎么办？" data-es="¿Y si Δp es muy pequeña?">Δp 很小怎么办？</span></b> <span data-en="Required Kv grows as 1/√Δp; a valve taking too little of the system Δp has poor authority and controllability. Aim for the valve to take roughly 25–50% of total system pressure drop at design flow." data-fr="Kv requis croît en 1/√Δp; une vanne prenant trop peu du Δp système a une mauvaise autorité. Viser ~25–50 % du Δp total au débit de calcul." data-zh="所需 Kv 按 1/√Δp 增大；阀门占系统压差太小则阀权度差、调节性差。设计流量下阀门宜占总压差约 25–50%。" data-es="El Kv requerido crece como 1/√Δp; poca autoridad si la válvula toma poco Δp del sistema. Apuntar a ~25–50 % del Δp total.">所需 Kv 按 1/√Δp 增大；阀门占系统压差太小则阀权度差、调节性差。设计流量下阀门宜占总压差约 25–50%。</span></p>
+</section>
+</div>
+<script>
+let lang='en';
+function setLang(l){lang=l;document.querySelectorAll('[data-en]').forEach(e=>{let v=e.dataset[l];if(v)e.textContent=v});document.querySelectorAll('.lang-switch button').forEach(b=>b.classList.toggle('active',b.id=='btn-'+l));document.documentElement.lang=l=='zh'?'zh':l;try{localStorage.setItem('ohmzone-lang',l)}catch(e){}calc()}
+const $=id=>document.getElementById(id);
+function fmt(n,d=1){if(!isFinite(n))return '—';return n.toLocaleString(lang=='fr'||lang=='es'?'fr-CA':'en-CA',{maximumFractionDigits:d,minimumFractionDigits:d})}
+function num(id,def){let v=parseFloat($(id).value);return isFinite(v)?v:def}
+function autosave(key,ids){try{let saved=JSON.parse(localStorage.getItem(key)||'{}');Object.keys(saved).forEach(id=>{if($(id))$(id).value=saved[id]});calc();let save=()=>{let o={};ids.forEach(id=>o[id]=$(id).value);localStorage.setItem(key,JSON.stringify(o))};document.addEventListener('input',save);document.addEventListener('change',save)}catch(e){}}
+
+const DNS=[[15,4],[25,10],[40,25],[50,40],[65,63],[80,100],[100,160],[125,250],[150,400]];
+function calc(){
+ let mode=$('mode').value;
+ $('liqFields').style.display=mode=='liq'?'':'none';
+ $('gasFields').style.display=mode=='gas'?'':'none';
+ let kv=NaN,extra=[],warns=[];
+ let L={en:['Required Kv','Required Cv','Rated Kv recommended (×1.25)','Rated Cv recommended','Suggested DN (typical Kv)','Opening, equal-% R=50 at suggested DN','Δp / P1','Expansion factor Y','Pressure-drop ratio x = Δp/P1'],
+ fr:['Kv requis','Cv requis','Kv nominal recommandé (×1,25)','Cv nominal recommandé','DN suggéré (Kv typique)','Ouverture égal-% R=50 au DN suggéré','Δp / P1',"Facteur d'expansion Y",'Rapport x = Δp/P1'],
+ zh:['所需 Kv','所需 Cv','推荐额定 Kv (×1.25)','推荐额定 Cv','建议 DN（典型 Kv）','等百分比 R=50 开度（按建议 DN）','Δp / P1','膨胀系数 Y','压降比 x = Δp/P1'],
+ es:['Kv requerido','Cv requerido','Kv nominal recomendado (×1,25)','Cv nominal recomendado','DN sugerido (Kv típico)','Apertura igual-% R=50 en DN sugerido','Δp / P1','Factor de expansión Y','Relación x = Δp/P1']}[lang];
+ let W={en:{flash:'⚠ Δp > 0.5·P1 — flashing / cavitation likely. Check vapour pressure, FL and choked Δp; consider anti-cavitation trim or staged pressure drop.',visc:'⚠ Viscosity above ~20 cP — IEC viscosity correction FR < 1 applies; required Kv will be higher than shown.',choke:'⚠ x ≥ xT ≈ 0.7 — choked flow: more Δp does not increase flow; noise/erosion risk. Δp capped at 0.7·P1 in the calculation.',open:'⚠ Opening above 90% — little control headroom; consider the next DN up.',big:'⚠ Above DN150 / Kv 400 typical range — consult manufacturer sizing.',temp:'⚠ Temperature outside 200–600 K — check units (kelvin) and gas data; Z = 1 assumed.',low:'⚠ Opening below 15% — valve oversized for this duty; consider a smaller DN / trim.'},
+ fr:{flash:'⚠ Δp > 0,5·P1 — flash / cavitation probable. Vérifier tension de vapeur, FL, Δp bloqué; trim anti-cavitation ou détente étagée.',visc:'⚠ Viscosité > ~20 cP — correction IEC FR < 1; Kv requis supérieur à la valeur affichée.',choke:'⚠ x ≥ xT ≈ 0,7 — écoulement bloqué : plus de Δp n’augmente pas le débit. Δp plafonné à 0,7·P1.',open:'⚠ Ouverture > 90 % — peu de réserve de régulation; DN supérieur à considérer.',big:'⚠ Au-delà de DN150 / Kv 400 typique — consulter le fabricant.',temp:'⚠ Température hors 200–600 K — vérifier les unités (kelvin) et les données du gaz; Z = 1 supposé.',low:'⚠ Ouverture inférieure à 15 % — vanne surdimensionnée; DN / trim plus petit à considérer.'},
+ zh:{flash:'⚠ Δp > 0.5·P1——很可能闪蒸/汽蚀。须核蒸汽压、FL 与阻塞压差；考虑抗汽蚀阀芯或分级降压。',visc:'⚠ 粘度约 20 cP 以上——须做 IEC 粘度修正 FR < 1，实际所需 Kv 高于显示值。',choke:'⚠ x ≥ xT ≈ 0.7——阻塞流：再增大 Δp 流量不再增加，噪声/冲蚀风险。计算中 Δp 已封顶 0.7·P1。',open:'⚠ 开度 > 90%——调节余量小，考虑大一号 DN。',big:'⚠ 超出 DN150 / Kv 400 典型范围——请咨询厂家选型。',temp:'⚠ 温度超出 200–600 K——核单位（开尔文）与气体数据；已假设 Z = 1。',low:'⚠ 开度低于 15%——阀门过大，考虑小一号 DN/阀芯。'},
+ es:{flash:'⚠ Δp > 0,5·P1 — flashing / cavitación probable. Verificar presión de vapor, FL y Δp bloqueado; trim anticavitación o caída escalonada.',visc:'⚠ Viscosidad > ~20 cP — corrección IEC FR < 1; Kv requerido mayor que el mostrado.',choke:'⚠ x ≥ xT ≈ 0,7 — flujo bloqueado: más Δp no aumenta el caudal. Δp limitado a 0,7·P1.',open:'⚠ Apertura > 90 % — poco margen de control; considerar el DN siguiente.',big:'⚠ Sobre DN150 / Kv 400 típico — consultar al fabricante.',temp:'⚠ Temperatura fuera de 200–600 K — verificar unidades (kelvin) y datos del gas; Z = 1 supuesto.',low:'⚠ Apertura inferior al 15 % — válvula sobredimensionada; considerar DN / trim menor.'}}[lang];
+ if(mode=='liq'){
+  let q=num('qLiq',NaN),dp=num('dpLiq',NaN),p1=num('p1Liq',NaN),rho=num('rho',NaN),visc=num('visc',1);
+  if(q>0&&dp>0&&rho>0&&!(p1>0&&dp>=p1))kv=q*Math.sqrt((rho/1000)/dp);
+  if(p1>0&&dp>0){extra.push([L[6],fmt(dp/p1*100,0)+' %']);if(dp>0.5*p1)warns.push(W.flash)}
+  if(visc>20)warns.push(W.visc);
+ }else{
+  let qn=num('qGas',NaN),p1=num('p1Gas',NaN),dp=num('dpGas',NaN),t=num('tempK',NaN),sg=num('sg',NaN);
+  if(qn>0&&p1>0&&dp>0&&dp<p1&&t>0&&sg>0){if(t<200||t>600)warns.push(W.temp);
+   let xT=0.7,dpEff=Math.min(dp,xT*p1),x=dpEff/p1,Y=1-x/(3*xT);
+   kv=qn/(457*Y)*Math.sqrt(sg*t/(p1*dpEff));
+   extra.push([L[8],fmt(dp/p1,3)],[L[7],fmt(Y,3)]);
+   if(dp>=xT*p1)warns.push(W.choke);
+  }
+ }
+ DNS.forEach(d=>{let r=$('dn'+d[0]);if(r)r.classList.remove('hl')});
+ if(!isFinite(kv)||kv<=0){$('hero').textContent='—';$('rows').innerHTML='';$('warn').className='warn';$('warn').textContent='';return}
+ let mg=num('margin',1.25);if(!(mg>=1))mg=1.25;let rated=kv*mg,dn=DNS.find(d=>d[1]>=rated);
+ let opening=dn?1+Math.log(kv/dn[1])/Math.log(50):NaN;
+ if(dn){$('dn'+dn[0]).classList.add('hl');if(opening>0.9)warns.push(W.open);else if(opening<0.15)warns.push(W.low)}else warns.push(W.big);
+ $('hero').textContent='Kv '+fmt(kv,1);
+ let rows=[[L[0],fmt(kv,2)],[L[1],fmt(kv*1.156,1)],[L[2],fmt(rated,1)],[L[3],fmt(rated*1.156,1)],
+  [L[4],dn?('DN'+dn[0]+' · Kv ≈ '+dn[1]):'> DN150'],
+  [L[5],dn?fmt(Math.max(0,Math.min(1,opening))*100,0)+' %':'—']].concat(extra);
+ $('rows').innerHTML=rows.map(r=>'<div class="res-row"><span class="k">'+r[0]+' :</span><span class="v">'+r[1]+'</span></div>').join('');
+ $('warn').className='warn'+(warns.length?' show':'');
+ $('warn').innerHTML=warns.join('<br>');
+}
+document.addEventListener('input',calc);document.addEventListener('change',calc);calc();
+autosave('oz-valvecv',['mode','margin','qLiq','dpLiq','p1Liq','rho','visc','qGas','p1Gas','dpGas','tempK','sg']);
+try{let _l=localStorage.getItem('ohmzone-lang');if(_l&&_l!=lang)setLang(_l)}catch(e){}
+</script>
+<div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="/zh/about.html">About</a> · <a href="/zh/contact.html">Contact</a> · <a href="/zh/privacy.html">Privacy Policy</a> · <a href="/zh/terms.html">Terms of Use</a></div>
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/valve-cv-calculator.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p>选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">阀门 Cv / Kv 选型。OhmZone。网址：https://www.ohmzone.space/zh/valve-cv-calculator.html（访问日期：2026-12-24）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">阀门 Cv / Kv 选型。OhmZone。网址：https://www.ohmzone.space/zh/valve-cv-calculator.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/valve-cv-calculator.html"&gt;阀门 Cv / Kv 选型 — OhmZone&lt;/a&gt;。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-valve-cv-calculator,
+  author   = {{OhmZone}},
+  title    = {{阀门 Cv / Kv 选型}},
+  url      = {https://www.ohmzone.space/zh/valve-cv-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="相关计算器"><h2>相关计算器</h2><ul><li><a href="/zh/fan-pump-affinity-calculator.html">风机与泵相似定律</a></li><li><a href="/zh/pipe-pressure-drop-calculator.html">管道 压力降</a></li><li><a href="/zh/hydraulic-cylinder-calculator.html">液压缸力与速度</a></li><li><a href="/zh/pump-head-power-calculator.html">水泵扬程与功率</a></li><li><a href="/zh/npsh-calculator.html">NPSH 校核 — NPSHa vs NPSHr</a></li><li><a href="/zh/vfd-sizing-calculator.html">变频器选型、降额与输出滤波器</a></li><li><a href="/zh/encoder-speed-calculator.html">编码器脉冲与线速度</a></li><li><a href="/zh/plc-power-supply-calculator.html">PLC 24 V DC 电源选型</a></li><li><a href="/zh/">全部 OhmZone 计算器 — Canada / CSA / ASHRAE</a></li></ul></nav>
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>
