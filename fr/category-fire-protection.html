@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateurs de protection incendie — OhmZone</title>
+<meta name="description" content="Outils hydrauliques de gicleurs NFPA 13 pour la conception préliminaire. Gratuit, sans inscription, EN/FR/中文/ES.">
+<link rel="canonical" href="https://www.ohmzone.space/fr/category-fire-protection.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/category-fire-protection.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/category-fire-protection.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/category-fire-protection.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/category-fire-protection.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/category-fire-protection.html">
+
+
+
+
+
+<meta property="og:type" content="website"><meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Calculateurs de protection incendie — OhmZone"><meta property="og:description" content="Outils hydrauliques de gicleurs NFPA 13 pour la conception préliminaire. Gratuit, sans inscription, EN/FR/中文/ES.">
+<meta property="og:url" content="https://www.ohmzone.space/fr/category-fire-protection.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Calculateurs de protection incendie — OhmZone","numberOfItems":1,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.ohmzone.space/fr/sprinkler-hydraulic-calculator.html","name":"Calculateur d’hydraulique de gicleurs — NFPA 13 (simplifié)","inLanguage":"fr"}],"inLanguage":"fr"}</script>
+<style>body{background:#0b1220;color:#e5edf7;font-family:system-ui,sans-serif;margin:0;padding:24px;line-height:1.55}main{max-width:880px;margin:auto}a{color:#38bdf8}h1{font-size:28px}.alt{color:#94a3b8}ul{list-style:none;padding:0}li{background:#111c30;border:1px solid #1e2c47;border-radius:12px;padding:14px 16px;margin:10px 0}li a{font-weight:600;text-decoration:none;font-size:17px}li span{display:block;color:#a8b8cc;font-size:14px;margin-top:4px}nav a{margin-right:14px}</style>
+<meta property="og:locale" content="fr_CA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style></head><body><main>
+<nav><a href="/fr/">OhmZone</a><a href="/fr/about.html">À propos</a><a href="/fr/contact.html">Contact</a><div class="lang-switch" style="display:inline-block;margin-left:14px"><a id="btn-en" href="/category-fire-protection.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}" style="margin-right:8px">EN</a><a id="btn-fr" href="/fr/category-fire-protection.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}" style="margin-right:8px;font-weight:700;text-decoration:underline" class="active" aria-current="true">FR</a><a id="btn-zh" href="/zh/category-fire-protection.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" style="margin-right:8px">中文</a><a id="btn-es" href="/es/category-fire-protection.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}" style="margin-right:8px">ES</a></div></nav>
+<h1>Calculateurs de protection incendie</h1>
+<p class="alt">Calculateurs de protection incendie · 消防计算器 · Calculadoras de protección contra incendios</p>
+<p>Outils hydrauliques de gicleurs NFPA 13 pour la conception préliminaire. Chaque outil cite les articles des normes et les sources de données applicables, avec des formules vérifiables et un exemple de calcul. Gratuit, sans inscription, en anglais, français, chinois et espagnol.</p>
+<p>1 outils :</p>
+<ul><li><a href="/fr/sprinkler-hydraulic-calculator.html">Calculateur d’hydraulique de gicleurs — NFPA 13 (simplifié)</a><span>Hydraulique de gicleurs selon NFPA 13 (simplifiée) : débit selon le facteur K, perte de charge par frottement Hazen-Williams, pression d’élévation et tableaux densité/surface.</span></li></ul>
+<p class="alt">Aides à la conception préliminaire seulement — vérifiez selon l’édition en vigueur du code et les données du fabricant.</p>
+</main></body></html>
