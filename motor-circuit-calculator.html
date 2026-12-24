@@ -1,11 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<html lang="en"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Motor Circuit Sizing — Reference Calculator</title>
 <meta name="description" content="Motor circuit sizing: table FLA, overload relay, time-delay fuse and inverse-time breaker selection for three-phase motors.">
-<link rel="canonical" href="https://www.ohmzone.space/motor-circuit-calculator.html">
+<link rel="canonical" href="https://www.ohmzone.space/motor-circuit-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/motor-circuit-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/motor-circuit-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/motor-circuit-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/motor-circuit-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/motor-circuit-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OhmZone">
 <meta property="og:title" content="Motor Circuit Sizing — Reference Calculator">
@@ -18,8 +39,8 @@
 <meta name="twitter:title" content="Motor Circuit Sizing — Reference Calculator">
 <meta name="twitter:description" content="Motor circuit sizing: table FLA, overload relay, time-delay fuse and inverse-time breaker selection for three-phase motors.">
 <meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Motor Circuit Sizing — Reference Calculator","url":"https://www.ohmzone.space/motor-circuit-calculator.html","description":"Motor circuit sizing: table FLA, overload relay, time-delay fuse and inverse-time breaker selection for three-phase motors."}</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Motor Circuit Sizing — Reference Calculator","url":"https://www.ohmzone.space/motor-circuit-calculator.html","description":"Motor circuit sizing: table FLA, overload relay, time-delay fuse and inverse-time breaker selection for three-phase motors.","inLanguage":"en","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -29,7 +50,7 @@
 <meta name="apple-mobile-web-app-title" content="OhmZone">
 <meta name="theme-color" content="#0a1728">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <style>
   @media print{
@@ -236,8 +257,8 @@
 
   footer{margin-top:60px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted-2);font-size:11.5px;font-family:var(--mono);}
   .lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
-  .lang-switch button{border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
-  .lang-switch button.active{background:#f2a93b;color:#1a1000;font-weight:700;}
+  .lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+  .lang-switch button.active, .lang-switch a.active {background:#f2a93b;color:#1a1000;font-weight:700;}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* OhmZone aesthetic unification 2026-12-19 */
 .diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
@@ -290,22 +311,22 @@ select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 *{box-sizing:border-box}
 img,svg{max-width:100%}
 </style>
-<script defer src="/_vercel/insights/script.js"></script>
-<!--seo20261220--><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/motor-circuit-calculator.html?lang=en"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/motor-circuit-calculator.html?lang=fr"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/motor-circuit-calculator.html?lang=zh"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/motor-circuit-calculator.html?lang=es"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/motor-circuit-calculator.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Motor Circuit — Cable, Protection & Starting Current", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "url": "https://www.ohmzone.space/motor-circuit-calculator.html", "description": "Motor circuit sizing: table FLA, overload relay, time-delay fuse and inverse-time breaker selection for three-phase motors.", "inLanguage": ["en", "fr", "zh-CN", "es"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "isPartOf": {"@type": "WebSite", "name": "OhmZone", "url": "https://www.ohmzone.space/"}}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script></head>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Motor Circuit — Cable, Protection & Starting Current","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/motor-circuit-calculator.html","description":"Motor circuit sizing: table FLA, overload relay, time-delay fuse and inverse-time breaker selection for three-phase motors.","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"en"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/","inLanguage":"en"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
 <body>
-<a href="index.html" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
+<a href="/" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
 <div class="lang-switch no-print">
-  <button type="button" id="btn-en" class="active" onclick="setLang('en')">EN</button>
-  <button type="button" id="btn-fr" onclick="setLang('fr')">FR</button><button type="button" id="btn-zh" onclick="setLang('zh')">中文</button><button type="button" id="btn-es" onclick="setLang('es')">ES</button>
+  <a id="btn-en" class="active" href="/motor-circuit-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}" aria-current="true">EN</a>
+  <a id="btn-fr" href="/fr/motor-circuit-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" href="/zh/motor-circuit-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" href="/es/motor-circuit-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
 </div>
 <div class="wrap">
 
   <header>
     <div class="eyebrow" id="eyebrowTxt">Motor branch circuit — sizing reference</div>
-    <h1 id="h1Txt">Cable, protection &amp; starting<br><span>current</span> calculator</h1>
+    <h1 id="h1Txt">Cable, protection &amp; starting<br><span>current</span> calculator</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">Last updated: <time datetime="2026-12-22">2026-12-22</time></p>
     <p class="sub" id="subTxt">Select a supply voltage and motor size to size the branch-circuit short-circuit protection, overload relay, starting-current behaviour, feeder cable, conduit and disconnect switch — built from a standard 35&nbsp;°C-ambient motor protection reference table (CSA C22.1 / Canadian Electrical Code Part&nbsp;I basis).</p>
     <div class="disclaimer" id="disclaimerTxt">⚠ Engineering reference only. Values follow CEC Rule 28‑200 (Table 29), 28‑106 and 28‑306 concepts as commonly applied — always verify final selections, standard device ratings and local amendments against the current edition of CSA C22.1 and the equipment nameplate before installation.</div>
-  </header>
+  </header><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Often used together</h2><p>Pair this calculator with <a href="/generator-motor-starting-calculator.html">Generator &amp; Transformer — Max DOL Motor HP</a>, <a href="/vfd-braking-resistor-calculator.html">VFD Braking Resistor (BRK·27)</a>, <a href="/short-circuit-calculator.html">Maximum Short-Circuit Current Study</a> and <a href="/battery-sizing-calculator.html">Battery Bank Sizing</a>. For adjacent checks, see <a href="/cable-ampacity-calculator.html">Cable Ampacity — Lookup &amp; Correction</a>, <a href="/cable-tray-calculator.html">Cable Tray Fill</a> and <a href="/conduit-fill-calculator.html">Conduit Fill Calculator</a>.</p></section>
 
   <!-- SECTION 1 -->
   <section>
@@ -443,7 +464,7 @@ img,svg{max-width:100%}
             <select id="softLimit">
               <option value="2" id="optSoft2">200% FLA (light load)</option>
               <option value="2.5" id="optSoft25">250% FLA</option>
-              <option value="3" selected id="optSoft3">300% FLA</option>
+              <option value="3" selected="" id="optSoft3">300% FLA</option>
               <option value="3.5" id="optSoft35">350% FLA</option>
               <option value="4" id="optSoft4">400% FLA (high inertia)</option>
             </select>
@@ -466,7 +487,7 @@ img,svg{max-width:100%}
             <label id="lblVfdLimit" for="vfdLimit">Current-limit setting</label>
             <select id="vfdLimit">
               <option value="1.0" id="optVfd100">100% FLA</option>
-              <option value="1.25" selected id="optVfd125">125% FLA</option>
+              <option value="1.25" selected="" id="optVfd125">125% FLA</option>
               <option value="1.5" id="optVfd150">150% FLA</option>
             </select>
           </div>
@@ -501,7 +522,13 @@ img,svg{max-width:100%}
     </div>
   </div>
 
-  <footer id="footerTxt">
+  <section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/motor-circuit-calculator.html" data-oz-cite-copied="Copied to clipboard." data-oz-cite-failed="Copy failed — select the text above and copy it manually." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Cite this calculator</h2><p>Choose a format to copy a ready-made citation with a link to this page.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Plain text</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Cable, protection &amp; startingcurrent calculator. OhmZone. Available at: https://www.ohmzone.space/motor-circuit-calculator.html (accessed 2026-12-24).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Cable, protection &amp; startingcurrent calculator. OhmZone. Available at: https://www.ohmzone.space/motor-circuit-calculator.html (accessed __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/motor-circuit-calculator.html"&gt;Cable, protection &amp; startingcurrent calculator — OhmZone&lt;/a&gt;. Accessed __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-motor-circuit-calculator,
+  author   = {{OhmZone}},
+  title    = {{Cable, protection \&amp; startingcurrent calculator}},
+  url      = {https://www.ohmzone.space/motor-circuit-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="Related calculators"><h2>Related calculators</h2><ul><li><a href="/grounding-calculator.html">Grounding system design — IEEE 80-2013</a></li><li><a href="/harmonic-emission-calculator.html">Harmonic Emission Assessment</a></li><li><a href="/load-diagram.html">Plant Load Single-Line</a></li><li><a href="/lv-cable-selection-calculator.html">LV Equipment Cable Selection</a></li><li><a href="/mv-transformer-cable-calculator.html">MV Transformer — Primary Cable Sizing</a></li><li><a href="/pfc-capacitor-calculator.html">Power Factor Correction — Capacitor Sizing</a></li><li><a href="/protection-coordination-calculator.html">Protection Coordination / TCC Study</a></li><li><a href="/transformer_sizing_tool.html">Small Transformer — Cable Sizing &amp; Protection</a></li><li><a href="/">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav><footer id="footerTxt">
     Data basis: manufacturer 35 °C-ambient motor protection &amp; wiring table (Motor.pdf), sections 3.1A–3.1F — 575 V/460 V/208 V 3Φ, 115 V/230 V/208 V 1Φ induction motors. Reference tool only; confirm against CSA C22.1 current edition, drive/starter manufacturer data and the motor nameplate.
   </footer>
 
@@ -1077,7 +1104,7 @@ const UI = {
   },
   fr: {
     eyebrowTxt: "Circuit de dérivation moteur — référence de dimensionnement",
-    h1Txt: 'Calculateur de câbles, protection<br><span>et courant</span> de démarrage',
+    h1Txt: 'Calculateur de câbles, protection <br><span>et courant</span> de démarrage',
     subTxt: "Sélectionnez une tension d'alimentation et une taille de moteur pour dimensionner la protection contre les courts-circuits du circuit de dérivation, le relais de surcharge, le comportement du courant de démarrage, le câble d'alimentation, le conduit et le sectionneur — à partir d'un tableau de référence standard de protection moteur à ambiante 35&nbsp;°C (base CSA C22.1 / Code canadien de l'électricité, Partie&nbsp;I).",
     disclaimerTxt: "⚠ Référence technique seulement. Les valeurs suivent les concepts des règles 28‑200 (tableau 29), 28‑106 et 28‑306 du CCE tels que couramment appliqués — validez toujours les sélections finales, les calibres normalisés et les modifications locales auprès de l'édition en vigueur de la CSA C22.1 et de la plaque signalétique de l'équipement avant l'installation.",
     s1Title: "Données du moteur et de l'alimentation", s1Note: "— tension, taille, et (facultatif) FP / rendement réels",
@@ -1133,6 +1160,7 @@ const UI = {
 
 function applyStaticI18n(){
   const L = UI[currentLang];
+  document.querySelectorAll('[placeholder^="e.g."]').forEach(function(el){if(!el.dataset.ozPh)el.dataset.ozPh=el.getAttribute('placeholder');var t=el.dataset.ozPh;var M={'e.g. Your company':{fr:'ex. : Votre entreprise',zh:'例如：您的公司',es:'ej.: Su empresa'},'e.g. Tray CT-104 fill check':{fr:'ex. : Chemin de câbles CT-104',zh:'例如：桥架 CT-104 填充校核',es:'ej.: Bandeja CT-104'},'e.g. Substation grounding grid':{fr:'ex. : Grille de mise à la terre du poste',zh:'例如：变电站接地网',es:'ej.: Malla de puesta a tierra de la subestación'},'e.g. Main substation grid':{fr:'ex. : Grille principale du poste',zh:'例如：主变电站接地网',es:'ej.: Malla principal de la subestación'}};el.setAttribute('placeholder',(M[t]&&M[t][currentLang])||(currentLang==='fr'?t.replace('e.g.','ex. :'):currentLang==='zh'?t.replace('e.g.','例如：'):currentLang==='es'?t.replace('e.g.','ej.:'):t));});
   document.getElementById('eyebrowTxt').textContent = L.eyebrowTxt;
   document.getElementById('h1Txt').innerHTML = L.h1Txt;
   document.getElementById('subTxt').innerHTML = L.subTxt;
@@ -1298,5 +1326,27 @@ function setLang(lang){
   else init();
 })();
 </script>
-</body>
-</html>
+
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>

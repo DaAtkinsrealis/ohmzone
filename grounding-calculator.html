@@ -1,25 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<html lang="en"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grounding System Design — IEEE 80 Calculator — OhmZone</title>
 <meta name="description" content="Grounding system design per IEEE 80: grid resistance, touch and step voltages versus tolerable limits for substation grounding grids.">
-<link rel="canonical" href="https://www.ohmzone.space/grounding-calculator.html">
+<link rel="canonical" href="https://www.ohmzone.space/grounding-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/grounding-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/grounding-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/grounding-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/grounding-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/grounding-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OhmZone">
-<meta property="og:title" content="Grounding System Design — IEEE 80">
+<meta property="og:title" content="Grounding System Design — IEEE 80 Calculator — OhmZone">
 <meta property="og:description" content="Grounding system design per IEEE 80: grid resistance, touch and step voltages versus tolerable limits for substation grounding grids.">
 <meta property="og:url" content="https://www.ohmzone.space/grounding-calculator.html">
 <meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
 <meta property="og:image:width" content="620">
 <meta property="og:image:height" content="545">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Grounding System Design — IEEE 80">
+<meta name="twitter:title" content="Grounding System Design — IEEE 80 Calculator — OhmZone">
 <meta name="twitter:description" content="Grounding system design per IEEE 80: grid resistance, touch and step voltages versus tolerable limits for substation grounding grids.">
 <meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Grounding System Design — IEEE 80","url":"https://www.ohmzone.space/grounding-calculator.html","description":"Grounding system design per IEEE 80: grid resistance, touch and step voltages versus tolerable limits for substation grounding grids."}</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Grounding System Design — IEEE 80 Calculator — OhmZone","url":"https://www.ohmzone.space/grounding-calculator.html","description":"Grounding system design per IEEE 80: grid resistance, touch and step voltages versus tolerable limits for substation grounding grids.","inLanguage":"en","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -29,7 +50,7 @@
 <meta name="apple-mobile-web-app-title" content="OhmZone">
 <meta name="theme-color" content="#0a1728">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
   :root{
@@ -216,8 +237,8 @@
   }
 
   .lang-switch{display:flex;align-items:center;background:var(--navy-900);border:1px solid var(--navy-800);border-radius:16px;padding:3px;gap:2px;font-family:'IBM Plex Mono';font-size:11px;}
-  .lang-switch button{border:none;background:transparent;color:#B7C6D8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
-  .lang-switch button.active{background:var(--blue);color:#04101c;font-weight:700;}
+  .lang-switch button, .lang-switch a {border:none;background:transparent;color:#B7C6D8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+  .lang-switch button.active, .lang-switch a.active {background:var(--blue);color:#04101c;font-weight:700;}
   .unit-switch{display:flex;align-items:center;background:var(--navy-900);border:1px solid var(--navy-800);border-radius:16px;padding:3px;gap:2px;font-family:'IBM Plex Mono';font-size:11px;}
   .unit-switch button{border:none;background:transparent;color:#B7C6D8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
   .unit-switch button.active{background:var(--blue);color:#04101c;font-weight:700;}
@@ -276,8 +297,8 @@ select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 *{box-sizing:border-box}
 img,svg{max-width:100%}
 </style>
-<script defer src="/_vercel/insights/script.js"></script>
-<!--seo20261220--><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/grounding-calculator.html?lang=en"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/grounding-calculator.html?lang=fr"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/grounding-calculator.html?lang=zh"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/grounding-calculator.html?lang=es"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/grounding-calculator.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Grounding System Design", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "url": "https://www.ohmzone.space/grounding-calculator.html", "description": "Grounding system design per IEEE 80: grid resistance, touch and step voltages versus tolerable limits for substation grounding grids.", "inLanguage": ["en", "fr", "zh-CN", "es"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "isPartOf": {"@type": "WebSite", "name": "OhmZone", "url": "https://www.ohmzone.space/"}}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script></head>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Grounding System Design","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/grounding-calculator.html","description":"Grounding system design per IEEE 80: grid resistance, touch and step voltages versus tolerable limits for substation grounding grids.","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"en"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/","inLanguage":"en"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
 <body>
 <div class="app">
 
@@ -292,10 +313,10 @@ img,svg{max-width:100%}
       </div>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-      <a class="home-link no-print" href="index.html">← OhmZone</a>
+      <a class="home-link no-print" href="/">← OhmZone</a>
       <div class="lang-switch no-print" role="group" aria-label="Language">
-        <button type="button" id="btn-en" class="active" onclick="setLang('en')">EN</button>
-        <button type="button" id="btn-fr" onclick="setLang('fr')">FR</button><button type="button" id="btn-zh" onclick="setLang('zh')">中文</button><button type="button" id="btn-es" onclick="setLang('es')">ES</button>
+        <a id="btn-en" class="active" href="/grounding-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}" aria-current="true">EN</a>
+        <a id="btn-fr" href="/fr/grounding-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" href="/zh/grounding-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" href="/es/grounding-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
       </div>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -318,8 +339,8 @@ img,svg{max-width:100%}
     <div class="panel" id="panel-0">
       <div class="panel-head">
         <div class="eyebrow" id="p0-eyebrow">01 · Reference</div>
-        <h1 id="p0-h1">Grounding system design — IEEE 80-2013</h1>
-        <p id="p0-intro">This page opens every generated report. It sets out why a grounding grid is checked, and the formulas this tool uses.</p>
+        <h1 id="p0-h1">Grounding system design — IEEE 80-2013</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">Last updated: <time datetime="2026-12-22">2026-12-22</time></p>
+        <p id="p0-intro">This page opens every generated report. It sets out why a grounding grid is checked, and the formulas this tool uses.</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Often used together</h2><p>Pair this calculator with <a href="/battery-sizing-calculator.html">Battery Bank Sizing</a>, <a href="/cable-ampacity-calculator.html">Cable Ampacity — Lookup &amp; Correction</a>, <a href="/conduit-fill-calculator.html">Conduit Fill Calculator</a> and <a href="/harmonic-emission-calculator.html">Harmonic Emission Assessment</a>. For adjacent checks, see <a href="/lv-cable-selection-calculator.html">LV Equipment Cable Selection</a>, <a href="/motor-circuit-calculator.html">⚡ Motor Circuit (electrical)</a> and <a href="/mv-transformer-cable-calculator.html">MV Transformer — Primary Cable Sizing</a>.</p></section>
       </div>
 
       <div class="card">
@@ -334,7 +355,7 @@ img,svg{max-width:100%}
         <h3 id="p0-h3b">The formulas this tool applies</h3>
         <div class="table-wrap" style="max-height:none;">
           <table>
-            <tr><th id="p0-th1">Quantity</th><th id="p0-th2">Formula (IEEE Std 80-2013)</th></tr>
+            <tbody><tr><th id="p0-th1">Quantity</th><th id="p0-th2">Formula (IEEE Std 80-2013)</th></tr>
             <tr><td id="p0-r1">Single rod — Dwight</td><td class="mono">R = ρ / (2πL) · [ln(4L/d) − 1]</td></tr>
             <tr><td id="p0-r2">Grid resistance — Sverak (§14.2)</td><td class="mono">Rg = ρ · [1/LT + 1/√(20A) · (1 + 1/(1 + h·√(20/A)))]</td></tr>
             <tr><td id="p0-r3">Surface-layer derating (§7.2)</td><td class="mono">Cs = 1 − 0.09 · (1 − ρ/ρs) / (2·hs + 0.09)</td></tr>
@@ -343,7 +364,7 @@ img,svg{max-width:100%}
             <tr><td id="p0-r6">Mesh voltage (§14.5)</td><td class="mono">Em = ρ · Km · Ki · Ig / LM</td></tr>
             <tr><td id="p0-r7">Step voltage (§14.5)</td><td class="mono">Es = ρ · Ks · Ki · Ig / LS</td></tr>
             <tr><td id="p0-r8">Ground potential rise</td><td class="mono">GPR = Ig · Rg</td></tr>
-          </table>
+          </tbody></table>
         </div>
         <p style="margin-top:12px;" id="p0-pd">Where ρ is soil resistivity (Ω·m), ρs surface-layer resistivity (Ω·m), hs surface-layer thickness (m), LT total buried conductor length including rods (m), A grid area (m²), h burial depth (m), Ig fault current (A), ts clearing time (s), and Km / Ks / Ki are the IEEE 80 geometric factors computed from the grid layout.</p>
       </div>
@@ -352,14 +373,14 @@ img,svg{max-width:100%}
         <h3 id="p0-h3c">Soil resistivity presets — representative values</h3>
         <div class="table-wrap" style="max-height:none;">
           <table>
-            <tr><th id="p0-th3">Soil / surface material</th><th id="p0-th4">ρ (Ω·m)</th><th id="p0-th5">Typical range</th></tr>
+            <tbody><tr><th id="p0-th3">Soil / surface material</th><th id="p0-th4">ρ (Ω·m)</th><th id="p0-th5">Typical range</th></tr>
             <tr><td id="p0-s1">Wet organic soil</td><td>10</td><td>—</td></tr>
             <tr><td id="p0-s2">Moist clay / loam</td><td>100</td><td>20–150</td></tr>
             <tr><td id="p0-s3">Dry sandy soil</td><td>500</td><td>200–1000</td></tr>
             <tr><td id="p0-s4">Bedrock</td><td>3000</td><td>1000–10000</td></tr>
             <tr><td id="p0-s5">Crushed rock, wet (surface layer)</td><td>2500</td><td>1300–3000</td></tr>
             <tr><td id="p0-s6">Washed granite (surface layer)</td><td>4000</td><td>3000–5000</td></tr>
-          </table>
+          </tbody></table>
         </div>
         <p style="margin-top:12px;" id="p0-pe">Presets are representative values per IEEE 80 guidance. Always confirm with a site measurement (Wenner method) — actual resistivity can differ by an order of magnitude.</p>
       </div>
@@ -426,12 +447,12 @@ img,svg{max-width:100%}
         <h3 id="p2-h3c">Check targets applied</h3>
         <div class="table-wrap" style="max-height:none;">
           <table>
-            <tr><th id="p2-th1">Check</th><th id="p2-th2">Limit</th><th id="p2-th3">Basis</th></tr>
+            <tbody><tr><th id="p2-th1">Check</th><th id="p2-th2">Limit</th><th id="p2-th3">Basis</th></tr>
             <tr><td id="p2-t1">Mesh (touch) voltage Em</td><td>≤ Etol</td><td id="p2-b1">IEEE 80 §14.5 / §8</td></tr>
             <tr><td id="p2-t2">Step voltage Es</td><td>≤ Estep</td><td id="p2-b2">IEEE 80 §14.5 / §8</td></tr>
             <tr><td id="p2-t3">Grid resistance Rg</td><td>≤ 1 Ω</td><td id="p2-b3">Typical utility substation target — not a code limit</td></tr>
             <tr><td id="p2-t4">Grid resistance Rg</td><td>≤ 25 Ω</td><td id="p2-b4">Single-electrode reference, NEC 250.53(A)(2)</td></tr>
-          </table>
+          </tbody></table>
         </div>
       </div>
 
@@ -1145,6 +1166,7 @@ function exportExcel(){
 /* ===================== I18N / UNITS ===================== */
 function applyStaticI18n(){
   const L = UI[currentLang];
+  document.querySelectorAll('[placeholder^="e.g."]').forEach(function(el){if(!el.dataset.ozPh)el.dataset.ozPh=el.getAttribute('placeholder');var t=el.dataset.ozPh;var M={'e.g. Your company':{fr:'ex. : Votre entreprise',zh:'例如：您的公司',es:'ej.: Su empresa'},'e.g. Tray CT-104 fill check':{fr:'ex. : Chemin de câbles CT-104',zh:'例如：桥架 CT-104 填充校核',es:'ej.: Bandeja CT-104'},'e.g. Substation grounding grid':{fr:'ex. : Grille de mise à la terre du poste',zh:'例如：变电站接地网',es:'ej.: Malla de puesta a tierra de la subestación'},'e.g. Main substation grid':{fr:'ex. : Grille principale du poste',zh:'例如：主变电站接地网',es:'ej.: Malla principal de la subestación'}};el.setAttribute('placeholder',(M[t]&&M[t][currentLang])||(currentLang==='fr'?t.replace('e.g.','ex. :'):currentLang==='zh'?t.replace('e.g.','例如：'):currentLang==='es'?t.replace('e.g.','ej.:'):t));});
   document.getElementById('brandText').innerHTML = L.brandLine1 + '<span>' + L.brandLine2 + '</span>';
   document.getElementById('unitLabel').textContent = L.unitLabel;
   document.getElementById('sidebarFoot').textContent = L.sidebarFoot;
@@ -1231,7 +1253,7 @@ goStep(0);
   setLang(savedLang);
 })();
 </script>
-<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en],.seo-related [data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en],.seo-related [data-en],.oz-site-nav [data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});var _rn=document.querySelector('.seo-related');if(_rn)_rn.setAttribute('aria-label',{en:'Related calculators',fr:'Calculateurs connexes',zh:'相关计算器',es:'Calculadoras relacionadas'}[l]||'Related calculators');}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
 <!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
 <script>
 (function(){
@@ -1319,6 +1341,35 @@ goStep(0);
   upd();
 })();
 </script>
-<div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></div>
-<nav class="seo-related" aria-label="Related calculators" style="max-width:1040px;margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25)"><h2 style="font-size:16px;margin:0 0 8px" data-en="Related calculators" data-fr="Calculateurs connexes" data-zh="相关计算器" data-es="Calculadoras relacionadas">Related calculators</h2><ul style="margin:0;padding-left:18px;line-height:1.9"><li><a href="generator-motor-starting-calculator.html" data-en="Generator &amp; Transformer — Max DOL Motor HP" data-fr="Génératrice et transformateur — HP max démarrage direct" data-zh="发电机与变压器最大直接启动电机 HP" data-es="Generador y transformador — HP máx arranque directo">Generator &amp; Transformer — Max DOL Motor HP</a></li><li><a href="cable-tray-calculator.html" data-en="Cable Tray Fill" data-fr="Remplissage des chemins de câbles" data-zh="电缆桥架填充" data-es="Llenado de bandeja portacables">Cable Tray Fill</a></li><li><a href="voltage_drop_calculator.html" data-en="Voltage Drop" data-fr="Chute de tension" data-zh="电压降" data-es="Caída de tensión">Voltage Drop</a></li><li><a href="load-diagram.html" data-en="Plant Load Single-Line" data-fr="Schéma unifilaire des charges" data-zh="工厂负荷单线图" data-es="Unifilar de carga de la planta">Plant Load Single-Line</a></li><li><a href="transformer_sizing_tool.html" data-en="Small Transformer — Cable Sizing &amp; Protection" data-fr="Petit transformateur — Câbles et protection" data-zh="小型变压器 — 电缆选型 &amp; 保护" data-es="Transformador pequeño — dimensionamiento de cables &amp; protección">Small Transformer — Cable Sizing &amp; Protection</a></li><li><a href="index.html" data-en="All OhmZone calculators — Canada / CSA / ASHRAE" data-fr="Tous les calculateurs OhmZone — Canada / CSA / ASHRAE" data-zh="全部 OhmZone 计算器 — Canada / CSA / ASHRAE" data-es="Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav></body>
-</html>
+<div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="about.html" data-en="About" data-fr="À propos" data-zh="关于" data-es="Acerca de">About</a> · <a href="contact.html" data-en="Contact" data-fr="Contact" data-zh="联系" data-es="Contacto">Contact</a> · <a href="privacy.html" data-en="Privacy Policy" data-fr="Politique de confidentialité" data-zh="隐私政策" data-es="Política de privacidad">Privacy Policy</a> · <a href="terms.html" data-en="Terms of Use" data-fr="Conditions d'utilisation" data-zh="使用条款" data-es="Términos de uso">Terms of Use</a></div>
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/grounding-calculator.html" data-oz-cite-copied="Copied to clipboard." data-oz-cite-failed="Copy failed — select the text above and copy it manually." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Cite this calculator</h2><p>Choose a format to copy a ready-made citation with a link to this page.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Plain text</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Grounding system design — IEEE 80-2013. OhmZone. Basis: IEEE 80. Available at: https://www.ohmzone.space/grounding-calculator.html (accessed 2026-12-24).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Grounding system design — IEEE 80-2013. OhmZone. Basis: IEEE 80. Available at: https://www.ohmzone.space/grounding-calculator.html (accessed __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/grounding-calculator.html"&gt;Grounding system design — IEEE 80-2013 — OhmZone&lt;/a&gt;. Basis: IEEE 80. Accessed __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-grounding-calculator,
+  author   = {{OhmZone}},
+  title    = {{Grounding system design — IEEE 80-2013}},
+  url      = {https://www.ohmzone.space/grounding-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__},
+  note     = {Basis: IEEE 80}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="Related calculators"><h2>Related calculators</h2><ul><li><a href="/generator-motor-starting-calculator.html">Generator &amp; Transformer — Max DOL Motor HP</a></li><li><a href="/cable-tray-calculator.html">Cable Tray Fill</a></li><li><a href="/voltage_drop_calculator.html">Voltage Drop</a></li><li><a href="/load-diagram.html">Plant Load Single-Line</a></li><li><a href="/transformer_sizing_tool.html">Small Transformer — Cable Sizing &amp; Protection</a></li><li><a href="/pfc-capacitor-calculator.html">Power Factor Correction — Capacitor Sizing</a></li><li><a href="/protection-coordination-calculator.html">Protection Coordination / TCC Study</a></li><li><a href="/short-circuit-calculator.html">Maximum Short-Circuit Current Study</a></li><li><a href="/">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav>
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>
