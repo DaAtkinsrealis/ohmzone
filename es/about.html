@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acerca de OhmZone — OhmZone</title>
+<meta name="description" content="OhmZone es un tablero gratuito de herramientas de ingeniería multidisciplinario: calculadoras prácticas de electricidad, automatización, alarma de incendios, mecánica, fluidos, térmica, HVAC y civil, para ingenieros que necesitan un número defendible rápidamente, no una caja negra.">
+<link rel="canonical" href="https://www.ohmzone.space/es/about.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/about.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/about.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/about.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/about.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Acerca de OhmZone — OhmZone">
+<meta property="og:description" content="OhmZone es un tablero gratuito de herramientas de ingeniería multidisciplinario: calculadoras prácticas de electricidad, automatización, alarma de incendios, mecánica, fluidos, térmica, HVAC y civil, para ingenieros que necesitan un número defendible rápidamente, no una caja negra.">
+<meta property="og:url" content="https://www.ohmzone.space/es/about.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Acerca de OhmZone — OhmZone">
+<meta name="twitter:description" content="OhmZone es un tablero gratuito de herramientas de ingeniería multidisciplinario: calculadoras prácticas de electricidad, automatización, alarma de incendios, mecánica, fluidos, térmica, HVAC y civil, para ingenieros que necesitan un número defendible rápidamente, no una caja negra.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Acerca de OhmZone — OhmZone","url":"https://www.ohmzone.space/es/about.html","description":"OhmZone es un tablero gratuito de herramientas de ingeniería multidisciplinario: calculadoras prácticas de electricidad, automatización, alarma de incendios, mecánica, fluidos, térmica, HVAC y civil, para ingenieros que necesitan un número defendible rápidamente, no una caja negra.","inLanguage":"es"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OhmZone">
+<meta name="theme-color" content="#0a1728">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#0a1120; --panel:#111a2a; --line:#233350; --ink:#e7edf7; --ink-dim:#8497b8; --trace:#3b9eff; --gold:#e8b545; }
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.7;}
+a{color:var(--trace);}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px;}
+@media (max-width:680px){
+  .wrap{padding:64px 16px 48px;}
+  h1{font-size:21px;}
+  h2{font-size:15px;margin:26px 0 8px;}
+  p,li{font-size:13.5px;}
+  .lang-switch{top:10px;right:10px;padding:2px;}
+  .lang-switch button, .lang-switch a {padding:4px 10px;font-size:10px;}
+  .back{font-size:11px;padding:5px 12px;}
+}
+h1{font-size:26px;margin-bottom:6px;}
+.updated{color:var(--ink-dim);font-size:13px;margin-bottom:32px;font-family:'IBM Plex Mono',monospace;}
+h2{font-size:17px;color:var(--gold);margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:8px;}
+p, li{color:var(--ink-dim);font-size:14.5px;}
+ul{padding-left:22px;}
+.back{display:inline-block;margin-bottom:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-dim);text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:6px 14px;}
+.back:hover{color:var(--trace);border-color:var(--trace);}
+.lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:14px;right:14px;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button.active, .lang-switch a.active {background:var(--trace);color:#04120f;font-weight:700;}
+a:focus-visible,button:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
+code{background:#0d1420;border:1px solid var(--line);border-radius:3px;padding:1px 6px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gold);}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+</style>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style></head>
+<body>
+<div class="lang-switch">
+  <a id="btn-en" class="" href="/about.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
+  <a id="btn-fr" href="/fr/about.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" href="/zh/about.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" class="active" href="/es/about.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}" aria-current="true">ES</a>
+</div>
+<div class="wrap">
+  <a class="back" href="/es/" data-i18n="back">← OhmZone</a>
+
+  <h1 data-i18n="title">Acerca de OhmZone</h1>
+  <p data-i18n="intro">OhmZone es un tablero gratuito de herramientas de ingeniería multidisciplinario: calculadoras prácticas de electricidad, automatización, alarma de incendios, mecánica, fluidos, térmica, HVAC y civil, para ingenieros que necesitan un número defendible rápidamente, no una caja negra.</p>
+  <h2 data-i18n="h1t">Base canadiense primero</h2><p data-i18n="h1b">Cuando importa la base normativa, OhmZone lidera con la práctica canadiense: normas CSA y el Código Eléctrico Canadiense (CSA C22.1), con referencias IEEE y NEC para comparación. Las normas se citan por número y cláusula.</p>
+  <h2 data-i18n="h2t">Fórmulas auditables, ejemplos</h2><p data-i18n="h2b">Cada calculadora muestra su fórmula, supuestos, límites y un ejemplo. Las entradas se guardan automáticamente en su navegador. Herramientas en inglés, francés, chino y español.</p>
+  <h2 data-i18n="h3t">Para quién</h2><p data-i18n="h3b">Ingenieros de diseño, tecnólogos, estimadores, inspectores y estudiantes, especialmente en industria, minería y servicios de edificios.</p>
+  <h2 data-i18n="h4t">Aviso</h2><p data-i18n="h4b">OhmZone ofrece solo estimaciones de diseño preliminar. Los resultados deben ser revisados por un ingeniero profesional licenciado en la jurisdicción del proyecto antes de construir o comprar. Confirme siempre con la edición vigente del código aplicable y la autoridad competente.</p>
+
+  <p style="margin-top:40px"><a href="/es/about.html" data-i18n="nav-about">Acerca de</a> · <a href="/es/contact.html" data-i18n="nav-contact">Contacto</a> · <a href="/es/privacy.html" data-i18n="nav-privacy">Política de privacidad</a> · <a href="/es/terms.html">Terms of Use</a></p>
+</div>
+<script>
+const translations = {"en": {"nav-about": "About", "nav-contact": "Contact", "nav-privacy": "Privacy Policy", "back": "← OhmZone", "title": "About OhmZone", "intro": "OhmZone is a free, all-discipline engineering calculation toolboard: practical calculators for electrical, automation, fire alarm, mechanical, fluids, thermal, HVAC and civil work, built for engineers who need a defensible number quickly — not a black box.", "h1t": "Canadian code basis first", "h1b": "Where a code basis matters, OhmZone leads with Canadian practice: CSA standards and the Canadian Electrical Code (CSA C22.1), with IEEE and NEC references shown for comparison where they differ. Standards are cited by number and clause so you can verify every step against the source document.", "h2t": "Auditable formulas, worked examples", "h2b": "Every calculator shows its formula, assumptions, limits and a worked example. Inputs autosave in your browser so half-finished work survives a refresh. Tools are available in English, French, Chinese and Spanish.", "h3t": "Who it is for", "h3b": "Design engineers, technologists, estimators, inspectors and students — especially in industrial, mining and building services work where MCCs, feeders, protection, PLC power and panel cooling come up every week.", "h4t": "Disclaimer", "h4b": "OhmZone provides preliminary-design estimates only. Results must be reviewed by a licensed professional engineer for the project jurisdiction before construction or procurement. Always confirm against the current edition of the applicable code and the authority having jurisdiction."}, "fr": {"nav-about": "À propos", "nav-contact": "Contact", "nav-privacy": "Politique de confidentialité", "back": "← OhmZone", "title": "À propos d’OhmZone", "intro": "OhmZone est un tableau d’outils d’ingénierie gratuit et multidisciplinaire : des calculatrices pratiques en électricité, automatisation, alarme incendie, mécanique, fluides, thermique, CVCA et génie civil, pour les ingénieurs qui ont besoin d’un chiffre défendable rapidement — pas d’une boîte noire.", "h1t": "Base canadienne d’abord", "h1b": "Lorsque la base normative compte, OhmZone privilégie la pratique canadienne : les normes CSA et le Code canadien de l’électricité (CSA C22.1), avec les références IEEE et NEC en comparaison lorsqu’elles diffèrent. Les normes sont citées par numéro et article pour vérification.", "h2t": "Formules vérifiables, exemples calculés", "h2b": "Chaque calculatrice montre sa formule, ses hypothèses, ses limites et un exemple. Les entrées sont sauvegardées automatiquement dans votre navigateur. Outils en anglais, français, chinois et espagnol.", "h3t": "Pour qui", "h3b": "Ingénieurs concepteurs, technologues, estimateurs, inspecteurs et étudiants — surtout en industrie, mines et services du bâtiment.", "h4t": "Avertissement", "h4b": "OhmZone fournit des estimations de conception préliminaire seulement. Les résultats doivent être révisés par un ingénieur professionnel licencié dans la juridiction du projet avant construction ou approvisionnement. Confirmez toujours avec l’édition courante du code applicable et l’autorité compétente."}, "zh": {"nav-about": "关于", "nav-contact": "联系", "nav-privacy": "隐私政策", "back": "← OhmZone", "title": "关于 OhmZone", "intro": "OhmZone 是一个免费的全学科工程工具站：电气、自动化、火灾报警、机械、流体、热工、暖通与土木的实用计算器，为需要快速得到可辩护数字的工程师而建——不是黑箱。", "h1t": "加拿大规范口径优先", "h1b": "涉及规范依据时，OhmZone 以加拿大实践为主：CSA 标准与加拿大电气规范（CSA C22.1），IEEE 与 NEC 作为对比引用。标准按编号与条款引用，每一步都可对照原文核实。", "h2t": "公式可审计，附例题", "h2b": "每个计算器都展示公式、假设、适用限值与例题。输入在浏览器中自动保存，刷新不丢失。工具提供英文、法文、中文与西班牙文。", "h3t": "适用人群", "h3b": "设计工程师、技术员、估算师、检验员与学生——尤其工业、矿山与建筑设备领域。", "h4t": "免责声明", "h4b": "OhmZone 仅提供初步设计估算。结果在施工或采购前必须经项目所在地持牌专业工程师复核。请始终对照现行规范版本与主管机构要求确认。"}, "es": {"nav-about": "Acerca de", "nav-contact": "Contacto", "nav-privacy": "Política de privacidad", "back": "← OhmZone", "title": "Acerca de OhmZone", "intro": "OhmZone es un tablero gratuito de herramientas de ingeniería multidisciplinario: calculadoras prácticas de electricidad, automatización, alarma de incendios, mecánica, fluidos, térmica, HVAC y civil, para ingenieros que necesitan un número defendible rápidamente, no una caja negra.", "h1t": "Base canadiense primero", "h1b": "Cuando importa la base normativa, OhmZone lidera con la práctica canadiense: normas CSA y el Código Eléctrico Canadiense (CSA C22.1), con referencias IEEE y NEC para comparación. Las normas se citan por número y cláusula.", "h2t": "Fórmulas auditables, ejemplos", "h2b": "Cada calculadora muestra su fórmula, supuestos, límites y un ejemplo. Las entradas se guardan automáticamente en su navegador. Herramientas en inglés, francés, chino y español.", "h3t": "Para quién", "h3b": "Ingenieros de diseño, tecnólogos, estimadores, inspectores y estudiantes, especialmente en industria, minería y servicios de edificios.", "h4t": "Aviso", "h4b": "OhmZone ofrece solo estimaciones de diseño preliminar. Los resultados deben ser revisados por un ingeniero profesional licenciado en la jurisdicción del proyecto antes de construir o comprar. Confirme siempre con la edición vigente del código aplicable y la autoridad competente."}};
+function setLang(lang){
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var key=el.getAttribute('data-i18n');
+    if(translations[lang] && translations[lang][key]!==undefined) el.innerHTML=translations[lang][key];
+  });
+  ['en','fr','zh','es'].forEach(function(l){document.getElementById('btn-'+l).classList.toggle('active',lang===l);});
+  document.documentElement.lang=lang;
+  try{localStorage.setItem('ohmzone-lang',lang);}catch(e){}
+}
+(function(){var s='en';try{s=localStorage.getItem('ohmzone-lang')||'en';}catch(e){} if(!translations[s])s='en'; setLang(s);})();
+</script>
+<div style="position:fixed;bottom:6px;right:12px;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;">© 2026 OhmZone. All rights reserved.</div>
+
+
+</body></html>

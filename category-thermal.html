@@ -1,24 +1,46 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Thermal & Pressure Calculators — OhmZone</title>
+<html lang="en"><head><meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thermal &amp; Pressure Calculators — OhmZone</title>
 <meta name="description" content="Heat conduction, insulation thickness, thermal expansion and thin-wall pressure vessel tools (ASTM C680, ASHRAE). Free, no sign-up, EN/FR/中文/ES.">
-<link rel="canonical" href="https://www.ohmzone.space/category-thermal.html">
-<link rel="alternate" hreflang="en" href="https://www.ohmzone.space/category-thermal.html?lang=en">
-<link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/category-thermal.html?lang=fr">
-<link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/category-thermal.html?lang=zh">
-<link rel="alternate" hreflang="es" href="https://www.ohmzone.space/category-thermal.html?lang=es">
-<link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/category-thermal.html">
+<link rel="canonical" href="https://www.ohmzone.space/category-thermal.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/category-thermal.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/category-thermal.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/category-thermal.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/category-thermal.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/category-thermal.html">
+
+
+
+
+
 <meta property="og:type" content="website"><meta property="og:site_name" content="OhmZone">
-<meta property="og:title" content="Thermal & Pressure Calculators — OhmZone"><meta property="og:description" content="Heat conduction, insulation thickness, thermal expansion and thin-wall pressure vessel tools (ASTM C680, ASHRAE).">
+<meta property="og:title" content="Thermal &amp; Pressure Calculators — OhmZone"><meta property="og:description" content="Heat conduction, insulation thickness, thermal expansion and thin-wall pressure vessel tools (ASTM C680, ASHRAE). Free, no sign-up, EN/FR/中文/ES.">
 <meta property="og:url" content="https://www.ohmzone.space/category-thermal.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Thermal & Pressure Calculators — OhmZone", "numberOfItems": 4, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://www.ohmzone.space/thermal-expansion-calculator.html", "name": "Thermal Expansion Calculator (ΔL & Restrained Stress) / Calcul de dilatation thermique (ΔL et contrainte de retenue)"}, {"@type": "ListItem", "position": 2, "url": "https://www.ohmzone.space/pressure-vessel-calculator.html", "name": "Thin-Wall Pressure Vessel Calculator (Hoop Stress) / Calcul d'appareil sous pression à paroi mince (contrainte circonférentielle)"}, {"@type": "ListItem", "position": 3, "url": "https://www.ohmzone.space/heat-conduction-calculator.html", "name": "Heat Conduction Calculator (Fourier)"}, {"@type": "ListItem", "position": 4, "url": "https://www.ohmzone.space/insulation-thickness-calculator.html", "name": "Pipe & Vessel Insulation Thickness Calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Thermal & Pressure Calculators — OhmZone","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.ohmzone.space/thermal-expansion-calculator.html","name":"Thermal Expansion Calculator (ΔL & Restrained Stress) / Calcul de dilatation thermique (ΔL et contrainte de retenue)","inLanguage":"en"},{"@type":"ListItem","position":2,"url":"https://www.ohmzone.space/pressure-vessel-calculator.html","name":"Thin-Wall Pressure Vessel Calculator (Hoop Stress) / Calcul d'appareil sous pression à paroi mince (contrainte circonférentielle)","inLanguage":"en"},{"@type":"ListItem","position":3,"url":"https://www.ohmzone.space/heat-conduction-calculator.html","name":"Heat Conduction Calculator (Fourier)","inLanguage":"en"},{"@type":"ListItem","position":4,"url":"https://www.ohmzone.space/insulation-thickness-calculator.html","name":"Pipe & Vessel Insulation Thickness Calculator","inLanguage":"en"}],"inLanguage":"en"}</script>
 <style>body{background:#0b1220;color:#e5edf7;font-family:system-ui,sans-serif;margin:0;padding:24px;line-height:1.55}main{max-width:880px;margin:auto}a{color:#38bdf8}h1{font-size:28px}.alt{color:#94a3b8}ul{list-style:none;padding:0}li{background:#111c30;border:1px solid #1e2c47;border-radius:12px;padding:14px 16px;margin:10px 0}li a{font-weight:600;text-decoration:none;font-size:17px}li span{display:block;color:#a8b8cc;font-size:14px;margin-top:4px}nav a{margin-right:14px}</style>
-</head><body><main>
-<nav><a href="index.html">OhmZone</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
-<h1>Thermal & Pressure Calculators</h1>
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style></head><body><main>
+<nav><a href="/">OhmZone</a><a href="about.html">About</a><a href="contact.html">Contact</a><div class="lang-switch" style="display:inline-block;margin-left:14px"><a id="btn-en" href="/category-thermal.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}" style="margin-right:8px;font-weight:700;text-decoration:underline" class="active" aria-current="true">EN</a><a id="btn-fr" href="/fr/category-thermal.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}" style="margin-right:8px">FR</a><a id="btn-zh" href="/zh/category-thermal.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" style="margin-right:8px">中文</a><a id="btn-es" href="/es/category-thermal.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}" style="margin-right:8px">ES</a></div></nav>
+<h1>Thermal &amp; Pressure Calculators</h1>
 <p class="alt">Calculateurs thermiques et de pression · 热与压力计算器 · Calculadoras térmicas y de presión</p>
 <p>Heat conduction, insulation thickness, thermal expansion and thin-wall pressure vessel tools (ASTM C680, ASHRAE). Every tool cites its standard clauses and data sources, with auditable formulas and a worked example. Free, no sign-up, in English, French, Chinese and Spanish.</p>
 <p>4 tools:</p>
-<ul><li><a href="thermal-expansion-calculator.html">Thermal Expansion Calculator (ΔL &amp; Restrained Stress) / Calcul de dilatation thermique (ΔL et contrainte de retenue)</a><span>Linear thermal expansion ΔL = α·L·ΔT, heated/cooled length, thermal strain and fully-restrained stress and force, with steel, aluminium, copper, concrete and PVC presets.</span></li><li><a href="pressure-vessel-calculator.html">Thin-Wall Pressure Vessel Calculator (Hoop Stress) / Calcul d&#x27;appareil sous pression à paroi mince (contrainte circonférentielle)</a><span>Thin cylindrical shell membrane stresses: hoop σh = p·r/t, longitudinal, sphere comparison, von Mises, utilisation vs S·E and screening thickness from pressure, diameter and wall.</span></li><li><a href="heat-conduction-calculator.html">Heat Conduction Calculator (Fourier)</a><span>Steady conduction through a flat wall: heat rate, flux and thermal resistance.</span></li><li><a href="insulation-thickness-calculator.html">Pipe &amp; Vessel Insulation Thickness Calculator</a><span>Insulation thickness for pipes and flat vessel walls by maximum heat loss, maximum surface temperature or condensation control — ASTM C680 method, standard thicknesses.</span></li></ul>
+<ul><li><a href="thermal-expansion-calculator.html">Thermal Expansion Calculator (ΔL &amp; Restrained Stress) / Calcul de dilatation thermique (ΔL et contrainte de retenue)</a><span>Linear thermal expansion ΔL = α·L·ΔT, heated/cooled length, thermal strain and fully-restrained stress and force, with steel, aluminium, copper, concrete and PVC presets.</span></li><li><a href="pressure-vessel-calculator.html">Thin-Wall Pressure Vessel Calculator (Hoop Stress) / Calcul d'appareil sous pression à paroi mince (contrainte circonférentielle)</a><span>Thin cylindrical shell membrane stresses: hoop σh = p·r/t, longitudinal, sphere comparison, von Mises, utilisation vs S·E and screening thickness from pressure, diameter and wall.</span></li><li><a href="heat-conduction-calculator.html">Heat Conduction Calculator (Fourier)</a><span>Steady conduction through a flat wall: heat rate, flux and thermal resistance.</span></li><li><a href="insulation-thickness-calculator.html">Pipe &amp; Vessel Insulation Thickness Calculator</a><span>Insulation thickness for pipes and flat vessel walls by maximum heat loss, maximum surface temperature or condensation control — ASTM C680 method, standard thicknesses.</span></li></ul>
 <p class="alt">Preliminary-design aids only — verify against the current code edition and manufacturer data.</p>
 </main></body></html>

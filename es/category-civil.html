@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadoras civiles y estructurales — OhmZone, herramientas de cálculo de ingeniería</title>
+<meta name="description" content="Longitud de desarrollo y empalme de barras de refuerzo CSA A23.3, peso de barras (CSA G30.18), volumen de hormigón y herramientas de pendiente/inclinación para Canadá. Gratis, sin registro, EN/FR/中文/ES.">
+<link rel="canonical" href="https://www.ohmzone.space/es/category-civil.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/category-civil.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/category-civil.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/category-civil.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/category-civil.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/category-civil.html">
+
+
+
+
+
+<meta property="og:type" content="website"><meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Calculadoras civiles y estructurales — OhmZone, herramientas de cálculo de ingeniería"><meta property="og:description" content="Longitud de desarrollo y empalme de barras de refuerzo CSA A23.3, peso de barras (CSA G30.18), volumen de hormigón y herramientas de pendiente/inclinación para Canadá. Gratis, sin registro, EN/FR/中文/ES.">
+<meta property="og:url" content="https://www.ohmzone.space/es/category-civil.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Calculadoras civiles y estructurales — OhmZone, herramientas de cálculo de ingeniería","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.ohmzone.space/es/slope-grade-calculator.html","name":"Calculadora de pendiente e inclinación","inLanguage":"es"},{"@type":"ListItem","position":2,"url":"https://www.ohmzone.space/es/concrete-volume-calculator.html","name":"Calculadora de volumen de hormigón","inLanguage":"es"},{"@type":"ListItem","position":3,"url":"https://www.ohmzone.space/es/rebar-weight-calculator.html","name":"Calculadora de peso de barras de refuerzo — tamaños métricos CSA y estadounidenses","inLanguage":"es"},{"@type":"ListItem","position":4,"url":"https://www.ohmzone.space/es/rebar-development-lap-calculator.html","name":"Calculadora de longitud de desarrollo y empalme de barras de refuerzo","inLanguage":"es"}],"inLanguage":"es"}</script>
+<style>body{background:#0b1220;color:#e5edf7;font-family:system-ui,sans-serif;margin:0;padding:24px;line-height:1.55}main{max-width:880px;margin:auto}a{color:#38bdf8}h1{font-size:28px}.alt{color:#94a3b8}ul{list-style:none;padding:0}li{background:#111c30;border:1px solid #1e2c47;border-radius:12px;padding:14px 16px;margin:10px 0}li a{font-weight:600;text-decoration:none;font-size:17px}li span{display:block;color:#a8b8cc;font-size:14px;margin-top:4px}nav a{margin-right:14px}</style>
+<meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style></head><body><main>
+<nav><a href="/es/">OhmZone</a><a href="/es/about.html">Acerca de</a><a href="/es/contact.html">Contacto</a><div class="lang-switch" style="display:inline-block;margin-left:14px"><a id="btn-en" href="/category-civil.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}" style="margin-right:8px">EN</a><a id="btn-fr" href="/fr/category-civil.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}" style="margin-right:8px">FR</a><a id="btn-zh" href="/zh/category-civil.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" style="margin-right:8px">中文</a><a id="btn-es" href="/es/category-civil.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}" style="margin-right:8px;font-weight:700;text-decoration:underline" class="active" aria-current="true">ES</a></div></nav>
+<h1>Calculadoras civiles y estructurales</h1>
+<p class="alt">Calculateurs de génie civil et de structure · 土木与结构计算器 · Calculadoras civiles y estructurales</p>
+<p>Longitud de desarrollo y empalme de barras de refuerzo CSA A23.3, peso de barras (CSA G30.18), volumen de hormigón y herramientas de pendiente/inclinación para Canadá. Cada herramienta cita las cláusulas de las normas y las fuentes de datos aplicables, con fórmulas verificables y un ejemplo de cálculo. Gratis, sin registro, en inglés, francés, chino y español.</p>
+<p>4 herramientas:</p>
+<ul><li><a href="/es/slope-grade-calculator.html">Calculadora de pendiente e inclinación</a><span>Conversión entre pendiente en %, ángulo, relación y subida/recorrido para rampas, carreteras y drenaje.</span></li><li><a href="/es/concrete-volume-calculator.html">Calculadora de volumen de hormigón</a><span>Volumen de losa, zapata y columna con margen por desperdicio y cargas de camión.</span></li><li><a href="/es/rebar-weight-calculator.html">Calculadora de peso de barras de refuerzo — tamaños métricos CSA y estadounidenses</a><span>Peso de barras de refuerzo según tamaños métricos CSA G30.18 (10M–55M) o estadounidenses #3–#11: masa unitaria, total en kg/t con margen por empalme/desperdicio, contenido de acero en kg/m³ de hormigón.</span></li><li><a href="/es/rebar-development-lap-calculator.html">Calculadora de longitud de desarrollo y empalme de barras de refuerzo</a><span>Longitudes de desarrollo, empalme, compresión y gancho según la cláusula 12 de CSA A23.3, con comparación con ACI 318. Calculadora de longitud de desarrollo de barras CSA A23.3 para Canadá, con comparación con ACI 318.</span></li></ul>
+<p class="alt">Solo ayudas de diseño preliminar: verifique con la edición vigente del código y los datos del fabricante.</p>
+</main></body></html>

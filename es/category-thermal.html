@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadoras térmicas y de presión — OhmZone</title>
+<meta name="description" content="Herramientas de conducción térmica, espesor de aislamiento, dilatación térmica y recipientes a presión de pared delgada (ASTM C680, ASHRAE). Gratis, sin registro, EN/FR/中文/ES.">
+<link rel="canonical" href="https://www.ohmzone.space/es/category-thermal.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/category-thermal.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/category-thermal.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/category-thermal.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/category-thermal.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/category-thermal.html">
+
+
+
+
+
+<meta property="og:type" content="website"><meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Calculadoras térmicas y de presión — OhmZone"><meta property="og:description" content="Herramientas de conducción térmica, espesor de aislamiento, dilatación térmica y recipientes a presión de pared delgada (ASTM C680, ASHRAE). Gratis, sin registro, EN/FR/中文/ES.">
+<meta property="og:url" content="https://www.ohmzone.space/es/category-thermal.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Calculadoras térmicas y de presión — OhmZone","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.ohmzone.space/es/thermal-expansion-calculator.html","name":"Calculadora de dilatación térmica (ΔL y tensión de restricción)","inLanguage":"es"},{"@type":"ListItem","position":2,"url":"https://www.ohmzone.space/es/pressure-vessel-calculator.html","name":"Calculadora de recipiente a presión de pared delgada (tensión circunferencial)","inLanguage":"es"},{"@type":"ListItem","position":3,"url":"https://www.ohmzone.space/es/heat-conduction-calculator.html","name":"Calculadora de conducción térmica (Fourier)","inLanguage":"es"},{"@type":"ListItem","position":4,"url":"https://www.ohmzone.space/es/insulation-thickness-calculator.html","name":"Calculadora de espesor de aislamiento para tuberías y recipientes","inLanguage":"es"}],"inLanguage":"es"}</script>
+<style>body{background:#0b1220;color:#e5edf7;font-family:system-ui,sans-serif;margin:0;padding:24px;line-height:1.55}main{max-width:880px;margin:auto}a{color:#38bdf8}h1{font-size:28px}.alt{color:#94a3b8}ul{list-style:none;padding:0}li{background:#111c30;border:1px solid #1e2c47;border-radius:12px;padding:14px 16px;margin:10px 0}li a{font-weight:600;text-decoration:none;font-size:17px}li span{display:block;color:#a8b8cc;font-size:14px;margin-top:4px}nav a{margin-right:14px}</style>
+<meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style></head><body><main>
+<nav><a href="/es/">OhmZone</a><a href="/es/about.html">Acerca de</a><a href="/es/contact.html">Contacto</a><div class="lang-switch" style="display:inline-block;margin-left:14px"><a id="btn-en" href="/category-thermal.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}" style="margin-right:8px">EN</a><a id="btn-fr" href="/fr/category-thermal.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}" style="margin-right:8px">FR</a><a id="btn-zh" href="/zh/category-thermal.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" style="margin-right:8px">中文</a><a id="btn-es" href="/es/category-thermal.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}" style="margin-right:8px;font-weight:700;text-decoration:underline" class="active" aria-current="true">ES</a></div></nav>
+<h1>Calculadoras térmicas y de presión</h1>
+<p class="alt">Calculateurs thermiques et de pression · 热与压力计算器 · Calculadoras térmicas y de presión</p>
+<p>Herramientas de conducción térmica, espesor de aislamiento, dilatación térmica y recipientes a presión de pared delgada (ASTM C680, ASHRAE). Cada herramienta cita sus cláusulas normativas y fuentes de datos, con fórmulas verificables y un ejemplo de cálculo. Gratis, sin registro, en inglés, francés, chino y español.</p>
+<p>4 herramientas:</p>
+<ul><li><a href="/es/thermal-expansion-calculator.html">Calculadora de dilatación térmica (ΔL y tensión de restricción)</a><span>Dilatación térmica lineal ΔL = α·L·ΔT, longitud calentada/enfriada, deformación térmica y tensión y fuerza con restricción total, con valores predefinidos para acero, aluminio, cobre, hormigón y PVC.</span></li><li><a href="/es/pressure-vessel-calculator.html">Calculadora de recipiente a presión de pared delgada (tensión circunferencial)</a><span>Tensiones de membrana de una envolvente cilíndrica delgada: circunferencial σh = p·r/t, longitudinal, comparación con la esfera, von Mises, utilización frente a S·E y espesor de cribado a partir de la presión, el diámetro y la pared.</span></li><li><a href="/es/heat-conduction-calculator.html">Calculadora de conducción térmica (Fourier)</a><span>Conducción en régimen permanente a través de una pared plana: caudal de calor, flujo y resistencia térmica.</span></li><li><a href="/es/insulation-thickness-calculator.html">Calculadora de espesor de aislamiento para tuberías y recipientes</a><span>Espesor de aislamiento para tuberías y paredes planas de recipientes según la pérdida de calor máxima, la temperatura superficial máxima o el control de la condensación — método ASTM C680, espesores normalizados.</span></li></ul>
+<p class="alt">Solo ayudas de diseño preliminar: verifique con la edición vigente del código y los datos del fabricante.</p>
+</main></body></html>
