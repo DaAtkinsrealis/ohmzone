@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audibilidad de alarma de incendio &amp; pérdida en línea — OhmZone</title>
+<meta name="description" content="Calculadora de audibilidad y pérdida en línea de alarma contra incendios según NFPA 72: niveles de presión sonora y pérdida del circuito para los aparatos de notificación.">
+<link rel="canonical" href="https://www.ohmzone.space/es/fire-alarm-audibility-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/fire-alarm-audibility-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/fire-alarm-audibility-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/fire-alarm-audibility-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/fire-alarm-audibility-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/fire-alarm-audibility-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Audibilidad de alarma de incendio &amp; pérdida en línea — OhmZone">
+<meta property="og:description" content="Calculadora de audibilidad y pérdida en línea de alarma contra incendios según NFPA 72: niveles de presión sonora y pérdida del circuito para los aparatos de notificación.">
+<meta property="og:url" content="https://www.ohmzone.space/es/fire-alarm-audibility-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Audibilidad de alarma de incendio &amp; pérdida en línea — OhmZone">
+<meta name="twitter:description" content="Calculadora de audibilidad y pérdida en línea de alarma contra incendios según NFPA 72: niveles de presión sonora y pérdida del circuito para los aparatos de notificación.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Audibilidad de alarma de incendio & pérdida en línea — OhmZone","url":"https://www.ohmzone.space/es/fire-alarm-audibility-calculator.html","description":"Calculadora de audibilidad y pérdida en línea de alarma contra incendios según NFPA 72: niveles de presión sonora y pérdida del circuito para los aparatos de notificación.","inLanguage":"es","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OhmZone">
+<meta name="theme-color" content="#0a1728">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pizzip@3.1.6/dist/pizzip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docxtemplater@3.47.2/js/docxtemplater.js"></script>
+<style>
+@media print{ .no-print{display:none !important;} body{background:#fff !important;} }
+:root{
+  --bg:#080c14; --bg2:#0d1420; --panel:#111a2a; --panel-soft:#0c1220;
+  --line:#233350; --line-soft:#182238; --grid-line: rgba(96,140,196,0.09);
+  --ink:#e7edf7; --ink-dim:#8497b8; --ink-faint:#516085;
+  --trace:#3b9eff; --trace-soft:#1a3a5c; --gold:#e8b545;
+  --alarm:#ff5d77; --warn:#e3a83b; --radius:2px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;}
+body{background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:28px 28px;min-height:100vh;}
+::selection{background:var(--trace);color:#04120f;}
+a{color:var(--trace);}
+input:focus-visible, select:focus-visible, button:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
+.lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button.active, .lang-switch a.active {background:var(--trace);color:#04120f;font-weight:700;}
+
+.titleblock{border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(17,26,42,.9),rgba(13,20,32,.7));padding:18px 22px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between;}
+.titleblock .brand{display:flex;align-items:baseline;gap:12px;}
+.titleblock .brand .mark{width:34px;height:34px;border:1.5px solid var(--trace);border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--trace);font-family:'IBM Plex Mono';font-weight:700;font-size:11px;flex:none;box-shadow:0 0 14px rgba(59, 158, 255,.18) inset;}
+.titleblock h1{font-family:'IBM Plex Sans Condensed';font-weight:700;letter-spacing:.3px;font-size:20px;margin:0;text-transform:uppercase;}
+.titleblock .sub{color:var(--ink-dim);font-size:12.5px;margin-top:2px;}
+.stamp{display:grid;grid-template-columns:repeat(4,auto);gap:0 22px;font-family:'IBM Plex Mono';font-size:10.5px;color:var(--ink-dim);}
+.stamp div b{display:block;color:var(--ink-faint);font-weight:500;font-size:9px;letter-spacing:.06em;text-transform:uppercase;}
+.stamp div span{color:var(--trace);font-weight:600;font-size:12px;}
+
+.top-disclaimer{max-width:1480px;margin:14px auto 0;padding:10px 16px;border:1px solid var(--warn);background:rgba(227,168,59,.07);border-radius:var(--radius);font-size:11.5px;color:var(--ink-dim);line-height:1.6;}
+.top-disclaimer b{color:var(--warn);}
+
+.app{display:grid;grid-template-columns:400px 1fr;gap:1px;background:var(--line);max-width:1480px;margin:0 auto;}
+@media (max-width:1000px){ .app{grid-template-columns:1fr;} }
+.steps{background:var(--bg2);padding:18px 16px 40px;display:flex;flex-direction:column;gap:14px;}
+.canvas-col{background:var(--line);display:flex;flex-direction:column;gap:1px;}
+.canvas-col > *{background:var(--bg2);}
+
+.step{border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--panel-soft);overflow:hidden;}
+.step-head{display:flex;align-items:center;gap:10px;padding:11px 13px;background:var(--panel);cursor:pointer;user-select:none;border-bottom:1px solid var(--line-soft);}
+.step-num{font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:var(--bg);background:var(--trace);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
+.step.optional .step-num{background:var(--ink-faint);color:var(--bg2);}
+.step.optional.on .step-num{background:var(--gold);}
+.step-title{font-size:13px;font-weight:600;letter-spacing:.2px;flex:1;}
+.step-title small{display:block;font-weight:400;color:var(--ink-dim);font-size:10.5px;margin-top:1px;}
+.chev{color:var(--ink-faint);font-size:11px;transition:transform .15s;}
+.step.closed .chev{transform:rotate(-90deg);}
+.step-body{padding:13px;display:flex;flex-direction:column;gap:11px;}
+.step.closed .step-body{display:none;}
+
+label.field{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--ink-dim);}
+label.field b{color:var(--ink);font-weight:500;font-size:12px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+input[type=number],input[type=text],select{background:var(--bg2);border:1px solid var(--line);color:var(--ink);font-family:'IBM Plex Mono';font-size:13px;padding:8px 9px;border-radius:var(--radius);width:100%;}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238497b8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:26px;}
+input:focus,select:focus{border-color:var(--trace);}
+
+.seg{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;width:max-content;flex-wrap:wrap;}
+.seg button{background:transparent;border:none;color:var(--ink-dim);font-family:'IBM Plex Mono';font-size:10.5px;padding:5px 12px;cursor:pointer;}
+.seg button.active{background:var(--trace);color:#04120f;font-weight:600;}
+
+.switch{position:relative;width:34px;height:19px;flex:none;}
+.switch input{opacity:0;width:0;height:0;position:absolute;}
+.switch .track{position:absolute;inset:0;background:var(--line);border-radius:20px;transition:.15s;}
+.switch .track:before{content:'';position:absolute;width:13px;height:13px;left:3px;top:3px;background:var(--ink-dim);border-radius:50%;transition:.15s;}
+.switch input:checked + .track{background:var(--trace-soft);border:1px solid var(--trace);}
+.switch input:checked + .track:before{transform:translateX(15px);background:var(--trace);}
+
+.hint{font-size:10.5px;color:var(--ink-faint);line-height:1.5;}
+.hint em{color:var(--ink-dim);font-style:normal;}
+.example-btn{align-self:flex-start;font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:#0a1220;background:var(--trace);border:1px solid var(--trace);padding:9px 16px;border-radius:20px;cursor:pointer;box-shadow:0 4px 12px -4px var(--trace-soft);}
+.example-btn:hover{filter:brightness(1.08);}
+.add-btn{font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:#0a1220;background:var(--gold);border:1px solid var(--gold);padding:6px 12px;border-radius:6px;cursor:pointer;align-self:flex-start;}
+.add-btn:hover{filter:brightness(1.06);}
+.item-row{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);font-size:11.5px;}
+.item-row .lbl{flex:1;color:var(--ink);}
+.item-row .lbl small{display:block;color:var(--ink-faint);font-size:9.5px;}
+.item-row button{background:transparent;border:none;color:var(--alarm);cursor:pointer;font-size:14px;padding:2px 6px;}
+.empty-note{font-size:11px;color:var(--ink-faint);font-style:italic;padding:8px 2px;}
+
+.panel{padding:16px;}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;gap:10px;flex-wrap:wrap;}
+.panel-head h2{font-family:'IBM Plex Sans Condensed';font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-dim);margin:0;font-weight:600;}
+.panel-head .tag{font-family:'IBM Plex Mono';font-size:10px;color:var(--ink-faint);}
+
+.result-grid{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:center;}
+@media (max-width:640px){ .result-grid{grid-template-columns:1fr;} }
+.gauge-box{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.gauge-num{font-family:'IBM Plex Mono';font-weight:700;font-size:26px;color:var(--gold);text-align:center;}
+.gauge-lbl{font-size:10px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.1em;text-align:center;}
+.stat-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media (max-width:480px){ .stat-list{grid-template-columns:1fr;} }
+.stat{border:1px solid var(--line-soft);border-radius:var(--radius);padding:9px 11px;background:var(--panel-soft);}
+.stat .k{font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;}
+.stat .v{font-family:'IBM Plex Mono';font-size:15px;font-weight:600;margin-top:3px;}
+.stat.hot{border-color:var(--gold);background:linear-gradient(180deg,rgba(232,181,69,.08),transparent);}
+.stat.hot .v{color:var(--gold);}
+
+.risk-box{border-radius:var(--radius);padding:11px 13px;margin-top:12px;font-size:12px;line-height:1.6;border:1px solid;}
+.risk-ok{border-color:var(--trace);background:rgba(59, 158, 255,.06);color:var(--ink-dim);}
+.risk-warn{border-color:var(--warn);background:rgba(227,168,59,.08);color:var(--ink-dim);}
+.risk-alarm{border-color:var(--alarm);background:rgba(255,93,119,.08);color:var(--ink-dim);}
+.risk-box b{color:var(--ink);}
+
+.ref-table{width:100%;border-collapse:collapse;font-size:11px;}
+.ref-table th,.ref-table td{padding:6px 8px;border-bottom:1px solid var(--line-soft);text-align:left;}
+.ref-table th{color:var(--ink-faint);font-weight:500;text-transform:uppercase;font-size:9px;letter-spacing:.06em;}
+.ref-table td{color:var(--ink-dim);font-family:'IBM Plex Mono';}
+
+.ledger{display:flex;flex-direction:column;}
+.lstep{padding:13px 16px;border-bottom:1px solid var(--line-soft);display:grid;grid-template-columns:26px 1fr;gap:12px;}
+.lstep:last-child{border-bottom:none;}
+.lstep .ln{font-family:'IBM Plex Mono';color:var(--ink-faint);font-size:11px;padding-top:2px;}
+.lstep h3{margin:0 0 5px;font-size:12.5px;font-weight:600;color:var(--ink);}
+.lstep .formula{font-family:'IBM Plex Mono';font-size:12px;color:var(--trace);background:rgba(59, 158, 255,.06);padding:8px 10px;border-radius:var(--radius);border:1px solid var(--trace-soft);margin:6px 0;overflow-x:auto;white-space:pre;}
+.cite{font-size:9.5px;color:var(--ink-faint);margin-top:6px;line-height:1.5;border-left:2px solid var(--line);padding-left:8px;}
+.cite b{color:var(--ink-dim);font-weight:500;}
+.clause{font-family:'IBM Plex Mono';font-size:9.5px;color:var(--gold);background:rgba(232,181,69,.08);border:1px solid rgba(232,181,69,.25);border-radius:3px;padding:1px 5px;margin-right:4px;white-space:nowrap;}
+
+footer.note{max-width:1480px;margin:22px auto 60px;padding:0 16px;font-size:10.5px;color:var(--ink-faint);line-height:1.7;}
+footer.note b{color:var(--ink-dim);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* OhmZone aesthetic unification 2026-12-19 */
+.diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+body{font-size:15px;line-height:1.6;letter-spacing:.002em}
+.panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+.sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
+label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
+input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+input{padding-right:14px;font-family:var(--mono)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
+.io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
+.io-row label{min-height:2.7em}
+.io-total{padding-top:34px;text-align:right;font-size:17px}
+.io-del{margin-top:30px;height:48px;border-color:rgba(248,113,113,.45);color:#FCA5A5;background:rgba(127,29,29,.14)}
+.io-del:hover{background:rgba(127,29,29,.3)}
+.io-sub{font-size:12px!important}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
+</style>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fire Alarm Audibility & Line Loss","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/es/fire-alarm-audibility-calculator.html","description":"Calculadora de audibilidad y pérdida en línea de alarma contra incendios según NFPA 72: niveles de presión sonora y pérdida del circuito para los aparatos de notificación.","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"es"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/es/","inLanguage":"es"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
+<body>
+<a href="/es/" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
+<div class="lang-switch no-print">
+  <a id="btn-en" class="" href="/fire-alarm-audibility-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
+  <a id="btn-fr" href="/fr/fire-alarm-audibility-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" href="/zh/fire-alarm-audibility-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" class="active" href="/es/fire-alarm-audibility-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}" aria-current="true">ES</a>
+</div>
+
+<div class="titleblock">
+  <div class="brand">
+    <div class="mark">FA</div>
+    <div>
+      <h1 id="titleH1">Audibilidad de alarma de incendio &amp; pérdida en línea</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">Última actualización: <time datetime="2026-12-22">2026-12-22</time></p>
+      <div class="sub" id="titleSub">Audibilidad de notificación y pérdida del circuito de audio — NFPA 72 Capítulo 18</div><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Se usan a menudo juntos</h2><p>Combínala con <a href="/es/encoder-speed-calculator.html">Pulsos de encoder y velocidad lineal</a>, <a href="/es/load-diagram.html">Unifilar de carga de la planta</a>, <a href="/es/sprinkler-hydraulic-calculator.html">Hidráulica de rociadores</a> y <a href="/es/shaft-torque-power-calculator.html">Par y potencia en el eje</a>. Para comprobaciones cercanas, consulta <a href="/es/bearing-life-calculator.html">Vida útil del rodamiento L10</a>, <a href="/es/gear-ratio-calculator.html">Relación de engranajes y distancia entre centros</a> y <a href="/es/beam-deflection-calculator.html">Deflexión de viga</a>.</p></section>
+    </div>
+  </div>
+  <div class="stamp">
+    <div><b id="lblDwg">N.º de plano</b><span>FA-001</span></div>
+    <div><b id="lblScale">Escala</b><span>NTS</span></div>
+    <div><b id="lblMethod">Método</b><span>NFPA 72</span></div>
+    <div><b id="lblRev">Rev</b><span id="revTag">2026-12-24</span></div>
+  </div>
+</div>
+
+<div class="top-disclaimer no-print">
+  <b id="topDiscB">Solo ayuda preliminar de cribado.</b> <span id="topDiscTxt">Esta herramienta aplica los objetivos estándar de audibilidad del Capítulo 18 de NFPA 72 (modo público/privado/área de dormir) mediante el modelo de atenuación por distancia de la ley del inverso del cuadrado y una asignación representativa de pérdida en paredes, además del método estándar de pérdida de tensión del circuito de audio de fin de línea convertido a dB. No incluye una base de datos de dispositivos del fabricante: ingrese el dBA nominal de cada dispositivo a 10 ft desde la hoja de datos real. Los cálculos finales de audibilidad y pérdida en línea deben documentarse y presentarse según los requisitos de la AHJ y ser revisados por un profesional calificado en alarma de incendio, idealmente confirmados mediante inspección de campo/medición de puesta en servicio.</span>
+</div>
+
+<div class="app">
+  <div class="steps">
+    <button class="example-btn" id="loadExample">▸ <span id="loadExampleTxt">Cargar ejemplo</span></button>
+
+    <!-- STEP 1: MODE & AMBIENT -->
+    <div class="step" id="step1">
+      <div class="step-head" data-toggle="step1">
+        <div class="step-num">1</div>
+        <div class="step-title" id="step1Title">Modo y sonido ambiental <small id="step1Small">Etiqueta, modo de notificación, niveles ambientales medidos</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblTag">Etiqueta de espacio / circuito</b>
+          <input type="text" id="eqTag" placeholder="e.g. AREA-1">
+        </label>
+        <label class="field"><b id="lblMode">Modo de notificación</b>
+          <select id="modeSel">
+            <option value="public" selected="">Modo público</option>
+            <option value="private">Modo privado</option>
+          </select>
+        </label>
+        <label class="field" style="flex-direction:row;align-items:center;gap:8px;">
+          <input type="checkbox" id="sleepingOn" style="width:auto;">
+          <span id="lblSleepingOn">Área de dormitorio (aplicar la regla de 75 dBA en la almohada)</span>
+        </label>
+        <div class="row2">
+          <label class="field"><b id="lblAmbAvg">Sonido ambiente promedio (dBA)</b>
+            <input type="number" id="ambAvg" value="50" min="0" step="1">
+          </label>
+          <label class="field"><b id="lblAmbMax">Sonido ambiental máximo, ≥60s (dBA)</b>
+            <input type="number" id="ambMax" value="55" min="0" step="1">
+          </label>
+        </div>
+        <div class="hint" id="hintStep1">El modo público requiere el mayor entre el ambiente promedio +15 dBA o el ambiente máximo (sostenido ≥60s) +5 dBA, según NFPA 72 §18.4.3/18.4.4. El modo privado requiere el ambiente promedio +10 dBA según §18.4.5. En zonas de dormitorio se aplica un mínimo de 75 dBA en la almohada (o la regla estándar, la que sea mayor). Los niveles de sonido ambiental medidos deben reflejar las condiciones reales de campo cuando sea posible.</div>
+      </div>
+    </div>
+
+    <!-- STEP 2: DEVICE & DISTANCE -->
+    <div class="step" id="step2">
+      <div class="step-head" data-toggle="step2">
+        <div class="step-num">2</div>
+        <div class="step-title" id="step2Title">Dispositivo y distancia <small id="step2Small">Salida nominal, distancia y obstrucciones hasta el oyente</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblDevDba">Salida nominal del dispositivo a 10 ft (dBA)</b>
+          <input type="number" id="devDba" value="90" min="50" max="120" step="1">
+        </label>
+        <div class="row2">
+          <label class="field"><b id="lblDistance">Distancia al oyente más lejano (ft)</b>
+            <input type="number" id="distance" value="30" min="1" step="1">
+          </label>
+          <label class="field"><b id="lblWalls">Paredes/tabiques atravesados</b>
+            <input type="number" id="numWalls" value="0" min="0" step="1">
+          </label>
+        </div>
+        <label class="field"><b id="lblLenUnit">Unidad de longitud</b>
+          <div class="seg" id="lenUnitSeg">
+            <button data-u="ft" class="active" data-oz-en="ft">ft</button>
+            <button data-u="m" data-oz-en="m">m</button>
+          </div>
+        </label>
+        <div class="hint" id="hintStep2">La presión sonora sigue la ley del inverso del cuadrado: cada duplicación de la distancia desde la fuente reduce el nivel en aproximadamente 6 dB (20×log10 de la relación de distancias). Cada pared o tabique atravesado se aplica aquí como un margen representativo de −15 dB; la atenuación real de la pared varía significativamente según el tipo de construcción y debe verificarse para espacios críticos.</div>
+      </div>
+    </div>
+
+    <!-- STEP 3: AUDIO CIRCUIT LINE LOSS -->
+    <div class="step optional" id="step3">
+      <div class="step-head" data-toggle="step3">
+        <div class="step-num">3</div>
+        <div class="step-title" id="step3Title">Pérdida de línea del circuito de audio <span style="color:var(--ink-faint)" id="optionalTag3">(opcional)</span><small id="step3Small">Circuito de altavoces de tensión constante (25V/70.7V)</small></div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" id="audioOn"><span class="track"></span>
+        </label>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblAmpV">Tensión de línea del amplificador</b>
+          <div class="seg" id="ampVSeg">
+            <button data-u="25" class="active" data-oz-en="25 V">25 V</button>
+            <button data-u="70.7" data-oz-en="70.7 V">70.7 V</button>
+          </div>
+        </label>
+        <div class="row2">
+          <label class="field"><b id="lblTotalW">Total de derivaciones de altavoces conectadas (W)</b>
+            <input type="number" id="totalW" value="15" min="0.1" step="0.1">
+          </label>
+          <label class="field"><b id="lblAwgAudio">Calibre del conductor (AWG, cobre)</b>
+            <select id="awgAudioSel">
+              <option value="18">18 AWG</option>
+              <option value="16" selected="">16 AWG</option>
+              <option value="14">14 AWG</option>
+              <option value="12">12 AWG</option>
+            </select>
+          </label>
+        </div>
+        <label class="field"><b id="lblAudioLength">Longitud del tendido en un sentido (ft)</b>
+          <input type="number" id="audioLength" value="300" min="1" step="1">
+        </label>
+        <label class="field"><b id="lblTargetLoss">Pérdida máxima objetivo (dB)</b>
+          <div class="seg" id="targetLossSeg">
+            <button data-u="0.5" class="active" data-oz-en="0.5 dB (recommended)">0.5 dB (recomendado)</button>
+            <button data-u="1.0" data-oz-en="1.0 dB (max allowed)">1.0 dB (máx. permitido)</button>
+          </div>
+        </label>
+        <div class="hint" id="hintStep3">La guía del Anexo de NFPA 72 suele citar 0.5 dB como objetivo de diseño recomendado para la pérdida del circuito de audio, con 1.0 dB como pérdida máxima permitida comúnmente aplicada — confirme los criterios específicos de diseño del proyecto. Este cálculo usa el mismo método de caída de tensión al final de la línea que la herramienta de circuitos de aparatos de notificación, convertido a un valor de pérdida en dB.</div>
+      </div>
+    </div>
+  </div>
+  <div class="canvas-col">
+    <div class="panel">
+      <div class="panel-head"><h2 id="resultTitle">Resultado — Verificación de audibilidad</h2></div>
+      <div class="result-grid">
+        <div class="gauge-box">
+          <div class="gauge-num" id="gaugeNum">80.5</div>
+          <div class="gauge-lbl" id="gaugeLbl">dBA en el oyente</div>
+        </div>
+        <div class="stat-list">
+          <div class="stat hot"><div class="k" id="lblStatReqDba">Mínimo requerido</div><div class="v" id="statReqDba">65.0 dBA</div></div>
+          <div class="stat"><div class="k" id="lblStatMargin">Margen</div><div class="v" id="statMargin">+15.5 dB</div></div>
+          <div class="stat"><div class="k" id="lblStatDistLoss">Atenuación por distancia</div><div class="v" id="statDistLoss">−9.5 dB</div></div>
+          <div class="stat"><div class="k" id="lblStatWallLoss">Pérdida por pared/tabique</div><div class="v" id="statWallLoss">−0.0 dB</div></div>
+          <div class="stat"><div class="k" id="lblStatCeiling">Límite máximo de presión sonora</div><div class="v" id="statCeiling">≤110 dBA ✓</div></div>
+          <div class="stat"><div class="k" id="lblStatModeUsed">Criterio gobernante</div><div class="v" id="statModeUsed">avg+15</div></div>
+        </div>
+      </div>
+      <div id="verdictBox"><div class="risk-box risk-ok"><b>Objetivo de audibilidad alcanzado.</b> Los 80.5 dBA estimados en el oyente cumplen el mínimo requerido de 65.0 dBA.</div></div>
+      <div id="audioBox"></div>
+    </div>
+
+    <div class="panel no-print" style="border:none;background:transparent;">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;font-size:11.5px;color:var(--ink-dim);">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLedger" checked="" style="width:auto;">
+          <span id="lblIncludeLedger">Incluir el registro de cálculo en el informe</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLogo" checked="" style="width:auto;">
+          <span id="lblIncludeLogo">Incluir la marca OhmZone en el informe</span>
+        </label>
+      </div>
+      <div class="btn-row" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="printBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">🖨 Imprimir / Guardar como PDF</button>
+        <button id="exportWordBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📄 Exportar estudio (Word)</button>
+        <button id="exportExcelBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📊 Exportar estudio (Excel)</button>
+      </div>
+      <div style="border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;">
+        <div class="field"><b id="lblUploadTemplate">Plantilla de informe (.docx, opcional)</b>
+          <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:2px;"><button type="button" id="templateFileBtn" style="padding:8px 14px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;font-size:12.5px;">Elegir archivo</button><span id="templateFileName" style="font-size:12px;color:var(--ink-dim,#9fb3c8);word-break:break-all;">Ningún archivo elegido</span></span>
+          <input type="file" id="templateFile" accept=".docx" style="display:none;" aria-label="Elegir archivo (.docx)">
+        </div>
+        <div id="templateStatus" style="font-size:11px;color:var(--trace);margin-top:4px;"></div>
+        <div class="hint" id="hintUploadTemplate" style="margin-top:6px;">Suba la plantilla de Word de su empresa para aplicar su marca a las exportaciones. La plantilla debe contener marcadores de texto sin formato exactamente como se muestran: {tag} {date} {mode} {reqDba} {dbaAtListener} {margin} {distLoss} {wallLoss} {audioLoss} {result}. Escriba cada etiqueta de una sola vez sin interrupción: la autocorrección y la revisión ortográfica de Word pueden dividir una etiqueta entre fragmentos internos.</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="ledgerTitle">Registro de cálculo</h2><span class="tag" id="ledgerTag">cláusula por cláusula</span></div>
+      <div class="ledger" id="ledger"><div class="lstep"><div class="ln">01</div><div><h3><span class="clause">NFPA 72 §18.4.3 / §18.4.4 / §18.4.5</span>Audibilidad mínima requerida</h3><div class="formula">public: max(avg+15, max+5) = max(65.0, 60.0) = 65.0 dBA
+private: avg+10 = 60.0 dBA
+Modo seleccionado: Modo público → Mínimo requerido = 65.0 dBA</div><div class="cite">El criterio rector es el mayor entre la regla aplicable basada en el nivel ambiente y, en áreas de descanso, el mínimo de 75 dBA.</div></div></div><div class="lstep"><div class="ln">02</div><div><h3><span class="clause">Inverse-square law (commonly applied)</span>Atenuación por distancia</h3><div class="formula">dB(distance) = 20×log10(d/10 ft) = 20×log10(30/10 ft) = 9.54 dB</div><div class="cite">El nivel de presión sonora disminuye en 20×log10(relación) para una fuente puntual que sigue la ley del inverso del cuadrado: el modelo acústico estándar, equivalente a −6 dB por duplicación de la distancia.</div></div></div><div class="lstep"><div class="ln">03</div><div><h3><span class="clause">Representative allowance</span>Pérdida por pared/tabique</h3><div class="formula">Paredes atravesadas = 0 × 15 dB = 0.0 dB</div><div class="cite">Para fines de planificación se usa comúnmente un valor representativo de −15 dB por pared/división atravesada — la atenuación real depende en gran medida de la construcción (placa de yeso frente a mampostería frente a aberturas de puerta) y debe verificarse en campo para aplicaciones críticas.</div></div></div><div class="lstep"><div class="ln">04</div><div><h3><span class="clause">≤110 dBA ceiling</span>Nivel estimado en el oyente frente al requisito</h3><div class="formula">dBA(listener) = dBA(10 ft) − dist.loss − wall loss
+             = 90.0 − 9.54 − 0.0
+             = 80.46 dBA
+Margen = 15.46 dB → APROBADO</div><div class="cite">Compara la salida nominal del dispositivo, reducida por pérdidas de distancia y obstrucción, con el mínimo requerido establecido en el Paso 1. NFPA 72 también limita la presión sonora total a 110 dBA máximo.</div></div></div></div>
+    </div>
+  </div>
+</div>
+
+<footer class="note" id="footerNote"><b>Notas sobre el método y los datos.</b> Esta herramienta aplica los criterios de audibilidad del <b>Capítulo 18 de NFPA 72</b>: el modo público requiere el mayor entre el nivel sonoro ambiental promedio +15 dBA o el nivel sonoro ambiental máximo (sostenido ≥60 segundos) +5 dBA (§18.4.3/18.4.4); el modo privado requiere el nivel ambiental promedio +10 dBA (§18.4.5); las áreas de dormitorio requieren un mínimo de 75 dBA en la almohada, aplicado aquí como criterio rector cuando supera la regla basada en el nivel ambiental. La presión sonora total se limita a un máximo de 110 dBA. La <b>atenuación por distancia</b> utiliza el modelo acústico estándar de la ley del inverso del cuadrado (20×log10 de la relación de distancia desde la distancia de referencia nominal de 10 ft del dispositivo), equivalente a los −6 dB por duplicación de la distancia citados comúnmente. La <b>pérdida por pared/divisoria</b> se aplica como un valor representativo de −15 dB por cada pared atravesada, una estimación de nivel de planificación de uso común: la atenuación real varía considerablemente según el tipo de construcción (placa de yeso, mampostería, aberturas de puertas, etc.) y debe verificarse en campo para espacios críticos. El cálculo opcional de <b>pérdida en la línea del circuito de audio</b> aplica el mismo método de caída de tensión en el extremo de línea (EOL) usado en otras partes de este tablero de herramientas (VD = 2×L×I×R/1000, usando la resistencia del conductor de cobre de la Tabla 8 del Capítulo 9 del NEC), convertido a una cifra en decibeles mediante dB = 20×log10(V_source/V_end) para un circuito de altavoces de tensión constante (25V o 70.7V): la guía del anexo de NFPA 72 cita comúnmente 0.5 dB como objetivo de diseño recomendado y 1.0 dB como pérdida máxima permitida de aplicación común; confirme los criterios de diseño específicos del proyecto. Esta herramienta no incluye una base de datos de candelas/dBA de dispositivos del fabricante, no modela la acústica compleja de salas ni campos sonoros reverberantes, y no realiza cálculos de batería, caída de tensión/carga NAC ni espaciamiento de detectores: esos son módulos separados. Solo es una ayuda preliminar de planificación; los cálculos finales de audibilidad y pérdida en línea deben ser documentados, presentados y revisados según los requisitos de la autoridad competente por un profesional calificado en alarma de incendio, y deben confirmarse mediante estudio de campo/medición de puesta en servicio según NFPA 72.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+function fmt(n,d=2){ if(n===undefined||n===null||isNaN(n)) return "\u2014"; return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+let currentLang = 'en';
+let state = { mode:"public", ampV:"25", targetLoss:"0.5" };
+
+/* Length unit: distances are stored internally in feet (the device rating is
+   quoted at 10 ft); the ft/m toggle only changes the displayed/input unit
+   for the two actual distances (listener distance, audio run length).
+   The 10 ft rated reference is a manufacturer benchmark and is never
+   converted as a value -- in metric mode it is shown as 3.048 m (ref).
+   Shared key 'ohmzone-unit' with the other tool pages; validated here so a
+   stale value from another page cannot mislead this one. */
+const FT_PER_M = 3.28084;
+let lenUnit = 'ft';
+try { const u = localStorage.getItem('ohmzone-unit'); if (u === 'm' || u === 'ft') lenUnit = u; } catch(e) {}
+function lenToFt(v){ return lenUnit === 'm' ? v * FT_PER_M : v; }
+function lenDisplay(ft){ return lenUnit === 'm' ? ft / FT_PER_M : ft; }
+function lenUnitLabel(){ return lenUnit === 'ft' ? (currentLang === 'fr' ? 'pi' : 'ft') : 'm'; }
+function lenStr(ft, d){ return fmt(lenDisplay(ft), d === undefined ? 0 : d) + ' ' + lenUnitLabel(); }
+/* rated reference distance: 10 ft = 3.048 m (benchmark, value never converted) */
+function refLabel(){ return lenUnit === 'm' ? (currentLang === 'fr' ? '3,048 m' : '3.048 m') : (currentLang === 'fr' ? '10 pi' : '10 ft'); }
+function distLabel(){ return UI[currentLang].lblDistance + ' (' + lenUnitLabel() + ')'; }
+function audioLenLabel(){ return UI[currentLang].lblAudioLength + ' (' + lenUnitLabel() + ')'; }
+function devDbaLabel(){ return lenUnit === 'm' ? UI[currentLang].lblDevDbaM : UI[currentLang].lblDevDba; }
+function setLenInput(id, ftVal){ $(id).value = lenUnit === 'm' ? Math.round(ftVal / FT_PER_M * 10) / 10 : Math.round(ftVal); $(id).step = lenUnit === 'm' ? '0.1' : '1'; }
+
+document.querySelectorAll(".step-head").forEach(h=>{
+  h.addEventListener("click", ()=>{ $(h.dataset.toggle).classList.toggle("closed"); });
+});
+function wireOptionalToggle(stepId, checkboxId){
+  const cb = $(checkboxId), step = $(stepId);
+  const sync = ()=> step.classList.toggle("on", cb.checked);
+  cb.addEventListener("change", ()=>{ sync(); recalc(); });
+  sync();
+}
+wireOptionalToggle("step3","audioOn");
+
+function wireSeg(segId, stateKey){
+  $(segId).addEventListener("click", e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    document.querySelectorAll("#"+segId+" button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    state[stateKey] = b.dataset.u;
+    recalc();
+  });
+}
+wireSeg("ampVSeg","ampV");
+wireSeg("targetLossSeg","targetLoss");
+$("modeSel").addEventListener("change", ()=>{ state.mode = $("modeSel").value; recalc(); });
+
+$("lenUnitSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const u = b.dataset.u; if(u === lenUnit) return;
+  const curDistFt = lenToFt(parseFloat($("distance").value)||0);
+  const curAudioFt = lenToFt(parseFloat($("audioLength").value)||0);
+  document.querySelectorAll("#lenUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u===u));
+  lenUnit = u;
+  try { localStorage.setItem('ohmzone-unit', u); } catch(e) {}
+  setLenInput("distance", curDistFt);
+  setLenInput("audioLength", curAudioFt);
+  applyStaticI18n();
+  recalc();
+});
+/* honour a stored unit preference on load (default HTML is ft / 30, 300) */
+(function(){
+  document.querySelectorAll("#lenUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u===lenUnit));
+  if(lenUnit === 'm'){ setLenInput("distance", 30); setLenInput("audioLength", 300); }
+})();
+
+["eqTag","ambAvg","ambMax","devDba","distance","numWalls","totalW","audioLength"].forEach(id=>{
+  $(id).addEventListener("input", recalc);
+  $(id).addEventListener("change", recalc);
+});
+$("sleepingOn").addEventListener("change", recalc);
+$("awgAudioSel").addEventListener("change", recalc);
+
+$("loadExample").addEventListener("click", ()=>{
+  $("eqTag").value = "AREA-1";
+  $("modeSel").value = "public"; state.mode = "public";
+  $("sleepingOn").checked = false;
+  $("ambAvg").value = 50; $("ambMax").value = 58;
+  $("devDba").value = 90; setLenInput("distance", 35); $("numWalls").value = 0;
+  $("audioOn").checked = true;
+  state.ampV = "25";
+  document.querySelectorAll("#ampVSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u==="25"));
+  $("totalW").value = 15; $("awgAudioSel").value = "16"; setLenInput("audioLength", 300);
+  state.targetLoss = "0.5";
+  document.querySelectorAll("#targetLossSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u==="0.5"));
+  wireOptionalToggle("step3","audioOn");
+  recalc();
+});
+
+/* ===== core calc ===== */
+const WIRE_R = {"18":6.385, "16":4.016, "14":2.525, "12":1.588};
+
+function calcAll(){
+  const mode = state.mode;
+  const sleeping = $("sleepingOn").checked;
+  const ambAvg = parseFloat($("ambAvg").value)||0;
+  const ambMax = parseFloat($("ambMax").value)||0;
+
+  const publicReq = Math.max(ambAvg+15, ambMax+5);
+  const privateReq = ambAvg+10;
+  let reqDba, criterion;
+  if(mode==="public"){
+    reqDba = publicReq;
+    criterion = (ambAvg+15 >= ambMax+5) ? "avg+15" : "max+5";
+  } else {
+    reqDba = privateReq;
+    criterion = "avg+10";
+  }
+  if(sleeping && 75 > reqDba){ reqDba = 75; criterion = "sleeping75"; }
+
+  const devDba = parseFloat($("devDba").value)||0;
+  const distRaw = parseFloat($("distance").value);
+  const distance = isNaN(distRaw) ? 10 : lenToFt(distRaw);
+  const numWalls = parseFloat($("numWalls").value)||0;
+
+  const distLoss = 20*Math.log10(Math.max(distance,1)/10);
+  const wallLoss = numWalls*15;
+  const dbaAtListener = devDba - distLoss - wallLoss;
+  const margin = dbaAtListener - reqDba;
+  const pass = dbaAtListener >= reqDba;
+  const ceilingOk = dbaAtListener <= 110;
+
+  const audioOn = $("audioOn").checked;
+  const ampV = parseFloat(state.ampV);
+  const totalW = parseFloat($("totalW").value)||0;
+  const awgAudio = $("awgAudioSel").value;
+  const R = WIRE_R[awgAudio];
+  const audioRaw = parseFloat($("audioLength").value);
+  const audioLength = isNaN(audioRaw) ? 0 : lenToFt(audioRaw);
+  const targetLoss = parseFloat(state.targetLoss);
+
+  let audioI=null, audioVD=null, audioVend=null, dbLoss=null, audioPass=null;
+  if(audioOn){
+    audioI = totalW/ampV;
+    audioVD = 2*audioLength*audioI*R/1000;
+    audioVend = ampV - audioVD;
+    dbLoss = 20*Math.log10(ampV/audioVend);
+    audioPass = dbLoss <= targetLoss;
+  }
+
+  return {mode, sleeping, ambAvg, ambMax, reqDba, criterion, devDba, distance, numWalls,
+    distLoss, wallLoss, dbaAtListener, margin, pass, ceilingOk,
+    audioOn, ampV, totalW, awgAudio, R, audioLength, targetLoss,
+    audioI, audioVD, audioVend, dbLoss, audioPass, tag: $("eqTag").value.trim()};
+}
+
+function recalc(){
+  const L = UI[currentLang];
+  const d = calcAll();
+
+  $("gaugeNum").textContent = fmt(d.dbaAtListener,1);
+  $("statReqDba").textContent = fmt(d.reqDba,1)+" dBA";
+  $("statMargin").textContent = (d.margin>=0?"+":"")+fmt(d.margin,1)+" dB";
+  $("statDistLoss").textContent = "\u2212"+fmt(d.distLoss,1)+" dB";
+  $("statWallLoss").textContent = "\u2212"+fmt(d.wallLoss,1)+" dB";
+  $("statCeiling").textContent = d.ceilingOk ? "\u2264110 dBA \u2713" : ">110 dBA \u2717";
+  $("statModeUsed").textContent = L["crit_"+d.criterion] || d.criterion;
+  $("revTag").textContent = new Date().toISOString().slice(0,10);
+
+  const verdictBox = $("verdictBox");
+  if(d.pass && d.ceilingOk){
+    verdictBox.innerHTML = "<div class=\"risk-box risk-ok\"><b>"+L.passTitle+"</b> "+L.passBody.replace('{dba}',fmt(d.dbaAtListener,1)).replace('{req}',fmt(d.reqDba,1))+"</div>";
+  } else if(!d.pass){
+    verdictBox.innerHTML = "<div class=\"risk-box risk-alarm\"><b>"+L.failTitle+"</b> "+L.failBody.replace('{dba}',fmt(d.dbaAtListener,1)).replace('{req}',fmt(d.reqDba,1))+"</div>";
+  } else {
+    verdictBox.innerHTML = "<div class=\"risk-box risk-warn\"><b>"+L.ceilingFailTitle+"</b> "+L.ceilingFailBody.replace('{dba}',fmt(d.dbaAtListener,1))+"</div>";
+  }
+
+  const audioBox = $("audioBox");
+  if(d.audioOn){
+    if(d.audioPass){
+      audioBox.innerHTML = "<div class=\"risk-box risk-ok\"><b>"+L.audioPassTitle+"</b> "+L.audioPassBody.replace('{loss}',fmt(d.dbLoss,3)).replace('{target}',fmt(d.targetLoss,1))+"</div>";
+    } else {
+      audioBox.innerHTML = "<div class=\"risk-box risk-alarm\"><b>"+L.audioFailTitle+"</b> "+L.audioFailBody.replace('{loss}',fmt(d.dbLoss,3)).replace('{target}',fmt(d.targetLoss,1))+"</div>";
+    }
+  } else {
+    audioBox.innerHTML = "";
+  }
+
+  renderLedger(d);
+  window._lastResults = d;
+}
+
+/* ===== ledger ===== */
+function buildLedgerSteps(d){
+  const L = UI[currentLang];
+  const steps = [];
+
+  steps.push({num:1, title:L.ls1Title, clause:"NFPA 72 \u00a718.4.3 / \u00a718.4.4 / \u00a718.4.5", note:L.ls1Note, formula:
+"public: max(avg+15, max+5) = max(" + fmt(d.ambAvg+15,1) + ", " + fmt(d.ambMax+5,1) + ") = " + fmt(Math.max(d.ambAvg+15,d.ambMax+5),1) + " dBA\n" +
+"private: avg+10 = " + fmt(d.ambAvg+10,1) + " dBA\n" +
+(d.sleeping ? "sleeping area: 75 dBA minimum (governs if higher)\n" : "") +
+L.modeSelectedLbl + ": " + (d.mode==="public"?L.modePublic:L.modePrivate) + " \u2192 " + L.reqDbaLbl + " = " + fmt(d.reqDba,1) + " dBA"});
+
+  steps.push({num:2, title:L.ls2Title, clause:"Inverse-square law (commonly applied)", note:L.ls2Note, formula:
+"dB(distance) = 20\u00d7log10(d/" + refLabel() + ") = 20\u00d7log10(" + (lenUnit==='m'?fmt(lenDisplay(d.distance),1):fmt(d.distance,0)) + "/" + refLabel() + ") = " + fmt(d.distLoss,2) + " dB"});
+
+  steps.push({num:3, title:L.ls3Title, clause:"Representative allowance", note:L.ls3Note, formula:
+L.wallCountLbl + " = " + d.numWalls + " \u00d7 15 dB = " + fmt(d.wallLoss,1) + " dB"});
+
+  steps.push({num:4, title:L.ls4Title, clause:"\u2264110 dBA ceiling", note:L.ls4Note, formula:
+"dBA(listener) = dBA(" + refLabel() + ") \u2212 dist.loss \u2212 wall loss\n" +
+"             = " + fmt(d.devDba,1) + " \u2212 " + fmt(d.distLoss,2) + " \u2212 " + fmt(d.wallLoss,1) + "\n" +
+"             = " + fmt(d.dbaAtListener,2) + " dBA\n" +
+L.marginLbl + " = " + fmt(d.margin,2) + " dB \u2192 " + (d.pass?L.resultPass:L.resultFail)});
+
+  if(d.audioOn){
+    steps.push({num:5, title:L.ls5Title, clause:"NFPA 72 Annex (0.5/1.0 dB guidance)", note:L.ls5Note, formula:
+"I = P/V = " + fmt(d.totalW,2) + "/" + fmt(d.ampV,1) + " = " + fmt(d.audioI,3) + " A\n" +
+"VD = 2\u00d7L\u00d7I\u00d7R/1000 = 2\u00d7" + lenStr(d.audioLength, lenUnit==='m'?1:0) + (lenUnit==='m'?" ("+fmt(d.audioLength,0)+" ft)":"") + "\u00d7" + fmt(d.audioI,3) + "\u00d7" + fmt(d.R,3) + "/1000 = " + fmt(d.audioVD,3) + " V\n" +
+"V_end = " + fmt(d.ampV,1) + " \u2212 " + fmt(d.audioVD,3) + " = " + fmt(d.audioVend,3) + " V\n" +
+"dB loss = 20\u00d7log10(V/V_end) = 20\u00d7log10(" + fmt(d.ampV,1) + "/" + fmt(d.audioVend,3) + ") = " + fmt(d.dbLoss,3) + " dB \u2192 " + (d.audioPass?L.resultPass:L.resultFail)});
+  }
+  return steps;
+}
+function renderLedger(d){
+  const steps = buildLedgerSteps(d);
+  $("ledger").innerHTML = steps.map(function(s){ return "<div class=\"lstep\"><div class=\"ln\">" + String(s.num).padStart(2,'0') + "</div><div>" +
+    "<h3><span class=\"clause\">" + s.clause + "</span>" + s.title + "</h3><div class=\"formula\">" + s.formula + "</div><div class=\"cite\">" + s.note + "</div></div></div>"; }).join("");
+}
+
+/* ===== report ===== */
+function buildReportPageHTML(d, includeLedger, includeLogo){
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  const cell = function(k,v){ return "<td style=\"padding:2.5pt 6pt 2.5pt 0;color:#333;font-size:9.5pt;white-space:nowrap;\">" + k + "</td><td style=\"padding:2.5pt 14pt 2.5pt 0;font-weight:600;font-size:9.5pt;border-bottom:0.5pt solid #ddd;\">" + v + "</td>"; };
+  const gridRows = function(pairs){
+    let html = "";
+    for(let i=0;i<pairs.length;i+=2){
+      const a = pairs[i], b = pairs[i+1];
+      html += "<tr>" + cell(a[0],a[1]) + (b?cell(b[0],b[1]):"<td></td><td></td>") + "</tr>";
+    }
+    return html;
+  };
+  const sectionHead = function(t){ return "<div style=\"font-size:9.5pt;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1pt solid #1a1a1a;padding-bottom:2pt;margin:12pt 0 5pt;\">" + t + "</div>"; };
+
+  const inputPairs = [
+    [L.lblMode, d.mode==="public"?L.modePublic:L.modePrivate], [L.lblSleepingOnShort, d.sleeping?L.yes:L.no],
+    [L.lblAmbAvg, fmt(d.ambAvg,1)+" dBA"], [L.lblAmbMax, fmt(d.ambMax,1)+" dBA"],
+    [devDbaLabel(), fmt(d.devDba,1)+" dBA"], [distLabel(), lenStr(d.distance, lenUnit==='m'?1:0)]
+  ];
+  const resultPairs = [
+    [L.gaugeLbl, fmt(d.dbaAtListener,1)+" dBA"], [L.lblStatReqDba, fmt(d.reqDba,1)+" dBA"],
+    [L.lblStatMargin, fmt(d.margin,1)+" dB"], [L.lblStatDistLoss, fmt(d.distLoss,1)+" dB"],
+    [L.lblStatWallLoss, fmt(d.wallLoss,1)+" dB"], [L.xlsResult, (d.pass&&d.ceilingOk)?L.passWord:L.failWord]
+  ];
+  if(d.audioOn){
+    resultPairs.push(["dB loss (audio)", fmt(d.dbLoss,3)+" dB"]);
+    resultPairs.push(["", ""]);
+  }
+
+  let ledgerHtml = "";
+  if(includeLedger){
+    const steps = buildLedgerSteps(d);
+    ledgerHtml = sectionHead(L.ledgerTitle) + "<table style=\"width:100%;border-collapse:collapse;\">" +
+      steps.map(function(s){ return "<tr>" +
+        "<td style=\"padding:5pt 8pt 5pt 0;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;font-weight:700;vertical-align:top;\">" + String(s.num).padStart(2,'0') + "</td>" +
+        "<td style=\"padding:5pt 8pt;border-bottom:0.5pt solid #e5e5e5;vertical-align:top;\">" +
+          "<div style=\"font-size:8.5pt;font-weight:700;margin-bottom:2pt;\"><span style=\"color:#b8860b;font-family:'Courier New',monospace;font-size:7.5pt;margin-right:5pt;\">" + s.clause + "</span>" + s.title + "</div>" +
+          "<div style=\"font-family:'Courier New',monospace;font-size:8pt;color:#333;line-height:1.5;\">" + s.formula.split("\n").map(function(l){ return l===""?"&nbsp;":l; }).join("<br>") + "</div>" +
+          "<div style=\"font-size:7.5pt;color:#888;margin-top:3pt;\">" + s.note + "</div>" +
+        "</td></tr>"; }).join("") + "</table>";
+  }
+
+  return "" +
+  "<div style=\"font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;background:#fff;padding:4pt 2pt;font-size:9.5pt;line-height:1.4;\">" +
+    "<table style=\"width:100%;border-collapse:collapse;border-bottom:1.5pt solid #1a1a1a;padding-bottom:6pt;margin-bottom:4pt;\">" +
+      "<tr><td style=\"font-size:13pt;font-weight:700;padding-bottom:6pt;\">" + $('titleH1').textContent + "</td>" +
+      "<td style=\"text-align:right;font-size:8.5pt;color:#555;padding-bottom:6pt;\">" + (includeLogo?'\u03a9 OHMZONE':'') + "</td></tr>" +
+      "<tr><td style=\"font-size:9pt;color:#333;\"><b>" + L.lblTag + ":</b> " + (d.tag || L.untitledTag) + "&nbsp;&nbsp;<b>" + L.lblMethod + ":</b> NFPA 72</td>" +
+      "<td style=\"text-align:right;font-size:8.5pt;color:#555;\">" + today + "</td></tr>" +
+    "</table>" +
+    sectionHead(L.repInputData) +
+    "<table style=\"width:100%;border-collapse:collapse;\">" + gridRows(inputPairs) + "</table>" +
+    sectionHead(L.repResults) +
+    "<table style=\"width:100%;border-collapse:collapse;\">" + gridRows(resultPairs) + "</table>" +
+    ledgerHtml +
+    "<p style=\"font-size:7.5pt;color:#888;margin-top:14pt;border-top:0.5pt solid #ddd;padding-top:6pt;\">" + L.disclaimerBody + "</p>" +
+  "</div>";
+}
+
+function downloadBlob(content, mime, filename){
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+}
+
+$("printBtn").addEventListener("click", function(){
+  const d = window._lastResults;
+  if(!d) return;
+  const html = buildReportPageHTML(d, $("includeLedger").checked, $("includeLogo").checked);
+  const w = window.open("", "_blank");
+  w.document.write("<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>" + $('titleH1').textContent + "</title>" +
+  "<style>body{margin:0;padding:18px;} @media print{body{padding:0;}}</style></head>" +
+  '<body>' + html + '<scr' + 'ipt>window.onload=function(){window.print();}</scr' + 'ipt><div class=\'oz-site-nav\' style=\'text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85\'><a href=\'about.html\'>About</a> · <a href=\'contact.html\'>Contact</a> · <a href=\'privacy.html\'>Privacy Policy</a> · <a href=\'terms.html\'>Terms of Use</a></div></body></html>');
+  w.document.close();
+});
+
+/* ===== report template upload ===== */
+let uploadedTemplateBuffer = null, uploadedTemplateName = "";
+$("templateFile").addEventListener("change", function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){ uploadedTemplateBuffer = ev.target.result; uploadedTemplateName = file.name; inspectTemplate(file.name); };
+  reader.readAsArrayBuffer(file);
+});
+function templateTagValues(d){
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  return {
+    tag: d.tag || L.untitledTag, date: today,
+    mode: d.mode==="public"?L.modePublic:L.modePrivate,
+    reqDba: fmt(d.reqDba,1)+" dBA", dbaAtListener: fmt(d.dbaAtListener,1)+" dBA",
+    margin: fmt(d.margin,1)+" dB", distLoss: fmt(d.distLoss,1)+" dB", wallLoss: fmt(d.wallLoss,1)+" dB",
+    audioLoss: d.audioOn?fmt(d.dbLoss,3)+" dB":"\u2014",
+    result: (d.pass&&d.ceilingOk)?L.passWord:L.failWord
+  };
+}
+function showTemplateStatus(msg, color){ const el=$("templateStatus"); if(el){ el.textContent=msg; el.style.color=color||"var(--trace)"; } }
+function inspectTemplate(fileName){
+  const L = UI[currentLang];
+  const known = Object.keys(templateTagValues(window._lastResults || calcAll()));
+  try{
+    const zip = new PizZip(uploadedTemplateBuffer);
+    let xml = "";
+    Object.keys(zip.files).forEach(function(name){
+      if(/^word\/(document|header\d*|footer\d*)\.xml$/.test(name)) xml += zip.files[name].asText();
+    });
+    const plain = xml.replace(/<[^>]+>/g, "");
+    const found = known.filter(function(k){ return plain.includes("{"+k+"}"); });
+    const missing = known.filter(function(k){ return !found.includes(k); });
+    const allTags = Array.from(plain.matchAll(/\{([a-zA-Z0-9_]+)\}/g)).map(function(m){ return m[1]; });
+    const unknown = Array.from(new Set(allTags.filter(function(t){ return !known.includes(t); })));
+    let msg = L.templateLoadedMsg.replace("{name}", fileName) + " \u2014 ";
+    let color = "var(--trace)";
+    if(found.length === 0){ msg += L.templateNoTagsFound; color = "var(--alarm)"; }
+    else {
+      msg += L.templateTagsFound.replace("{n}", found.length).replace("{total}", known.length);
+      if(missing.length) msg += " " + L.templateTagsMissing.replace("{list}", missing.join(", "));
+      if(unknown.length){ msg += " " + L.templateTagsUnknown.replace("{list}", unknown.join(", ")); color = "var(--warn)"; }
+      if(missing.length && !unknown.length) color = "var(--warn)";
+    }
+    showTemplateStatus(msg, color);
+  } catch(err){
+    console.error(err);
+    showTemplateStatus(L.templateErrorMsg + " " + (err.message||""), "var(--alarm)");
+  }
+}
+function exportWithTemplate(d){
+  const L = UI[currentLang];
+  try{
+    const zip = new PizZip(uploadedTemplateBuffer);
+    const docx = new window.docxtemplater(zip, { paragraphLoop:true, linebreaks:true, nullGetter:function(p){ return "\u00ab"+(p.value||"?")+"\u00bb"; } });
+    docx.render(templateTagValues(d));
+    const out = docx.getZip().generate({ type:"blob", mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+    const url = URL.createObjectURL(out);
+    const a = document.createElement("a"); a.href=url; a.download="fire_alarm_audibility_calc.docx";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    showTemplateStatus(L.templateExportOk, "var(--trace)");
+  } catch(err){
+    console.error(err);
+    let detail = err.message || String(err);
+    if(err.properties && err.properties.errors && err.properties.errors.length){
+      detail = err.properties.errors.map(function(e){ return (e.properties&&e.properties.explanation?e.properties.explanation:e.message); }).join(" \u00b7 ");
+    }
+    showTemplateStatus(L.templateErrorMsg+" "+detail, "var(--alarm)");
+    alert(L.templateErrorMsg+"\n\n"+detail);
+    exportWithBuiltInLayout(d);
+  }
+}
+function exportWithBuiltInLayout(d){
+  const html = buildReportPageHTML(d, $("includeLedger").checked, $("includeLogo").checked);
+  const doc = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>" +
+  "<head><meta charset=\"utf-8\"><title>Fire Alarm Audibility</title>" +
+  "<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--></head><body>" + html + "</body></html>";
+  downloadBlob(doc, "application/msword", "fire_alarm_audibility_calc.doc");
+}
+$("exportWordBtn").addEventListener("click", function(){
+  const d = window._lastResults;
+  if(!d) return;
+  if(uploadedTemplateBuffer) exportWithTemplate(d); else exportWithBuiltInLayout(d);
+});
+
+$("exportExcelBtn").addEventListener("click", function(){
+  const d = window._lastResults;
+  if(!d) return;
+  const L = UI[currentLang];
+  const wb = XLSX.utils.book_new();
+  const main = [
+    [L.repInputData,""],
+    [L.lblTag, d.tag || L.untitledTag],
+    [L.lblMode, d.mode==="public"?L.modePublic:L.modePrivate], [L.lblSleepingOnShort, d.sleeping?L.yes:L.no],
+    [L.lblAmbAvg, fmt(d.ambAvg,1)], [L.lblAmbMax, fmt(d.ambMax,1)],
+    [devDbaLabel(), fmt(d.devDba,1)], [distLabel(), lenStr(d.distance, lenUnit==='m'?1:0)], [L.lblWalls, d.numWalls],
+    ["",""], [L.repResults,""],
+    [L.gaugeLbl, fmt(d.dbaAtListener,1)], [L.lblStatReqDba, fmt(d.reqDba,1)],
+    [L.lblStatMargin, fmt(d.margin,1)], [L.lblStatDistLoss, fmt(d.distLoss,1)], [L.lblStatWallLoss, fmt(d.wallLoss,1)]
+  ];
+  if(d.audioOn){ main.push(["", ""]); main.push(["dB loss (audio circuit)", fmt(d.dbLoss,3)]); }
+  main.push(["",""]); main.push([L.disclaimerLbl, L.disclaimerBody]);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(main), "Audibility");
+
+  if($("includeLedger").checked){
+    const led = [["#","Formula","Note"]];
+    buildLedgerSteps(d).forEach(function(s){
+      led.push([String(s.num).padStart(2,'0')+" \u2014 "+s.title,"",""]);
+      s.formula.split("\n").forEach(function(l){ if(l.trim()!=="") led.push(["", l, ""]); });
+      led.push(["","",s.note]); led.push(["","",""]);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(led), "Calculation Ledger");
+  }
+  XLSX.writeFile(wb, "fire_alarm_audibility_calc.xlsx");
+});
+
+/* ===================== i18n ===================== */
+const UI = {
+  en: {
+    titleH1:"Fire Alarm Audibility &amp; Line Loss", titleSub:"Notification audibility and audio circuit loss — NFPA 72 Chapter 18",
+    lblDwg:"Dwg No.", lblScale:"Scale", lblMethod:"Method", lblRev:"Rev",
+    topDiscB:"Preliminary screening aid only.",
+    topDiscTxt:"This tool applies the standard NFPA 72 Chapter 18 audibility targets (public/private/sleeping-area mode) using the inverse-square-law distance attenuation model and a representative wall-loss allowance, plus the standard end-of-line audio circuit voltage-loss method converted to dB. It does not include a manufacturer device database \u2014 enter each device's rated dBA at 10 ft from the actual datasheet. Final audibility and line-loss calculations must be documented and submitted per the AHJ's requirements and reviewed by a qualified fire alarm professional, ideally confirmed by field survey/commissioning measurement.",
+    loadExampleTxt:"Load example",
+    step1Title:"Mode & Ambient Sound", step1Small:"Tag, notification mode, measured ambient levels",
+    lblTag:"Space / circuit tag", lblMode:"Notification mode", modePublic:"Public mode", modePrivate:"Private mode",
+    lblSleepingOn:"Sleeping area (apply 75 dBA at pillow rule)", lblSleepingOnShort:"Sleeping area",
+    lblAmbAvg:"Average ambient sound (dBA)", lblAmbMax:"Maximum ambient sound, \u226560s (dBA)",
+    hintStep1:"Public mode requires the greater of average ambient +15 dBA or maximum ambient (sustained \u226560s) +5 dBA, per NFPA 72 \u00a718.4.3/18.4.4. Private mode requires average ambient +10 dBA per \u00a718.4.5. In sleeping areas, a minimum of 75 dBA at the pillow (or the standard rule, whichever is greater) applies. Measured ambient sound levels should reflect actual field conditions where possible.",
+    step2Title:"Device & Distance", step2Small:"Rated output, distance and obstructions to the listener",
+    lblDevDba:"Device rated output at 10 ft (dBA)", lblDevDbaM:"Device rated output at 3.048 m (ref) (dBA)", lblDistance:"Distance to farthest listener", lblLenUnit:"Length unit", lblWalls:"Walls/partitions crossed",
+    hintStep2:"Sound pressure follows the inverse-square law: each doubling of distance from the source reduces level by approximately 6 dB (20\u00d7log10 of the distance ratio). Each wall or partition crossed is applied here as a representative \u221215 dB allowance \u2014 actual wall attenuation varies significantly by construction type and should be verified for critical spaces.",
+    step3Title:"Audio Circuit Line Loss", optionalTag3:"(optional)", step3Small:"Constant-voltage speaker circuit (25V/70.7V)",
+    lblAmpV:"Amplifier line voltage", lblTotalW:"Total connected speaker taps (W)", lblAwgAudio:"Wire gauge (AWG, copper)",
+    lblAudioLength:"One-way run length", lblTargetLoss:"Target maximum loss (dB)",
+    hintStep3:"NFPA 72 Annex guidance commonly cites 0.5 dB as a recommended design target for audio circuit loss, with 1.0 dB as a commonly applied maximum allowed loss \u2014 confirm the specific project design criteria. This calculation uses the same end-of-line voltage-drop method as the notification appliance circuit tool, converted to a dB loss figure.",
+    resultTitle:"Result \u2014 Audibility Check", gaugeLbl:"dBA at listener",
+    lblStatReqDba:"Required minimum", lblStatMargin:"Margin", lblStatDistLoss:"Distance attenuation",
+    lblStatWallLoss:"Wall/partition loss", lblStatCeiling:"Max sound pressure limit", lblStatModeUsed:"Governing criterion",
+    passTitle:"Audibility target met.", passBody:"Estimated {dba} dBA at the listener meets the {req} dBA required minimum.",
+    failTitle:"Audibility target not met \u2014 review.", failBody:"Estimated {dba} dBA at the listener is below the {req} dBA required minimum \u2014 consider a higher-output device, reduced distance/obstruction, or an additional appliance.",
+    ceilingFailTitle:"Estimated level exceeds the 110 dBA ceiling.", ceilingFailBody:"Estimated {dba} dBA exceeds the NFPA 72 maximum total sound pressure of 110 dBA \u2014 review device selection or placement.",
+    audioPassTitle:"Audio circuit loss within target.", audioPassBody:"Calculated loss {loss} dB is within the {target} dB target.",
+    audioFailTitle:"Audio circuit loss exceeds target \u2014 review.", audioFailBody:"Calculated loss {loss} dB exceeds the {target} dB target \u2014 consider a larger wire gauge, a shorter run, a higher line voltage (e.g. 70.7V instead of 25V), or fewer taps per circuit.",
+    lblIncludeLedger:"Include Calculation Ledger in report", lblIncludeLogo:"Include OhmZone brand mark in report",
+    printBtnLabel:"\ud83d\udda8 Print / Save as PDF", exportWordLabel:"\ud83d\udcc4 Export study (Word)", exportBtnLabel:"\ud83d\udcca Export study (Excel)",
+    lblUploadTemplate:"Report template (.docx, optional)",
+    hintUploadTemplate:"Upload your firm's Word template to brand exports with it. The template must contain plain-text placeholders exactly as shown: {tag} {date} {mode} {reqDba} {dbaAtListener} {margin} {distLoss} {wallLoss} {audioLoss} {result}. Type each tag in one uninterrupted go \u2014 Word's autocorrect/spellcheck can split a tag across internal runs.",
+    templateLoadedMsg:"Template loaded: {name}", templateErrorMsg:"Could not read this file as a Word template \u2014 using the built-in layout instead.",
+    templateNoTagsFound:"no OhmZone placeholders found in this document.", templateTagsFound:"{n} of {total} placeholders found.",
+    templateTagsMissing:"Not present (will be left out): {list}.", templateTagsUnknown:"Unrecognised tags that will render as \u00abname\u00bb: {list}.", templateExportOk:"Template export completed.",
+    ledgerTitle:"Calculation Ledger", ledgerTag:"clause-by-clause",
+    ls1Title:"Required minimum audibility", ls1Note:"The governing criterion is the greater of the applicable ambient-based rule and, in sleeping areas, the 75 dBA minimum.",
+    modeSelectedLbl:"Selected mode", reqDbaLbl:"Required minimum",
+    crit_avg_15:"Average +15 dBA", crit_max_5:"Maximum +5 dBA", crit_avg_10:"Average +10 dBA (private)", crit_sleeping75:"Sleeping area, 75 dBA minimum",
+    ls2Title:"Distance attenuation", ls2Note:"Sound pressure level decreases by 20\u00d7log10(ratio) for a point source following the inverse-square law \u2014 the standard acoustic model, equivalent to \u22126 dB per doubling of distance.",
+    ls3Title:"Wall/partition loss", ls3Note:"A representative \u221215 dB per wall/partition crossed is commonly used for planning purposes \u2014 actual attenuation depends heavily on construction (gypsum board vs. masonry vs. door openings) and should be field-verified for critical applications.",
+    wallCountLbl:"Walls crossed",
+    ls4Title:"Estimated level at listener vs. requirement", ls4Note:"Compares the device's rated output, reduced by distance and obstruction losses, against the required minimum established in Step 1. NFPA 72 also caps total sound pressure at 110 dBA maximum.",
+    marginLbl:"Margin", resultPass:"PASS", resultFail:"FAIL",
+    ls5Title:"Audio circuit line loss", ls5Note:"Uses the standard end-of-line voltage-drop method (same as the notification appliance circuit tool) converted to a decibel loss figure \u2014 dB = 20\u00d7log10(V_source/V_end). NFPA 72 Annex guidance commonly cites 0.5 dB as a recommended target and 1.0 dB as a commonly applied maximum.",
+    devTableTitle:"Device Load Summary",
+    repInputData:"Input Data", repResults:"Results", untitledTag:"(untitled)", yes:"Yes", no:"No", xlsResult:"Result", passWord:"PASS", failWord:"FAIL",
+    disclaimerLbl:"Disclaimer",
+    disclaimerBody:"Preliminary screening aid only. Applies the standard NFPA 72 Chapter 18 audibility targets using the inverse-square-law distance model and a representative wall-loss allowance, plus the standard end-of-line voltage-drop method converted to dB for audio circuits. Does not include a manufacturer device database \u2014 device output values must come from actual datasheets. Final audibility and line-loss calculations must be documented and submitted per the AHJ's requirements and reviewed by a qualified fire alarm professional, ideally confirmed by field survey/commissioning measurement.",
+    footerHtml:"<b>Method &amp; data notes.</b> This tool applies the audibility criteria of <b>NFPA 72 Chapter 18</b>: public mode requires the greater of average ambient sound level +15 dBA or maximum ambient sound level (sustained \u226560 seconds) +5 dBA (\u00a718.4.3/18.4.4); private mode requires average ambient +10 dBA (\u00a718.4.5); sleeping areas require a minimum of 75 dBA at the pillow, applied here as the governing criterion when it exceeds the ambient-based rule. Total sound pressure is capped at 110 dBA maximum. <b>Distance attenuation</b> uses the standard inverse-square-law acoustic model (20\u00d7log10 of the distance ratio from the device's rated 10 ft reference distance) \u2014 equivalent to the commonly cited \u22126 dB per doubling of distance. <b>Wall/partition loss</b> is applied as a representative \u221215 dB per wall crossed, a commonly used planning-level estimate \u2014 actual attenuation varies significantly by construction type (gypsum board, masonry, door openings, etc.) and should be field-verified for critical spaces. The optional <b>audio circuit line loss</b> calculation applies the same end-of-line (EOL) voltage-drop method used elsewhere in this toolboard (VD = 2\u00d7L\u00d7I\u00d7R/1000, using NEC Chapter 9 Table 8 copper conductor resistance), converted to a decibel figure via dB = 20\u00d7log10(V_source/V_end) for a constant-voltage (25V or 70.7V) speaker circuit \u2014 NFPA 72 Annex guidance commonly cites 0.5 dB as a recommended design target and 1.0 dB as a commonly applied maximum allowed loss; confirm the specific project design criteria. This tool does not include a manufacturer device candela/dBA database, does not model complex room acoustics or reverberant sound fields, and does not perform battery, voltage drop/NAC loading, or detector spacing calculations \u2014 those are separate modules. Preliminary planning aid only; final audibility and line-loss calculations must be documented, submitted, and reviewed per the authority having jurisdiction's requirements by a qualified fire alarm professional, and should be confirmed by field survey/commissioning measurement per NFPA 72."
+  },
+  fr: {
+    titleH1:"Audibilit\u00e9 et perte de ligne d'alarme incendie", titleSub:"Audibilit\u00e9 de notification et perte de circuit audio \u2014 NFPA 72 chapitre 18",
+    lblDwg:"N\u00b0 dessin", lblScale:"\u00c9chelle", lblMethod:"M\u00e9thode", lblRev:"R\u00e9v.",
+    topDiscB:"Aide \u00e0 l'\u00e9valuation pr\u00e9liminaire seulement.",
+    topDiscTxt:"Cet outil applique les cibles d'audibilit\u00e9 standard du chapitre 18 de la NFPA 72 (mode public/priv\u00e9/zone de sommeil) en utilisant le mod\u00e8le d'att\u00e9nuation par la loi du carr\u00e9 inverse et une allocation repr\u00e9sentative de perte par cloison, plus la m\u00e9thode standard de perte de tension en fin de ligne convertie en dB. Il n'inclut pas de base de donn\u00e9es de dispositifs de fabricant \u2014 entrez le dBA nominal \u00e0 10 pi de chaque dispositif \u00e0 partir de la fiche technique r\u00e9elle. Les calculs finaux d'audibilit\u00e9 et de perte de ligne doivent \u00eatre document\u00e9s et soumis selon les exigences de l'AHJ et r\u00e9vis\u00e9s par un professionnel qualifi\u00e9 en alarme incendie, id\u00e9alement confirm\u00e9s par une mesure de relev\u00e9 sur le terrain/mise en service.",
+    loadExampleTxt:"Charger l'exemple",
+    step1Title:"Mode et son ambiant", step1Small:"Repère, mode de notification, niveaux ambiants mesurés",
+    lblTag:"Repère de l'espace / du circuit", lblMode:"Mode de notification", modePublic:"Mode public", modePrivate:"Mode privé",
+    lblSleepingOn:"Zone de sommeil (appliquer la règle de 75 dBA à l'oreiller)", lblSleepingOnShort:"Zone de sommeil",
+    lblAmbAvg:"Son ambiant moyen (dBA)", lblAmbMax:"Son ambiant maximal, \u226560s (dBA)",
+    hintStep1:"Le mode public exige le plus élevé entre le niveau ambiant moyen +15 dBA ou le niveau ambiant maximal (soutenu \u226560 secondes) +5 dBA, selon la NFPA 72 \u00a718.4.3/18.4.4. Le mode privé exige le niveau ambiant moyen +10 dBA selon \u00a718.4.5. Dans les zones de sommeil, un minimum de 75 dBA à l'oreiller (ou la règle standard, selon la valeur la plus élevée) s'applique. Les niveaux de son ambiant mesurés devraient refléter les conditions réelles sur le terrain lorsque possible.",
+    step2Title:"Dispositif et distance", step2Small:"Sortie nominale, distance et obstructions vers l'auditeur",
+    lblDevDba:"Sortie nominale du dispositif à 10 pi (dBA)", lblDevDbaM:"Sortie nominale du dispositif à 3,048 m (réf.) (dBA)", lblDistance:"Distance à l'auditeur le plus éloigné", lblLenUnit:"Unité de longueur", lblWalls:"Murs/cloisons traversés",
+    hintStep2:"La pression sonore suit la loi du carré inverse : chaque doublement de la distance par rapport à la source réduit le niveau d'environ 6 dB (20\u00d7log10 du rapport de distance). Chaque mur ou cloison traversé est appliqué ici comme une allocation représentative de \u221215 dB \u2014 l'atténuation réelle des murs varie considérablement selon le type de construction et devrait être vérifiée pour les espaces critiques.",
+    step3Title:"Perte de ligne du circuit audio", optionalTag3:"(facultatif)", step3Small:"Circuit de haut-parleurs à tension constante (25V/70,7V)",
+    lblAmpV:"Tension de ligne de l'amplificateur", lblTotalW:"Prises de haut-parleurs connectées, total (W)", lblAwgAudio:"Calibre de fil (AWG, cuivre)",
+    lblAudioLength:"Longueur de parcours aller simple", lblTargetLoss:"Perte maximale cible (dB)",
+    hintStep3:"Les directives de l'annexe de la NFPA 72 citent couramment 0,5 dB comme cible de conception recommandée pour la perte de circuit audio, avec 1,0 dB comme perte maximale couramment appliquée \u2014 confirmez les critères de conception spécifiques au projet. Ce calcul utilise la même méthode de chute de tension en fin de ligne que l'outil de circuit d'appareils de notification, convertie en une valeur de perte en dB.",
+    resultTitle:"Résultat \u2014 Vérification d'audibilité", gaugeLbl:"dBA à l'auditeur",
+    lblStatReqDba:"Minimum requis", lblStatMargin:"Marge", lblStatDistLoss:"Atténuation de distance",
+    lblStatWallLoss:"Perte par mur/cloison", lblStatCeiling:"Limite maximale de pression sonore", lblStatModeUsed:"Critère déterminant",
+    passTitle:"Cible d'audibilité atteinte.", passBody:"Les {dba} dBA estimés à l'auditeur respectent le minimum requis de {req} dBA.",
+    failTitle:"Cible d'audibilité non atteinte \u2014 à revoir.", failBody:"Les {dba} dBA estimés à l'auditeur sont sous le minimum requis de {req} dBA \u2014 envisagez un dispositif à sortie plus élevée, une distance/obstruction réduite, ou un appareil additionnel.",
+    ceilingFailTitle:"Le niveau estimé dépasse le plafond de 110 dBA.", ceilingFailBody:"Les {dba} dBA estimés dépassent la pression sonore totale maximale de 110 dBA de la NFPA 72 \u2014 révisez la sélection ou l'emplacement du dispositif.",
+    audioPassTitle:"Perte du circuit audio dans la cible.", audioPassBody:"La perte calculée de {loss} dB est dans la cible de {target} dB.",
+    audioFailTitle:"Perte du circuit audio dépasse la cible \u2014 à revoir.", audioFailBody:"La perte calculée de {loss} dB dépasse la cible de {target} dB \u2014 envisagez un calibre de fil plus grand, un parcours plus court, une tension de ligne plus élevée (ex. 70,7V au lieu de 25V), ou moins de prises par circuit.",
+    lblIncludeLedger:"Inclure le registre de calcul dans le rapport", lblIncludeLogo:"Inclure la marque OhmZone dans le rapport",
+    printBtnLabel:"\ud83d\udda8 Imprimer / Enregistrer en PDF", exportWordLabel:"\ud83d\udcc4 Exporter l'étude (Word)", exportBtnLabel:"\ud83d\udcca Exporter l'étude (Excel)",
+    lblUploadTemplate:"Modèle de rapport (.docx, facultatif)",
+    hintUploadTemplate:"Téléversez le modèle Word de votre entreprise pour habiller les exports. Le modèle doit contenir des espaces réservés en texte brut exactement comme indiqué : {tag} {date} {mode} {reqDba} {dbaAtListener} {margin} {distLoss} {wallLoss} {audioLoss} {result}. Saisissez chaque balise d'un seul coup \u2014 le correcteur/la vérification orthographique de Word peut diviser une balise.",
+    templateLoadedMsg:"Modèle chargé : {name}", templateErrorMsg:"Impossible de lire ce fichier comme modèle Word \u2014 utilisation de la mise en page intégrée à la place.",
+    templateNoTagsFound:"aucun espace réservé OhmZone trouvé dans ce document.", templateTagsFound:"{n} espaces réservés sur {total} trouvés.",
+    templateTagsMissing:"Absents (seront omis) : {list}.", templateTagsUnknown:"Balises non reconnues qui s'afficheront comme «nom» : {list}.", templateExportOk:"Export du modèle terminé.",
+    ledgerTitle:"Registre de calcul", ledgerTag:"article par article",
+    ls1Title:"Audibilité minimale requise", ls1Note:"Le critère déterminant est le plus élevé entre la règle applicable basée sur l'ambiant et, dans les zones de sommeil, le minimum de 75 dBA.",
+    modeSelectedLbl:"Mode sélectionné", reqDbaLbl:"Minimum requis",
+    crit_avg_15:"Moyenne +15 dBA", crit_max_5:"Maximum +5 dBA", crit_avg_10:"Moyenne +10 dBA (privé)", crit_sleeping75:"Zone de sommeil, minimum 75 dBA",
+    ls2Title:"Atténuation de distance", ls2Note:"Le niveau de pression sonore diminue de 20\u00d7log10(rapport) pour une source ponctuelle selon la loi du carré inverse \u2014 le modèle acoustique standard, équivalent à \u22126 dB par doublement de distance.",
+    ls3Title:"Perte par mur/cloison", ls3Note:"Une valeur représentative de \u221215 dB par mur/cloison traversé est couramment utilisée à des fins de planification \u2014 l'atténuation réelle dépend fortement de la construction (cloison sèche vs maçonnerie vs ouvertures de porte) et devrait être vérifiée sur le terrain pour les applications critiques.",
+    wallCountLbl:"Murs traversés",
+    ls4Title:"Niveau estimé à l'auditeur vs exigence", ls4Note:"Compare la sortie nominale du dispositif, réduite par les pertes de distance et d'obstruction, au minimum requis établi à l'étape 1. La NFPA 72 plafonne aussi la pression sonore totale à 110 dBA maximum.",
+    marginLbl:"Marge", resultPass:"CONFORME", resultFail:"NON CONFORME",
+    ls5Title:"Perte de ligne du circuit audio", ls5Note:"Utilise la méthode standard de chute de tension en fin de ligne (identique à l'outil de circuit d'appareils de notification) convertie en une valeur de perte en décibels \u2014 dB = 20\u00d7log10(V_source/V_fin). Les directives de l'annexe de la NFPA 72 citent couramment 0,5 dB comme cible recommandée et 1,0 dB comme maximum couramment appliqué.",
+    devTableTitle:"Sommaire des charges de dispositifs",
+    repInputData:"Données d'entrée", repResults:"Résultats", untitledTag:"(sans titre)", yes:"Oui", no:"Non", xlsResult:"Résultat", passWord:"CONFORME", failWord:"NON CONFORME",
+    disclaimerLbl:"Avis",
+    disclaimerBody:"Aide à l'évaluation préliminaire seulement. Applique les cibles d'audibilité standard du chapitre 18 de la NFPA 72 en utilisant le modèle de distance par la loi du carré inverse et une allocation représentative de perte par cloison, plus la méthode standard de chute de tension en fin de ligne convertie en dB pour les circuits audio. N'inclut pas de base de données de dispositifs de fabricant \u2014 les valeurs de sortie des dispositifs doivent provenir des fiches techniques réelles. Les calculs finaux d'audibilité et de perte de ligne doivent être documentés et soumis selon les exigences de l'AHJ et révisés par un professionnel qualifié en alarme incendie, idéalement confirmés par une mesure de relevé sur le terrain/mise en service.",
+    footerHtml:"<b>Notes sur la méthode et les données.</b> Cet outil applique les critères d'audibilité du <b>chapitre 18 de la NFPA 72</b> : le mode public exige le plus élevé entre le niveau de son ambiant moyen +15 dBA ou le niveau de son ambiant maximal (soutenu \u226560 secondes) +5 dBA (\u00a718.4.3/18.4.4); le mode privé exige la moyenne ambiante +10 dBA (\u00a718.4.5); les zones de sommeil exigent un minimum de 75 dBA à l'oreiller, appliqué ici comme critère déterminant lorsqu'il dépasse la règle basée sur l'ambiant. La pression sonore totale est plafonnée à 110 dBA maximum. L'<b>atténuation de distance</b> utilise le modèle acoustique standard de la loi du carré inverse (20\u00d7log10 du rapport de distance par rapport à la distance de référence nominale de 10 pi du dispositif) \u2014 équivalent à la valeur couramment citée de \u22126 dB par doublement de distance. La <b>perte par mur/cloison</b> est appliquée comme une valeur représentative de \u221215 dB par mur traversé, une estimation de niveau de planification couramment utilisée \u2014 l'atténuation réelle varie considérablement selon le type de construction (cloison sèche, maçonnerie, ouvertures de porte, etc.) et devrait être vérifiée sur le terrain pour les espaces critiques. Le calcul facultatif de <b>perte de ligne du circuit audio</b> applique la même méthode de chute de tension en fin de ligne (EOL) utilisée ailleurs dans ce tableau d'outils (VD = 2\u00d7L\u00d7I\u00d7R/1000, utilisant la résistance de conducteur en cuivre du tableau 8 du chapitre 9 du NEC), convertie en une valeur en décibels via dB = 20\u00d7log10(V_source/V_fin) pour un circuit de haut-parleurs à tension constante (25V ou 70,7V) \u2014 les directives de l'annexe de la NFPA 72 citent couramment 0,5 dB comme cible de conception recommandée et 1,0 dB comme perte maximale couramment appliquée; confirmez les critères de conception spécifiques au projet. Cet outil n'inclut pas de base de données candela/dBA de dispositifs de fabricant, ne modélise pas l'acoustique complexe des pièces ni les champs sonores réverbérants, et n'effectue pas les calculs de batterie, de chute de tension/charge NAC, ni d'espacement des détecteurs \u2014 ce sont des modules séparés. Aide à la planification préliminaire seulement; les calculs finaux d'audibilité et de perte de ligne doivent être documentés, soumis et révisés selon les exigences de l'autorité compétente par un professionnel qualifié en alarme incendie, et devraient être confirmés par une mesure de relevé sur le terrain/mise en service selon la NFPA 72."
+  }
+,zh:{"titleH1":"火灾报警可听度 &amp; 线路损耗","titleSub":"通知可听度与音频回路损耗 — NFPA 72 第 18 章","lblDwg":"图号","lblScale":"比例","lblMethod":"方法","lblRev":"版次","topDiscB":"仅为初步筛查辅助。","topDiscTxt":"本工具应用标准 NFPA 72 第 18 章可听度目标（公共/私人/睡眠区模式），使用平方反比距离衰减模型和代表性墙体损失余量，再加上转换为 dB 的标准线路末端音频电路电压损失法。它不包含制造商设备数据库——请根据实际数据表输入每个设备在 10 ft 处的额定 dBA。最终可听度和线路损失计算必须按 AHJ 要求记录并提交，并由有资质的火灾报警专业人员审查，最好通过现场勘测/调试测量确认。","loadExampleTxt":"加载算例","step1Title":"模式与环境声","step1Small":"位号、通知模式、实测环境声级","lblTag":"空间 / 回路标识","lblMode":"通知模式","modePublic":"公共模式","modePrivate":"私人模式","lblSleepingOn":"睡眠区域（适用枕头处 75 dBA 规则）","lblSleepingOnShort":"睡眠区域","lblAmbAvg":"平均环境声 (dBA)","lblAmbMax":"最大环境声，≥60s (dBA)","hintStep1":"按 NFPA 72 §18.4.3/18.4.4，公共模式要求取平均环境声级 +15 dBA 与最大环境声级（持续 ≥60s）+5 dBA 中的较大者。私人模式按 §18.4.5 要求平均环境声级 +10 dBA。在睡眠区域，枕边最低 75 dBA（或标准规则，取较大者）适用。测得的环境声级应尽可能反映实际现场条件。","step2Title":"设备与距离","step2Small":"额定输出、到听者的距离和障碍物","lblDevDba":"设备在 10 ft 处的额定输出 (dBA)","lblDevDbaM":"设备在 3.048 m（参考）处的额定输出 (dBA)","lblDistance":"到最远听众的距离","lblLenUnit":"长度单位","lblWalls":"穿过的墙体/隔墙","hintStep2":"声压遵循平方反比定律：距声源距离每翻倍，声级降低约 6 dB（距离比的 20×log10）。此处每穿过一面墙或隔断按代表值 −15 dB 计——实际墙体衰减因构造类型差异显著，关键空间应予核实。","step3Title":"音频电路线路损耗","optionalTag3":"（可选）","step3Small":"恒压扬声器回路 (25V/70.7V)","lblAmpV":"放大器线路电压","lblTotalW":"连接扬声器抽头总计 (W)","lblAwgAudio":"线规（AWG，铜）","lblAudioLength":"单程线路长度","lblTargetLoss":"目标最大损耗（dB）","hintStep3":"NFPA 72 附录指南通常引用 0.5 dB 作为音频回路损耗的推荐设计目标，1.0 dB 作为常用最大允许损耗 — 请确认具体项目设计标准。本计算使用与通知设备回路工具相同的末端电压降方法，换算为 dB 损耗值。","resultTitle":"结果 — 可听度校核","gaugeLbl":"听者处 dBA","lblStatReqDba":"所需最小值","lblStatMargin":"裕度","lblStatDistLoss":"距离衰减","lblStatWallLoss":"墙体/隔墙损失","lblStatCeiling":"最大声压限值","lblStatModeUsed":"控制准则","passTitle":"达到可听度目标。","passBody":"听众处估算 {dba} dBA，满足所需的最小值 {req} dBA。","failTitle":"未达到可听度目标——审查。","failBody":"听众处估算 {dba} dBA，低于所需的最小值 {req} dBA——请考虑输出更高的设备、减小距离/障碍，或增加一台器具。","ceilingFailTitle":"估算声级超过 110 dBA 上限。","ceilingFailBody":"估算 {dba} dBA 超过 NFPA 72 规定的 110 dBA 最大总声压——请复核设备选型或布置。","audioPassTitle":"音频电路损耗在目标内。","audioPassBody":"计算损耗 {loss} dB 在 {target} dB 目标范围内。","audioFailTitle":"音频电路损耗超过目标——审查。","audioFailBody":"计算损耗 {loss} dB 超过 {target} dB 目标 — 请考虑更大的线规、更短的线路、更高的线路电压（例如 70.7V 而非 25V），或每回路更少的抽头。","lblIncludeLedger":"在报告中包含计算明细账","lblIncludeLogo":"在报告中包含 OhmZone 品牌标志","printBtnLabel":"🖨 打印 / 保存为 PDF","exportWordLabel":"📄 导出研究 (Word)","exportBtnLabel":"📊 导出研究 (Excel)","lblUploadTemplate":"报告模板 (.docx，可选)","hintUploadTemplate":"上传您公司的 Word 模板，用其为导出文件加品牌。模板必须包含与所示完全一致的纯文本占位符：{tag} {date} {mode} {reqDba} {dbaAtListener} {margin} {distLoss} {wallLoss} {audioLoss} {result}。每个标签须一气呵成地输入，不得中断——Word 的自动更正/拼写检查可能把标签拆分到多个内部文本段中。","templateLoadedMsg":"模板已加载：{name}","templateErrorMsg":"无法将此文件读取为 Word 模板——改用内置布局。","templateNoTagsFound":"本文档中未找到 OhmZone 占位符。","templateTagsFound":"找到 {n} / {total} 个占位符。","templateTagsMissing":"不存在（将省略）：{list}。","templateTagsUnknown":"将显示为 «name» 的未识别标签：{list}。","templateExportOk":"模板导出完成。","ledgerTitle":"计算台账","ledgerTag":"逐条","ls1Title":"所需最小可听度","ls1Note":"决定性判据取适用的基于环境声级的规则与睡眠区域 75 dBA 最小值中的较大者。","modeSelectedLbl":"所选模式","reqDbaLbl":"所需最小值","crit_avg_15":"平均 +15 dBA","crit_max_5":"最大值 +5 dBA","crit_avg_10":"平均 +10 dBA（私人）","crit_sleeping75":"睡眠区域，最小 75 dBA","ls2Title":"距离衰减","ls2Note":"点声源声压级按平方反比定律降低 20×log10(比值)——标准声学模型，相当于距离每翻倍 −6 dB。","ls3Title":"墙体/隔墙损失","ls3Note":"规划时常用每穿过一面墙/隔断 −15 dB 的代表值——实际衰减在很大程度上取决于构造（石膏板与砌体与门洞），关键应用应现场核实。","wallCountLbl":"穿过的墙体","ls4Title":"听众处估算声级与要求","ls4Note":"将设备额定输出（扣除距离和遮挡损耗后）与第 1 步确定的所需最低值进行比较。NFPA 72 还将总声压上限设为最大 110 dBA。","marginLbl":"裕度","resultPass":"通过","resultFail":"不合格","ls5Title":"音频电路线路损耗","ls5Note":"采用标准的线路末端电压降方法（与通知电器电路工具相同），换算为分贝损失值——dB = 20×log10(V_source/V_end)。NFPA 72 附录指南通常引用 0.5 dB 为推荐目标、1.0 dB 为常用最大值。","devTableTitle":"设备负荷汇总","repInputData":"输入数据","repResults":"结果","untitledTag":"（未命名）","yes":"是","no":"否","xlsResult":"结果","passWord":"通过","failWord":"不合格","disclaimerLbl":"免责声明","disclaimerBody":"仅作初步筛查辅助。采用 NFPA 72 第 18 章标准可听度目标，以平方反比距离模型和代表性墙体损耗裕量计算，并将标准末端电压降方法换算为 dB 用于音频电路。不含制造商设备数据库——设备输出值必须取自实际数据表。最终可听度和线路损耗计算必须按 AHJ 要求记录并提交，由有资质的火灾报警专业人员审查，最好通过现场勘查/调试测量确认。","footerHtml":"<b>方法与数据说明。</b>本工具采用 <b>NFPA 72 第 18 章</b>的可听度判据：公共模式要求取平均环境声级 +15 dBA 与最大环境声级（持续 ≥60 秒）+5 dBA 中的较大者（§18.4.3/18.4.4）；私人模式要求平均环境声级 +10 dBA（§18.4.5）；睡眠区域要求枕头处最低 75 dBA，当其超过基于环境声级的规则时，在此作为控制判据。总声压上限为最高 110 dBA。<b>距离衰减</b>采用标准平方反比声学模型（与设备额定 10 ft 参考距离之距离比的 20×log10）——等同于常引用的距离每翻倍 −6 dB。<b>墙体/隔断损失</b>按每穿过一面墙代表性的 −15 dB 计，这是一种常用的规划级估算——实际衰减因构造类型（石膏板、砌体、门洞等）差异显著，关键空间应现场核实。可选的<b>音频电路线路损耗</b>计算采用本工具板其他地方使用的相同末端（EOL）电压降方法（VD = 2×L×I×R/1000，采用 NEC 第 9 章表 8 铜导线电阻），并通过 dB = 20×log10(V_source/V_end) 换算为分贝值，适用于恒压（25V 或 70.7V）扬声器电路——NFPA 72 附件指南常引用 0.5 dB 作为推荐设计目标，1.0 dB 作为常用最大允许损耗；请确认具体项目的设计判据。本工具不包含制造商设备烛光/dBA 数据库，不模拟复杂房间声学或混响声场，也不进行电池、电压降/NAC 负荷或探测器间距计算——这些是独立模块。仅为初步规划辅助工具；最终可听度和线路损耗计算必须由有资质的火灾报警专业人员按主管当局的要求编制、提交和审查，并应按 NFPA 72 通过现场调查/调试测量予以确认。"},es:{"titleH1":"Audibilidad de alarma de incendio &amp; pérdida en línea","titleSub":"Audibilidad de notificación y pérdida del circuito de audio — NFPA 72 Capítulo 18","lblDwg":"N.º de plano","lblScale":"Escala","lblMethod":"Método","lblRev":"Rev","topDiscB":"Solo ayuda preliminar de cribado.","topDiscTxt":"Esta herramienta aplica los objetivos estándar de audibilidad del Capítulo 18 de NFPA 72 (modo público/privado/área de dormir) mediante el modelo de atenuación por distancia de la ley del inverso del cuadrado y una asignación representativa de pérdida en paredes, además del método estándar de pérdida de tensión del circuito de audio de fin de línea convertido a dB. No incluye una base de datos de dispositivos del fabricante: ingrese el dBA nominal de cada dispositivo a 10 ft desde la hoja de datos real. Los cálculos finales de audibilidad y pérdida en línea deben documentarse y presentarse según los requisitos de la AHJ y ser revisados por un profesional calificado en alarma de incendio, idealmente confirmados mediante inspección de campo/medición de puesta en servicio.","loadExampleTxt":"Cargar ejemplo","step1Title":"Modo y sonido ambiental","step1Small":"Etiqueta, modo de notificación, niveles ambientales medidos","lblTag":"Etiqueta de espacio / circuito","lblMode":"Modo de notificación","modePublic":"Modo público","modePrivate":"Modo privado","lblSleepingOn":"Área de dormitorio (aplicar la regla de 75 dBA en la almohada)","lblSleepingOnShort":"Área de dormitorio","lblAmbAvg":"Sonido ambiente promedio (dBA)","lblAmbMax":"Sonido ambiental máximo, ≥60s (dBA)","hintStep1":"El modo público requiere el mayor entre el ambiente promedio +15 dBA o el ambiente máximo (sostenido ≥60s) +5 dBA, según NFPA 72 §18.4.3/18.4.4. El modo privado requiere el ambiente promedio +10 dBA según §18.4.5. En zonas de dormitorio se aplica un mínimo de 75 dBA en la almohada (o la regla estándar, la que sea mayor). Los niveles de sonido ambiental medidos deben reflejar las condiciones reales de campo cuando sea posible.","step2Title":"Dispositivo y distancia","step2Small":"Salida nominal, distancia y obstrucciones hasta el oyente","lblDevDba":"Salida nominal del dispositivo a 10 ft (dBA)","lblDevDbaM":"Salida nominal del dispositivo a 3.048 m (ref) (dBA)","lblDistance":"Distancia al oyente más lejano","lblLenUnit":"Unidad de longitud","lblWalls":"Paredes/tabiques atravesados","hintStep2":"La presión sonora sigue la ley del inverso del cuadrado: cada duplicación de la distancia desde la fuente reduce el nivel en aproximadamente 6 dB (20×log10 de la relación de distancias). Cada pared o tabique atravesado se aplica aquí como un margen representativo de −15 dB; la atenuación real de la pared varía significativamente según el tipo de construcción y debe verificarse para espacios críticos.","step3Title":"Pérdida de línea del circuito de audio","optionalTag3":"(opcional)","step3Small":"Circuito de altavoces de tensión constante (25V/70.7V)","lblAmpV":"Tensión de línea del amplificador","lblTotalW":"Total de derivaciones de altavoces conectadas (W)","lblAwgAudio":"Calibre del conductor (AWG, cobre)","lblAudioLength":"Longitud del tendido en un sentido","lblTargetLoss":"Pérdida máxima objetivo (dB)","hintStep3":"La guía del Anexo de NFPA 72 suele citar 0.5 dB como objetivo de diseño recomendado para la pérdida del circuito de audio, con 1.0 dB como pérdida máxima permitida comúnmente aplicada — confirme los criterios específicos de diseño del proyecto. Este cálculo usa el mismo método de caída de tensión al final de la línea que la herramienta de circuitos de aparatos de notificación, convertido a un valor de pérdida en dB.","resultTitle":"Resultado — Verificación de audibilidad","gaugeLbl":"dBA en el oyente","lblStatReqDba":"Mínimo requerido","lblStatMargin":"Margen","lblStatDistLoss":"Atenuación por distancia","lblStatWallLoss":"Pérdida por pared/tabique","lblStatCeiling":"Límite máximo de presión sonora","lblStatModeUsed":"Criterio gobernante","passTitle":"Objetivo de audibilidad alcanzado.","passBody":"Los {dba} dBA estimados en el oyente cumplen el mínimo requerido de {req} dBA.","failTitle":"Objetivo de audibilidad no alcanzado — revise.","failBody":"Los {dba} dBA estimados en el oyente están por debajo del mínimo requerido de {req} dBA; considere un dispositivo de mayor salida, menor distancia/obstrucción, o un aparato adicional.","ceilingFailTitle":"El nivel estimado supera el límite de 110 dBA.","ceilingFailBody":"Los {dba} dBA estimados superan la presión sonora total máxima de 110 dBA de NFPA 72; revise la selección o ubicación del dispositivo.","audioPassTitle":"Pérdida del circuito de audio dentro del objetivo.","audioPassBody":"La pérdida calculada {loss} dB está dentro del objetivo de {target} dB.","audioFailTitle":"La pérdida del circuito de audio supera el objetivo — revise.","audioFailBody":"La pérdida calculada {loss} dB supera el objetivo de {target} dB: considere un calibre de cable mayor, un recorrido más corto, una tensión de línea más alta (p. ej., 70.7V en lugar de 25V) o menos derivaciones por circuito.","lblIncludeLedger":"Incluir el registro de cálculo en el informe","lblIncludeLogo":"Incluir la marca OhmZone en el informe","printBtnLabel":"🖨 Imprimir / Guardar como PDF","exportWordLabel":"📄 Exportar estudio (Word)","exportBtnLabel":"📊 Exportar estudio (Excel)","lblUploadTemplate":"Plantilla de informe (.docx, opcional)","hintUploadTemplate":"Suba la plantilla de Word de su empresa para aplicar su marca a las exportaciones. La plantilla debe contener marcadores de texto sin formato exactamente como se muestran: {tag} {date} {mode} {reqDba} {dbaAtListener} {margin} {distLoss} {wallLoss} {audioLoss} {result}. Escriba cada etiqueta de una sola vez sin interrupción: la autocorrección y la revisión ortográfica de Word pueden dividir una etiqueta entre fragmentos internos.","templateLoadedMsg":"Plantilla cargada: {name}","templateErrorMsg":"No se pudo leer este archivo como plantilla de Word; se usará el diseño integrado.","templateNoTagsFound":"No se encontraron marcadores de OhmZone en este documento.","templateTagsFound":"Se encontraron {n} de {total} marcadores.","templateTagsMissing":"No presente (se omitirá): {list}.","templateTagsUnknown":"Etiquetas no reconocidas que se mostrarán como «name»: {list}.","templateExportOk":"Exportación de plantilla completada.","ledgerTitle":"Registro de cálculo","ledgerTag":"cláusula por cláusula","ls1Title":"Audibilidad mínima requerida","ls1Note":"El criterio rector es el mayor entre la regla aplicable basada en el nivel ambiente y, en áreas de descanso, el mínimo de 75 dBA.","modeSelectedLbl":"Modo seleccionado","reqDbaLbl":"Mínimo requerido","crit_avg_15":"Promedio +15 dBA","crit_max_5":"Máximo +5 dBA","crit_avg_10":"Promedio +10 dBA (privado)","crit_sleeping75":"Área de dormitorio, mínimo 75 dBA","ls2Title":"Atenuación por distancia","ls2Note":"El nivel de presión sonora disminuye en 20×log10(relación) para una fuente puntual que sigue la ley del inverso del cuadrado: el modelo acústico estándar, equivalente a −6 dB por duplicación de la distancia.","ls3Title":"Pérdida por pared/tabique","ls3Note":"Para fines de planificación se usa comúnmente un valor representativo de −15 dB por pared/división atravesada — la atenuación real depende en gran medida de la construcción (placa de yeso frente a mampostería frente a aberturas de puerta) y debe verificarse en campo para aplicaciones críticas.","wallCountLbl":"Paredes atravesadas","ls4Title":"Nivel estimado en el oyente frente al requisito","ls4Note":"Compara la salida nominal del dispositivo, reducida por pérdidas de distancia y obstrucción, con el mínimo requerido establecido en el Paso 1. NFPA 72 también limita la presión sonora total a 110 dBA máximo.","marginLbl":"Margen","resultPass":"APROBADO","resultFail":"NO CUMPLE","ls5Title":"Pérdida de línea del circuito de audio","ls5Note":"Usa el método estándar de caída de tensión al final de la línea (el mismo que la herramienta de circuitos de aparatos de notificación) convertido a un valor de pérdida en decibeles: dB = 20×log10(V_source/V_end). La guía del anexo de NFPA 72 suele citar 0.5 dB como objetivo recomendado y 1.0 dB como máximo aplicado comúnmente.","devTableTitle":"Resumen de cargas de dispositivos","repInputData":"Datos de entrada","repResults":"Resultados","untitledTag":"(sin título)","yes":"Sí","no":"No","xlsResult":"Resultado","passWord":"APROBADO","failWord":"NO CUMPLE","disclaimerLbl":"Aviso legal","disclaimerBody":"Solo como ayuda preliminar de evaluación. Aplica los objetivos estándar de audibilidad del Capítulo 18 de NFPA 72 usando el modelo de distancia de la ley del inverso del cuadrado y un margen representativo de pérdida en paredes, además del método estándar de caída de tensión al final de la línea convertido a dB para circuitos de audio. No incluye una base de datos de dispositivos de fabricantes: los valores de salida deben provenir de fichas técnicas reales. Los cálculos finales de audibilidad y pérdida en línea deben documentarse y presentarse según los requisitos de la AHJ y ser revisados por un profesional calificado en alarmas de incendio, idealmente confirmados mediante inspección en campo/medición de puesta en servicio.","footerHtml":"<b>Notas sobre el método y los datos.</b> Esta herramienta aplica los criterios de audibilidad del <b>Capítulo 18 de NFPA 72</b>: el modo público requiere el mayor entre el nivel sonoro ambiental promedio +15 dBA o el nivel sonoro ambiental máximo (sostenido ≥60 segundos) +5 dBA (§18.4.3/18.4.4); el modo privado requiere el nivel ambiental promedio +10 dBA (§18.4.5); las áreas de dormitorio requieren un mínimo de 75 dBA en la almohada, aplicado aquí como criterio rector cuando supera la regla basada en el nivel ambiental. La presión sonora total se limita a un máximo de 110 dBA. La <b>atenuación por distancia</b> utiliza el modelo acústico estándar de la ley del inverso del cuadrado (20×log10 de la relación de distancia desde la distancia de referencia nominal de 10 ft del dispositivo), equivalente a los −6 dB por duplicación de la distancia citados comúnmente. La <b>pérdida por pared/divisoria</b> se aplica como un valor representativo de −15 dB por cada pared atravesada, una estimación de nivel de planificación de uso común: la atenuación real varía considerablemente según el tipo de construcción (placa de yeso, mampostería, aberturas de puertas, etc.) y debe verificarse en campo para espacios críticos. El cálculo opcional de <b>pérdida en la línea del circuito de audio</b> aplica el mismo método de caída de tensión en el extremo de línea (EOL) usado en otras partes de este tablero de herramientas (VD = 2×L×I×R/1000, usando la resistencia del conductor de cobre de la Tabla 8 del Capítulo 9 del NEC), convertido a una cifra en decibeles mediante dB = 20×log10(V_source/V_end) para un circuito de altavoces de tensión constante (25V o 70.7V): la guía del anexo de NFPA 72 cita comúnmente 0.5 dB como objetivo de diseño recomendado y 1.0 dB como pérdida máxima permitida de aplicación común; confirme los criterios de diseño específicos del proyecto. Esta herramienta no incluye una base de datos de candelas/dBA de dispositivos del fabricante, no modela la acústica compleja de salas ni campos sonoros reverberantes, y no realiza cálculos de batería, caída de tensión/carga NAC ni espaciamiento de detectores: esos son módulos separados. Solo es una ayuda preliminar de planificación; los cálculos finales de audibilidad y pérdida en línea deben ser documentados, presentados y revisados según los requisitos de la autoridad competente por un profesional calificado en alarma de incendio, y deben confirmarse mediante estudio de campo/medición de puesta en servicio según NFPA 72."}};
+
+function applyStaticI18n(){
+  const L = UI[currentLang];
+  $('titleH1').innerHTML=L.titleH1; $('titleSub').textContent=L.titleSub;
+  $('lblDwg').textContent=L.lblDwg; $('lblScale').textContent=L.lblScale; $('lblMethod').textContent=L.lblMethod; $('lblRev').textContent=L.lblRev;
+  $('topDiscB').textContent=L.topDiscB; $('topDiscTxt').textContent=L.topDiscTxt;
+  $('loadExampleTxt').textContent=L.loadExampleTxt;
+  $('step1Title').childNodes[0].textContent=L.step1Title+' '; $('step1Small').textContent=L.step1Small;
+  $('lblTag').textContent=L.lblTag; $('lblMode').textContent=L.lblMode;
+  $('modeSel').options[0].textContent=L.modePublic; $('modeSel').options[1].textContent=L.modePrivate;
+  $('lblSleepingOn').textContent=L.lblSleepingOn;
+  $('lblAmbAvg').textContent=L.lblAmbAvg; $('lblAmbMax').textContent=L.lblAmbMax; $('hintStep1').textContent=L.hintStep1;
+  $('step2Title').childNodes[0].textContent=L.step2Title+' '; $('step2Small').textContent=L.step2Small;
+  $('lblDevDba').textContent=devDbaLabel(); $('lblDistance').textContent=distLabel(); $('lblLenUnit').textContent=L.lblLenUnit; $('lblWalls').textContent=L.lblWalls; $('hintStep2').textContent=L.hintStep2;
+  $('step3Title').childNodes[0].textContent=L.step3Title+' '; $('optionalTag3').textContent=L.optionalTag3; $('step3Small').textContent=L.step3Small;
+  $('lblAmpV').textContent=L.lblAmpV; $('lblTotalW').textContent=L.lblTotalW; $('lblAwgAudio').textContent=L.lblAwgAudio;
+  $('lblAudioLength').textContent=audioLenLabel(); $('lblTargetLoss').textContent=L.lblTargetLoss; $('hintStep3').textContent=L.hintStep3;
+  $('resultTitle').innerHTML=L.resultTitle; $('gaugeLbl').textContent=L.gaugeLbl;
+  $('lblStatReqDba').textContent=L.lblStatReqDba; $('lblStatMargin').textContent=L.lblStatMargin;
+  $('lblStatDistLoss').textContent=L.lblStatDistLoss; $('lblStatWallLoss').textContent=L.lblStatWallLoss;
+  $('lblStatCeiling').textContent=L.lblStatCeiling; $('lblStatModeUsed').textContent=L.lblStatModeUsed;
+  $('lblIncludeLedger').textContent=L.lblIncludeLedger; $('lblIncludeLogo').textContent=L.lblIncludeLogo;
+  $('printBtn').textContent=L.printBtnLabel; $('exportWordBtn').textContent=L.exportWordLabel; $('exportExcelBtn').textContent=L.exportBtnLabel;
+  $('lblUploadTemplate').textContent=L.lblUploadTemplate; $('hintUploadTemplate').textContent=L.hintUploadTemplate;
+  $('ledgerTitle').textContent=L.ledgerTitle; $('ledgerTag').textContent=L.ledgerTag;
+  $('footerNote').innerHTML=L.footerHtml;
+}
+
+function setLang(lang){
+  currentLang = lang;
+  $('btn-en').classList.toggle('active', lang==='en');
+  $('btn-fr').classList.toggle('active', lang==='fr');$('btn-zh').classList.toggle('active', lang==='zh');$('btn-es').classList.toggle('active', lang==='es');
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
+  applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang !== 'en') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
+  recalc();
+}
+(function(){
+  let saved='en';
+  try{ saved=localStorage.getItem('ohmzone-lang')||'en'; }catch(e){}
+  setLang(saved);
+})();
+</script>
+<div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;" data-oz-foot="© 2026 OhmZone. All rights reserved.">© 2026 OhmZone. Todos los derechos reservados.</div>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en],.seo-related [data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Localized file picker: native <input type=file> text follows the browser/OS language, not the page language, so hide it behind a custom button. */
+(function(){
+  var T={en:{choose:'Choose file',none:'No file chosen'},fr:{choose:'Choisir un fichier',none:'Aucun fichier choisi'},zh:{choose:'选择文件',none:'未选择文件'},es:{choose:'Elegir archivo',none:'Ning\u00fan archivo elegido'}};
+  function lang(){var l='en';try{l=(document.documentElement.lang||localStorage.getItem('ohmzone-lang')||'en').slice(0,2);}catch(e){}return T[l]?l:'en';}
+  var btn=document.getElementById('templateFileBtn'),name=document.getElementById('templateFileName'),inp=document.getElementById('templateFile');
+  if(!btn||!name||!inp)return;
+  function upd(){var t=T[lang()];btn.textContent=t.choose;inp.setAttribute('aria-label',t.choose+' (.docx)');if(!inp.files||!inp.files.length)name.textContent=t.none;}
+  btn.addEventListener('click',function(){inp.click();});
+  inp.addEventListener('change',function(){name.textContent=(inp.files&&inp.files.length)?inp.files[0].name:T[lang()].none;});
+  new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  upd();
+})();
+</script>
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/es/fire-alarm-audibility-calculator.html" data-oz-cite-copied="Copiado al portapapeles." data-oz-cite-failed="No se pudo copiar: selecciona el texto anterior y cópialo manualmente." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Citar esta calculadora</h2><p>Elige un formato para copiar una cita lista para usar con un enlace a esta página.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Texto sin formato</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Audibilidad de alarma de incendio &amp; pérdida en línea. OhmZone. Referencia normativa: NFPA 72. Disponible en: https://www.ohmzone.space/es/fire-alarm-audibility-calculator.html (consultado el 2026-12-24).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Audibilidad de alarma de incendio &amp; pérdida en línea. OhmZone. Referencia normativa: NFPA 72. Disponible en: https://www.ohmzone.space/es/fire-alarm-audibility-calculator.html (consultado el __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/es/fire-alarm-audibility-calculator.html"&gt;Audibilidad de alarma de incendio &amp; pérdida en línea — OhmZone&lt;/a&gt;. Referencia normativa: NFPA 72. Consultado el __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-fire-alarm-audibility-calculator,
+  author   = {{OhmZone}},
+  title    = {{Audibilidad de alarma de incendio \&amp; pérdida en línea}},
+  url      = {https://www.ohmzone.space/es/fire-alarm-audibility-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__},
+  note     = {Referencia normativa: NFPA 72}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="Calculadoras relacionadas"><h2>Calculadoras relacionadas</h2><ul><li><a href="/es/fire-alarm-battery-calculator.html">Dimensionamiento de batería de alarma de incendio</a></li><li><a href="/es/fire-alarm-voltage-drop-calculator.html">Caída de tensión de alarma de incendio y carga NAC</a></li><li><a href="/es/fire-alarm-detector-spacing-calculator.html">Espaciamiento y cobertura de detectores de alarma de incendio</a></li><li><a href="/es/fire-alarm-strobe-candela-calculator.html">Candelas de alarma de incendio</a></li><li><a href="/es/fire-alarm-slc-loop-calculator.html">Bucle SLC de alarma</a></li><li><a href="/es/bolt-torque-calculator.html">Par de apriete de pernos</a></li><li><a href="/es/analog-scaling-calculator.html">Escalado analógico 4–20 mA / 0–10 V</a></li><li><a href="/es/plc-io-planner-calculator.html">Planificador de E/S PLC y reserva</a></li><li><a href="/es/">Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE</a></li></ul></nav>
+
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>
