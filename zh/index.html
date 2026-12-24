@@ -390,7 +390,7 @@ img,svg{max-width:100%}
 .oz-home-chips-label{font-family:'Inter',sans-serif;font-size:12px;color:var(--text-tertiary);margin-right:2px}
 .oz-home-chip{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary);background:var(--panel);border:1px solid var(--panel-border);border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
 .oz-home-chip:hover{border-color:var(--panel-border-hover);color:var(--text-primary)}
-.oz-home-featured{margin:0 0 8px}
+.oz-home-featured{margin:44px 0 8px}
 .oz-home-featured h2,.oz-home-seo h2{font-family:'Inter',sans-serif;font-size:20px;margin:0 0 6px;color:var(--text-primary)}
 .oz-home-featured-sub{font-family:'Inter',sans-serif;font-size:13.5px;color:var(--text-secondary);margin:0 0 16px;line-height:1.55}
 .oz-home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -446,37 +446,7 @@ img,svg{max-width:100%}
   </div><nav class="oz-home-chips" data-oz-home="chips" aria-label="最常用">
     <span class="oz-home-chips-label">最常用</span>
     <a class="oz-home-chip" href="/zh/voltage_drop_calculator.html">电压降</a><a class="oz-home-chip" href="/zh/cable-ampacity-calculator.html">电缆载流量</a><a class="oz-home-chip" href="/zh/motor-circuit-calculator.html">电机回路</a><a class="oz-home-chip" href="/zh/short-circuit-calculator.html">短路电流</a><a class="oz-home-chip" href="/zh/conduit-fill-calculator.html">导管填充</a><a class="oz-home-chip" href="/zh/transformer_sizing_tool.html">变压器</a>
-  </nav><section class="oz-home-featured" data-oz-home="featured">
-    <h2>别处找不到的计算</h2>
-    <p class="oz-home-featured-sub">为加拿大工业口径而做的计算，通用计算器站上没有。</p>
-    <div class="oz-home-grid">
-      <a class="oz-home-card" href="/zh/harmonic-emission-calculator.html">
-        <h3>谐波发射评估</h3>
-        <p>CSA 与 Hydro-Québec 双口径限值，含谐振校核。</p>
-        <span class="oz-home-std">CSA C61000-3-6 · HQ C.25-01</span>
-      </a><a class="oz-home-card" href="/zh/plc-power-supply-calculator.html">
-        <h3>PLC 24 V DC 电源选型</h3>
-        <p>136 张 IO 卡真实电流库，选卡即算电源。</p>
-        <span class="oz-home-std">AB · Siemens · GE</span>
-      </a><a class="oz-home-card" href="/zh/control-transformer-fuse-calculator.html">
-        <h3>控制变压器熔断器选型</h3>
-        <p>CEC/NEC/CSA 熔断器口径一页对齐。</p>
-        <span class="oz-home-std">CEC 26-254 · NEC 450.3</span>
-      </a><a class="oz-home-card" href="/zh/panel-cooling-ventilation-calculator.html">
-        <h3>控制柜散热与通风</h3>
-        <p>按装机风量选 Rittal 具体风扇，不看自由风量。</p>
-        <span class="oz-home-std">IEC 60890 · Rittal SK</span>
-      </a><a class="oz-home-card" href="/zh/mv-transformer-cable-calculator.html">
-        <h3>中压变压器 — 一次侧电缆选型</h3>
-        <p>5–35 kV 加拿大中压工业一次电缆选型。</p>
-        <span class="oz-home-std">CEC · 5–35 kV</span>
-      </a><a class="oz-home-card" href="/zh/cable-tray-calculator.html">
-        <h3>电缆桥架填充</h3>
-        <p>TECK90 电缆重量与填充校核——美国站不做的加拿大电缆型式。</p>
-        <span class="oz-home-std">CSA · NEC 392</span>
-      </a>
-    </div>
-  </section>
+  </nav>
 
   <div class="cat-filter no-print" role="group" aria-label="Category filter">
     <button type="button" class="cat-btn active" data-cat="all" data-i18n="cat-all">全部</button>
@@ -948,6 +918,36 @@ img,svg{max-width:100%}
     <div class="oz-home-faq">
       <h2>常见问题</h2>
       <h3>OhmZone 免费吗？</h3><p>免费。每个计算器都在浏览器中直接运行，无需账号、无需安装，输入数据留在本机；站点由广告支持。</p><h3>计算依据什么规范？</h3><p>电气工具依据加拿大电气规范（CSA C22.1）与 CSA 标准，注明处附 NEC 对照。其他学科引用各自的标准——通风 ASHRAE、喷淋 NFPA 13、混凝土 CSA A23.3 与 ACI 318、轴承 ISO——每页都标明结果背后的条款或表格。</p><h3>结果能用于正式设计吗？</h3><p>OhmZone 是校核与初步选型的辅助工具。正式出图前，请按所在辖区采用的规范版本复核结果，并由负责该工程的工程师审核；最终设计决定属于持牌专业人士。</p>
+    </div>
+  </section><section class="oz-home-featured" data-oz-home="featured">
+    <h2>别处找不到的计算</h2>
+    <p class="oz-home-featured-sub">为加拿大工业口径而做的计算，通用计算器站上没有。</p>
+    <div class="oz-home-grid">
+      <a class="oz-home-card" href="/zh/harmonic-emission-calculator.html">
+        <h3>谐波发射评估</h3>
+        <p>CSA 与 Hydro-Québec 双口径限值，含谐振校核。</p>
+        <span class="oz-home-std">CSA C61000-3-6 · HQ C.25-01</span>
+      </a><a class="oz-home-card" href="/zh/plc-power-supply-calculator.html">
+        <h3>PLC 24 V DC 电源选型</h3>
+        <p>136 张 IO 卡真实电流库，选卡即算电源。</p>
+        <span class="oz-home-std">AB · Siemens · GE</span>
+      </a><a class="oz-home-card" href="/zh/control-transformer-fuse-calculator.html">
+        <h3>控制变压器熔断器选型</h3>
+        <p>CEC/NEC/CSA 熔断器口径一页对齐。</p>
+        <span class="oz-home-std">CEC 26-254 · NEC 450.3</span>
+      </a><a class="oz-home-card" href="/zh/panel-cooling-ventilation-calculator.html">
+        <h3>控制柜散热与通风</h3>
+        <p>按装机风量选 Rittal 具体风扇，不看自由风量。</p>
+        <span class="oz-home-std">IEC 60890 · Rittal SK</span>
+      </a><a class="oz-home-card" href="/zh/mv-transformer-cable-calculator.html">
+        <h3>中压变压器 — 一次侧电缆选型</h3>
+        <p>5–35 kV 加拿大中压工业一次电缆选型。</p>
+        <span class="oz-home-std">CEC · 5–35 kV</span>
+      </a><a class="oz-home-card" href="/zh/cable-tray-calculator.html">
+        <h3>电缆桥架填充</h3>
+        <p>TECK90 电缆重量与填充校核——美国站不做的加拿大电缆型式。</p>
+        <span class="oz-home-std">CSA · NEC 392</span>
+      </a>
     </div>
   </section><footer>
     <span class="brand-foot"><span class="omega">Ω</span> OHMZONE</span>
