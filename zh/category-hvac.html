@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HVAC 计算器 — OhmZone</title>
+<meta name="description" content="ASHRAE 62.1 通风、湿空气焓湿、风管尺寸与压力、风机选型及加拿大建筑的供暖/制冷负荷。免费、无需注册，EN/FR/中文/ES。">
+<link rel="canonical" href="https://www.ohmzone.space/zh/category-hvac.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/category-hvac.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/category-hvac.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/category-hvac.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/category-hvac.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/category-hvac.html">
+
+
+
+
+
+<meta property="og:type" content="website"><meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="HVAC 计算器 — OhmZone"><meta property="og:description" content="ASHRAE 62.1 通风、湿空气焓湿、风管尺寸与压力、风机选型及加拿大建筑的供暖/制冷负荷。免费、无需注册，EN/FR/中文/ES。">
+<meta property="og:url" content="https://www.ohmzone.space/zh/category-hvac.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"HVAC 计算器 — OhmZone","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.ohmzone.space/zh/duct-sizing-calculator.html","name":"HVAC 风管尺寸计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":2,"url":"https://www.ohmzone.space/zh/duct-pressure-fan-calculator.html","name":"风管压力与风机选型计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":3,"url":"https://www.ohmzone.space/zh/hvac-load-calculator.html","name":"HVAC 制冷与供暖负荷（简化）计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":4,"url":"https://www.ohmzone.space/zh/ventilation-62-1-calculator.html","name":"ASHRAE 62.1 通风（VRP）计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":5,"url":"https://www.ohmzone.space/zh/psychrometric-calculator.html","name":"湿空气焓湿计算器","inLanguage":"zh-CN"}],"inLanguage":"zh-CN"}</script>
+<style>body{background:#0b1220;color:#e5edf7;font-family:system-ui,sans-serif;margin:0;padding:24px;line-height:1.55}main{max-width:880px;margin:auto}a{color:#38bdf8}h1{font-size:28px}.alt{color:#94a3b8}ul{list-style:none;padding:0}li{background:#111c30;border:1px solid #1e2c47;border-radius:12px;padding:14px 16px;margin:10px 0}li a{font-weight:600;text-decoration:none;font-size:17px}li span{display:block;color:#a8b8cc;font-size:14px;margin-top:4px}nav a{margin-right:14px}</style>
+<meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style></head><body><main>
+<nav><a href="/zh/">OhmZone</a><a href="/zh/about.html">关于</a><a href="/zh/contact.html">联系</a><div class="lang-switch" style="display:inline-block;margin-left:14px"><a id="btn-en" href="/category-hvac.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}" style="margin-right:8px">EN</a><a id="btn-fr" href="/fr/category-hvac.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}" style="margin-right:8px">FR</a><a id="btn-zh" href="/zh/category-hvac.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" style="margin-right:8px;font-weight:700;text-decoration:underline" class="active" aria-current="true">中文</a><a id="btn-es" href="/es/category-hvac.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}" style="margin-right:8px">ES</a></div></nav>
+<h1>HVAC 计算器</h1>
+<p class="alt">Calculateurs CVCA · HVAC 计算器 · Calculadoras HVAC</p>
+<p>ASHRAE 62.1 通风、湿空气焓湿、风管尺寸与压力、风机选型及加拿大建筑的供暖/制冷负荷。每个工具均引用标准条款和数据来源，公式可核查，并附计算示例。免费、无需注册，提供英文、法文、中文和西班牙文。</p>
+<p>5 个工具：</p>
+<ul><li><a href="/zh/duct-sizing-calculator.html">HVAC 风管尺寸计算器</a><span>由风量计算圆形风管直径和风速；矩形风管等效直径。</span></li><li><a href="/zh/duct-pressure-fan-calculator.html">风管压力与风机选型计算器</a><span>根据风量、风管尺寸、管件、过滤器和末端损失，计算风管摩擦与管件压力损失、风机全压和电机功率。适用于加拿大的风管压降与风机选型计算器（SMACNA / ASHRAE）。</span></li><li><a href="/zh/hvac-load-calculator.html">HVAC 制冷与供暖负荷（简化）计算器</a><span>根据围护结构 UA、太阳能 SHGC、人员、照明、设备、通风和渗透，简化计算显热/潜热制冷负荷与供暖负荷。适用于加拿大住宅和小型建筑的 HVAC 负荷计算器（CSA F280 背景）。</span></li><li><a href="/zh/ventilation-62-1-calculator.html">ASHRAE 62.1 通风（VRP）计算器</a><span>按 ASHRAE 62.1 通风量程序（Ventilation Rate Procedure）计算多区域室外空气引入量：Vbz、Voz、Ev、Vot。适用于加拿大建筑的 ASHRAE 62.1 通风计算器（NBCC 背景）。</span></li><li><a href="/zh/psychrometric-calculator.html">湿空气焓湿计算器</a><span>湿空气状态、露点、湿球温度、焓、混合、加热与冷却，带压力修正。适用于加拿大的湿空气焓湿计算器——湿空气焓湿计算器（露点、焓）。</span></li></ul>
+<p class="alt">仅作初步设计辅助——请按现行规范版本和制造商数据核实。</p>
+</main></body></html>

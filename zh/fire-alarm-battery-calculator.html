@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>火灾报警电池选型计算 — OhmZone</title>
+<meta name="description" content="按 NFPA 72 计算火灾报警电池容量：备用与报警容量，含 1.25 安全系数及推荐电池规格。">
+<link rel="canonical" href="https://www.ohmzone.space/zh/fire-alarm-battery-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/fire-alarm-battery-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/fire-alarm-battery-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/fire-alarm-battery-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/fire-alarm-battery-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/fire-alarm-battery-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="火灾报警电池选型计算 — OhmZone">
+<meta property="og:description" content="按 NFPA 72 计算火灾报警电池容量：备用与报警容量，含 1.25 安全系数及推荐电池规格。">
+<meta property="og:url" content="https://www.ohmzone.space/zh/fire-alarm-battery-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="火灾报警电池选型计算 — OhmZone">
+<meta name="twitter:description" content="按 NFPA 72 计算火灾报警电池容量：备用与报警容量，含 1.25 安全系数及推荐电池规格。">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"火灾报警电池选型计算 — OhmZone","url":"https://www.ohmzone.space/zh/fire-alarm-battery-calculator.html","description":"按 NFPA 72 计算火灾报警电池容量：备用与报警容量，含 1.25 安全系数及推荐电池规格。","inLanguage":"zh-CN","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OhmZone">
+<meta name="theme-color" content="#0a1728">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pizzip@3.1.6/dist/pizzip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docxtemplater@3.47.2/js/docxtemplater.js"></script>
+<style>
+@media print{ .no-print{display:none !important;} body{background:#fff !important;} }
+:root{
+  --bg:#080c14; --bg2:#0d1420; --panel:#111a2a; --panel-soft:#0c1220;
+  --line:#233350; --line-soft:#182238; --grid-line: rgba(96,140,196,0.09);
+  --ink:#e7edf7; --ink-dim:#8497b8; --ink-faint:#516085;
+  --trace:#3b9eff; --trace-soft:#1a3a5c; --gold:#e8b545;
+  --alarm:#ff5d77; --warn:#e3a83b; --radius:2px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;}
+body{background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:28px 28px;min-height:100vh;}
+::selection{background:var(--trace);color:#04120f;}
+a{color:var(--trace);}
+input:focus-visible, select:focus-visible, button:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
+.lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button.active, .lang-switch a.active {background:var(--trace);color:#04120f;font-weight:700;}
+
+.titleblock{border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(17,26,42,.9),rgba(13,20,32,.7));padding:18px 22px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between;}
+.titleblock .brand{display:flex;align-items:baseline;gap:12px;}
+.titleblock .brand .mark{width:34px;height:34px;border:1.5px solid var(--trace);border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--trace);font-family:'IBM Plex Mono';font-weight:700;font-size:11px;flex:none;box-shadow:0 0 14px rgba(59, 158, 255,.18) inset;}
+.titleblock h1{font-family:'IBM Plex Sans Condensed';font-weight:700;letter-spacing:.3px;font-size:20px;margin:0;text-transform:uppercase;}
+.titleblock .sub{color:var(--ink-dim);font-size:12.5px;margin-top:2px;}
+.stamp{display:grid;grid-template-columns:repeat(4,auto);gap:0 22px;font-family:'IBM Plex Mono';font-size:10.5px;color:var(--ink-dim);}
+.stamp div b{display:block;color:var(--ink-faint);font-weight:500;font-size:9px;letter-spacing:.06em;text-transform:uppercase;}
+.stamp div span{color:var(--trace);font-weight:600;font-size:12px;}
+
+.top-disclaimer{max-width:1480px;margin:14px auto 0;padding:10px 16px;border:1px solid var(--warn);background:rgba(227,168,59,.07);border-radius:var(--radius);font-size:11.5px;color:var(--ink-dim);line-height:1.6;}
+.top-disclaimer b{color:var(--warn);}
+
+.app{display:grid;grid-template-columns:400px 1fr;gap:1px;background:var(--line);max-width:1480px;margin:0 auto;}
+@media (max-width:1000px){ .app{grid-template-columns:1fr;} }
+.steps{background:var(--bg2);padding:18px 16px 40px;display:flex;flex-direction:column;gap:14px;}
+.canvas-col{background:var(--line);display:flex;flex-direction:column;gap:1px;}
+.canvas-col > *{background:var(--bg2);}
+
+.step{border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--panel-soft);overflow:hidden;}
+.step-head{display:flex;align-items:center;gap:10px;padding:11px 13px;background:var(--panel);cursor:pointer;user-select:none;border-bottom:1px solid var(--line-soft);}
+.step-num{font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:var(--bg);background:var(--trace);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
+.step.optional .step-num{background:var(--ink-faint);color:var(--bg2);}
+.step.optional.on .step-num{background:var(--gold);}
+.step-title{font-size:13px;font-weight:600;letter-spacing:.2px;flex:1;}
+.step-title small{display:block;font-weight:400;color:var(--ink-dim);font-size:10.5px;margin-top:1px;}
+.chev{color:var(--ink-faint);font-size:11px;transition:transform .15s;}
+.step.closed .chev{transform:rotate(-90deg);}
+.step-body{padding:13px;display:flex;flex-direction:column;gap:11px;}
+.step.closed .step-body{display:none;}
+
+label.field{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--ink-dim);}
+label.field b{color:var(--ink);font-weight:500;font-size:12px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+input[type=number],input[type=text],select{background:var(--bg2);border:1px solid var(--line);color:var(--ink);font-family:'IBM Plex Mono';font-size:13px;padding:8px 9px;border-radius:var(--radius);width:100%;}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238497b8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:26px;}
+input:focus,select:focus{border-color:var(--trace);}
+
+.seg{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;width:max-content;max-width:100%;flex-wrap:wrap;}
+.seg button{background:transparent;border:none;color:var(--ink-dim);font-family:'IBM Plex Mono';font-size:10.5px;padding:5px 12px;cursor:pointer;}
+.seg button.active{background:var(--trace);color:#04120f;font-weight:600;}
+
+.switch{position:relative;width:34px;height:19px;flex:none;}
+.switch input{opacity:0;width:0;height:0;position:absolute;}
+.switch .track{position:absolute;inset:0;background:var(--line);border-radius:20px;transition:.15s;}
+.switch .track:before{content:'';position:absolute;width:13px;height:13px;left:3px;top:3px;background:var(--ink-dim);border-radius:50%;transition:.15s;}
+.switch input:checked + .track{background:var(--trace-soft);border:1px solid var(--trace);}
+.switch input:checked + .track:before{transform:translateX(15px);background:var(--trace);}
+
+.hint{font-size:10.5px;color:var(--ink-faint);line-height:1.5;}
+.hint em{color:var(--ink-dim);font-style:normal;}
+.example-btn{align-self:flex-start;font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:#0a1220;background:var(--trace);border:1px solid var(--trace);padding:9px 16px;border-radius:20px;cursor:pointer;box-shadow:0 4px 12px -4px var(--trace-soft);}
+.example-btn:hover{filter:brightness(1.08);}
+.add-btn{font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:#0a1220;background:var(--gold);border:1px solid var(--gold);padding:6px 12px;border-radius:6px;cursor:pointer;align-self:flex-start;}
+.add-btn:hover{filter:brightness(1.06);}
+.item-row{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);font-size:11.5px;}
+.item-row .lbl{flex:1;color:var(--ink);}
+.item-row .lbl small{display:block;color:var(--ink-faint);font-size:9.5px;}
+.item-row button{background:transparent;border:none;color:var(--alarm);cursor:pointer;font-size:14px;padding:2px 6px;}
+.empty-note{font-size:11px;color:var(--ink-faint);font-style:italic;padding:8px 2px;}
+
+.panel{padding:16px;}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;gap:10px;flex-wrap:wrap;}
+.panel-head h2{font-family:'IBM Plex Sans Condensed';font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-dim);margin:0;font-weight:600;}
+.panel-head .tag{font-family:'IBM Plex Mono';font-size:10px;color:var(--ink-faint);}
+
+.result-grid{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:center;}
+@media (max-width:640px){ .result-grid{grid-template-columns:1fr;} }
+.gauge-box{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.gauge-num{font-family:'IBM Plex Mono';font-weight:700;font-size:26px;color:var(--gold);text-align:center;}
+.gauge-lbl{font-size:10px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.1em;text-align:center;}
+.stat-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media (max-width:480px){ .stat-list{grid-template-columns:1fr;} }
+.stat{border:1px solid var(--line-soft);border-radius:var(--radius);padding:9px 11px;background:var(--panel-soft);}
+.stat .k{font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;}
+.stat .v{font-family:'IBM Plex Mono';font-size:15px;font-weight:600;margin-top:3px;}
+.stat.hot{border-color:var(--gold);background:linear-gradient(180deg,rgba(232,181,69,.08),transparent);}
+.stat.hot .v{color:var(--gold);}
+
+.risk-box{border-radius:var(--radius);padding:11px 13px;margin-top:12px;font-size:12px;line-height:1.6;border:1px solid;}
+.risk-ok{border-color:var(--trace);background:rgba(59, 158, 255,.06);color:var(--ink-dim);}
+.risk-warn{border-color:var(--warn);background:rgba(227,168,59,.08);color:var(--ink-dim);}
+.risk-alarm{border-color:var(--alarm);background:rgba(255,93,119,.08);color:var(--ink-dim);}
+.risk-box b{color:var(--ink);}
+
+.ref-table{width:100%;border-collapse:collapse;font-size:11px;}
+.ref-table th,.ref-table td{padding:6px 8px;border-bottom:1px solid var(--line-soft);text-align:left;}
+.ref-table th{color:var(--ink-faint);font-weight:500;text-transform:uppercase;font-size:9px;letter-spacing:.06em;}
+.ref-table td{color:var(--ink-dim);font-family:'IBM Plex Mono';}
+
+.ledger{display:flex;flex-direction:column;}
+.lstep{padding:13px 16px;border-bottom:1px solid var(--line-soft);display:grid;grid-template-columns:26px 1fr;gap:12px;}
+.lstep:last-child{border-bottom:none;}
+.lstep .ln{font-family:'IBM Plex Mono';color:var(--ink-faint);font-size:11px;padding-top:2px;}
+.lstep h3{margin:0 0 5px;font-size:12.5px;font-weight:600;color:var(--ink);}
+.lstep .formula{font-family:'IBM Plex Mono';font-size:12px;color:var(--trace);background:rgba(59, 158, 255,.06);padding:8px 10px;border-radius:var(--radius);border:1px solid var(--trace-soft);margin:6px 0;overflow-x:auto;white-space:pre;}
+.cite{font-size:9.5px;color:var(--ink-faint);margin-top:6px;line-height:1.5;border-left:2px solid var(--line);padding-left:8px;}
+.cite b{color:var(--ink-dim);font-weight:500;}
+.clause{font-family:'IBM Plex Mono';font-size:9.5px;color:var(--gold);background:rgba(232,181,69,.08);border:1px solid rgba(232,181,69,.25);border-radius:3px;padding:1px 5px;margin-right:4px;white-space:nowrap;}
+
+footer.note{max-width:1480px;margin:22px auto 60px;padding:0 16px;font-size:10.5px;color:var(--ink-faint);line-height:1.7;}
+footer.note b{color:var(--ink-dim);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* OhmZone aesthetic unification 2026-12-19 */
+.diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+body{font-size:15px;line-height:1.6;letter-spacing:.002em}
+.panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+.sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
+label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
+input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+input{padding-right:14px;font-family:var(--mono)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
+.io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
+.io-row label{min-height:2.7em}
+.io-total{padding-top:34px;text-align:right;font-size:17px}
+.io-del{margin-top:30px;height:48px;border-color:rgba(248,113,113,.45);color:#FCA5A5;background:rgba(127,29,29,.14)}
+.io-del:hover{background:rgba(127,29,29,.3)}
+.io-sub{font-size:12px!important}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
+</style>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fire Alarm Battery Sizing","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/zh/fire-alarm-battery-calculator.html","description":"按 NFPA 72 计算火灾报警电池容量：备用与报警容量，含 1.25 安全系数及推荐电池规格。","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"zh-CN"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/zh/","inLanguage":"zh-CN"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
+<body>
+<a href="/zh/" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
+<div class="lang-switch no-print">
+  <a id="btn-en" class="" href="/fire-alarm-battery-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
+  <a id="btn-fr" href="/fr/fire-alarm-battery-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" class="active" href="/zh/fire-alarm-battery-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" aria-current="true">中文</a><a id="btn-es" href="/es/fire-alarm-battery-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
+</div>
+
+<div class="titleblock">
+  <div class="brand">
+    <div class="mark">FA</div>
+    <div>
+      <h1 id="titleH1">火灾报警电池选型计算</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">最后更新：<time datetime="2026-12-22">2026-12-22</time></p>
+      <div class="sub" id="titleSub">二次（备用）电源计算 — NFPA 72 §10.6.7.2</div><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p>常与<a href="/zh/fire-alarm-audibility-calculator.html">火灾报警可听度与线路损耗</a>、<a href="/zh/fire-alarm-detector-spacing-calculator.html">火灾报警探测器间距与覆盖</a>、<a href="/zh/fire-alarm-slc-loop-calculator.html">火灾报警SLC 回路校核</a>、<a href="/zh/fire-alarm-strobe-candela-calculator.html">火灾报警闪灯 Candela 选型</a>配合使用。 相邻校核可看<a href="/zh/fire-alarm-voltage-drop-calculator.html">火灾报警电压降与 NAC 负荷</a>、<a href="/zh/battery-sizing-calculator.html">电池组选型计算</a>、<a href="/zh/sprinkler-hydraulic-calculator.html">喷淋水力计算</a>。</p></section>
+    </div>
+  </div>
+  <div class="stamp">
+    <div><b id="lblDwg">图号</b><span>FA-001</span></div>
+    <div><b id="lblScale">比例</b><span>NTS</span></div>
+    <div><b id="lblMethod">方法</b><span>NFPA 72</span></div>
+    <div><b id="lblRev">版次</b><span id="revTag">2026-12-24</span></div>
+  </div>
+</div>
+
+<div class="top-disclaimer no-print">
+  <b id="topDiscB">仅作初步选型计算辅助。</b> <span id="topDiscTxt">本工具应用标准 NFPA 72 §10.6.7.2 电池公式和您选择的规范版本修正系数（2022 年之前为 1.20 / 2022 年及以后为 1.25，按 §10.6.7.2.14）。它不包含制造商设备数据库——请根据实际数据表输入每个设备的待机/报警电流。最终电池计算必须按 AHJ 要求记录并提交，并由有资质的火灾报警专业人员根据具体控制盘/电源制造商自己的电池计算工作表审查。</span>
+</div>
+
+<div class="app">
+  <div class="steps">
+    <button class="example-btn" id="loadExample">▸ <span id="loadExampleTxt">加载算例</span></button>
+
+    <!-- STEP 1: SYSTEM & CODE BASIS -->
+    <div class="step" id="step1">
+      <div class="step-head" data-toggle="step1">
+        <div class="step-num">1</div>
+        <div class="step-title" id="step1Title">系统与规范依据 <small id="step1Small">位号、系统类型、规范版本、待机时间</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblTag">项目 / 配电盘位号</b>
+          <input type="text" id="eqTag" placeholder="e.g. FACP-1">
+        </label>
+        <label class="field"><b id="lblSysType">系统类型</b>
+          <select id="sysType">
+            <option value="standard" selected="">标准（24h 待机 + 5 min 报警）</option>
+            <option value="voice">语音/EVACS（24h 待机 + 15 min 报警）</option>
+            <option value="mns">大规模通知 (MNS)（24h 待机 + 15 min 报警）</option>
+          </select>
+        </label>
+        <label class="field"><b id="lblCodeEd">规范版本</b>
+          <div class="seg" id="codeEdSeg">
+            <button data-u="pre2022" data-oz-en="2019 年及更早（×1.20）">2019 年及更早（×1.20）</button>
+            <button data-u="post2022" class="active" data-oz-en="2022 年及以后（×1.25）">2022 年及以后（×1.25）</button>
+          </div>
+        </label>
+        <label class="field" style="flex-direction:row;align-items:center;gap:8px;">
+          <input type="checkbox" id="genOn" style="width:auto;">
+          <span id="lblGenOn">有合格的应急发电机（待机时间可减至 4h）</span>
+        </label>
+        <div class="hint" id="hintStep1">按 NFPA 72 §10.6.7.2.1，标准系统使用 24h 待机 + 5 min 报警；语音/EVACS 和大众通知系统（§10.6.7.2.1.2 / §10.6.7.2.3–2.4）使用 24h 待机 + 15 min 报警。修正系数自 2022 年版起从 1.20 变为 1.25（§10.6.7.2.14）— 请确认您的 AHJ 采用了哪个版本。符合适用要求的合格应急发电机可能允许将待机时间减至 4h — 依赖此条前，请对照现行版本和 AHJ 核实。</div>
+      </div>
+    </div>
+
+    <!-- STEP 2: DEVICE LOADS -->
+    <div class="step" id="step2">
+      <div class="step-head" data-toggle="step2">
+        <div class="step-num">2</div>
+        <div class="step-title" id="step2Title">设备负荷 <small id="step2Small">每组设备的待机与报警电流</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <div class="row3">
+          <label class="field"><b id="lblDevName">标签</b>
+            <input type="text" id="devName" placeholder="e.g. Panel standby">
+          </label>
+          <label class="field"><b id="lblDevQty">数量</b>
+            <input type="number" id="devQty" value="1" min="1" step="1">
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field"><b id="lblDevSb">每个的待机电流（mA）</b>
+            <div class="seg" id="devCurUnitSeg">
+              <button data-u="mA" class="active" data-oz-en="mA">mA</button>
+              <button data-u="A" data-oz-en="A">A</button>
+            </div>
+            <input type="number" id="devSb" value="0" min="0" step="0.1">
+          </label>
+          <label class="field"><b id="lblDevAl">报警电流，每个 (mA)</b>
+            <input type="number" id="devAl" value="0" min="0" step="0.1">
+          </label>
+        </div>
+        <button class="add-btn" id="addDeviceBtn">+ <span id="addDeviceTxt">添加装置组</span></button>
+        <div id="deviceList" style="display:flex;flex-direction:column;gap:6px;"><div class="empty-note">尚未添加设备组 — 在上方输入标签和各电流，然后点击添加设备组。</div></div>
+        <div class="hint" id="hintStep2">仅包括系统切换到二次（电池）电源时不会自动断开的负荷。对于实际提交文件，请使用每个设备所列数据表中的实际待机和报警电流值，而不是通用估算。</div>
+      </div>
+    </div>
+
+    <!-- STEP 3: MARGINS & CHARGER -->
+    <div class="step optional" id="step3">
+      <div class="step-head" data-toggle="step3">
+        <div class="step-num">3</div>
+        <div class="step-title" id="step3Title">裕度与充电器校核 <span style="color:var(--ink-faint)" id="optionalTag3">（可选）</span><small id="step3Small">额外降额与 48 小时再充电验证</small></div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" id="chargerOn"><span class="track"></span>
+        </label>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblMargin">附加裕量（%，老化/温度）</b>
+          <input type="number" id="marginPct" value="0" min="0" max="50" step="1">
+        </label>
+        <label class="field"><b id="lblChargerA">充电器额定再充电电流 (A)</b>
+          <input type="number" id="chargerA" value="1" min="0.01" step="0.01">
+        </label>
+        <div class="hint" id="hintStep3">若设计依据要求，可在标准 1.20/1.25 系数之外为电池老化或低温降额添加附加裕量。充电检查仅是近似筛选计算（假设约 80% 充电接受效率）——务必对照特定充电器/电源制造商公布的充电曲线核实实际充电时间，因为 NFPA 72 要求系统在 48 小时内将完全放电的电池充至满容量。</div>
+      </div>
+    </div>
+  </div>
+  <div class="canvas-col">
+    <div class="panel">
+      <div class="panel-head"><h2 id="resultTitle">结果 — 所需蓄电池</h2></div>
+      <div class="result-grid">
+        <div class="gauge-box">
+          <div class="gauge-num" id="gaugeNum">0.00</div>
+          <div class="gauge-lbl" id="gaugeLbl">所需 Ah</div>
+        </div>
+        <div class="stat-list">
+          <div class="stat hot"><div class="k" id="lblStatRecAh">推荐蓄电池规格</div><div class="v" id="statRecAh">—</div></div>
+          <div class="stat"><div class="k" id="lblStatFactor">已应用的修正系数</div><div class="v" id="statFactor">×1.25</div></div>
+          <div class="stat"><div class="k" id="lblStatSbTotal">总待机电流</div><div class="v" id="statSbTotal">0 mA</div></div>
+          <div class="stat"><div class="k" id="lblStatAlTotal">总报警电流</div><div class="v" id="statAlTotal">0 mA</div></div>
+          <div class="stat"><div class="k" id="lblStatSbTime">所用待机时间</div><div class="v" id="statSbTime">24 h</div></div>
+          <div class="stat"><div class="k" id="lblStatAlTime">所用报警时间</div><div class="v" id="statAlTime">5 min</div></div>
+        </div>
+      </div>
+      <div id="verdictBox"><div class="risk-box risk-warn"><b>未输入设备负荷。</b> 在步骤 2 中至少添加一个装置组以对电池选型计算。</div></div>
+      <div id="ulBox"><div class="risk-box risk-warn"><b>需要 UL 1989 / UL 2054 列名（2022+）。</b> 根据 NFPA 72 2022 年及以后版本，所用电池必须通过 UL 1989 或 UL 2054 列名——普通未列名的密封铅酸电池不符合该版本对新建安装的规范要求。指定前请确认所选电池的列名情况。</div></div>
+      <div id="chargerBox"></div>
+    </div>
+
+    <div class="panel no-print" style="border:none;background:transparent;">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;font-size:11.5px;color:var(--ink-dim);">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLedger" checked="" style="width:auto;">
+          <span id="lblIncludeLedger">在报告中包含计算明细账</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLogo" checked="" style="width:auto;">
+          <span id="lblIncludeLogo">在报告中包含 OhmZone 品牌标志</span>
+        </label>
+      </div>
+      <div class="btn-row" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="printBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">🖨 打印 / 保存为 PDF</button>
+        <button id="exportWordBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📄 导出研究 (Word)</button>
+        <button id="exportExcelBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📊 导出研究 (Excel)</button>
+      </div>
+      <div style="border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;">
+        <div class="field"><b id="lblUploadTemplate">报告模板 (.docx，可选)</b>
+          <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:2px;"><button type="button" id="templateFileBtn" style="padding:8px 14px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;font-size:12.5px;">选择文件</button><span id="templateFileName" style="font-size:12px;color:var(--ink-dim,#9fb3c8);word-break:break-all;">未选择文件</span></span>
+          <input type="file" id="templateFile" accept=".docx" style="display:none;" aria-label="选择文件 (.docx)">
+        </div>
+        <div id="templateStatus" style="font-size:11px;color:var(--trace);margin-top:4px;"></div>
+        <div class="hint" id="hintUploadTemplate" style="margin-top:6px;">上传您公司的 Word 模板，用其为导出文件加品牌。模板必须包含与所示完全一致的纯文本占位符：{tag} {date} {sysType} {codeEd} {factor} {sbTime} {alTime} {sbTotal} {alTotal} {reqAh} {recAh}。每个标签须一气呵成地输入，不得中断——Word 的自动更正/拼写检查可能把标签拆分到多个内部文本段中。</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="ledgerTitle">计算台账</h2><span class="tag" id="ledgerTag">逐条</span></div>
+      <div class="ledger" id="ledger"><div class="lstep"><div class="ln">01</div><div>
+    <h3><span class="clause">—</span>设备负荷与电流总计</h3><div class="formula">（未输入设备负荷）
+
+总待机电流 = 0.0 mA = 0.0000 A
+总报警电流 = 0.0 mA = 0.0000 A</div><div class="cite">仅汇总在二次（电池）电源下仍保持连接的负荷。待机和报警电流分别合计，因为它们适用的持续时间不同。</div></div></div><div class="lstep"><div class="ln">02</div><div>
+    <h3><span class="clause">NFPA 72 §10.6.7.2.1 / §10.6.7.2.3–2.4</span>按系统类型的时间基准</h3><div class="formula">系统类型: 标准（24h 待机 + 5 min 报警）
+T_standby = 24 h  
+T_alarm = 5 min = 0.0833 h</div><div class="cite">标准系统使用 5 分钟报警电流；语音/EVACS 和大众通知系统要求 15 分钟。待机时间为 24 小时，除非有合格的应急发电机，此时可允许 4 小时——请对照现行版本和 AHJ 确认。</div></div></div><div class="lstep"><div class="ln">03</div><div>
+    <h3><span class="clause">—</span>所需容量（原始值）</h3><div class="formula">Ah(raw) = I_sb × T_sb + I_al × T_al
+       = 0.0000 × 24 + 0.0000 × 0.0833
+       = 0.000 Ah
+（未应用额外裕量）</div><div class="cite">NFPA 72 §10.6.7.2 基本公式：待机电流 × 待机时间，加上报警电流 × 报警时间。此处可应用可选的额外裕量，用于规范强制系数之外的老化/温度降额。</div></div></div><div class="lstep"><div class="ln">04</div><div>
+    <h3><span class="clause">NFPA 72 §10.6.7.2.14 (2022+)</span>规范版本修正系数</h3><div class="formula">Ah(required) = Ah(with margin) × 1.25
+            = 0.000 × 1.25
+            = 0.000 Ah</div><div class="cite">NFPA 72 §10.6.7.2.14 将修正系数从 1.20（2019 年及更早版本）提高到 1.25，自 2022 年版起生效。定稿前请确认您的项目适用哪个版本。</div></div></div><div class="lstep"><div class="ln">05</div><div>
+    <h3><span class="clause">—</span>标准蓄电池尺寸选择</h3><div class="formula">所需（计算值） = 0.000 Ah
+推荐（标准规格） = 4 Ah</div><div class="cite">计算需求向上取整到下一个常见的密封铅酸（SLA）蓄电池容量。在 2022+ 版本下，所选蓄电池还必须通过 UL 1989 或 UL 2054 认证。</div></div></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="devTableTitle">设备负荷汇总</h2></div>
+      <div style="overflow-x:auto;">
+        <table class="ref-table">
+          <thead><tr><th id="thDevLabel">标签</th><th id="thDevQty">数量</th><th id="thDevSb">待机（mA/个）</th><th id="thDevAl">报警（mA/个）</th><th id="thDevSbTotal">待机总计</th><th id="thDevAlTotal">报警总计</th></tr></thead>
+          <tbody id="devTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/fire-alarm-battery-calculator.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p>选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">火灾报警电池选型计算。OhmZone。依据：NFPA 72。网址：https://www.ohmzone.space/zh/fire-alarm-battery-calculator.html（访问日期：2026-12-24）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">火灾报警电池选型计算。OhmZone。依据：NFPA 72。网址：https://www.ohmzone.space/zh/fire-alarm-battery-calculator.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/fire-alarm-battery-calculator.html"&gt;火灾报警电池选型计算 — OhmZone&lt;/a&gt;。依据：NFPA 72。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-fire-alarm-battery-calculator,
+  author   = {{OhmZone}},
+  title    = {{火灾报警电池选型计算}},
+  url      = {https://www.ohmzone.space/zh/fire-alarm-battery-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__},
+  note     = {依据：NFPA 72}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="相关计算器"><h2>相关计算器</h2><ul><li><a href="/zh/shaft-torque-power-calculator.html">轴扭矩 &amp; 功率</a></li><li><a href="/zh/bearing-life-calculator.html">轴承寿命 L10</a></li><li><a href="/zh/gear-ratio-calculator.html">齿轮比与中心距</a></li><li><a href="/zh/beam-deflection-calculator.html">梁 挠度</a></li><li><a href="/zh/bolt-torque-calculator.html">螺栓拧紧扭矩</a></li><li><a href="/zh/analog-scaling-calculator.html">模拟量缩放 4–20 mA / 0–10 V</a></li><li><a href="/zh/plc-io-planner-calculator.html">PLC I/O 备用量与模块规划</a></li><li><a href="/zh/vfd-sizing-calculator.html">变频器选型、降额与输出滤波器</a></li><li><a href="/zh/">全部 OhmZone 计算器 — Canada / CSA / ASHRAE</a></li></ul></nav><footer class="note" id="footerNote"><b>方法与数据说明。</b>本工具实现 <b>NFPA 72 §10.6.7.2</b> 的标准二次（待机）电源电池计算：所需容量 =（待机电流 × 待机时间 + 报警电流 × 报警时间）× 修正系数。待机和报警持续时间遵循 <b>§10.6.7.2.1</b>（标准系统：24h + 5 min）和 <b>§10.6.7.2.1.2 / §10.6.7.2.3–2.4</b>（语音/EVACS 和大规模通知系统：24h + 15 min）。修正系数遵循 <b>§10.6.7.2.14</b>，该条款将系数从 1.20（2019 年及更早版本）提高到自 2022 年版起的 1.25——本工具可让您选择适用哪个版本。符合适用待机电源要求的有资质应急发电机，在某些辖区/版本中可能允许将待机持续时间缩短至 4 小时——在此作为常用引用宽限应用，使用前必须对照现行版本和主管当局予以核实。推荐电池规格将计算需求向上取整到下一个常用的密封铅酸（SLA）容量；在 NFPA 72 2022 年及以后版本下，所用电池还必须为 <b>UL 1989 或 UL 2054 列名</b>——按该版本，普通未列名 SLA 电池在新建装置中不符合规范。可选的 48 小时充电时间筛选检查采用约 ~80% 充电接受效率的近似假设，不能替代具体充电器或电源制造商公布的充电时间表，实际提交时必须使用该表。本工具不包含制造商设备电流/烛光数据库——所有待机和报警电流值必须根据设计中实际使用的设备列名/数据表输入。它不进行电压降、NAC 电路负荷、可听度/dB 或探测器间距计算——这些是独立模块。仅为初步规划辅助工具；最终电池和电源计算必须由有资质的火灾报警专业人员按主管当局的要求编制、提交和审查，并使用具体控制盘/电源制造商自己的电池计算工作表。</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+function fmt(n,d=2){ if(n===undefined||n===null||isNaN(n)) return "—"; return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+let currentLang = 'en';
+/* Saved device-current unit preference (mA / A), validated; default mA. */
+let _savedDevCurUnit = 'mA';
+try { _savedDevCurUnit = localStorage.getItem('ohmzone-fa-batt-devcur-unit') || 'mA'; } catch(e) {}
+if(_savedDevCurUnit !== 'mA' && _savedDevCurUnit !== 'A') _savedDevCurUnit = 'mA';
+let state = { codeEd:"post2022", devices:[], devCurUnit:_savedDevCurUnit };
+let devSeq = 1;
+
+document.querySelectorAll(".step-head").forEach(h=>{
+  h.addEventListener("click", ()=>{ $(h.dataset.toggle).classList.toggle("closed"); });
+});
+function wireOptionalToggle(stepId, checkboxId){
+  const cb = $(checkboxId), step = $(stepId);
+  const sync = ()=> step.classList.toggle("on", cb.checked);
+  cb.addEventListener("change", ()=>{ sync(); recalc(); });
+  sync();
+}
+wireOptionalToggle("step3","chargerOn");
+
+function wireSeg(segId, stateKey){
+  $(segId).addEventListener("click", e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    document.querySelectorAll("#"+segId+" button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    state[stateKey] = b.dataset.u;
+    recalc();
+  });
+}
+wireSeg("codeEdSeg","codeEd");
+
+/* ===== device-current unit segmented control (mA / A) ===== */
+/* Device currents are stored in mA; the calc always works in mA. */
+function devMa(id){
+  const v = parseFloat($(id).value)||0;
+  return state.devCurUnit==="A" ? v*1000 : v;
+}
+/* Display string for a mA value: A mode shows both ("0.220 A (220.0 mA)"), mA mode stays plain. */
+function devCurStrMa(ma, d=1){
+  if(state.devCurUnit==="A") return fmt(ma/1000,4)+" A ("+fmt(ma,d)+" mA)";
+  return fmt(ma,d)+" mA";
+}
+/* Display number (no unit) for table/Excel cells: A mode in amps, mA mode in mA. */
+function devCurNum(ma, d=2){
+  return state.devCurUnit==="A" ? fmt(ma/1000,4) : fmt(ma,d);
+}
+/* Field/table label with the unit symbol following the display unit (no new French words:
+   both dicts carry "(mA", so the same replace works in EN and FR). */
+function devCurLbl(key){
+  const L = UI[currentLang];
+  return state.devCurUnit==="A" ? L[key].replace("(mA","(A") : L[key];
+}
+function renderDevCurLabels(){ $("lblDevSb").textContent = devCurLbl("lblDevSb"); $("lblDevAl").textContent = devCurLbl("lblDevAl"); $("thDevSb").textContent = devCurLbl("thDevSb"); $("thDevAl").textContent = devCurLbl("thDevAl"); }
+$("devCurUnitSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const u = b.dataset.u;
+  if(u===state.devCurUnit) return;
+  ["devSb","devAl"].forEach(id=>{
+    const inp = $(id);
+    const v = parseFloat(inp.value);
+    if(!isNaN(v)){
+      if(state.devCurUnit==="mA" && u==="A") inp.value = (v/1000).toFixed(4);
+      if(state.devCurUnit==="A" && u==="mA") inp.value = (v*1000).toFixed(1);
+    }
+    inp.step = u==="A" ? 0.0001 : 0.1;
+    inp.min = 0;
+  });
+  state.devCurUnit = u;
+  try { localStorage.setItem('ohmzone-fa-batt-devcur-unit', u); } catch(e) {}
+  document.querySelectorAll("#devCurUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u===u));
+  renderDevCurLabels();
+  recalc();
+});
+/* apply a saved A preference to the default inputs before the first recalc
+   (labels are set later by applyStaticI18n -> renderDevCurLabels, so UI is defined by then) */
+if(state.devCurUnit==="A"){
+  document.querySelectorAll("#devCurUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u==="A"));
+  ["devSb","devAl"].forEach(id=>{
+    const inp = $(id);
+    const v = parseFloat(inp.value);
+    if(!isNaN(v)) inp.value = (v/1000).toFixed(4);
+    inp.step = 0.0001; inp.min = 0;
+  });
+}
+
+$("addDeviceBtn").addEventListener("click", ()=>{
+  const L = UI[currentLang];
+  const name = $("devName").value.trim() || L.defaultDeviceName;
+  const qty = Math.max(1, parseInt($("devQty").value)||1);
+  const sb = devMa("devSb");
+  const al = devMa("devAl");
+  state.devices.push({id:"d"+(devSeq++), name, qty, sb, al});
+  $("devName").value = "";
+  renderDeviceList();
+  recalc();
+});
+function removeDevice(id){
+  state.devices = state.devices.filter(d=>d.id!==id);
+  renderDeviceList();
+  recalc();
+}
+function renderDeviceList(){
+  const L = UI[currentLang];
+  const list = $("deviceList");
+  if(state.devices.length===0){
+    list.innerHTML = `<div class="empty-note">${L.noDevices}</div>`;
+    return;
+  }
+  list.innerHTML = state.devices.map(d=>`<div class="item-row">
+    <span class="lbl">${d.name} × ${d.qty}
+    <small>${L.standbyLbl}: ${devCurStrMa(d.sb,1)} ${L.eachLbl} · ${L.alarmLbl}: ${devCurStrMa(d.al,1)} ${L.eachLbl}</small></span>
+    <button onclick="removeDevice('${d.id}')">✕</button>
+  </div>`).join("");
+}
+
+["eqTag","sysType","devQty","devSb","devAl","marginPct","chargerA"].forEach(id=>{
+  $(id).addEventListener("input", recalc);
+  $(id).addEventListener("change", recalc);
+});
+$("genOn").addEventListener("change", recalc);
+
+$("loadExample").addEventListener("click", ()=>{
+  $("eqTag").value = "FACP-1";
+  $("sysType").value = "standard";
+  state.codeEd = "post2022";
+  document.querySelectorAll("#codeEdSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u==="post2022"));
+  $("genOn").checked = false;
+  state.devices = []; devSeq = 1;
+  state.devices.push({id:"d"+(devSeq++), name:"Control panel standby draw", qty:1, sb:220, al:220});
+  state.devices.push({id:"d"+(devSeq++), name:"Addressable smoke detectors", qty:40, sb:0.5, al:0.9});
+  state.devices.push({id:"d"+(devSeq++), name:"Horn/strobes, 15cd", qty:20, sb:0, al:53});
+  state.devices.push({id:"d"+(devSeq++), name:"Notification appliance modules", qty:4, sb:8, al:8});
+  renderDeviceList();
+  $("chargerOn").checked = true; $("chargerA").value = 1.0; $("marginPct").value = 0;
+  wireOptionalToggle("step3","chargerOn");
+  recalc();
+});
+
+/* ===== core calc ===== */
+const STD_AH = [4,7,9,12,18,26,33,35,40,55,75,100,110];
+function nextStdAh(a){ return STD_AH.find(s=>s>=a) || STD_AH[STD_AH.length-1]; }
+
+function calcAll(){
+  const sysType = $("sysType").value;
+  const factor = state.codeEd==="post2022" ? 1.25 : 1.20;
+  const genOn = $("genOn").checked;
+  const marginPct = parseFloat($("marginPct").value)||0;
+
+  const Tsb = genOn ? 4 : 24;
+  const Tal = (sysType==="standard") ? (5/60) : (15/60);
+
+  let totalSbMa = 0, totalAlMa = 0;
+  const rows = state.devices.map(d=>{
+    const sbTotal = d.sb*d.qty, alTotal = d.al*d.qty;
+    totalSbMa += sbTotal; totalAlMa += alTotal;
+    return {...d, sbTotal, alTotal};
+  });
+  const totalSbA = totalSbMa/1000, totalAlA = totalAlMa/1000;
+
+  const rawAh = totalSbA*Tsb + totalAlA*Tal;
+  const withMargin = rawAh * (1+marginPct/100);
+  const reqAh = withMargin * factor;
+  const recAh = nextStdAh(reqAh);
+
+  const chargerOn = $("chargerOn").checked;
+  const chargerA = parseFloat($("chargerA").value)||0;
+  let rechargeHrs = null;
+  if(chargerOn && chargerA>0){
+    // typical assumption: charger must restore to ~100% within 48h; effective
+    // charge acceptance derated ~20% for a sealed lead-acid charge curve
+    rechargeHrs = recAh / (chargerA*0.8);
+  }
+
+  return {sysType, factor, codeEd:state.codeEd, genOn, Tsb, Tal, marginPct,
+    totalSbA, totalAlA, rawAh, withMargin, reqAh, recAh, rows,
+    chargerOn, chargerA, rechargeHrs, tag: $("eqTag").value.trim()};
+}
+
+function recalc(){
+  const L = UI[currentLang];
+  const d = calcAll();
+
+  $("gaugeNum").textContent = fmt(d.reqAh,2);
+  $("statRecAh").textContent = d.reqAh>0 ? d.recAh+" Ah" : "—";
+  $("statFactor").textContent = "×"+fmt(d.factor,2);
+  $("statSbTotal").textContent = devCurStrMa(d.totalSbA*1000,0);
+  $("statAlTotal").textContent = devCurStrMa(d.totalAlA*1000,0);
+  $("statSbTime").textContent = d.Tsb+" h";
+  $("statAlTime").textContent = fmt(d.Tal*60,0)+" min";
+  $("revTag").textContent = new Date().toISOString().slice(0,10);
+
+  const verdictBox = $("verdictBox");
+  if(state.devices.length===0 || d.reqAh<=0){
+    verdictBox.innerHTML = `<div class="risk-box risk-warn"><b>${L.noDevTitle}</b> ${L.noDevBody}</div>`;
+  } else {
+    verdictBox.innerHTML = `<div class="risk-box risk-ok"><b>${L.recTitle}</b> ${L.recBody.replace('{ah}',d.recAh).replace('{req}',fmt(d.reqAh,2))}</div>`;
+  }
+
+  const ulBox = $("ulBox");
+  ulBox.innerHTML = d.codeEd==="post2022"
+    ? `<div class="risk-box risk-warn"><b>${L.ulTitle}</b> ${L.ulBody}</div>`
+    : "";
+
+  const chargerBox = $("chargerBox");
+  if(d.chargerOn && d.rechargeHrs!==null){
+    if(d.rechargeHrs <= 48){
+      chargerBox.innerHTML = `<div class="risk-box risk-ok"><b>${L.rechargeOkTitle}</b> ${L.rechargeOkBody.replace('{hrs}',fmt(d.rechargeHrs,1))}</div>`;
+    } else {
+      chargerBox.innerHTML = `<div class="risk-box risk-alarm"><b>${L.rechargeFailTitle}</b> ${L.rechargeFailBody.replace('{hrs}',fmt(d.rechargeHrs,1))}</div>`;
+    }
+  } else {
+    chargerBox.innerHTML = "";
+  }
+
+  $("devTableBody").innerHTML = d.rows.map(r=>`<tr>
+    <td>${r.name}</td><td>${r.qty}</td><td>${devCurNum(r.sb,2)}</td><td>${devCurNum(r.al,2)}</td>
+    <td>${devCurStrMa(r.sbTotal,1)}</td><td>${devCurStrMa(r.alTotal,1)}</td></tr>`).join("");
+
+  renderLedger(d);
+  window._lastResults = d;
+}
+
+/* ===== ledger ===== */
+function buildLedgerSteps(d){
+  const L = UI[currentLang];
+  const steps = [];
+  const devLines = d.rows.map(r=>`${r.name}: ${r.qty} × (${devCurStrMa(r.sb,2)} sb / ${devCurStrMa(r.al,2)} al) = ${devCurStrMa(r.sbTotal,1)} sb / ${devCurStrMa(r.alTotal,1)} al`).join("\n") || L.noDevicesShort;
+
+  steps.push({num:1, title:L.ls1Title, clause:"—", note:L.ls1Note, formula:
+`${devLines}
+
+${L.totalSbLbl} = ${fmt(d.totalSbA*1000,1)} mA = ${fmt(d.totalSbA,4)} A
+${L.totalAlLbl} = ${fmt(d.totalAlA*1000,1)} mA = ${fmt(d.totalAlA,4)} A`});
+
+  steps.push({num:2, title:L.ls2Title, clause:"NFPA 72 §10.6.7.2.1 / §10.6.7.2.3–2.4", note:L.ls2Note, formula:
+`${L.sysTypeLbl}: ${d.sysType==='standard'?L.sysStandard:(d.sysType==='voice'?L.sysVoice:L.sysMns)}
+T_standby = ${d.Tsb} h  ${d.genOn ? '('+L.genNote+')' : ''}
+T_alarm = ${fmt(d.Tal*60,0)} min = ${fmt(d.Tal,4)} h`});
+
+  steps.push({num:3, title:L.ls3Title, clause:"—", note:L.ls3Note, formula:
+`Ah(raw) = I_sb × T_sb + I_al × T_al
+       = ${fmt(d.totalSbA,4)} × ${d.Tsb} + ${fmt(d.totalAlA,4)} × ${fmt(d.Tal,4)}
+       = ${fmt(d.rawAh,3)} Ah
+${d.marginPct>0 ? `+ ${d.marginPct}% margin → ${fmt(d.withMargin,3)} Ah` : L.noMargin}`});
+
+  steps.push({num:4, title:L.ls4Title, clause: d.codeEd==="post2022" ? "NFPA 72 §10.6.7.2.14 (2022+)" : "NFPA 72 ("+L.codeEdPre+")", note:L.ls4Note, formula:
+`Ah(required) = Ah(with margin) × ${fmt(d.factor,2)}
+            = ${fmt(d.withMargin,3)} × ${fmt(d.factor,2)}
+            = ${fmt(d.reqAh,3)} Ah`});
+
+  steps.push({num:5, title:L.ls5Title, clause:"—", note:L.ls5Note, formula:
+`${L.reqAhLbl} = ${fmt(d.reqAh,3)} Ah
+${L.recAhLbl} = ${d.recAh} Ah`});
+
+  if(d.chargerOn && d.rechargeHrs!==null){
+    steps.push({num:6, title:L.ls6Title, clause:"NFPA 72 (48h recharge)", note:L.ls6Note, formula:
+`t_recharge ≈ Ah / (I_charger × 0.8)
+           = ${d.recAh} / (${fmt(d.chargerA,2)} × 0.8)
+           = ${fmt(d.rechargeHrs,1)} h`});
+  }
+  return steps;
+}
+function renderLedger(d){
+  const steps = buildLedgerSteps(d);
+  $("ledger").innerHTML = steps.map(s=>`<div class="lstep"><div class="ln">${String(s.num).padStart(2,'0')}</div><div>
+    <h3><span class="clause">${s.clause}</span>${s.title}</h3><div class="formula">${s.formula}</div><div class="cite">${s.note}</div></div></div>`).join("");
+}
+
+/* ===== report ===== */
+function buildReportPageHTML(d, includeLedger, includeLogo){
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  const cell = (k,v)=>`<td style="padding:2.5pt 6pt 2.5pt 0;color:#333;font-size:9.5pt;white-space:nowrap;">${k}</td><td style="padding:2.5pt 14pt 2.5pt 0;font-weight:600;font-size:9.5pt;border-bottom:0.5pt solid #ddd;">${v}</td>`;
+  const gridRows = (pairs)=>{
+    let html = "";
+    for(let i=0;i<pairs.length;i+=2){
+      const a = pairs[i], b = pairs[i+1];
+      html += `<tr>${cell(a[0],a[1])}${b?cell(b[0],b[1]):'<td></td><td></td>'}</tr>`;
+    }
+    return html;
+  };
+  const sectionHead = (t)=>`<div style="font-size:9.5pt;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1pt solid #1a1a1a;padding-bottom:2pt;margin:12pt 0 5pt;">${t}</div>`;
+
+  const inputPairs = [
+    [L.lblSysType, d.sysType==='standard'?L.sysStandard:(d.sysType==='voice'?L.sysVoice:L.sysMns)],
+    [L.lblCodeEd, d.codeEd==="post2022"?"2022+":L.codeEdPre],
+    [L.lblGenOnShort, d.genOn?L.yes:L.no], [L.lblStatSbTime, d.Tsb+" h"],
+    [L.lblStatAlTime, fmt(d.Tal*60,0)+" min"], [L.lblMarginShort, d.marginPct+"%"]
+  ];
+  const resultPairs = [
+    [L.gaugeLbl, fmt(d.reqAh,2)+" Ah"], [L.lblStatRecAh, d.recAh+" Ah"],
+    [L.lblStatFactor, "×"+fmt(d.factor,2)], [L.lblStatSbTotal, devCurStrMa(d.totalSbA*1000,0)],
+    [L.lblStatAlTotal, devCurStrMa(d.totalAlA*1000,0)], ["",""]
+  ];
+
+  const devRows = d.rows.map(r=>`<tr>
+    <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${r.name}</td>
+    <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${r.qty}</td>
+    <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${devCurStrMa(r.sb,2)}</td>
+    <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${devCurStrMa(r.al,2)}</td>
+    <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${devCurStrMa(r.sbTotal,1)}</td>
+    <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${devCurStrMa(r.alTotal,1)}</td></tr>`).join("");
+  const devHtml = sectionHead(L.devTableTitle) + `<table style="width:100%;border-collapse:collapse;">
+    <tr>
+      <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.thDevLabel}</td>
+      <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.thDevQty}</td>
+      <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${devCurLbl("thDevSb")}</td>
+      <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${devCurLbl("thDevAl")}</td>
+      <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.thDevSbTotal}</td>
+      <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.thDevAlTotal}</td>
+    </tr>${devRows}</table>`;
+
+  let ledgerHtml = "";
+  if(includeLedger){
+    const steps = buildLedgerSteps(d);
+    ledgerHtml = sectionHead(L.ledgerTitle) + `<table style="width:100%;border-collapse:collapse;">` +
+      steps.map(s=>`<tr>
+        <td style="padding:5pt 8pt 5pt 0;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;font-weight:700;vertical-align:top;">${String(s.num).padStart(2,'0')}</td>
+        <td style="padding:5pt 8pt;border-bottom:0.5pt solid #e5e5e5;vertical-align:top;">
+          <div style="font-size:8.5pt;font-weight:700;margin-bottom:2pt;"><span style="color:#b8860b;font-family:'Courier New',monospace;font-size:7.5pt;margin-right:5pt;">${s.clause}</span>${s.title}</div>
+          <div style="font-family:'Courier New',monospace;font-size:8pt;color:#333;line-height:1.5;">${s.formula.split("\n").map(l=>l===""?"&nbsp;":l).join("<br>")}</div>
+          <div style="font-size:7.5pt;color:#888;margin-top:3pt;">${s.note}</div>
+        </td></tr>`).join("") + `</table>`;
+  }
+
+  return `
+  <div style="font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;background:#fff;padding:4pt 2pt;font-size:9.5pt;line-height:1.4;">
+    <table style="width:100%;border-collapse:collapse;border-bottom:1.5pt solid #1a1a1a;padding-bottom:6pt;margin-bottom:4pt;">
+      <tr><td style="font-size:13pt;font-weight:700;padding-bottom:6pt;">${$('titleH1').textContent}</td>
+      <td style="text-align:right;font-size:8.5pt;color:#555;padding-bottom:6pt;">${includeLogo?'Ω OHMZONE':''}</td></tr>
+      <tr><td style="font-size:9pt;color:#333;"><b>${L.lblTag}:</b> ${d.tag || L.untitledTag} &nbsp;&nbsp; <b>${L.lblMethod}:</b> NFPA 72</td>
+      <td style="text-align:right;font-size:8.5pt;color:#555;">${today}</td></tr>
+    </table>
+    ${sectionHead(L.repInputData)}
+    <table style="width:100%;border-collapse:collapse;">${gridRows(inputPairs)}</table>
+    ${sectionHead(L.repResults)}
+    <table style="width:100%;border-collapse:collapse;">${gridRows(resultPairs)}</table>
+    ${devHtml}
+    ${ledgerHtml}
+    <p style="font-size:7.5pt;color:#888;margin-top:14pt;border-top:0.5pt solid #ddd;padding-top:6pt;">${L.disclaimerBody}</p>
+  </div>`;
+}
+
+function downloadBlob(content, mime, filename){
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+}
+
+$("printBtn").addEventListener("click", ()=>{
+  const d = window._lastResults;
+  if(!d) return;
+  const html = buildReportPageHTML(d, $("includeLedger").checked, $("includeLogo").checked);
+  const w = window.open("", "_blank");
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${$('titleH1').textContent}</title>
+  <style>body{margin:0;padding:18px;} @media print{body{padding:0;}}</style></head>
+  <body>${html}<script>window.onload=()=>window.print();<\/script><div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></div>
+<nav class="seo-related" aria-label="Related calculators" style="max-width:1040px;margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25)"><h2 style="font-size:16px;margin:0 0 8px" data-en="Related calculators" data-fr="Calculateurs connexes" data-zh="相关计算器" data-es="Calculadoras relacionadas">Related calculators</h2><ul style="margin:0;padding-left:18px;line-height:1.9"><li><a href="fire-alarm-voltage-drop-calculator.html" data-en="Fire Alarm Voltage Drop &amp; NAC Load" data-fr="Chute de tension et charge NAC d&#x27;alarme incendie" data-zh="火灾报警电压降与 NAC 负荷" data-es="Caída de tensión de alarma de incendio y carga NAC">Fire Alarm Voltage Drop &amp; NAC Load</a></li><li><a href="fire-alarm-audibility-calculator.html" data-en="Fire Alarm Audibility &amp; Line Loss" data-fr="Audibilité et perte de ligne d&#x27;alarme incendie" data-zh="火灾报警可听度与线路损耗" data-es="Audibilidad de alarma de incendio y pérdida en línea">Fire Alarm Audibility &amp; Line Loss</a></li><li><a href="fire-alarm-detector-spacing-calculator.html" data-en="Fire Alarm Detector Spacing &amp; Coverage" data-fr="Espacement et couverture des détecteurs d&#x27;alarme incendie" data-zh="火灾报警探测器间距与覆盖" data-es="Espaciamiento y cobertura de detectores de alarma de incendio">Fire Alarm Detector Spacing &amp; Coverage</a></li><li><a href="fire-alarm-strobe-candela-calculator.html" data-en="Fire Alarm Strobe Candela &amp; Coverage" data-fr="Candelas d&#x27;alarme incendie" data-zh="火灾报警闪灯 Candela 选型" data-es="Candelas de alarma de incendio">Fire Alarm Strobe Candela &amp; Coverage</a></li><li><a href="fire-alarm-slc-loop-calculator.html" data-en="Fire Alarm SLC Loop Capacity &amp; Wiring" data-fr="Boucle SLC alarme incendie" data-zh="火灾报警SLC 回路校核" data-es="Bucle SLC de alarma">Fire Alarm SLC Loop Capacity &amp; Wiring</a></li><li><a href="index.html" data-en="All OhmZone calculators — Canada / CSA / ASHRAE" data-fr="Tous les calculateurs OhmZone — Canada / CSA / ASHRAE" data-zh="全部 OhmZone 计算器 — Canada / CSA / ASHRAE" data-es="Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav></body></html>`);
+  w.document.close();
+});
+
+/* ===== report template upload ===== */
+let uploadedTemplateBuffer = null, uploadedTemplateName = "";
+$("templateFile").addEventListener("change", (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev)=>{ uploadedTemplateBuffer = ev.target.result; uploadedTemplateName = file.name; inspectTemplate(file.name); };
+  reader.readAsArrayBuffer(file);
+});
+function templateTagValues(d){
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  return {
+    tag: d.tag || L.untitledTag, date: today,
+    sysType: d.sysType==='standard'?L.sysStandard:(d.sysType==='voice'?L.sysVoice:L.sysMns),
+    codeEd: d.codeEd==="post2022"?"2022+":L.codeEdPre, factor: "×"+fmt(d.factor,2),
+    sbTime: d.Tsb+" h", alTime: fmt(d.Tal*60,0)+" min",
+    sbTotal: devCurStrMa(d.totalSbA*1000,0), alTotal: devCurStrMa(d.totalAlA*1000,0),
+    reqAh: fmt(d.reqAh,2)+" Ah", recAh: d.recAh+" Ah"
+  };
+}
+function showTemplateStatus(msg, color){ const el=$("templateStatus"); if(el){ el.textContent=msg; el.style.color=color||"var(--trace)"; } }
+function inspectTemplate(fileName){
+  const L = UI[currentLang];
+  const known = Object.keys(templateTagValues(window._lastResults || calcAll()));
+  try{
+    const zip = new PizZip(uploadedTemplateBuffer);
+    let xml = "";
+    Object.keys(zip.files).forEach(name=>{
+      if(/^word\/(document|header\d*|footer\d*)\.xml$/.test(name)) xml += zip.files[name].asText();
+    });
+    const plain = xml.replace(/<[^>]+>/g, "");
+    const found = known.filter(k => plain.includes("{"+k+"}"));
+    const missing = known.filter(k => !found.includes(k));
+    const allTags = [...plain.matchAll(/\{([a-zA-Z0-9_]+)\}/g)].map(m=>m[1]);
+    const unknown = [...new Set(allTags.filter(t => !known.includes(t)))];
+    let msg = L.templateLoadedMsg.replace("{name}", fileName) + " — ";
+    let color = "var(--trace)";
+    if(found.length === 0){ msg += L.templateNoTagsFound; color = "var(--alarm)"; }
+    else {
+      msg += L.templateTagsFound.replace("{n}", found.length).replace("{total}", known.length);
+      if(missing.length) msg += " " + L.templateTagsMissing.replace("{list}", missing.join(", "));
+      if(unknown.length){ msg += " " + L.templateTagsUnknown.replace("{list}", unknown.join(", ")); color = "var(--warn)"; }
+      if(missing.length && !unknown.length) color = "var(--warn)";
+    }
+    showTemplateStatus(msg, color);
+  } catch(err){
+    console.error(err);
+    showTemplateStatus(L.templateErrorMsg + " " + (err.message||""), "var(--alarm)");
+  }
+}
+function exportWithTemplate(d){
+  const L = UI[currentLang];
+  try{
+    const zip = new PizZip(uploadedTemplateBuffer);
+    const docx = new window.docxtemplater(zip, { paragraphLoop:true, linebreaks:true, nullGetter:p=>"«"+(p.value||"?")+"»" });
+    docx.render(templateTagValues(d));
+    const out = docx.getZip().generate({ type:"blob", mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+    const url = URL.createObjectURL(out);
+    const a = document.createElement("a"); a.href=url; a.download="fire_alarm_battery_calc.docx";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 2000);
+    showTemplateStatus(L.templateExportOk, "var(--trace)");
+  } catch(err){
+    console.error(err);
+    let detail = err.message || String(err);
+    if(err.properties && err.properties.errors && err.properties.errors.length){
+      detail = err.properties.errors.map(e=>(e.properties&&e.properties.explanation?e.properties.explanation:e.message)).join(" · ");
+    }
+    showTemplateStatus(L.templateErrorMsg+" "+detail, "var(--alarm)");
+    alert(L.templateErrorMsg+"\n\n"+detail);
+    exportWithBuiltInLayout(d);
+  }
+}
+function exportWithBuiltInLayout(d){
+  const html = buildReportPageHTML(d, $("includeLedger").checked, $("includeLogo").checked);
+  const doc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><meta charset="utf-8"><title>Fire Alarm Battery Sizing</title>
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--></head><body>${html}</body></html>`;
+  downloadBlob(doc, "application/msword", "fire_alarm_battery_calc.doc");
+}
+$("exportWordBtn").addEventListener("click", ()=>{
+  const d = window._lastResults;
+  if(!d) return;
+  if(uploadedTemplateBuffer) exportWithTemplate(d); else exportWithBuiltInLayout(d);
+});
+
+$("exportExcelBtn").addEventListener("click", ()=>{
+  const d = window._lastResults;
+  if(!d) return;
+  const L = UI[currentLang];
+  const wb = XLSX.utils.book_new();
+  const main = [
+    [L.repInputData,""],
+    [L.lblTag, d.tag || L.untitledTag],
+    [L.lblSysType, d.sysType==='standard'?L.sysStandard:(d.sysType==='voice'?L.sysVoice:L.sysMns)],
+    [L.lblCodeEd, d.codeEd==="post2022"?"2022+":L.codeEdPre],
+    [L.lblGenOnShort, d.genOn?L.yes:L.no], [L.lblStatSbTime, d.Tsb],
+    [L.lblStatAlTime, fmt(d.Tal*60,0)], [L.lblMarginShort, d.marginPct],
+    ["",""], [L.repResults,""],
+    [L.gaugeLbl, fmt(d.reqAh,2)], [L.lblStatRecAh, d.recAh],
+    [L.lblStatFactor, fmt(d.factor,2)], [L.lblStatSbTotal, fmt(d.totalSbA*1000,0)],
+    [L.lblStatAlTotal, fmt(d.totalAlA*1000,0)],
+    ["",""], [L.disclaimerLbl, L.disclaimerBody]
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(main), "Battery Sizing");
+
+  const devs = [[L.thDevLabel, L.thDevQty, devCurLbl("thDevSb"), devCurLbl("thDevAl"), L.thDevSbTotal, L.thDevAlTotal]];
+  d.rows.forEach(r=>devs.push([r.name, r.qty, devCurNum(r.sb,2), devCurNum(r.al,2), devCurNum(r.sbTotal,1), devCurNum(r.alTotal,1)]));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(devs), "Device Loads");
+
+  if($("includeLedger").checked){
+    const led = [["#","Formula","Note"]];
+    buildLedgerSteps(d).forEach(s=>{
+      led.push([String(s.num).padStart(2,'0')+" — "+s.title,"",""]);
+      s.formula.split("\n").forEach(l=>{ if(l.trim()!=="") led.push(["", l, ""]); });
+      led.push(["","",s.note]); led.push(["","",""]);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(led), "Calculation Ledger");
+  }
+  XLSX.writeFile(wb, "fire_alarm_battery_calc.xlsx");
+});
+
+/* ===================== i18n ===================== */
+const UI = {
+  en: {
+    titleH1:"Fire Alarm Battery Sizing", titleSub:"Secondary (standby) power calculation — NFPA 72 §10.6.7.2",
+    lblDwg:"Dwg No.", lblScale:"Scale", lblMethod:"Method", lblRev:"Rev",
+    topDiscB:"Preliminary sizing aid only.",
+    topDiscTxt:"This tool applies the standard NFPA 72 §10.6.7.2 battery formula and the code-edition correction factor (1.20 pre-2022 / 1.25 for 2022 and later, per §10.6.7.2.14) that you select. It does not include a manufacturer device database — enter standby/alarm current per device from the actual datasheet. Final battery calculations must be documented and submitted per the AHJ's requirements and reviewed by a qualified fire alarm professional against the specific control panel/power supply manufacturer's own battery calculation worksheet.",
+    loadExampleTxt:"Load example",
+    step1Title:"System & Code Basis", step1Small:"Tag, system type, code edition, standby time",
+    lblTag:"Project / panel tag", lblSysType:"System type",
+    sysStandard:"Standard (24h standby + 5 min alarm)", sysVoice:"Voice/EVACS (24h standby + 15 min alarm)", sysMns:"Mass Notification (MNS) (24h standby + 15 min alarm)",
+    lblCodeEd:"Code edition", codeEdPre:"2019 & earlier", codeEdPreBtn:"2019 & earlier (×1.20)", codeEdPostBtn:"2022 & later (×1.25)", lblGenOn:"Qualified emergency generator present (standby time may reduce to 4h)", lblGenOnShort:"Emergency generator present",
+    hintStep1:"Per NFPA 72 §10.6.7.2.1, standard systems use 24h standby + 5 min alarm; voice/EVACS and mass notification systems (§10.6.7.2.1.2 / §10.6.7.2.3–2.4) use 24h standby + 15 min alarm. The correction factor changed from 1.20 to 1.25 starting with the 2022 edition (§10.6.7.2.14) — confirm which edition your AHJ has adopted. A qualified emergency generator meeting the applicable requirements may permit reducing standby time to 4h — verify this against the current edition and AHJ before relying on it.",
+    step2Title:"Device Loads", step2Small:"Standby & alarm current per device group",
+    lblDevName:"Label", lblDevQty:"Qty", lblDevSb:"Standby current, each (mA)", lblDevAl:"Alarm current, each (mA)", addDeviceTxt:"Add device group",
+    hintStep2:"Only include loads that do not automatically disconnect when the system switches to secondary (battery) power. Use the actual standby and alarm current values from each device's listed datasheet, not a generic estimate, for a real submittal.",
+    noDevices:"No device groups added yet — enter a label and currents above, then click Add device group.",
+    defaultDeviceName:"Device group", standbyLbl:"Standby", alarmLbl:"Alarm", eachLbl:"each",
+    step3Title:"Margins & Charger Check", optionalTag3:"(optional)", step3Small:"Extra derating and 48-hour recharge verification",
+    lblMargin:"Additional margin (%, aging/temperature)", lblMarginShort:"Additional margin", lblChargerA:"Charger rated recharge current (A)",
+    hintStep3:"An additional margin can be added for battery aging or low-temperature derating beyond the standard 1.20/1.25 factor, if your design basis calls for it. The recharge check is an approximate screening calculation only (assumes ~80% charge-acceptance efficiency) — always verify actual recharge time against the specific charger/power-supply manufacturer's published recharge curve, since NFPA 72 requires the system to recharge a fully discharged battery to full capacity within 48 hours.",
+    resultTitle:"Result — Required Battery", gaugeLbl:"Ah required",
+    lblStatRecAh:"Recommended battery size", lblStatFactor:"Correction factor applied",
+    lblStatSbTotal:"Total standby current", lblStatAlTotal:"Total alarm current",
+    lblStatSbTime:"Standby time used", lblStatAlTime:"Alarm time used",
+    noDevTitle:"No device loads entered.", noDevBody:"Add at least one device group in Step 2 to size the battery.",
+    recTitle:"Recommended battery size found.", recBody:"{ah} Ah covers the {req} Ah required by the calculation — round up from the raw requirement to the nearest common SLA battery size.",
+    ulTitle:"UL 1989 / UL 2054 listing required (2022+).", ulBody:"Under NFPA 72 2022 and later editions, the battery used must be UL 1989 or UL 2054 listed — a generic, unlisted sealed lead-acid battery is not code-compliant for new installations under this edition. Confirm the selected battery's listing before specifying it.",
+    rechargeOkTitle:"Recharge time within 48h (approximate).", rechargeOkBody:"Estimated recharge time ≈ {hrs} h, within the 48-hour requirement — verify against the actual charger manufacturer's recharge curve.",
+    rechargeFailTitle:"Recharge time may exceed 48h (approximate) — review.", rechargeFailBody:"Estimated recharge time ≈ {hrs} h, which is above the 48-hour requirement at this approximate efficiency assumption — a higher-output charger or larger power supply may be needed. Verify against the actual manufacturer's recharge specification.",
+    lblIncludeLedger:"Include Calculation Ledger in report", lblIncludeLogo:"Include OhmZone brand mark in report",
+    printBtnLabel:"🖨 Print / Save as PDF", exportWordLabel:"📄 Export study (Word)", exportBtnLabel:"📊 Export study (Excel)",
+    lblUploadTemplate:"Report template (.docx, optional)",
+    hintUploadTemplate:"Upload your firm's Word template to brand exports with it. The template must contain plain-text placeholders exactly as shown: {tag} {date} {sysType} {codeEd} {factor} {sbTime} {alTime} {sbTotal} {alTotal} {reqAh} {recAh}. Type each tag in one uninterrupted go — Word's autocorrect/spellcheck can split a tag across internal runs.",
+    templateLoadedMsg:"Template loaded: {name}", templateErrorMsg:"Could not read this file as a Word template — using the built-in layout instead.",
+    templateNoTagsFound:"no OhmZone placeholders found in this document.", templateTagsFound:"{n} of {total} placeholders found.",
+    templateTagsMissing:"Not present (will be left out): {list}.", templateTagsUnknown:"Unrecognised tags that will render as «name»: {list}.", templateExportOk:"Template export completed.",
+    ledgerTitle:"Calculation Ledger", ledgerTag:"clause-by-clause",
+    ls1Title:"Device loads and current totals", ls1Note:"Only loads that remain connected on secondary (battery) power are summed. Standby and alarm currents are totaled separately since they apply for different durations.",
+    totalSbLbl:"Total standby current", totalAlLbl:"Total alarm current", noDevicesShort:"(no device loads entered)",
+    ls2Title:"Time basis by system type", ls2Note:"Standard systems use 5 minutes of alarm current; voice/EVACS and mass notification systems require 15 minutes. Standby time is 24 hours unless a qualified emergency generator is present, which may permit 4 hours — confirm against the current edition and AHJ.",
+    sysTypeLbl:"System type", genNote:"reduced for qualified emergency generator — verify applicability",
+    ls3Title:"Required capacity (raw)", ls3Note:"The basic NFPA 72 §10.6.7.2 formula: standby current × standby time, plus alarm current × alarm time. An optional additional margin can be applied here for aging/temperature derating beyond the code-mandated factor.",
+    noMargin:"(no additional margin applied)",
+    ls4Title:"Code-edition correction factor", ls4Note:"NFPA 72 §10.6.7.2.14 raised the correction factor from 1.20 (2019 and earlier editions) to 1.25 starting with the 2022 edition. Confirm which edition governs your project before finalizing.",
+    ls5Title:"Standard battery size selection", ls5Note:"The calculated requirement is rounded up to the next commonly available sealed lead-acid (SLA) battery capacity. Under the 2022+ edition, the battery selected must also be UL 1989 or UL 2054 listed.",
+    reqAhLbl:"Required (calculated)", recAhLbl:"Recommended (standard size)",
+    ls6Title:"Recharge time screening (approximate)", ls6Note:"NFPA 72 requires the power supply to recharge a fully discharged battery to full capacity within 48 hours. This is an approximate screening estimate only (assumes ~80% charge-acceptance efficiency) — always verify against the specific charger/power-supply manufacturer's published recharge time table.",
+    devTableTitle:"Device Load Summary", thDevLabel:"Label", thDevQty:"Qty", thDevSb:"Standby (mA ea.)", thDevAl:"Alarm (mA ea.)", thDevSbTotal:"Standby total", thDevAlTotal:"Alarm total",
+    repInputData:"Input Data", repResults:"Results", untitledTag:"(untitled)", yes:"Yes", no:"No",
+    disclaimerLbl:"Disclaimer",
+    disclaimerBody:"Preliminary sizing aid only. Applies the standard NFPA 72 §10.6.7.2 battery formula and the code-edition correction factor you select (1.20 pre-2022 / 1.25 for 2022+, per §10.6.7.2.14). Does not include a manufacturer device database — standby/alarm currents must come from actual device datasheets. The recharge-time check is an approximate screening calculation, not a substitute for the charger manufacturer's published recharge specification. Under NFPA 72 2022 and later editions, the selected battery must be UL 1989 or UL 2054 listed. Final battery calculations must be documented and submitted per the AHJ's requirements and reviewed by a qualified fire alarm professional against the specific control panel/power supply manufacturer's own battery calculation worksheet.",
+    footerHtml:`<b>Method &amp; data notes.</b> This tool implements the standard secondary (standby) power battery calculation of <b>NFPA 72 §10.6.7.2</b>: required capacity = (standby current × standby time + alarm current × alarm time) × correction factor. Standby and alarm time durations follow <b>§10.6.7.2.1</b> (standard systems: 24h + 5 min) and <b>§10.6.7.2.1.2 / §10.6.7.2.3–2.4</b> (voice/EVACS and mass notification systems: 24h + 15 min). The correction factor follows <b>§10.6.7.2.14</b>, which raised the factor from 1.20 (2019 and earlier editions) to 1.25 starting with the 2022 edition — this tool lets you select which edition applies. A qualified emergency generator meeting applicable standby-power requirements may permit reducing the standby duration to 4 hours in some jurisdictions/editions — this is applied here as a commonly cited allowance and must be verified against the current edition and the authority having jurisdiction before use. The recommended battery size rounds the calculated requirement up to the next commonly available sealed lead-acid (SLA) capacity; under NFPA 72 2022 and later editions, the battery used must additionally be <b>UL 1989 or UL 2054 listed</b> — a generic unlisted SLA battery is not code-compliant for new installations under this edition. The optional 48-hour recharge-time screening check uses an approximate ~80% charge-acceptance efficiency assumption and is not a substitute for the specific charger or power-supply manufacturer's published recharge time table, which must be used for the actual submittal. This tool does not include a manufacturer device current/candela database — all standby and alarm current values must be entered from the actual device listings/datasheets used in the design. It does not perform voltage drop, NAC circuit loading, audibility/dB, or detector spacing calculations — those are separate modules. Preliminary planning aid only; final battery and power-supply calculations must be documented, submitted, and reviewed per the authority having jurisdiction's requirements by a qualified fire alarm professional, using the specific control panel/power supply manufacturer's own battery calculation worksheet.`
+  },
+  fr: {
+    titleH1:"Dimensionnement de batterie d'alarme incendie", titleSub:"Calcul de l'alimentation secondaire (secours) — NFPA 72 §10.6.7.2",
+    lblDwg:"N° dessin", lblScale:"Échelle", lblMethod:"Méthode", lblRev:"Rév.",
+    topDiscB:"Aide au dimensionnement préliminaire seulement.",
+    topDiscTxt:"Cet outil applique la formule standard de batterie de la NFPA 72 §10.6.7.2 et le facteur de correction selon l'édition (1,20 avant 2022 / 1,25 pour 2022 et après, selon §10.6.7.2.14) que vous sélectionnez. Il n'inclut pas de base de données de dispositifs de fabricant — entrez le courant de veille/alarme par dispositif à partir de la fiche technique réelle. Les calculs finaux de batterie doivent être documentés et soumis selon les exigences de l'AHJ et révisés par un professionnel qualifié en alarme incendie selon la feuille de calcul de batterie propre au fabricant du panneau de contrôle/de l'alimentation.",
+    loadExampleTxt:"Charger l'exemple",
+    step1Title:"Système et base normative", step1Small:"Repère, type de système, édition du code, temps de veille",
+    lblTag:"Repère du projet / panneau", lblSysType:"Type de système",
+    sysStandard:"Standard (veille 24h + alarme 5 min)", sysVoice:"Voix/EVACS (veille 24h + alarme 15 min)", sysMns:"Notification de masse (MNS) (veille 24h + alarme 15 min)",
+    lblCodeEd:"Édition du code", codeEdPre:"2019 et antérieures", codeEdPreBtn:"2019 et antérieures (×1,20)", codeEdPostBtn:"2022 et ultérieures (×1,25)", lblGenOn:"Génératrice d'urgence qualifiée présente (le temps de veille peut être réduit à 4h)", lblGenOnShort:"Génératrice d'urgence présente",
+    hintStep1:"Selon la NFPA 72 §10.6.7.2.1, les systèmes standards utilisent 24h de veille + 5 min d'alarme; les systèmes voix/EVACS et de notification de masse (§10.6.7.2.1.2 / §10.6.7.2.3–2.4) utilisent 24h de veille + 15 min d'alarme. Le facteur de correction est passé de 1,20 à 1,25 à partir de l'édition 2022 (§10.6.7.2.14) — confirmez quelle édition votre AHJ a adoptée. Une génératrice d'urgence qualifiée répondant aux exigences applicables peut permettre de réduire le temps de veille à 4h — vérifiez ceci auprès de l'édition en vigueur et de l'AHJ avant de vous y fier.",
+    step2Title:"Charges des dispositifs", step2Small:"Courant de veille et d'alarme par groupe de dispositifs",
+    lblDevName:"Repère", lblDevQty:"Qté", lblDevSb:"Courant de veille, chacun (mA)", lblDevAl:"Courant d'alarme, chacun (mA)", addDeviceTxt:"Ajouter un groupe de dispositifs",
+    hintStep2:"N'incluez que les charges qui ne se déconnectent pas automatiquement lorsque le système passe à l'alimentation secondaire (batterie). Utilisez les valeurs réelles de courant de veille et d'alarme de la fiche technique homologuée de chaque dispositif, non une estimation générique, pour une soumission réelle.",
+    noDevices:"Aucun groupe de dispositifs ajouté — entrez un repère et des courants ci-dessus, puis cliquez sur Ajouter un groupe de dispositifs.",
+    defaultDeviceName:"Groupe de dispositifs", standbyLbl:"Veille", alarmLbl:"Alarme", eachLbl:"chacun",
+    step3Title:"Marges et vérification du chargeur", optionalTag3:"(facultatif)", step3Small:"Déclassement additionnel et vérification de recharge de 48 heures",
+    lblMargin:"Marge additionnelle (%, vieillissement/température)", lblMarginShort:"Marge additionnelle", lblChargerA:"Courant de recharge nominal du chargeur (A)",
+    hintStep3:"Une marge additionnelle peut être ajoutée pour le vieillissement de la batterie ou le déclassement à basse température, au-delà du facteur standard 1,20/1,25, si votre base de conception l'exige. La vérification de recharge est un calcul d'évaluation approximatif seulement (suppose une efficacité d'acceptation de charge d'environ 80 %) — vérifiez toujours le temps de recharge réel auprès de la courbe de recharge publiée du fabricant du chargeur/de l'alimentation spécifique, puisque la NFPA 72 exige que le système recharge une batterie complètement déchargée à pleine capacité en 48 heures.",
+    resultTitle:"Résultat — Batterie requise", gaugeLbl:"Ah requis",
+    lblStatRecAh:"Calibre de batterie recommandé", lblStatFactor:"Facteur de correction appliqué",
+    lblStatSbTotal:"Courant de veille total", lblStatAlTotal:"Courant d'alarme total",
+    lblStatSbTime:"Temps de veille utilisé", lblStatAlTime:"Temps d'alarme utilisé",
+    noDevTitle:"Aucune charge de dispositif saisie.", noDevBody:"Ajoutez au moins un groupe de dispositifs à l'étape 2 pour dimensionner la batterie.",
+    recTitle:"Calibre de batterie recommandé trouvé.", recBody:"{ah} Ah couvre les {req} Ah requis par le calcul — arrondi vers le haut à partir de l'exigence brute au calibre de batterie SLA courant le plus proche.",
+    ulTitle:"Homologation UL 1989 / UL 2054 requise (2022+).", ulBody:"Selon les éditions 2022 et ultérieures de la NFPA 72, la batterie utilisée doit être homologuée UL 1989 ou UL 2054 — une batterie au plomb-acide scellée générique non homologuée n'est pas conforme au code pour les nouvelles installations sous cette édition. Confirmez l'homologation de la batterie sélectionnée avant de la spécifier.",
+    rechargeOkTitle:"Temps de recharge dans les 48h (approximatif).", rechargeOkBody:"Temps de recharge estimé ≈ {hrs} h, dans l'exigence de 48 heures — vérifiez auprès de la courbe de recharge réelle du fabricant du chargeur.",
+    rechargeFailTitle:"Le temps de recharge pourrait dépasser 48h (approximatif) — à revoir.", rechargeFailBody:"Temps de recharge estimé ≈ {hrs} h, ce qui dépasse l'exigence de 48 heures selon cette hypothèse d'efficacité approximative — un chargeur à sortie plus élevée ou une alimentation plus grande pourrait être nécessaire. Vérifiez auprès de la spécification de recharge réelle du fabricant.",
+    lblIncludeLedger:"Inclure le registre de calcul dans le rapport", lblIncludeLogo:"Inclure la marque OhmZone dans le rapport",
+    printBtnLabel:"🖨 Imprimer / Enregistrer en PDF", exportWordLabel:"📄 Exporter l'étude (Word)", exportBtnLabel:"📊 Exporter l'étude (Excel)",
+    lblUploadTemplate:"Modèle de rapport (.docx, facultatif)",
+    hintUploadTemplate:"Téléversez le modèle Word de votre entreprise pour habiller les exports. Le modèle doit contenir des espaces réservés en texte brut exactement comme indiqué : {tag} {date} {sysType} {codeEd} {factor} {sbTime} {alTime} {sbTotal} {alTotal} {reqAh} {recAh}. Saisissez chaque balise d'un seul coup — le correcteur/la vérification orthographique de Word peut diviser une balise.",
+    templateLoadedMsg:"Modèle chargé : {name}", templateErrorMsg:"Impossible de lire ce fichier comme modèle Word — utilisation de la mise en page intégrée à la place.",
+    templateNoTagsFound:"aucun espace réservé OhmZone trouvé dans ce document.", templateTagsFound:"{n} espaces réservés sur {total} trouvés.",
+    templateTagsMissing:"Absents (seront omis) : {list}.", templateTagsUnknown:"Balises non reconnues qui s'afficheront comme «nom» : {list}.", templateExportOk:"Export du modèle terminé.",
+    ledgerTitle:"Registre de calcul", ledgerTag:"article par article",
+    ls1Title:"Charges des dispositifs et totaux de courant", ls1Note:"Seules les charges qui demeurent connectées sur l'alimentation secondaire (batterie) sont additionnées. Les courants de veille et d'alarme sont totalisés séparément puisqu'ils s'appliquent pour des durées différentes.",
+    totalSbLbl:"Courant de veille total", totalAlLbl:"Courant d'alarme total", noDevicesShort:"(aucune charge de dispositif saisie)",
+    ls2Title:"Base de temps selon le type de système", ls2Note:"Les systèmes standards utilisent 5 minutes de courant d'alarme; les systèmes voix/EVACS et de notification de masse exigent 15 minutes. Le temps de veille est de 24 heures sauf en présence d'une génératrice d'urgence qualifiée, qui peut permettre 4 heures — confirmez auprès de l'édition en vigueur et de l'AHJ.",
+    sysTypeLbl:"Type de système", genNote:"réduit pour génératrice d'urgence qualifiée — vérifier l'applicabilité",
+    ls3Title:"Capacité requise (brute)", ls3Note:"La formule de base de la NFPA 72 §10.6.7.2 : courant de veille × temps de veille, plus courant d'alarme × temps d'alarme. Une marge additionnelle facultative peut être appliquée ici pour le déclassement dû au vieillissement/à la température, au-delà du facteur imposé par le code.",
+    noMargin:"(aucune marge additionnelle appliquée)",
+    ls4Title:"Facteur de correction selon l'édition du code", ls4Note:"La NFPA 72 §10.6.7.2.14 a augmenté le facteur de correction de 1,20 (éditions 2019 et antérieures) à 1,25 à partir de l'édition 2022. Confirmez quelle édition régit votre projet avant de finaliser.",
+    ls5Title:"Sélection du calibre de batterie standard", ls5Note:"L'exigence calculée est arrondie au calibre de batterie au plomb-acide scellée (SLA) couramment disponible supérieur. Selon l'édition 2022+, la batterie sélectionnée doit également être homologuée UL 1989 ou UL 2054.",
+    reqAhLbl:"Requis (calculé)", recAhLbl:"Recommandé (calibre standard)",
+    ls6Title:"Évaluation du temps de recharge (approximatif)", ls6Note:"La NFPA 72 exige que l'alimentation recharge une batterie complètement déchargée à pleine capacité en 48 heures. Ceci est une estimation d'évaluation approximative seulement (suppose une efficacité d'acceptation de charge d'environ 80 %) — vérifiez toujours auprès du tableau de temps de recharge publié du fabricant du chargeur/de l'alimentation spécifique.",
+    devTableTitle:"Sommaire des charges de dispositifs", thDevLabel:"Repère", thDevQty:"Qté", thDevSb:"Veille (mA ch.)", thDevAl:"Alarme (mA ch.)", thDevSbTotal:"Total veille", thDevAlTotal:"Total alarme",
+    repInputData:"Données d'entrée", repResults:"Résultats", untitledTag:"(sans titre)", yes:"Oui", no:"Non",
+    disclaimerLbl:"Avis",
+    disclaimerBody:"Aide au dimensionnement préliminaire seulement. Applique la formule standard de batterie de la NFPA 72 §10.6.7.2 et le facteur de correction selon l'édition sélectionnée (1,20 avant 2022 / 1,25 pour 2022+, selon §10.6.7.2.14). N'inclut pas de base de données de dispositifs de fabricant — les courants de veille/alarme doivent provenir des fiches techniques réelles des dispositifs. La vérification du temps de recharge est un calcul d'évaluation approximatif, non un substitut à la spécification de recharge publiée du fabricant du chargeur. Selon les éditions 2022 et ultérieures de la NFPA 72, la batterie sélectionnée doit être homologuée UL 1989 ou UL 2054. Les calculs finaux de batterie doivent être documentés et soumis selon les exigences de l'AHJ et révisés par un professionnel qualifié en alarme incendie selon la feuille de calcul de batterie propre au fabricant du panneau de contrôle/de l'alimentation.",
+    footerHtml:`<b>Notes sur la méthode et les données.</b> Cet outil met en œuvre le calcul standard de batterie d'alimentation secondaire (de secours) de la <b>NFPA 72 §10.6.7.2</b> : capacité requise = (courant de veille × temps de veille + courant d'alarme × temps d'alarme) × facteur de correction. Les durées de veille et d'alarme suivent <b>§10.6.7.2.1</b> (systèmes standards : 24h + 5 min) et <b>§10.6.7.2.1.2 / §10.6.7.2.3–2.4</b> (systèmes voix/EVACS et de notification de masse : 24h + 15 min). Le facteur de correction suit <b>§10.6.7.2.14</b>, qui a augmenté le facteur de 1,20 (éditions 2019 et antérieures) à 1,25 à partir de l'édition 2022 — cet outil vous permet de sélectionner l'édition applicable. Une génératrice d'urgence qualifiée répondant aux exigences d'alimentation de secours applicables peut permettre de réduire la durée de veille à 4 heures dans certaines juridictions/éditions — ceci est appliqué ici comme une allocation couramment citée et doit être vérifié auprès de l'édition en vigueur et de l'autorité compétente avant utilisation. Le calibre de batterie recommandé arrondit l'exigence calculée au calibre au plomb-acide scellée (SLA) couramment disponible supérieur; selon les éditions 2022 et ultérieures de la NFPA 72, la batterie utilisée doit également être <b>homologuée UL 1989 ou UL 2054</b> — une batterie SLA générique non homologuée n'est pas conforme au code pour les nouvelles installations sous cette édition. La vérification facultative du temps de recharge de 48 heures utilise une hypothèse d'efficacité d'acceptation de charge d'environ 80 % et ne remplace pas le tableau de temps de recharge publié du fabricant du chargeur ou de l'alimentation spécifique, qui doit être utilisé pour la soumission réelle. Cet outil n'inclut pas de base de données de courant/candela de dispositifs de fabricant — toutes les valeurs de courant de veille et d'alarme doivent être saisies à partir des listages/fiches techniques réels des dispositifs utilisés dans la conception. Il n'effectue pas les calculs de chute de tension, de charge de circuit NAC, d'audibilité/dB, ni d'espacement des détecteurs — ce sont des modules séparés. Aide à la planification préliminaire seulement; les calculs finaux de batterie et d'alimentation doivent être documentés, soumis et révisés selon les exigences de l'autorité compétente par un professionnel qualifié en alarme incendie, en utilisant la feuille de calcul de batterie propre au fabricant du panneau de contrôle/de l'alimentation.`
+  }
+,zh:{"titleH1":"火灾报警电池选型计算","titleSub":"二次（备用）电源计算 — NFPA 72 §10.6.7.2","lblDwg":"图号","lblScale":"比例","lblMethod":"方法","lblRev":"版次","topDiscB":"仅作初步选型计算辅助。","topDiscTxt":"本工具应用标准 NFPA 72 §10.6.7.2 电池公式和您选择的规范版本修正系数（2022 年之前为 1.20 / 2022 年及以后为 1.25，按 §10.6.7.2.14）。它不包含制造商设备数据库——请根据实际数据表输入每个设备的待机/报警电流。最终电池计算必须按 AHJ 要求记录并提交，并由有资质的火灾报警专业人员根据具体控制盘/电源制造商自己的电池计算工作表审查。","loadExampleTxt":"加载算例","step1Title":"系统与规范依据","step1Small":"位号、系统类型、规范版本、待机时间","lblTag":"项目 / 配电盘位号","lblSysType":"系统类型","sysStandard":"标准（24h 待机 + 5 min 报警）","sysVoice":"语音/EVACS（24h 待机 + 15 min 报警）","sysMns":"大规模通知 (MNS)（24h 待机 + 15 min 报警）","lblCodeEd":"规范版本","codeEdPre":"2019 年及更早","codeEdPreBtn":"2019 年及更早（×1.20）","codeEdPostBtn":"2022 年及以后（×1.25）","lblGenOn":"有合格的应急发电机（待机时间可减至 4h）","lblGenOnShort":"设有应急发电机","hintStep1":"按 NFPA 72 §10.6.7.2.1，标准系统使用 24h 待机 + 5 min 报警；语音/EVACS 和大众通知系统（§10.6.7.2.1.2 / §10.6.7.2.3–2.4）使用 24h 待机 + 15 min 报警。修正系数自 2022 年版起从 1.20 变为 1.25（§10.6.7.2.14）— 请确认您的 AHJ 采用了哪个版本。符合适用要求的合格应急发电机可能允许将待机时间减至 4h — 依赖此条前，请对照现行版本和 AHJ 核实。","step2Title":"设备负荷","step2Small":"每组设备的待机与报警电流","lblDevName":"标签","lblDevQty":"数量","lblDevSb":"每个的待机电流（mA）","lblDevAl":"报警电流，每个 (mA)","addDeviceTxt":"添加装置组","hintStep2":"仅包括系统切换到二次（电池）电源时不会自动断开的负荷。对于实际提交文件，请使用每个设备所列数据表中的实际待机和报警电流值，而不是通用估算。","noDevices":"尚未添加设备组 — 在上方输入标签和各电流，然后点击添加设备组。","defaultDeviceName":"设备组","standbyLbl":"待机","alarmLbl":"报警","eachLbl":"每个","step3Title":"裕度与充电器校核","optionalTag3":"（可选）","step3Small":"额外降额与 48 小时再充电验证","lblMargin":"附加裕量（%，老化/温度）","lblMarginShort":"附加裕量","lblChargerA":"充电器额定再充电电流 (A)","hintStep3":"若设计依据要求，可在标准 1.20/1.25 系数之外为电池老化或低温降额添加附加裕量。充电检查仅是近似筛选计算（假设约 80% 充电接受效率）——务必对照特定充电器/电源制造商公布的充电曲线核实实际充电时间，因为 NFPA 72 要求系统在 48 小时内将完全放电的电池充至满容量。","resultTitle":"结果 — 所需蓄电池","gaugeLbl":"所需 Ah","lblStatRecAh":"推荐蓄电池规格","lblStatFactor":"已应用的修正系数","lblStatSbTotal":"总待机电流","lblStatAlTotal":"总报警电流","lblStatSbTime":"所用待机时间","lblStatAlTime":"所用报警时间","noDevTitle":"未输入设备负荷。","noDevBody":"在步骤 2 中至少添加一个装置组以对电池选型计算。","recTitle":"已找到推荐蓄电池规格。","recBody":"{ah} Ah 覆盖计算所需的 {req} Ah——从原始需求向上取整至最接近的常见 SLA 电池规格。","ulTitle":"需要 UL 1989 / UL 2054 列名（2022+）。","ulBody":"根据 NFPA 72 2022 年及以后版本，所用电池必须通过 UL 1989 或 UL 2054 列名——普通未列名的密封铅酸电池不符合该版本对新建安装的规范要求。指定前请确认所选电池的列名情况。","rechargeOkTitle":"充电时间在 48h 内（近似）。","rechargeOkBody":"估算再充电时间 ≈ {hrs} h，在 48 小时要求之内——请对照充电器制造商实际的再充电曲线核实。","rechargeFailTitle":"充电时间可能超过 48h（近似）——请审查。","rechargeFailBody":"估算再充电时间 ≈ {hrs} h，在此近似效率假定下高于 48 小时要求——可能需要输出更高的充电器或更大的电源。请对照制造商实际的再充电规格核实。","lblIncludeLedger":"在报告中包含计算明细账","lblIncludeLogo":"在报告中包含 OhmZone 品牌标志","printBtnLabel":"🖨 打印 / 保存为 PDF","exportWordLabel":"📄 导出研究 (Word)","exportBtnLabel":"📊 导出研究 (Excel)","lblUploadTemplate":"报告模板 (.docx，可选)","hintUploadTemplate":"上传您公司的 Word 模板，用其为导出文件加品牌。模板必须包含与所示完全一致的纯文本占位符：{tag} {date} {sysType} {codeEd} {factor} {sbTime} {alTime} {sbTotal} {alTotal} {reqAh} {recAh}。每个标签须一气呵成地输入，不得中断——Word 的自动更正/拼写检查可能把标签拆分到多个内部文本段中。","templateLoadedMsg":"模板已加载：{name}","templateErrorMsg":"无法将此文件读取为 Word 模板——改用内置布局。","templateNoTagsFound":"本文档中未找到 OhmZone 占位符。","templateTagsFound":"找到 {n} / {total} 个占位符。","templateTagsMissing":"不存在（将省略）：{list}。","templateTagsUnknown":"将显示为 «name» 的未识别标签：{list}。","templateExportOk":"模板导出完成。","ledgerTitle":"计算台账","ledgerTag":"逐条","ls1Title":"设备负荷与电流总计","ls1Note":"仅汇总在二次（电池）电源下仍保持连接的负荷。待机和报警电流分别合计，因为它们适用的持续时间不同。","totalSbLbl":"总待机电流","totalAlLbl":"总报警电流","noDevicesShort":"（未输入设备负荷）","ls2Title":"按系统类型的时间基准","ls2Note":"标准系统使用 5 分钟报警电流；语音/EVACS 和大众通知系统要求 15 分钟。待机时间为 24 小时，除非有合格的应急发电机，此时可允许 4 小时——请对照现行版本和 AHJ 确认。","sysTypeLbl":"系统类型","genNote":"合格应急发电机下减小——请核实适用性","ls3Title":"所需容量（原始值）","ls3Note":"NFPA 72 §10.6.7.2 基本公式：待机电流 × 待机时间，加上报警电流 × 报警时间。此处可应用可选的额外裕量，用于规范强制系数之外的老化/温度降额。","noMargin":"（未应用额外裕量）","ls4Title":"规范版本修正系数","ls4Note":"NFPA 72 §10.6.7.2.14 将修正系数从 1.20（2019 年及更早版本）提高到 1.25，自 2022 年版起生效。定稿前请确认您的项目适用哪个版本。","ls5Title":"标准蓄电池尺寸选择","ls5Note":"计算需求向上取整到下一个常见的密封铅酸（SLA）蓄电池容量。在 2022+ 版本下，所选蓄电池还必须通过 UL 1989 或 UL 2054 认证。","reqAhLbl":"所需（计算值）","recAhLbl":"推荐（标准规格）","ls6Title":"充电时间筛查（近似）","ls6Note":"NFPA 72 要求电源在 48 小时内将完全放电的电池充至满容量。这仅为近似初步估算（假设充电接受效率约为 ~80%）——务必对照具体充电器/电源制造商公布的充电时间表核实。","devTableTitle":"设备负荷汇总","thDevLabel":"标签","thDevQty":"数量","thDevSb":"待机（mA/个）","thDevAl":"报警（mA/个）","thDevSbTotal":"待机总计","thDevAlTotal":"报警总计","repInputData":"输入数据","repResults":"结果","untitledTag":"（未命名）","yes":"是","no":"否","disclaimerLbl":"免责声明","disclaimerBody":"仅作初步选型计算辅助。采用 NFPA 72 §10.6.7.2 标准蓄电池公式和您选择的规范版本修正系数（2022 年前为 1.20 / 2022 年及以后为 1.25，见 §10.6.7.2.14）。不含制造商设备数据库——待机/报警电流必须取自实际设备数据表。充电时间校核为近似筛查计算，不能替代充电器制造商公布的充电规格。按 NFPA 72 2022 年及以后版本，所选蓄电池必须通过 UL 1989 或 UL 2054 认证。最终蓄电池计算必须按 AHJ 要求记录并提交，并由有资质的火灾报警专业人员对照具体控制盘/电源制造商自身的蓄电池计算表审查。","footerHtml":"<b>方法与数据说明。</b>本工具实现 <b>NFPA 72 §10.6.7.2</b> 的标准二次（待机）电源电池计算：所需容量 =（待机电流 × 待机时间 + 报警电流 × 报警时间）× 修正系数。待机和报警持续时间遵循 <b>§10.6.7.2.1</b>（标准系统：24h + 5 min）和 <b>§10.6.7.2.1.2 / §10.6.7.2.3–2.4</b>（语音/EVACS 和大规模通知系统：24h + 15 min）。修正系数遵循 <b>§10.6.7.2.14</b>，该条款将系数从 1.20（2019 年及更早版本）提高到自 2022 年版起的 1.25——本工具可让您选择适用哪个版本。符合适用待机电源要求的有资质应急发电机，在某些辖区/版本中可能允许将待机持续时间缩短至 4 小时——在此作为常用引用宽限应用，使用前必须对照现行版本和主管当局予以核实。推荐电池规格将计算需求向上取整到下一个常用的密封铅酸（SLA）容量；在 NFPA 72 2022 年及以后版本下，所用电池还必须为 <b>UL 1989 或 UL 2054 列名</b>——按该版本，普通未列名 SLA 电池在新建装置中不符合规范。可选的 48 小时充电时间筛选检查采用约 ~80% 充电接受效率的近似假设，不能替代具体充电器或电源制造商公布的充电时间表，实际提交时必须使用该表。本工具不包含制造商设备电流/烛光数据库——所有待机和报警电流值必须根据设计中实际使用的设备列名/数据表输入。它不进行电压降、NAC 电路负荷、可听度/dB 或探测器间距计算——这些是独立模块。仅为初步规划辅助工具；最终电池和电源计算必须由有资质的火灾报警专业人员按主管当局的要求编制、提交和审查，并使用具体控制盘/电源制造商自己的电池计算工作表。"},es:{"titleH1":"Dimensionamiento de batería de alarma de incendio","titleSub":"Cálculo de energía secundaria (de reserva) — NFPA 72 §10.6.7.2","lblDwg":"N.º de plano","lblScale":"Escala","lblMethod":"Método","lblRev":"Rev","topDiscB":"Solo como ayuda preliminar de dimensionamiento.","topDiscTxt":"Esta herramienta aplica la fórmula estándar de batería de NFPA 72 §10.6.7.2 y el factor de corrección según la edición del código que seleccione (1.20 antes de 2022 / 1.25 para 2022 y posteriores, según §10.6.7.2.14). No incluye una base de datos de dispositivos del fabricante: ingrese la corriente de espera/alarma por dispositivo desde la hoja de datos real. Los cálculos finales de batería deben documentarse y presentarse según los requisitos de la AHJ y ser revisados por un profesional calificado en alarma de incendio frente a la hoja de cálculo de batería propia del fabricante específico del panel de control/fuente de alimentación.","loadExampleTxt":"Cargar ejemplo","step1Title":"Sistema y base normativa","step1Small":"Etiqueta, tipo de sistema, edición del código, tiempo en espera","lblTag":"Proyecto / etiqueta de tablero","lblSysType":"Tipo de sistema","sysStandard":"Estándar (24h en espera + 5 min de alarma)","sysVoice":"Voz/EVACS (24h en espera + 15 min de alarma)","sysMns":"Notificación masiva (MNS) (24h en espera + 15 min de alarma)","lblCodeEd":"Edición del código","codeEdPre":"2019 y anteriores","codeEdPreBtn":"2019 y anteriores (×1.20)","codeEdPostBtn":"2022 y posteriores (×1.25)","lblGenOn":"Generador de emergencia calificado presente (el tiempo en espera puede reducirse a 4h)","lblGenOnShort":"Generador de emergencia presente","hintStep1":"Según NFPA 72 §10.6.7.2.1, los sistemas estándar usan 24h en espera + 5 min de alarma; los sistemas de voz/EVACS y de notificación masiva (§10.6.7.2.1.2 / §10.6.7.2.3–2.4) usan 24h en espera + 15 min de alarma. El factor de corrección cambió de 1.20 a 1.25 a partir de la edición de 2022 (§10.6.7.2.14) — confirme qué edición ha adoptado su AHJ. Un generador de emergencia calificado que cumpla los requisitos aplicables puede permitir reducir el tiempo en espera a 4h — verifique esto contra la edición vigente y el AHJ antes de confiar en ello.","step2Title":"Cargas de dispositivos","step2Small":"Corriente en espera y de alarma por grupo de dispositivos","lblDevName":"Etiqueta","lblDevQty":"Cant.","lblDevSb":"Corriente en espera, cada uno (mA)","lblDevAl":"Corriente de alarma, cada uno (mA)","addDeviceTxt":"Añadir grupo de dispositivos","hintStep2":"Incluya solo las cargas que no se desconectan automáticamente cuando el sistema pasa a alimentación secundaria (batería). Use los valores reales de corriente en espera y en alarma de la hoja de datos listada de cada dispositivo, no una estimación genérica, para una presentación real.","noDevices":"Aún no se agregaron grupos de dispositivos — ingrese una etiqueta y las corrientes arriba, luego haga clic en Agregar grupo de dispositivos.","defaultDeviceName":"Grupo de dispositivos","standbyLbl":"En espera","alarmLbl":"Alarma","eachLbl":"cada uno","step3Title":"Márgenes y verificación del cargador","optionalTag3":"(opcional)","step3Small":"Reducción adicional y verificación de recarga en 48 horas","lblMargin":"Margen adicional (%, envejecimiento/temperatura)","lblMarginShort":"Margen adicional","lblChargerA":"Corriente nominal de recarga del cargador (A)","hintStep3":"Se puede añadir un margen adicional por envejecimiento de la batería o reducción por baja temperatura más allá del factor estándar 1.20/1.25, si su base de diseño lo requiere. La verificación de recarga es solo un cálculo aproximado de cribado (supone ~80% de eficiencia de aceptación de carga) — verifique siempre el tiempo real de recarga con la curva de recarga publicada por el fabricante específico del cargador/fuente de alimentación, ya que NFPA 72 exige que el sistema recargue una batería totalmente descargada a plena capacidad dentro de 48 horas.","resultTitle":"Resultado — Batería requerida","gaugeLbl":"Ah requeridos","lblStatRecAh":"Tamaño de batería recomendado","lblStatFactor":"Factor de corrección aplicado","lblStatSbTotal":"Corriente total en espera","lblStatAlTotal":"Corriente total de alarma","lblStatSbTime":"Tiempo en espera utilizado","lblStatAlTime":"Tiempo de alarma usado","noDevTitle":"No se ingresaron cargas de dispositivos.","noDevBody":"Añada al menos un grupo de dispositivos en el Paso 2 para dimensionar la batería.","recTitle":"Tamaño de batería recomendado encontrado.","recBody":"{ah} Ah cubre los {req} Ah requeridos por el cálculo — redondee hacia arriba desde el requisito bruto al tamaño común de batería SLA más cercano.","ulTitle":"Se requiere listado UL 1989 / UL 2054 (2022+).","ulBody":"Según NFPA 72, edición de 2022 y posteriores, la batería utilizada debe estar listada según UL 1989 o UL 2054: una batería sellada de plomo-ácido genérica y no listada no cumple el código para instalaciones nuevas bajo esta edición. Confirme el listado de la batería seleccionada antes de especificarla.","rechargeOkTitle":"Tiempo de recarga dentro de 48h (aproximado).","rechargeOkBody":"Tiempo estimado de recarga ≈ {hrs} h, dentro del requisito de 48 horas; verifique con la curva real de recarga del fabricante del cargador.","rechargeFailTitle":"El tiempo de recarga puede superar 48h (aproximado): revise.","rechargeFailBody":"El tiempo estimado de recarga ≈ {hrs} h, que está por encima del requisito de 48 horas con esta suposición aproximada de eficiencia; podría necesitarse un cargador de mayor salida o una fuente de alimentación más grande. Verifique con la especificación real de recarga del fabricante.","lblIncludeLedger":"Incluir el registro de cálculo en el informe","lblIncludeLogo":"Incluir la marca OhmZone en el informe","printBtnLabel":"🖨 Imprimir / Guardar como PDF","exportWordLabel":"📄 Exportar estudio (Word)","exportBtnLabel":"📊 Exportar estudio (Excel)","lblUploadTemplate":"Plantilla de informe (.docx, opcional)","hintUploadTemplate":"Suba la plantilla de Word de su empresa para aplicar su marca a las exportaciones. La plantilla debe contener marcadores de texto sin formato exactamente como se muestran: {tag} {date} {sysType} {codeEd} {factor} {sbTime} {alTime} {sbTotal} {alTotal} {reqAh} {recAh}. Escriba cada etiqueta de una sola vez sin interrupción: la autocorrección y la revisión ortográfica de Word pueden dividir una etiqueta entre fragmentos internos.","templateLoadedMsg":"Plantilla cargada: {name}","templateErrorMsg":"No se pudo leer este archivo como plantilla de Word; se usará el diseño integrado.","templateNoTagsFound":"No se encontraron marcadores de OhmZone en este documento.","templateTagsFound":"Se encontraron {n} de {total} marcadores.","templateTagsMissing":"No presente (se omitirá): {list}.","templateTagsUnknown":"Etiquetas no reconocidas que se mostrarán como «name»: {list}.","templateExportOk":"Exportación de plantilla completada.","ledgerTitle":"Registro de cálculo","ledgerTag":"cláusula por cláusula","ls1Title":"Cargas de dispositivos y totales de corriente","ls1Note":"Solo se suman las cargas que permanecen conectadas con alimentación secundaria (batería). Las corrientes en espera y en alarma se totalizan por separado, ya que se aplican durante duraciones diferentes.","totalSbLbl":"Corriente total en espera","totalAlLbl":"Corriente total de alarma","noDevicesShort":"(sin cargas de equipos ingresadas)","ls2Title":"Base de tiempo por tipo de sistema","ls2Note":"Los sistemas estándar usan 5 minutos de corriente de alarma; los sistemas de voz/EVACS y de notificación masiva requieren 15 minutos. El tiempo en espera es de 24 horas, salvo que haya un generador de emergencia calificado, lo que puede permitir 4 horas; confirme con la edición vigente y la AHJ.","sysTypeLbl":"Tipo de sistema","genNote":"reducido para generador de emergencia calificado — verifique la aplicabilidad","ls3Title":"Capacidad requerida (bruta)","ls3Note":"La fórmula básica de NFPA 72 §10.6.7.2: corriente en espera × tiempo en espera, más corriente de alarma × tiempo de alarma. Aquí se puede aplicar un margen adicional opcional por envejecimiento/reducción por temperatura más allá del factor exigido por el código.","noMargin":"(sin margen adicional aplicado)","ls4Title":"Factor de corrección por edición del código","ls4Note":"NFPA 72 §10.6.7.2.14 elevó el factor de corrección de 1.20 (ediciones de 2019 y anteriores) a 1.25 a partir de la edición de 2022. Confirme qué edición rige su proyecto antes de finalizar.","ls5Title":"Selección del tamaño estándar de batería","ls5Note":"El requisito calculado se redondea hacia arriba a la siguiente capacidad comúnmente disponible de batería sellada de plomo-ácido (SLA). Según la edición 2022+, la batería seleccionada también debe estar listada UL 1989 o UL 2054.","reqAhLbl":"Requerido (calculado)","recAhLbl":"Recomendado (tamaño estándar)","ls6Title":"Evaluación del tiempo de recarga (aproximado)","ls6Note":"NFPA 72 exige que la fuente de alimentación recargue una batería totalmente descargada hasta su capacidad completa en 48 horas. Esto es solo una estimación aproximada de cribado (supone una eficiencia de aceptación de carga de ~80%) — verifique siempre con la tabla de tiempos de recarga publicada por el fabricante del cargador/fuente de alimentación específico.","devTableTitle":"Resumen de cargas de dispositivos","thDevLabel":"Etiqueta","thDevQty":"Cant.","thDevSb":"En espera (mA c/u)","thDevAl":"Alarma (mA c/u)","thDevSbTotal":"Total en espera","thDevAlTotal":"Total de alarma","repInputData":"Datos de entrada","repResults":"Resultados","untitledTag":"(sin título)","yes":"Sí","no":"No","disclaimerLbl":"Aviso legal","disclaimerBody":"Solo como ayuda preliminar de dimensionamiento. Aplica la fórmula estándar de batería de NFPA 72 §10.6.7.2 y el factor de corrección según la edición del código que seleccione (1.20 antes de 2022 / 1.25 para 2022 en adelante, según §10.6.7.2.14). No incluye una base de datos de dispositivos de fabricantes: las corrientes en espera/alarma deben provenir de fichas técnicas reales de los dispositivos. La verificación del tiempo de recarga es un cálculo aproximado de evaluación, no sustituye la especificación de recarga publicada por el fabricante del cargador. Según NFPA 72 edición 2022 y posteriores, la batería seleccionada debe estar listada UL 1989 o UL 2054. Los cálculos finales de batería deben documentarse y presentarse según los requisitos de la AHJ y ser revisados por un profesional calificado en alarmas de incendio frente a la hoja de cálculo de baterías del fabricante específico del panel de control/fuente de alimentación.","footerHtml":"<b>Notas sobre el método y los datos.</b> Esta herramienta implementa el cálculo estándar de batería de alimentación secundaria (en espera) de <b>NFPA 72 §10.6.7.2</b>: capacidad requerida = (corriente en espera × tiempo en espera + corriente de alarma × tiempo de alarma) × factor de corrección. Las duraciones en espera y de alarma siguen <b>§10.6.7.2.1</b> (sistemas estándar: 24h + 5 min) y <b>§10.6.7.2.1.2 / §10.6.7.2.3–2.4</b> (sistemas de voz/EVACS y de notificación masiva: 24h + 15 min). El factor de corrección sigue <b>§10.6.7.2.14</b>, que elevó el factor de 1.20 (ediciones de 2019 y anteriores) a 1.25 a partir de la edición de 2022: esta herramienta permite seleccionar qué edición se aplica. Un generador de emergencia calificado que cumpla los requisitos aplicables de alimentación en espera puede permitir reducir la duración en espera a 4 horas en algunas jurisdicciones/ediciones: esto se aplica aquí como una concesión citada comúnmente y debe verificarse con la edición vigente y la autoridad competente antes de su uso. El tamaño de batería recomendado redondea el requisito calculado hacia arriba hasta la siguiente capacidad comúnmente disponible de plomo-ácido sellada (SLA); conforme a NFPA 72 de 2022 y ediciones posteriores, la batería utilizada debe además estar <b>listada según UL 1989 o UL 2054</b>: una batería SLA genérica no listada no cumple el código para instalaciones nuevas conforme a esta edición. La verificación opcional de selección del tiempo de recarga de 48 horas usa una suposición aproximada de eficiencia de aceptación de carga de ~80% y no sustituye la tabla de tiempo de recarga publicada por el fabricante específico del cargador o de la fuente de alimentación, que debe usarse para la presentación real. Esta herramienta no incluye una base de datos de corrientes/candelas de dispositivos del fabricante: todos los valores de corriente en espera y de alarma deben ingresarse a partir de los listados/hojas de datos reales de los dispositivos usados en el diseño. No realiza cálculos de caída de tensión, carga de circuito NAC, audibilidad/dB ni espaciamiento de detectores: esos son módulos separados. Solo es una ayuda preliminar de planificación; los cálculos finales de batería y fuente de alimentación deben ser documentados, presentados y revisados según los requisitos de la autoridad competente por un profesional calificado en alarma de incendio, usando la hoja de cálculo de batería propia del fabricante del panel de control/fuente de alimentación específicos."}};
+
+function applyStaticI18n(){
+  const L = UI[currentLang];
+  $('titleH1').textContent=L.titleH1; $('titleSub').textContent=L.titleSub;
+  $('lblDwg').textContent=L.lblDwg; $('lblScale').textContent=L.lblScale; $('lblMethod').textContent=L.lblMethod; $('lblRev').textContent=L.lblRev;
+  $('topDiscB').textContent=L.topDiscB; $('topDiscTxt').textContent=L.topDiscTxt;
+  $('loadExampleTxt').textContent=L.loadExampleTxt;
+  $('step1Title').childNodes[0].textContent=L.step1Title+' '; $('step1Small').textContent=L.step1Small;
+  $('lblTag').textContent=L.lblTag; $('lblSysType').textContent=L.lblSysType;
+  $('sysType').options[0].textContent=L.sysStandard; $('sysType').options[1].textContent=L.sysVoice; $('sysType').options[2].textContent=L.sysMns;
+  $('lblCodeEd').textContent=L.lblCodeEd; document.querySelectorAll("#codeEdSeg button").forEach(b=>{ b.textContent = b.dataset.u==="pre2022" ? L.codeEdPreBtn : L.codeEdPostBtn; }); $('lblGenOn').textContent=L.lblGenOn; $('hintStep1').innerHTML=L.hintStep1;
+  $('step2Title').childNodes[0].textContent=L.step2Title+' '; $('step2Small').textContent=L.step2Small;
+  $('lblDevName').textContent=L.lblDevName; $('lblDevQty').textContent=L.lblDevQty;
+  $('addDeviceTxt').textContent=L.addDeviceTxt; $('hintStep2').textContent=L.hintStep2; renderDevCurLabels();
+  $('step3Title').childNodes[0].textContent=L.step3Title+' '; $('optionalTag3').textContent=L.optionalTag3; $('step3Small').textContent=L.step3Small;
+  $('lblMargin').textContent=L.lblMargin; $('lblChargerA').textContent=L.lblChargerA; $('hintStep3').innerHTML=L.hintStep3;
+  $('resultTitle').textContent=L.resultTitle; $('gaugeLbl').textContent=L.gaugeLbl;
+  $('lblStatRecAh').textContent=L.lblStatRecAh; $('lblStatFactor').textContent=L.lblStatFactor;
+  $('lblStatSbTotal').textContent=L.lblStatSbTotal; $('lblStatAlTotal').textContent=L.lblStatAlTotal;
+  $('lblStatSbTime').textContent=L.lblStatSbTime; $('lblStatAlTime').textContent=L.lblStatAlTime;
+  $('lblIncludeLedger').textContent=L.lblIncludeLedger; $('lblIncludeLogo').textContent=L.lblIncludeLogo;
+  $('printBtn').textContent=L.printBtnLabel; $('exportWordBtn').textContent=L.exportWordLabel; $('exportExcelBtn').textContent=L.exportBtnLabel;
+  $('lblUploadTemplate').textContent=L.lblUploadTemplate; $('hintUploadTemplate').textContent=L.hintUploadTemplate;
+  $('ledgerTitle').textContent=L.ledgerTitle; $('ledgerTag').textContent=L.ledgerTag;
+  $('devTableTitle').textContent=L.devTableTitle; $('thDevLabel').textContent=L.thDevLabel; $('thDevQty').textContent=L.thDevQty;
+  $('thDevSbTotal').textContent=L.thDevSbTotal; $('thDevAlTotal').textContent=L.thDevAlTotal;
+  $('footerNote').innerHTML=L.footerHtml;
+  renderDeviceList();
+}
+
+function setLang(lang){
+  currentLang = lang;
+  $('btn-en').classList.toggle('active', lang==='en');
+  $('btn-fr').classList.toggle('active', lang==='fr');$('btn-zh').classList.toggle('active', lang==='zh');$('btn-es').classList.toggle('active', lang==='es');
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
+  applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang !== 'en') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
+  recalc();
+}
+(function(){
+  let saved='en';
+  try{ saved=localStorage.getItem('ohmzone-lang')||'en'; }catch(e){}
+  setLang(saved);
+})();
+</script>
+<div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;" data-oz-foot="© 2026 OhmZone. All rights reserved.">© 2026 OhmZone. 版权所有。</div>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en],.seo-related [data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Localized file picker: native <input type=file> text follows the browser/OS language, not the page language, so hide it behind a custom button. */
+(function(){
+  var T={en:{choose:'Choose file',none:'No file chosen'},fr:{choose:'Choisir un fichier',none:'Aucun fichier choisi'},zh:{choose:'选择文件',none:'未选择文件'},es:{choose:'Elegir archivo',none:'Ning\u00fan archivo elegido'}};
+  function lang(){var l='en';try{l=(document.documentElement.lang||localStorage.getItem('ohmzone-lang')||'en').slice(0,2);}catch(e){}return T[l]?l:'en';}
+  var btn=document.getElementById('templateFileBtn'),name=document.getElementById('templateFileName'),inp=document.getElementById('templateFile');
+  if(!btn||!name||!inp)return;
+  function upd(){var t=T[lang()];btn.textContent=t.choose;inp.setAttribute('aria-label',t.choose+' (.docx)');if(!inp.files||!inp.files.length)name.textContent=t.none;}
+  btn.addEventListener('click',function(){inp.click();});
+  inp.addEventListener('change',function(){name.textContent=(inp.files&&inp.files.length)?inp.files[0].name:T[lang()].none;});
+  new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  upd();
+})();
+</script>
+
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>
