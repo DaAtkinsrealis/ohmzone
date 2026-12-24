@@ -46,7 +46,7 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icon-16.png">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="/manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="OhmZone">
 <meta name="theme-color" content="#0a1728">
@@ -411,7 +411,25 @@ img,svg{max-width:100%}
 .oz-home-faq p{margin:0;max-width:820px}
 @media (max-width:900px){.oz-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:680px){.oz-home-grid{grid-template-columns:minmax(0,1fr)}.oz-home-positioning{font-size:14.5px}.oz-cat-sub{padding-left:0}}
-</style><script type="application/ld+json" data-oz-home-faq="">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is OhmZone free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every calculator runs free in your browser, with no account and no installation. Your inputs stay on your device; the site is supported by advertising."}},{"@type":"Question","name":"Which standards are the calculations based on?","acceptedAnswer":{"@type":"Answer","text":"Electrical tools follow the Canadian Electrical Code (CSA C22.1) and CSA standards, with NEC comparisons where noted. Other disciplines cite their own references — ASHRAE for ventilation, NFPA 13 for sprinklers, CSA A23.3 and ACI 318 for concrete, ISO for bearings — and each page names the clause or table behind its result."}},{"@type":"Question","name":"Can I use these results for formal design?","acceptedAnswer":{"@type":"Answer","text":"OhmZone is a checking and preliminary-sizing aid. Before issuing a design, verify the result against the code edition adopted in your jurisdiction and have it reviewed by the engineer responsible for the work; final design decisions remain with the licensed professional."}}]}</script></head>
+</style><script type="application/ld+json" data-oz-home-faq="">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is OhmZone free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every calculator runs free in your browser, with no account and no installation. Your inputs stay on your device; the site is supported by advertising."}},{"@type":"Question","name":"Which standards are the calculations based on?","acceptedAnswer":{"@type":"Answer","text":"Electrical tools follow the Canadian Electrical Code (CSA C22.1) and CSA standards, with NEC comparisons where noted. Other disciplines cite their own references — ASHRAE for ventilation, NFPA 13 for sprinklers, CSA A23.3 and ACI 318 for concrete, ISO for bearings — and each page names the clause or table behind its result."}},{"@type":"Question","name":"Can I use these results for formal design?","acceptedAnswer":{"@type":"Answer","text":"OhmZone is a checking and preliminary-sizing aid. Before issuing a design, verify the result against the code edition adopted in your jurisdiction and have it reviewed by the engineer responsible for the work; final design decisions remain with the licensed professional."}}]}</script><style data-oz-retention-style="">
+.oz-favbar{margin:10px 0 4px}
+.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
+.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
+.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#2DD4EE));outline-offset:2px}
+.oz-retention{margin:36px 0 0;border-top:1px solid var(--panel-border,var(--line,#22344E));padding-top:20px;font-family:'Inter',sans-serif}
+.oz-retention h2{font-size:17px;margin:0 0 4px;color:var(--text-primary,var(--text,#EAF0F7))}
+.oz-ret-group{margin:14px 0 0}
+.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#8CA3BB));margin:0 0 8px}
+.oz-ret-chips{display:flex;flex-wrap:wrap;gap:8px}
+.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
+.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#B7C6D8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
+.oz-ret-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-install{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
+@media (max-width:680px){.oz-fav-btn,.oz-ret-chip{font-size:12px;padding:6px 12px}}
+</style></head>
 <body>
 <div class="wrap">
 
@@ -950,7 +968,7 @@ img,svg{max-width:100%}
         <span class="oz-home-std">CSA · NEC 392</span>
       </a>
     </div>
-  </section><footer>
+  </section><section class="oz-retention" data-oz-retention="home"><h2>Your tools</h2><div class="oz-ret-body"></div><div class="oz-ret-actions"><button type="button" class="oz-ret-install" style="display:none">Install the OhmZone app</button><button type="button" class="oz-ret-clear" style="display:none">Clear list</button></div></section><footer>
     <span class="brand-foot"><span class="omega">Ω</span> OHMZONE</span>
     <span data-i18n="footer-note">Always on · tools keep getting added and refined</span>
     <a href="category-power.html" data-i18n="footer-cat-power" style="color:var(--text-tertiary);text-decoration:none;">Electrical Power</a> <a href="category-automation.html" data-i18n="footer-cat-automation" style="color:var(--text-tertiary);text-decoration:none;">Automation &amp; Controls</a> <a href="category-fire-alarm.html" data-i18n="footer-cat-fire-alarm" style="color:var(--text-tertiary);text-decoration:none;">Fire Alarm</a> <a href="category-fire-protection.html" data-i18n="footer-cat-fire-protection" style="color:var(--text-tertiary);text-decoration:none;">Fire Protection</a> <a href="category-mechanical.html" data-i18n="footer-cat-mechanical" style="color:var(--text-tertiary);text-decoration:none;">Mechanical</a> <a href="category-fluids.html" data-i18n="footer-cat-fluids" style="color:var(--text-tertiary);text-decoration:none;">Fluids &amp; Hydraulics</a> <a href="category-thermal.html" data-i18n="footer-cat-thermal" style="color:var(--text-tertiary);text-decoration:none;">Thermal &amp; Pressure</a> <a href="category-hvac.html" data-i18n="footer-cat-hvac" style="color:var(--text-tertiary);text-decoration:none;">HVAC</a> <a href="category-civil.html" data-i18n="footer-cat-civil" style="color:var(--text-tertiary);text-decoration:none;">Civil &amp; Structural</a>
@@ -1226,4 +1244,95 @@ if(searchClear){
 <script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=(document.documentElement.lang||'en').split('-')[0];document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
 
 
-</body></html>
+<script data-oz-retention-script="">(function(){try{
+var LANG="en",PAGE="index.html",IS_TOOL=false,IS_HOME=true;
+var S={"favAdd":"Add to favorites","favRemove":"Remove from favorites","yourTools":"Your tools","favorites":"Favorites","recent":"Recently used","empty":"Star a tool to pin it here. Tools you open will also appear here, stored only on this device.","clear":"Clear list","install":"Install the OhmZone app"};
+var PREFIX=(LANG==='en'?'':'/'+LANG);
+function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function pageTitle(){
+  var h=document.querySelector('h1');
+  var t=h?h.textContent.replace(/\s+/g,' ').trim():'';
+  if(!t||t==='OhmZone'){var b=document.querySelector('[data-oz-retention-title]');t=b?b.getAttribute('data-oz-retention-title'):'';}
+  return t||PAGE;
+}
+function recordRecent(){
+  if(!IS_TOOL)return;
+  var list=load('ohmzone-recent').filter(function(x){return x&&x.p!==PAGE;});
+  list.unshift({p:PAGE,t:pageTitle(),ts:Date.now()});
+  save('ohmzone-recent',list.slice(0,8));
+}
+function isFav(){return load('ohmzone-favorites').some(function(x){return x&&x.p===PAGE;});}
+function paintFav(btn){
+  var on=isFav();
+  btn.setAttribute('aria-pressed',on?'true':'false');
+  btn.textContent=(on?'\u2605 ':'\u2606 ')+(on?S.favRemove:S.favAdd);
+}
+function wireFav(){
+  var btn=document.querySelector('.oz-fav-btn');
+  if(!btn)return;
+  paintFav(btn);
+  btn.addEventListener('click',function(){
+    var list=load('ohmzone-favorites');
+    if(isFav()){list=list.filter(function(x){return x&&x.p!==PAGE;});}
+    else{list=list.filter(function(x){return x&&x.p!==PAGE;});list.unshift({p:PAGE,t:pageTitle(),ts:Date.now()});list=list.slice(0,24);}
+    save('ohmzone-favorites',list);
+    paintFav(btn);
+  });
+}
+function chip(item){
+  var a=document.createElement('a');
+  a.className='oz-ret-chip';
+  a.href=PREFIX+'/'+item.p;
+  a.textContent=item.t||item.p;
+  return a;
+}
+function renderHome(){
+  var root=document.querySelector('.oz-retention');
+  if(!root)return;
+  var favs=load('ohmzone-favorites').filter(function(x){return x&&x.p;});
+  var favSet={};favs.forEach(function(x){favSet[x.p]=1;});
+  var recents=load('ohmzone-recent').filter(function(x){return x&&x.p&&!favSet[x.p];});
+  var body=root.querySelector('.oz-ret-body');
+  body.textContent='';
+  if(!favs.length&&!recents.length){
+    var p=document.createElement('p');p.className='oz-ret-empty';p.textContent=S.empty;body.appendChild(p);
+  }
+  [[S.favorites,favs],[S.recent,recents]].forEach(function(pair){
+    if(!pair[1].length)return;
+    var g=document.createElement('div');g.className='oz-ret-group';
+    var h=document.createElement('h3');h.textContent=pair[0];g.appendChild(h);
+    var wrap=document.createElement('div');wrap.className='oz-ret-chips';
+    pair[1].forEach(function(x){wrap.appendChild(chip(x));});
+    g.appendChild(wrap);body.appendChild(g);
+  });
+  var clear=root.querySelector('.oz-ret-clear');
+  if(clear)clear.style.display=(favs.length||recents.length)?'':'none';
+}
+function wireHome(){
+  if(!IS_HOME)return;
+  renderHome();
+  var clear=document.querySelector('.oz-ret-clear');
+  if(clear)clear.addEventListener('click',function(){
+    save('ohmzone-favorites',[]);save('ohmzone-recent',[]);renderHome();
+  });
+  var deferred=null;
+  var installBtn=document.querySelector('.oz-ret-install');
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferred=e;
+    if(installBtn)installBtn.style.display='';
+  });
+  if(installBtn)installBtn.addEventListener('click',function(){
+    if(!deferred)return;
+    deferred.prompt();
+    if(deferred.userChoice)deferred.userChoice.then(function(){deferred=null;installBtn.style.display='none';});
+  });
+}
+function init(){recordRecent();wireFav();wireHome();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('/sw.js').catch(function(){});
+  });
+}
+}catch(e){}})();</script></body></html>
