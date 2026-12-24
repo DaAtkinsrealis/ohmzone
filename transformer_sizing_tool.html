@@ -1,25 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<html lang="en"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Small Transformer — Cable Sizing &amp; Protection Setup Calculator — OhmZone</title>
 <meta name="description" content="Small transformer cable sizing and protection: primary and secondary rated currents, fuse and breaker selection, and secondary fault current per CEC.">
-<link rel="canonical" href="https://www.ohmzone.space/transformer_sizing_tool.html">
+<link rel="canonical" href="https://www.ohmzone.space/transformer_sizing_tool.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/transformer_sizing_tool.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/transformer_sizing_tool.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/transformer_sizing_tool.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/transformer_sizing_tool.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/transformer_sizing_tool.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OhmZone">
-<meta property="og:title" content="Small Transformer — Cable Sizing &amp; Protection Setup">
+<meta property="og:title" content="Small Transformer — Cable Sizing &amp; Protection Setup Calculator — OhmZone">
 <meta property="og:description" content="Small transformer cable sizing and protection: primary and secondary rated currents, fuse and breaker selection, and secondary fault current per CEC.">
 <meta property="og:url" content="https://www.ohmzone.space/transformer_sizing_tool.html">
 <meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
 <meta property="og:image:width" content="620">
 <meta property="og:image:height" content="545">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Small Transformer — Cable Sizing &amp; Protection Setup">
+<meta name="twitter:title" content="Small Transformer — Cable Sizing &amp; Protection Setup Calculator — OhmZone">
 <meta name="twitter:description" content="Small transformer cable sizing and protection: primary and secondary rated currents, fuse and breaker selection, and secondary fault current per CEC.">
 <meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Small Transformer — Cable Sizing &amp; Protection Setup","url":"https://www.ohmzone.space/transformer_sizing_tool.html","description":"Small transformer cable sizing and protection: primary and secondary rated currents, fuse and breaker selection, and secondary fault current per CEC."}</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Small Transformer — Cable Sizing & Protection Setup Calculator — OhmZone","url":"https://www.ohmzone.space/transformer_sizing_tool.html","description":"Small transformer cable sizing and protection: primary and secondary rated currents, fuse and breaker selection, and secondary fault current per CEC.","inLanguage":"en","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -29,8 +50,8 @@
 <meta name="apple-mobile-web-app-title" content="OhmZone">
 <meta name="theme-color" content="#0a1728">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <style>
   @media print{
@@ -330,8 +351,8 @@ footer b{color:var(--text-mid);}
   .tb-meta{grid-template-columns:1fr;}
 }
 .lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
-.lang-switch button{border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
-.lang-switch button.active{background:#f2a93b;color:#1a1000;font-weight:700;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button.active, .lang-switch a.active {background:#f2a93b;color:#1a1000;font-weight:700;}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* OhmZone aesthetic unification 2026-12-19 */
@@ -385,24 +406,24 @@ select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 *{box-sizing:border-box}
 img,svg{max-width:100%}
 </style>
-<script defer src="/_vercel/insights/script.js"></script>
-<!--seo20261220--><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/transformer_sizing_tool.html?lang=en"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/transformer_sizing_tool.html?lang=fr"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/transformer_sizing_tool.html?lang=zh"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/transformer_sizing_tool.html?lang=es"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/transformer_sizing_tool.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Small Transformer — Cable Sizing & Protection", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "url": "https://www.ohmzone.space/transformer_sizing_tool.html", "description": "Small transformer cable sizing and protection: primary and secondary rated currents, fuse and breaker selection, and secondary fault current per CEC.", "inLanguage": ["en", "fr", "zh-CN", "es"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "isPartOf": {"@type": "WebSite", "name": "OhmZone", "url": "https://www.ohmzone.space/"}}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script></head>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Small Transformer — Cable Sizing & Protection","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/transformer_sizing_tool.html","description":"Small transformer cable sizing and protection: primary and secondary rated currents, fuse and breaker selection, and secondary fault current per CEC.","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"en"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/","inLanguage":"en"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
 <body>
-<a href="index.html" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
+<a href="/" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
 <div class="lang-switch no-print">
-  <button type="button" id="btn-en" class="active" onclick="setLang('en')">EN</button>
-  <button type="button" id="btn-fr" onclick="setLang('fr')">FR</button><button type="button" id="btn-zh" onclick="setLang('zh')">中文</button><button type="button" id="btn-es" onclick="setLang('es')">ES</button>
+  <a id="btn-en" class="active" href="/transformer_sizing_tool.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}" aria-current="true">EN</a>
+  <a id="btn-fr" href="/fr/transformer_sizing_tool.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" href="/zh/transformer_sizing_tool.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" href="/es/transformer_sizing_tool.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
 </div>
 <div class="wrap">
 
   <div class="titleblock">
     <div class="tb-main">
-      <div class="tb-eyebrow" id="tbEyebrow">Dry-Type Isolation Transformer &mdash; Sizing Reference</div>
-      <h1 class="tb-title" id="tbTitle">Small Transformer — Cable Sizing & Protection Setup</h1>
-      <p class="tb-sub" id="tbSub">Select the primary voltage, secondary voltage and transformer rating to get recommended conductors, overcurrent protection, conduit and grounding &mdash; with a live short-circuit calculation as you adjust impedance.</p>
+      <div class="tb-eyebrow" id="tbEyebrow">Dry-Type Isolation Transformer — Sizing Reference</div>
+      <h1 class="tb-title" id="tbTitle">Small Transformer — Cable Sizing &amp; Protection Setup</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">Last updated: <time datetime="2026-12-22">2026-12-22</time></p>
+      <p class="tb-sub" id="tbSub">Select the primary voltage, secondary voltage and transformer rating to get recommended conductors, overcurrent protection, conduit and grounding — with a live short-circuit calculation as you adjust impedance.</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Often used together</h2><p>Pair this calculator with <a href="/cable-ampacity-calculator.html">Cable Ampacity — Lookup &amp; Correction</a>, <a href="/generator-motor-starting-calculator.html">Generator &amp; Transformer — Max DOL Motor HP</a>, <a href="/grounding-calculator.html">Grounding system design — IEEE 80-2013</a> and <a href="/mv-transformer-cable-calculator.html">MV Transformer — Primary Cable Sizing</a>. For adjacent checks, see <a href="/cable-tray-calculator.html">Cable Tray Fill</a>, <a href="/lv-cable-selection-calculator.html">LV Equipment Cable Selection</a> and <a href="/protection-coordination-calculator.html">Protection Coordination / TCC Study</a>.</p></section>
     </div>
     <div class="tb-meta">
-      <div class="tb-meta-row"><span id="lblAmbient">Ambient</span><b>30&deg;C, dry-type</b></div>
+      <div class="tb-meta-row"><span id="lblAmbient">Ambient</span><b>30°C, dry-type</b></div>
       <div class="tb-meta-row">
         <span id="lblScheme">Protection Scheme</span>
         <select id="schemeSelect" class="scheme-select" aria-labelledby="lblScheme">
@@ -443,7 +464,7 @@ img,svg{max-width:100%}
         </div>
       </div>
       <div class="field">
-        <div class="field-label" id="lblImpedance">Transformer Impedance &mdash; editable, defaults to code-minimum for this rating</div>
+        <div class="field-label" id="lblImpedance">Transformer Impedance — editable, defaults to code-minimum for this rating</div>
         <div class="imped-row">
           <div class="imped-input-wrap">
             <input type="number" id="impedInput" step="0.1" min="0.5" max="15" aria-labelledby="lblImpedance">
@@ -475,8 +496,14 @@ img,svg{max-width:100%}
     </div>
   </div>
 
-  <footer id="footerText">
-    <b>How to read this:</b> primary-side values (current, cable, conduit, fuse/breaker) are drawn directly from the referenced sizing table &mdash; Sizing_2022-05-28.xlsx, tab 2.1, dry-type isolation transformers, primary-side overcurrent protection only, 30&deg;C ambient, with a maximum of three current-carrying conductors per conduit (or equivalent 100% free-air spacing). Secondary-side fuse/breaker maximums are calculated in this tool (not looked up from the table) at &le;125% of rated secondary current per CEC Rule 26-254(2), rounded down to the nearest standard device rating &mdash; the table's own primary fuse/breaker columns already show that below 15A a breaker cannot go as low as a fuse can, since 15A is the smallest standard breaker rating. Conduit sizes are shown for both dry (RW90) and wet/underground (RWU90) locations as optional reference &mdash; confirm which applies to your installation. Adjusting the impedance field recalculates the secondary short-circuit current only; all other values (conductors, protection, conduit, grounding, panel) are fixed per the source table for the selected rating and do not change with impedance. Typical dry-type transformer %Z from major manufacturers generally falls in the 3.5&ndash;6% range for units up to a few hundred kVA (higher for larger/higher-voltage units) &mdash; always confirm against the actual nameplate once equipment is selected. <b>This tool is a preliminary sizing aid, not a substitute for a qualified electrical engineer's design or verification against the Canadian Electrical Code and the authority having jurisdiction.</b>
+  <section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/transformer_sizing_tool.html" data-oz-cite-copied="Copied to clipboard." data-oz-cite-failed="Copy failed — select the text above and copy it manually." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Cite this calculator</h2><p>Choose a format to copy a ready-made citation with a link to this page.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Plain text</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Small Transformer — Cable Sizing &amp; Protection Setup. OhmZone. Available at: https://www.ohmzone.space/transformer_sizing_tool.html (accessed 2026-12-24).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Small Transformer — Cable Sizing &amp; Protection Setup. OhmZone. Available at: https://www.ohmzone.space/transformer_sizing_tool.html (accessed __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/transformer_sizing_tool.html"&gt;Small Transformer — Cable Sizing &amp; Protection Setup — OhmZone&lt;/a&gt;. Accessed __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-transformer-sizing-tool,
+  author   = {{OhmZone}},
+  title    = {{Small Transformer — Cable Sizing \&amp; Protection Setup}},
+  url      = {https://www.ohmzone.space/transformer_sizing_tool.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="Related calculators"><h2>Related calculators</h2><ul><li><a href="/battery-sizing-calculator.html">Battery Bank Sizing</a></li><li><a href="/conduit-fill-calculator.html">Conduit Fill Calculator</a></li><li><a href="/harmonic-emission-calculator.html">Harmonic Emission Assessment</a></li><li><a href="/load-diagram.html">Plant Load Single-Line</a></li><li><a href="/motor-circuit-calculator.html">⚡ Motor Circuit (electrical)</a></li><li><a href="/pfc-capacitor-calculator.html">Power Factor Correction — Capacitor Sizing</a></li><li><a href="/short-circuit-calculator.html">Maximum Short-Circuit Current Study</a></li><li><a href="/voltage_drop_calculator.html">Voltage Drop</a></li><li><a href="/">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav><footer id="footerText">
+    <b>How to read this:</b> primary-side values (current, cable, conduit, fuse/breaker) are drawn directly from the referenced sizing table — Sizing_2022-05-28.xlsx, tab 2.1, dry-type isolation transformers, primary-side overcurrent protection only, 30°C ambient, with a maximum of three current-carrying conductors per conduit (or equivalent 100% free-air spacing). Secondary-side fuse/breaker maximums are calculated in this tool (not looked up from the table) at ≤125% of rated secondary current per CEC Rule 26-254(2), rounded down to the nearest standard device rating — the table's own primary fuse/breaker columns already show that below 15A a breaker cannot go as low as a fuse can, since 15A is the smallest standard breaker rating. Conduit sizes are shown for both dry (RW90) and wet/underground (RWU90) locations as optional reference — confirm which applies to your installation. Adjusting the impedance field recalculates the secondary short-circuit current only; all other values (conductors, protection, conduit, grounding, panel) are fixed per the source table for the selected rating and do not change with impedance. Typical dry-type transformer %Z from major manufacturers generally falls in the 3.5–6% range for units up to a few hundred kVA (higher for larger/higher-voltage units) — always confirm against the actual nameplate once equipment is selected. <b>This tool is a preliminary sizing aid, not a substitute for a qualified electrical engineer's design or verification against the Canadian Electrical Code and the authority having jurisdiction.</b>
   </footer>
 </div>
 
@@ -787,7 +814,7 @@ function buildDiagram(entry, block, isc){
   const dual = state.scheme === 'dual';
   const priPct = dual ? 300 : 125;
 
-  const priHeader = `PRIMARY O/C \u2264${priPct}%`;
+  const priHeader = ({fr:'PRIMAIRE ≤',zh:'一次侧 ≤',es:'PRIMARIO ≤'}[currentLang]||'PRIMARY O/C \u2264')+priPct+'%';
 
   if(dual){
     // Source -> Primary O/C -> Transformer -> Secondary O/C -> Panel -> Load
@@ -1278,5 +1305,27 @@ document.getElementById('exportExcelBtn').addEventListener('click', () => {
   else init();
 })();
 </script>
-</body>
-</html>
+
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>

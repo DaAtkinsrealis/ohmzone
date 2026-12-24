@@ -1,25 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<html lang="en"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sprinkler Hydraulics — NFPA 13 (Simplified) Calculator — OhmZone</title>
 <meta name="description" content="Sprinkler hydraulics per NFPA 13 (simplified): K-factor flow, Hazen-Williams friction loss, elevation pressure and density/area tables.">
-<link rel="canonical" href="https://www.ohmzone.space/sprinkler-hydraulic-calculator.html">
+<link rel="canonical" href="https://www.ohmzone.space/sprinkler-hydraulic-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/sprinkler-hydraulic-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/sprinkler-hydraulic-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/sprinkler-hydraulic-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/sprinkler-hydraulic-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/sprinkler-hydraulic-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OhmZone">
-<meta property="og:title" content="Sprinkler Hydraulics — NFPA 13 (Simplified) — OhmZone">
+<meta property="og:title" content="Sprinkler Hydraulics — NFPA 13 (Simplified) Calculator — OhmZone">
 <meta property="og:description" content="Sprinkler hydraulics per NFPA 13 (simplified): K-factor flow, Hazen-Williams friction loss, elevation pressure and density/area tables.">
 <meta property="og:url" content="https://www.ohmzone.space/sprinkler-hydraulic-calculator.html">
 <meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
 <meta property="og:image:width" content="620">
 <meta property="og:image:height" content="545">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Sprinkler Hydraulics — NFPA 13 (Simplified) — OhmZone">
+<meta name="twitter:title" content="Sprinkler Hydraulics — NFPA 13 (Simplified) Calculator — OhmZone">
 <meta name="twitter:description" content="Sprinkler hydraulics per NFPA 13 (simplified): K-factor flow, Hazen-Williams friction loss, elevation pressure and density/area tables.">
 <meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sprinkler Hydraulics — NFPA 13 (Simplified) — OhmZone","url":"https://www.ohmzone.space/sprinkler-hydraulic-calculator.html","description":"Sprinkler hydraulics per NFPA 13 (simplified): K-factor flow, Hazen-Williams friction loss, elevation pressure and density/area tables."}</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sprinkler Hydraulics — NFPA 13 (Simplified) Calculator — OhmZone","url":"https://www.ohmzone.space/sprinkler-hydraulic-calculator.html","description":"Sprinkler hydraulics per NFPA 13 (simplified): K-factor flow, Hazen-Williams friction loss, elevation pressure and density/area tables.","inLanguage":"en","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -29,7 +50,7 @@
 <meta name="apple-mobile-web-app-title" content="OhmZone">
 <meta name="theme-color" content="#0a1728">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
   :root{
@@ -210,8 +231,8 @@
   }
 
   .lang-switch{display:flex;align-items:center;background:var(--navy-900);border:1px solid var(--navy-800);border-radius:16px;padding:3px;gap:2px;font-family:'IBM Plex Mono';font-size:11px;}
-  .lang-switch button{border:none;background:transparent;color:#B7C6D8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
-  .lang-switch button.active{background:var(--blue);color:#04101c;font-weight:700;}
+  .lang-switch button, .lang-switch a {border:none;background:transparent;color:#B7C6D8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+  .lang-switch button.active, .lang-switch a.active {background:var(--blue);color:#04101c;font-weight:700;}
   .home-link{font-family:'IBM Plex Mono';font-size:11px;color:#7C90A8;text-decoration:none;border-bottom:1px dotted #7C90A8;}
   .home-link:hover{color:var(--copper-soft);}
   .brand-row{display:flex;align-items:center;justify-content:space-between;}
@@ -267,8 +288,8 @@ select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 *{box-sizing:border-box}
 img,svg{max-width:100%}
 </style>
-<script defer src="/_vercel/insights/script.js"></script>
-<!--seo20261220--><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/sprinkler-hydraulic-calculator.html?lang=en"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/sprinkler-hydraulic-calculator.html?lang=fr"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/sprinkler-hydraulic-calculator.html?lang=zh"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/sprinkler-hydraulic-calculator.html?lang=es"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/sprinkler-hydraulic-calculator.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Sprinkler Hydraulics — NFPA 13 (Simplified)", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "url": "https://www.ohmzone.space/sprinkler-hydraulic-calculator.html", "description": "Sprinkler hydraulics per NFPA 13 (simplified): K-factor flow, Hazen-Williams friction loss, elevation pressure and density/area tables.", "inLanguage": ["en", "fr", "zh-CN", "es"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "isPartOf": {"@type": "WebSite", "name": "OhmZone", "url": "https://www.ohmzone.space/"}}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script></head>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sprinkler Hydraulics — NFPA 13 (Simplified)","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/sprinkler-hydraulic-calculator.html","description":"Sprinkler hydraulics per NFPA 13 (simplified): K-factor flow, Hazen-Williams friction loss, elevation pressure and density/area tables.","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"en"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/","inLanguage":"en"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
 <body>
 <div class="app">
 
@@ -283,10 +304,10 @@ img,svg{max-width:100%}
       </div>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-      <a class="home-link no-print" href="index.html">← OhmZone</a>
+      <a class="home-link no-print" href="/">← OhmZone</a>
       <div class="lang-switch no-print" role="group" aria-label="Language">
-        <button type="button" id="btn-en" class="active" onclick="setLang('en')">EN</button>
-        <button type="button" id="btn-fr" onclick="setLang('fr')">FR</button><button type="button" id="btn-zh" onclick="setLang('zh')">中文</button><button type="button" id="btn-es" onclick="setLang('es')">ES</button>
+        <a id="btn-en" class="active" href="/sprinkler-hydraulic-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}" aria-current="true">EN</a>
+        <a id="btn-fr" href="/fr/sprinkler-hydraulic-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" href="/zh/sprinkler-hydraulic-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" href="/es/sprinkler-hydraulic-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
       </div>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -309,20 +330,20 @@ img,svg{max-width:100%}
     <div class="panel" id="panel-0">
       <div class="panel-head">
         <div class="eyebrow" id="p0-eyebrow">01 · Reference</div>
-        <h1 id="p0-h1">Sprinkler hydraulics under NFPA 13 (simplified)</h1>
-        <p id="p0-intro">This page opens every generated report. It sets out the density/area method, the sprinkler discharge equation and the Hazen-Williams friction formula this tool uses.</p>
+        <h1 id="p0-h1">Sprinkler hydraulics under NFPA 13 (simplified)</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">Last updated: <time datetime="2026-12-22">2026-12-22</time></p>
+        <p id="p0-intro">This page opens every generated report. It sets out the density/area method, the sprinkler discharge equation and the Hazen-Williams friction formula this tool uses.</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Often used together</h2><p>Pair this calculator with <a href="/fire-alarm-audibility-calculator.html">Fire Alarm Audibility &amp; Line Loss</a>, <a href="/fire-alarm-battery-calculator.html">Fire Alarm Battery Sizing</a>, <a href="/fire-alarm-detector-spacing-calculator.html">Fire Alarm Detector Spacing &amp; Coverage</a> and <a href="/fire-alarm-voltage-drop-calculator.html">Fire Alarm Voltage Drop &amp; NAC Load</a>. For adjacent checks, see <a href="/hvac-load-calculator.html">Heating &amp; Cooling Load (Simplified)</a>, <a href="/shaft-torque-power-calculator.html">Shaft Torque &amp; Power</a> and <a href="/bearing-life-calculator.html">Bearing Life L10</a>.</p></section>
       </div>
 
       <div class="card">
         <h3 id="p0-h3a">Density / area design basis — NFPA 13 Table 19.2.3.1.1 / 19.2.3.1.2</h3>
         <div class="table-wrap" style="max-height:none;">
           <table>
-            <tr><th id="p0-th-haz">Hazard class</th><th id="p0-th-den">Design density</th><th id="p0-th-area">Remote area</th><th id="p0-th-hose">Hose stream allowance</th></tr>
+            <tbody><tr><th id="p0-th-haz">Hazard class</th><th id="p0-th-den">Design density</th><th id="p0-th-area">Remote area</th><th id="p0-th-hose">Hose stream allowance</th></tr>
             <tr><td id="p0-r-lh">Light Hazard (LH)</td><td class="mono">0.10 gpm/ft²</td><td class="mono">1500 ft²</td><td class="mono">100 gpm</td></tr>
             <tr><td id="p0-r-oh1">Ordinary Hazard Group 1 (OH1)</td><td class="mono">0.15 gpm/ft²</td><td class="mono">1500 ft²</td><td class="mono">250 gpm</td></tr>
             <tr><td id="p0-r-oh2">Ordinary Hazard Group 2 (OH2)</td><td class="mono">0.20 gpm/ft²</td><td class="mono">1500 ft²</td><td class="mono">250 gpm</td></tr>
             <tr><td id="p0-r-eh">Extra Hazard (EH)</td><td class="mono">0.30 gpm/ft²</td><td class="mono">2500 ft²</td><td class="mono">500 gpm</td></tr>
-          </table>
+          </tbody></table>
         </div>
         <p style="margin-top:12px;" id="p0-pa">The remote-area flow is <span class="mono">Q<sub>remote</sub> = density × area</span>. The number of heads operating is <span class="mono">N = ceil(area ÷ spacing area per head)</span>, and each head is assumed to flow uniformly at <span class="mono">Q<sub>head</sub> = density × area per head</span>. The system demand at the riser is <span class="mono">Q<sub>remote</sub> + Q<sub>hose</sub></span>.</p>
       </div>
@@ -331,13 +352,13 @@ img,svg{max-width:100%}
         <h3 id="p0-h3b">Formulas used</h3>
         <div class="table-wrap" style="max-height:none;">
           <table>
-            <tr><th id="p0-th-qty">Quantity</th><th id="p0-th-form">Formula</th></tr>
+            <tbody><tr><th id="p0-th-qty">Quantity</th><th id="p0-th-form">Formula</th></tr>
             <tr><td id="p0-f1">Sprinkler discharge</td><td class="mono">Q = K·√P &nbsp;·&nbsp; P = (Q/K)²</td></tr>
             <tr><td id="p0-f2">Hazen-Williams friction (US)</td><td class="mono">p = 4.52·Q^1.85 / (C^1.85 · d^4.87) psi/ft &nbsp;·&nbsp; ΔP = p·L</td></tr>
             <tr><td id="p0-f3">Hazen-Williams friction (SI)</td><td class="mono">p = 6.05·Q^1.85 / (C^1.85 · d^4.87) bar/m &nbsp;·&nbsp; ΔP = p·L</td></tr>
             <tr><td id="p0-f4">Elevation pressure</td><td class="mono">ΔP = 0.433·Δz psi (Δz in ft) &nbsp;·&nbsp; ΔP = 0.0981·Δz bar (Δz in m)</td></tr>
             <tr><td id="p0-f5">Velocity</td><td class="mono">V = 0.408·Q/d² ft/s &nbsp;·&nbsp; V = 21.22·Q/d² m/s</td></tr>
-          </table>
+          </tbody></table>
         </div>
         <p style="margin-top:12px;" id="p0-pb">US units: Q in gpm, P in psi, K in gpm/psi^0.5, d = actual internal pipe diameter in inches, L in ft. SI units: Q in L/min, P in bar, K in L/min/bar^0.5, d in mm, L in m. Minimum operating pressure at any sprinkler: <b>7 psi (0.5 bar)</b> per NFPA 13.</p>
         <div class="callout" id="p0-callout"><b id="p0-callout-b">K-factors (US / metric):</b> <span id="p0-callout-rest">2.8 / 40 (residential ½ in), 5.6 / 80 (standard spray ½ in), 8.0 / 115, 11.2 / 160, 14.0 / 200, 25.2 / 360 (large orifice).</span></div>
@@ -1238,5 +1259,34 @@ goStep(0);
 })();
 </script>
 <div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></div>
-<nav class="seo-related" aria-label="Related calculators" style="max-width:1040px;margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25)"><h2 style="font-size:16px;margin:0 0 8px" data-en="Related calculators" data-fr="Calculateurs connexes" data-zh="相关计算器" data-es="Calculadoras relacionadas">Related calculators</h2><ul style="margin:0;padding-left:18px;line-height:1.9"><li><a href="index.html" data-en="All OhmZone calculators — Canada / CSA / ASHRAE" data-fr="Tous les calculateurs OhmZone — Canada / CSA / ASHRAE" data-zh="全部 OhmZone 计算器 — Canada / CSA / ASHRAE" data-es="Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav></body>
-</html>
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/sprinkler-hydraulic-calculator.html" data-oz-cite-copied="Copied to clipboard." data-oz-cite-failed="Copy failed — select the text above and copy it manually." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Cite this calculator</h2><p>Choose a format to copy a ready-made citation with a link to this page.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Plain text</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Sprinkler hydraulics under NFPA 13 (simplified). OhmZone. Basis: NFPA 13. Available at: https://www.ohmzone.space/sprinkler-hydraulic-calculator.html (accessed 2026-12-24).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Sprinkler hydraulics under NFPA 13 (simplified). OhmZone. Basis: NFPA 13. Available at: https://www.ohmzone.space/sprinkler-hydraulic-calculator.html (accessed __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/sprinkler-hydraulic-calculator.html"&gt;Sprinkler hydraulics under NFPA 13 (simplified) — OhmZone&lt;/a&gt;. Basis: NFPA 13. Accessed __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-sprinkler-hydraulic-calculator,
+  author   = {{OhmZone}},
+  title    = {{Sprinkler hydraulics under NFPA 13 (simplified)}},
+  url      = {https://www.ohmzone.space/sprinkler-hydraulic-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__},
+  note     = {Basis: NFPA 13}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="Related calculators"><h2>Related calculators</h2><ul><li><a href="/gear-ratio-calculator.html">Gear Ratio &amp; Centre Distance</a></li><li><a href="/beam-deflection-calculator.html">Beam Deflection</a></li><li><a href="/bolt-torque-calculator.html">Bolt Tightening Torque</a></li><li><a href="/analog-scaling-calculator.html">Analog Scaling 4–20 mA / 0–10 V</a></li><li><a href="/plc-io-planner-calculator.html">PLC I/O Spare &amp; Module Planner</a></li><li><a href="/vfd-sizing-calculator.html">VFD Sizing &amp; Derating</a></li><li><a href="/encoder-speed-calculator.html">Encoder Pulse &amp; Line Speed</a></li><li><a href="/plc-power-supply-calculator.html">PLC 24 V DC Power Supply Sizing</a></li><li><a href="/">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav>
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>

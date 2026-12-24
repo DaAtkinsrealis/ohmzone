@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蓄电池组选型计算 — OhmZone</title>
+<meta name="description" content="按 IEEE 485 的蓄电池组选型：工作周期需量、温度、老化与设计裕量修正，单体数量与并联支路。">
+<link rel="canonical" href="https://www.ohmzone.space/zh/battery-sizing-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/battery-sizing-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/battery-sizing-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/battery-sizing-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/battery-sizing-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/battery-sizing-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="蓄电池组选型计算 — OhmZone">
+<meta property="og:description" content="按 IEEE 485 的蓄电池组选型：工作周期需量、温度、老化与设计裕量修正，单体数量与并联支路。">
+<meta property="og:url" content="https://www.ohmzone.space/zh/battery-sizing-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="蓄电池组选型计算 — OhmZone">
+<meta name="twitter:description" content="按 IEEE 485 的蓄电池组选型：工作周期需量、温度、老化与设计裕量修正，单体数量与并联支路。">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"蓄电池组选型计算 — OhmZone","url":"https://www.ohmzone.space/zh/battery-sizing-calculator.html","description":"按 IEEE 485 的蓄电池组选型：工作周期需量、温度、老化与设计裕量修正，单体数量与并联支路。","inLanguage":"zh-CN","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OhmZone">
+<meta name="theme-color" content="#0a1728">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<style>
+@media print{ .no-print{display:none !important;} body{background:#fff !important;} }
+:root{
+  --bg:#080c14; --bg2:#0d1420; --panel:#111a2a; --panel-soft:#0c1220;
+  --line:#233350; --line-soft:#182238; --grid-line: rgba(96,140,196,0.09);
+  --ink:#e7edf7; --ink-dim:#8497b8; --ink-faint:#516085;
+  --trace:#3b9eff; --trace-soft:#1a3a5c; --gold:#e8b545;
+  --alarm:#ff5d77; --warn:#e3a83b; --radius:2px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;}
+body{background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:28px 28px;min-height:100vh;}
+::selection{background:var(--trace);color:#04120f;}
+a{color:var(--trace);}
+input:focus-visible, select:focus-visible, button:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
+.lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button.active, .lang-switch a.active {background:var(--trace);color:#04120f;font-weight:700;}
+
+.titleblock{border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(17,26,42,.9),rgba(13,20,32,.7));padding:18px 22px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between;}
+.titleblock .brand{display:flex;align-items:baseline;gap:12px;}
+.titleblock .brand .mark{width:34px;height:34px;border:1.5px solid var(--trace);border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--trace);font-family:'IBM Plex Mono';font-weight:700;font-size:12px;flex:none;box-shadow:0 0 14px rgba(59, 158, 255,.18) inset;}
+.titleblock h1{font-family:'IBM Plex Sans Condensed';font-weight:700;letter-spacing:.3px;font-size:20px;margin:0;text-transform:uppercase;}
+.titleblock .sub{color:var(--ink-dim);font-size:12.5px;margin-top:2px;}
+.stamp{display:grid;grid-template-columns:repeat(4,auto);gap:0 22px;font-family:'IBM Plex Mono';font-size:10.5px;color:var(--ink-dim);}
+.stamp div b{display:block;color:var(--ink-faint);font-weight:500;font-size:9px;letter-spacing:.06em;text-transform:uppercase;}
+.stamp div span{color:var(--trace);font-weight:600;font-size:12px;}
+
+.top-disclaimer{max-width:1480px;margin:14px auto 0;padding:10px 16px;border:1px solid var(--warn);background:rgba(227,168,59,.07);border-radius:var(--radius);font-size:11.5px;color:var(--ink-dim);line-height:1.6;}
+.top-disclaimer b{color:var(--warn);}
+
+.app{display:grid;grid-template-columns:400px 1fr;gap:1px;background:var(--line);max-width:1480px;margin:0 auto;}
+@media (max-width:980px){ .app{grid-template-columns:1fr;} }
+.steps{background:var(--bg2);padding:18px 16px 40px;display:flex;flex-direction:column;gap:14px;}
+.canvas-col{background:var(--line);display:flex;flex-direction:column;gap:1px;}
+.canvas-col > *{background:var(--bg2);}
+
+.step{border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--panel-soft);overflow:hidden;}
+.step-head{display:flex;align-items:center;gap:10px;padding:11px 13px;background:var(--panel);cursor:pointer;user-select:none;border-bottom:1px solid var(--line-soft);}
+.step-num{font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:var(--bg);background:var(--trace);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
+.step.optional .step-num{background:var(--ink-faint);color:var(--bg2);}
+.step.optional.on .step-num{background:var(--gold);}
+.step-title{font-size:13px;font-weight:600;letter-spacing:.2px;flex:1;}
+.step-title small{display:block;font-weight:400;color:var(--ink-dim);font-size:10.5px;margin-top:1px;}
+.chev{color:var(--ink-faint);font-size:11px;transition:transform .15s;}
+.step.closed .chev{transform:rotate(-90deg);}
+.step-body{padding:13px;display:flex;flex-direction:column;gap:11px;}
+.step.closed .step-body{display:none;}
+
+label.field{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--ink-dim);}
+label.field b{color:var(--ink);font-weight:500;font-size:12px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+input[type=number],input[type=text],select{background:var(--bg2);border:1px solid var(--line);color:var(--ink);font-family:'IBM Plex Mono';font-size:13px;padding:8px 9px;border-radius:var(--radius);width:100%;}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238497b8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:26px;}
+input:focus,select:focus{border-color:var(--trace);}
+
+.seg{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;width:max-content;flex-wrap:wrap;}
+.seg button{background:transparent;border:none;color:var(--ink-dim);font-family:'IBM Plex Mono';font-size:10.5px;padding:5px 12px;cursor:pointer;}
+.seg button.active{background:var(--trace);color:#04120f;font-weight:600;}
+
+.switch{position:relative;width:34px;height:19px;flex:none;}
+.switch input{opacity:0;width:0;height:0;position:absolute;}
+.switch .track{position:absolute;inset:0;background:var(--line);border-radius:20px;transition:.15s;}
+.switch .track:before{content:'';position:absolute;width:13px;height:13px;left:3px;top:3px;background:var(--ink-dim);border-radius:50%;transition:.15s;}
+.switch input:checked + .track{background:var(--trace-soft);border:1px solid var(--trace);}
+.switch input:checked + .track:before{transform:translateX(15px);background:var(--trace);}
+
+.hint{font-size:10.5px;color:var(--ink-faint);line-height:1.5;}
+.hint em{color:var(--ink-dim);font-style:normal;}
+.example-btn{align-self:flex-start;font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:#0a1220;background:var(--trace);border:1px solid var(--trace);padding:9px 16px;border-radius:20px;cursor:pointer;box-shadow:0 4px 12px -4px var(--trace-soft);}
+.example-btn:hover{filter:brightness(1.08);}
+.add-btn{font-family:'IBM Plex Mono';font-size:11.5px;font-weight:600;color:#0a1220;background:var(--gold);border:1px solid var(--gold);padding:8px 14px;border-radius:6px;cursor:pointer;align-self:flex-start;}
+.add-btn:hover{filter:brightness(1.06);}
+.item-row{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);font-size:11.5px;}
+.item-row .lbl{flex:1;color:var(--ink);}
+.item-row .lbl small{display:block;color:var(--ink-faint);font-size:9.5px;}
+.item-row button{background:transparent;border:none;color:var(--alarm);cursor:pointer;font-size:14px;padding:2px 6px;}
+.empty-note{font-size:11px;color:var(--ink-faint);font-style:italic;padding:8px 2px;}
+
+.panel{padding:16px;}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;gap:10px;flex-wrap:wrap;}
+.panel-head h2{font-family:'IBM Plex Sans Condensed';font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-dim);margin:0;font-weight:600;}
+.panel-head .tag{font-family:'IBM Plex Mono';font-size:10px;color:var(--ink-faint);}
+
+.result-grid{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:center;}
+@media (max-width:640px){ .result-grid{grid-template-columns:1fr;} }
+.gauge-box{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.gauge-num{font-family:'IBM Plex Mono';font-weight:700;font-size:30px;color:var(--gold);text-align:center;}
+.gauge-lbl{font-size:10px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.1em;text-align:center;}
+.stat-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media (max-width:480px){ .stat-list{grid-template-columns:1fr;} }
+.stat{border:1px solid var(--line-soft);border-radius:var(--radius);padding:9px 11px;background:var(--panel-soft);}
+.stat .k{font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;}
+.stat .v{font-family:'IBM Plex Mono';font-size:15px;font-weight:600;margin-top:3px;}
+.stat.hot{border-color:var(--gold);background:linear-gradient(180deg,rgba(232,181,69,.08),transparent);}
+.stat.hot .v{color:var(--gold);}
+
+.risk-box{border-radius:var(--radius);padding:11px 13px;margin-top:12px;font-size:12px;line-height:1.6;border:1px solid;}
+.risk-ok{border-color:var(--trace);background:rgba(59, 158, 255,.06);color:var(--ink-dim);}
+.risk-warn{border-color:var(--warn);background:rgba(227,168,59,.08);color:var(--ink-dim);}
+.risk-alarm{border-color:var(--alarm);background:rgba(255,93,119,.08);color:var(--ink-dim);}
+.risk-box b{color:var(--ink);}
+
+.ref-table{width:100%;border-collapse:collapse;font-size:11px;}
+.ref-table th,.ref-table td{padding:6px 8px;border-bottom:1px solid var(--line-soft);text-align:left;}
+.ref-table th{color:var(--ink-faint);font-weight:500;text-transform:uppercase;font-size:9px;letter-spacing:.06em;}
+.ref-table td{color:var(--ink-dim);font-family:'IBM Plex Mono';}
+
+.ledger{display:flex;flex-direction:column;}
+.lstep{padding:13px 16px;border-bottom:1px solid var(--line-soft);display:grid;grid-template-columns:26px 1fr;gap:12px;}
+.lstep:last-child{border-bottom:none;}
+.lstep .ln{font-family:'IBM Plex Mono';color:var(--ink-faint);font-size:11px;padding-top:2px;}
+.lstep h3{margin:0 0 5px;font-size:12.5px;font-weight:600;color:var(--ink);}
+.lstep .formula{font-family:'IBM Plex Mono';font-size:12px;color:var(--trace);background:rgba(59, 158, 255,.06);padding:8px 10px;border-radius:var(--radius);border:1px solid var(--trace-soft);margin:6px 0;overflow-x:auto;white-space:pre;}
+.cite{font-size:9.5px;color:var(--ink-faint);margin-top:6px;line-height:1.5;border-left:2px solid var(--line);padding-left:8px;}
+.cite b{color:var(--ink-dim);font-weight:500;}
+
+.sld-wrap{border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;background:var(--panel-soft);}
+#bankDiagram{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;}
+
+footer.note{max-width:1480px;margin:22px auto 60px;padding:0 16px;font-size:10.5px;color:var(--ink-faint);line-height:1.7;}
+footer.note b{color:var(--ink-dim);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* OhmZone aesthetic unification 2026-12-19 */
+.diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+body{font-size:15px;line-height:1.6;letter-spacing:.002em}
+.panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+.sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
+label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
+input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+input{padding-right:14px;font-family:var(--mono)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
+.io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
+.io-row label{min-height:2.7em}
+.io-total{padding-top:34px;text-align:right;font-size:17px}
+.io-del{margin-top:30px;height:48px;border-color:rgba(248,113,113,.45);color:#FCA5A5;background:rgba(127,29,29,.14)}
+.io-del:hover{background:rgba(127,29,29,.3)}
+.io-sub{font-size:12px!important}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
+</style>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Battery Bank Sizing","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/zh/battery-sizing-calculator.html","description":"按 IEEE 485 的蓄电池组选型：工作周期需量、温度、老化与设计裕量修正，单体数量与并联支路。","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"zh-CN"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/zh/","inLanguage":"zh-CN"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
+<body>
+<a href="/zh/" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
+<div class="lang-switch no-print">
+  <a id="btn-en" class="" href="/battery-sizing-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
+  <a id="btn-fr" href="/fr/battery-sizing-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" class="active" href="/zh/battery-sizing-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" aria-current="true">中文</a><a id="btn-es" href="/es/battery-sizing-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
+</div>
+
+<div class="titleblock">
+  <div class="brand">
+    <div class="mark">BAT</div>
+    <div>
+      <h1 id="titleH1">蓄电池组选型计算</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">最后更新：<time datetime="2026-12-22">2026-12-22</time></p>
+      <div class="sub" id="titleSub">按 IEEE Std 485 方法进行固定式蓄电池容量选型计算——铅酸、锂离子和 LFP</div><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p>常与<a href="/zh/cable-ampacity-calculator.html">电缆载流量 — 查询与修正</a>、<a href="/zh/cable-tray-calculator.html">电缆桥架填充</a>、<a href="/zh/conduit-fill-calculator.html">导管填充率计算器</a>、<a href="/zh/generator-motor-starting-calculator.html">发电机与变压器最大直接启动电机 HP</a>配合使用。 相邻校核可看<a href="/zh/grounding-calculator.html">接地系统设计——IEEE 80-2013</a>、<a href="/zh/harmonic-emission-calculator.html">谐波发射评估</a>、<a href="/zh/load-diagram.html">工厂负荷单线图</a>。</p></section>
+    </div>
+  </div>
+  <div class="stamp">
+    <div><b id="lblDwg">图号</b><span>BAT-001</span></div>
+    <div><b id="lblScale">比例</b><span>NTS</span></div>
+    <div><b id="lblMethod">方法</b><span>IEEE 485</span></div>
+    <div><b id="lblRev">版次</b><span id="revTag">2026-12-24</span></div>
+  </div>
+</div>
+
+<div class="top-disclaimer no-print">
+  <b id="topDiscB">仅作初步选型计算。</b> <span id="topDiscTxt">本工具应用 IEEE Std 485 修正系数法（温度 × 老化 × 设计裕度）生成初步容量估算。它不能替代制造商公布的放电率表，而后者才真正决定某个具体电池单元在特定放电终止电压下是否满足特定工作周期。最终选择必须根据电池制造商数据核实，并由有资质工程师审查。</span>
+</div>
+
+<div class="app">
+  <div class="steps">
+
+    <button class="example-btn" id="loadExample">▸ <span id="loadExampleTxt">加载算例</span></button>
+
+    <!-- STEP 1: SYSTEM -->
+    <div class="step" id="step1">
+      <div class="step-head" data-toggle="step1">
+        <div class="step-num">1</div>
+        <div class="step-title" id="step1Title">系统 <small id="step1Small">位号、DC 母线电压、化学体系</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblTag">设备位号</b>
+          <input type="text" id="eqTag" placeholder="例如： BAT-101" data-oz-ph="e.g. BAT-101">
+        </label>
+        <div class="row2">
+          <label class="field"><b id="lblSysV">标称直流母线电压 (V)</b>
+            <input type="number" id="sysV" value="125" min="1" step="0.1">
+          </label>
+          <label class="field"><b id="lblChem">化学体系</b>
+            <select id="chem">
+              <option value="vla" id="optVla">铅酸，富液式 (VLA)</option>
+              <option value="vrla" id="optVrla" selected="">铅酸，VRLA（AGM/胶体）</option>
+              <option value="nicd" id="optNicd">镍镉 (Ni-Cd)</option>
+              <option value="liion" id="optLiion">锂离子 (NMC)</option>
+              <option value="lfp" id="optLfp">锂离子 LFP (LiFePO₄)</option>
+            </select>
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field"><b id="lblCellV">电池单体标称电压 (V)</b>
+            <input type="number" id="cellV" value="2" min="0.1" step="0.01">
+          </label>
+          <label class="field"><b id="lblCellAh">电池单体 / 模块额定容量 (Ah)</b>
+            <input type="number" id="cellAh" value="100" min="1" step="1">
+          </label>
+        </div>
+        <div class="hint" id="hintStep1">电池单体电压会根据化学体系自动填充（2 V 铅酸、1.2 V Ni-Cd、3.7 V NMC、3.2 V LFP），但可以覆盖——请输入您打算使用的实际电池单体/模块（见制造商目录）。</div>
+      </div>
+    </div>
+
+    <!-- STEP 2: LOAD PROFILE -->
+    <div class="step" id="step2">
+      <div class="step-head" data-toggle="step2">
+        <div class="step-num">2</div>
+        <div class="step-title" id="step2Title">负荷曲线 <small id="step2Small">单一负荷，或多时段工作循环</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblLoadUnit">负荷输入方式</b>
+          <div class="seg" id="loadUnitSeg">
+            <button data-u="A" class="active" data-oz-en="A">A</button>
+            <button data-u="W" data-oz-en="W">W</button>
+            <button data-u="kW" data-oz-en="kW">kW</button>
+          </div>
+        </label>
+        <div class="row3">
+          <label class="field"><b id="lblLoadVal">负荷</b>
+            <input type="number" id="loadVal" value="50" min="0" step="0.1">
+          </label>
+          <label class="field"><b id="lblDurVal">持续时间 (min)</b>
+            <input type="number" id="durVal" value="480" min="0.1" step="1">
+          </label>
+          <label class="field"><b>&nbsp;</b>
+            <button class="add-btn" id="addPeriodBtn" style="width:100%;">+ <span id="addPeriodTxt">添加</span></button>
+          </label>
+        </div>
+        <div id="periodList" style="display:flex;flex-direction:column;gap:6px;"><div class="empty-note">尚未添加负荷时段 — 在上方输入负荷和持续时间，然后点击添加。</div></div>
+        <div class="hint" id="hintStep2">添加一个时段用于简单恒定负荷，或添加多个以构建工作周期（例如第一分钟的大涌流，然后较低的连续负荷）。以瓦特计的负荷按标称母线电压换算为安培——这是一种保守简化，因为实际恒功率负荷在电池电压下降时会吸取更多电流。</div>
+      </div>
+    </div>
+
+    <!-- STEP 3: CORRECTION FACTORS -->
+    <div class="step" id="step3">
+      <div class="step-head" data-toggle="step3">
+        <div class="step-num">3</div>
+        <div class="step-title" id="step3Title">修正系数 <small id="step3Small">IEEE 485：温度 × 老化 × 设计裕度</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblTemp">预期最低电解液温度 (°C)</b>
+          <div class="seg" id="tempUnitSeg">
+            <button data-u="C" class="active" data-oz-en="°C">°C</button>
+            <button data-u="F" data-oz-en="°F">°F</button>
+          </div>
+          <input type="number" id="tempC" value="25" min="-40" max="60" step="1">
+        </label>
+        <div class="hint" id="tempFactorNote">此温度下的温度修正系数：TF = 1.000</div>
+        <div class="row2">
+          <label class="field"><b id="lblAging">老化系数</b>
+            <input type="number" id="agingF" value="1.25" min="1" max="2" step="0.01">
+          </label>
+          <label class="field"><b id="lblMargin">设计裕量</b>
+            <input type="number" id="marginF" value="1.10" min="1" max="2" step="0.01">
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field"><b id="lblDoD">最大放电深度 (DoD)</b>
+            <input type="number" id="dod" value="0.80" min="0.1" max="1" step="0.01">
+          </label>
+          <label class="field"><b id="lblEff">系统 / 逆变器效率</b>
+            <input type="number" id="eff" value="1.00" min="0.5" max="1" step="0.01">
+          </label>
+        </div>
+        <div class="hint" id="hintStep3">IEEE 485 采用 1.25 的老化系数（按电池组在寿命末期容量降至 80% 时仍能满足负荷来选型），设计裕度通常为 1.10–1.15，以应对未来负荷增长。仅当输入的负荷值是逆变器交流侧数值时，才将效率设为低于 1.00。</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="canvas-col">
+    <div class="panel">
+      <div class="panel-head"><h2 id="resultTitle">结果 — 所需电容器组</h2></div>
+      <div class="result-grid">
+        <div class="gauge-box">
+          <div class="gauge-num" id="gaugeNum">—</div>
+          <div class="gauge-lbl" id="gaugeLbl">所需容量 (Ah)</div>
+        </div>
+        <div class="stat-list">
+          <div class="stat hot"><div class="k" id="lblStatUncorrected">未修正需量</div><div class="v" id="statUncorrected">—</div></div>
+          <div class="stat"><div class="k" id="lblStatCorrection">累积修正</div><div class="v" id="statCorrection">× 1.375</div></div>
+          <div class="stat"><div class="k" id="lblStatSeries">串联电池单体数</div><div class="v" id="statSeries">63</div></div>
+          <div class="stat"><div class="k" id="lblStatParallel">并联串数</div><div class="v" id="statParallel">—</div></div>
+          <div class="stat"><div class="k" id="lblStatTotal">电池单元/模块总数</div><div class="v" id="statTotal">—</div></div>
+          <div class="stat"><div class="k" id="lblStatEnergy">已安装电量</div><div class="v" id="statEnergy">—</div></div>
+        </div>
+      </div>
+      <div id="crateBox"></div>
+      <div id="verdictBox"><div class="risk-box risk-warn"><b>未定义负荷。</b> 在步骤 2 中至少添加一个负荷时段以对电池组选型计算。</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="diagramTitle">电池组配置</h2><span class="tag" id="diagramTag">串联 × 并联布置</span></div>
+      <div class="sld-wrap"><svg id="bankDiagram" viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg"><text x="320" y="120" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#516085">添加一个负荷时段以查看电池组配置。</text></svg></div>
+    </div>
+
+    <div class="panel no-print" style="border:none;background:transparent;">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;font-size:11.5px;color:var(--ink-dim);">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLedger" checked="" style="width:auto;">
+          <span id="lblIncludeLedger">在报告中包含计算明细账</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLogo" checked="" style="width:auto;">
+          <span id="lblIncludeLogo">在报告中包含 OhmZone 品牌标志</span>
+        </label>
+      </div>
+      <div class="btn-row" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="printBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">🖨 打印 / 保存为 PDF</button>
+        <button id="exportWordBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📄 导出研究 (Word)</button>
+        <button id="exportExcelBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📊 导出研究 (Excel)</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="ledgerTitle">计算台账</h2><span class="tag" id="ledgerTag">IEEE 485 修正系数法</span></div>
+      <div class="ledger" id="ledger"><div class="lstep"><div class="ln">01</div><div>
+    <h3>工作周期安时需量</h3><div class="formula">（未输入负荷时段）
+
+总未校正需量 = 0.00 Ah</div><div class="cite">将每个时段的电流乘以其持续时间并求和。这是电池必须提供的原始、未修正电量——按 IEEE 485 Section 6，在应用任何修正系数之前。</div></div></div><div class="lstep"><div class="ln">02</div><div>
+    <h3>IEEE 485 修正系数</h3><div class="formula">温度 = 25 °C → TF = 1.000
+老化系数 (AF) = 1.25
+设计裕量 (DM) = 1.10
+
+累积修正系数 = TF × AF × DM = 1.000 × 1.25 × 1.10 = 1.375</div><div class="cite">IEEE Std 485 应用三个系数：温度系数（电解液温度低于 25°C 参考值时容量下降）、1.25 的老化系数（使电池组在其容量降至 80% 的寿命末期仍能满足负荷），以及设计裕度（通常 1.10–1.15），以应对未预见的负荷增长。</div></div></div><div class="lstep"><div class="ln">03</div><div>
+    <h3>所需安装容量</h3><div class="formula">所需容量 = (0.00 × 1.375) / (DoD 0.80 × η 1.00)
+        = 0.00 Ah</div><div class="cite">修正后的需量进一步除以蓄电池可用比例（放电深度）和系统效率，得到所需总装机铭牌容量。注：DoD 和效率是基本 IEEE 485 方法之外的工程补充，该方法按规定的放电终止电压下电芯的额定容量选型。</div></div></div><div class="lstep"><div class="ln">04</div><div>
+    <h3>电池组配置</h3><div class="formula">串联电池单体数 = ceil(125.0 V / 2.00 V) = 63
+并联串数 = ceil(0.0 Ah / 100 Ah) = 1
+电池单元总数 = 63 × 1 = 63
+已安装 = 100 Ah @ 126.0 V = 12.60 kWh</div><div class="cite">串联数决定母线电压；并联串提供容量。两者均向上取整到整只电池/整串，因此安装容量通常超过计算需求。</div></div></div><div class="lstep"><div class="ln">05</div><div>
+    <h3>峰值放电率 (C-rate)</h3><div class="formula">峰值电流 = 0.0 A
+C-rate = 0.0 A / 100 Ah = 0.00C</div><div class="cite">C 倍率是峰值放电电流除以安装容量。这仅是初步筛选检查——固定式电池公布的 Ah 额定值适用于特定（通常为 8 或 20 小时）放电率，且可用容量在更高倍率下急剧下降。务必对照制造商针对各倍率的放电表核实。</div></div></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="mfrTitle">制造商目录</h2><span class="tag" id="mfrTag">根据已发布的放电表核实最终选型</span></div>
+      <div style="overflow-x:auto;">
+        <table class="ref-table">
+          <thead><tr><th id="mfrThName">制造商</th><th id="mfrThProd">典型固定产品线</th><th id="mfrThLink">目录</th></tr></thead>
+          <tbody id="mfrTableBody"><tr><td>EnerSys</td><td>PowerSafe, DataSafe (VRLA/VLA); Alpha, Odyssey</td><td><a href="https://www.enersys.com/en/" target="_blank" rel="noopener">www.enersys.com/en</a></td></tr><tr><td>C&amp;D Technologies (Stryten)</td><td>Liberty AES, msEndur, VLA flooded (DCU/KCR/LCR)</td><td><a href="https://www.cdtechno.com/" target="_blank" rel="noopener">www.cdtechno.com</a></td></tr><tr><td>East Penn / Deka</td><td>Unigy, Deka Unigy VRLA &amp; flooded stationary</td><td><a href="https://www.eastpennmanufacturing.com/" target="_blank" rel="noopener">www.eastpennmanufacturing.com</a></td></tr><tr><td>NorthStar (Stryten)</td><td>NSB Blue+, Red series high-rate AGM</td><td><a href="https://www.strytenenergy.com/" target="_blank" rel="noopener">www.strytenenergy.com</a></td></tr><tr><td>GS Yuasa</td><td>SWL, UXL, DataSafe stationary VRLA</td><td><a href="https://www.gs-yuasa.com/en/" target="_blank" rel="noopener">www.gs-yuasa.com/en</a></td></tr><tr><td>BAE Batterien</td><td>OPzV, OPzS, Secura flooded &amp; gel</td><td><a href="https://www.bae-berlin.de/en/" target="_blank" rel="noopener">www.bae-berlin.de/en</a></td></tr><tr><td>Saft</td><td>Ni-Cd (SBH/SBM/SBL), Li-ion stationary</td><td><a href="https://www.saft.com/" target="_blank" rel="noopener">www.saft.com</a></td></tr><tr><td>Trojan Battery (Stryten)</td><td>Industrial deep-cycle flooded &amp; AGM</td><td><a href="https://www.trojanbattery.com/" target="_blank" rel="noopener">www.trojanbattery.com</a></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/battery-sizing-calculator.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p>选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">蓄电池组选型计算。OhmZone。依据：IEEE 485。网址：https://www.ohmzone.space/zh/battery-sizing-calculator.html（访问日期：2026-12-24）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">蓄电池组选型计算。OhmZone。依据：IEEE 485。网址：https://www.ohmzone.space/zh/battery-sizing-calculator.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/battery-sizing-calculator.html"&gt;蓄电池组选型计算 — OhmZone&lt;/a&gt;。依据：IEEE 485。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-battery-sizing-calculator,
+  author   = {{OhmZone}},
+  title    = {{蓄电池组选型计算}},
+  url      = {https://www.ohmzone.space/zh/battery-sizing-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__},
+  note     = {依据：IEEE 485}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="相关计算器"><h2>相关计算器</h2><ul><li><a href="/zh/lv-cable-selection-calculator.html">低压设备电缆选型</a></li><li><a href="/zh/motor-circuit-calculator.html">⚡ 电动机回路（电气）</a></li><li><a href="/zh/mv-transformer-cable-calculator.html">中压变压器 — 一次侧电缆选型</a></li><li><a href="/zh/pfc-capacitor-calculator.html">功率因数校正 — 电容器选型</a></li><li><a href="/zh/protection-coordination-calculator.html">保护配合 / TCC 研究</a></li><li><a href="/zh/short-circuit-calculator.html">最大短路电流研究</a></li><li><a href="/zh/transformer_sizing_tool.html">小型变压器 — 电缆选型 &amp; 保护</a></li><li><a href="/zh/voltage_drop_calculator.html">电压降</a></li><li><a href="/zh/">全部 OhmZone 计算器 — Canada / CSA / ASHRAE</a></li></ul></nav><footer class="note" id="footerNote"><b>方法 &amp; 数据说明。</b> 选型遵循 <b>IEEE Std 485</b>（固定式应用铅酸蓄电池选型推荐做法）的修正系数结构：工作周期安时需求乘以温度 × 老化 × 设计裕量的累积修正系数。<b>1.25 的老化系数</b>反映该标准的如下做法：选型使电池组在额定容量 80% 的寿命终点阈值时仍能满足其工作周期；<b>1.10–1.15 的设计裕量</b>是针对不可预见负荷增长的常见行业做法。<b>温度修正系数</b>是常见的铅酸数值（容量在 25 °C 参考温度以下下降）；此处将其应用于所有化学体系作为近似 — 锂化学体系的低温行为有实质差异，更重要的是 0 °C 以下的充电接受限值，本工具不对其建模。<b>放电深度和效率</b>是基础 IEEE 485 方法的工程补充（该方法直接按规定的放电终点电压下单体的额定容量选型），此处纳入是为了使本工具适用于锂电池和可再生/离网式选型。<b>最重要的限制：</b> 固定式单体的公布 Ah 额定值适用于特定放电倍率，可用容量在更高倍率下急剧下降 — 本工具的 C 倍率输出是初步筛查标志，不能替代阅读制造商针对倍率的放电表（上方链接目录中的“恒流”或“恒功率”表），而这一步才是真正确认所选单体满足工作周期的步骤。本工具也不对充电器选型，不评估纹波、通风/氢气析出、热失控风险、机架/抗震要求或直流短路贡献。仅为初步规划辅助工具 — 最终设计必须由有资质工程师对照现行标准、适用电气规范和制造商公布的数据核实。</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+function fmt(n,d=2){ if(n===undefined||n===null||isNaN(n)) return "—"; return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+/* IEEE 485-1997 Table 1 cell-size correction factors for temperature (vented lead-acid,
+   nominal 1.215 specific gravity), interpolated to a 5 °C grid from the °F table.
+   The standard's coldest row is 25 °F (−3.9 °C) = 1.52; the four sub-zero points below −3.9 °C
+   are linear extrapolations of the table's cold-end slope (0.032/°C) — verify them against the
+   cell manufacturer before using them for an unheated installation. */
+const TEMP_FACTORS = [
+  {c:-20, f:2.04}, {c:-15, f:1.88}, {c:-10, f:1.72}, {c:-5, f:1.56},
+  {c:0,   f:1.40}, {c:5,   f:1.29}, {c:10,  f:1.19}, {c:15, f:1.12},
+  {c:20,  f:1.06}, {c:25,  f:1.00}, {c:30,  f:0.96}, {c:35, f:0.93},
+  {c:40,  f:0.89}, {c:45,  f:0.87}, {c:50,  f:0.86}
+];
+/* Never take credit for warm electrolyte: per IEEE 485-2020 §6.3.2 the battery is sized at
+   the 25 °C standard temperature, so the factor is floored at 1.00 above 25 °C. */
+function tempFactor(c){
+  if(c <= TEMP_FACTORS[0].c) return TEMP_FACTORS[0].f;
+  if(c >= TEMP_FACTORS[TEMP_FACTORS.length-1].c) return 1.0;
+  for(let i=0;i<TEMP_FACTORS.length-1;i++){
+    const a = TEMP_FACTORS[i], b = TEMP_FACTORS[i+1];
+    if(c >= a.c && c <= b.c){
+      const t = (c-a.c)/(b.c-a.c);
+      return Math.max(1.0, a.f + t*(b.f-a.f));
+    }
+  }
+  return 1.0;
+}
+
+const CHEM_DEFAULTS = {
+  vla:   {cellV:2.0,  dod:0.80, aging:1.25},
+  vrla:  {cellV:2.0,  dod:0.80, aging:1.25},
+  nicd:  {cellV:1.2,  dod:0.80, aging:1.25},
+  liion: {cellV:3.7,  dod:0.90, aging:1.15},
+  lfp:   {cellV:3.2,  dod:0.90, aging:1.15}
+};
+
+const MANUFACTURERS = [
+  {name:"EnerSys", prod:"PowerSafe, DataSafe (VRLA/VLA); Alpha, Odyssey", url:"https://www.enersys.com/en/"},
+  {name:"C&D Technologies (Stryten)", prod:"Liberty AES, msEndur, VLA flooded (DCU/KCR/LCR)", url:"https://www.cdtechno.com/"},
+  {name:"East Penn / Deka", prod:"Unigy, Deka Unigy VRLA & flooded stationary", url:"https://www.eastpennmanufacturing.com/"},
+  {name:"NorthStar (Stryten)", prod:"NSB Blue+, Red series high-rate AGM", url:"https://www.strytenenergy.com/"},
+  {name:"GS Yuasa", prod:"SWL, UXL, DataSafe stationary VRLA", url:"https://www.gs-yuasa.com/en/"},
+  {name:"BAE Batterien", prod:"OPzV, OPzS, Secura flooded & gel", url:"https://www.bae-berlin.de/en/"},
+  {name:"Saft", prod:"Ni-Cd (SBH/SBM/SBL), Li-ion stationary", url:"https://www.saft.com/"},
+  {name:"Trojan Battery (Stryten)", prod:"Industrial deep-cycle flooded & AGM", url:"https://www.trojanbattery.com/"}
+];
+
+let currentLang = 'en';
+/* Electrolyte-temperature display unit (°C/°F). Internal calculation stays °C:
+   the IEEE 485 table is °C-based, so every read goes through dispTempC(). */
+let _savedTempUnit = 'C';
+try { _savedTempUnit = localStorage.getItem('ohmzone-batt-temp-unit') || 'C'; } catch(e) {}
+if(_savedTempUnit !== 'C' && _savedTempUnit !== 'F') _savedTempUnit = 'C';
+let state = { loadUnit:"A", periods:[], tempUnit:_savedTempUnit };
+let periodSeq = 1;
+
+document.querySelectorAll(".step-head").forEach(h=>{
+  h.addEventListener("click", ()=>{ $(h.dataset.toggle).classList.toggle("closed"); });
+});
+
+$("loadUnitSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#loadUnitSeg button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  state.loadUnit = b.dataset.u;
+});
+
+/* ===== electrolyte-temperature unit segmented control (°C / °F) ===== */
+const C_TO_F = c => c*9/5+32;
+const F_TO_C = f => (f-32)*5/9;
+/* Displayed value is in state.tempUnit; return the °C value the IEEE 485 table needs. */
+function dispTempC(){
+  const v = parseFloat($("tempC").value);
+  if(isNaN(v)) return NaN;
+  return state.tempUnit==="F" ? F_TO_C(v) : v;
+}
+/* Display string for ledger / reports: °F mode shows both ("50 °F (10 °C)"), °C mode stays plain. */
+function tempDispStr(tempC){
+  if(state.tempUnit==="F") return fmt(C_TO_F(tempC),0)+" °F ("+fmt(tempC,0)+" °C)";
+  return fmt(tempC,0)+" °C";
+}
+/* Field label with the unit symbol following the display unit (no new French words). */
+function tempLbl(){
+  const L = UI[currentLang];
+  return state.tempUnit==="F" ? L.lblTemp.replace("(°C)","(°F)") : L.lblTemp;
+}
+function renderTempLabel(){ $("lblTemp").textContent = tempLbl(); }
+$("tempUnitSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const u = b.dataset.u;
+  if(u===state.tempUnit) return;
+  const inp = $("tempC");
+  const v = parseFloat(inp.value);
+  if(!isNaN(v)){
+    if(state.tempUnit==="C" && u==="F") inp.value = Math.round(C_TO_F(v)*10)/10;
+    if(state.tempUnit==="F" && u==="C") inp.value = Math.round(F_TO_C(v)*10)/10;
+  }
+  state.tempUnit = u;
+  inp.min = -40; inp.max = u==="F" ? 140 : 60;
+  try { localStorage.setItem('ohmzone-batt-temp-unit', u); } catch(e) {}
+  document.querySelectorAll("#tempUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u===u));
+  renderTempLabel();
+  recalc();
+});
+/* apply a saved °F preference to the default input before the first recalc */
+if(state.tempUnit==="F"){
+  document.querySelectorAll("#tempUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u==="F"));
+  const inp = $("tempC");
+  const v = parseFloat(inp.value);
+  if(!isNaN(v)) inp.value = Math.round(C_TO_F(v)*10)/10;
+  inp.min = -40; inp.max = 140;
+}
+
+$("chem").addEventListener("change", ()=>{
+  const d = CHEM_DEFAULTS[$("chem").value];
+  if(d){ $("cellV").value = d.cellV; $("dod").value = d.dod; $("agingF").value = d.aging; }
+  recalc();
+});
+
+$("addPeriodBtn").addEventListener("click", ()=>{
+  const val = parseFloat($("loadVal").value);
+  const dur = parseFloat($("durVal").value);
+  if(!(val>0) || !(dur>0)) return;
+  state.periods.push({ id:"p"+(periodSeq++), unit:state.loadUnit, val, dur });
+  renderPeriods();
+  recalc();
+});
+
+function removePeriod(id){
+  state.periods = state.periods.filter(p=>p.id!==id);
+  renderPeriods();
+  recalc();
+}
+
+function renderPeriods(){
+  const L = UI[currentLang];
+  const list = $("periodList");
+  if(state.periods.length===0){
+    list.innerHTML = `<div class="empty-note">${L.noPeriods}</div>`;
+    return;
+  }
+  list.innerHTML = state.periods.map((p,i)=>{
+    const amps = periodAmps(p);
+    return `<div class="item-row">
+      <span class="lbl">${L.periodLbl} ${i+1}: ${fmt(p.val,1)} ${p.unit} × ${fmt(p.dur,0)} min
+      <small>= ${fmt(amps,1)} A · ${fmt(amps*p.dur/60,1)} Ah</small></span>
+      <button onclick="removePeriod('${p.id}')">✕</button>
+    </div>`;
+  }).join("");
+}
+
+function periodAmps(p){
+  const sysV = parseFloat($("sysV").value)||1;
+  if(p.unit==="A") return p.val;
+  if(p.unit==="W") return p.val / sysV;
+  return (p.val*1000) / sysV; // kW
+}
+
+["sysV","cellV","cellAh","tempC","agingF","marginF","dod","eff","eqTag"].forEach(id=>{
+  $(id).addEventListener("input", recalc);
+  $(id).addEventListener("change", recalc);
+});
+
+$("loadExample").addEventListener("click", ()=>{
+  $("eqTag").value = "BAT-101";
+  $("sysV").value = 125; $("chem").value = "vrla";
+  $("cellV").value = 2; $("cellAh").value = 200;
+  $("tempC").value = state.tempUnit==="F" ? 50 : 10; $("agingF").value = 1.25; $("marginF").value = 1.10;
+  $("dod").value = 0.80; $("eff").value = 1.00;
+  state.periods = [];
+  periodSeq = 1;
+  state.periods.push({id:"p"+(periodSeq++), unit:"A", val:120, dur:1});
+  state.periods.push({id:"p"+(periodSeq++), unit:"A", val:45,  dur:479});
+  renderPeriods();
+  recalc();
+});
+
+/* ===== core calculation ===== */
+function calcAll(){
+  const sysV = parseFloat($("sysV").value)||1;
+  const cellV = parseFloat($("cellV").value)||2;
+  const cellAh = parseFloat($("cellAh").value)||1;
+  const tempC = dispTempC();
+  const agingF = parseFloat($("agingF").value)||1;
+  const marginF = parseFloat($("marginF").value)||1;
+  const dod = parseFloat($("dod").value)||1;
+  const eff = parseFloat($("eff").value)||1;
+  const tf = tempFactor(isNaN(tempC)?25:tempC);
+
+  // Uncorrected ampere-hour demand = Σ (I × t)
+  let ahRaw = 0, peakA = 0, totalMin = 0;
+  state.periods.forEach(p=>{
+    const a = periodAmps(p);
+    ahRaw += a * (p.dur/60);
+    if(a > peakA) peakA = a;
+    totalMin += p.dur;
+  });
+
+  const correction = tf * agingF * marginF;
+  // Required *installed* capacity also accounts for usable fraction (DoD) and efficiency
+  const ahRequired = (ahRaw * correction) / (dod * eff);
+
+  const seriesCells = Math.ceil(sysV / cellV);
+  const parallelStrings = cellAh>0 ? Math.max(1, Math.ceil(ahRequired / cellAh)) : 1;
+  const totalCells = seriesCells * parallelStrings;
+  const installedAh = parallelStrings * cellAh;
+  const installedKwh = installedAh * (seriesCells*cellV) / 1000;
+
+  // C-rate at the highest-current period, referenced to installed capacity
+  const cRate = installedAh>0 ? peakA / installedAh : 0;
+
+  return {sysV, cellV, cellAh, tempC, tf, agingF, marginF, dod, eff, correction,
+    ahRaw, ahRequired, peakA, totalMin, seriesCells, parallelStrings, totalCells,
+    installedAh, installedKwh, cRate, chem:$("chem").value, tag:$("eqTag").value.trim()};
+}
+
+function recalc(){
+  const L = UI[currentLang];
+  const d = calcAll();
+
+  $("tempFactorNote").textContent = L.tempFactorNote.replace('{f}', fmt(d.tf,3));
+  $("gaugeNum").textContent = state.periods.length ? fmt(d.ahRequired,1) : "—";
+  $("statUncorrected").textContent = state.periods.length ? fmt(d.ahRaw,1)+" Ah" : "—";
+  $("statCorrection").textContent = "× "+fmt(d.correction,3);
+  $("statSeries").textContent = d.seriesCells;
+  $("statParallel").textContent = state.periods.length ? d.parallelStrings : "—";
+  $("statTotal").textContent = state.periods.length ? d.totalCells : "—";
+  $("statEnergy").textContent = state.periods.length ? fmt(d.installedKwh,2)+" kWh" : "—";
+  $("revTag").textContent = new Date().toISOString().slice(0,10);
+
+  const crateBox = $("crateBox");
+  if(state.periods.length){
+    let cls = "risk-ok", msg = L.crateOk;
+    if(d.cRate > 2){ cls="risk-alarm"; msg = L.crateHigh; }
+    else if(d.cRate > 1){ cls="risk-warn"; msg = L.crateModerate; }
+    crateBox.innerHTML = `<div class="risk-box ${cls}"><b>${L.crateTitle} ${fmt(d.cRate,2)}C</b> — ${msg}</div>`;
+  } else { crateBox.innerHTML = ""; }
+
+  const verdictBox = $("verdictBox");
+  if(state.periods.length===0){
+    verdictBox.innerHTML = `<div class="risk-box risk-warn"><b>${L.noLoadTitle}</b> ${L.noLoadBody}</div>`;
+  } else {
+    verdictBox.innerHTML = `<div class="risk-box risk-ok"><b>${L.summaryTitle}</b> ${L.summaryBody
+      .replace('{series}', d.seriesCells).replace('{parallel}', d.parallelStrings)
+      .replace('{cellAh}', fmt(d.cellAh,0)).replace('{installed}', fmt(d.installedAh,0))
+      .replace('{required}', fmt(d.ahRequired,1))}</div>`;
+  }
+
+  renderDiagram(d);
+  renderLedger(d);
+  window._lastResults = d;
+}
+
+/* ===== bank diagram ===== */
+function renderDiagram(d){
+  const L = UI[currentLang];
+  const svg = $("bankDiagram");
+  if(state.periods.length===0){
+    svg.setAttribute("viewBox", "0 0 640 240");
+    svg.innerHTML = `<text x="320" y="120" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#516085">${L.diagramEmpty}</text>`;
+    return;
+  }
+  const maxShowSeries = Math.min(d.seriesCells, 8);
+  const maxShowPar = Math.min(d.parallelStrings, 4);
+  const cw = 42, ch = 26, gapX = 10, gapY = 20;
+  const cellsW = maxShowSeries*cw + (maxShowSeries-1)*gapX;
+  const startX = Math.max(44, (640 - cellsW - (d.seriesCells>maxShowSeries?76:0))/2 + 10), startY = 40;
+  let s = "";
+
+  for(let p=0;p<maxShowPar;p++){
+    const y = startY + p*(ch+gapY);
+    s += `<text x="${startX-12}" y="${y+ch/2+4}" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#516085">S${p+1}</text>`;
+    for(let i=0;i<maxShowSeries;i++){
+      const x = startX + i*(cw+gapX);
+      s += `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="2" fill="#0f2036" stroke="#3b9eff" stroke-width="1"/>`;
+      s += `<line x1="${x+8}" y1="${y+6}" x2="${x+8}" y2="${y+ch-6}" stroke="#3b9eff" stroke-width="2"/>`;
+      s += `<line x1="${x+14}" y1="${y+9}" x2="${x+14}" y2="${y+ch-9}" stroke="#8497b8" stroke-width="1.5"/>`;
+      s += `<text x="${x+29}" y="${y+ch/2+3.5}" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#8497b8">${fmt(d.cellV,1)}V</text>`;
+      if(i < maxShowSeries-1) s += `<line x1="${x+cw}" y1="${y+ch/2}" x2="${x+cw+gapX}" y2="${y+ch/2}" stroke="#3b9eff" stroke-width="1.2"/>`;
+    }
+    if(d.seriesCells > maxShowSeries){
+      const x = startX + maxShowSeries*(cw+gapX);
+      s += `<text x="${x+10}" y="${y+ch/2+4}" font-family="IBM Plex Mono" font-size="10" fill="#e8b545">… ×${d.seriesCells}</text>`;
+    }
+  }
+  if(d.parallelStrings > maxShowPar){
+    s += `<text x="${startX}" y="${startY + maxShowPar*(ch+gapY) + 14}" font-family="IBM Plex Mono" font-size="10" fill="#e8b545">… ${d.parallelStrings} ${L.stringsTotal}</text>`;
+  }
+  const capY = startY + Math.min(maxShowPar,4)*(ch+gapY) + 34;
+  s += `<text x="320" y="${capY}" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#8497b8">${d.seriesCells} ${L.inSeries} × ${d.parallelStrings} ${L.inParallel} = ${d.totalCells} ${L.cellsTotal} · ${fmt(d.installedAh,0)} Ah @ ${fmt(d.seriesCells*d.cellV,1)} V</text>`;
+  svg.setAttribute("viewBox", `0 0 640 ${capY+20}`);
+  svg.innerHTML = s;
+}
+
+/* ===== ledger ===== */
+function buildLedgerSteps(d){
+  const L = UI[currentLang];
+  const steps = [];
+  const periodLines = state.periods.map((p,i)=>{
+    const a = periodAmps(p);
+    return `${L.periodLbl} ${i+1}: ${fmt(p.val,1)} ${p.unit} → ${fmt(a,2)} A × ${fmt(p.dur,0)} min = ${fmt(a*p.dur/60,2)} Ah`;
+  }).join("\n") || L.noPeriodsShort;
+
+  steps.push({num:1, title:L.ls1Title, note:L.ls1Note, formula:
+`${periodLines}
+
+${L.totalRawLbl} = ${fmt(d.ahRaw,2)} Ah`});
+
+  steps.push({num:2, title:L.ls2Title, note:L.ls2Note, formula:
+`${L.tempLbl} = ${tempDispStr(d.tempC)} → TF = ${fmt(d.tf,3)}
+${L.agingLbl} (AF) = ${fmt(d.agingF,2)}
+${L.marginLbl} (DM) = ${fmt(d.marginF,2)}
+
+${L.cumulativeLbl} = TF × AF × DM = ${fmt(d.tf,3)} × ${fmt(d.agingF,2)} × ${fmt(d.marginF,2)} = ${fmt(d.correction,3)}`});
+
+  steps.push({num:3, title:L.ls3Title, note:L.ls3Note, formula:
+`${L.reqCapLbl} = (${fmt(d.ahRaw,2)} × ${fmt(d.correction,3)}) / (DoD ${fmt(d.dod,2)} × η ${fmt(d.eff,2)})
+        = ${fmt(d.ahRequired,2)} Ah`});
+
+  steps.push({num:4, title:L.ls4Title, note:L.ls4Note, formula:
+`${L.seriesLbl} = ceil(${fmt(d.sysV,1)} V / ${fmt(d.cellV,2)} V) = ${d.seriesCells}
+${L.parallelLbl} = ceil(${fmt(d.ahRequired,1)} Ah / ${fmt(d.cellAh,0)} Ah) = ${d.parallelStrings}
+${L.totalLbl} = ${d.seriesCells} × ${d.parallelStrings} = ${d.totalCells}
+${L.installedLbl} = ${fmt(d.installedAh,0)} Ah @ ${fmt(d.seriesCells*d.cellV,1)} V = ${fmt(d.installedKwh,2)} kWh`});
+
+  steps.push({num:5, title:L.ls5Title, note:L.ls5Note, formula:
+`${L.peakLbl} = ${fmt(d.peakA,1)} A
+C-rate = ${fmt(d.peakA,1)} A / ${fmt(d.installedAh,0)} Ah = ${fmt(d.cRate,2)}C`});
+
+  return steps;
+}
+
+function renderLedger(d){
+  const steps = buildLedgerSteps(d);
+  $("ledger").innerHTML = steps.map(s=>`<div class="lstep"><div class="ln">${String(s.num).padStart(2,'0')}</div><div>
+    <h3>${s.title}</h3><div class="formula">${s.formula}</div><div class="cite">${s.note}</div></div></div>`).join("");
+}
+
+function renderMfrTable(){
+  $("mfrTableBody").innerHTML = MANUFACTURERS.map(m=>
+    `<tr><td>${m.name}</td><td>${m.prod}</td><td><a href="${m.url}" target="_blank" rel="noopener">${m.url.replace('https://','').replace(/\/$/,'')}</a></td></tr>`
+  ).join("");
+}
+
+/* ===== report ===== */
+function buildReportPageHTML(d, includeLedger, includeLogo){
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  const cell = (k,v)=>`<td style="padding:2.5pt 6pt 2.5pt 0;color:#333;font-size:9.5pt;white-space:nowrap;">${k}</td><td style="padding:2.5pt 14pt 2.5pt 0;font-weight:600;font-size:9.5pt;border-bottom:0.5pt solid #ddd;">${v}</td>`;
+  const gridRows = (pairs)=>{
+    let html = "";
+    for(let i=0;i<pairs.length;i+=2){
+      const a = pairs[i], b = pairs[i+1];
+      html += `<tr>${cell(a[0],a[1])}${b?cell(b[0],b[1]):'<td></td><td></td>'}</tr>`;
+    }
+    return html;
+  };
+  const sectionHead = (t)=>`<div style="font-size:9.5pt;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1pt solid #1a1a1a;padding-bottom:2pt;margin:12pt 0 5pt;">${t}</div>`;
+
+  const dutyRows = state.periods.map((p,i)=>{
+    const a = periodAmps(p);
+    return `<tr>
+      <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${i+1}</td>
+      <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${fmt(p.val,1)} ${p.unit}</td>
+      <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${fmt(a,2)} A</td>
+      <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${fmt(p.dur,0)} min</td>
+      <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${fmt(a*p.dur/60,2)} Ah</td>
+    </tr>`;
+  }).join("");
+
+  const inputPairs = [
+    [L.lblSysV, fmt(d.sysV,1)+" V"], [L.lblChem, L["chemName_"+d.chem]],
+    [L.lblCellV, fmt(d.cellV,2)+" V"], [L.lblCellAh, fmt(d.cellAh,0)+" Ah"],
+    [tempLbl(), tempDispStr(d.tempC)+" (TF "+fmt(d.tf,3)+")"], [L.lblAging, fmt(d.agingF,2)],
+    [L.lblMargin, fmt(d.marginF,2)], [L.lblDoD, fmt(d.dod,2)],
+    [L.lblEff, fmt(d.eff,2)], ["", ""]
+  ];
+  const resultPairs = [
+    [L.gaugeLbl, fmt(d.ahRequired,1)+" Ah"], [L.lblStatUncorrected, fmt(d.ahRaw,1)+" Ah"],
+    [L.lblStatCorrection, "× "+fmt(d.correction,3)], [L.lblStatSeries, d.seriesCells],
+    [L.lblStatParallel, d.parallelStrings], [L.lblStatTotal, d.totalCells],
+    [L.lblStatEnergy, fmt(d.installedKwh,2)+" kWh"], ["C-rate", fmt(d.cRate,2)+"C"]
+  ];
+
+  let ledgerHtml = "";
+  if(includeLedger){
+    const steps = buildLedgerSteps(d);
+    ledgerHtml = sectionHead(L.ledgerTitle) + `<table style="width:100%;border-collapse:collapse;">` +
+      steps.map(s=>`<tr>
+        <td style="padding:5pt 8pt 5pt 0;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;font-weight:700;vertical-align:top;">${String(s.num).padStart(2,'0')}</td>
+        <td style="padding:5pt 8pt;border-bottom:0.5pt solid #e5e5e5;vertical-align:top;">
+          <div style="font-size:8.5pt;font-weight:700;margin-bottom:2pt;">${s.title}</div>
+          <div style="font-family:'Courier New',monospace;font-size:8pt;color:#333;line-height:1.5;">${s.formula.split("\n").map(l=>l===""?"&nbsp;":l).join("<br>")}</div>
+          <div style="font-size:7.5pt;color:#888;margin-top:3pt;">${s.note}</div>
+        </td></tr>`).join("") + `</table>`;
+  }
+
+  return `
+  <div style="font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;background:#fff;padding:4pt 2pt;font-size:9.5pt;line-height:1.4;">
+    <table style="width:100%;border-collapse:collapse;border-bottom:1.5pt solid #1a1a1a;padding-bottom:6pt;margin-bottom:4pt;">
+      <tr><td style="font-size:13pt;font-weight:700;padding-bottom:6pt;">${L.titleH1}</td>
+      <td style="text-align:right;font-size:8.5pt;color:#555;padding-bottom:6pt;">${includeLogo?'Ω OHMZONE':''}</td></tr>
+      <tr><td style="font-size:9pt;color:#333;"><b>${L.lblTag}:</b> ${d.tag || L.untitledTag} &nbsp;&nbsp; <b>${L.lblMethod}:</b> IEEE Std 485</td>
+      <td style="text-align:right;font-size:8.5pt;color:#555;">${today}</td></tr>
+    </table>
+
+    ${sectionHead(L.repDutyCycle)}
+    <table style="width:100%;border-collapse:collapse;">
+      <tr>
+        <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">#</td>
+        <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.repLoad}</td>
+        <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.repAmps}</td>
+        <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.repDuration}</td>
+        <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.repAh}</td>
+      </tr>${dutyRows}
+    </table>
+
+    ${sectionHead(L.repInputData)}
+    <table style="width:100%;border-collapse:collapse;">${gridRows(inputPairs)}</table>
+
+    ${sectionHead(L.repResults)}
+    <table style="width:100%;border-collapse:collapse;">${gridRows(resultPairs)}</table>
+
+    ${ledgerHtml}
+
+    <p style="font-size:7.5pt;color:#888;margin-top:14pt;border-top:0.5pt solid #ddd;padding-top:6pt;">${L.disclaimerBody}</p>
+  </div>`;
+}
+
+function downloadBlob(content, mime, filename){
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+}
+
+$("printBtn").addEventListener("click", ()=>{
+  const d = window._lastResults;
+  if(!d || state.periods.length===0){ window.print(); return; }
+  const html = buildReportPageHTML(d, $("includeLedger").checked, $("includeLogo").checked);
+  const w = window.open("", "_blank");
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${$('titleH1').textContent}</title>
+  <style>body{margin:0;padding:18px;} @media print{body{padding:0;}}</style></head>
+  <body>${html}<script>window.onload=()=>window.print();<\/script><div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></div>
+<nav class="seo-related" aria-label="Related calculators" style="max-width:1040px;margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25)"><h2 style="font-size:16px;margin:0 0 8px" data-en="Related calculators" data-fr="Calculateurs connexes" data-zh="相关计算器" data-es="Calculadoras relacionadas">Related calculators</h2><ul style="margin:0;padding-left:18px;line-height:1.9"><li><a href="generator-motor-starting-calculator.html" data-en="Generator &amp; Transformer — Max DOL Motor HP" data-fr="Génératrice et transformateur — HP max démarrage direct" data-zh="发电机与变压器最大直接启动电机 HP" data-es="Generador y transformador — HP máx arranque directo">Generator &amp; Transformer — Max DOL Motor HP</a></li><li><a href="cable-tray-calculator.html" data-en="Cable Tray Fill" data-fr="Remplissage des chemins de câbles" data-zh="电缆桥架填充" data-es="Llenado de bandeja portacables">Cable Tray Fill</a></li><li><a href="voltage_drop_calculator.html" data-en="Voltage Drop" data-fr="Chute de tension" data-zh="电压降" data-es="Caída de tensión">Voltage Drop</a></li><li><a href="load-diagram.html" data-en="Plant Load Single-Line" data-fr="Schéma unifilaire des charges" data-zh="工厂负荷单线图" data-es="Unifilar de carga de la planta">Plant Load Single-Line</a></li><li><a href="transformer_sizing_tool.html" data-en="Small Transformer — Cable Sizing &amp; Protection" data-fr="Petit transformateur — Câbles et protection" data-zh="小型变压器 — 电缆选型 &amp; 保护" data-es="Transformador pequeño — dimensionamiento de cables &amp; protección">Small Transformer — Cable Sizing &amp; Protection</a></li><li><a href="index.html" data-en="All OhmZone calculators — Canada / CSA / ASHRAE" data-fr="Tous les calculateurs OhmZone — Canada / CSA / ASHRAE" data-zh="全部 OhmZone 计算器 — Canada / CSA / ASHRAE" data-es="Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav></body></html>`);
+  w.document.close();
+});
+
+$("exportWordBtn").addEventListener("click", ()=>{
+  const d = window._lastResults;
+  if(!d || state.periods.length===0) return;
+  const html = buildReportPageHTML(d, $("includeLedger").checked, $("includeLogo").checked);
+  const doc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><meta charset="utf-8"><title>Battery Bank Sizing</title>
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
+  </head><body>${html}</body></html>`;
+  downloadBlob(doc, "application/msword", "battery_bank_sizing.doc");
+});
+
+$("exportExcelBtn").addEventListener("click", ()=>{
+  const d = window._lastResults;
+  if(!d || state.periods.length===0) return;
+  const L = UI[currentLang];
+  const wb = XLSX.utils.book_new();
+
+  const main = [
+    [L.repInputData,""],
+    [L.lblTag, d.tag || L.untitledTag],
+    [L.lblSysV, fmt(d.sysV,1)+" V"],
+    [L.lblChem, L["chemName_"+d.chem]],
+    [L.lblCellV, fmt(d.cellV,2)+" V"],
+    [L.lblCellAh, fmt(d.cellAh,0)+" Ah"],
+    [tempLbl(), tempDispStr(d.tempC)],
+    ["TF", fmt(d.tf,3)], ["AF", fmt(d.agingF,2)], ["DM", fmt(d.marginF,2)],
+    [L.lblDoD, fmt(d.dod,2)], [L.lblEff, fmt(d.eff,2)],
+    ["",""],
+    [L.repResults,""],
+    [L.lblStatUncorrected, fmt(d.ahRaw,2)],
+    [L.lblStatCorrection, fmt(d.correction,3)],
+    [L.gaugeLbl, fmt(d.ahRequired,2)],
+    [L.lblStatSeries, d.seriesCells],
+    [L.lblStatParallel, d.parallelStrings],
+    [L.lblStatTotal, d.totalCells],
+    [L.lblStatEnergy, fmt(d.installedKwh,2)],
+    ["C-rate", fmt(d.cRate,2)],
+    ["",""],
+    [L.disclaimerLbl, L.disclaimerBody]
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(main), "Battery Sizing");
+
+  const duty = [["#", L.repLoad, L.repAmps, L.repDuration, L.repAh]];
+  state.periods.forEach((p,i)=>{
+    const a = periodAmps(p);
+    duty.push([i+1, fmt(p.val,1)+" "+p.unit, fmt(a,2), fmt(p.dur,0), fmt(a*p.dur/60,2)]);
+  });
+  duty.push(["","","","",""]);
+  duty.push(["", "", "", L.totalRawLbl, fmt(d.ahRaw,2)]);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(duty), "Duty Cycle");
+
+  if($("includeLedger").checked){
+    const led = [["#","Formula","Note"]];
+    buildLedgerSteps(d).forEach(s=>{
+      led.push([String(s.num).padStart(2,'0')+" — "+s.title,"",""]);
+      s.formula.split("\n").forEach(l=>{ if(l.trim()!=="") led.push(["", l, ""]); });
+      led.push(["","",s.note]);
+      led.push(["","",""]);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(led), "Calculation Ledger");
+  }
+
+  const mfr = [[L.mfrThName, L.mfrThProd, L.mfrThLink]];
+  MANUFACTURERS.forEach(m=>mfr.push([m.name, m.prod, m.url]));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(mfr), "Manufacturers");
+
+  XLSX.writeFile(wb, "battery_bank_sizing.xlsx");
+});
+
+/* ===================== i18n ===================== */
+const UI = {
+  en: {
+    titleH1: "Battery Bank Sizing",
+    titleSub: "Stationary battery capacity sizing per IEEE Std 485 methodology — lead-acid, Li-ion and LFP",
+    lblDwg:"Dwg No.", lblScale:"Scale", lblMethod:"Method", lblRev:"Rev",
+    topDiscB: "Preliminary sizing only.",
+    topDiscTxt: "This tool applies the IEEE Std 485 correction-factor approach (temperature × aging × design margin) to produce an initial capacity estimate. It does not replace the manufacturer's published discharge-rate tables, which are what actually determine whether a specific cell meets a specific duty cycle at a specific end-of-discharge voltage. Final selection must be verified against the battery manufacturer's data and reviewed by a qualified engineer.",
+    loadExampleTxt: "Load example",
+    step1Title:"System", step1Small:"Tag, DC bus voltage, chemistry",
+    lblTag:"Equipment tag", lblSysV:"Nominal DC bus voltage (V)", lblChem:"Chemistry",
+    optVla:"Lead-acid, flooded (VLA)", optVrla:"Lead-acid, VRLA (AGM/gel)", optNicd:"Nickel-cadmium (Ni-Cd)",
+    optLiion:"Li-ion (NMC)", optLfp:"Li-ion LFP (LiFePO₄)",
+    chemName_vla:"Lead-acid, flooded (VLA)", chemName_vrla:"Lead-acid, VRLA (AGM/gel)", chemName_nicd:"Nickel-cadmium (Ni-Cd)",
+    chemName_liion:"Li-ion (NMC)", chemName_lfp:"Li-ion LFP (LiFePO₄)",
+    lblCellV:"Cell nominal voltage (V)", lblCellAh:"Cell / module rated capacity (Ah)",
+    hintStep1:"Cell voltage auto-fills from the chemistry (2 V lead-acid, 1.2 V Ni-Cd, 3.7 V NMC, 3.2 V LFP) but can be overridden — enter the actual cell/module you intend to use from the manufacturer's catalogue.",
+    step2Title:"Load Profile", step2Small:"Single load, or a multi-period duty cycle",
+    lblLoadUnit:"Load entered as", lblLoadVal:"Load", lblDurVal:"Duration (min)", addPeriodTxt:"Add",
+    hintStep2:"Add one period for a simple constant load, or several to build a duty cycle (e.g. a large inrush for the first minute, then a lower continuous load). Watt-based loads are converted to amps at the nominal bus voltage — a conservative simplification, since real constant-power loads draw more current as the battery voltage falls.",
+    noPeriods:"No load periods added yet — enter a load and duration above, then click Add.",
+    noPeriodsShort:"(no load periods entered)", periodLbl:"Period",
+    step3Title:"Correction Factors", step3Small:"IEEE 485: temperature × aging × design margin",
+    lblTemp:"Lowest expected electrolyte temperature (°C)",
+    tempFactorNote:"Temperature correction factor at this temperature: TF = {f}",
+    lblAging:"Aging factor", lblMargin:"Design margin", lblDoD:"Max depth of discharge (DoD)", lblEff:"System / inverter efficiency",
+    hintStep3:"IEEE 485 uses an aging factor of 1.25 (sizing so the bank still meets load at 80% end-of-life capacity) and a design margin of typically 1.10–1.15 for future load growth. Set efficiency below 1.00 only if the load figure entered is on the AC side of an inverter.",
+    resultTitle:"Result — Required Bank", gaugeLbl:"Required capacity (Ah)",
+    lblStatUncorrected:"Uncorrected demand", lblStatCorrection:"Cumulative correction",
+    lblStatSeries:"Cells in series", lblStatParallel:"Strings in parallel",
+    lblStatTotal:"Total cells / modules", lblStatEnergy:"Installed energy",
+    crateTitle:"Peak discharge rate:", crateOk:"within the typical continuous-discharge comfort zone for stationary cells; still confirm against the manufacturer's discharge tables at your end-of-discharge voltage.",
+    crateModerate:"a moderately high rate — confirm the selected cell is rated for it, as high-rate discharge substantially reduces the effective Ah available.",
+    crateHigh:"a very high discharge rate. Standard stationary cells will deliver far less than their nameplate Ah at this rate — you likely need a high-rate cell type, or more parallel strings. Verify against the manufacturer's high-rate discharge data.",
+    noLoadTitle:"No load defined.", noLoadBody:"Add at least one load period in Step 2 to size the bank.",
+    summaryTitle:"Recommended configuration.", summaryBody:"{series} cells in series × {parallel} string(s) in parallel of {cellAh} Ah cells → {installed} Ah installed, against {required} Ah required.",
+    diagramTitle:"Bank Configuration", diagramTag:"series × parallel arrangement",
+    diagramEmpty:"Add a load period to see the bank configuration.",
+    inSeries:"in series", inParallel:"parallel string(s)", cellsTotal:"cells", stringsTotal:"strings total",
+    lblIncludeLedger:"Include Calculation Ledger in report", lblIncludeLogo:"Include OhmZone brand mark in report",
+    printBtnLabel:"🖨 Print / Save as PDF", exportWordLabel:"📄 Export study (Word)", exportBtnLabel:"📊 Export study (Excel)",
+    ledgerTitle:"Calculation Ledger", ledgerTag:"IEEE 485 correction-factor method",
+    ls1Title:"Duty-cycle ampere-hour demand", ls1Note:"Each period's current is multiplied by its duration and summed. This is the raw, uncorrected energy the battery must deliver — per IEEE 485 Section 6, before any correction factors are applied.",
+    totalRawLbl:"Total uncorrected demand",
+    ls2Title:"IEEE 485 correction factors", ls2Note:"IEEE Std 485 applies three multipliers: a temperature factor (capacity falls as electrolyte temperature drops below the 25°C reference), an aging factor of 1.25 (so the bank still meets load at its 80%-capacity end-of-life point), and a design margin (typically 1.10–1.15) for unforeseen load growth.",
+    tempLbl:"Temperature", agingLbl:"Aging factor", marginLbl:"Design margin", cumulativeLbl:"Cumulative correction factor",
+    ls3Title:"Required installed capacity", ls3Note:"The corrected demand is further divided by the usable fraction of the battery (depth of discharge) and by system efficiency, giving the total installed nameplate capacity required. Note that DoD and efficiency are engineering additions to the base IEEE 485 method, which sizes to the cell's rated capacity at a stated end-of-discharge voltage.",
+    reqCapLbl:"Required capacity",
+    ls4Title:"Bank configuration", ls4Note:"Series count sets the bus voltage; parallel strings provide the capacity. Both are rounded up to whole cells/strings, so installed capacity typically exceeds the calculated requirement.",
+    seriesLbl:"Cells in series", parallelLbl:"Strings in parallel", totalLbl:"Total cells", installedLbl:"Installed",
+    ls5Title:"Peak discharge rate (C-rate)", ls5Note:"C-rate is the peak discharge current divided by installed capacity. This is a screening check only — the published Ah rating of a stationary cell applies at a specific (usually 8- or 20-hour) rate, and available capacity falls sharply at higher rates. Always verify against the manufacturer's rate-specific discharge tables.",
+    peakLbl:"Peak current",
+    mfrTitle:"Manufacturer Catalogues", mfrTag:"verify final selection against published discharge tables",
+    mfrThName:"Manufacturer", mfrThProd:"Typical stationary product lines", mfrThLink:"Catalogue",
+    repDutyCycle:"Duty Cycle", repLoad:"Load", repAmps:"Current", repDuration:"Duration", repAh:"Ah",
+    repInputData:"Input Data", repResults:"Results", untitledTag:"(untitled)",
+    disclaimerLbl:"Disclaimer",
+    disclaimerBody:"Preliminary sizing only. Applies the IEEE Std 485 correction-factor method to produce an initial capacity estimate; it does not replace the manufacturer's rate-specific discharge tables, which determine whether a given cell actually meets the duty cycle at the required end-of-discharge voltage. Temperature correction factors are the commonly published lead-acid values and are approximate for other chemistries. Final battery selection, charger sizing, ventilation, seismic/racking and short-circuit considerations must be reviewed by a qualified engineer against the applicable codes and the manufacturer's data.",
+    footerHtml: `<b>Method &amp; data notes.</b> Sizing follows the correction-factor structure of <b>IEEE Std 485</b> (Recommended Practice for Sizing Lead-Acid Batteries for Stationary Applications): the duty-cycle ampere-hour demand is multiplied by a cumulative correction factor of temperature × aging × design margin. The <b>aging factor of 1.25</b> reflects the standard's practice of sizing so the bank still meets its duty at the 80%-of-rated-capacity end-of-life threshold; the <b>design margin of 1.10–1.15</b> is common industry practice for unforeseen load growth. <b>Temperature correction factors</b> are the commonly published lead-acid values (capacity falls below the 25 °C reference); they are applied here to all chemistries as an approximation — lithium chemistries have materially different low-temperature behaviour and, more importantly, charge-acceptance limits below 0 °C that this tool does not model. <b>Depth of discharge and efficiency</b> are engineering additions to the base IEEE 485 method (which sizes directly to a cell's rated capacity at a stated end-of-discharge voltage) and are included here to make the tool useful for lithium and renewable/off-grid style sizing. <b>The most important limitation:</b> a stationary cell's published Ah rating applies at a specific discharge rate, and available capacity drops sharply at higher rates — this tool's C-rate output is a screening flag, not a substitute for reading the manufacturer's rate-specific discharge tables (the "constant-current" or "constant-power" tables in the catalogues linked above), which is the step that actually confirms a chosen cell meets the duty cycle. This tool also does not size the charger, evaluate ripple, ventilation/hydrogen evolution, thermal runaway risk, racking/seismic requirements, or DC short-circuit contribution. Preliminary planning aid only — final design must be verified by a qualified engineer against the current standard, the applicable electrical code, and the manufacturer's published data.`
+  },
+  fr: {
+    titleH1: "Dimensionnement de batterie d'accumulateurs",
+    titleSub: "Dimensionnement de capacité de batterie stationnaire selon la méthodologie IEEE Std 485 — plomb-acide, Li-ion et LFP",
+    lblDwg:"N° dessin", lblScale:"Échelle", lblMethod:"Méthode", lblRev:"Rév.",
+    topDiscB: "Dimensionnement préliminaire seulement.",
+    topDiscTxt: "Cet outil applique l'approche des facteurs de correction de la norme IEEE Std 485 (température × vieillissement × marge de conception) pour produire une estimation initiale de capacité. Il ne remplace pas les tableaux de décharge publiés par le fabricant, qui déterminent réellement si une cellule donnée satisfait un cycle de service donné à une tension de fin de décharge donnée. La sélection finale doit être vérifiée auprès des données du fabricant et revue par un ingénieur qualifié.",
+    loadExampleTxt: "Charger l'exemple",
+    step1Title:"Système", step1Small:"Repère, tension du bus CC, chimie",
+    lblTag:"Repère de l'équipement", lblSysV:"Tension nominale du bus CC (V)", lblChem:"Chimie",
+    optVla:"Plomb-acide, ouvert (VLA)", optVrla:"Plomb-acide, VRLA (AGM/gel)", optNicd:"Nickel-cadmium (Ni-Cd)",
+    optLiion:"Li-ion (NMC)", optLfp:"Li-ion LFP (LiFePO₄)",
+    chemName_vla:"Plomb-acide, ouvert (VLA)", chemName_vrla:"Plomb-acide, VRLA (AGM/gel)", chemName_nicd:"Nickel-cadmium (Ni-Cd)",
+    chemName_liion:"Li-ion (NMC)", chemName_lfp:"Li-ion LFP (LiFePO₄)",
+    lblCellV:"Tension nominale de cellule (V)", lblCellAh:"Capacité nominale de cellule / module (Ah)",
+    hintStep1:"La tension de cellule se remplit automatiquement selon la chimie (2 V plomb-acide, 1,2 V Ni-Cd, 3,7 V NMC, 3,2 V LFP) mais peut être remplacée — entrez la cellule/le module réel que vous comptez utiliser selon le catalogue du fabricant.",
+    step2Title:"Profil de charge", step2Small:"Charge unique, ou cycle de service multi-périodes",
+    lblLoadUnit:"Charge saisie en", lblLoadVal:"Charge", lblDurVal:"Durée (min)", addPeriodTxt:"Ajouter",
+    hintStep2:"Ajoutez une période pour une charge constante simple, ou plusieurs pour construire un cycle de service (p. ex. un fort appel de courant la première minute, puis une charge continue plus faible). Les charges en watts sont converties en ampères à la tension nominale du bus — une simplification prudente, puisque les charges réelles à puissance constante appellent plus de courant lorsque la tension de la batterie chute.",
+    noPeriods:"Aucune période de charge ajoutée — entrez une charge et une durée ci-dessus, puis cliquez sur Ajouter.",
+    noPeriodsShort:"(aucune période de charge saisie)", periodLbl:"Période",
+    step3Title:"Facteurs de correction", step3Small:"IEEE 485 : température × vieillissement × marge de conception",
+    lblTemp:"Température d'électrolyte minimale prévue (°C)",
+    tempFactorNote:"Facteur de correction de température à cette température : TF = {f}",
+    lblAging:"Facteur de vieillissement", lblMargin:"Marge de conception", lblDoD:"Profondeur de décharge max. (DoD)", lblEff:"Rendement système / onduleur",
+    hintStep3:"La norme IEEE 485 utilise un facteur de vieillissement de 1,25 (dimensionnement pour que la batterie satisfasse encore la charge à 80 % de capacité en fin de vie) et une marge de conception typiquement de 1,10–1,15 pour la croissance future de la charge. Réglez le rendement sous 1,00 seulement si la charge saisie est du côté CA d'un onduleur.",
+    resultTitle:"Résultat — Batterie requise", gaugeLbl:"Capacité requise (Ah)",
+    lblStatUncorrected:"Demande non corrigée", lblStatCorrection:"Correction cumulative",
+    lblStatSeries:"Cellules en série", lblStatParallel:"Chaînes en parallèle",
+    lblStatTotal:"Total cellules / modules", lblStatEnergy:"Énergie installée",
+    crateTitle:"Taux de décharge de pointe :", crateOk:"dans la zone de confort typique de décharge continue pour cellules stationnaires; confirmez tout de même auprès des tableaux de décharge du fabricant à votre tension de fin de décharge.",
+    crateModerate:"un taux modérément élevé — confirmez que la cellule sélectionnée est prévue pour cela, car une décharge à taux élevé réduit considérablement les Ah effectivement disponibles.",
+    crateHigh:"un taux de décharge très élevé. Les cellules stationnaires standard fourniront bien moins que leurs Ah nominaux à ce taux — vous avez probablement besoin d'un type de cellule à taux élevé, ou de plus de chaînes en parallèle. Vérifiez auprès des données de décharge à taux élevé du fabricant.",
+    noLoadTitle:"Aucune charge définie.", noLoadBody:"Ajoutez au moins une période de charge à l'étape 2 pour dimensionner la batterie.",
+    summaryTitle:"Configuration recommandée.", summaryBody:"{series} cellules en série × {parallel} chaîne(s) en parallèle de cellules de {cellAh} Ah → {installed} Ah installés, contre {required} Ah requis.",
+    diagramTitle:"Configuration de la batterie", diagramTag:"arrangement série × parallèle",
+    diagramEmpty:"Ajoutez une période de charge pour voir la configuration.",
+    inSeries:"en série", inParallel:"chaîne(s) parallèle(s)", cellsTotal:"cellules", stringsTotal:"chaînes au total",
+    lblIncludeLedger:"Inclure le registre de calcul dans le rapport", lblIncludeLogo:"Inclure la marque OhmZone dans le rapport",
+    printBtnLabel:"🖨 Imprimer / Enregistrer en PDF", exportWordLabel:"📄 Exporter l'étude (Word)", exportBtnLabel:"📊 Exporter l'étude (Excel)",
+    ledgerTitle:"Registre de calcul", ledgerTag:"méthode des facteurs de correction IEEE 485",
+    ls1Title:"Demande en ampères-heures du cycle de service", ls1Note:"Le courant de chaque période est multiplié par sa durée puis additionné. Il s'agit de l'énergie brute, non corrigée, que la batterie doit fournir — selon la section 6 de l'IEEE 485, avant l'application de tout facteur de correction.",
+    totalRawLbl:"Demande totale non corrigée",
+    ls2Title:"Facteurs de correction IEEE 485", ls2Note:"La norme IEEE Std 485 applique trois multiplicateurs : un facteur de température (la capacité chute lorsque la température d'électrolyte descend sous la référence de 25 °C), un facteur de vieillissement de 1,25 (pour que la batterie satisfasse encore la charge à son seuil de fin de vie de 80 % de capacité), et une marge de conception (typiquement 1,10–1,15) pour la croissance imprévue de la charge.",
+    tempLbl:"Température", agingLbl:"Facteur de vieillissement", marginLbl:"Marge de conception", cumulativeLbl:"Facteur de correction cumulatif",
+    ls3Title:"Capacité installée requise", ls3Note:"La demande corrigée est ensuite divisée par la fraction utilisable de la batterie (profondeur de décharge) et par le rendement du système, donnant la capacité nominale totale installée requise. Notez que la DoD et le rendement sont des ajouts techniques à la méthode IEEE 485 de base, qui dimensionne selon la capacité nominale de la cellule à une tension de fin de décharge déclarée.",
+    reqCapLbl:"Capacité requise",
+    ls4Title:"Configuration de la batterie", ls4Note:"Le nombre en série détermine la tension du bus; les chaînes en parallèle fournissent la capacité. Les deux sont arrondis à des cellules/chaînes entières, donc la capacité installée dépasse généralement l'exigence calculée.",
+    seriesLbl:"Cellules en série", parallelLbl:"Chaînes en parallèle", totalLbl:"Total cellules", installedLbl:"Installé",
+    ls5Title:"Taux de décharge de pointe (taux C)", ls5Note:"Le taux C est le courant de décharge de pointe divisé par la capacité installée. Il s'agit d'une vérification préliminaire seulement — la capacité nominale en Ah d'une cellule stationnaire s'applique à un taux précis (généralement 8 ou 20 heures), et la capacité disponible chute fortement à des taux plus élevés. Vérifiez toujours auprès des tableaux de décharge du fabricant propres au taux.",
+    peakLbl:"Courant de pointe",
+    mfrTitle:"Catalogues des fabricants", mfrTag:"vérifiez la sélection finale auprès des tableaux de décharge publiés",
+    mfrThName:"Fabricant", mfrThProd:"Gammes stationnaires typiques", mfrThLink:"Catalogue",
+    repDutyCycle:"Cycle de service", repLoad:"Charge", repAmps:"Courant", repDuration:"Durée", repAh:"Ah",
+    repInputData:"Données d'entrée", repResults:"Résultats", untitledTag:"(sans titre)",
+    disclaimerLbl:"Avis",
+    disclaimerBody:"Dimensionnement préliminaire seulement. Applique la méthode des facteurs de correction de l'IEEE Std 485 pour produire une estimation initiale de capacité; ne remplace pas les tableaux de décharge du fabricant propres au taux, qui déterminent si une cellule donnée satisfait réellement le cycle de service à la tension de fin de décharge requise. Les facteurs de correction de température sont les valeurs plomb-acide couramment publiées et sont approximatifs pour les autres chimies. La sélection finale de la batterie, le dimensionnement du chargeur, la ventilation, les exigences sismiques/de support et les considérations de court-circuit doivent être revus par un ingénieur qualifié selon les codes applicables et les données du fabricant.",
+    footerHtml: `<b>Notes sur la méthode et les données.</b> Le dimensionnement suit la structure des facteurs de correction de la norme <b>IEEE Std 485</b> (pratique recommandée pour le dimensionnement des batteries plomb-acide pour applications stationnaires) : la demande en ampères-heures du cycle de service est multipliée par un facteur de correction cumulatif de température × vieillissement × marge de conception. Le <b>facteur de vieillissement de 1,25</b> reflète la pratique de la norme consistant à dimensionner pour que la batterie satisfasse encore son cycle au seuil de fin de vie de 80 % de la capacité nominale; la <b>marge de conception de 1,10–1,15</b> est une pratique courante de l'industrie pour la croissance imprévue de la charge. Les <b>facteurs de correction de température</b> sont les valeurs plomb-acide couramment publiées (la capacité chute sous la référence de 25 °C); elles sont appliquées ici à toutes les chimies à titre d'approximation — les chimies au lithium ont un comportement à basse température sensiblement différent et, plus important encore, des limites d'acceptation de charge sous 0 °C que cet outil ne modélise pas. La <b>profondeur de décharge et le rendement</b> sont des ajouts techniques à la méthode IEEE 485 de base (qui dimensionne directement selon la capacité nominale d'une cellule à une tension de fin de décharge déclarée) et sont inclus ici pour rendre l'outil utile au dimensionnement au lithium et de type renouvelable/hors réseau. <b>La limitation la plus importante :</b> la capacité nominale publiée en Ah d'une cellule stationnaire s'applique à un taux de décharge précis, et la capacité disponible chute fortement à des taux plus élevés — la sortie de taux C de cet outil est un indicateur préliminaire, non un substitut à la lecture des tableaux de décharge du fabricant propres au taux (les tableaux « courant constant » ou « puissance constante » des catalogues liés ci-dessus), étape qui confirme réellement qu'une cellule choisie satisfait le cycle de service. Cet outil ne dimensionne pas non plus le chargeur, n'évalue pas l'ondulation, la ventilation/le dégagement d'hydrogène, le risque d'emballement thermique, les exigences de support/sismiques, ni la contribution au court-circuit CC. Aide à la planification préliminaire seulement — la conception finale doit être vérifiée par un ingénieur qualifié selon la norme en vigueur, le code électrique applicable et les données publiées du fabricant.`
+  }
+,zh:{"titleH1":"蓄电池组选型计算","titleSub":"按 IEEE Std 485 方法进行固定式蓄电池容量选型计算——铅酸、锂离子和 LFP","lblDwg":"图号","lblScale":"比例","lblMethod":"方法","lblRev":"版次","topDiscB":"仅作初步选型计算。","topDiscTxt":"本工具应用 IEEE Std 485 修正系数法（温度 × 老化 × 设计裕度）生成初步容量估算。它不能替代制造商公布的放电率表，而后者才真正决定某个具体电池单元在特定放电终止电压下是否满足特定工作周期。最终选择必须根据电池制造商数据核实，并由有资质工程师审查。","loadExampleTxt":"加载算例","step1Title":"系统","step1Small":"位号、DC 母线电压、化学体系","lblTag":"设备位号","lblSysV":"标称直流母线电压 (V)","lblChem":"化学体系","optVla":"铅酸，富液式 (VLA)","optVrla":"铅酸，VRLA（AGM/胶体）","optNicd":"镍镉 (Ni-Cd)","optLiion":"锂离子 (NMC)","optLfp":"锂离子 LFP (LiFePO₄)","chemName_vla":"铅酸，富液式 (VLA)","chemName_vrla":"铅酸，VRLA（AGM/胶体）","chemName_nicd":"镍镉 (Ni-Cd)","chemName_liion":"锂离子 (NMC)","chemName_lfp":"锂离子 LFP (LiFePO₄)","lblCellV":"电池单体标称电压 (V)","lblCellAh":"电池单体 / 模块额定容量 (Ah)","hintStep1":"电池单体电压会根据化学体系自动填充（2 V 铅酸、1.2 V Ni-Cd、3.7 V NMC、3.2 V LFP），但可以覆盖——请输入您打算使用的实际电池单体/模块（见制造商目录）。","step2Title":"负荷曲线","step2Small":"单一负荷，或多时段工作循环","lblLoadUnit":"负荷输入方式","lblLoadVal":"负荷","lblDurVal":"持续时间 (min)","addPeriodTxt":"添加","hintStep2":"添加一个时段用于简单恒定负荷，或添加多个以构建工作周期（例如第一分钟的大涌流，然后较低的连续负荷）。以瓦特计的负荷按标称母线电压换算为安培——这是一种保守简化，因为实际恒功率负荷在电池电压下降时会吸取更多电流。","noPeriods":"尚未添加负荷时段 — 在上方输入负荷和持续时间，然后点击添加。","noPeriodsShort":"（未输入负荷时段）","periodLbl":"周期","step3Title":"修正系数","step3Small":"IEEE 485：温度 × 老化 × 设计裕度","lblTemp":"预期最低电解液温度 (°C)","tempFactorNote":"此温度下的温度修正系数：TF = {f}","lblAging":"老化系数","lblMargin":"设计裕量","lblDoD":"最大放电深度 (DoD)","lblEff":"系统 / 逆变器效率","hintStep3":"IEEE 485 采用 1.25 的老化系数（按电池组在寿命末期容量降至 80% 时仍能满足负荷来选型），设计裕度通常为 1.10–1.15，以应对未来负荷增长。仅当输入的负荷值是逆变器交流侧数值时，才将效率设为低于 1.00。","resultTitle":"结果 — 所需电容器组","gaugeLbl":"所需容量 (Ah)","lblStatUncorrected":"未修正需量","lblStatCorrection":"累积修正","lblStatSeries":"串联电池单体数","lblStatParallel":"并联串数","lblStatTotal":"电池单元/模块总数","lblStatEnergy":"已安装电量","crateTitle":"峰值放电率：","crateOk":"在固定型电池单体典型的连续放电舒适区内；仍请根据制造商在您的放电终止电压下的放电表确认。","crateModerate":"中等偏高的倍率——请确认所选电池单体额定适用于该倍率，因为高倍率放电会大幅降低可用有效 Ah。","crateHigh":"非常高的放电倍率。标准固定型电池单体在此倍率下提供的容量远低于其铭牌 Ah——您可能需要高倍率电池单体类型，或更多并联串。请根据制造商的高倍率放电数据核实。","noLoadTitle":"未定义负荷。","noLoadBody":"在步骤 2 中至少添加一个负荷时段以对电池组选型计算。","summaryTitle":"推荐配置。","summaryBody":"{series} 个电池单体串联 × {parallel} 串并联，每单体 {cellAh} Ah → 已安装 {installed} Ah，所需 {required} Ah。","diagramTitle":"电池组配置","diagramTag":"串联 × 并联布置","diagramEmpty":"添加一个负荷时段以查看电池组配置。","inSeries":"串联","inParallel":"并联串","cellsTotal":"电池单体","stringsTotal":"串总数","lblIncludeLedger":"在报告中包含计算明细账","lblIncludeLogo":"在报告中包含 OhmZone 品牌标志","printBtnLabel":"🖨 打印 / 保存为 PDF","exportWordLabel":"📄 导出研究 (Word)","exportBtnLabel":"📊 导出研究 (Excel)","ledgerTitle":"计算台账","ledgerTag":"IEEE 485 修正系数法","ls1Title":"工作周期安时需量","ls1Note":"将每个时段的电流乘以其持续时间并求和。这是电池必须提供的原始、未修正电量——按 IEEE 485 Section 6，在应用任何修正系数之前。","totalRawLbl":"总未校正需量","ls2Title":"IEEE 485 修正系数","ls2Note":"IEEE Std 485 应用三个系数：温度系数（电解液温度低于 25°C 参考值时容量下降）、1.25 的老化系数（使电池组在其容量降至 80% 的寿命末期仍能满足负荷），以及设计裕度（通常 1.10–1.15），以应对未预见的负荷增长。","tempLbl":"温度","agingLbl":"老化系数","marginLbl":"设计裕量","cumulativeLbl":"累积修正系数","ls3Title":"所需安装容量","ls3Note":"修正后的需量进一步除以蓄电池可用比例（放电深度）和系统效率，得到所需总装机铭牌容量。注：DoD 和效率是基本 IEEE 485 方法之外的工程补充，该方法按规定的放电终止电压下电芯的额定容量选型。","reqCapLbl":"所需容量","ls4Title":"电池组配置","ls4Note":"串联数决定母线电压；并联串提供容量。两者均向上取整到整只电池/整串，因此安装容量通常超过计算需求。","seriesLbl":"串联电池单体数","parallelLbl":"并联串数","totalLbl":"电池单元总数","installedLbl":"已安装","ls5Title":"峰值放电率 (C-rate)","ls5Note":"C 倍率是峰值放电电流除以安装容量。这仅是初步筛选检查——固定式电池公布的 Ah 额定值适用于特定（通常为 8 或 20 小时）放电率，且可用容量在更高倍率下急剧下降。务必对照制造商针对各倍率的放电表核实。","peakLbl":"峰值电流","mfrTitle":"制造商目录","mfrTag":"根据已发布的放电表核实最终选型","mfrThName":"制造商","mfrThProd":"典型固定产品线","mfrThLink":"目录","repDutyCycle":"工作周期","repLoad":"负荷","repAmps":"电流","repDuration":"持续时间","repAh":"Ah","repInputData":"输入数据","repResults":"结果","untitledTag":"（未命名）","disclaimerLbl":"免责声明","disclaimerBody":"仅作初步选型计算。采用 IEEE Std 485 修正系数法得出初始容量估算；它不能替代制造商针对放电率的放电表，后者决定给定单体在所需放电终止电压下是否真正满足工作周期。温度修正系数为常用公布的铅酸蓄电池值，对其他化学体系为近似值。最终蓄电池选型、充电器选型计算、通风、抗震/机架和短路事项必须由有资质工程师对照适用规范和制造商数据审查。","footerHtml":"<b>方法 &amp; 数据说明。</b> 选型遵循 <b>IEEE Std 485</b>（固定式应用铅酸蓄电池选型推荐做法）的修正系数结构：工作周期安时需求乘以温度 × 老化 × 设计裕量的累积修正系数。<b>1.25 的老化系数</b>反映该标准的如下做法：选型使电池组在额定容量 80% 的寿命终点阈值时仍能满足其工作周期；<b>1.10–1.15 的设计裕量</b>是针对不可预见负荷增长的常见行业做法。<b>温度修正系数</b>是常见的铅酸数值（容量在 25 °C 参考温度以下下降）；此处将其应用于所有化学体系作为近似 — 锂化学体系的低温行为有实质差异，更重要的是 0 °C 以下的充电接受限值，本工具不对其建模。<b>放电深度和效率</b>是基础 IEEE 485 方法的工程补充（该方法直接按规定的放电终点电压下单体的额定容量选型），此处纳入是为了使本工具适用于锂电池和可再生/离网式选型。<b>最重要的限制：</b> 固定式单体的公布 Ah 额定值适用于特定放电倍率，可用容量在更高倍率下急剧下降 — 本工具的 C 倍率输出是初步筛查标志，不能替代阅读制造商针对倍率的放电表（上方链接目录中的“恒流”或“恒功率”表），而这一步才是真正确认所选单体满足工作周期的步骤。本工具也不对充电器选型，不评估纹波、通风/氢气析出、热失控风险、机架/抗震要求或直流短路贡献。仅为初步规划辅助工具 — 最终设计必须由有资质工程师对照现行标准、适用电气规范和制造商公布的数据核实。"},es:{"titleH1":"Dimensionamiento del banco de baterías","titleSub":"Dimensionamiento de capacidad de baterías estacionarias según la metodología IEEE Std 485: plomo-ácido, ion-litio y LFP","lblDwg":"N.º de plano","lblScale":"Escala","lblMethod":"Método","lblRev":"Rev","topDiscB":"Solo dimensionamiento preliminar.","topDiscTxt":"Esta herramienta aplica el método de factores de corrección de IEEE Std 485 (temperatura × envejecimiento × margen de diseño) para producir una estimación inicial de capacidad. No sustituye las tablas de tasa de descarga publicadas por el fabricante, que son las que realmente determinan si una celda específica cumple un ciclo de servicio específico a una tensión específica de fin de descarga. La selección final debe verificarse con los datos del fabricante de la batería y ser revisada por un ingeniero calificado.","loadExampleTxt":"Cargar ejemplo","step1Title":"Sistema","step1Small":"Etiqueta, tensión del bus DC, química","lblTag":"Etiqueta de equipo","lblSysV":"Tensión nominal del bus de CC (V)","lblChem":"Química","optVla":"Plomo-ácido, inundada (VLA)","optVrla":"Plomo-ácido, VRLA (AGM/gel)","optNicd":"Níquel-cadmio (Ni-Cd)","optLiion":"Ion de litio (NMC)","optLfp":"Ion de litio LFP (LiFePO₄)","chemName_vla":"Plomo-ácido, inundada (VLA)","chemName_vrla":"Plomo-ácido, VRLA (AGM/gel)","chemName_nicd":"Níquel-cadmio (Ni-Cd)","chemName_liion":"Ion de litio (NMC)","chemName_lfp":"Ion de litio LFP (LiFePO₄)","lblCellV":"Tensión nominal de la celda (V)","lblCellAh":"Capacidad nominal de celda / módulo (Ah)","hintStep1":"La tensión de la celda se completa automáticamente según la química (2 V plomo-ácido, 1.2 V Ni-Cd, 3.7 V NMC, 3.2 V LFP), pero puede modificarse: ingrese la celda/módulo real que pretende usar del catálogo del fabricante.","step2Title":"Perfil de carga","step2Small":"Una sola carga, o un ciclo de trabajo de varios períodos","lblLoadUnit":"Carga ingresada como","lblLoadVal":"Carga","lblDurVal":"Duración (min)","addPeriodTxt":"Añadir","hintStep2":"Añada un período para una carga constante simple, o varios para construir un ciclo de trabajo (p. ej. una gran corriente de entrada durante el primer minuto, luego una carga continua menor). Las cargas en vatios se convierten a amperios a la tensión nominal del bus — una simplificación conservadora, ya que las cargas reales de potencia constante consumen más corriente a medida que cae la tensión de la batería.","noPeriods":"Aún no se agregaron períodos de carga — ingrese una carga y una duración arriba, luego haga clic en Agregar.","noPeriodsShort":"(sin períodos de carga ingresados)","periodLbl":"Período","step3Title":"Factores de corrección","step3Small":"IEEE 485: temperatura × envejecimiento × margen de diseño","lblTemp":"Temperatura mínima esperada del electrolito (°C)","tempFactorNote":"Factor de corrección por temperatura a esta temperatura: TF = {f}","lblAging":"Factor de envejecimiento","lblMargin":"Margen de diseño","lblDoD":"Profundidad máxima de descarga (DoD)","lblEff":"Eficiencia del sistema / inversor","hintStep3":"IEEE 485 utiliza un factor de envejecimiento de 1.25 (dimensionamiento para que el banco siga cumpliendo la carga con el 80% de capacidad al final de su vida útil) y un margen de diseño típicamente de 1.10–1.15 para el crecimiento futuro de la carga. Ajuste la eficiencia por debajo de 1.00 solo si el valor de carga ingresado corresponde al lado de CA de un inversor.","resultTitle":"Resultado — Banco requerido","gaugeLbl":"Capacidad requerida (Ah)","lblStatUncorrected":"Demanda sin corregir","lblStatCorrection":"Corrección acumulada","lblStatSeries":"Celdas en serie","lblStatParallel":"Cadenas en paralelo","lblStatTotal":"Total de celdas / módulos","lblStatEnergy":"Energía instalada","crateTitle":"Tasa pico de descarga:","crateOk":"dentro de la zona de confort típica de descarga continua para celdas estacionarias; confirme de todos modos con las tablas de descarga del fabricante a su tensión de fin de descarga.","crateModerate":"una tasa moderadamente alta — confirme que la celda seleccionada está clasificada para ella, ya que la descarga a alta tasa reduce considerablemente los Ah efectivos disponibles.","crateHigh":"una tasa de descarga muy alta. Las celdas estacionarias estándar entregarán mucho menos que sus Ah de placa a esta tasa — probablemente necesite un tipo de celda de alta tasa, o más cadenas en paralelo. Verifique con los datos de descarga de alta tasa del fabricante.","noLoadTitle":"No se definió ninguna carga.","noLoadBody":"Añada al menos un período de carga en el Paso 2 para dimensionar el banco.","summaryTitle":"Configuración recomendada.","summaryBody":"{series} celdas en serie × {parallel} cadena(s) en paralelo de celdas de {cellAh} Ah → {installed} Ah instalados, frente a {required} Ah requeridos.","diagramTitle":"Configuración del banco","diagramTag":"disposición serie × paralelo","diagramEmpty":"Añada un período de carga para ver la configuración del banco.","inSeries":"en serie","inParallel":"cadena(s) en paralelo","cellsTotal":"celdas","stringsTotal":"cadenas en total","lblIncludeLedger":"Incluir el registro de cálculo en el informe","lblIncludeLogo":"Incluir la marca OhmZone en el informe","printBtnLabel":"🖨 Imprimir / Guardar como PDF","exportWordLabel":"📄 Exportar estudio (Word)","exportBtnLabel":"📊 Exportar estudio (Excel)","ledgerTitle":"Registro de cálculo","ledgerTag":"Método de factores de corrección IEEE 485","ls1Title":"Demanda de amperios-hora del ciclo de trabajo","ls1Note":"La corriente de cada período se multiplica por su duración y se suma. Esta es la energía bruta, sin corregir, que la batería debe entregar, según IEEE 485 Section 6, antes de aplicar cualquier factor de corrección.","totalRawLbl":"Demanda total sin corregir","ls2Title":"Factores de corrección IEEE 485","ls2Note":"IEEE Std 485 aplica tres multiplicadores: un factor de temperatura (la capacidad disminuye cuando la temperatura del electrolito baja de la referencia de 25°C), un factor de envejecimiento de 1.25 (para que el banco siga cumpliendo la carga en su punto de fin de vida útil al 80% de capacidad) y un margen de diseño (típicamente 1.10–1.15) para un crecimiento imprevisto de la carga.","tempLbl":"Temperatura","agingLbl":"Factor de envejecimiento","marginLbl":"Margen de diseño","cumulativeLbl":"Factor de corrección acumulado","ls3Title":"Capacidad instalada requerida","ls3Note":"La demanda corregida se divide además por la fracción utilizable de la batería (profundidad de descarga) y por la eficiencia del sistema, dando la capacidad nominal total instalada requerida. Nota: DoD y la eficiencia son adiciones de ingeniería al método básico IEEE 485, que dimensiona según la capacidad nominal de la celda a una tensión de fin de descarga indicada.","reqCapLbl":"Capacidad requerida","ls4Title":"Configuración del banco","ls4Note":"El número en serie fija la tensión de barra; las cadenas en paralelo aportan la capacidad. Ambos se redondean hacia arriba a celdas/cadenas enteras, por lo que la capacidad instalada suele superar la requerida calculada.","seriesLbl":"Celdas en serie","parallelLbl":"Cadenas en paralelo","totalLbl":"Total de celdas","installedLbl":"Instalado","ls5Title":"Tasa pico de descarga (C-rate)","ls5Note":"La tasa C es la corriente máxima de descarga dividida por la capacidad instalada. Esto es solo una verificación preliminar: la capacidad nominal en Ah publicada de una celda estacionaria se aplica a una tasa específica (generalmente de 8 o 20 horas), y la capacidad disponible cae bruscamente a tasas más altas. Verifique siempre con las tablas de descarga específicas por tasa del fabricante.","peakLbl":"Corriente pico","mfrTitle":"Catálogos de fabricantes","mfrTag":"verifique la selección final con las tablas de descarga publicadas","mfrThName":"Fabricante","mfrThProd":"Líneas de productos estacionarios típicas","mfrThLink":"Catálogo","repDutyCycle":"Ciclo de trabajo","repLoad":"Carga","repAmps":"Corriente","repDuration":"Duración","repAh":"Ah","repInputData":"Datos de entrada","repResults":"Resultados","untitledTag":"(sin título)","disclaimerLbl":"Aviso legal","disclaimerBody":"Solo dimensionamiento preliminar. Aplica el método de factores de corrección de IEEE Std 485 para producir una estimación inicial de capacidad; no reemplaza las tablas de descarga específicas por régimen del fabricante, que determinan si una celda dada realmente cumple el ciclo de trabajo a la tensión requerida de fin de descarga. Los factores de corrección por temperatura son los valores comúnmente publicados para plomo-ácido y son aproximados para otras químicas. La selección final de la batería, el dimensionamiento del cargador, la ventilación, las consideraciones sísmicas/de bastidor y de cortocircuito deben ser revisados por un ingeniero calificado frente a los códigos aplicables y los datos del fabricante.","footerHtml":"<b>Método &amp; notas de datos.</b> El dimensionamiento sigue la estructura de factores de corrección de <b>IEEE Std 485</b> (Práctica recomendada para el dimensionamiento de baterías de plomo-ácido para aplicaciones estacionarias): la demanda en amperios-hora del ciclo de trabajo se multiplica por un factor de corrección acumulativo de temperatura × envejecimiento × margen de diseño. El <b>factor de envejecimiento de 1.25</b> refleja la práctica de la norma de dimensionar de modo que el banco aún cumpla su ciclo de trabajo en el umbral de fin de vida útil del 80% de la capacidad nominal; el <b>margen de diseño de 1.10–1.15</b> es práctica habitual de la industria para crecimiento imprevisto de la carga. Los <b>factores de corrección por temperatura</b> son los valores comúnmente publicados para plomo-ácido (la capacidad disminuye por debajo de la referencia de 25 °C); aquí se aplican a todas las químicas como aproximación: las químicas de litio tienen un comportamiento a baja temperatura materialmente diferente y, lo que es más importante, límites de aceptación de carga por debajo de 0 °C que esta herramienta no modela. La <b>profundidad de descarga y la eficiencia</b> son adiciones de ingeniería al método base IEEE 485 (que dimensiona directamente a la capacidad nominal de una celda a una tensión de fin de descarga indicada) y se incluyen aquí para que la herramienta sea útil para el dimensionamiento de litio y de tipo renovable/fuera de red. <b>La limitación más importante:</b> el valor nominal en Ah publicado de una celda estacionaria se aplica a una tasa de descarga específica, y la capacidad disponible cae bruscamente a tasas más altas: la salida de tasa C de esta herramienta es una señal de evaluación preliminar, no un sustituto de leer las tablas de descarga específicas por tasa del fabricante (las tablas de «corriente constante» o «potencia constante» en los catálogos enlazados arriba), que es el paso que realmente confirma que una celda elegida cumple el ciclo de trabajo. Esta herramienta tampoco dimensiona el cargador, ni evalúa el rizado, la ventilación/evolución de hidrógeno, el riesgo de fuga térmica, los requisitos de bastidores/sísmicos ni la contribución al cortocircuito de CC. Ayuda de planificación preliminar solamente: el diseño final debe ser verificado por un ingeniero calificado contra la norma vigente, el código eléctrico aplicable y los datos publicados por el fabricante."}};
+
+function applyStaticI18n(){
+  const L = UI[currentLang];
+  document.querySelectorAll('[placeholder^="e.g."]').forEach(function(el){if(!el.dataset.ozPh)el.dataset.ozPh=el.getAttribute('placeholder');var t=el.dataset.ozPh;var M={'e.g. Your company':{fr:'ex. : Votre entreprise',zh:'例如：您的公司',es:'ej.: Su empresa'},'e.g. Tray CT-104 fill check':{fr:'ex. : Chemin de câbles CT-104',zh:'例如：桥架 CT-104 填充校核',es:'ej.: Bandeja CT-104'},'e.g. Substation grounding grid':{fr:'ex. : Grille de mise à la terre du poste',zh:'例如：变电站接地网',es:'ej.: Malla de puesta a tierra de la subestación'},'e.g. Main substation grid':{fr:'ex. : Grille principale du poste',zh:'例如：主变电站接地网',es:'ej.: Malla principal de la subestación'}};el.setAttribute('placeholder',(M[t]&&M[t][currentLang])||(currentLang==='fr'?t.replace('e.g.','ex. :'):currentLang==='zh'?t.replace('e.g.','例如：'):currentLang==='es'?t.replace('e.g.','ej.:'):t));});
+  $('titleH1').textContent = L.titleH1;
+  $('titleSub').textContent = L.titleSub;
+  $('lblDwg').textContent=L.lblDwg; $('lblScale').textContent=L.lblScale; $('lblMethod').textContent=L.lblMethod; $('lblRev').textContent=L.lblRev;
+  $('topDiscB').textContent=L.topDiscB; $('topDiscTxt').textContent=L.topDiscTxt;
+  $('loadExampleTxt').textContent=L.loadExampleTxt;
+  $('step1Title').childNodes[0].textContent=L.step1Title+' '; $('step1Small').textContent=L.step1Small;
+  $('lblTag').textContent=L.lblTag; $('lblSysV').textContent=L.lblSysV; $('lblChem').textContent=L.lblChem;
+  $('optVla').textContent=L.optVla; $('optVrla').textContent=L.optVrla; $('optNicd').textContent=L.optNicd;
+  $('optLiion').textContent=L.optLiion; $('optLfp').textContent=L.optLfp;
+  $('lblCellV').textContent=L.lblCellV; $('lblCellAh').textContent=L.lblCellAh; $('hintStep1').textContent=L.hintStep1;
+  $('step2Title').childNodes[0].textContent=L.step2Title+' '; $('step2Small').textContent=L.step2Small;
+  $('lblLoadUnit').textContent=L.lblLoadUnit; $('lblLoadVal').textContent=L.lblLoadVal; $('lblDurVal').textContent=L.lblDurVal;
+  $('addPeriodTxt').textContent=L.addPeriodTxt; $('hintStep2').textContent=L.hintStep2;
+  $('step3Title').childNodes[0].textContent=L.step3Title+' '; $('step3Small').textContent=L.step3Small;
+  renderTempLabel(); $('lblAging').textContent=L.lblAging; $('lblMargin').textContent=L.lblMargin;
+  $('lblDoD').textContent=L.lblDoD; $('lblEff').textContent=L.lblEff; $('hintStep3').textContent=L.hintStep3;
+  $('resultTitle').textContent=L.resultTitle; $('gaugeLbl').textContent=L.gaugeLbl;
+  $('lblStatUncorrected').textContent=L.lblStatUncorrected; $('lblStatCorrection').textContent=L.lblStatCorrection;
+  $('lblStatSeries').textContent=L.lblStatSeries; $('lblStatParallel').textContent=L.lblStatParallel;
+  $('lblStatTotal').textContent=L.lblStatTotal; $('lblStatEnergy').textContent=L.lblStatEnergy;
+  $('diagramTitle').textContent=L.diagramTitle; $('diagramTag').textContent=L.diagramTag;
+  $('lblIncludeLedger').textContent=L.lblIncludeLedger; $('lblIncludeLogo').textContent=L.lblIncludeLogo;
+  $('printBtn').textContent=L.printBtnLabel; $('exportWordBtn').textContent=L.exportWordLabel; $('exportExcelBtn').textContent=L.exportBtnLabel;
+  $('ledgerTitle').textContent=L.ledgerTitle; $('ledgerTag').textContent=L.ledgerTag;
+  $('mfrTitle').textContent=L.mfrTitle; $('mfrTag').textContent=L.mfrTag;
+  $('mfrThName').textContent=L.mfrThName; $('mfrThProd').textContent=L.mfrThProd; $('mfrThLink').textContent=L.mfrThLink;
+  $('footerNote').innerHTML=L.footerHtml;
+  renderMfrTable();
+  renderPeriods();
+}
+
+function setLang(lang){
+  currentLang = lang;
+  $('btn-en').classList.toggle('active', lang==='en');
+  $('btn-fr').classList.toggle('active', lang==='fr');$('btn-zh').classList.toggle('active', lang==='zh');$('btn-es').classList.toggle('active', lang==='es');
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
+  applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang !== 'en') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
+  recalc();
+}
+
+(function(){
+  let saved = 'en';
+  try { saved = localStorage.getItem('ohmzone-lang') || 'en'; } catch(e) {}
+  setLang(saved);
+})();
+</script>
+<div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;" data-oz-foot="© 2026 OhmZone. All rights reserved.">© 2026 OhmZone. 版权所有。</div>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en],.seo-related [data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>
