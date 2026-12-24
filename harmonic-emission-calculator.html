@@ -617,7 +617,7 @@ function renderDeviceList(){
   const L = UI[currentLang];
   const list = $("deviceList");
   if(state.devices.length===0){
-    list.innerHTML = `<div class="empty-note">${L.noDevices}</div>`;
+    list.innerHTML = `<div class="empty-note">${L.noDevices} <button type="button" class="example-btn" style="margin-left:8px;vertical-align:middle" onclick="document.getElementById('loadExample').click()">▸ ${L.loadExampleTxt}</button></div>`;
     return;
   }
   list.innerHTML = state.devices.map(d=>`<div class="item-row">
