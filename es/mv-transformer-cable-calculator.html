@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformador de MT — dimensionamiento del cable primario — OhmZone</title>
+<meta name="description" content="Dimensionamiento del cable primario de un transformador de media tensión: corriente a plena carga, ampacidad al 125 %, caída de tensión y resistencia al cortocircuito según CSA C22.1.">
+<link rel="canonical" href="https://www.ohmzone.space/es/mv-transformer-cable-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/mv-transformer-cable-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/mv-transformer-cable-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/mv-transformer-cable-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/mv-transformer-cable-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/mv-transformer-cable-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Transformador de MT — dimensionamiento del cable primario — OhmZone">
+<meta property="og:description" content="Dimensionamiento del cable primario de un transformador de media tensión: corriente a plena carga, ampacidad al 125 %, caída de tensión y resistencia al cortocircuito según CSA C22.1.">
+<meta property="og:url" content="https://www.ohmzone.space/es/mv-transformer-cable-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Transformador de MT — dimensionamiento del cable primario — OhmZone">
+<meta name="twitter:description" content="Dimensionamiento del cable primario de un transformador de media tensión: corriente a plena carga, ampacidad al 125 %, caída de tensión y resistencia al cortocircuito según CSA C22.1.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Transformador de MT — dimensionamiento del cable primario — OhmZone","url":"https://www.ohmzone.space/es/mv-transformer-cable-calculator.html","description":"Dimensionamiento del cable primario de un transformador de media tensión: corriente a plena carga, ampacidad al 125 %, caída de tensión y resistencia al cortocircuito según CSA C22.1.","inLanguage":"es","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OhmZone">
+<meta name="theme-color" content="#0a1728">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pizzip@3.1.6/dist/pizzip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pizzip@3.1.6/dist/pizzip-utils.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docxtemplater@3.47.2/js/docxtemplater.js"></script>
+<style>
+@media print{
+  .no-print{display:none !important;}
+  body{background:#fff !important;}
+}
+:root{
+  --bg:#080c14; --bg2:#0d1420; --panel:#111a2a; --panel-soft:#0c1220;
+  --line:#233350; --line-soft:#182238; --grid-line: rgba(96,140,196,0.09);
+  --ink:#e7edf7; --ink-dim:#8497b8; --ink-faint:#516085;
+  --trace:#3b9eff; --trace-soft:#1a3a5c; --gold:#e8b545;
+  --alarm:#ff5d77; --alarm-soft:#4a1f2b; --warn:#e3a83b; --warn-soft:#4a3a1a;
+  --radius:2px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;}
+body{
+  background-image:linear-gradient(var(--grid-line) 1px, transparent 1px),linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:28px 28px; min-height:100vh;
+}
+::selection{background:var(--trace);color:#04120f;}
+a{color:var(--trace);}
+.mono{font-family:'IBM Plex Mono',monospace;}
+input:focus-visible, select:focus-visible, button:focus-visible{outline:2px solid var(--trace); outline-offset:2px;}
+.lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button.active, .lang-switch a.active {background:var(--trace);color:#04120f;font-weight:700;}
+
+.titleblock{border-bottom:1px solid var(--line); background:linear-gradient(180deg, rgba(17,26,42,.9), rgba(13,20,32,.7)); padding:18px 22px; display:flex; flex-wrap:wrap; gap:14px 28px; align-items:flex-end; justify-content:space-between;}
+.titleblock .brand{display:flex; align-items:baseline; gap:12px;}
+.titleblock .brand .mark{width:34px;height:34px;border:1.5px solid var(--trace); border-radius:3px; display:flex;align-items:center;justify-content:center;color:var(--trace); font-family:'IBM Plex Mono';font-weight:700;font-size:12px;flex:none; box-shadow:0 0 14px rgba(59, 158, 255,.18) inset;}
+.titleblock h1{font-family:'IBM Plex Sans Condensed'; font-weight:700; letter-spacing:.3px; font-size:20px; margin:0; text-transform:uppercase;}
+.titleblock .sub{color:var(--ink-dim); font-size:12.5px; margin-top:2px;}
+.stamp{display:grid; grid-template-columns:repeat(4,auto); gap:0 22px; font-family:'IBM Plex Mono'; font-size:10.5px; color:var(--ink-dim);}
+.stamp div b{display:block; color:var(--ink-faint); font-weight:500; font-size:9px; letter-spacing:.06em; text-transform:uppercase;}
+.stamp div span{color:var(--trace); font-weight:600; font-size:12px;}
+
+.top-disclaimer{max-width:1480px; margin:14px auto 0; padding:10px 16px; border:1px solid var(--warn); background:rgba(227,168,59,.07); border-radius:var(--radius); font-size:11.5px; color:var(--ink-dim); line-height:1.6;}
+.top-disclaimer b{color:var(--warn);}
+
+.app{display:grid; grid-template-columns:400px 1fr; gap:1px; background:var(--line); max-width:1480px; margin:0 auto;}
+@media (max-width:980px){ .app{grid-template-columns:1fr;} }
+.steps{background:var(--bg2); padding:18px 16px 40px; display:flex; flex-direction:column; gap:14px;}
+.canvas-col{background:var(--bg2); display:flex; flex-direction:column; gap:1px; background:var(--line);}
+.canvas-col > *{background:var(--bg2);}
+
+.step{border:1px solid var(--line-soft); border-radius:var(--radius); background:var(--panel-soft); overflow:hidden;}
+.step-head{display:flex; align-items:center; gap:10px; padding:11px 13px; background:var(--panel); cursor:pointer; user-select:none; border-bottom:1px solid var(--line-soft);}
+.step-num{font-family:'IBM Plex Mono'; font-size:11px; font-weight:600; color:var(--bg); background:var(--trace); width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none;}
+.step.optional .step-num{background:var(--ink-faint); color:var(--bg2);}
+.step.optional.on .step-num{background:var(--gold);}
+.step-title{font-size:13px; font-weight:600; letter-spacing:.2px; flex:1;}
+.step-title small{display:block; font-weight:400; color:var(--ink-dim); font-size:10.5px; margin-top:1px;}
+.chev{color:var(--ink-faint); font-size:11px; transition:transform .15s;}
+.step.closed .chev{transform:rotate(-90deg);}
+.step-body{padding:13px; display:flex; flex-direction:column; gap:11px;}
+.step.closed .step-body{display:none;}
+
+label.field{display:flex; flex-direction:column; gap:5px; font-size:11.5px; color:var(--ink-dim);}
+label.field b{color:var(--ink); font-weight:500; font-size:12px;}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px;}
+
+input[type=number], select{background:var(--bg2); border:1px solid var(--line); color:var(--ink); font-family:'IBM Plex Mono'; font-size:13px; padding:8px 9px; border-radius:var(--radius); width:100%;}
+select{appearance:none; -webkit-appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238497b8'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 10px center; padding-right:26px;}
+input:focus, select:focus{border-color:var(--trace);}
+
+.chip-row{display:flex; flex-wrap:wrap; gap:6px;}
+.chip{font-family:'IBM Plex Mono'; font-size:10.5px; color:var(--ink-dim); border:1px solid var(--line); padding:4px 8px; border-radius:20px; cursor:pointer; background:var(--bg2);}
+.chip:hover{border-color:var(--trace); color:var(--ink);}
+.chip.active{border-color:var(--trace); color:var(--trace); background:var(--trace-soft);}
+
+.seg{display:flex; border:1px solid var(--line); border-radius:20px; overflow:hidden; width:max-content; flex-wrap:wrap;}
+.seg button{background:transparent; border:none; color:var(--ink-dim); font-family:'IBM Plex Mono'; font-size:10.5px; padding:5px 12px; cursor:pointer;}
+.seg button.active{background:var(--trace); color:#04120f; font-weight:600;}
+
+.switch{position:relative; width:34px; height:19px; flex:none;}
+.switch input{opacity:0; width:0; height:0; position:absolute;}
+.switch .track{position:absolute; inset:0; background:var(--line); border-radius:20px; transition:.15s;}
+.switch .track:before{content:''; position:absolute; width:13px; height:13px; left:3px; top:3px; background:var(--ink-dim); border-radius:50%; transition:.15s;}
+.switch input:checked + .track{background:var(--trace-soft); border:1px solid var(--trace);}
+.switch input:checked + .track:before{transform:translateX(15px); background:var(--trace);}
+
+.hint{font-size:10.5px; color:var(--ink-faint); line-height:1.5;}
+.hint em{color:var(--ink-dim); font-style:normal;}
+.override-box{border:1px dashed var(--line); border-radius:var(--radius); padding:9px 10px; display:flex; flex-direction:column; gap:8px; background:rgba(255,255,255,.015);}
+.override-head{display:flex; align-items:center; gap:8px; font-size:11px; color:var(--ink-dim);}
+
+.example-btn{align-self:flex-start; font-family:'IBM Plex Mono'; font-size:11px; font-weight:600; color:#0a1220; background:var(--trace); border:1px solid var(--trace); padding:9px 16px; border-radius:20px; cursor:pointer; box-shadow:0 4px 12px -4px var(--trace-soft);}
+.example-btn:hover{filter:brightness(1.08);}
+
+.panel{padding:16px;}
+.panel-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px; gap:10px; flex-wrap:wrap;}
+.panel-head h2{font-family:'IBM Plex Sans Condensed'; font-size:13px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-dim); margin:0; font-weight:600;}
+.panel-head .tag{font-family:'IBM Plex Mono'; font-size:10px; color:var(--ink-faint);}
+
+.result-grid{display:grid; grid-template-columns:220px 1fr; gap:16px; align-items:center;}
+@media (max-width:640px){ .result-grid{grid-template-columns:1fr;} }
+.gauge-box{display:flex; flex-direction:column; align-items:center; gap:4px;}
+.gauge-num{font-family:'IBM Plex Mono'; font-weight:700; font-size:26px; color:var(--gold); text-align:center;}
+.gauge-lbl{font-size:10px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.1em; text-align:center;}
+
+.stat-list{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+@media (max-width:480px){ .stat-list{grid-template-columns:1fr;} }
+.stat{border:1px solid var(--line-soft); border-radius:var(--radius); padding:9px 11px; background:var(--panel-soft);}
+.stat .k{font-size:10px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em;}
+.stat .v{font-family:'IBM Plex Mono'; font-size:15px; font-weight:600; margin-top:3px;}
+.stat.hot{border-color:var(--gold); background:linear-gradient(180deg, rgba(232,181,69,.08), transparent);}
+.stat.hot .v{color:var(--gold);}
+.stat.bad{border-color:var(--alarm);}
+.stat.bad .v{color:var(--alarm);}
+.stat.ok .v{color:var(--trace);}
+
+.risk-box{border-radius:var(--radius); padding:11px 13px; margin-top:12px; font-size:12px; line-height:1.6; border:1px solid;}
+.risk-ok{border-color:var(--trace); background:rgba(59, 158, 255,.06); color:var(--ink-dim);}
+.risk-warn{border-color:var(--warn); background:rgba(227,168,59,.08); color:var(--ink-dim);}
+.risk-alarm{border-color:var(--alarm); background:rgba(255,93,119,.08); color:var(--ink-dim);}
+.risk-box b{color:var(--ink);}
+
+.ref-table{width:100%; border-collapse:collapse; font-size:11px;}
+.ref-table th, .ref-table td{padding:6px 8px; border-bottom:1px solid var(--line-soft); text-align:left;}
+.ref-table th{color:var(--ink-faint); font-weight:500; text-transform:uppercase; font-size:9px; letter-spacing:.06em;}
+.ref-table td{color:var(--ink-dim); font-family:'IBM Plex Mono';}
+.ref-table tr.hl td{color:var(--gold); font-weight:600;}
+
+.ledger{display:flex; flex-direction:column;}
+.lstep{padding:13px 16px; border-bottom:1px solid var(--line-soft); display:grid; grid-template-columns:26px 1fr; gap:12px;}
+.lstep:last-child{border-bottom:none;}
+.lstep .ln{font-family:'IBM Plex Mono'; color:var(--ink-faint); font-size:11px; padding-top:2px;}
+.lstep h3{margin:0 0 5px; font-size:12.5px; font-weight:600; color:var(--ink);}
+.lstep .formula{font-family:'IBM Plex Mono'; font-size:12px; color:var(--trace); background:rgba(59, 158, 255,.06); padding:8px 10px; border-radius:var(--radius); border:1px solid var(--trace-soft); margin:6px 0; overflow-x:auto; white-space:pre;}
+.cite{font-size:9.5px; color:var(--ink-faint); margin-top:6px; line-height:1.5; border-left:2px solid var(--line); padding-left:8px;}
+.cite b{color:var(--ink-dim); font-weight:500;}
+
+footer.note{max-width:1480px; margin:22px auto 60px; padding:0 16px; font-size:10.5px; color:var(--ink-faint); line-height:1.7;}
+footer.note b{color:var(--ink-dim);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* OhmZone aesthetic unification 2026-12-19 */
+.diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+body{font-size:15px;line-height:1.6;letter-spacing:.002em}
+.panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+.sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
+label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
+input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+input{padding-right:14px;font-family:var(--mono)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
+.io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
+.io-row label{min-height:2.7em}
+.io-total{padding-top:34px;text-align:right;font-size:17px}
+.io-del{margin-top:30px;height:48px;border-color:rgba(248,113,113,.45);color:#FCA5A5;background:rgba(127,29,29,.14)}
+.io-del:hover{background:rgba(127,29,29,.3)}
+.io-sub{font-size:12px!important}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
+</style>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MV Transformer — Primary Cable Sizing","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/es/mv-transformer-cable-calculator.html","description":"Dimensionamiento del cable primario de un transformador de media tensión: corriente a plena carga, ampacidad al 125 %, caída de tensión y resistencia al cortocircuito según CSA C22.1.","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"es"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/es/","inLanguage":"es"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><style data-oz-top6-style="">.oz-top6{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.65}.oz-top6 h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-top6 h3{margin:16px 0 4px;font-size:.98rem;line-height:1.35}.oz-top6 p{margin:0 0 10px;overflow-wrap:break-word}</style><script type="application/ld+json" data-oz-top6-faq="">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Por qué la capacidad requerida es el 125 % del FLA?","acceptedAnswer":{"@type":"Answer","text":"El cable primario se dimensiona como alimentador de carga continua: el 125 % de la corriente a plena carga del transformador, según el principio general citado en esta página (práctica NEC 215.2/310; en Canadá gobierna la CSA C22.1). Es un margen de dimensionamiento, no una previsión de que el transformador trabaje al 125 %."}},{"@type":"Question","name":"¿Por qué el cable elegido puede ser mucho mayor de lo que exige la capacidad?","acceptedAnswer":{"@type":"Answer","text":"Por la resistencia térmica al cortocircuito. El cable debe sobrevivir a la corriente de falla disponible hasta que la protección despeje; con la fórmula ICEA P-32-382, el tiempo de resistencia crece con el cuadrado de la sección. En el ejemplo, el 2 AWG cumple la capacidad pero solo resiste 0,32 s a 8,5 kA, así que se elige 1 AWG por sus 0,50 s."}},{"@type":"Question","name":"¿Clase de aislamiento 5 kV, 15 kV, 25 kV o 35 kV: cómo elegir?","acceptedAnswer":{"@type":"Answer","text":"La clase de tensión de aislamiento debe estar clasificada para la tensión del sistema y la configuración de puesta a tierra: nivel de aislamiento del 100 % o 133 % según la recomendación del fabricante del cable para la puesta a tierra en uso. Un sistema de 13,8 kV normalmente usa cable de clase 15 kV, como en el ejemplo; confirma la puesta a tierra de pantallas y los kits de terminación para la clase elegida."}}]}</script></head>
+<body>
+<a href="/es/" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
+<div class="lang-switch no-print">
+  <a id="btn-en" class="" href="/mv-transformer-cable-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
+  <a id="btn-fr" href="/fr/mv-transformer-cable-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" href="/zh/mv-transformer-cable-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" class="active" href="/es/mv-transformer-cable-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}" aria-current="true">ES</a>
+</div>
+
+<div class="titleblock">
+  <div class="brand">
+    <div class="mark">MV</div>
+    <div>
+      <h1 id="titleH1">Transformador de MT — dimensionamiento del cable primario</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">Última actualización: <time datetime="2026-12-22">2026-12-22</time></p>
+      <div class="sub" id="titleSub">Ampacidad, caída de tensión &amp; resistencia térmica al cortocircuito para alimentadores primarios de transformadores de media tensión — base CSA C22.1 / NEC 450 / IEEE C57 / ICEA</div><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Se usan a menudo juntos</h2><p>Combínala con <a href="/es/transformer_sizing_tool.html">Transformador pequeño — dimensionamiento de cables &amp; protección</a>, <a href="/es/cable-ampacity-calculator.html">Ampacidad del cable — Consulta y corrección</a>, <a href="/es/cable-tray-calculator.html">Llenado de bandeja portacables</a> y <a href="/es/generator-motor-starting-calculator.html">Generador y transformador — HP máx arranque directo</a>. Para comprobaciones cercanas, consulta <a href="/es/lv-cable-selection-calculator.html">Selección de cables para equipos de BT</a>, <a href="/es/battery-sizing-calculator.html">Dimensionamiento del banco de baterías</a> y <a href="/es/conduit-fill-calculator.html">Calculadora de llenado de conducto</a>.</p></section>
+    </div>
+  </div>
+  <div class="stamp">
+    <div><b id="lblDwg">N.º de plano</b><span>MV-001</span></div>
+    <div><b id="lblScale">Escala</b><span>NTS</span></div>
+    <div><b id="lblMethod">Método</b><span>NEC 450 / ICEA P-32-382</span></div>
+    <div><b id="lblRev">Rev</b><span id="revTag">2026-12-24</span></div>
+  </div>
+</div>
+
+<div class="top-disclaimer no-print">
+  <b id="topDiscB">Solo herramienta de referencia.</b> <span id="topDiscTxt">Ayuda preliminar de dimensionamiento para un alimentador primario de transformador de media tensión. Los valores de ampacidad, reactancia y resistencia al cortocircuito del cable utilizados son cifras representativas/típicas: verifíquelos con ICEA P-32-382 / P-54-440, los datos del fabricante del cable y el Artículo 450 del NEC antes de finalizar un diseño. No sustituye el diseño de un ingeniero eléctrico calificado ni un estudio formal de cortocircuito/coordinación.</span>
+</div>
+
+<div class="app">
+  <div class="steps">
+
+    <button class="example-btn" id="loadExample">▸ <span id="loadExampleTxt">Cargar ejemplo</span></button>
+
+    <!-- STEP 1: TRANSFORMER -->
+    <div class="step" id="step1">
+      <div class="step-head" data-toggle="step1">
+        <div class="step-num">1</div>
+        <div class="step-title" id="step1Title">Transformador <small id="step1Small">Valor nominal, tensión primaria, impedancia</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblTag">Etiqueta de equipo</b>
+          <input type="text" id="eqTag" placeholder="ej.: TX-101" value="" data-oz-ph="e.g. TX-101">
+        </label>
+        <label class="field"><b id="lblStandard">Norma gobernante</b>
+          <select id="stdSel">
+            <option value="csa" id="optCsa" selected="">CSA C22.1 (Código Eléctrico Canadiense)</option>
+            <option value="nec" id="optNec">NEC / NFPA 70 (Artículo 450)</option>
+          </select>
+        </label>
+        <div class="hint" id="hintStandard">Fija la referencia de código citada para el dimensionamiento de la protección contra sobrecorriente primaria en los resultados y el informe. CSA C22.1 rige por defecto; cambie a NEC solo cuando el proyecto esté bajo jurisdicción de EE. UU.</div>
+        <label class="field"><b id="lblKva">Clasificación del transformador (kVA)</b>
+          <input type="number" id="kva" value="1500" min="1" step="1">
+        </label>
+        <label class="field"><b id="lblPriV">Tensión primaria (kV, línea a línea)</b>
+          <input type="number" id="priV" value="13.8" min="1" step="0.001">
+        </label>
+        <div class="chip-row" id="priVChips" data-chips-for="priV">
+          <div class="chip" data-v="2.4">2.4 kV</div>
+          <div class="chip" data-v="4.16">4.16 kV</div>
+          <div class="chip" data-v="12.47">12.47 kV</div>
+          <div class="chip" data-v="13.2">13.2 kV</div>
+          <div class="chip" data-v="13.8">13.8 kV</div>
+          <div class="chip" data-v="24.94">24.94 kV</div>
+          <div class="chip" data-v="34.5">34.5 kV</div>
+        </div>
+        <label class="field"><b id="lblImped">Impedancia del transformador, %Z</b>
+          <input type="number" id="impedZ" value="5.75" min="1" max="15" step="0.01">
+        </label>
+        <div class="hint" id="hintImped">El %Z típico aumenta con la clasificación: aproximadamente 2–5% para unidades más pequeñas, 5.5–7%+ para unidades más grandes de clase distribución. Utilice el valor de la placa de datos una vez seleccionada una unidad.</div>
+      </div>
+    </div>
+
+    <!-- STEP 2: PRIMARY CABLE -->
+    <div class="step" id="step2">
+      <div class="step-head" data-toggle="step2">
+        <div class="step-num">2</div>
+        <div class="step-title" id="step2Title">Cable primario <small id="step2Small">Longitud, material, clase de aislamiento, juegos</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <div class="row2">
+          <label class="field"><b id="lblLength">Longitud</b><input type="number" id="cLen" value="250" min="0"></label>
+          <label class="field"><b id="lblUnit">Unidad</b>
+            <div class="seg" id="cUnit"><button data-u="ft" class="active" data-oz-en="ft">ft</button><button data-u="m" data-oz-en="m">m</button></div>
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field"><b id="lblMat">Conductor</b>
+            <select id="cMat"><option value="cu" id="optCu">Cobre</option><option value="al" id="optAl">Aluminio</option></select>
+          </label>
+          <label class="field"><b id="lblInsulClass">Clase de tensión de aislamiento</b>
+            <select id="insulClass">
+              <option value="5">5 kV</option>
+              <option value="15" selected="">15 kV</option>
+              <option value="25">25 kV</option>
+              <option value="35">35 kV</option>
+            </select>
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field"><b id="lblSets">Conjuntos / fase (en paralelo)</b>
+            <input type="number" id="cPar" value="1" min="1" step="1">
+          </label>
+          <label class="field"><b id="lblPf">Factor de potencia de la carga (para caída de tensión)</b>
+            <input type="number" id="cPf" value="0.95" min="0.1" max="1" step="0.01">
+          </label>
+        </div>
+        <label class="field"><b id="lblVdTarget">Caída de tensión objetivo (%)</b>
+          <input type="number" id="vdTarget" value="3" min="0.5" max="10" step="0.1">
+        </label>
+        <div class="hint" id="hintStep2">La clase de tensión de aislamiento debe ser nominal para la tensión del sistema (nivel de aislamiento del 100% o 133% según la recomendación del fabricante del cable para la configuración de puesta a tierra en uso).</div>
+      </div>
+    </div>
+
+    <!-- STEP 3: UPSTREAM SHORT-CIRCUIT -->
+    <div class="step" id="step3">
+      <div class="step-head" data-toggle="step3">
+        <div class="step-num">3</div>
+        <div class="step-title" id="step3Title">Cortocircuito aguas arriba <small id="step3Small">Corriente de falla disponible en los terminales primarios</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblFaultKa">Corriente de falla disponible (kA simétrica)</b>
+          <input type="number" id="faultKa" value="8.5" min="0.1" step="0.1">
+        </label>
+        <label class="field"><b id="lblInitTemp">Temperatura normal de operación del cable (°C)</b>
+          <input type="number" id="t1" value="90" min="60" max="105" step="1">
+        </label>
+        <label class="field"><b id="lblMaxTemp">Temperatura máxima de cortocircuito del cable (°C)</b>
+          <input type="number" id="t2" value="250" min="150" max="350" step="5">
+        </label>
+        <div class="hint" id="hintStep3">Los valores predeterminados 90°C/250°C coinciden con un cable de media tensión blindado EPR/XLPE típico clasificado a 90°C; confirme el límite exacto de temperatura de cortocircuito con los datos del fabricante del cable para el aislamiento realmente seleccionado.</div>
+      </div>
+    </div>
+
+    <!-- STEP 4: PROTECTION (optional) -->
+    <div class="step optional" id="step4">
+      <div class="step-head" data-toggle="step4">
+        <div class="step-num">4</div>
+        <div class="step-title" id="step4Title">Protección primaria <span style="color:var(--ink-faint)" id="optionalTag4">(opcional)</span><small id="step4Small">Tiempo de despeje a la corriente de falla anterior, si se conoce</small></div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" id="protOn"><span class="track"></span>
+        </label>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblClearTime">Tiempo de despeje de la protección a este nivel de falla (segundos)</b>
+          <input type="number" id="clearTime" value="0.5" min="0.001" step="0.01">
+        </label>
+        <div class="hint" id="hintStep4">Si conoce el tiempo real de despeje del fusible/interruptor automático primario a la corriente de falla ingresada en el Paso 3, ingréselo aquí para verificar la resistencia al cortocircuito del cable frente a ese tiempo. Si se deja desactivado, la herramienta informa en cambio cuánto tiempo puede soportar el cable seleccionado esa corriente de falla antes de alcanzar su límite de daño térmico.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="canvas-col">
+    <div class="panel">
+      <div class="panel-head"><h2 id="resultTitle">Resultado — Cable primario recomendado</h2></div>
+      <div class="result-grid">
+        <div class="gauge-box">
+          <div class="gauge-num" id="gaugeNum">2 AWG</div>
+          <div class="gauge-lbl" id="gaugeLbl">Tamaño recomendado</div>
+        </div>
+        <div class="stat-list">
+          <div class="stat hot"><div class="k" id="lblStatFla">FLA del transformador (primario)</div><div class="v" id="statFla">62.8 A</div></div>
+          <div class="stat"><div class="k" id="lblStatReqAmp">Ampacidad requerida (125% FLA)</div><div class="v" id="statReqAmp">78.4 A</div></div>
+          <div class="stat"><div class="k" id="lblStatAmpacity">Ampacidad del cable (este tamaño)</div><div class="v" id="statAmpacity">165 A</div></div>
+          <div class="stat"><div class="k" id="lblStatVd">Caída de tensión en esta longitud</div><div class="v" id="statVd">0.04%</div></div>
+          <div class="stat"><div class="k" id="lblStatWithstand">Tiempo de resistencia al cortocircuito</div><div class="v" id="statWithstand">0.32 s</div></div>
+          <div class="stat"><div class="k" id="lblStatMaxFuse">Fusible primario máximo</div><div class="v" id="statMaxFuse">100 A (CSA)</div></div>
+          <div class="stat"><div class="k" id="lblStatMaxBreaker">Interruptor automático primario máximo</div><div class="v" id="statMaxBreaker">200 A (CSA)</div></div>
+        </div>
+      </div>
+      <div id="verdictBox"><div class="risk-box risk-ok"><b>Tamaño recomendado encontrado.</b> 2 AWG cumple la ampacidad (≥165 A disponible), el objetivo de caída de tensión y los requisitos de resistencia al cortocircuito ingresados.</div></div>
+      <div id="protBox"><div class="risk-box risk-warn"><b>No se ingresó el tiempo de despeje de la protección.</b> A 8.50 kA de corriente de falla disponible, este cable puede soportar aproximadamente 0.32 segundos antes de alcanzar su límite de daño térmico por cortocircuito. Ingrese el tiempo real de despeje de su protección en el Paso 4 para verificarlo frente a este valor.</div></div>
+    </div>
+
+    <div class="panel no-print">
+      <div class="panel-head"><h2 id="savedTitle">Páginas del informe</h2><span class="tag" id="savedTag">guarde cada tramo de transformador/cable y luego compílelos en un documento</span></div>
+      <div class="btn-row" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        <button id="savePageBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">💾 Guardar este cálculo como página</button>
+      </div>
+      <div id="savedList" style="display:flex;flex-direction:column;gap:6px;"><div class="hint">Aún no hay páginas de informe guardadas — calcule un tendido de cable arriba y luego guárdelo como página.</div></div>
+      <div class="btn-row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+        <button id="compileWordBtn" style="padding:9px 16px;border-radius:8px;border:1px solid var(--gold);background:rgba(232,181,69,.1);color:var(--gold);cursor:pointer;font-family:inherit;">📚 Compilar seleccionados → Word</button>
+        <button id="compilePrintBtn" style="padding:9px 16px;border-radius:8px;border:1px solid var(--gold);background:rgba(232,181,69,.1);color:var(--gold);cursor:pointer;font-family:inherit;">🖨 Compilar seleccionados → Imprimir/PDF</button>
+      </div>
+      <div class="hint" id="hintSaved" style="margin-top:8px;">Las páginas guardadas se almacenan solo en este navegador (no se suben a ningún lugar). Al compilar, las páginas se renumeran automáticamente según el orden y la selección siguientes.</div>
+
+      <div style="border-top:1px dashed var(--line); margin-top:14px; padding-top:12px;">
+        <div class="field"><b id="lblUploadTemplate">Plantilla de informe (.docx, opcional)</b>
+          <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:2px;"><button type="button" id="templateFileBtn" style="padding:8px 14px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;font-size:12.5px;">Elegir archivo</button><span id="templateFileName" style="font-size:12px;color:var(--ink-dim,#9fb3c8);word-break:break-all;">Ningún archivo elegido</span></span>
+          <input type="file" id="templateFile" accept=".docx" style="display:none;" aria-label="Elegir archivo (.docx)">
+        </div>
+        <div id="templateStatus" style="font-size:11px;color:var(--trace);margin-top:4px;"></div>
+        <div class="hint" id="hintUploadTemplate" style="margin-top:6px;">Suba la plantilla de Word de su empresa para aplicar su marca a las exportaciones de una página. La plantilla debe contener estos marcadores, escritos exactamente como se muestran, donde desee que aparezca cada valor: {tag} {standard} {date} {kva} {priV} {impedZ} {material} {insulClass} {length} {sets} {vdTarget} {fla} {reqAmp} {chosenSize} {chosenAmp} {vdPct} {withstand} {faultKa} {maxFuse} {protResult}. Actualmente se aplica solo al botón de una página "Export study (Word)"; la exportación combinada de varias páginas usa el diseño integrado anterior.</div>
+      </div>
+    </div>
+
+    <div class="panel no-print" style="border:none;background:transparent;">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;font-size:11.5px;color:var(--ink-dim);">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLedger" checked="" style="width:auto;">
+          <span id="lblIncludeLedger">Incluir el registro de cálculo en el informe</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeSizesTable" checked="" style="width:auto;">
+          <span id="lblIncludeSizes">Incluir todos los tamaños evaluados en el informe</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLogo" checked="" style="width:auto;">
+          <span id="lblIncludeLogo">Incluir la marca OhmZone en el informe</span>
+        </label>
+      </div>
+      <div class="btn-row" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="printBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">🖨 Imprimir / Guardar como PDF</button>
+        <button id="exportWordBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📄 Exportar estudio (Word)</button>
+        <button id="exportExcelBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📊 Exportar estudio (Excel)</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="ledgerTitle">Registro de cálculo</h2><span class="tag" id="ledgerTag">FLA → ampacidad → caída de tensión → resistencia térmica</span></div>
+      <div class="ledger" id="ledger"><div class="lstep"><div class="ln">01</div><div>
+    <h3>Corriente a plena carga del transformador (FLA)</h3>
+    <div class="formula">FLA = (kVA × 1000) / (√3 × V_LL)
+    = (1500 × 1000) / (1.732 × 13800)
+    = 62.8 A
+
+Ampacidad requerida = 1.25 × FLA = 78.4 A</div>
+    <div class="cite">Según la práctica de NEC 450 / IEEE C57 — FLA del transformador trifásico en los terminales primarios, luego un margen de carga continua del 125% según el principio general de dimensionamiento de conductores del NEC (215.2/310).</div>
+  </div></div><div class="lstep"><div class="ln">02</div><div>
+    <h3>Selección del cable por ampacidad</h3>
+    <div class="formula">Seleccionado: 2 AWG, ampacidad 165 A</div>
+    <div class="cite">El tamaño listado más pequeño cuya ampacidad (ajustada por material, clase de tensión del aislamiento y conjuntos en paralelo) iguala o supera la ampacidad requerida anterior.</div>
+  </div></div><div class="lstep"><div class="ln">03</div><div>
+    <h3>Comprobación de caída de tensión</h3>
+    <div class="formula">Vd = √3 × I × (R·cosφ + X·sinφ)
+   R = 0.0485 Ω, X = 0.0113 Ω (250 ft, 1× en paralelo/fase)
+   Vd% = 0.04% (objetivo: 3%)</div>
+    <div class="cite">Fórmula de caída de tensión trifásica que utiliza la resistencia y reactancia del cable a la longitud y cantidad de conjuntos en paralelo ingresadas, verificada frente al porcentaje objetivo del Paso 2.</div>
+  </div></div><div class="lstep"><div class="ln">04</div><div>
+    <h3>Resistencia térmica al cortocircuito (ICEA)</h3>
+    <div class="formula">t = 0.0297 × (CM/I)² × log10((T2+234)/(T1+234))  [cobre]
+t = 0.316 s en 8.50 kA
+(T1=90°C, T2=250°C)</div>
+    <div class="cite">Fórmula de temperatura del conductor en cortocircuito ICEA P-32-382. Confirma que el aislamiento del cable no se daña térmicamente por la corriente de falla durante el tiempo que realmente circula.</div>
+  </div></div><div class="lstep"><div class="ln">05</div><div>
+    <h3>Dimensionamiento de la protección primaria contra sobrecorriente (CSA C22.1 Sección 26)</h3>
+    <div class="formula">Impedancia = 5.75%
+Fusible máximo = 150% × FLA = 94.1 A → 100 A (siguiente valor nominal estándar)
+Interruptor automático máximo = 300% × FLA = 188.3 A → 200 A (siguiente valor nominal estándar)</div>
+    <div class="cite">Regla 26-250(1) de CSA C22.1 para circuitos de transformador con tensión nominal superior a 750 V: fusible primario de no más del 150% de FLA, interruptor automático primario de no más del 300% de FLA: límites fijos, sin división por impedancia. Verifique con la edición vigente de CSA C22.1 y la placa del transformador.</div>
+  </div></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="sizesTitle">Todos los tamaños evaluados</h2></div>
+      <div style="overflow-x:auto;">
+        <table class="ref-table">
+          <thead><tr><th id="szThSize">Tamaño</th><th id="szThAmp">Ampacidad</th><th id="szThVd">VD%</th><th id="szThWithstand">Soportabilidad (s)</th><th id="szThOk">¿Cumple todo?</th></tr></thead>
+          <tbody id="sizesTableBody"><tr class="hl">
+    <td>2 AWG</td><td>165 A</td><td>0.04%</td><td>0.32</td>
+    <td>✓ Sí</td>
+  </tr><tr class="">
+    <td>1 AWG</td><td>190 A</td><td>0.03%</td><td>0.50</td>
+    <td>✓ Sí</td>
+  </tr><tr class="">
+    <td>1/0 AWG</td><td>215 A</td><td>0.03%</td><td>0.80</td>
+    <td>✓ Sí</td>
+  </tr><tr class="">
+    <td>2/0 AWG</td><td>245 A</td><td>0.02%</td><td>1.27</td>
+    <td>✓ Sí</td>
+  </tr><tr class="">
+    <td>3/0 AWG</td><td>280 A</td><td>0.02%</td><td>2.02</td>
+    <td>✓ Sí</td>
+  </tr><tr class="">
+    <td>4/0 AWG</td><td>320 A</td><td>0.01%</td><td>3.21</td>
+    <td>✓ Sí</td>
+  </tr><tr class="">
+    <td>250 kcmil</td><td>350 A</td><td>0.01%</td><td>4.48</td>
+    <td>✓ Sí</td>
+  </tr><tr class="">
+    <td>350 kcmil</td><td>430 A</td><td>0.01%</td><td>8.78</td>
+    <td>✓ Sí</td>
+  </tr><tr class="">
+    <td>500 kcmil</td><td>520 A</td><td>0.01%</td><td>17.91</td>
+    <td>✓ Sí</td>
+  </tr><tr class="">
+    <td>750 kcmil</td><td>630 A</td><td>0.01%</td><td>40.30</td>
+    <td>✓ Sí</td>
+  </tr><tr class="">
+    <td>1000 kcmil</td><td>715 A</td><td>0.01%</td><td>71.65</td>
+    <td>✓ Sí</td>
+  </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section data-oz-top6="" class="oz-top6"><h2>Ejemplo numérico</h2><p>Valores del ejemplo integrado: 1 500 kVA, primario 13,8 kV, %Z = 5,75, cable de cobre clase 15 kV, 250 ft, factor de potencia 0,95, corriente de falla 8,5 kA con despeje en 0,5 s. Corriente a plena carga FLA = 1 500 / (√3 × 13,8) = 62,8 A, así que la capacidad requerida al 125 % es 78,4 A. Un cable 2 AWG (165 A) ya cumple capacidad y caída de tensión, pero su resistencia térmica al cortocircuito es solo 0,32 s, así que la selección sube a 1 AWG (190 A). Caída de tensión: √3 × 62,8 × (0,0385 × 0,95 + 0,0113 × 0,312) = 4,4 V, es decir, el 0,03 % de 13,8 kV. Resistencia ICEA: t = 0,0297 × (83 690 / 8 500)² × log₁₀(484/324) = 0,50 s, igual al tiempo de despeje. Protección primaria según CSA: fusible ≤ 150 % × 62,8 = 94,1 A → 100 A; interruptor ≤ 300 % × 62,8 = 188,3 A → 200 A. Lección: en alimentadores MT cortos, a menudo manda la resistencia térmica, no la capacidad.</p><h2>Preguntas frecuentes</h2><h3>¿Por qué la capacidad requerida es el 125 % del FLA?</h3><p>El cable primario se dimensiona como alimentador de carga continua: el 125 % de la corriente a plena carga del transformador, según el principio general citado en esta página (práctica NEC 215.2/310; en Canadá gobierna la CSA C22.1). Es un margen de dimensionamiento, no una previsión de que el transformador trabaje al 125 %.</p><h3>¿Por qué el cable elegido puede ser mucho mayor de lo que exige la capacidad?</h3><p>Por la resistencia térmica al cortocircuito. El cable debe sobrevivir a la corriente de falla disponible hasta que la protección despeje; con la fórmula ICEA P-32-382, el tiempo de resistencia crece con el cuadrado de la sección. En el ejemplo, el 2 AWG cumple la capacidad pero solo resiste 0,32 s a 8,5 kA, así que se elige 1 AWG por sus 0,50 s.</p><h3>¿Clase de aislamiento 5 kV, 15 kV, 25 kV o 35 kV: cómo elegir?</h3><p>La clase de tensión de aislamiento debe estar clasificada para la tensión del sistema y la configuración de puesta a tierra: nivel de aislamiento del 100 % o 133 % según la recomendación del fabricante del cable para la puesta a tierra en uso. Un sistema de 13,8 kV normalmente usa cable de clase 15 kV, como en el ejemplo; confirma la puesta a tierra de pantallas y los kits de terminación para la clase elegida.</p></section><section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/es/mv-transformer-cable-calculator.html" data-oz-cite-copied="Copiado al portapapeles." data-oz-cite-failed="No se pudo copiar: selecciona el texto anterior y cópialo manualmente." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Citar esta calculadora</h2><p>Elige un formato para copiar una cita lista para usar con un enlace a esta página.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Texto sin formato</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Transformador de MT — dimensionamiento del cable primario. OhmZone. Referencia normativa: CSA C22.1, NEC 450, ICEA P-32-382. Disponible en: https://www.ohmzone.space/es/mv-transformer-cable-calculator.html (consultado el 2026-12-24).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Transformador de MT — dimensionamiento del cable primario. OhmZone. Referencia normativa: CSA C22.1, NEC 450, ICEA P-32-382. Disponible en: https://www.ohmzone.space/es/mv-transformer-cable-calculator.html (consultado el __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/es/mv-transformer-cable-calculator.html"&gt;Transformador de MT — dimensionamiento del cable primario — OhmZone&lt;/a&gt;. Referencia normativa: CSA C22.1, NEC 450, ICEA P-32-382. Consultado el __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-mv-transformer-cable-calculator,
+  author   = {{OhmZone}},
+  title    = {{Transformador de MT — dimensionamiento del cable primario}},
+  url      = {https://www.ohmzone.space/es/mv-transformer-cable-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__},
+  note     = {Referencia normativa: CSA C22.1, NEC 450, ICEA P-32-382}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="Calculadoras relacionadas"><h2>Calculadoras relacionadas</h2><ul><li><a href="/es/grounding-calculator.html">Diseño del sistema de puesta a tierra: IEEE 80-2013</a></li><li><a href="/es/harmonic-emission-calculator.html">Evaluación de emisión armónica</a></li><li><a href="/es/load-diagram.html">Unifilar de carga de la planta</a></li><li><a href="/es/motor-circuit-calculator.html">⚡ Circuito del motor (eléctrico)</a></li><li><a href="/es/pfc-capacitor-calculator.html">Corrección del factor de potencia — dimensionamiento de capacitores</a></li><li><a href="/es/protection-coordination-calculator.html">Coordinación de protección / Estudio TCC</a></li><li><a href="/es/short-circuit-calculator.html">Estudio de corriente máxima de cortocircuito</a></li><li><a href="/es/voltage_drop_calculator.html">Caída de tensión</a></li><li><a href="/es/">Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE</a></li></ul></nav><footer class="note" id="footerNote"><b>Notas sobre el método y los datos.</b> La corriente a plena carga del transformador se calcula según la práctica trifásica estándar (FLA = kVA×1000/(√3×V_LL)) y luego se aumenta en 125% como ampacidad requerida de servicio continuo, en consonancia con el principio general de dimensionamiento de conductores del NEC usado en todo este tablero de herramientas. Las cifras de <b>ampacidad del cable</b> son valores representativos para cable de media tensión monoconductor, apantallado, EPR/XLPE de 90°C en una instalación típica en banco de conductos: la ampacidad real depende en gran medida del método de instalación (banco de conductos frente a enterrado directo frente a aire libre), el espaciamiento de conductores, la resistividad térmica del suelo, la temperatura ambiente/de enterramiento y la construcción específica del cable, y debe confirmarse con ICEA P-54-440 (o la metodología P-32-382) o los datos de ingeniería del fabricante antes de su uso. La <b>reactancia</b> es un valor representativo plano simplificado (0.045 Ω/1000 ft) para todos los tamaños de conductor en una instalación típica de cable apantallado: la reactancia real varía con el espaciamiento/configuración de conductores (triplex, en cuna o plano) y debe confirmarse con los datos del fabricante para diseños críticos en caída de tensión. La <b>resistencia térmica al cortocircuito</b> usa la fórmula de calentamiento del conductor de ICEA P-32-382 (t = 0.0297×(CM/I)²×log₁₀((T2+234)/(T1+234)) para cobre, con la constante 228 y el coeficiente 0.0125 para aluminio): es una fórmula estándar y ampliamente publicada, pero las temperaturas T1 (funcionamiento normal) y T2 (límite de daño por cortocircuito) son valores predeterminados ajustables por el usuario y deben confirmarse con los límites nominales reales del aislamiento del cable. Los porcentajes de <b>protección contra sobrecorriente en el primario</b> siguen la estructura general de la Tabla 450.3(A) del NEC para protección solo en el primario (300%/600% para impedancia ≤6%, 250%/400% por encima): la tabla real tiene filas adicionales para esquemas combinados de protección primario+secundario y bandas específicas de impedancia; verifique la fila aplicable con la edición vigente del NEC y el esquema de protección real utilizado. Esta herramienta es solo para planificación preliminar y no sustituye la verificación por un profesional eléctrico calificado conforme a la edición vigente del NEC, la serie IEEE C57 y la autoridad competente.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+function fmt(n,d=2){ if(n===undefined||n===null||isNaN(n)) return "—"; return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+/* ===================== reference data ===================== */
+/* Representative MV cable data (single-conductor, shielded, 90°C EPR/XLPE), Cu and Al.
+   Resistance values are conductor-size-driven (largely voltage-class independent) and consistent
+   with the LV conductor tables used elsewhere on this site. Reactance and ampacity are simplified
+   representative figures for a typical duct-bank installation — verify against ICEA P-32-382 /
+   P-54-440 or the manufacturer's cable data for the exact construction, spacing and installation method. */
+const CABLE_SIZES = [
+  {size:"2 AWG",   cm:66360,  cuR:0.194,  alR:0.319},
+  {size:"1 AWG",   cm:83690,  cuR:0.154,  alR:0.253},
+  {size:"1/0 AWG", cm:105600, cuR:0.122,  alR:0.201},
+  {size:"2/0 AWG", cm:133100, cuR:0.0967, alR:0.159},
+  {size:"3/0 AWG", cm:167800, cuR:0.0766, alR:0.126},
+  {size:"4/0 AWG", cm:211600, cuR:0.0608, alR:0.100},
+  {size:"250 kcmil", cm:250000, cuR:0.0515, alR:0.0847},
+  {size:"350 kcmil", cm:350000, cuR:0.0367, alR:0.0605},
+  {size:"500 kcmil", cm:500000, cuR:0.0259, alR:0.0426},
+  {size:"750 kcmil", cm:750000, cuR:0.0172, alR:0.0284},
+  {size:"1000 kcmil",cm:1000000,cuR:0.0129, alR:0.0213}
+];
+const MV_X_OHM_PER_KFT = 0.045; // representative flat reactance for shielded MV cable, ohm/1000ft — verify vs. manufacturer data
+const MV_AMPACITY_15KV = { // representative ampacity, single conductor per duct, duct bank, 15kV class baseline
+  "2 AWG":165, "1 AWG":190, "1/0 AWG":215, "2/0 AWG":245, "3/0 AWG":280, "4/0 AWG":320,
+  "250 kcmil":350, "350 kcmil":430, "500 kcmil":520, "750 kcmil":630, "1000 kcmil":715
+};
+const MV_AMPACITY_AL_FACTOR = 0.78; // representative Al vs Cu ampacity ratio for same cross-section
+const INSUL_CLASS_FACTOR = {5:1.05, 15:1.00, 25:0.97, 35:0.94}; // representative adjustment vs 15kV baseline
+
+let currentLang = 'en';
+let state = { mat:"cu", unit:"ft", insulClass:15 };
+
+/* ===== step collapse ===== */
+document.querySelectorAll(".step-head").forEach(h=>{
+  h.addEventListener("click", ()=>{ $(h.dataset.toggle).classList.toggle("closed"); });
+});
+function wireOptionalToggle(stepId, checkboxId){
+  const cb = $(checkboxId), step = $(stepId);
+  const sync = ()=> step.classList.toggle("on", cb.checked);
+  cb.addEventListener("change", ()=>{ sync(); recalc(); });
+  sync();
+}
+wireOptionalToggle("step4","protOn");
+
+/* ===== voltage chips ===== */
+$("priVChips").addEventListener("click", e=>{
+  const c = e.target.closest(".chip"); if(!c) return;
+  $("priV").value = c.dataset.v;
+  recalc();
+});
+$("priV").addEventListener("input", recalc);
+
+/* ===== unit segmented control ===== */
+/* m/ft toggle must convert the displayed length so the physical length is
+   unchanged — same fix as the 2026-11-16 voltage-drop m/ft bug (before this
+   fix, switching units reinterpreted the number: 250 ft became 250 m). */
+function convertLenDisplay(newU){
+  if(newU===state.unit) return;
+  const v = parseFloat($("cLen").value);
+  if(isNaN(v)) return;
+  $("cLen").value = newU==="m" ? (v/3.28084).toFixed(2) : (v*3.28084).toFixed(2);
+}
+$("cUnit").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  convertLenDisplay(b.dataset.u);
+  document.querySelectorAll("#cUnit button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  state.unit = b.dataset.u;
+  recalc();
+});
+
+/* ===== inputs that trigger recalc ===== */
+["eqTag","stdSel","kva","impedZ","cLen","cMat","insulClass","cPar","cPf","vdTarget","faultKa","t1","t2","clearTime"].forEach(id=>{
+  $(id).addEventListener("input", recalc);
+  $(id).addEventListener("change", recalc);
+});
+
+/* ===== example ===== */
+$("loadExample").addEventListener("click", ()=>{
+  $("eqTag").value = "TX-101"; $("stdSel").value = "csa";
+  $("kva").value = 1500; $("priV").value = 13.8; $("impedZ").value = 5.75;
+  $("cLen").value = 250; document.querySelectorAll("#cUnit button").forEach(x=>x.classList.toggle("active", x.dataset.u==="ft")); state.unit="ft";
+  $("cMat").value = "cu"; $("insulClass").value = "15"; $("cPar").value = 1; $("cPf").value = 0.95; $("vdTarget").value = 3;
+  $("faultKa").value = 8.5; $("t1").value = 90; $("t2").value = 250;
+  $("protOn").checked = true; $("clearTime").value = 0.5;
+  wireOptionalToggle("step4","protOn");
+  recalc();
+});
+
+/* ===== core calc ===== */
+function ampacityFor(cableRow, mat, insulClass){
+  const base = MV_AMPACITY_15KV[cableRow.size];
+  const classFactor = INSUL_CLASS_FACTOR[insulClass] || 1;
+  const matFactor = mat==="al" ? MV_AMPACITY_AL_FACTOR : 1;
+  return base * classFactor * matFactor;
+}
+
+function withstandSeconds(cableRow, mat, faultA, t1, t2, sets){
+  const cm = cableRow.cm * sets; // parallel sets increase effective CM
+  if(mat==="cu"){
+    return 0.0297 * Math.pow(cm/faultA, 2) * Math.log10((t2+234)/(t1+234));
+  } else {
+    return 0.0125 * Math.pow(cm/faultA, 2) * Math.log10((t2+228)/(t1+228));
+  }
+}
+
+function nextStdFuse(calcA){
+  const STD = [1,2,3,6,10,15,20,25,30,40,50,65,80,100,125,150,200,250,300,400,500,600,700,800,1000,1200];
+  return STD.find(s=>s>=calcA) || STD[STD.length-1];
+}
+
+/* Pure calculation function — takes a plain inputs object, returns full results.
+   Used by both the live UI (recalc) and the saved report-page compiler, so a
+   saved page and the on-screen tool always agree. */
+function calcAll(inp){
+  const kva = inp.kva, priVkV = inp.priVkV, impedZ = inp.impedZ;
+  const mat = inp.mat, insulClass = inp.insulClass, sets = inp.sets;
+  const pf = inp.pf, vdTarget = inp.vdTarget;
+  const faultKa = inp.faultKa, faultA = faultKa*1000;
+  const t1 = inp.t1, t2 = inp.t2, protOn = inp.protOn, clearTime = inp.clearTime;
+  const lenFt = inp.unit==="ft" ? inp.cLen : inp.cLen*3.28084;
+  const lenKft = lenFt/1000;
+
+  /* Input validation (QA 2026-12-22 M-1/M-2/M-3): impossible inputs must
+     never produce a "meets requirements" verdict. NaN (empty field) fails
+     every comparison below, so empty counts as invalid too. */
+  const invalid = [];
+  if(!(kva>0)) invalid.push("kva");
+  if(!(priVkV>0)) invalid.push("priV");
+  if(!(faultKa>0)) invalid.push("faultKa");
+  if(!(t2>t1)) invalid.push("tempOrder");
+  if(!(Number.isInteger(sets) && sets>=1)) invalid.push("sets");
+  if(!(pf>0 && pf<=1)) invalid.push("pf");
+  const insulMismatch = priVkV>0 && insulClass < priVkV;
+
+  const fla = invalid.length ? NaN : (kva*1000) / (Math.sqrt(3)*priVkV*1000);
+  const reqAmp = 1.25*fla;
+  const phi = Math.acos(Math.min(Math.max(pf,-1),1));
+
+  const rows = invalid.length ? CABLE_SIZES.map(c=>({size:c.size, amp:NaN, R:NaN, X:NaN, vdPct:NaN, wt:NaN, ampOk:false, vdOk:false, scOk:false, ok:false})) : CABLE_SIZES.map(c=>{
+    const amp = ampacityFor(c, mat, insulClass) * sets;
+    const Rper = (mat==="cu"?c.cuR:c.alR) / sets;
+    const Xper = MV_X_OHM_PER_KFT / sets;
+    const R = Rper*lenKft, X = Xper*lenKft;
+    const vd = Math.sqrt(3) * fla * (R*Math.cos(phi) + X*Math.sin(phi));
+    const vdPct = vd/(priVkV*1000)*100;
+    const wt = withstandSeconds(c, mat, faultA, t1, t2, sets);
+    const ampOk = amp >= reqAmp;
+    const vdOk = vdPct <= vdTarget;
+    const scOk = protOn ? (wt >= clearTime) : true;
+    return {size:c.size, amp, R, X, vdPct, wt, ampOk, vdOk, scOk, ok: ampOk && vdOk && scOk};
+  });
+
+  const chosen = rows.find(r=>r.ok);
+  // Primary overcurrent limits depend on the governing code:
+  // NEC Table 450.3(A) (primary-only): fuse 300%/250% FLA, breaker 600%/400% FLA by impedance;
+  // CEC Rule 26-250(1) (circuits rated over 750 V): fuse 150% FLA, breaker 300% FLA, flat.
+  const fusePct = inp.std==="csa" ? 150 : (impedZ<=6 ? 300 : 250);
+  const brkPct = inp.std==="csa" ? 300 : (impedZ<=6 ? 600 : 400);
+  const maxFuseCalc = fusePct/100*fla;
+  const maxBreakerCalc = brkPct/100*fla;
+  const maxFuseStd = invalid.length ? null : nextStdFuse(maxFuseCalc);
+  const maxBreakerStd = invalid.length ? null : nextStdFuse(maxBreakerCalc);
+
+  return {fla, reqAmp, phi, rows, chosen, invalid, insulMismatch, impedZ, fusePct, brkPct, maxFuseCalc, maxFuseStd, maxBreakerCalc, maxBreakerStd,
+    kva, priVkV, faultA, faultKa, t1, t2, protOn, clearTime, lenFt, sets, mat, pf, insulClass, vdTarget,
+    tag: inp.tag, std: inp.std};
+}
+
+function readInputs(){
+  return {
+    tag: $("eqTag").value.trim(),
+    std: $("stdSel").value,
+    kva: parseFloat($("kva").value),
+    priVkV: parseFloat($("priV").value),
+    impedZ: parseFloat($("impedZ").value)||5,
+    cLen: parseFloat($("cLen").value)||0,
+    unit: state.unit,
+    mat: $("cMat").value,
+    insulClass: parseInt($("insulClass").value),
+    sets: parseFloat($("cPar").value),
+    pf: parseFloat($("cPf").value),
+    vdTarget: parseFloat($("vdTarget").value)||3,
+    faultKa: parseFloat($("faultKa").value),
+    t1: parseFloat($("t1").value),
+    t2: parseFloat($("t2").value),
+    protOn: $("protOn").checked,
+    clearTime: parseFloat($("clearTime").value)||0
+  };
+}
+
+function recalc(){
+  const L = UI[currentLang];
+  const inp = readInputs();
+  state.mat = inp.mat; state.insulClass = inp.insulClass;
+  const d = calcAll(inp);
+  const {fla, reqAmp, chosen, rows, faultKa, protOn, clearTime, maxFuseStd} = d;
+
+  const bad = d.invalid.length>0;
+  $("gaugeNum").textContent = bad ? "—" : (chosen ? chosen.size : L.noneMet);
+  $("statFla").textContent = bad ? "—" : fmt(fla,1)+" A";
+  $("statReqAmp").textContent = bad ? "—" : fmt(reqAmp,1)+" A";
+  $("statAmpacity").textContent = chosen ? fmt(chosen.amp,0)+" A" : "—";
+  $("statVd").textContent = chosen ? fmt(chosen.vdPct,2)+"%" : "—";
+  $("statWithstand").textContent = chosen ? fmt(chosen.wt,2)+" s" : "—";
+  $("statMaxFuse").textContent = bad ? "—" : maxFuseStd+" A ("+(d.std==="nec"?L.citeNecShort:L.citeCsaShort)+")";
+  $("statMaxBreaker").textContent = bad ? "—" : d.maxBreakerStd+" A ("+(d.std==="nec"?L.citeNecShort:L.citeCsaShort)+")";
+  $("revTag").textContent = new Date().toISOString().slice(0,10);
+
+  const verdictBox = $("verdictBox");
+  if(bad){
+    verdictBox.innerHTML = `<div class="risk-box risk-alarm"><b>${L.invalidTitle}</b> ${L.invalidBody}<br>${d.invalid.map(c=>L["err_"+c]).join("<br>")}</div>`;
+  } else if(d.insulMismatch){
+    verdictBox.innerHTML = `<div class="risk-box risk-alarm"><b>${L.insulWarnTitle}</b> ${L.insulWarnBody.replace('{insul}',d.insulClass).replace('{sys}',fmt(d.priVkV,2))}</div>`;
+  } else if(chosen){
+    verdictBox.innerHTML = `<div class="risk-box risk-ok"><b>${L.passTitle}</b> ${L.passBody.replace('{size}',chosen.size).replace('{amp}',fmt(chosen.amp,0)).replace('{vd}',fmt(chosen.vdPct,2))}</div>`;
+  } else {
+    const closest = rows[rows.length-1];
+    verdictBox.innerHTML = `<div class="risk-box risk-alarm"><b>${L.failTitle}</b> ${L.failBody.replace('{size}',closest.size)}</div>`;
+  }
+
+  const protBox = $("protBox");
+  if(d.insulMismatch){
+    protBox.innerHTML = "";
+  } else if(protOn && chosen){
+    if(chosen.wt >= clearTime){
+      protBox.innerHTML = `<div class="risk-box risk-ok"><b>${L.protPassTitle}</b> ${L.protPassBody.replace('{wt}',fmt(chosen.wt,2)).replace('{ct}',fmt(clearTime,2))}</div>`;
+    } else {
+      protBox.innerHTML = `<div class="risk-box risk-alarm"><b>${L.protFailTitle}</b> ${L.protFailBody.replace('{wt}',fmt(chosen.wt,2)).replace('{ct}',fmt(clearTime,2))}</div>`;
+    }
+  } else if(chosen){
+    protBox.innerHTML = `<div class="risk-box risk-warn"><b>${L.noProtTitle}</b> ${L.noProtBody.replace('{wt}',fmt(chosen.wt,2)).replace('{ka}',fmt(faultKa,2))}</div>`;
+  } else {
+    protBox.innerHTML = "";
+  }
+
+  // sizes table
+  $("sizesTableBody").innerHTML = rows.map(r=>`<tr class="${chosen && r.size===chosen.size ? 'hl':''}">
+    <td>${r.size}</td><td>${isNaN(r.amp)?"—":fmt(r.amp,0)+" A"}</td><td>${isNaN(r.vdPct)?"—":fmt(r.vdPct,2)+"%"}</td><td>${fmt(r.wt,2)}</td>
+    <td>${r.ok ? '✓ '+L.yes : '✗ '+L.no}</td>
+  </tr>`).join("");
+
+  renderLedger(d);
+  window._lastResults = d;
+}
+
+function buildLedgerSteps(d){
+  const L = UI[currentLang];
+  if(d.invalid && d.invalid.length){
+    return [{num:1, title:L.invalidTitle, note:L.invalidBody, formula:d.invalid.map(c=>L["err_"+c]).join("\n")}];
+  }
+  const steps = [];
+  if(d.insulMismatch){
+    steps.push({num:0, title:L.insulWarnTitle, note:"", formula:L.insulWarnBody.replace('{insul}',d.insulClass).replace('{sys}',fmt(d.priVkV,2))});
+  }
+  steps.push({num:1, title:L.lstep1Title, note:L.lstep1Note, formula:
+`FLA = (kVA × 1000) / (√3 × V_LL)
+    = (${d.kva} × 1000) / (1.732 × ${d.priVkV*1000})
+    = ${fmt(d.fla,1)} A
+
+${L.reqAmpLbl} = 1.25 × FLA = ${fmt(d.reqAmp,1)} A`});
+
+  steps.push({num:2, title:L.lstep2Title, note:L.lstep2Note, formula:
+`${d.chosen ? L.chosenSizeLine.replace('{size}',d.chosen.size).replace('{amp}',fmt(d.chosen.amp,0)) : L.noSizeLine}`});
+
+  if(d.chosen){
+    steps.push({num:3, title:L.lstep3Title, note:L.lstep3Note, formula:
+`Vd = √3 × I × (R·cosφ + X·sinφ)
+   R = ${fmt(d.chosen.R,4)} Ω, X = ${fmt(d.chosen.X,4)} Ω (${fmt(d.lenFt,0)} ft, ${d.sets}× ${L.parallelPhase})
+   Vd% = ${fmt(d.chosen.vdPct,2)}% (${L.targetLbl}: ${d.vdTarget}%)`});
+
+    steps.push({num:4, title:L.lstep4Title, note:L.lstep4Note, formula:
+`${d.mat==="cu" ? L.icea_cu : L.icea_al}
+t = ${fmt(d.chosen.wt,3)} s ${L.atFaultLbl} ${fmt(d.faultKa,2)} kA
+(T1=${d.t1}°C, T2=${d.t2}°C)`});
+  }
+
+  const stdCite = d.std==="nec" ? L.citeNec : L.citeCsa;
+  steps.push({num:d.chosen?5:3, title:L.lstep5Title.replace('{std}', stdCite), note:(d.std==="nec" ? L.lstep5NoteNec : L.lstep5NoteCsa), formula:
+`${L.impedLbl} = ${d.impedZ}%
+${L.maxFuseLbl} = ${d.fusePct}% × FLA = ${fmt(d.maxFuseCalc,1)} A → ${d.maxFuseStd} A (${L.nextStd})
+${L.maxBreakerLbl} = ${d.brkPct}% × FLA = ${fmt(d.maxBreakerCalc,1)} A → ${d.maxBreakerStd} A (${L.nextStd})`});
+
+  if(d.protOn && d.chosen){
+    steps.push({num:d.chosen?6:4, title:L.lstep6Title, note:L.lstep6Note, formula:
+`${L.withstandLbl} = ${fmt(d.chosen.wt,3)} s
+${L.clearTimeLbl} = ${fmt(d.clearTime,3)} s
+${d.chosen.wt >= d.clearTime ? L.resultPass : L.resultFail}`});
+  }
+  return steps;
+}
+
+function renderLedger(d){
+  const steps = buildLedgerSteps(d);
+  $("ledger").innerHTML = steps.map(s=>lstep(s.num, s.title, s.formula, s.note)).join("");
+}
+function lstep(n,title,formula,note){
+  return `<div class="lstep"><div class="ln">${String(n).padStart(2,'0')}</div><div>
+    <h3>${title}</h3>
+    <div class="formula">${formula}</div>
+    <div class="cite">${note}</div>
+  </div></div>`;
+}
+
+/* ===== saved report pages ===== */
+const SAVED_KEY = "ohmzone-mv-report-pages";
+function getSavedPages(){
+  try { return JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"); } catch(e){ return []; }
+}
+function setSavedPages(arr){
+  try { localStorage.setItem(SAVED_KEY, JSON.stringify(arr)); } catch(e){}
+}
+
+$("savePageBtn").addEventListener("click", ()=>{
+  const L = UI[currentLang];
+  const inp = readInputs();
+  const chk = calcAll(inp);
+  if(chk.invalid.length){ alert(L.invalidTitle+"\n"+chk.invalid.map(c=>L["err_"+c]).join("\n")); return; }
+  if(!inp.tag){
+    const t = prompt(L.tagPrompt);
+    if(!t) return;
+    $("eqTag").value = t;
+    inp.tag = t;
+  }
+  const pages = getSavedPages();
+  pages.push({ id: "p"+Date.now()+Math.random().toString(36).slice(2,6), savedAt: new Date().toISOString(), inputs: inp });
+  setSavedPages(pages);
+  renderSavedList();
+});
+
+function renderSavedList(){
+  const L = UI[currentLang];
+  const pages = getSavedPages();
+  const list = $("savedList");
+  if(pages.length===0){
+    list.innerHTML = `<div class="hint">${L.noSavedPages}</div>`;
+    return;
+  }
+  list.innerHTML = pages.map((p,i)=>{
+    const d = calcAll(p.inputs);
+    const sizeLabel = d.chosen ? d.chosen.size : L.noneMet;
+    const dateLabel = new Date(p.savedAt).toLocaleString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+    return `<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);font-size:11.5px;">
+      <input type="checkbox" class="saved-check" data-id="${p.id}" checked style="width:auto;" aria-labelledby="saved-tag-${p.id}">
+      <span id="saved-tag-${p.id}" style="flex:1;color:var(--ink);">${p.inputs.tag || L.untitledTag} <small style="color:var(--ink-faint);display:block;">${p.inputs.kva} kVA · ${p.inputs.priVkV} kV · ${sizeLabel} · ${dateLabel}</small></span>
+      <button onclick="removeSavedPage('${p.id}')" style="background:transparent;border:none;color:var(--alarm);cursor:pointer;font-size:14px;">✕</button>
+    </div>`;
+  }).join("");
+}
+function removeSavedPage(id){
+  setSavedPages(getSavedPages().filter(p=>p.id!==id));
+  renderSavedList();
+}
+function getSelectedSavedPages(){
+  const ids = [...document.querySelectorAll(".saved-check:checked")].map(el=>el.dataset.id);
+  return getSavedPages().filter(p=>ids.includes(p.id));
+}
+
+/* Builds one print/Word-safe "page" mirroring the tool's own 4-step structure, light theme. */
+function buildLedgerLightHTML(d){
+  const L = UI[currentLang];
+  const steps = buildLedgerSteps(d);
+  const sectionHead = (title)=>`<div style="font-size:9.5pt;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1pt solid #1a1a1a;padding-bottom:2pt;margin:12pt 0 5pt;">${title}</div>`;
+  const rows = steps.map(s=>{
+    const formulaLines = s.formula.split("\n").map(l=>l===""?"&nbsp;":l).join("<br>");
+    return `<tr>
+      <td style="padding:5pt 8pt 5pt 0;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;font-weight:700;color:#1a1a1a;vertical-align:top;white-space:nowrap;">${String(s.num).padStart(2,'0')}</td>
+      <td style="padding:5pt 8pt;border-bottom:0.5pt solid #e5e5e5;vertical-align:top;">
+        <div style="font-size:8.5pt;font-weight:700;color:#1a1a1a;margin-bottom:2pt;">${s.title}</div>
+        <div style="font-family:'Courier New',monospace;font-size:8pt;color:#333;line-height:1.5;">${formulaLines}</div>
+        <div style="font-size:7.5pt;color:#888;margin-top:3pt;">${s.note}</div>
+      </td>
+    </tr>`;
+  }).join("");
+  return sectionHead(L.ledgerTitle) + `<table style="width:100%;border-collapse:collapse;">${rows}</table>`;
+}
+
+function buildSizesTableLightHTML(d){
+  const L = UI[currentLang];
+  const sectionHead = (title)=>`<div style="font-size:9.5pt;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1pt solid #1a1a1a;padding-bottom:2pt;margin:12pt 0 5pt;">${title}</div>`;
+  const th = (t)=>`<td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${t}</td>`;
+  const rows = d.rows.map(r=>`<tr style="${d.chosen && r.size===d.chosen.size?'background:#f2f8f6;':''}">
+    <td style="padding:4pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;${d.chosen && r.size===d.chosen.size?'font-weight:700;':''}">${r.size}</td>
+    <td style="padding:4pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${isNaN(r.amp)?"—":fmt(r.amp,0)+" A"}</td>
+    <td style="padding:4pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${isNaN(r.vdPct)?"—":fmt(r.vdPct,2)+"%"}</td>
+    <td style="padding:4pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${fmt(r.wt,2)}</td>
+    <td style="padding:4pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${r.ok ? '✓' : '✗'}</td>
+  </tr>`).join("");
+  return sectionHead(L.sizesTitle) + `
+    <table style="width:100%;border-collapse:collapse;">
+      <tr>${th(L.szThSize)}${th(L.szThAmp)}${th(L.szThVd)}${th(L.szThWithstand)}${th(L.szThOk)}</tr>
+      ${rows}
+    </table>`;
+}
+
+function buildReportPageHTML(d, pageNum, totalPages, includeLedger, includeSizes, includeLogo){
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  const stdCite = d.std==="nec" ? L.citeNec : L.citeCsa;
+  const stdName = d.std==="nec" ? L.optNec : L.optCsa;
+  const protResult = d.protOn ? (d.chosen && d.chosen.wt>=d.clearTime ? L.passWord : L.failWord) : L.notEvaluated;
+
+  const cell = (k,v)=>`<td style="padding:2.5pt 6pt 2.5pt 0;color:#333;font-size:9.5pt;white-space:nowrap;">${k}</td><td style="padding:2.5pt 14pt 2.5pt 0;font-weight:600;font-size:9.5pt;border-bottom:0.5pt solid #ddd;">${v}</td>`;
+  const gridRows = (pairs)=>{
+    let html = "";
+    for(let i=0;i<pairs.length;i+=2){
+      const a = pairs[i], b = pairs[i+1];
+      html += `<tr>${cell(a[0],a[1])}${b?cell(b[0],b[1]):'<td></td><td></td>'}</tr>`;
+    }
+    return html;
+  };
+  const sectionHead = (title)=>`<div style="font-size:9.5pt;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1pt solid #1a1a1a;padding-bottom:2pt;margin:12pt 0 4pt;">${title}</div>`;
+
+  const inputPairs = [
+    [L.lblKva, d.kva+" kVA"], [L.lblPriV, d.priVkV+" kV"],
+    [L.lblImped, d.impedZ+"%"], [L.lblMat, d.mat==="cu"?L.copper:L.aluminum],
+    [L.lblInsulClass, d.insulClass+" kV"], [L.lblLength, fmt(d.lenFt,0)+" ft"],
+    [L.lblSets, d.sets], [L.lblPf, d.pf],
+    [L.lblVdTarget, d.vdTarget+"%"], [L.lblFaultKa, d.faultKa+" kA"],
+    [L.lblInitTemp+" / "+L.lblMaxTemp, d.t1+"°C / "+d.t2+"°C"],
+    [L.lblClearTime, d.protOn ? fmt(d.clearTime,3)+" s" : "—"]
+  ];
+
+  const resultPairs = d.chosen ? [
+    [L.lblStatFla, fmt(d.fla,1)+" A"], [L.lblStatReqAmp, fmt(d.reqAmp,1)+" A"],
+    [L.gaugeLbl, d.chosen.size], [L.lblStatAmpacity, fmt(d.chosen.amp,0)+" A"],
+    [L.lblStatVd, fmt(d.chosen.vdPct,2)+"%"], [L.lblStatWithstand, fmt(d.chosen.wt,2)+" s"],
+    [L.lblStatMaxFuse, d.maxFuseStd+" A"], [L.lblStatMaxBreaker, d.maxBreakerStd+" A"], [L.xlsProtResult, protResult]
+  ] : [[L.gaugeLbl, L.noneMet]];
+
+  return `
+  <div style="page-break-after:always;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;background:#fff;padding:4pt 2pt;font-size:9.5pt;line-height:1.4;">
+    <table style="width:100%;border-collapse:collapse;border-bottom:1.5pt solid #1a1a1a;padding-bottom:6pt;margin-bottom:4pt;">
+      <tr>
+        <td style="font-size:13pt;font-weight:700;padding-bottom:6pt;">${L.titleH1}</td>
+        <td style="text-align:right;font-size:8.5pt;color:#555;padding-bottom:6pt;">${includeLogo ? 'Ω OHMZONE' : ''}</td>
+      </tr>
+      <tr>
+        <td style="font-size:9pt;color:#333;"><b>${L.lblTag}:</b> ${d.tag || L.untitledTag} &nbsp;&nbsp; <b>${L.lblStandard}:</b> ${stdName}</td>
+        <td style="text-align:right;font-size:8.5pt;color:#555;">${today} &nbsp;·&nbsp; ${L.pageLbl} ${pageNum} ${L.ofLbl} ${totalPages}</td>
+      </tr>
+    </table>
+
+    ${sectionHead(L.repInputData)}
+    <table style="width:100%;border-collapse:collapse;">${gridRows(inputPairs)}</table>
+
+    ${sectionHead(L.repResults)}
+    ${d.invalid && d.invalid.length ? `<p style="font-size:9.5pt;font-weight:700;color:#b00020;margin:2pt 0;">${L.invalidTitle} ${d.invalid.map(c=>L["err_"+c]).join(" ")}</p>` : ""}
+    ${d.insulMismatch ? `<p style="font-size:9.5pt;font-weight:700;color:#b00020;margin:2pt 0;">${L.insulWarnTitle} ${L.insulWarnBody.replace('{insul}',d.insulClass).replace('{sys}',fmt(d.priVkV,2))}</p>` : ""}
+    <table style="width:100%;border-collapse:collapse;">${gridRows(resultPairs)}</table>
+
+    ${sectionHead(L.repBasis)}
+    <p style="font-size:8.5pt;color:#444;margin:2pt 0;">${L.repBasisLine.replace('{std}', stdCite)}</p>
+
+    ${includeLedger && d.chosen ? buildLedgerLightHTML(d) : ""}
+    ${includeSizes ? buildSizesTableLightHTML(d) : ""}
+
+    <p style="font-size:7.5pt;color:#888;margin-top:14pt;border-top:0.5pt solid #ddd;padding-top:6pt;">${L.xlsDisclaimerBody}</p>
+  </div>`;
+}
+
+document.getElementById("compileWordBtn").addEventListener("click", ()=>{
+  const L = UI[currentLang];
+  const selected = getSelectedSavedPages();
+  if(selected.length===0){ alert(L.noSelectionAlert); return; }
+  const inclLedger = $("includeLedger").checked, inclSizes = $("includeSizesTable").checked, inclLogo = $("includeLogo").checked;
+  const pagesHtml = selected.map((p,i)=>buildReportPageHTML(calcAll(p.inputs), i+1, selected.length, inclLedger, inclSizes, inclLogo)).join("");
+  const doc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><meta charset="utf-8"><title>MV Transformer Compiled Report</title>
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
+  </head><body>${pagesHtml}<div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></div>
+<nav class="seo-related" aria-label="Related calculators" style="max-width:1040px;margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25)"><h2 style="font-size:16px;margin:0 0 8px" data-en="Related calculators" data-fr="Calculateurs connexes" data-zh="相关计算器" data-es="Calculadoras relacionadas">Related calculators</h2><ul style="margin:0;padding-left:18px;line-height:1.9"><li><a href="generator-motor-starting-calculator.html" data-en="Generator &amp; Transformer — Max DOL Motor HP" data-fr="Génératrice et transformateur — HP max démarrage direct" data-zh="发电机与变压器最大直接启动电机 HP" data-es="Generador y transformador — HP máx arranque directo">Generator &amp; Transformer — Max DOL Motor HP</a></li><li><a href="cable-tray-calculator.html" data-en="Cable Tray Fill" data-fr="Remplissage des chemins de câbles" data-zh="电缆桥架填充" data-es="Llenado de bandeja portacables">Cable Tray Fill</a></li><li><a href="voltage_drop_calculator.html" data-en="Voltage Drop" data-fr="Chute de tension" data-zh="电压降" data-es="Caída de tensión">Voltage Drop</a></li><li><a href="load-diagram.html" data-en="Plant Load Single-Line" data-fr="Schéma unifilaire des charges" data-zh="工厂负荷单线图" data-es="Unifilar de carga de la planta">Plant Load Single-Line</a></li><li><a href="transformer_sizing_tool.html" data-en="Small Transformer — Cable Sizing &amp; Protection" data-fr="Petit transformateur — Câbles et protection" data-zh="小型变压器 — 电缆选型 &amp; 保护" data-es="Transformador pequeño — dimensionamiento de cables &amp; protección">Small Transformer — Cable Sizing &amp; Protection</a></li><li><a href="index.html" data-en="All OhmZone calculators — Canada / CSA / ASHRAE" data-fr="Tous les calculateurs OhmZone — Canada / CSA / ASHRAE" data-zh="全部 OhmZone 计算器 — Canada / CSA / ASHRAE" data-es="Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav></body></html>`;
+  downloadBlob(doc, "application/msword", "mv_transformer_compiled_report.doc");
+});
+
+document.getElementById("compilePrintBtn").addEventListener("click", ()=>{
+  const L = UI[currentLang];
+  const selected = getSelectedSavedPages();
+  if(selected.length===0){ alert(L.noSelectionAlert); return; }
+  const inclLedger = $("includeLedger").checked, inclSizes = $("includeSizesTable").checked, inclLogo = $("includeLogo").checked;
+  const pagesHtml = selected.map((p,i)=>buildReportPageHTML(calcAll(p.inputs), i+1, selected.length, inclLedger, inclSizes, inclLogo)).join("");
+  const w = window.open("", "_blank");
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>MV Transformer Compiled Report</title>
+  <style>body{font-family:Calibri,Arial,sans-serif;margin:0;padding:16px;} @media print{body{padding:0;}}</style>
+  </head><body>${pagesHtml}<script>window.onload=()=>window.print();<\/script></body></html>`);
+  w.document.close();
+});
+
+/* ===== export ===== */
+function buildReportRows(){
+  const d = window._lastResults;
+  if(!d || !d.chosen) return null;
+  const L = UI[currentLang];
+  return [
+    [L.xlsParam, L.xlsValue],
+    [L.lblTag, d.tag || L.untitledTag], [L.lblStandard, d.std==="nec"?L.optNec:L.optCsa],
+    [L.xlsKva, d.kva], [L.xlsPriV, d.priVkV+" kV"], [L.xlsImpedZ, d.impedZ+"%"],
+    [L.xlsMat, d.mat==="cu"?L.copper:L.aluminum], [L.xlsInsulClass, d.insulClass+" kV"],
+    [L.xlsLength, fmt(d.lenFt,0)+" ft"], [L.xlsSets, d.sets],
+    ["",""],
+    [L.xlsFla, fmt(d.fla,1)+" A"], [L.xlsReqAmp, fmt(d.reqAmp,1)+" A"],
+    [L.xlsChosenSize, d.chosen.size], [L.xlsChosenAmp, fmt(d.chosen.amp,0)+" A"],
+    [L.xlsVdPct, fmt(d.chosen.vdPct,2)+"%"], [L.xlsVdTarget, d.vdTarget+"%"],
+    [L.xlsWithstand, fmt(d.chosen.wt,3)+" s"], [L.xlsFaultKa, d.faultKa+" kA"],
+    [L.xlsMaxFuse, d.maxFuseStd+" A"], [L.xlsMaxBreaker, d.maxBreakerStd+" A"],
+    ["",""],
+    [L.xlsProtOn, d.protOn ? L.yes : L.no],
+    [L.xlsClearTime, d.protOn ? fmt(d.clearTime,3)+" s" : "—"],
+    [L.xlsProtResult, d.protOn ? (d.chosen.wt>=d.clearTime ? L.passWord : L.failWord) : L.notEvaluated],
+    ...(d.insulMismatch ? [[L.insulWarnTitle, L.insulWarnBody.replace('{insul}',d.insulClass).replace('{sys}',fmt(d.priVkV,2))]] : []),
+    ["",""],
+    [L.xlsDisclaimerLbl, L.xlsDisclaimerBody]
+  ];
+}
+
+document.getElementById('printBtn').addEventListener('click', () => {
+  const d = window._lastResults;
+  if(!d || !d.chosen) { window.print(); return; }
+  const pageHtml = buildReportPageHTML(d, 1, 1, $("includeLedger").checked, $("includeSizesTable").checked, $("includeLogo").checked);
+  const w = window.open("", "_blank");
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${$('titleH1').textContent}</title>
+  <style>body{margin:0;padding:18px;} @media print{body{padding:0;}}</style>
+  </head><body>${pageHtml}<script>window.onload=()=>window.print();<\/script></body></html>`);
+  w.document.close();
+});
+
+/* ===== report template upload ===== */
+let uploadedTemplateBuffer = null;
+let uploadedTemplateName = "";
+
+$("templateFile").addEventListener("change", (e)=>{
+  const L = UI[currentLang];
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev)=>{
+    uploadedTemplateBuffer = ev.target.result;
+    uploadedTemplateName = file.name;
+    inspectTemplate(file.name);
+  };
+  reader.readAsArrayBuffer(file);
+});
+
+/* Scans the uploaded .docx and reports which known placeholders it found —
+   this is what tells you whether the template is actually wired up, rather
+   than silently producing an unchanged document. */
+function inspectTemplate(fileName){
+  const L = UI[currentLang];
+  const known = Object.keys(templateTagValues(window._lastResults || calcAll(readInputs())));
+  try{
+    const zip = new PizZip(uploadedTemplateBuffer);
+    // Gather text from body, headers and footers so tags in a header/footer count too
+    let xml = "";
+    Object.keys(zip.files).forEach(name=>{
+      if(/^word\/(document|header\d*|footer\d*)\.xml$/.test(name)){
+        xml += zip.files[name].asText();
+      }
+    });
+    // Strip XML tags so placeholders split across runs still read as {tag}
+    const plain = xml.replace(/<[^>]+>/g, "");
+    const found = known.filter(k => plain.includes("{"+k+"}"));
+    const missing = known.filter(k => !found.includes(k));
+    // Any {something} in the doc that isn't one of ours
+    const allTags = [...plain.matchAll(/\{([a-zA-Z0-9_]+)\}/g)].map(m=>m[1]);
+    const unknown = [...new Set(allTags.filter(t => !known.includes(t)))];
+
+    let msg = L.templateLoadedMsg.replace("{name}", fileName) + " — ";
+    let color = "var(--trace)";
+    if(found.length === 0){
+      msg += L.templateNoTagsFound;
+      color = "var(--alarm)";
+    } else {
+      msg += L.templateTagsFound.replace("{n}", found.length).replace("{total}", known.length);
+      if(missing.length) msg += " " + L.templateTagsMissing.replace("{list}", missing.join(", "));
+      if(unknown.length){ msg += " " + L.templateTagsUnknown.replace("{list}", unknown.join(", ")); color = "var(--warn)"; }
+      if(missing.length && !unknown.length) color = "var(--warn)";
+    }
+    showTemplateStatus(msg, color);
+  } catch(err){
+    console.error("Template inspect error:", err);
+    showTemplateStatus(L.templateErrorMsg + " " + (err.message||""), "var(--alarm)");
+  }
+}
+
+function templateTagValues(d){
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  const stdCite = d.std==="nec" ? L.citeNec : L.citeCsa;
+  const stdName = d.std==="nec" ? L.optNec : L.optCsa;
+  return {
+    tag: d.tag || L.untitledTag,
+    standard: stdName,
+    date: today,
+    kva: String(d.kva),
+    priV: d.priVkV+" kV",
+    impedZ: d.impedZ+"%",
+    material: d.mat==="cu"?L.copper:L.aluminum,
+    insulClass: d.insulClass+" kV",
+    length: fmt(d.lenFt,0)+" ft",
+    sets: String(d.sets),
+    vdTarget: d.vdTarget+"%",
+    fla: fmt(d.fla,1)+" A",
+    reqAmp: fmt(d.reqAmp,1)+" A",
+    chosenSize: d.chosen ? d.chosen.size : L.noneMet,
+    chosenAmp: d.chosen ? fmt(d.chosen.amp,0)+" A" : "—",
+    vdPct: d.chosen ? fmt(d.chosen.vdPct,2)+"%" : "—",
+    withstand: d.chosen ? fmt(d.chosen.wt,2)+" s" : "—",
+    faultKa: d.faultKa+" kA",
+    maxFuse: d.maxFuseStd ? d.maxFuseStd+" A ("+stdCite+")" : "—",
+    maxBreaker: d.maxBreakerStd ? d.maxBreakerStd+" A ("+stdCite+")" : "—",
+    protResult: d.protOn ? (d.chosen && d.chosen.wt>=d.clearTime ? L.passWord : L.failWord) : L.notEvaluated
+  };
+}
+
+function exportWithTemplate(d){
+  const L = UI[currentLang];
+  try{
+    const zip = new PizZip(uploadedTemplateBuffer);
+    const docx = new window.docxtemplater(zip, {
+      paragraphLoop: true,
+      linebreaks: true,
+      // Word frequently splits a typed {tag} across several internal XML runs
+      // (spellcheck/autocorrect/formatting changes mid-word). Without this,
+      // docxtemplater sees fragments like "{ta" + "g}" and silently fails to
+      // match them — the single most common cause of "my template did nothing".
+      nullGetter: function(part){
+        // Report unknown placeholders instead of substituting a blank string,
+        // so a typo'd tag is visible in the output rather than vanishing.
+        return "«" + (part.value || "?") + "»";
+      }
+    });
+    docx.render(templateTagValues(d));
+    const out = docx.getZip().generate({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+    const url = URL.createObjectURL(out);
+    const a = document.createElement("a");
+    a.href = url; a.download = "mv_transformer_primary_cable.docx";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 2000);
+    showTemplateStatus(L.templateExportOk, "var(--trace)");
+  } catch(err){
+    console.error("Template render error:", err);
+    let detail = err.message || String(err);
+    // docxtemplater packs per-tag problems into err.properties.errors
+    if(err.properties && err.properties.errors && err.properties.errors.length){
+      detail = err.properties.errors.map(e=>{
+        const ctx = (e.properties && e.properties.context) ? ` (near "${e.properties.context}")` : "";
+        return (e.properties && e.properties.explanation ? e.properties.explanation : e.message) + ctx;
+      }).join(" · ");
+    }
+    showTemplateStatus(L.templateErrorMsg + " " + detail, "var(--alarm)");
+    alert(L.templateErrorMsg + "\n\n" + detail);
+    exportWithBuiltInLayout(d);
+  }
+}
+
+function showTemplateStatus(msg, color){
+  const el = $("templateStatus");
+  if(!el) return;
+  el.textContent = msg;
+  el.style.color = color || "var(--trace)";
+}
+
+function exportWithBuiltInLayout(d){
+  const pageHtml = buildReportPageHTML(d, 1, 1, $("includeLedger").checked, $("includeSizesTable").checked, $("includeLogo").checked);
+  const doc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><meta charset="utf-8"><title>MV Transformer Primary Cable Report</title>
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
+  </head><body>${pageHtml}</body></html>`;
+  downloadBlob(doc, "application/msword", "mv_transformer_primary_cable.doc");
+}
+
+document.getElementById('exportWordBtn').addEventListener('click', () => {
+  const d = window._lastResults;
+  if(!d || !d.chosen) return;
+  if(d.insulMismatch && uploadedTemplateBuffer){
+    const L = UI[currentLang];
+    alert(L.insulWarnTitle+"\n"+L.insulWarnBody.replace('{insul}',d.insulClass).replace('{sys}',fmt(d.priVkV,2)));
+    return;
+  }
+  if(uploadedTemplateBuffer){
+    exportWithTemplate(d);
+  } else {
+    exportWithBuiltInLayout(d);
+  }
+});
+
+function downloadBlob(content, mime, filename){
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+}
+
+function buildLedgerRows(d){
+  const L = UI[currentLang];
+  const steps = buildLedgerSteps(d);
+  const rows = [["#","Formula","Note"]];
+  steps.forEach(s=>{
+    rows.push([String(s.num).padStart(2,'0')+" — "+s.title, "", ""]);
+    s.formula.split("\n").forEach(line=>{
+      if(line.trim()!=="") rows.push(["", line, ""]);
+    });
+    rows.push(["", "", s.note]);
+    rows.push(["","",""]);
+  });
+  return rows;
+}
+function buildSizesRows(d){
+  const L = UI[currentLang];
+  const rows = [[L.szThSize, L.szThAmp, L.szThVd, L.szThWithstand, L.szThOk]];
+  d.rows.forEach(r=>{
+    rows.push([r.size, fmt(r.amp,0)+" A", fmt(r.vdPct,2)+"%", fmt(r.wt,2), r.ok ? L.yes : L.no]);
+  });
+  return rows;
+}
+
+document.getElementById('exportExcelBtn').addEventListener('click', () => {
+  const rows = buildReportRows();
+  if(!rows) return;
+  const d = window._lastResults;
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  XLSX.utils.book_append_sheet(wb, ws, "MV Primary Cable");
+  if($("includeSizesTable").checked && d && d.chosen){
+    const wsSizes = XLSX.utils.aoa_to_sheet(buildSizesRows(d));
+    XLSX.utils.book_append_sheet(wb, wsSizes, "Sizes Evaluated");
+  }
+  if($("includeLedger").checked && d && d.chosen){
+    const wsLedger = XLSX.utils.aoa_to_sheet(buildLedgerRows(d));
+    XLSX.utils.book_append_sheet(wb, wsLedger, "Calculation Ledger");
+  }
+  XLSX.writeFile(wb, "mv_transformer_primary_cable.xlsx");
+});
+
+/* ===================== i18n ===================== */
+const UI = {
+  en: {
+    titleH1: "MV Transformer — Primary Cable Sizing",
+    titleSub: "Ampacity, voltage drop &amp; short-circuit thermal withstand for medium-voltage transformer primary feeders — CSA C22.1 / NEC 450 / IEEE C57 / ICEA basis",
+    lblDwg: "Dwg No.", lblScale: "Scale", lblMethod: "Method", lblRev: "Rev",
+    topDiscB: "Reference tool only.",
+    topDiscTxt: "Preliminary sizing aid for a medium-voltage transformer primary feeder. Cable ampacity, reactance and short-circuit withstand values used are representative/typical figures — verify against ICEA P-32-382 / P-54-440, the cable manufacturer's data, and NEC Article 450 before finalizing a design. Not a substitute for a qualified electrical engineer's design and a formal short-circuit/coordination study.",
+    loadExampleTxt: "Load example",
+    step1Title: "Transformer", step1Small: "Rating, primary voltage, impedance",
+    lblKva: "Transformer rating (kVA)", lblPriV: "Primary voltage (kV, line-to-line)", lblImped: "Transformer impedance, %Z",
+    hintImped: "Typical %Z rises with rating — roughly 2–5% for smaller units, 5.5–7%+ for larger distribution-class units. Use the nameplate value once a unit is selected.",
+    step2Title: "Primary Cable", step2Small: "Length, material, insulation class, sets",
+    lblLength: "Length", lblUnit: "Unit", lblMat: "Conductor", lblInsulClass: "Insulation voltage class",
+    optCu: "Copper", optAl: "Aluminum",
+    lblSets: "Sets / phase (parallel)", lblPf: "Load power factor (for VD)", lblVdTarget: "Target voltage drop (%)",
+    hintStep2: "Insulation voltage class should be rated for the system voltage (100% or 133% insulation level per the cable manufacturer's recommendation for the grounding configuration in use).",
+    step3Title: "Upstream Short-Circuit", step3Small: "Available fault current at the primary terminals",
+    lblFaultKa: "Available fault current (kA symmetrical)", lblInitTemp: "Cable normal operating temperature (°C)", lblMaxTemp: "Cable max. short-circuit temperature (°C)",
+    hintStep3: "Default 90°C/250°C matches typical 90°C-rated EPR/XLPE shielded MV cable — confirm the exact short-circuit temperature limit against the cable manufacturer's data for the insulation actually selected.",
+    step4Title: "Primary Protection", optionalTag4: "(optional)", step4Small: "Clearing time at the fault current above, if known",
+    lblClearTime: "Protection clearing time at this fault level (seconds)",
+    hintStep4: "If you know the primary fuse/breaker's actual clearing time at the fault current entered in Step 3, enter it here to check the cable's short-circuit withstand against it. If left off, the tool instead reports how long the selected cable can withstand that fault current before reaching its thermal damage limit.",
+    resultTitle: "Result — Recommended Primary Cable", gaugeLbl: "Recommended size",
+    lblStatFla: "Transformer FLA (primary)", lblStatReqAmp: "Required ampacity (125% FLA)",
+    lblStatAmpacity: "Cable ampacity (this size)", lblStatVd: "Voltage drop, this length",
+    lblStatWithstand: "Short-circuit withstand time", lblStatMaxFuse: "Max primary fuse", lblStatMaxBreaker: "Max primary breaker",
+    printBtnLabel: "🖨 Print / Save as PDF", exportWordLabel: "📄 Export study (Word)", exportBtnLabel: "📊 Export study (Excel)",
+    ledgerTitle: "Calculation Ledger", ledgerTag: "FLA → ampacity → voltage drop → thermal withstand",
+    sizesTitle: "All Sizes Evaluated", szThSize: "Size", szThAmp: "Ampacity", szThVd: "VD%", szThWithstand: "Withstand (s)", szThOk: "Meets all?",
+    noneMet: "None met criteria", yes: "Yes", no: "No",
+    passTitle: "Recommended size found.", passBody: "{size} meets ampacity (≥{amp} A available), voltage-drop target and short-circuit withstand requirements entered.",
+    failTitle: "No listed size meets every requirement.", failBody: "Even the largest listed size ({size}) does not satisfy ampacity, voltage-drop and short-circuit withstand simultaneously — consider parallel sets, a shorter run, or a formal engineering study.",
+    protPassTitle: "Meets protection clearing time.", protPassBody: "Cable withstand ({wt} s) is greater than or equal to the entered protection clearing time ({ct} s) at this fault level.",
+    protFailTitle: "Does not clear in time.", protFailBody: "Cable withstand ({wt} s) is less than the entered protection clearing time ({ct} s) — the cable would be thermally damaged before the protection operates. Upsize the cable, add parallel sets, or use faster-clearing protection.",
+    noProtTitle: "No protection clearing time entered.", noProtBody: "At {ka} kA available fault current, this cable can withstand approximately {wt} seconds before reaching its short-circuit thermal damage limit. Enter your protection's actual clearing time in Step 4 to check against this value.",
+    lstep1Title: "Transformer full-load current (FLA)", lstep1Note: "Per NEC 450 / IEEE C57 practice — three-phase transformer FLA at the primary terminals, then a 125% continuous-load margin per the general NEC conductor-sizing principle (215.2/310).",
+    reqAmpLbl: "Required ampacity",
+    lstep2Title: "Cable selection by ampacity", lstep2Note: "Smallest listed size whose ampacity (adjusted for material, insulation voltage class, and parallel sets) meets or exceeds the required ampacity above.",
+    chosenSizeLine: "Selected: {size}, ampacity {amp} A", noSizeLine: "No size met the ampacity requirement.",
+    lstep3Title: "Voltage drop check", lstep3Note: "Three-phase voltage drop formula using the cable's resistance and reactance at the length and parallel-set count entered, checked against the target percentage in Step 2.",
+    parallelPhase: "parallel/phase", targetLbl: "target",
+    lstep4Title: "Short-circuit thermal withstand (ICEA)", lstep4Note: "ICEA P-32-382 short-circuit conductor temperature formula. Confirms the cable's insulation is not thermally damaged by the fault current for the duration it actually flows.",
+    icea_cu: "t = 0.0297 × (CM/I)² × log10((T2+234)/(T1+234))  [copper]",
+    icea_al: "t = 0.0125 × (CM/I)² × log10((T2+228)/(T1+228))  [aluminum]",
+    atFaultLbl: "at",
+    lblTag: "Equipment tag", lblStandard: "Governing standard",
+    optCsa: "CSA C22.1 (Canadian Electrical Code)", optNec: "NEC / NFPA 70 (Article 450)",
+    hintStandard: "Sets the code reference cited for primary overcurrent protection sizing in the results and report. CSA C22.1 governs by default; switch to NEC only where the project is under U.S. jurisdiction.",
+    citeNec: "NEC 450.3", citeCsa: "CSA C22.1 Section 26", citeNecShort: "NEC", citeCsaShort: "CSA",
+    lstep5Title: "Primary overcurrent protection sizing ({std})",
+    lstep5NoteNec: "Representative NEC Table 450.3(A)-style values for primary-only protection: transformers with impedance ≤6% permit fuses up to 300% FLA / breakers up to 600% FLA; impedance 6–10% (or where secondary protection is also provided) may reduce or increase these limits — verify the exact table value and scheme against the current NEC edition.",
+    lstep5NoteCsa: "CSA C22.1 Rule 26-250(1) for transformer circuits rated over 750 V: primary fuse at not more than 150% FLA, primary breaker at not more than 300% FLA — flat limits, no impedance split. Verify against the current CSA C22.1 edition and the transformer nameplate.",
+    savedTitle: "Report Pages", savedTag: "save each transformer/cable run, then compile them into one document",
+    savePageBtnLabel: "💾 Save this calculation as a page",
+    compileWordLabel: "📚 Compile selected → Word", compilePrintLabel: "🖨 Compile selected → Print/PDF",
+    hintSaved: "Saved pages are stored in this browser only (not uploaded anywhere). Compiling renumbers pages automatically based on the order and selection below.",
+    tagPrompt: "Enter an equipment tag for this calculation (e.g. TX-101):",
+    noSavedPages: "No saved report pages yet — calculate a cable run above, then save it as a page.",
+    untitledTag: "(untitled)", noSelectionAlert: "Select at least one saved page to compile.",
+    pageLbl: "Page", ofLbl: "of", noProtShort: "No protection clearing time entered — see withstand time above.",
+    repInputData: "Input Data", repResults: "Results", repBasis: "Basis",
+    repBasisLine: "Ampacity/voltage-drop/short-circuit basis per ICEA P-32-382 and standard 3-phase feeder practice; primary overcurrent protection sizing per {std}. Values are preliminary — see full disclaimer below.",
+    uploadTemplateLabel: "Report template (.docx, optional)", uploadTemplateHint: "Upload your firm's Word template to brand single-page exports with it. The template must contain these placeholders, written exactly as shown, wherever you want each value to appear: {tag} {standard} {date} {kva} {priV} {impedZ} {material} {insulClass} {length} {sets} {vdTarget} {fla} {reqAmp} {chosenSize} {chosenAmp} {vdPct} {withstand} {faultKa} {maxFuse} {protResult}. Currently applies to the single-page \"Export study (Word)\" button only — the compiled multi-page export uses the built-in layout above.",
+    templateLoadedMsg: "Template loaded: {name}", templateClearBtn: "✕ Remove template", templateErrorMsg: "Could not read this file as a Word template — using the built-in layout instead.",
+    templateNoTagsFound: "no OhmZone placeholders found in this document. Add tags such as {tag}, {kva}, {chosenSize} to the template body where you want values inserted. Type them in one go — if Word splits a tag with spellcheck or formatting it may not be recognised.",
+    templateTagsFound: "{n} of {total} placeholders found.",
+    templateTagsMissing: "Not present (will be left out): {list}.",
+    templateTagsUnknown: "Unrecognised tags that will render as «name»: {list}.",
+    templateExportOk: "Template export completed.",
+    lblIncludeLedger: "Include Calculation Ledger in report", lblIncludeSizes: "Include All Sizes Evaluated in report",
+    lblIncludeLogo: "Include OhmZone brand mark in report",
+    impedLbl: "Impedance", maxFuseLbl: "Max fuse", maxBreakerLbl: "Max breaker", nextStd: "next standard rating",
+    lstep6Title: "Protection clearing time vs. cable withstand", lstep6Note: "Compares the entered protection clearing time against the cable's calculated short-circuit thermal withstand time — the cable must be able to withstand the fault for at least as long as it takes the protection to clear it.",
+    withstandLbl: "Cable withstand", clearTimeLbl: "Protection clearing time",
+    resultPass: "Result: PASS — cable withstand ≥ clearing time.", resultFail: "Result: FAIL — cable withstand < clearing time.",
+    xlsParam: "Parameter", xlsValue: "Value", xlsKva: "Transformer rating (kVA)", xlsPriV: "Primary voltage",
+    xlsImpedZ: "Impedance %Z", xlsMat: "Conductor material", xlsInsulClass: "Insulation voltage class",
+    xlsLength: "Cable length", xlsSets: "Sets per phase",
+    xlsFla: "Transformer FLA", xlsReqAmp: "Required ampacity (125% FLA)",
+    xlsChosenSize: "Recommended cable size", xlsChosenAmp: "Cable ampacity",
+    xlsVdPct: "Voltage drop", xlsVdTarget: "Voltage drop target",
+    xlsWithstand: "Short-circuit withstand time", xlsFaultKa: "Available fault current",
+    xlsMaxFuse: "Max primary fuse (NEC 450.3)", xlsMaxBreaker: "Max primary breaker (NEC 450.3)",
+    xlsProtOn: "Protection clearing time provided", xlsClearTime: "Protection clearing time", xlsProtResult: "Protection coordination result",
+    passWord: "PASS", failWord: "FAIL", notEvaluated: "Not evaluated (no clearing time entered)",
+    copper: "Copper", aluminum: "Aluminum",
+    xlsDisclaimerLbl: "Disclaimer",
+    xlsDisclaimerBody: "Preliminary sizing aid only. Cable ampacity, reactance and short-circuit withstand values used are representative/typical figures — verify against ICEA P-32-382/P-54-440, the cable manufacturer's data, and the current NEC edition (Article 450) before finalizing a design. This tool does not replace a qualified electrical engineer's design or a formal short-circuit/protective-device coordination study.",
+    footerHtml: `<b>Method &amp; data notes.</b> Transformer full-load current is calculated per standard three-phase practice (FLA = kVA×1000/(√3×V_LL)), then increased by 125% as the required continuous-duty ampacity, consistent with the general NEC conductor-sizing principle used throughout this toolboard. <b>Cable ampacity</b> figures are representative values for single-conductor, shielded, 90°C EPR/XLPE medium-voltage cable in a typical duct-bank installation — actual ampacity depends heavily on installation method (duct bank vs. direct buried vs. free air), conductor spacing, soil thermal resistivity, ambient/burial temperature, and the specific cable construction, and must be confirmed against ICEA P-54-440 (or P-32-382 methodology) or the manufacturer's engineering data before use. <b>Reactance</b> is a simplified flat representative value (0.045 Ω/1000 ft) across all conductor sizes for a typical shielded-cable installation — actual reactance varies with conductor spacing/configuration (triplexed, cradled, or flat) and should be confirmed against manufacturer data for voltage-drop-critical designs. <b>Short-circuit thermal withstand</b> uses the ICEA P-32-382 conductor-heating formula (t = 0.0297×(CM/I)²×log₁₀((T2+234)/(T1+234)) for copper, with the 228 constant and 0.0125 coefficient for aluminum) — this is a standard, widely published formula, but the T1 (normal operating) and T2 (short-circuit damage limit) temperatures are user-adjustable defaults and should be confirmed against the actual cable insulation's rated limits. <b>Primary overcurrent protection</b> percentages follow the general structure of NEC Table 450.3(A) for primary-only protection (300%/600% for ≤6% impedance, 250%/400% above) — the actual table has additional rows for combined primary+secondary protection schemes and specific impedance bands; verify the applicable row against the current NEC edition and the actual protection scheme used. This tool is for preliminary planning only and does not replace verification by a qualified electrical professional against the current NEC edition, IEEE C57 series, and the authority having jurisdiction.`
+  },
+  fr: {
+    titleH1: "Transformateur MT — Dimensionnement du câble primaire",
+    titleSub: "Ampacité, chute de tension et tenue thermique au court-circuit pour les départs primaires de transformateurs à moyenne tension — base CSA C22.1 / NEC 450 / IEEE C57 / ICEA",
+    lblDwg: "N° dessin", lblScale: "Échelle", lblMethod: "Méthode", lblRev: "Rév.",
+    topDiscB: "Outil de référence seulement.",
+    topDiscTxt: "Aide au dimensionnement préliminaire pour un départ primaire de transformateur à moyenne tension. Les valeurs d'ampacité, de réactance et de tenue au court-circuit du câble sont des chiffres représentatifs/typiques — vérifiez auprès de l'ICEA P-32-382 / P-54-440, des données du fabricant du câble et de l'article 450 du NEC avant de finaliser une conception. Ne remplace pas la conception d'un ingénieur électricien qualifié ni une étude formelle de court-circuit/coordination.",
+    loadExampleTxt: "Charger l'exemple",
+    step1Title: "Transformateur", step1Small: "Puissance, tension primaire, impédance",
+    lblKva: "Puissance du transformateur (kVA)", lblPriV: "Tension primaire (kV, ligne à ligne)", lblImped: "Impédance du transformateur, %Z",
+    hintImped: "Le %Z typique augmente avec la puissance — environ 2–5 % pour les petites unités, 5,5–7 %+ pour les grandes unités de classe distribution. Utilisez la valeur de plaque signalétique une fois l'unité sélectionnée.",
+    step2Title: "Câble primaire", step2Small: "Longueur, matériau, classe d'isolation, ensembles",
+    lblLength: "Longueur", lblUnit: "Unité", lblMat: "Conducteur", lblInsulClass: "Classe de tension d'isolation",
+    optCu: "Cuivre", optAl: "Aluminium",
+    lblSets: "Ensembles / phase (parallèle)", lblPf: "Facteur de puissance de la charge (pour la CT)", lblVdTarget: "Chute de tension cible (%)",
+    hintStep2: "La classe de tension d'isolation devrait être adaptée à la tension du système (niveau d'isolation 100 % ou 133 % selon la recommandation du fabricant de câble pour la configuration de mise à la terre utilisée).",
+    step3Title: "Court-circuit amont", step3Small: "Courant de défaut disponible aux bornes primaires",
+    lblFaultKa: "Courant de défaut disponible (kA symétrique)", lblInitTemp: "Température de service normale du câble (°C)", lblMaxTemp: "Température max. de court-circuit du câble (°C)",
+    hintStep3: "Les valeurs par défaut 90 °C/250 °C correspondent à un câble MT blindé EPR/XLPE typique à 90 °C — confirmez la limite exacte de température de court-circuit auprès des données du fabricant pour l'isolation réellement sélectionnée.",
+    step4Title: "Protection primaire", optionalTag4: "(facultatif)", step4Small: "Temps de déclenchement au courant de défaut ci-dessus, si connu",
+    lblClearTime: "Temps de déclenchement de la protection à ce niveau de défaut (secondes)",
+    hintStep4: "Si vous connaissez le temps de déclenchement réel du fusible/disjoncteur primaire au courant de défaut saisi à l'étape 3, entrez-le ici pour vérifier la tenue au court-circuit du câble par rapport à celui-ci. Si laissé vide, l'outil indique plutôt combien de temps le câble sélectionné peut supporter ce courant de défaut avant d'atteindre sa limite thermique.",
+    resultTitle: "Résultat — Câble primaire recommandé", gaugeLbl: "Section recommandée",
+    lblStatFla: "FLA du transformateur (primaire)", lblStatReqAmp: "Ampacité requise (125 % FLA)",
+    lblStatAmpacity: "Ampacité du câble (cette section)", lblStatVd: "Chute de tension, cette longueur",
+    lblStatWithstand: "Temps de tenue au court-circuit", lblStatMaxFuse: "Fusible primaire max.", lblStatMaxBreaker: "Disjoncteur primaire max.",
+    printBtnLabel: "🖨 Imprimer / Enregistrer en PDF", exportWordLabel: "📄 Exporter l'étude (Word)", exportBtnLabel: "📊 Exporter l'étude (Excel)",
+    ledgerTitle: "Registre de calcul", ledgerTag: "FLA → ampacité → chute de tension → tenue thermique",
+    sizesTitle: "Toutes les sections évaluées", szThSize: "Section", szThAmp: "Ampacité", szThVd: "CT%", szThWithstand: "Tenue (s)", szThOk: "Conforme?",
+    noneMet: "Aucune section ne satisfait aux critères", yes: "Oui", no: "Non",
+    passTitle: "Section recommandée trouvée.", passBody: "{size} répond à l'ampacité (≥{amp} A disponible), à la cible de chute de tension et aux exigences de tenue au court-circuit saisies.",
+    failTitle: "Aucune section listée ne répond à toutes les exigences.", failBody: "Même la plus grande section listée ({size}) ne satisfait pas simultanément l'ampacité, la chute de tension et la tenue au court-circuit — envisagez des ensembles en parallèle, un parcours plus court, ou une étude d'ingénierie formelle.",
+    protPassTitle: "Respecte le temps de déclenchement de la protection.", protPassBody: "La tenue du câble ({wt} s) est supérieure ou égale au temps de déclenchement de la protection saisi ({ct} s) à ce niveau de défaut.",
+    protFailTitle: "Ne dégage pas à temps.", protFailBody: "La tenue du câble ({wt} s) est inférieure au temps de déclenchement de la protection saisi ({ct} s) — le câble serait endommagé thermiquement avant que la protection n'agisse. Augmentez la section du câble, ajoutez des ensembles en parallèle, ou utilisez une protection à déclenchement plus rapide.",
+    noProtTitle: "Aucun temps de déclenchement de protection saisi.", noProtBody: "À {ka} kA de courant de défaut disponible, ce câble peut supporter environ {wt} secondes avant d'atteindre sa limite de dommage thermique au court-circuit. Entrez le temps de déclenchement réel de votre protection à l'étape 4 pour vérifier cette valeur.",
+    lstep1Title: "Courant à pleine charge du transformateur (FLA)", lstep1Note: "Selon la pratique NEC 450 / IEEE C57 — FLA triphasé du transformateur aux bornes primaires, puis une marge de charge continue de 125 % selon le principe général de dimensionnement des conducteurs du NEC (215.2/310).",
+    reqAmpLbl: "Ampacité requise",
+    lstep2Title: "Sélection du câble par ampacité", lstep2Note: "Plus petite section listée dont l'ampacité (ajustée selon le matériau, la classe de tension d'isolation et le nombre d'ensembles en parallèle) atteint ou dépasse l'ampacité requise ci-dessus.",
+    chosenSizeLine: "Sélectionné : {size}, ampacité {amp} A", noSizeLine: "Aucune section ne répond à l'exigence d'ampacité.",
+    lstep3Title: "Vérification de la chute de tension", lstep3Note: "Formule de chute de tension triphasée utilisant la résistance et la réactance du câble à la longueur et au nombre d'ensembles en parallèle saisis, vérifiée par rapport au pourcentage cible de l'étape 2.",
+    parallelPhase: "parallèle/phase", targetLbl: "cible",
+    lstep4Title: "Tenue thermique au court-circuit (ICEA)", lstep4Note: "Formule de température de conducteur au court-circuit de l'ICEA P-32-382. Confirme que l'isolation du câble n'est pas endommagée thermiquement par le courant de défaut pendant la durée où il circule réellement.",
+    icea_cu: "t = 0,0297 × (CM/I)² × log10((T2+234)/(T1+234))  [cuivre]",
+    icea_al: "t = 0,0125 × (CM/I)² × log10((T2+228)/(T1+228))  [aluminium]",
+    atFaultLbl: "à",
+    lblTag: "Repère de l'équipement", lblStandard: "Norme applicable",
+    optCsa: "CSA C22.1 (Code canadien de l'électricité)", optNec: "NEC / NFPA 70 (Article 450)",
+    hintStandard: "Détermine la référence normative citée pour le dimensionnement de la protection contre les surintensités primaires dans les résultats et le rapport. La CSA C22.1 s'applique par défaut; passez au NEC seulement si le projet relève de la juridiction américaine.",
+    citeNec: "NEC 450.3", citeCsa: "CSA C22.1 Section 26", citeNecShort: "NEC", citeCsaShort: "CSA",
+    lstep5Title: "Dimensionnement de la protection contre les surintensités primaires ({std})",
+    lstep5NoteNec: "Valeurs représentatives de type tableau 450.3(A) du NEC pour la protection primaire seulement : les transformateurs avec impédance ≤6 % permettent des fusibles jusqu'à 300 % FLA / disjoncteurs jusqu'à 600 % FLA; une impédance de 6–10 % (ou lorsqu'une protection secondaire est aussi fournie) peut réduire ou augmenter ces limites — vérifiez la valeur exacte du tableau et le schéma auprès de l'édition en vigueur du NEC.",
+    lstep5NoteCsa: "Règle 26-250(1) de la CSA C22.1 pour les circuits de transformateurs de plus de 750 V : fusible primaire à au plus 150 % du FLA, disjoncteur primaire à au plus 300 % du FLA — limites fixes, sans distinction selon l'impédance. Vérifiez auprès de l'édition en vigueur de la CSA C22.1 et de la plaque signalétique du transformateur.",
+    savedTitle: "Pages du rapport", savedTag: "sauvegardez chaque câble/transformateur, puis compilez-les en un seul document",
+    savePageBtnLabel: "💾 Sauvegarder ce calcul comme page",
+    compileWordLabel: "📚 Compiler la sélection → Word", compilePrintLabel: "🖨 Compiler la sélection → Imprimer/PDF",
+    hintSaved: "Les pages sauvegardées sont stockées dans ce navigateur seulement (non téléversées). La compilation renumérote automatiquement les pages selon l'ordre et la sélection ci-dessous.",
+    tagPrompt: "Entrez un repère d'équipement pour ce calcul (p. ex. TX-101) :",
+    noSavedPages: "Aucune page de rapport sauvegardée pour l'instant — calculez un parcours de câble ci-dessus, puis sauvegardez-le comme page.",
+    untitledTag: "(sans titre)", noSelectionAlert: "Sélectionnez au moins une page sauvegardée à compiler.",
+    pageLbl: "Page", ofLbl: "de", noProtShort: "Aucun temps de déclenchement de protection saisi — voir le temps de tenue ci-dessus.",
+    repInputData: "Données d'entrée", repResults: "Résultats", repBasis: "Base",
+    repBasisLine: "Base d'ampacité/chute de tension/court-circuit selon l'ICEA P-32-382 et la pratique standard de départ triphasé; dimensionnement de la protection primaire selon {std}. Les valeurs sont préliminaires — voir l'avis complet ci-dessous.",
+    uploadTemplateLabel: "Modèle de rapport (.docx, facultatif)", uploadTemplateHint: "Téléversez le modèle Word de votre entreprise pour habiller les exports d'une seule page avec celui-ci. Le modèle doit contenir ces espaces réservés, écrits exactement comme indiqué, partout où vous voulez que chaque valeur apparaisse : {tag} {standard} {date} {kva} {priV} {impedZ} {material} {insulClass} {length} {sets} {vdTarget} {fla} {reqAmp} {chosenSize} {chosenAmp} {vdPct} {withstand} {faultKa} {maxFuse} {protResult}. S'applique actuellement seulement au bouton « Exporter l'étude (Word) » d'une seule page — l'export compilé multi-pages utilise la mise en page intégrée ci-dessus.",
+    templateLoadedMsg: "Modèle chargé : {name}", templateClearBtn: "✕ Retirer le modèle", templateErrorMsg: "Impossible de lire ce fichier comme modèle Word — utilisation de la mise en page intégrée à la place.",
+    templateNoTagsFound: "aucun espace réservé OhmZone trouvé dans ce document. Ajoutez des balises telles que {tag}, {kva}, {chosenSize} dans le corps du modèle là où vous voulez insérer les valeurs. Saisissez-les d'un seul coup — si Word divise une balise avec le correcteur ou la mise en forme, elle peut ne pas être reconnue.",
+    templateTagsFound: "{n} espaces réservés sur {total} trouvés.",
+    templateTagsMissing: "Absents (seront omis) : {list}.",
+    templateTagsUnknown: "Balises non reconnues qui s'afficheront comme «nom» : {list}.",
+    templateExportOk: "Export du modèle terminé.",
+    lblIncludeLedger: "Inclure le registre de calcul dans le rapport", lblIncludeSizes: "Inclure toutes les sections évaluées dans le rapport",
+    lblIncludeLogo: "Inclure la marque OhmZone dans le rapport",
+    impedLbl: "Impédance", maxFuseLbl: "Fusible max.", maxBreakerLbl: "Disjoncteur max.", nextStd: "calibre normalisé supérieur",
+    lstep6Title: "Temps de déclenchement de la protection vs tenue du câble", lstep6Note: "Compare le temps de déclenchement de la protection saisi à la tenue thermique au court-circuit calculée du câble — le câble doit pouvoir supporter le défaut au moins aussi longtemps qu'il faut à la protection pour l'éliminer.",
+    withstandLbl: "Tenue du câble", clearTimeLbl: "Temps de déclenchement de la protection",
+    resultPass: "Résultat : CONFORME — tenue du câble ≥ temps de déclenchement.", resultFail: "Résultat : NON CONFORME — tenue du câble < temps de déclenchement.",
+    xlsParam: "Paramètre", xlsValue: "Valeur", xlsKva: "Puissance du transformateur (kVA)", xlsPriV: "Tension primaire",
+    xlsImpedZ: "Impédance %Z", xlsMat: "Matériau du conducteur", xlsInsulClass: "Classe de tension d'isolation",
+    xlsLength: "Longueur du câble", xlsSets: "Ensembles par phase",
+    xlsFla: "FLA du transformateur", xlsReqAmp: "Ampacité requise (125 % FLA)",
+    xlsChosenSize: "Section de câble recommandée", xlsChosenAmp: "Ampacité du câble",
+    xlsVdPct: "Chute de tension", xlsVdTarget: "Chute de tension cible",
+    xlsWithstand: "Temps de tenue au court-circuit", xlsFaultKa: "Courant de défaut disponible",
+    xlsMaxFuse: "Fusible primaire max. (NEC 450.3)", xlsMaxBreaker: "Disjoncteur primaire max. (NEC 450.3)",
+    xlsProtOn: "Temps de déclenchement de protection fourni", xlsClearTime: "Temps de déclenchement de la protection", xlsProtResult: "Résultat de coordination de la protection",
+    passWord: "CONFORME", failWord: "NON CONFORME", notEvaluated: "Non évalué (aucun temps de déclenchement saisi)",
+    copper: "Cuivre", aluminum: "Aluminium",
+    xlsDisclaimerLbl: "Avis",
+    xlsDisclaimerBody: "Aide au dimensionnement préliminaire seulement. Les valeurs d'ampacité, de réactance et de tenue au court-circuit du câble utilisées sont des chiffres représentatifs/typiques — vérifiez auprès de l'ICEA P-32-382/P-54-440, des données du fabricant du câble et de l'édition en vigueur du NEC (article 450) avant de finaliser une conception. Cet outil ne remplace pas la conception d'un ingénieur électricien qualifié ni une étude formelle de coordination des dispositifs de protection/court-circuit.",
+    footerHtml: `<b>Notes sur la méthode et les données.</b> Le courant à pleine charge du transformateur est calculé selon la pratique triphasée standard (FLA = kVA×1000/(√3×V_LL)), puis augmenté de 125 % comme ampacité continue requise, conformément au principe général de dimensionnement des conducteurs du NEC utilisé dans l'ensemble de ce tableau d'outils. Les valeurs d'<b>ampacité du câble</b> sont des valeurs représentatives pour un câble à moyenne tension monoconducteur, blindé, EPR/XLPE à 90 °C dans une installation typique en banc de conduits — l'ampacité réelle dépend fortement de la méthode d'installation (banc de conduits vs enfouissement direct vs air libre), de l'espacement des conducteurs, de la résistivité thermique du sol, de la température ambiante/d'enfouissement et de la construction précise du câble, et doit être confirmée auprès de l'ICEA P-54-440 (ou de la méthodologie P-32-382) ou des données techniques du fabricant avant utilisation. La <b>réactance</b> est une valeur représentative plate simplifiée (0,045 Ω/1000 pi) pour toutes les sections de conducteur pour une installation de câble blindé typique — la réactance réelle varie selon l'espacement/la configuration des conducteurs (en trèfle, en berceau ou à plat) et devrait être confirmée auprès des données du fabricant pour les conceptions critiques en matière de chute de tension. La <b>tenue thermique au court-circuit</b> utilise la formule d'échauffement de conducteur de l'ICEA P-32-382 (t = 0,0297×(CM/I)²×log₁₀((T2+234)/(T1+234)) pour le cuivre, avec la constante 228 et le coefficient 0,0125 pour l'aluminium) — il s'agit d'une formule standard largement publiée, mais les températures T1 (service normal) et T2 (limite de dommage au court-circuit) sont des valeurs par défaut ajustables par l'utilisateur et devraient être confirmées auprès des limites nominales réelles de l'isolation du câble. Les pourcentages de <b>protection contre les surintensités primaires</b> suivent la structure générale du tableau 450.3(A) du NEC pour la protection primaire seulement (300 %/600 % pour une impédance ≤6 %, 250 %/400 % au-delà) — le tableau réel comporte des rangées additionnelles pour les schémas de protection primaire+secondaire combinés et des plages d'impédance précises; vérifiez la rangée applicable auprès de l'édition en vigueur du NEC et du schéma de protection réellement utilisé. Cet outil est destiné à la planification préliminaire seulement et ne remplace pas la vérification par un professionnel électricien qualifié selon l'édition en vigueur du NEC, la série IEEE C57, et l'autorité compétente.`
+  }
+,zh:{"titleH1":"中压变压器 — 一次侧电缆选型","titleSub":"中压变压器一次馈线的载流量、电压降 &amp; 短路热耐受——CSA C22.1 / NEC 450 / IEEE C57 / ICEA 依据","lblDwg":"图号","lblScale":"比例","lblMethod":"方法","lblRev":"版次","topDiscB":"仅作参考工具。","topDiscTxt":"中压变压器一次馈线的初步选型计算辅助。所用电缆载流量、电抗和短路耐受值为代表性/典型值——定稿设计前请对照 ICEA P-32-382 / P-54-440、电缆制造商数据和 NEC 第 450 条核实。不能替代有资质电气工程师的设计以及正式的短路/配合研究。","loadExampleTxt":"加载算例","step1Title":"变压器","step1Small":"额定值、一次电压、阻抗","lblKva":"变压器额定值 (kVA)","lblPriV":"一次电压 (kV，线电压)","lblImped":"变压器阻抗，%Z","hintImped":"典型 %Z 随额定值上升——较小单元约 2–5%，较大的配电级单元为 5.5–7%+。选定单元后请使用铭牌值。","step2Title":"一次电缆","step2Small":"长度、材料、绝缘等级、组数","lblLength":"长度","lblUnit":"单位","lblMat":"导线","lblInsulClass":"绝缘电压等级","optCu":"铜","optAl":"铝","lblSets":"每相组数（并联）","lblPf":"负荷功率因数（用于电压降）","lblVdTarget":"目标电压降（%）","hintStep2":"绝缘电压等级应按系统电压选定（按电缆制造商针对所用接地型式的建议，取 100% 或 133% 绝缘水平）。","step3Title":"上游短路","step3Small":"一次端子处可用故障电流","lblFaultKa":"可用故障电流（kA，对称）","lblInitTemp":"电缆正常运行温度 (°C)","lblMaxTemp":"电缆最大短路温度 (°C)","hintStep3":"默认值 90°C/250°C 与典型 90°C 额定 EPR/XLPE 屏蔽中压电缆相符——请对照实际所选绝缘的电缆制造商数据，确认确切的短路温度限值。","step4Title":"一次保护","optionalTag4":"（可选）","step4Small":"上述故障电流下的切除时间（如已知）","lblClearTime":"此故障水平下的保护分断时间（秒）","hintStep4":"如果您知道一次侧熔断器/断路器在第 3 步输入的故障电流下的实际分断时间，请在此输入，以校核电缆的短路耐受能力。若不启用，本工具将改为报告所选电缆在达到热损伤限值之前能耐受该故障电流的时长。","resultTitle":"结果 — 推荐一次电缆","gaugeLbl":"推荐规格","lblStatFla":"变压器 FLA（一次侧）","lblStatReqAmp":"所需载流量 (125% FLA)","lblStatAmpacity":"电缆载流量（此规格）","lblStatVd":"此长度的电压降","lblStatWithstand":"短路耐受时间","lblStatMaxFuse":"最大一次侧熔断器","lblStatMaxBreaker":"最大一次侧断路器","printBtnLabel":"🖨 打印 / 保存为 PDF","exportWordLabel":"📄 导出研究 (Word)","exportBtnLabel":"📊 导出研究 (Excel)","ledgerTitle":"计算台账","ledgerTag":"FLA → 载流量 → 电压降 → 热耐受","sizesTitle":"已评估全部规格","szThSize":"规格","szThAmp":"载流量","szThVd":"VD%","szThWithstand":"耐受时间 (s)","szThOk":"全部满足？","noneMet":"无一满足标准","yes":"是","no":"否","passTitle":"已找到推荐规格。","passBody":"{size} 满足所输入的载流量（可用 ≥{amp} A）、电压降目标和短路耐受要求。","failTitle":"没有所列规格满足全部要求。","failBody":"即使是所列最大规格（{size}）也不能同时满足载流量、电压降和短路耐受要求——请考虑并联组、缩短敷设长度，或进行正式的工程研究。","protPassTitle":"满足保护分断时间。","protPassBody":"电缆耐受 ({wt} s) 在此故障水平下大于或等于输入的保护切除时间 ({ct} s)。","protFailTitle":"未能及时清除。","protFailBody":"电缆耐受 ({wt} s) 小于输入的保护切除时间 ({ct} s) — 电缆会在保护动作前受到热损坏。请增大电缆规格、增加并联组数，或使用切除更快的保护。","noProtTitle":"未输入保护切除时间。","noProtBody":"在 {ka} kA 可用故障电流下，此电缆在达到短路热损伤限值前可耐受约 {wt} 秒。在步骤 4 中输入保护的实际清除时间以对照此值检查。","lstep1Title":"变压器满载电流 (FLA)","lstep1Note":"按 NEC 450 / IEEE C57 惯例 — 一次端子处三相变压器 FLA，然后按通用 NEC 导线选型原则 (215.2/310) 加 125% 连续负荷裕量。","reqAmpLbl":"所需载流量","lstep2Title":"按载流量选电缆","lstep2Note":"载流量（按材料、绝缘电压等级和并联组数调整后）达到或超过上述所需载流量的最小列名规格。","chosenSizeLine":"已选：{size}，载流量 {amp} A","noSizeLine":"没有规格满足载流量要求。","lstep3Title":"电压降校核","lstep3Note":"使用电缆在输入长度和并联组数下的电阻和电抗的三相电压降公式，并按第 2 步中的目标百分比校核。","parallelPhase":"并联/相","targetLbl":"目标","lstep4Title":"短路热耐受 (ICEA)","lstep4Note":"ICEA P-32-382 短路导线温度公式。确认电缆绝缘在故障电流实际流过的持续时间内不会热损坏。","icea_cu":"t = 0.0297 × (CM/I)² × log10((T2+234)/(T1+234))  [铜]","icea_al":"t = 0.0125 × (CM/I)² × log10((T2+228)/(T1+228))  [铝]","atFaultLbl":"于","lblTag":"设备位号","lblStandard":"控制标准","optCsa":"CSA C22.1（加拿大电气规范）","optNec":"NEC / NFPA 70（第 450 条）","hintStandard":"设定结果和报告中一次侧过流保护选型所引用的规范依据。默认以 CSA C22.1 为准；仅当项目属美国管辖时才切换为 NEC。","citeNec":"NEC 450.3","citeCsa":"CSA C22.1 第 26 节","citeNecShort":"NEC","citeCsaShort":"CSA","lstep5Title":"一次过电流保护选型计算（{std}）","lstep5NoteNec":"NEC 表 450.3(A) 风格的代表值，适用于仅一次侧保护：阻抗 ≤6% 的变压器允许熔断器最高达 300% FLA / 断路器最高达 600% FLA；阻抗 6–10%（或同时提供二次保护时）可能降低或提高这些限值——请对照现行 NEC 版本核实确切表值和方案。","lstep5NoteCsa":"CSA C22.1 规则 26-250(1)，适用于额定电压超过 750 V 的变压器回路：一次侧熔断器不大于 150% FLA，一次侧断路器不大于 300% FLA——为固定限值，不按阻抗划分。请对照现行 CSA C22.1 版本和变压器铭牌核实。","savedTitle":"报告页","savedTag":"保存每个变压器/电缆敷设段，然后将它们汇编成一份文档","savePageBtnLabel":"💾 将此计算保存为页面","compileWordLabel":"📚 汇编所选 → Word","compilePrintLabel":"🖨 汇编所选 → 打印/PDF","hintSaved":"已保存页面仅存储在此浏览器中（不上传到任何地方）。汇编时会根据下面的顺序和选择自动重新编号页面。","tagPrompt":"请输入本计算的设备位号（例如 TX-101）：","noSavedPages":"尚无已保存报告页 — 在上方计算一条电缆线路，然后将其保存为一页。","untitledTag":"（未命名）","noSelectionAlert":"至少选择一个已保存页面进行汇编。","pageLbl":"页","ofLbl":"的","noProtShort":"未输入保护切除时间 — 见上方耐受时间。","repInputData":"输入数据","repResults":"结果","repBasis":"依据","repBasisLine":"载流量/电压降/短路依据按 ICEA P-32-382 和标准 3 相馈线做法；一次过电流保护选型按 {std}。数值为初步值——见下方完整免责声明。","uploadTemplateLabel":"报告模板 (.docx，可选)","uploadTemplateHint":"上传您公司的 Word 模板，用其为单页导出文件加品牌。模板必须在您希望每个值出现的位置包含与所示完全一致的这些占位符：{tag} {standard} {date} {kva} {priV} {impedZ} {material} {insulClass} {length} {sets} {vdTarget} {fla} {reqAmp} {chosenSize} {chosenAmp} {vdPct} {withstand} {faultKa} {maxFuse} {protResult}。目前仅适用于单页“Export study (Word)”按钮——合并的多页导出使用上面的内置布局。","templateLoadedMsg":"模板已加载：{name}","templateClearBtn":"✕ 移除模板","templateErrorMsg":"无法将此文件读取为 Word 模板——改用内置布局。","templateNoTagsFound":"本文档中未找到 OhmZone 占位符。在模板正文中您希望插入数值的位置添加 {tag}、{kva}、{chosenSize} 等标签。请一次完整输入——如果 Word 因拼写检查或格式拆分标签，可能无法识别。","templateTagsFound":"找到 {n} / {total} 个占位符。","templateTagsMissing":"不存在（将省略）：{list}。","templateTagsUnknown":"将显示为 «name» 的未识别标签：{list}。","templateExportOk":"模板导出完成。","lblIncludeLedger":"在报告中包含计算明细账","lblIncludeSizes":"在报告中包含所有已评估规格","lblIncludeLogo":"在报告中包含 OhmZone 品牌标志","impedLbl":"阻抗","maxFuseLbl":"最大熔断器","maxBreakerLbl":"最大断路器","nextStd":"下一标准额定值","lstep6Title":"保护分断时间与电缆耐受能力对比","lstep6Note":"将输入的保护切除时间与电缆计算的短路热耐受时间进行比较——电缆必须能够承受故障，至少持续到保护切除故障为止。","withstandLbl":"电缆耐受","clearTimeLbl":"保护分断时间","resultPass":"结果：PASS — 电缆耐受时间 ≥ 分断时间。","resultFail":"结果：FAIL — 电缆耐受时间 < 分断时间。","xlsParam":"参数","xlsValue":"值","xlsKva":"变压器额定值 (kVA)","xlsPriV":"一次电压","xlsImpedZ":"阻抗 %Z","xlsMat":"导线材料","xlsInsulClass":"绝缘电压等级","xlsLength":"电缆长度","xlsSets":"每相组数","xlsFla":"变压器 FLA","xlsReqAmp":"所需载流量 (125% FLA)","xlsChosenSize":"推荐电缆规格","xlsChosenAmp":"电缆载流量","xlsVdPct":"电压降","xlsVdTarget":"电压降目标","xlsWithstand":"短路耐受时间","xlsFaultKa":"可用故障电流","xlsMaxFuse":"最大一次侧熔断器 (NEC 450.3)","xlsMaxBreaker":"最大一次侧断路器 (NEC 450.3)","xlsProtOn":"已提供保护分断时间","xlsClearTime":"保护分断时间","xlsProtResult":"保护配合结果","passWord":"通过","failWord":"不合格","notEvaluated":"未评估（未输入切除时间）","copper":"铜","aluminum":"铝","xlsDisclaimerLbl":"免责声明","xlsDisclaimerBody":"仅作初步选型计算辅助。所用电缆载流量、电抗和短路耐受值为代表性/典型值——定稿设计前请对照 ICEA P-32-382/P-54-440、电缆制造商数据和现行 NEC 版本（第 450 条）核实。本工具不能替代有资质电气工程师的设计或正式的短路/保护器件配合研究。","footerHtml":"<b>方法与数据说明。</b>变压器满载电流按标准三相惯例计算（FLA = kVA×1000/(√3×V_LL)），然后增加 125% 作为所需连续工作载流量，与本工具板通用的 NEC 导线选型原则一致。<b>电缆载流量</b>数值是典型管道组安装中单芯、屏蔽、90°C EPR/XLPE 中压电缆的代表值——实际载流量在很大程度上取决于安装方法（管道组与直埋与自由空气）、导线间距、土壤热阻率、环境/埋设温度和具体电缆结构，使用前必须对照 ICEA P-54-440（或 P-32-382 方法）或制造商工程数据予以确认。<b>电抗</b>是典型屏蔽电缆安装中所有导线规格的简化统一代表值（0.045 Ω/1000 ft）——实际电抗随导线间距/配置（三芯绞合、摇篮式或平面式）而变化，对于电压降关键的设计，应对照制造商数据予以确认。<b>短路热耐受</b>采用 ICEA P-32-382 导线加热公式（铜为 t = 0.0297×(CM/I)²×log₁₀((T2+234)/(T1+234))，铝采用 228 常数和 0.0125 系数）——这是一个标准、广泛公布的公式，但 T1（正常运行）和 T2（短路损坏限值）温度是用户可调默认值，应对照实际电缆绝缘的额定限值予以确认。<b>一次侧过电流保护</b>百分比遵循 NEC 表 450.3(A) 一次侧单独保护的总体结构（阻抗 ≤6% 时为 300%/600%，更高时为 250%/400%）——实际表格还有一次+二次组合保护方案和具体阻抗档的附加行；请对照现行 NEC 版本和实际使用的保护方案核实适用行。本工具仅供初步规划，不能替代有资质电气专业人员对照现行 NEC 版本、IEEE C57 系列和主管当局所做的核实。"},es:{"titleH1":"Transformador de MT — dimensionamiento del cable primario","titleSub":"Ampacidad, caída de tensión &amp; resistencia térmica al cortocircuito para alimentadores primarios de transformadores de media tensión — base CSA C22.1 / NEC 450 / IEEE C57 / ICEA","lblDwg":"N.º de plano","lblScale":"Escala","lblMethod":"Método","lblRev":"Rev","topDiscB":"Solo herramienta de referencia.","topDiscTxt":"Ayuda preliminar de dimensionamiento para un alimentador primario de transformador de media tensión. Los valores de ampacidad, reactancia y resistencia al cortocircuito del cable utilizados son cifras representativas/típicas: verifíquelos con ICEA P-32-382 / P-54-440, los datos del fabricante del cable y el Artículo 450 del NEC antes de finalizar un diseño. No sustituye el diseño de un ingeniero eléctrico calificado ni un estudio formal de cortocircuito/coordinación.","loadExampleTxt":"Cargar ejemplo","step1Title":"Transformador","step1Small":"Valor nominal, tensión primaria, impedancia","lblKva":"Clasificación del transformador (kVA)","lblPriV":"Tensión primaria (kV, línea a línea)","lblImped":"Impedancia del transformador, %Z","hintImped":"El %Z típico aumenta con la clasificación: aproximadamente 2–5% para unidades más pequeñas, 5.5–7%+ para unidades más grandes de clase distribución. Utilice el valor de la placa de datos una vez seleccionada una unidad.","step2Title":"Cable primario","step2Small":"Longitud, material, clase de aislamiento, juegos","lblLength":"Longitud","lblUnit":"Unidad","lblMat":"Conductor","lblInsulClass":"Clase de tensión de aislamiento","optCu":"Cobre","optAl":"Aluminio","lblSets":"Conjuntos / fase (en paralelo)","lblPf":"Factor de potencia de la carga (para caída de tensión)","lblVdTarget":"Caída de tensión objetivo (%)","hintStep2":"La clase de tensión de aislamiento debe ser nominal para la tensión del sistema (nivel de aislamiento del 100% o 133% según la recomendación del fabricante del cable para la configuración de puesta a tierra en uso).","step3Title":"Cortocircuito aguas arriba","step3Small":"Corriente de falla disponible en los terminales primarios","lblFaultKa":"Corriente de falla disponible (kA simétrica)","lblInitTemp":"Temperatura normal de operación del cable (°C)","lblMaxTemp":"Temperatura máxima de cortocircuito del cable (°C)","hintStep3":"Los valores predeterminados 90°C/250°C coinciden con un cable de media tensión blindado EPR/XLPE típico clasificado a 90°C; confirme el límite exacto de temperatura de cortocircuito con los datos del fabricante del cable para el aislamiento realmente seleccionado.","step4Title":"Protección primaria","optionalTag4":"(opcional)","step4Small":"Tiempo de despeje a la corriente de falla anterior, si se conoce","lblClearTime":"Tiempo de despeje de la protección a este nivel de falla (segundos)","hintStep4":"Si conoce el tiempo real de despeje del fusible/interruptor automático primario a la corriente de falla ingresada en el Paso 3, ingréselo aquí para verificar la resistencia al cortocircuito del cable frente a ese tiempo. Si se deja desactivado, la herramienta informa en cambio cuánto tiempo puede soportar el cable seleccionado esa corriente de falla antes de alcanzar su límite de daño térmico.","resultTitle":"Resultado — Cable primario recomendado","gaugeLbl":"Tamaño recomendado","lblStatFla":"FLA del transformador (primario)","lblStatReqAmp":"Ampacidad requerida (125% FLA)","lblStatAmpacity":"Ampacidad del cable (este tamaño)","lblStatVd":"Caída de tensión en esta longitud","lblStatWithstand":"Tiempo de resistencia al cortocircuito","lblStatMaxFuse":"Fusible primario máximo","lblStatMaxBreaker":"Interruptor automático primario máximo","printBtnLabel":"🖨 Imprimir / Guardar como PDF","exportWordLabel":"📄 Exportar estudio (Word)","exportBtnLabel":"📊 Exportar estudio (Excel)","ledgerTitle":"Registro de cálculo","ledgerTag":"FLA → ampacidad → caída de tensión → resistencia térmica","sizesTitle":"Todos los tamaños evaluados","szThSize":"Tamaño","szThAmp":"Ampacidad","szThVd":"VD%","szThWithstand":"Soportabilidad (s)","szThOk":"¿Cumple todo?","noneMet":"Ninguno cumplió los criterios","yes":"Sí","no":"No","passTitle":"Tamaño recomendado encontrado.","passBody":"{size} cumple la ampacidad (≥{amp} A disponible), el objetivo de caída de tensión y los requisitos de resistencia al cortocircuito ingresados.","failTitle":"Ningún tamaño listado cumple todos los requisitos.","failBody":"Ni siquiera el tamaño listado más grande ({size}) satisface simultáneamente la ampacidad, la caída de tensión y la resistencia al cortocircuito: considere conjuntos en paralelo, un recorrido más corto o un estudio de ingeniería formal.","protPassTitle":"Cumple el tiempo de despeje de la protección.","protPassBody":"La soportabilidad del cable ({wt} s) es mayor o igual que el tiempo de despeje de protección ingresado ({ct} s) a este nivel de falla.","protFailTitle":"No despeja a tiempo.","protFailBody":"La soportabilidad del cable ({wt} s) es menor que el tiempo de despeje de protección ingresado ({ct} s): el cable sufriría daño térmico antes de que actúe la protección. Aumente el tamaño del cable, añada conjuntos en paralelo o use una protección de despeje más rápido.","noProtTitle":"No se ingresó el tiempo de despeje de la protección.","noProtBody":"A {ka} kA de corriente de falla disponible, este cable puede soportar aproximadamente {wt} segundos antes de alcanzar su límite de daño térmico por cortocircuito. Ingrese el tiempo real de despeje de su protección en el Paso 4 para verificarlo frente a este valor.","lstep1Title":"Corriente a plena carga del transformador (FLA)","lstep1Note":"Según la práctica de NEC 450 / IEEE C57 — FLA del transformador trifásico en los terminales primarios, luego un margen de carga continua del 125% según el principio general de dimensionamiento de conductores del NEC (215.2/310).","reqAmpLbl":"Ampacidad requerida","lstep2Title":"Selección del cable por ampacidad","lstep2Note":"El tamaño listado más pequeño cuya ampacidad (ajustada por material, clase de tensión del aislamiento y conjuntos en paralelo) iguala o supera la ampacidad requerida anterior.","chosenSizeLine":"Seleccionado: {size}, ampacidad {amp} A","noSizeLine":"Ningún tamaño cumplió el requisito de ampacidad.","lstep3Title":"Comprobación de caída de tensión","lstep3Note":"Fórmula de caída de tensión trifásica que utiliza la resistencia y reactancia del cable a la longitud y cantidad de conjuntos en paralelo ingresadas, verificada frente al porcentaje objetivo del Paso 2.","parallelPhase":"en paralelo/fase","targetLbl":"objetivo","lstep4Title":"Resistencia térmica al cortocircuito (ICEA)","lstep4Note":"Fórmula de temperatura del conductor en cortocircuito ICEA P-32-382. Confirma que el aislamiento del cable no se daña térmicamente por la corriente de falla durante el tiempo que realmente circula.","icea_cu":"t = 0.0297 × (CM/I)² × log10((T2+234)/(T1+234))  [cobre]","icea_al":"t = 0.0125 × (CM/I)² × log10((T2+228)/(T1+228))  [aluminio]","atFaultLbl":"en","lblTag":"Etiqueta de equipo","lblStandard":"Norma gobernante","optCsa":"CSA C22.1 (Código Eléctrico Canadiense)","optNec":"NEC / NFPA 70 (Artículo 450)","hintStandard":"Fija la referencia de código citada para el dimensionamiento de la protección contra sobrecorriente primaria en los resultados y el informe. CSA C22.1 rige por defecto; cambie a NEC solo cuando el proyecto esté bajo jurisdicción de EE. UU.","citeNec":"NEC 450.3","citeCsa":"CSA C22.1 Sección 26","citeNecShort":"NEC","citeCsaShort":"CSA","lstep5Title":"Dimensionamiento de la protección primaria contra sobrecorriente ({std})","lstep5NoteNec":"Valores representativos estilo Tabla 450.3(A) del NEC para protección solo primaria: transformadores con impedancia ≤6% permiten fusibles hasta 300% FLA / interruptores automáticos hasta 600% FLA; impedancia 6–10% (o cuando también se proporciona protección secundaria) puede reducir o aumentar estos límites: verifique el valor exacto de la tabla y el esquema con la edición vigente del NEC.","lstep5NoteCsa":"Regla 26-250(1) de CSA C22.1 para circuitos de transformador con tensión nominal superior a 750 V: fusible primario de no más del 150% de FLA, interruptor automático primario de no más del 300% de FLA: límites fijos, sin división por impedancia. Verifique con la edición vigente de CSA C22.1 y la placa del transformador.","savedTitle":"Páginas del informe","savedTag":"guarde cada tramo de transformador/cable y luego compílelos en un documento","savePageBtnLabel":"💾 Guardar este cálculo como página","compileWordLabel":"📚 Compilar seleccionados → Word","compilePrintLabel":"🖨 Compilar seleccionados → Imprimir/PDF","hintSaved":"Las páginas guardadas se almacenan solo en este navegador (no se suben a ningún lugar). Al compilar, las páginas se renumeran automáticamente según el orden y la selección siguientes.","tagPrompt":"Ingrese una etiqueta de equipo para este cálculo (p. ej. TX-101):","noSavedPages":"Aún no hay páginas de informe guardadas — calcule un tendido de cable arriba y luego guárdelo como página.","untitledTag":"(sin título)","noSelectionAlert":"Seleccione al menos una página guardada para compilar.","pageLbl":"Página","ofLbl":"de","noProtShort":"No se ingresó el tiempo de despeje de la protección — vea el tiempo de resistencia arriba.","repInputData":"Datos de entrada","repResults":"Resultados","repBasis":"Base","repBasisLine":"Base de ampacidad/caída de tensión/cortocircuito según ICEA P-32-382 y la práctica estándar de alimentadores de 3 fases; dimensionamiento de la protección primaria de sobrecorriente según {std}. Los valores son preliminares — vea el aviso legal completo abajo.","uploadTemplateLabel":"Plantilla de informe (.docx, opcional)","uploadTemplateHint":"Suba la plantilla de Word de su empresa para aplicar su marca a las exportaciones de una página. La plantilla debe contener estos marcadores, escritos exactamente como se muestran, donde desee que aparezca cada valor: {tag} {standard} {date} {kva} {priV} {impedZ} {material} {insulClass} {length} {sets} {vdTarget} {fla} {reqAmp} {chosenSize} {chosenAmp} {vdPct} {withstand} {faultKa} {maxFuse} {protResult}. Actualmente se aplica solo al botón de una página \"Export study (Word)\"; la exportación combinada de varias páginas usa el diseño integrado anterior.","templateLoadedMsg":"Plantilla cargada: {name}","templateClearBtn":"✕ Eliminar plantilla","templateErrorMsg":"No se pudo leer este archivo como plantilla de Word; se usará el diseño integrado.","templateNoTagsFound":"No se encontraron marcadores de OhmZone en este documento. Agregue etiquetas como {tag}, {kva}, {chosenSize} al cuerpo de la plantilla donde desee insertar valores. Escríbalas de una sola vez — si Word divide una etiqueta por la revisión ortográfica o el formato, puede no reconocerse.","templateTagsFound":"Se encontraron {n} de {total} marcadores.","templateTagsMissing":"No presente (se omitirá): {list}.","templateTagsUnknown":"Etiquetas no reconocidas que se mostrarán como «name»: {list}.","templateExportOk":"Exportación de plantilla completada.","lblIncludeLedger":"Incluir el registro de cálculo en el informe","lblIncludeSizes":"Incluir todos los tamaños evaluados en el informe","lblIncludeLogo":"Incluir la marca OhmZone en el informe","impedLbl":"Impedancia","maxFuseLbl":"Fusible máximo","maxBreakerLbl":"Interruptor automático máximo","nextStd":"siguiente valor nominal estándar","lstep6Title":"Tiempo de despeje de la protección frente a la resistencia del cable","lstep6Note":"Compara el tiempo de despeje de protección ingresado con el tiempo calculado de soportabilidad térmica de cortocircuito del cable: el cable debe poder soportar la falla al menos durante el tiempo que tarda la protección en despejarla.","withstandLbl":"Soportabilidad del cable","clearTimeLbl":"Tiempo de despeje de la protección","resultPass":"Resultado: PASS — resistencia del cable ≥ tiempo de despeje.","resultFail":"Resultado: FAIL — resistencia del cable < tiempo de despeje.","xlsParam":"Parámetro","xlsValue":"Valor","xlsKva":"Clasificación del transformador (kVA)","xlsPriV":"Tensión primaria","xlsImpedZ":"Impedancia %Z","xlsMat":"Material del conductor","xlsInsulClass":"Clase de tensión de aislamiento","xlsLength":"Longitud del cable","xlsSets":"Conjuntos por fase","xlsFla":"FLA del transformador","xlsReqAmp":"Ampacidad requerida (125% FLA)","xlsChosenSize":"Tamaño de cable recomendado","xlsChosenAmp":"Ampacidad del cable","xlsVdPct":"Caída de tensión","xlsVdTarget":"Objetivo de caída de tensión","xlsWithstand":"Tiempo de resistencia al cortocircuito","xlsFaultKa":"Corriente de falla disponible","xlsMaxFuse":"Fusible primario máximo (NEC 450.3)","xlsMaxBreaker":"Interruptor automático primario máximo (NEC 450.3)","xlsProtOn":"Tiempo de despeje de la protección proporcionado","xlsClearTime":"Tiempo de despeje de la protección","xlsProtResult":"Resultado de la coordinación de protección","passWord":"APROBADO","failWord":"NO CUMPLE","notEvaluated":"No evaluado (no se ingresó tiempo de despeje)","copper":"Cobre","aluminum":"Aluminio","xlsDisclaimerLbl":"Aviso legal","xlsDisclaimerBody":"Solo como ayuda preliminar de dimensionamiento. Los valores de ampacidad, reactancia y resistencia al cortocircuito del cable utilizados son cifras representativas/típicas: verifíquelos con ICEA P-32-382/P-54-440, los datos del fabricante del cable y la edición vigente del NEC (Artículo 450) antes de finalizar un diseño. Esta herramienta no reemplaza el diseño de un ingeniero eléctrico calificado ni un estudio formal de cortocircuito/coordinación de dispositivos de protección.","footerHtml":"<b>Notas sobre el método y los datos.</b> La corriente a plena carga del transformador se calcula según la práctica trifásica estándar (FLA = kVA×1000/(√3×V_LL)) y luego se aumenta en 125% como ampacidad requerida de servicio continuo, en consonancia con el principio general de dimensionamiento de conductores del NEC usado en todo este tablero de herramientas. Las cifras de <b>ampacidad del cable</b> son valores representativos para cable de media tensión monoconductor, apantallado, EPR/XLPE de 90°C en una instalación típica en banco de conductos: la ampacidad real depende en gran medida del método de instalación (banco de conductos frente a enterrado directo frente a aire libre), el espaciamiento de conductores, la resistividad térmica del suelo, la temperatura ambiente/de enterramiento y la construcción específica del cable, y debe confirmarse con ICEA P-54-440 (o la metodología P-32-382) o los datos de ingeniería del fabricante antes de su uso. La <b>reactancia</b> es un valor representativo plano simplificado (0.045 Ω/1000 ft) para todos los tamaños de conductor en una instalación típica de cable apantallado: la reactancia real varía con el espaciamiento/configuración de conductores (triplex, en cuna o plano) y debe confirmarse con los datos del fabricante para diseños críticos en caída de tensión. La <b>resistencia térmica al cortocircuito</b> usa la fórmula de calentamiento del conductor de ICEA P-32-382 (t = 0.0297×(CM/I)²×log₁₀((T2+234)/(T1+234)) para cobre, con la constante 228 y el coeficiente 0.0125 para aluminio): es una fórmula estándar y ampliamente publicada, pero las temperaturas T1 (funcionamiento normal) y T2 (límite de daño por cortocircuito) son valores predeterminados ajustables por el usuario y deben confirmarse con los límites nominales reales del aislamiento del cable. Los porcentajes de <b>protección contra sobrecorriente en el primario</b> siguen la estructura general de la Tabla 450.3(A) del NEC para protección solo en el primario (300%/600% para impedancia ≤6%, 250%/400% por encima): la tabla real tiene filas adicionales para esquemas combinados de protección primario+secundario y bandas específicas de impedancia; verifique la fila aplicable con la edición vigente del NEC y el esquema de protección real utilizado. Esta herramienta es solo para planificación preliminar y no sustituye la verificación por un profesional eléctrico calificado conforme a la edición vigente del NEC, la serie IEEE C57 y la autoridad competente."}};
+
+/* QA 2026-12-22 M-1/M-2/M-3 warning strings, merged into each language. */
+Object.assign(UI.en, {
+  invalidTitle: "Invalid input — no recommendation.",
+  invalidBody: "Correct the following and the sizing will resume; no size is recommended and no requirement is reported as met while any of these apply:",
+  err_kva: "• Transformer rating (kVA) must be greater than 0.",
+  err_priV: "• Primary voltage (kV) must be greater than 0.",
+  err_faultKa: "• Available fault current (kA) must be greater than 0.",
+  err_tempOrder: "• Cable max. short-circuit temperature (T2) must be higher than the normal operating temperature (T1).",
+  err_sets: "• Sets / phase (parallel) must be a whole number of 1 or more.",
+  err_pf: "• Load power factor must be greater than 0 and at most 1.00.",
+  insulWarnTitle: "⚠ Insulation class below system voltage — not acceptable.",
+  insulWarnBody: "The selected {insul} kV insulation class is rated below the {sys} kV system voltage. The size shown is for ampacity/voltage-drop reference only and must not be used: select an insulation class rated for the system voltage (100% or 133% insulation level per the cable manufacturer for the grounding configuration in use)."
+});
+Object.assign(UI.fr, {
+  invalidTitle: "Entrée invalide — aucune recommandation.",
+  invalidBody: "Corrigez ce qui suit et le dimensionnement reprendra; aucune section n'est recommandée et aucune exigence n'est déclarée satisfaite tant qu'un de ces cas s'applique :",
+  err_kva: "• La puissance du transformateur (kVA) doit être supérieure à 0.",
+  err_priV: "• La tension primaire (kV) doit être supérieure à 0.",
+  err_faultKa: "• Le courant de défaut disponible (kA) doit être supérieur à 0.",
+  err_tempOrder: "• La température max. de court-circuit du câble (T2) doit être supérieure à la température de service normale (T1).",
+  err_sets: "• Les ensembles / phase (parallèle) doivent être un nombre entier de 1 ou plus.",
+  err_pf: "• Le facteur de puissance de la charge doit être supérieur à 0 et d'au plus 1,00.",
+  insulWarnTitle: "⚠ Classe d'isolation inférieure à la tension du système — inacceptable.",
+  insulWarnBody: "La classe d'isolation de {insul} kV sélectionnée est inférieure à la tension du système de {sys} kV. La section indiquée ne sert que de référence pour l'ampacité et la chute de tension et ne doit pas être utilisée : sélectionnez une classe d'isolation adaptée à la tension du système (niveau d'isolation 100 % ou 133 % selon le fabricant du câble pour la configuration de mise à la terre utilisée)."
+});
+Object.assign(UI.zh, {
+  invalidTitle: "输入无效 — 无推荐结果。",
+  invalidBody: "请修正以下问题后选型将恢复；存在以下任一情况时不推荐任何规格，也不报告任何要求已满足：",
+  err_kva: "• 变压器额定值 (kVA) 必须大于 0。",
+  err_priV: "• 一次电压 (kV) 必须大于 0。",
+  err_faultKa: "• 可用故障电流 (kA) 必须大于 0。",
+  err_tempOrder: "• 电缆最大短路温度 (T2) 必须高于正常运行温度 (T1)。",
+  err_sets: "• 每相组数（并联）必须是大于或等于 1 的整数。",
+  err_pf: "• 负荷功率因数必须大于 0 且不大于 1.00。",
+  insulWarnTitle: "⚠ 绝缘等级低于系统电压 — 不可接受。",
+  insulWarnBody: "所选 {insul} kV 绝缘等级低于 {sys} kV 系统电压。所示规格仅供载流量/电压降参考，不得使用：请选择按系统电压额定的绝缘等级（按电缆制造商针对所用接地型式的建议，取 100% 或 133% 绝缘水平）。"
+});
+Object.assign(UI.es, {
+  invalidTitle: "Entrada no válida — sin recomendación.",
+  invalidBody: "Corrija lo siguiente y el dimensionamiento se reanudará; no se recomienda ningún tamaño ni se declara cumplido ningún requisito mientras aplique alguno de estos casos:",
+  err_kva: "• La clasificación del transformador (kVA) debe ser mayor que 0.",
+  err_priV: "• La tensión primaria (kV) debe ser mayor que 0.",
+  err_faultKa: "• La corriente de falla disponible (kA) debe ser mayor que 0.",
+  err_tempOrder: "• La temperatura máxima de cortocircuito del cable (T2) debe ser mayor que la temperatura normal de operación (T1).",
+  err_sets: "• Los conjuntos / fase (en paralelo) deben ser un número entero de 1 o más.",
+  err_pf: "• El factor de potencia de la carga debe ser mayor que 0 y como máximo 1,00.",
+  insulWarnTitle: "⚠ Clase de aislamiento inferior a la tensión del sistema — no aceptable.",
+  insulWarnBody: "La clase de aislamiento de {insul} kV seleccionada es inferior a la tensión del sistema de {sys} kV. El tamaño mostrado es solo como referencia de ampacidad/caída de tensión y no debe utilizarse: seleccione una clase de aislamiento nominal para la tensión del sistema (nivel de aislamiento del 100% o 133% según el fabricante del cable para la configuración de puesta a tierra en uso)."
+});
+
+function applyStaticI18n(){
+  const L = UI[currentLang];
+  document.querySelectorAll('[placeholder^="e.g."]').forEach(function(el){if(!el.dataset.ozPh)el.dataset.ozPh=el.getAttribute('placeholder');var t=el.dataset.ozPh;var M={'e.g. Your company':{fr:'ex. : Votre entreprise',zh:'例如：您的公司',es:'ej.: Su empresa'},'e.g. Tray CT-104 fill check':{fr:'ex. : Chemin de câbles CT-104',zh:'例如：桥架 CT-104 填充校核',es:'ej.: Bandeja CT-104'},'e.g. Substation grounding grid':{fr:'ex. : Grille de mise à la terre du poste',zh:'例如：变电站接地网',es:'ej.: Malla de puesta a tierra de la subestación'},'e.g. Main substation grid':{fr:'ex. : Grille principale du poste',zh:'例如：主变电站接地网',es:'ej.: Malla principal de la subestación'}};el.setAttribute('placeholder',(M[t]&&M[t][currentLang])||(currentLang==='fr'?t.replace('e.g.','ex. :'):currentLang==='zh'?t.replace('e.g.','例如：'):currentLang==='es'?t.replace('e.g.','ej.:'):t));});
+  $('titleH1').textContent = L.titleH1;
+  $('titleSub').innerHTML = L.titleSub;
+  $('lblDwg').textContent = L.lblDwg; $('lblScale').textContent = L.lblScale; $('lblMethod').textContent = L.lblMethod; $('lblRev').textContent = L.lblRev;
+  $('topDiscB').textContent = L.topDiscB; $('topDiscTxt').textContent = L.topDiscTxt;
+  $('loadExampleTxt').textContent = L.loadExampleTxt;
+  $('step1Title').childNodes[0].textContent = L.step1Title + ' '; $('step1Small').textContent = L.step1Small;
+  $('lblTag').textContent = L.lblTag; $('lblStandard').textContent = L.lblStandard;
+  $('optCsa').textContent = L.optCsa; $('optNec').textContent = L.optNec;
+  $('hintStandard').textContent = L.hintStandard;
+  $('lblKva').textContent = L.lblKva; $('lblPriV').textContent = L.lblPriV; $('lblImped').textContent = L.lblImped;
+  $('hintImped').textContent = L.hintImped;
+  $('step2Title').childNodes[0].textContent = L.step2Title + ' '; $('step2Small').textContent = L.step2Small;
+  $('lblLength').textContent = L.lblLength; $('lblUnit').textContent = L.lblUnit; $('lblMat').textContent = L.lblMat; $('lblInsulClass').textContent = L.lblInsulClass;
+  $('optCu').textContent = L.optCu; $('optAl').textContent = L.optAl;
+  $('lblSets').textContent = L.lblSets; $('lblPf').textContent = L.lblPf; $('lblVdTarget').textContent = L.lblVdTarget;
+  $('hintStep2').textContent = L.hintStep2;
+  $('step3Title').childNodes[0].textContent = L.step3Title + ' '; $('step3Small').textContent = L.step3Small;
+  $('lblFaultKa').textContent = L.lblFaultKa; $('lblInitTemp').textContent = L.lblInitTemp; $('lblMaxTemp').textContent = L.lblMaxTemp;
+  $('hintStep3').textContent = L.hintStep3;
+  $('step4Title').childNodes[0].textContent = L.step4Title + ' '; $('optionalTag4').textContent = L.optionalTag4; $('step4Small').textContent = L.step4Small;
+  $('lblClearTime').textContent = L.lblClearTime; $('hintStep4').textContent = L.hintStep4;
+  $('resultTitle').textContent = L.resultTitle; $('gaugeLbl').textContent = L.gaugeLbl;
+  $('lblStatFla').textContent = L.lblStatFla; $('lblStatReqAmp').textContent = L.lblStatReqAmp;
+  $('lblStatAmpacity').textContent = L.lblStatAmpacity; $('lblStatVd').textContent = L.lblStatVd;
+  $('lblStatWithstand').textContent = L.lblStatWithstand; $('lblStatMaxFuse').textContent = L.lblStatMaxFuse; $('lblStatMaxBreaker').textContent = L.lblStatMaxBreaker;
+  $('printBtn').textContent = L.printBtnLabel; $('exportWordBtn').textContent = L.exportWordLabel; $('exportExcelBtn').textContent = L.exportBtnLabel;
+  $('ledgerTitle').textContent = L.ledgerTitle; $('ledgerTag').textContent = L.ledgerTag;
+  $('sizesTitle').textContent = L.sizesTitle; $('szThSize').textContent = L.szThSize; $('szThAmp').textContent = L.szThAmp;
+  $('szThVd').textContent = L.szThVd; $('szThWithstand').textContent = L.szThWithstand; $('szThOk').textContent = L.szThOk;
+  $('footerNote').innerHTML = L.footerHtml;
+  $('savedTitle').textContent = L.savedTitle; $('savedTag').textContent = L.savedTag;
+  $('savePageBtn').textContent = L.savePageBtnLabel;
+  $('compileWordBtn').textContent = L.compileWordLabel; $('compilePrintBtn').textContent = L.compilePrintLabel;
+  $('hintSaved').textContent = L.hintSaved;
+  $('lblUploadTemplate').textContent = L.uploadTemplateLabel;
+  $('hintUploadTemplate').textContent = L.uploadTemplateHint;
+  $('lblIncludeLedger').textContent = L.lblIncludeLedger;
+  $('lblIncludeSizes').textContent = L.lblIncludeSizes;
+  $('lblIncludeLogo').textContent = L.lblIncludeLogo;
+  renderSavedList();
+}
+
+function setLang(lang){
+  currentLang = lang;
+  $('btn-en').classList.toggle('active', lang==='en');
+  $('btn-fr').classList.toggle('active', lang==='fr');$('btn-zh').classList.toggle('active', lang==='zh');$('btn-es').classList.toggle('active', lang==='es');
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
+  applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang !== 'en') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
+  recalc();
+}
+
+(function(){
+  let saved = 'en';
+  try { saved = localStorage.getItem('ohmzone-lang') || 'en'; } catch(e) {}
+  setLang(saved);
+})();
+</script>
+<div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;" data-oz-foot="© 2026 OhmZone. All rights reserved.">© 2026 OhmZone. Todos los derechos reservados.</div>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en],.seo-related [data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Localized file picker: native <input type=file> text follows the browser/OS language, not the page language, so hide it behind a custom button. */
+(function(){
+  var T={en:{choose:'Choose file',none:'No file chosen'},fr:{choose:'Choisir un fichier',none:'Aucun fichier choisi'},zh:{choose:'选择文件',none:'未选择文件'},es:{choose:'Elegir archivo',none:'Ning\u00fan archivo elegido'}};
+  function lang(){var l='en';try{l=(document.documentElement.lang||localStorage.getItem('ohmzone-lang')||'en').slice(0,2);}catch(e){}return T[l]?l:'en';}
+  var btn=document.getElementById('templateFileBtn'),name=document.getElementById('templateFileName'),inp=document.getElementById('templateFile');
+  if(!btn||!name||!inp)return;
+  function upd(){var t=T[lang()];btn.textContent=t.choose;inp.setAttribute('aria-label',t.choose+' (.docx)');if(!inp.files||!inp.files.length)name.textContent=t.none;}
+  btn.addEventListener('click',function(){inp.click();});
+  inp.addEventListener('change',function(){name.textContent=(inp.files&&inp.files.length)?inp.files[0].name:T[lang()].none;});
+  new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  upd();
+})();
+</script>
+
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>

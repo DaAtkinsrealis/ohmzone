@@ -1,25 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<html lang="en"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maximum Short-Circuit Current Study Calculator — OhmZone</title>
 <meta name="description" content="Maximum short-circuit current study: source, transformer and cable impedance, symmetrical and peak asymmetrical fault currents per IEEE 551 / ANSI C37.">
-<link rel="canonical" href="https://www.ohmzone.space/short-circuit-calculator.html">
+<link rel="canonical" href="https://www.ohmzone.space/short-circuit-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/short-circuit-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/short-circuit-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/short-circuit-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/short-circuit-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/short-circuit-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OhmZone">
-<meta property="og:title" content="Maximum Short-Circuit Current Study">
+<meta property="og:title" content="Maximum Short-Circuit Current Study Calculator — OhmZone">
 <meta property="og:description" content="Maximum short-circuit current study: source, transformer and cable impedance, symmetrical and peak asymmetrical fault currents per IEEE 551 / ANSI C37.">
 <meta property="og:url" content="https://www.ohmzone.space/short-circuit-calculator.html">
 <meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
 <meta property="og:image:width" content="620">
 <meta property="og:image:height" content="545">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Maximum Short-Circuit Current Study">
+<meta name="twitter:title" content="Maximum Short-Circuit Current Study Calculator — OhmZone">
 <meta name="twitter:description" content="Maximum short-circuit current study: source, transformer and cable impedance, symmetrical and peak asymmetrical fault currents per IEEE 551 / ANSI C37.">
 <meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Maximum Short-Circuit Current Study","url":"https://www.ohmzone.space/short-circuit-calculator.html","description":"Maximum short-circuit current study: source, transformer and cable impedance, symmetrical and peak asymmetrical fault currents per IEEE 551 / ANSI C37."}</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Maximum Short-Circuit Current Study Calculator — OhmZone","url":"https://www.ohmzone.space/short-circuit-calculator.html","description":"Maximum short-circuit current study: source, transformer and cable impedance, symmetrical and peak asymmetrical fault currents per IEEE 551 / ANSI C37.","inLanguage":"en","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -29,7 +50,7 @@
 <meta name="apple-mobile-web-app-title" content="OhmZone">
 <meta name="theme-color" content="#0a1728">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pizzip@3.1.6/dist/pizzip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/docxtemplater@3.47.2/js/docxtemplater.js"></script>
@@ -247,8 +268,8 @@ footer.note{
 }
 footer.note b{color:var(--ink-dim);}
 .lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
-.lang-switch button{border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
-.lang-switch button.active{background:#f2a93b;color:#1a1000;font-weight:700;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button.active, .lang-switch a.active {background:#f2a93b;color:#1a1000;font-weight:700;}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* OhmZone aesthetic unification 2026-12-19 */
 .diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
@@ -301,21 +322,21 @@ select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 *{box-sizing:border-box}
 img,svg{max-width:100%}
 </style>
-<script defer src="/_vercel/insights/script.js"></script>
-<!--seo20261220--><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/short-circuit-calculator.html?lang=en"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/short-circuit-calculator.html?lang=fr"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/short-circuit-calculator.html?lang=zh"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/short-circuit-calculator.html?lang=es"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/short-circuit-calculator.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Maximum Short-Circuit Current Study", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "url": "https://www.ohmzone.space/short-circuit-calculator.html", "description": "Maximum short-circuit current study: source, transformer and cable impedance, symmetrical and peak asymmetrical fault currents per IEEE 551 / ANSI C37.", "inLanguage": ["en", "fr", "zh-CN", "es"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "isPartOf": {"@type": "WebSite", "name": "OhmZone", "url": "https://www.ohmzone.space/"}}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script></head>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Maximum Short-Circuit Current Study","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/short-circuit-calculator.html","description":"Maximum short-circuit current study: source, transformer and cable impedance, symmetrical and peak asymmetrical fault currents per IEEE 551 / ANSI C37.","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"en"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/","inLanguage":"en"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
 <body>
-<a href="index.html" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
+<a href="/" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
 <div class="lang-switch no-print">
-  <button type="button" id="btn-en" class="active" onclick="setLang('en')">EN</button>
-  <button type="button" id="btn-fr" onclick="setLang('fr')">FR</button><button type="button" id="btn-zh" onclick="setLang('zh')">中文</button><button type="button" id="btn-es" onclick="setLang('es')">ES</button>
+  <a id="btn-en" class="active" href="/short-circuit-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}" aria-current="true">EN</a>
+  <a id="btn-fr" href="/fr/short-circuit-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" href="/zh/short-circuit-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" href="/es/short-circuit-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
 </div>
 
 <div class="titleblock">
   <div class="brand">
     <div class="mark">Isc</div>
     <div>
-      <h1 id="titleH1">Maximum Short-Circuit Current Study</h1>
-      <div class="sub" id="titleSub">Point-of-interconnection → cable → transformer → cable, series R–X (ohmic) method</div>
+      <h1 id="titleH1">Maximum Short-Circuit Current Study</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">Last updated: <time datetime="2026-12-22">2026-12-22</time></p>
+      <div class="sub" id="titleSub">Point-of-interconnection → cable → transformer → cable, series R–X (ohmic) method</div><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Often used together</h2><p>Pair this calculator with <a href="/motor-circuit-calculator.html">⚡ Motor Circuit (electrical)</a>, <a href="/battery-sizing-calculator.html">Battery Bank Sizing</a>, <a href="/cable-ampacity-calculator.html">Cable Ampacity — Lookup &amp; Correction</a> and <a href="/cable-tray-calculator.html">Cable Tray Fill</a>. For adjacent checks, see <a href="/conduit-fill-calculator.html">Conduit Fill Calculator</a>, <a href="/generator-motor-starting-calculator.html">Generator &amp; Transformer — Max DOL Motor HP</a> and <a href="/grounding-calculator.html">Grounding system design — IEEE 80-2013</a>.</p></section>
     </div>
   </div>
   <div class="stamp">
@@ -469,7 +490,7 @@ img,svg{max-width:100%}
         <div class="step-num">4</div>
         <div class="step-title" id="step4Title">Secondary Cable <span style="color:var(--ink-faint)" id="optionalTag2">(optional)</span><small id="step4Small">Between transformer secondary and equipment</small></div>
         <label class="switch" onclick="event.stopPropagation()">
-          <input type="checkbox" id="cable2On" checked><span class="track"></span>
+          <input type="checkbox" id="cable2On" checked=""><span class="track"></span>
         </label>
       </div>
       <div class="step-body">
@@ -513,7 +534,7 @@ img,svg{max-width:100%}
           <select id="groundType">
             <option value="solid" id="optSolid">Solidly grounded</option>
             <option value="lrg" id="optLrg">Low-resistance grounded (LRG)</option>
-            <option value="hrg" selected id="optHrg">High-resistance grounded (HRG)</option>
+            <option value="hrg" selected="" id="optHrg">High-resistance grounded (HRG)</option>
           </select>
         </label>
         <div id="ngrFields">
@@ -577,11 +598,11 @@ img,svg{max-width:100%}
     <div class="panel no-print" style="border:none;background:transparent;">
       <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;font-size:11.5px;color:var(--ink-dim);">
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-          <input type="checkbox" id="includeLedger" checked style="width:auto;">
+          <input type="checkbox" id="includeLedger" checked="" style="width:auto;">
           <span id="lblIncludeLedger">Include Calculation Ledger in report</span>
         </label>
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-          <input type="checkbox" id="includeLogo" checked style="width:auto;">
+          <input type="checkbox" id="includeLogo" checked="" style="width:auto;">
           <span id="lblIncludeLogo">Include OhmZone brand mark in report</span>
         </label>
       </div>
@@ -607,7 +628,13 @@ img,svg{max-width:100%}
   </div>
 </div>
 
-<footer class="note" id="footerNote">
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/short-circuit-calculator.html" data-oz-cite-copied="Copied to clipboard." data-oz-cite-failed="Copy failed — select the text above and copy it manually." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Cite this calculator</h2><p>Choose a format to copy a ready-made citation with a link to this page.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Plain text</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Maximum Short-Circuit Current Study. OhmZone. Available at: https://www.ohmzone.space/short-circuit-calculator.html (accessed 2026-12-24).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Maximum Short-Circuit Current Study. OhmZone. Available at: https://www.ohmzone.space/short-circuit-calculator.html (accessed __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/short-circuit-calculator.html"&gt;Maximum Short-Circuit Current Study — OhmZone&lt;/a&gt;. Accessed __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-short-circuit-calculator,
+  author   = {{OhmZone}},
+  title    = {{Maximum Short-Circuit Current Study}},
+  url      = {https://www.ohmzone.space/short-circuit-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="Related calculators"><h2>Related calculators</h2><ul><li><a href="/harmonic-emission-calculator.html">Harmonic Emission Assessment</a></li><li><a href="/load-diagram.html">Plant Load Single-Line</a></li><li><a href="/lv-cable-selection-calculator.html">LV Equipment Cable Selection</a></li><li><a href="/mv-transformer-cable-calculator.html">MV Transformer — Primary Cable Sizing</a></li><li><a href="/pfc-capacitor-calculator.html">Power Factor Correction — Capacitor Sizing</a></li><li><a href="/protection-coordination-calculator.html">Protection Coordination / TCC Study</a></li><li><a href="/transformer_sizing_tool.html">Small Transformer — Cable Sizing &amp; Protection</a></li><li><a href="/voltage_drop_calculator.html">Voltage Drop</a></li><li><a href="/">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav><footer class="note" id="footerNote">
   <b>Method notes.</b> This tool sums resistance and reactance vectorially (not just impedance magnitudes) per the guidance in IEEE Std 242 (Buff Book) / IEEE Std 551 (Violet Book) recommended practice for short-circuit calculations in industrial and commercial power systems, then refers upstream impedance to the secondary voltage base using Z₂ = Z₁·(V₂/V₁)². Transformer %Z / X-R defaults are typical values consistent with ANSI/IEEE C57.12.00 and C57.12.26 standard impedance levels and the IEEE 242 suggested X/R table — they are <b>not</b> a specific manufacturer's factory test result; always substitute the nameplate %Z and X/R once a unit is selected (tolerance per ANSI/IEEE C57.12.00 §9 is ±7.5% for two-winding units, ±10% for autotransformers/3-winding units). Cable resistance and reactance values are taken from NEC Chapter 9, Table 9 (600 V cables, 3-phase, 60 Hz, 75°C, three single conductors in conduit) — the CSA C22.1 (Canadian Electrical Code Part I) Appendix D tables follow the same underlying methodology for Canadian installations; consult the applicable table directly for conductor sizes or configurations beyond this reference set. The peak (crest) asymmetrical current factor κ uses the IEC 60909-0 approximation κ = 1.02 + 0.98·e^(−3R/X); ANSI/IEEE C37.010 multiplying-factor tables should be used instead when sizing ANSI-rated switchgear. This tool is for preliminary planning only — a stamped short-circuit / coordination study by a qualified engineer is required before equipment is specified or purchased.
 </footer>
 
@@ -1608,6 +1635,7 @@ const UI = {
 
 function applyStaticI18n(){
   const L = UI[currentLang];
+  document.querySelectorAll('[placeholder^="e.g."]').forEach(function(el){if(!el.dataset.ozPh)el.dataset.ozPh=el.getAttribute('placeholder');var t=el.dataset.ozPh;var M={'e.g. Your company':{fr:'ex. : Votre entreprise',zh:'例如：您的公司',es:'ej.: Su empresa'},'e.g. Tray CT-104 fill check':{fr:'ex. : Chemin de câbles CT-104',zh:'例如：桥架 CT-104 填充校核',es:'ej.: Bandeja CT-104'},'e.g. Substation grounding grid':{fr:'ex. : Grille de mise à la terre du poste',zh:'例如：变电站接地网',es:'ej.: Malla de puesta a tierra de la subestación'},'e.g. Main substation grid':{fr:'ex. : Grille principale du poste',zh:'例如：主变电站接地网',es:'ej.: Malla principal de la subestación'}};el.setAttribute('placeholder',(M[t]&&M[t][currentLang])||(currentLang==='fr'?t.replace('e.g.','ex. :'):currentLang==='zh'?t.replace('e.g.','例如：'):currentLang==='es'?t.replace('e.g.','ej.:'):t));});
   document.getElementById('titleH1').textContent = L.titleH1;
   document.getElementById('titleSub').textContent = L.titleSub;
   document.getElementById('lblDwg').textContent = L.lblDwg;
@@ -1820,5 +1848,27 @@ function setLang(lang){
   upd();
 })();
 </script>
-</body>
-</html>
+
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>

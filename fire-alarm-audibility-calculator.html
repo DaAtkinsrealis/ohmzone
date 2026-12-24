@@ -1,25 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<html lang="en"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fire Alarm Audibility &amp; Line Loss — NFPA 72 Calculator — OhmZone</title>
 <meta name="description" content="Fire alarm audibility and line loss calculator per NFPA 72: sound pressure levels and circuit loss for notification appliances.">
-<link rel="canonical" href="https://www.ohmzone.space/fire-alarm-audibility-calculator.html">
+<link rel="canonical" href="https://www.ohmzone.space/fire-alarm-audibility-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/fire-alarm-audibility-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/fire-alarm-audibility-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/fire-alarm-audibility-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/fire-alarm-audibility-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/fire-alarm-audibility-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OhmZone">
-<meta property="og:title" content="Fire Alarm Audibility &amp; Line Loss — NFPA 72">
+<meta property="og:title" content="Fire Alarm Audibility &amp; Line Loss — NFPA 72 Calculator — OhmZone">
 <meta property="og:description" content="Fire alarm audibility and line loss calculator per NFPA 72: sound pressure levels and circuit loss for notification appliances.">
 <meta property="og:url" content="https://www.ohmzone.space/fire-alarm-audibility-calculator.html">
 <meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
 <meta property="og:image:width" content="620">
 <meta property="og:image:height" content="545">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Fire Alarm Audibility &amp; Line Loss — NFPA 72">
+<meta name="twitter:title" content="Fire Alarm Audibility &amp; Line Loss — NFPA 72 Calculator — OhmZone">
 <meta name="twitter:description" content="Fire alarm audibility and line loss calculator per NFPA 72: sound pressure levels and circuit loss for notification appliances.">
 <meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fire Alarm Audibility &amp; Line Loss — NFPA 72","url":"https://www.ohmzone.space/fire-alarm-audibility-calculator.html","description":"Fire alarm audibility and line loss calculator per NFPA 72: sound pressure levels and circuit loss for notification appliances."}</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fire Alarm Audibility & Line Loss — NFPA 72 Calculator — OhmZone","url":"https://www.ohmzone.space/fire-alarm-audibility-calculator.html","description":"Fire alarm audibility and line loss calculator per NFPA 72: sound pressure levels and circuit loss for notification appliances.","inLanguage":"en","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -29,7 +50,7 @@
 <meta name="apple-mobile-web-app-title" content="OhmZone">
 <meta name="theme-color" content="#0a1728">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pizzip@3.1.6/dist/pizzip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/docxtemplater@3.47.2/js/docxtemplater.js"></script>
@@ -49,8 +70,8 @@ body{background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),line
 a{color:var(--trace);}
 input:focus-visible, select:focus-visible, button:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
 .lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
-.lang-switch button{border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
-.lang-switch button.active{background:var(--trace);color:#04120f;font-weight:700;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button.active, .lang-switch a.active {background:var(--trace);color:#04120f;font-weight:700;}
 
 .titleblock{border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(17,26,42,.9),rgba(13,20,32,.7));padding:18px 22px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between;}
 .titleblock .brand{display:flex;align-items:baseline;gap:12px;}
@@ -206,21 +227,21 @@ select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 *{box-sizing:border-box}
 img,svg{max-width:100%}
 </style>
-<script defer src="/_vercel/insights/script.js"></script>
-<!--seo20261220--><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/fire-alarm-audibility-calculator.html?lang=en"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fire-alarm-audibility-calculator.html?lang=fr"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/fire-alarm-audibility-calculator.html?lang=zh"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/fire-alarm-audibility-calculator.html?lang=es"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/fire-alarm-audibility-calculator.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Fire Alarm Audibility & Line Loss", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "url": "https://www.ohmzone.space/fire-alarm-audibility-calculator.html", "description": "Fire alarm audibility and line loss calculator per NFPA 72: sound pressure levels and circuit loss for notification appliances.", "inLanguage": ["en", "fr", "zh-CN", "es"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "isPartOf": {"@type": "WebSite", "name": "OhmZone", "url": "https://www.ohmzone.space/"}}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script></head>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fire Alarm Audibility & Line Loss","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/fire-alarm-audibility-calculator.html","description":"Fire alarm audibility and line loss calculator per NFPA 72: sound pressure levels and circuit loss for notification appliances.","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"en"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/","inLanguage":"en"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
 <body>
-<a href="index.html" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
+<a href="/" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
 <div class="lang-switch no-print">
-  <button type="button" id="btn-en" class="active" onclick="setLang('en')">EN</button>
-  <button type="button" id="btn-fr" onclick="setLang('fr')">FR</button><button type="button" id="btn-zh" onclick="setLang('zh')">中文</button><button type="button" id="btn-es" onclick="setLang('es')">ES</button>
+  <a id="btn-en" class="active" href="/fire-alarm-audibility-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}" aria-current="true">EN</a>
+  <a id="btn-fr" href="/fr/fire-alarm-audibility-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" href="/zh/fire-alarm-audibility-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" href="/es/fire-alarm-audibility-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
 </div>
 
 <div class="titleblock">
   <div class="brand">
     <div class="mark">FA</div>
     <div>
-      <h1 id="titleH1">Fire Alarm Audibility & Line Loss</h1>
-      <div class="sub" id="titleSub">Notification audibility and audio circuit loss — NFPA 72 Chapter 18</div>
+      <h1 id="titleH1">Fire Alarm Audibility &amp; Line Loss</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">Last updated: <time datetime="2026-12-22">2026-12-22</time></p>
+      <div class="sub" id="titleSub">Notification audibility and audio circuit loss — NFPA 72 Chapter 18</div><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Often used together</h2><p>Pair this calculator with <a href="/encoder-speed-calculator.html">Encoder Pulse &amp; Line Speed</a>, <a href="/load-diagram.html">Plant Load Single-Line</a>, <a href="/sprinkler-hydraulic-calculator.html">Sprinkler Hydraulics</a> and <a href="/shaft-torque-power-calculator.html">Shaft Torque &amp; Power</a>. For adjacent checks, see <a href="/bearing-life-calculator.html">Bearing Life L10</a>, <a href="/gear-ratio-calculator.html">Gear Ratio &amp; Centre Distance</a> and <a href="/beam-deflection-calculator.html">Beam Deflection</a>.</p></section>
     </div>
   </div>
   <div class="stamp">
@@ -252,7 +273,7 @@ img,svg{max-width:100%}
         </label>
         <label class="field"><b id="lblMode">Notification mode</b>
           <select id="modeSel">
-            <option value="public" selected>Public mode</option>
+            <option value="public" selected="">Public mode</option>
             <option value="private">Private mode</option>
           </select>
         </label>
@@ -324,7 +345,7 @@ img,svg{max-width:100%}
           <label class="field"><b id="lblAwgAudio">Wire gauge (AWG, copper)</b>
             <select id="awgAudioSel">
               <option value="18">18 AWG</option>
-              <option value="16" selected>16 AWG</option>
+              <option value="16" selected="">16 AWG</option>
               <option value="14">14 AWG</option>
               <option value="12">12 AWG</option>
             </select>
@@ -367,11 +388,11 @@ img,svg{max-width:100%}
     <div class="panel no-print" style="border:none;background:transparent;">
       <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;font-size:11.5px;color:var(--ink-dim);">
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-          <input type="checkbox" id="includeLedger" checked style="width:auto;">
+          <input type="checkbox" id="includeLedger" checked="" style="width:auto;">
           <span id="lblIncludeLedger">Include Calculation Ledger in report</span>
         </label>
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-          <input type="checkbox" id="includeLogo" checked style="width:auto;">
+          <input type="checkbox" id="includeLogo" checked="" style="width:auto;">
           <span id="lblIncludeLogo">Include OhmZone brand mark in report</span>
         </label>
       </div>
@@ -1070,6 +1091,35 @@ function setLang(lang){
   upd();
 })();
 </script>
-<nav class="seo-related" aria-label="Related calculators" style="max-width:1040px;margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25)"><h2 style="font-size:16px;margin:0 0 8px" data-en="Related calculators" data-fr="Calculateurs connexes" data-zh="相关计算器" data-es="Calculadoras relacionadas">Related calculators</h2><ul style="margin:0;padding-left:18px;line-height:1.9"><li><a href="fire-alarm-battery-calculator.html" data-en="Fire Alarm Battery Sizing" data-fr="Dimensionnement de batterie d&#x27;alarme incendie" data-zh="火灾报警电池选型计算" data-es="Dimensionamiento de batería de alarma de incendio">Fire Alarm Battery Sizing</a></li><li><a href="fire-alarm-voltage-drop-calculator.html" data-en="Fire Alarm Voltage Drop &amp; NAC Load" data-fr="Chute de tension et charge NAC d&#x27;alarme incendie" data-zh="火灾报警电压降与 NAC 负荷" data-es="Caída de tensión de alarma de incendio y carga NAC">Fire Alarm Voltage Drop &amp; NAC Load</a></li><li><a href="fire-alarm-detector-spacing-calculator.html" data-en="Fire Alarm Detector Spacing &amp; Coverage" data-fr="Espacement et couverture des détecteurs d&#x27;alarme incendie" data-zh="火灾报警探测器间距与覆盖" data-es="Espaciamiento y cobertura de detectores de alarma de incendio">Fire Alarm Detector Spacing &amp; Coverage</a></li><li><a href="fire-alarm-strobe-candela-calculator.html" data-en="Fire Alarm Strobe Candela &amp; Coverage" data-fr="Candelas d&#x27;alarme incendie" data-zh="火灾报警闪灯 Candela 选型" data-es="Candelas de alarma de incendio">Fire Alarm Strobe Candela &amp; Coverage</a></li><li><a href="fire-alarm-slc-loop-calculator.html" data-en="Fire Alarm SLC Loop Capacity &amp; Wiring" data-fr="Boucle SLC alarme incendie" data-zh="火灾报警SLC 回路校核" data-es="Bucle SLC de alarma">Fire Alarm SLC Loop Capacity &amp; Wiring</a></li><li><a href="index.html" data-en="All OhmZone calculators — Canada / CSA / ASHRAE" data-fr="Tous les calculateurs OhmZone — Canada / CSA / ASHRAE" data-zh="全部 OhmZone 计算器 — Canada / CSA / ASHRAE" data-es="Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav>
-</body>
-</html>
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/fire-alarm-audibility-calculator.html" data-oz-cite-copied="Copied to clipboard." data-oz-cite-failed="Copy failed — select the text above and copy it manually." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Cite this calculator</h2><p>Choose a format to copy a ready-made citation with a link to this page.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Plain text</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Fire Alarm Audibility &amp; Line Loss. OhmZone. Basis: NFPA 72. Available at: https://www.ohmzone.space/fire-alarm-audibility-calculator.html (accessed 2026-12-24).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Fire Alarm Audibility &amp; Line Loss. OhmZone. Basis: NFPA 72. Available at: https://www.ohmzone.space/fire-alarm-audibility-calculator.html (accessed __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/fire-alarm-audibility-calculator.html"&gt;Fire Alarm Audibility &amp; Line Loss — OhmZone&lt;/a&gt;. Basis: NFPA 72. Accessed __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-fire-alarm-audibility-calculator,
+  author   = {{OhmZone}},
+  title    = {{Fire Alarm Audibility \&amp; Line Loss}},
+  url      = {https://www.ohmzone.space/fire-alarm-audibility-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__},
+  note     = {Basis: NFPA 72}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="Related calculators"><h2>Related calculators</h2><ul><li><a href="/fire-alarm-battery-calculator.html">Fire Alarm Battery Sizing</a></li><li><a href="/fire-alarm-voltage-drop-calculator.html">Fire Alarm Voltage Drop &amp; NAC Load</a></li><li><a href="/fire-alarm-detector-spacing-calculator.html">Fire Alarm Detector Spacing &amp; Coverage</a></li><li><a href="/fire-alarm-strobe-candela-calculator.html">Fire Alarm Strobe Candela &amp; Coverage</a></li><li><a href="/fire-alarm-slc-loop-calculator.html">Fire Alarm SLC Loop Capacity &amp; Wiring</a></li><li><a href="/bolt-torque-calculator.html">Bolt Tightening Torque</a></li><li><a href="/analog-scaling-calculator.html">Analog Scaling 4–20 mA / 0–10 V</a></li><li><a href="/plc-io-planner-calculator.html">PLC I/O Spare &amp; Module Planner</a></li><li><a href="/">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav>
+
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>

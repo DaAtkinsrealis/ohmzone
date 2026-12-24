@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caída de tensión según CSA C22.1 — OhmZone</title>
+<meta name="description" content="Calcula la caída de tensión en conductores de cobre y aluminio según CSA C22.1, con comprobación de ampacidad, corrección por temperatura y registro de cálculo completo. Calculadora CSA de caída de tensión para Canadá: calculadora de caída de tensión (Québec, CSA C22.1).">
+<link rel="canonical" href="https://www.ohmzone.space/es/voltage_drop_calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/voltage_drop_calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/voltage_drop_calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/voltage_drop_calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/voltage_drop_calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/voltage_drop_calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Caída de tensión según CSA C22.1 — OhmZone">
+<meta property="og:description" content="Calcula la caída de tensión en conductores de cobre y aluminio según CSA C22.1, con comprobación de ampacidad, corrección por temperatura y registro de cálculo completo. Calculadora CSA de caída de tensión para Canadá: calculadora de caída de tensión (Québec, CSA C22.1).">
+<meta property="og:url" content="https://www.ohmzone.space/es/voltage_drop_calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Caída de tensión según CSA C22.1 — OhmZone">
+<meta name="twitter:description" content="Calcula la caída de tensión en conductores de cobre y aluminio según CSA C22.1, con comprobación de ampacidad, corrección por temperatura y registro de cálculo completo. Calculadora CSA de caída de tensión para Canadá: calculadora de caída de tensión (Québec, CSA C22.1).">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Caída de tensión según CSA C22.1 — OhmZone","url":"https://www.ohmzone.space/es/voltage_drop_calculator.html","description":"Calcula la caída de tensión en conductores de cobre y aluminio según CSA C22.1, con comprobación de ampacidad, corrección por temperatura y registro de cálculo completo. Calculadora CSA de caída de tensión para Canadá: calculadora de caída de tensión (Québec, CSA C22.1).","inLanguage":"es","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OhmZone">
+<meta name="theme-color" content="#0a1728">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+  :root{
+    --navy-950:#0B1F33;
+    --blue:#3b9eff;
+    --blue-soft:#1a3a5c;
+    --navy-900:#0F2942;
+    --navy-800:#173A5C;
+    --navy-700:#254C74;
+    --paper:#0a1120;
+    --paper-card:#111a2a;
+    --line:#233350;
+    --ink:#e7edf7;
+    --ink-soft:#8fa8c2;
+    --copper:#d9853a;
+    --copper-soft:#e8b57d;
+    --copper-tint:#2e2015;
+    --aluminum:#a8b4c4;
+    --good:#43c17e;
+    --warn:#e3a83b;
+    --bad:#ff5d77;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    line-height:1.5;
+  }
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;margin:0 0 8px 0;color:var(--ink);letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .app{display:flex;min-height:100vh;}
+
+  /* ---- Sidebar ---- */
+  .sidebar{
+    width:250px;flex-shrink:0;background:var(--navy-950);color:#DCE6F0;
+    padding:28px 20px;display:flex;flex-direction:column;gap:26px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{
+    width:34px;height:34px;border-radius:8px;
+    background:linear-gradient(135deg,var(--copper),var(--copper-soft));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk';font-weight:700;color:var(--ink);font-size:15px;
+  }
+  .brand-text{font-family:'Space Grotesk';font-weight:600;font-size:15px;color:#fff;line-height:1.2;}
+  .brand-text span{display:block;font-family:'IBM Plex Mono';font-weight:400;font-size:10.5px;color:#8FA6BF;letter-spacing:.06em;margin-top:2px;}
+
+  .steps{display:flex;flex-direction:column;gap:2px;}
+  .step-btn{
+    display:flex;align-items:flex-start;gap:12px;padding:11px 10px;border-radius:8px;
+    cursor:pointer;border:none;background:transparent;color:#B7C6D8;text-align:left;
+    font-family:'Inter';font-size:13.5px;transition:background .15s ease;
+  }
+  .step-btn:hover{background:var(--navy-900);}
+  .step-btn.active{background:var(--blue);color:#04101c;}
+  .step-btn.done .step-num{background:var(--blue);color:#04101c;}
+  .step-num{
+    width:22px;height:22px;border-radius:50%;background:var(--navy-800);color:#B7C6D8;
+    display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono';font-size:11px;flex-shrink:0;margin-top:1px;
+  }
+  .step-btn.active .step-num{background:var(--blue);color:#04101c;}
+  .step-label b{display:block;font-weight:600;}
+  .step-label small{display:block;color:#7C90A8;font-size:11.5px;margin-top:1px;}
+  .step-btn.active .step-label small{color:#04101c;}
+
+  .sidebar-foot{margin-top:auto;font-size:11px;color:#5C7189;font-family:'IBM Plex Mono';line-height:1.6;border-top:1px solid var(--navy-800);padding-top:14px;}
+
+  /* ---- Main ---- */
+  .main{flex:1;padding:36px 44px 80px;max-width:980px;}
+  .panel{display:none;}
+  .panel.active{display:block;animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+  .eyebrow{font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-bottom:6px;font-weight:600;}
+  .panel-head{margin-bottom:28px;}
+  .panel-head p{color:var(--ink-soft);max-width:640px;margin-top:6px;}
+
+  .card{background:var(--paper-card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px;}
+  .card h3{font-size:15.5px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+
+  label.field{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-bottom:14px;}
+  input,select{
+    font-family:'IBM Plex Mono';font-size:14px;color:var(--ink);
+    border:1px solid var(--line);border-radius:7px;padding:9px 11px;background:var(--paper-card);
+  }
+  input:focus,select:focus{outline:2px solid var(--copper-soft);outline-offset:1px;border-color:var(--copper);}
+  input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--copper-soft);outline-offset:1px;}
+  select{font-family:'Inter';}
+
+  .choice-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .choice{
+    border:1.5px solid var(--line);border-radius:8px;padding:10px 16px;cursor:pointer;
+    font-size:13.5px;font-weight:600;color:var(--ink-soft);background:var(--paper-card);transition:.15s;
+  }
+  .choice:hover{border-color:var(--copper-soft);}
+  .choice.selected{border-color:var(--blue);background:var(--blue-soft);color:var(--ink);}
+
+  .mode-card{
+    border:1.5px solid var(--line);border-radius:var(--radius);padding:20px;cursor:pointer;background:var(--paper-card);
+    display:flex;flex-direction:column;gap:8px;transition:.15s;
+  }
+  .mode-card:hover{border-color:var(--copper-soft);}
+  .mode-card.selected{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft);}
+  .mode-card .tag{font-family:'IBM Plex Mono';font-size:11px;color:var(--copper);font-weight:600;letter-spacing:.04em;}
+  .mode-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+
+  .btn{
+    font-family:'Inter';font-weight:600;font-size:13.5px;border-radius:8px;padding:11px 20px;
+    border:1.5px solid var(--blue);background:var(--blue);color:#04101c;cursor:pointer;
+  }
+  .btn.secondary{background:transparent;color:var(--ink);}
+  .btn.copper{background:var(--copper);border-color:var(--copper);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .btn-row{display:flex;gap:12px;margin-top:26px;}
+
+  table{width:100%;border-collapse:collapse;font-family:'IBM Plex Mono';font-size:12.5px;}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);}
+  th{color:var(--ink-soft);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.03em;}
+  tr.hl{background:var(--copper-tint);}
+  tr.hl td{font-weight:600;}
+  .table-wrap{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:8px;}
+
+  .callout{border-left:3px solid var(--copper);background:var(--copper-tint);padding:14px 16px;border-radius:0 8px 8px 0;font-size:13.5px;color:var(--ink);margin:16px 0;}
+  .callout.info{border-color:var(--navy-700);background:#E4EAF1;color:#0B1F33;}
+  .callout.bad{border-color:var(--bad);background:#F6DEDA;color:#0B1F33;}
+  .callout.good{border-color:var(--good);background:#DCF0E7;color:#0B1F33;}
+
+  /* Gauge */
+  .gauge-wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap;}
+  .gauge-numbers{display:flex;flex-direction:column;gap:10px;}
+  .num-block b{display:block;font-family:'Space Grotesk';font-size:26px;color:var(--ink);}
+  .num-block span{font-size:11.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em;}
+
+  .result-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+  .stat{background:var(--paper-card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;}
+  .stat span{font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em;}
+  .stat b{display:block;font-family:'Space Grotesk';font-size:22px;margin-top:4px;color:var(--ink);}
+  .stat b.pass{color:var(--good);}
+  .stat b.fail{color:var(--bad);}
+
+  .export-row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;}
+  .export-btn{
+    display:flex;align-items:center;gap:9px;border:1.5px solid var(--navy-950);border-radius:8px;
+    padding:11px 18px;background:var(--paper-card);cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ink);
+  }
+  .export-btn:hover{background:var(--blue);color:#04101c;}
+
+  .report-preview{background:var(--paper-card);border:1px solid var(--line);border-radius:var(--radius);padding:34px;margin-top:22px;}
+  .report-preview h2{font-size:19px;border-bottom:2px solid var(--copper);padding-bottom:10px;margin-bottom:14px;}
+  .report-preview .sub{font-family:'IBM Plex Mono';font-size:11px;color:var(--ink-soft);margin-bottom:22px;}
+  .report-section{margin-bottom:26px;}
+  .report-section h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--copper);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px;}
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:13px;}
+  .kv div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding:4px 0;}
+  .kv div span:last-child{font-family:'IBM Plex Mono';font-weight:600;color:var(--ink);}
+
+  .db-toolbar{display:flex;gap:10px;margin-bottom:12px;align-items:center;flex-wrap:wrap;}
+  .pill{font-family:'IBM Plex Mono';font-size:11px;background:var(--blue);color:#04101c;padding:4px 10px;border-radius:20px;}
+
+  @media print{
+    .sidebar,.no-print{display:none !important;}
+    .main{padding:0;max-width:none;}
+    .panel{display:none !important;}
+    #printArea{display:block !important;}
+    .report-preview{border:none;padding:0;box-shadow:none;}
+    .report-page{page-break-after:always;}
+    /* Printed reports stay light-on-white regardless of the on-screen dark
+       theme — this is what actually goes on paper, not a screen surface. */
+    html,body{background:#fff !important;}
+    .report-page, .report-preview, #printArea{background:#fff !important; color:#12233A !important;}
+    .report-page h1,.report-page h2,.report-page h3,.report-page h4{color:#0B1F33 !important;}
+    .report-page .kv div span:last-child{color:#0B1F33 !important;}
+    .report-page .callout{background:#F6E3CE !important; color:#0B1F33 !important;}
+    .report-page .sub{color:#4C6079 !important;}
+  }
+  #printArea{display:none;}
+
+  @media (max-width:780px){
+    .app{flex-direction:column;min-height:0;}
+    .sidebar{width:100%;flex-shrink:1;padding:16px 16px 14px;gap:14px;}
+    .steps{flex-direction:row;flex-wrap:wrap;gap:6px;}
+    .step-btn{flex:1 1 auto;padding:8px 9px;font-size:12px;gap:8px;}
+    .step-label small{display:none;}
+    .sidebar-foot{display:none;}
+    .main{padding:18px 14px 60px;max-width:none;}
+    .grid2,.grid3,.mode-grid{grid-template-columns:1fr;gap:10px;}
+    .result-summary{grid-template-columns:repeat(2,1fr);gap:10px;}
+    .card{padding:16px;}
+    .kv{grid-template-columns:1fr;gap:4px 0;}
+  }
+  @media (max-width:480px){
+    .result-summary{grid-template-columns:1fr;}
+    .report-preview{padding:18px;}
+    .export-btn{flex:1 1 100%;justify-content:center;}
+    .num-block b{font-size:22px;}
+    .gauge-wrap{gap:16px;}
+  }
+
+  .lang-switch{display:flex;align-items:center;background:var(--navy-900);border:1px solid var(--navy-800);border-radius:16px;padding:3px;gap:2px;font-family:'IBM Plex Mono';font-size:11px;}
+  .lang-switch button, .lang-switch a {border:none;background:transparent;color:#B7C6D8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+  .lang-switch button.active, .lang-switch a.active {background:var(--blue);color:#04101c;font-weight:700;}
+  .home-link{font-family:'IBM Plex Mono';font-size:11px;color:#7C90A8;text-decoration:none;border-bottom:1px dotted #7C90A8;}
+  .home-link:hover{color:var(--copper-soft);}
+  .brand-row{display:flex;align-items:center;justify-content:space-between;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.panel-head h2{font-size:2em;line-height:1.15}/* OhmZone aesthetic unification 2026-12-19 */
+.diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+body{font-size:15px;line-height:1.6;letter-spacing:.002em}
+.panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+.sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
+label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
+input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+input{padding-right:14px;font-family:var(--mono)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
+.io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
+.io-row label{min-height:2.7em}
+.io-total{padding-top:34px;text-align:right;font-size:17px}
+.io-del{margin-top:30px;height:48px;border-color:rgba(248,113,113,.45);color:#FCA5A5;background:rgba(127,29,29,.14)}
+.io-del:hover{background:rgba(127,29,29,.3)}
+.io-sub{font-size:12px!important}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
+</style>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Voltage Drop","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/es/voltage_drop_calculator.html","description":"Calcula la caída de tensión en conductores de cobre y aluminio según CSA C22.1, con comprobación de ampacidad, corrección por temperatura y registro de cálculo completo. Calculadora CSA de caída de tensión para Canadá: calculadora de caída de tensión (Québec, CSA C22.1).","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"es"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/es/","inLanguage":"es"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><script type="application/ld+json" id="ohmzone-howto">{"@context":"https://schema.org","@type":"HowTo","name":"Calculate voltage drop per CSA C22.1","description":"Calcula la caída de tensión en conductores de cobre y aluminio según CSA C22.1, con comprobación de ampacidad, corrección por temperatura y registro de cálculo completo. Calculadora CSA de caída de tensión para Canadá: calculadora de caída de tensión (Québec, CSA C22.1).","step":[{"@type":"HowToStep","text":"Apply VD = k·I·L·(R·cosφ + X·sinφ)/1000 with the entered inputs.","inLanguage":"es"},{"@type":"HowToStep","text":"Verify against the cited standard edition and manufacturer data before final design.","inLanguage":"es"}],"inLanguage":"es"}</script>
+<meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar no-print">
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-mark">Vd</div>
+        <div class="brand-text" id="brandText">Estudio de caída de tensión<span>CSA C22.1 · CEC PARTE I</span></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <a class="home-link no-print" href="/es/">← OhmZone</a>
+      <div class="lang-switch no-print" role="group" aria-label="Language">
+        <a id="btn-en" class="" href="/voltage_drop_calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
+        <a id="btn-fr" href="/fr/voltage_drop_calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" href="/zh/voltage_drop_calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" class="active" href="/es/voltage_drop_calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}" aria-current="true">ES</a>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;">
+      <span class="home-link no-print" style="border-bottom:none;cursor:default;" id="unitLabel">Unidades de longitud</span>
+      <div class="lang-switch no-print" role="group" aria-label="Unidades de longitud" id="unitToggle">
+        <button type="button" id="btn-m" class="active" onclick="setUnit('m')">m</button>
+        <button type="button" id="btn-ft" onclick="setUnit('ft')">ft</button>
+      </div>
+    </div>
+    <div class="steps" id="stepNav"><button class="step-btn active" onclick="tryGoStep(0)">
+      <span class="step-num">1</span>
+      <span class="step-label"><b>Referencia CSA</b><small>Conceptos de caída de tensión</small></span>
+    </button><button class="step-btn " onclick="tryGoStep(1)">
+      <span class="step-num">2</span>
+      <span class="step-label"><b>Configuración del sistema</b><small>Tensión · fase · material</small></span>
+    </button><button class="step-btn " onclick="tryGoStep(2)">
+      <span class="step-num">3</span>
+      <span class="step-label"><b>Tipo de cálculo</b><small>Elegir qué resolver</small></span>
+    </button><button class="step-btn " onclick="tryGoStep(3)">
+      <span class="step-num">4</span>
+      <span class="step-label"><b>Datos de entrada</b><small>Carga, longitud y datos del cable</small></span>
+    </button><button class="step-btn " onclick="tryGoStep(4)">
+      <span class="step-num">5</span>
+      <span class="step-label"><b>Resultados e informe</b><small>Exportar PDF / Word / Excel</small></span>
+    </button></div>
+    <div class="sidebar-foot" id="sidebarFoot">Los valores de referencia se compilan para estimación en ingeniería. Confirme con las tablas vigentes de CSA C22.1 y las fichas técnicas del fabricante antes del diseño final.</div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- STEP 1: CSA INTRO -->
+    <div class="panel active" id="panel-0">
+      <div class="panel-head">
+        <div class="eyebrow" id="p0-eyebrow">01 · Referencia</div>
+        <h1 id="p0-h1">Caída de tensión según CSA C22.1</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">Última actualización: <time datetime="2026-12-22">2026-12-22</time></p>
+        <p id="p0-intro">Esta página abre cada informe generado. Expone por qué se verifica la caída de tensión y la fórmula que utiliza esta herramienta.</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Se usan a menudo juntos</h2><p>Combínala con <a href="/es/cable-ampacity-calculator.html">Ampacidad del cable — Consulta y corrección</a>, <a href="/es/generator-motor-starting-calculator.html">Generador y transformador — HP máx arranque directo</a>, <a href="/es/grounding-calculator.html">Diseño del sistema de puesta a tierra: IEEE 80-2013</a> y <a href="/es/conduit-fill-calculator.html">Calculadora de llenado de conducto</a>. Para comprobaciones cercanas, consulta <a href="/es/lv-cable-selection-calculator.html">Selección de cables para equipos de BT</a>, <a href="/es/battery-sizing-calculator.html">Dimensionamiento del banco de baterías</a> y <a href="/es/cable-tray-calculator.html">Llenado de bandeja portacables</a>.</p></section>
+      </div>
+
+      <div class="card">
+        <h3 id="p0-h3a">Por qué se comprueba</h3>
+        <p id="p0-pa">Una caída de tensión excesiva priva a los equipos conectados de la tensión para la que fueron diseñados: los motores se calientan y pierden par, la iluminación se atenúa, las cargas electrónicas funcionan mal y los elementos calefactores rinden menos. CSA C22.1 (el Código Eléctrico Canadiense, Parte I) aborda esto mediante la Regla 8-102 y la nota asociada del Apéndice B.</p>
+        <div class="callout info" id="p0-callout"><b id="p0-callout-b">Regla 8-102 (obligatoria):</b> <span id="p0-callout-rest">la caída de tensión no debe superar <b>3%</b> ni en el alimentador ni en el circuito derivado por separado, y no debe superar un total combinado de <b>5%</b> desde el punto de servicio/suministro hasta el punto de utilización más lejano.</span>
+        </div>
+        <p id="p0-pb">La Regla 8-102 es obligatoria (la nota del Apéndice B explica su aplicación) y la autoridad competente puede aplicar límites más estrictos específicos del proyecto; confirme siempre el porcentaje objetivo con la especificación aplicable antes de confiar en el valor predeterminado de esta herramienta.</p>
+      </div>
+
+      <div class="card">
+        <h3 id="p0-h3b">La fórmula que aplica esta herramienta</h3>
+        <p id="p0-pc">La caída de tensión se calcula a partir de la resistencia (R) y la reactancia (X) del conductor, la corriente, la longitud de ida del circuito y el ángulo del factor de potencia de la carga θ:</p>
+        <div class="table-wrap" style="max-height:none;">
+          <table>
+            <tbody><tr><th id="p0-th1">Sistema</th><th id="p0-th2">Fórmula</th></tr>
+            <tr><td id="p0-r1">DC</td><td class="mono">Vd = 2 × I × L × R</td></tr>
+            <tr><td id="p0-r2">CA — monofásica</td><td class="mono">Vd = 2 × I × L × (R·cosθ + X·sinθ)</td></tr>
+            <tr><td id="p0-r3">CA — trifásica</td><td class="mono">Vd = √3 × I × L × (R·cosθ + X·sinθ)</td></tr>
+          </tbody></table>
+        </div>
+        <p style="margin-top:12px;" id="p0-pd">Donde <b>I</b> es la corriente de carga (A), <b>L</b> es la longitud de ida del conductor (km) y <b>R</b>/<b>X</b> provienen de la tabla de resistencia/reactancia del conductor para el material y la clase de temperatura elegidos (según la metodología del Apéndice D de CSA C22.1, Tabla D3). La caída porcentual es <span class="mono">Vd ÷ Vsystem × 100</span>.</p>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn copper" id="p0-start-btn" onclick="goStep(1)">Iniciar un cálculo →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: SYSTEM SETUP -->
+    <div class="panel" id="panel-1">
+      <div class="panel-head">
+        <div class="eyebrow" id="p1-eyebrow">02 · Configuración del sistema</div>
+        <h2 id="p1-h1">Describa el sistema eléctrico</h2>
+        <p id="p1-intro">Estas opciones definen la tabla de resistencia/reactancia y la fórmula de caída de tensión utilizadas aguas abajo.</p>
+      </div>
+
+      <div class="card">
+        <h3 id="p1-h3a">Tensión del sistema</h3>
+        <div class="choice-row" id="voltagePresets"><div class="choice " onclick="(pickVoltage)(120)">120V</div><div class="choice " onclick="(pickVoltage)(208)">208V</div><div class="choice " onclick="(pickVoltage)(240)">240V</div><div class="choice " onclick="(pickVoltage)(277)">277V</div><div class="choice " onclick="(pickVoltage)(347)">347V</div><div class="choice " onclick="(pickVoltage)(480)">480V</div><div class="choice " onclick="(pickVoltage)(600)">600V</div></div>
+        <label class="field" style="max-width:220px;margin-top:14px;" id="p1-custom-label">O ingrese una tensión personalizada (V) <input type="number" id="customVoltage" placeholder="p. ej. 415" min="1">
+        </label>
+      </div>
+
+      <div class="card">
+        <h3 id="p1-h3b">Tipo de sistema</h3>
+        <div class="choice-row" id="systemTypeRow"><div class="choice " onclick="(pickSystemType)('1P')">CA — monofásico</div><div class="choice " onclick="(pickSystemType)('3P')">CA — trifásico</div><div class="choice " onclick="(pickSystemType)('DC')">CC</div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3 id="p1-h3c">Material del conductor</h3>
+          <div class="choice-row" id="materialRow"><div class="choice " onclick="(pickMaterial)('Cu')">Cobre</div><div class="choice " onclick="(pickMaterial)('Al')">Aluminio</div></div>
+        </div>
+        <div class="card">
+          <h3 id="p1-h3d">Temperatura nominal del aislamiento</h3>
+          <div class="choice-row" id="tempRow"><div class="choice " onclick="(pickTemp)(75)">75°C</div><div class="choice " onclick="(pickTemp)(90)">90°C</div></div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn secondary" id="p1-back-btn" onclick="goStep(0)">← Atrás</button>
+        <button class="btn copper" id="toStep2" onclick="goStep(2)" disabled="">Elegir cálculo →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: MODE -->
+    <div class="panel" id="panel-2">
+      <div class="panel-head">
+        <div class="eyebrow" id="p2-eyebrow">03 · Tipo de cálculo</div>
+        <h2 id="p2-h1">¿Qué necesita encontrar?</h2>
+      </div>
+      <div class="mode-grid" id="modeGrid">
+    <div class="mode-card " onclick="pickMode('size')">
+      <div class="tag">MODE 1</div>
+      <h3>Calibre mínimo del conductor</h3>
+      <p style="color:var(--ink-soft);font-size:13px;margin:0;">A partir de la corriente de carga y la longitud del recorrido, encontrar el conductor más pequeño que mantiene la caída dentro del objetivo y soporta la corriente.</p>
+    </div>
+    <div class="mode-card " onclick="pickMode('distance')">
+      <div class="tag">MODE 2</div>
+      <h3>Longitud máxima del circuito</h3>
+      <p style="color:var(--ink-soft);font-size:13px;margin:0;">A partir de un calibre de conductor elegido y la corriente de carga, encontrar el recorrido más largo que se mantiene dentro de la caída objetivo.</p>
+    </div>
+    <div class="mode-card " onclick="pickMode('percent')">
+      <div class="tag">MODE 3</div>
+      <h3>Caída de tensión en %</h3>
+      <p style="color:var(--ink-soft);font-size:13px;margin:0;">A partir de un calibre de conductor y una longitud de recorrido existentes, calcular la caída de tensión resultante y su porcentaje.</p>
+    </div></div>
+      <div class="btn-row">
+        <button class="btn secondary" id="p2-back-btn" onclick="goStep(1)">← Atrás</button>
+        <button class="btn copper" id="toStep3" onclick="goStep(3)" disabled="">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: INPUTS + DATABASE -->
+    <div class="panel" id="panel-3">
+      <div class="panel-head">
+        <div class="eyebrow" id="p3-eyebrow">04 · Entradas</div>
+        <h2 id="modeTitle">Calculation inputs</h2>
+        <p id="modeDesc"></p>
+      </div>
+
+      <div class="card">
+        <h3 id="p3-h3a">Carga y circuito</h3>
+        <div class="grid3" id="dynamicInputs"></div>
+      </div>
+
+      <div class="card">
+        <h3 id="p3-h3b">Base de datos de referencia de cables <span class="pill" style="margin-left:8px;" id="p3-pill">datos de ejemplo — verifique antes de usar</span></h3>
+        <p style="color:var(--ink-soft);font-size:13px;margin-top:-4px;" id="p3-dbnote">Valores representativos de R/X y ampacidad base compilados según la metodología de la Tabla D3 / Tablas 2 y 4 de CSA C22.1, más algunas referencias ilustrativas de cables norteamericanos. R se tabula a 75 °C y se corrige a la clasificación de temperatura seleccionada (Cu ×1.048 a 90 °C, Al ×1.050 a 90 °C). No sustituye una ficha técnica del fabricante.</p>
+        <div class="db-toolbar">
+          <span class="pill" id="dbFilterPill"></span>
+        </div>
+        <div class="table-wrap">
+          <table id="cableTable"></table>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn secondary" id="p3-back-btn" onclick="goStep(2)">← Atrás</button>
+        <button class="btn copper" id="p3-calc-btn" onclick="runCalculation()">Calcular →</button>
+      </div>
+    </div>
+
+    <!-- STEP 5: RESULTS -->
+    <div class="panel" id="panel-4">
+      <div class="panel-head">
+        <div class="eyebrow" id="p4-eyebrow">05 · Resultados e informe</div>
+        <h2 id="p4-h1">Resultados</h2> <span class="pill" id="p4-pill">datos de ejemplo — verifique antes de usar</span>
+      </div>
+
+      <div id="resultsArea"></div>
+
+      <div class="card no-print">
+        <h3 id="p4-h3a">Exportar informe</h3>
+        <p style="color:var(--ink-soft);font-size:13px;" id="p4-exportnote">El informe comienza con la página de referencia CSA del Paso 1, seguida de la configuración de su sistema y resultados.</p>
+        <div class="export-row">
+          <button class="export-btn" onclick="window.print()" id="p4-print-btn">🖨 Imprimir / Guardar como PDF</button>
+          <button class="export-btn" onclick="exportWord()" id="p4-word-btn">📄 Descargar Word (.doc)</button>
+          <button class="export-btn" onclick="exportExcel()" id="p4-excel-btn">📊 Descargar Excel (.xlsx)</button>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <h3 id="p4-h3b">Guardar / cargar este cálculo</h3>
+        <div class="export-row" style="align-items:center;">
+          <button class="export-btn" onclick="saveScheme()" id="p4-save-btn">💾 Guardar esquema</button>
+          <select id="loadSchemeSelect" onchange="loadScheme(this.value)" style="padding:9px 12px;border-radius:8px;" aria-label="Cargar un esquema guardado"><option value="">— Cargar un esquema guardado —</option></select>
+          <button class="export-btn" onclick="deleteScheme()" id="p4-delete-btn">🗑 Eliminar seleccionados</button>
+        </div>
+      </div>
+
+      <div class="report-preview" id="reportPreview"></div>
+
+      <div class="btn-row no-print">
+        <button class="btn secondary" id="p4-back-btn" onclick="goStep(3)">← Ajustar entradas</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+<script>
+/* =====================================================================
+   CABLE / CONDUCTOR REFERENCE DATABASE
+   Representative Ω/km resistance & reactance and base ampacity values,
+   compiled for estimation purposes per the CSA C22.1 Table D3 / Table 2 & 4
+   methodology. Verify against the current Code tables and manufacturer
+   data before final design.
+===================================================================== */
+const CONDUCTORS = [
+ {size:"14 AWG", area:2.08,  cuR:10.50, cuX:0.190, alR:null,  alX:null,  cuAmp75:20,  cuAmp90:25,  alAmp75:null, alAmp90:null},
+ {size:"12 AWG", area:3.31,  cuR:6.61,  cuX:0.177, alR:10.80, alX:0.177, cuAmp75:25,  cuAmp90:30,  alAmp75:20,  alAmp90:25},
+ {size:"10 AWG", area:5.26,  cuR:4.15,  cuX:0.164, alR:6.79,  alX:0.164, cuAmp75:35,  cuAmp90:40,  alAmp75:30,  alAmp90:35},
+ {size:"8 AWG",  area:8.37,  cuR:2.61,  cuX:0.171, alR:4.28,  alX:0.171, cuAmp75:50,  cuAmp90:55,  alAmp75:40,  alAmp90:45},
+ {size:"6 AWG",  area:13.3,  cuR:1.64,  cuX:0.167, alR:2.69,  alX:0.167, cuAmp75:65,  cuAmp90:75,  alAmp75:50,  alAmp90:55},
+ {size:"4 AWG",  area:21.2,  cuR:1.03,  cuX:0.157, alR:1.69,  alX:0.157, cuAmp75:85,  cuAmp90:95,  alAmp75:65,  alAmp90:75},
+ {size:"3 AWG",  area:26.7,  cuR:0.820, cuX:0.154, alR:1.34,  alX:0.154, cuAmp75:100, cuAmp90:110, alAmp75:75,  alAmp90:85},
+ {size:"2 AWG",  area:33.6,  cuR:0.650, cuX:0.148, alR:1.07,  alX:0.148, cuAmp75:115, cuAmp90:130, alAmp75:90,  alAmp90:100},
+ {size:"1 AWG",  area:42.4,  cuR:0.516, cuX:0.151, alR:0.847, alX:0.151, cuAmp75:130, cuAmp90:145, alAmp75:100, alAmp90:115},
+ {size:"1/0 AWG",area:53.5,  cuR:0.410, cuX:0.144, alR:0.673, alX:0.144, cuAmp75:150, cuAmp90:170, alAmp75:120, alAmp90:135},
+ {size:"2/0 AWG",area:67.4,  cuR:0.325, cuX:0.141, alR:0.535, alX:0.141, cuAmp75:175, cuAmp90:195, alAmp75:135, alAmp90:150},
+ {size:"3/0 AWG",area:85.0,  cuR:0.258, cuX:0.138, alR:0.424, alX:0.138, cuAmp75:200, cuAmp90:225, alAmp75:155, alAmp90:175},
+ {size:"4/0 AWG",area:107.2, cuR:0.205, cuX:0.135, alR:0.337, alX:0.135, cuAmp75:230, cuAmp90:260, alAmp75:180, alAmp90:205},
+ {size:"250 kcmil",area:127, cuR:0.174, cuX:0.135, alR:0.286, alX:0.135, cuAmp75:255, cuAmp90:290, alAmp75:205, alAmp90:230},
+ {size:"300 kcmil",area:152, cuR:0.145, cuX:0.130, alR:0.238, alX:0.130, cuAmp75:285, cuAmp90:320, alAmp75:230, alAmp90:260},
+ {size:"350 kcmil",area:177, cuR:0.124, cuX:0.130, alR:0.204, alX:0.130, cuAmp75:310, cuAmp90:350, alAmp75:250, alAmp90:280},
+ {size:"400 kcmil",area:203, cuR:0.108, cuX:0.128, alR:0.178, alX:0.128, cuAmp75:335, cuAmp90:380, alAmp75:270, alAmp90:305},
+ {size:"500 kcmil",area:253, cuR:0.0867,cuX:0.128, alR:0.142, alX:0.128, cuAmp75:380, cuAmp90:430, alAmp75:310, alAmp90:350},
+];
+
+const MANUFACTURER_SAMPLES = [
+ {mfr:"Nexans",        series:"RW90 XLPE 600V",     material:"Copper",   note:"Sample reference — confirm current datasheet"},
+ {mfr:"Nexans",        series:"RW90 XLPE 600V",     material:"Aluminum", note:"Sample reference — confirm current datasheet"},
+ {mfr:"General Cable / Prysmian", series:"RWU90 XLPE, direct-bury", material:"Copper", note:"Sample reference — confirm current datasheet"},
+ {mfr:"Southwire",     series:"TECK90 600V armoured", material:"Copper", note:"Sample reference — confirm current datasheet"},
+ {mfr:"Cerrowire",     series:"RW90 XLPE 600V",     material:"Aluminum", note:"Sample reference — confirm current datasheet"},
+];
+
+/* ===================== STATE ===================== */
+const state = {
+  step:0,
+  voltage:null,
+  systemType:null,     // '1P' | '3P' | 'DC'
+  material:null,        // 'Cu' | 'Al'
+  tempRating:null,      // 75 | 90
+  mode:null,            // 'size' | 'distance' | 'percent'
+  unit:(function(){ try{ const u=localStorage.getItem('ohmzone-unit'); return (u==='m'||u==='ft')?u:'m'; }catch(e){ return 'm'; } })(),
+  inputs:{},
+  result:null,
+};
+
+/* Length unit: lengths are stored internally in metres; the m/ft toggle only
+   changes how they are entered and displayed. */
+const FT_PER_M = 3.28084;
+function lenDisplay(m){ return state.unit==='ft' ? m*FT_PER_M : m; }
+function lenToM(v){ return state.unit==='ft' ? v/FT_PER_M : v; }
+function lenStr(m, digits){ return lenDisplay(m).toFixed(digits===undefined?1:digits)+' '+state.unit; }
+function lenInputVal(){ const v = state.inputs.length; return (v===undefined||v===null||v==='') ? '' : lenDisplay(v).toFixed(1); }
+
+function setUnit(u){
+  if(u!=='m' && u!=='ft') return;
+  // snapshot any typed inputs first, converting the length from the old unit
+  const cur = document.getElementById('in_current'), pf = document.getElementById('in_pf'),
+        tgt = document.getElementById('in_target'), par = document.getElementById('in_parallel'),
+        len = document.getElementById('in_length');
+  if(cur && cur.value) state.inputs.current = parseFloat(cur.value);
+  if(pf && pf.value) state.inputs.pf = parseFloat(pf.value);
+  if(tgt && tgt.value) state.inputs.target = parseFloat(tgt.value);
+  if(par && par.value) state.inputs.parallel = parseInt(par.value)||1;
+  if(len && len.value) state.inputs.length = lenToM(parseFloat(len.value));
+  state.unit = u;
+  try { localStorage.setItem('ohmzone-unit', u); } catch(e) {}
+  const bm = document.getElementById('btn-m'), bf = document.getElementById('btn-ft');
+  if(bm) bm.classList.toggle('active', u==='m');
+  if(bf) bf.classList.toggle('active', u==='ft');
+  if(state.step===3) renderDynamicInputs();
+  if(state.step===4 && state.result) renderResults();
+}
+
+let currentLang = 'en';
+
+const STEPS_I18N = {
+  en: [
+    {label:"CSA Reference", sub:"Voltage drop basics"},
+    {label:"System Setup", sub:"Voltage · phase · material"},
+    {label:"Calculation Type", sub:"Choose what to solve"},
+    {label:"Inputs", sub:"Load, length & cable data"},
+    {label:"Results & Report", sub:"Export PDF / Word / Excel"},
+  ],
+  fr: [
+    {label:"Référence CSA", sub:"Notions de base"},
+    {label:"Configuration du système", sub:"Tension · phase · matériau"},
+    {label:"Type de calcul", sub:"Choisir l'objectif"},
+    {label:"Données", sub:"Charge, longueur et câbles"},
+    {label:"Résultats et rapport", sub:"Exporter PDF / Word / Excel"},
+  ],
+  zh:[{label:"CSA 参考",sub:"电压降基础"},{label:"系统设置",sub:"电压 · 相数 · 材料"},{label:"计算类型",sub:"选择求解目标"},{label:"输入",sub:"负荷、长度与电缆数据"},{label:"结果与报告",sub:"导出 PDF / Word / Excel"}],
+  es:[{label:"Referencia CSA",sub:"Conceptos de caída de tensión"},{label:"Configuración del sistema",sub:"Tensión · fase · material"},{label:"Tipo de cálculo",sub:"Elegir qué resolver"},{label:"Datos de entrada",sub:"Carga, longitud y datos del cable"},{label:"Resultados e informe",sub:"Exportar PDF / Word / Excel"}]
+};
+function STEPS(){ return STEPS_I18N[currentLang]; }
+
+const VOLTAGE_PRESETS = [120,208,240,277,347,480,600];
+const PF_PRESETS_I18N = {
+  en: [{l:"Motor", v:0.8}, {l:"Lighting", v:1.0}, {l:"Heating", v:1.0}, {l:"Mixed", v:0.9}],
+  fr: [{l:"Moteur", v:0.8}, {l:"Éclairage", v:1.0}, {l:"Chauffage", v:1.0}, {l:"Mixte", v:0.9}],
+  zh:[{l:"电动机",v:0.8},{l:"照明",v:1.0},{l:"加热",v:1.0},{l:"混合",v:0.9}],
+  es:[{l:"Motor",v:0.8},{l:"Iluminación",v:1.0},{l:"Calefacción",v:1.0},{l:"Mixta",v:0.9}]
+};
+function PF_PRESETS(){ return PF_PRESETS_I18N[currentLang]; }
+const SYSTEM_TYPES_I18N = {
+  en: [{k:"1P",l:"AC — Single Phase"},{k:"3P",l:"AC — Three Phase"},{k:"DC",l:"DC"}],
+  fr: [{k:"1P",l:"CA — Monophasé"},{k:"3P",l:"CA — Triphasé"},{k:"DC",l:"CC"}],
+  zh:[{k:"1P",l:"交流 — 单相"},{k:"3P",l:"交流 — 三相"},{k:"DC",l:"直流"}],
+  es:[{k:"1P",l:"CA — monofásico"},{k:"3P",l:"CA — trifásico"},{k:"DC",l:"CC"}]
+};
+function SYSTEM_TYPES(){ return SYSTEM_TYPES_I18N[currentLang]; }
+const MATERIALS_I18N = {
+  en: [{k:"Cu",l:"Copper"},{k:"Al",l:"Aluminum"}],
+  fr: [{k:"Cu",l:"Cuivre"},{k:"Al",l:"Aluminium"}],
+  zh:[{k:"Cu",l:"铜"},{k:"Al",l:"铝"}],
+  es:[{k:"Cu",l:"Cobre"},{k:"Al",l:"Aluminio"}]
+};
+function MATERIALS(){ return MATERIALS_I18N[currentLang]; }
+const TEMPS = [{k:75,l:"75°C"},{k:90,l:"90°C"}];
+
+const MODES_I18N = {
+  en: [
+   {k:"size", tag:"MODE 1", title:"Minimum conductor size", desc:"Given the load current and the run length, find the smallest conductor that keeps drop within target and carries the current."},
+   {k:"distance", tag:"MODE 2", title:"Maximum circuit length", desc:"Given a chosen conductor size and load current, find the longest run that stays within the target drop."},
+   {k:"percent", tag:"MODE 3", title:"Voltage drop %", desc:"Given an existing conductor size and run length, calculate the resulting voltage drop and percentage."},
+  ],
+  fr: [
+   {k:"size", tag:"MODE 1", title:"Section minimale du conducteur", desc:"À partir du courant de charge et de la longueur du parcours, trouver le plus petit conducteur qui respecte la cible de chute et supporte le courant."},
+   {k:"distance", tag:"MODE 2", title:"Longueur maximale du circuit", desc:"À partir d'une section de conducteur choisie et du courant de charge, trouver le parcours le plus long qui respecte la cible de chute."},
+   {k:"percent", tag:"MODE 3", title:"Chute de tension en %", desc:"À partir d'une section de conducteur et d'une longueur de parcours existantes, calculer la chute de tension résultante et son pourcentage."},
+  ],
+  zh:[{k:"size",tag:"MODE 1",title:"最小导线规格",desc:"根据负荷电流和线路长度，找出使电压降在目标内且能承载电流的最小导线。"},{k:"distance",tag:"MODE 2",title:"最大电路长度",desc:"根据选定的导线规格和负荷电流，找出仍在目标电压降内的最长线路。"},{k:"percent",tag:"MODE 3",title:"电压降 %",desc:"根据现有导线规格和线路长度，计算所得电压降及其百分比。"}],
+  es:[{k:"size",tag:"MODE 1",title:"Calibre mínimo del conductor",desc:"A partir de la corriente de carga y la longitud del recorrido, encontrar el conductor más pequeño que mantiene la caída dentro del objetivo y soporta la corriente."},{k:"distance",tag:"MODE 2",title:"Longitud máxima del circuito",desc:"A partir de un calibre de conductor elegido y la corriente de carga, encontrar el recorrido más largo que se mantiene dentro de la caída objetivo."},{k:"percent",tag:"MODE 3",title:"Caída de tensión en %",desc:"A partir de un calibre de conductor y una longitud de recorrido existentes, calcular la caída de tensión resultante y su porcentaje."}]
+};
+function MODES(){ return MODES_I18N[currentLang]; }
+
+/* ===================== RENDER: SIDEBAR ===================== */
+function renderStepNav(){
+  const el = document.getElementById('stepNav');
+  el.innerHTML = STEPS().map((s,i)=>{
+    const cls = i===state.step?'active':(i<state.step?'done':'');
+    return `<button class="step-btn ${cls}" onclick="tryGoStep(${i})">
+      <span class="step-num">${i+1}</span>
+      <span class="step-label"><b>${s.label}</b><small>${s.sub}</small></span>
+    </button>`;
+  }).join('');
+}
+function tryGoStep(i){ if(i<=state.step || i<=maxReachable()) goStep(i); }
+function maxReachable(){
+  if(state.mode) return 4;
+  if(state.systemType && state.material && state.tempRating && state.voltage) return 3;
+  if(state.systemType && state.material && state.tempRating) return 2;
+  return 1;
+}
+function goStep(i){
+  state.step = i;
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+i).classList.add('active');
+  renderStepNav();
+  if(i===3){ renderDynamicInputs(); renderCableTable(); }
+  if(i===4){ renderResults(); populateSchemeSelect(); }
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+
+/* ===================== RENDER: STEP 2 SETUP ===================== */
+function renderChoiceRow(containerId, items, currentKey, onPick){
+  const el = document.getElementById(containerId);
+  el.innerHTML = items.map(it=>{
+    const key = it.k!==undefined?it.k:it;
+    const label = it.l!==undefined?it.l:it;
+    const sel = (currentKey===key)?'selected':'';
+    return `<div class="choice ${sel}" onclick="(${onPick})(${typeof key==='string'?`'${key}'`:key})">${label}</div>`;
+  }).join('');
+}
+function pickVoltage(v){ state.voltage=v; document.getElementById('customVoltage').value=''; renderSetupStep(); }
+function pickSystemType(k){ state.systemType=k; renderSetupStep(); }
+function pickMaterial(k){ state.material=k; renderSetupStep(); }
+function pickTemp(k){ state.tempRating=k; renderSetupStep(); }
+
+function renderSetupStep(){
+  renderChoiceRow('voltagePresets', VOLTAGE_PRESETS.map(v=>({k:v,l:v+'V'})), state.voltage, 'pickVoltage');
+  renderChoiceRow('systemTypeRow', SYSTEM_TYPES(), state.systemType, 'pickSystemType');
+  renderChoiceRow('materialRow', MATERIALS(), state.material, 'pickMaterial');
+  renderChoiceRow('tempRow', TEMPS, state.tempRating, 'pickTemp');
+  document.getElementById('toStep2').disabled = !(state.voltage && state.systemType && state.material && state.tempRating);
+}
+document.getElementById('customVoltage').addEventListener('input', e=>{
+  const v = parseFloat(e.target.value);
+  if(v>0){ state.voltage=v; renderChoiceRow('voltagePresets', VOLTAGE_PRESETS.map(v=>({k:v,l:v+'V'})), null, 'pickVoltage'); }
+  document.getElementById('toStep2').disabled = !(state.voltage && state.systemType && state.material && state.tempRating);
+});
+
+/* ===================== RENDER: STEP 3 MODE ===================== */
+function renderModeGrid(){
+  const el = document.getElementById('modeGrid');
+  el.innerHTML = MODES().map(m=>`
+    <div class="mode-card ${state.mode===m.k?'selected':''}" onclick="pickMode('${m.k}')">
+      <div class="tag">${m.tag}</div>
+      <h3>${m.title}</h3>
+      <p style="color:var(--ink-soft);font-size:13px;margin:0;">${m.desc}</p>
+    </div>`).join('');
+}
+function pickMode(k){
+  state.mode=k;
+  renderModeGrid();
+  document.getElementById('toStep3').disabled=false;
+}
+
+/* ===================== RENDER: STEP 4 INPUTS ===================== */
+function renderDynamicInputs(){
+  const m = MODES().find(x=>x.k===state.mode);
+  document.getElementById('modeTitle').textContent = m.title;
+  document.getElementById('modeDesc').textContent = m.desc;
+  const L = UI[currentLang];
+
+  // Only offer sizes that have R/X data for the selected material (e.g. no
+  // 14 AWG aluminum in the table — offering it used to yield 0 V / Infinity).
+  const sizeOptions = CONDUCTORS.filter(c=> state.material==='Cu' ? c.cuR!==null : c.alR!==null).map(c=>`<option value="${c.size}">${c.size}</option>`).join('');
+  let fields = `
+    <label class="field">${L.lblCurrent}
+      <input type="number" id="in_current" value="${state.inputs.current||''}" min="0" step="0.1">
+    </label>
+    <label class="field">${L.lblPf}
+      <input type="number" id="in_pf" value="${state.inputs.pf||0.9}" min="0.1" max="1" step="0.01">
+      <div class="pf-presets" style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;">
+        ${PF_PRESETS().map(p=>`<button type="button" class="pf-preset-btn" onclick="document.getElementById('in_pf').value=${p.v}" style="font-size:10.5px;padding:3px 8px;border-radius:10px;border:1px solid var(--navy-800,#1e3a56);background:transparent;color:#8fa8c2;cursor:pointer;">${p.l} (${p.v})</button>`).join('')}
+      </div>
+    </label>
+    <label class="field">${L.lblTarget}
+      <input type="number" id="in_target" value="${state.inputs.target|| (state.mode==='percent'?'':3)}" min="0.1" step="0.1">
+    </label>
+    <label class="field">${L.lblParallel}
+      <input type="number" id="in_parallel" value="${state.inputs.parallel||1}" min="1" max="8" step="1">
+      <div class="field-hint" style="font-size:10.5px;color:#8fa8c2;margin-top:2px;">${L.parallelHint}</div>
+    </label>`;
+
+  if(state.mode==='size'){
+    fields += `<label class="field">${L.lblLength} (${state.unit})
+      <input type="number" id="in_length" value="${lenInputVal()}" min="1">
+    </label>`;
+  } else if(state.mode==='distance'){
+    fields += `<label class="field">${L.lblSize}
+      <select id="in_size">${sizeOptions}</select>
+    </label>`;
+  } else { // percent
+    fields += `<label class="field">${L.lblSize}
+      <select id="in_size">${sizeOptions}</select>
+    </label>
+    <label class="field">${L.lblLength} (${state.unit})
+      <input type="number" id="in_length" value="${lenInputVal()}" min="1">
+    </label>`;
+  }
+  document.getElementById('dynamicInputs').innerHTML = fields;
+  if(document.getElementById('in_size') && state.inputs.size){ document.getElementById('in_size').value = state.inputs.size; }
+}
+
+function renderCableTable(){
+  const L = UI[currentLang];
+  const cu = state.material==='Cu';
+  document.getElementById('dbFilterPill').textContent =
+    `${cu?L.copper:L.aluminum} · ${state.tempRating ?? 75}°C ${L.insulation} · ${state.voltage}V ${state.systemType}`;
+  const rows = CONDUCTORS.filter(c=> cu ? c.cuR!==null : c.alR!==null).map(c=>{
+    const R = correctedR(cu?c.cuR:c.alR, state.material, state.tempRating), X = cu?c.cuX:c.alX;
+    const amp = state.tempRating===90 ? (cu?c.cuAmp90:c.alAmp90) : (cu?c.cuAmp75:c.alAmp75);
+    return `<tr><td>${c.size}</td><td>${c.area.toFixed(1)}</td><td>${R.toFixed(3)}</td><td>${X.toFixed(3)}</td><td>${amp} A</td></tr>`;
+  }).join('');
+  document.getElementById('cableTable').innerHTML = `
+    <tr><th>${L.thSize}</th><th>${L.thArea}</th><th>R (Ω/km, ${state.tempRating ?? 75}°C)</th><th>X (Ω/km)</th><th>${L.thAmpacity} (${state.tempRating ?? 75}°C)</th></tr>
+    ${rows}`;
+}
+
+/* ===================== CALCULATION ENGINE ===================== */
+/* Table R values are tabulated at 75 °C (CEC Table D3 basis). When the 90 °C insulation rating is
+   selected, resistance is corrected to the 90 °C conductor temperature:
+   R(T) = R(75) × (T + K) / (75 + K), K = 234.5 for copper, 228 for aluminum.
+   Reactance X is essentially temperature-independent and is not corrected. */
+const TEMP_K = {Cu: 234.5, Al: 228};
+function correctedR(R, material, tempC){
+  if(R === null || R === undefined) return R;
+  if(tempC === null || tempC === undefined) tempC = 75; // table basis: never scale by (null+K)/(75+K) = 0.758
+  const K = TEMP_K[material] || 234.5;
+  return R * (tempC + K) / (75 + K);
+}
+function getRX(size, material){
+  const c = CONDUCTORS.find(x=>x.size===size);
+  if(!c) return null;
+  const R = material==='Cu' ? c.cuR : c.alR;
+  const X = material==='Cu' ? c.cuX : c.alX;
+  return {R: correctedR(R, material, state.tempRating), X};
+}
+function getAmpacity(size, material, temp){
+  const c = CONDUCTORS.find(x=>x.size===size);
+  if(!c) return null;
+  if(material==='Cu') return temp===90?c.cuAmp90:c.cuAmp75;
+  return temp===90?c.alAmp90:c.alAmp75;
+}
+function multiplierFor(systemType){
+  if(systemType==='3P') return Math.sqrt(3);
+  return 2; // 1P and DC
+}
+function effectiveImpedance(R,X,pf,systemType){
+  if(systemType==='DC') return R;
+  const cos = pf, sin = Math.sqrt(Math.max(0,1-pf*pf));
+  return R*cos + X*sin;
+}
+function vdVolts(I, Lkm, R, X, pf, systemType){
+  const Ze = effectiveImpedance(R,X,pf,systemType);
+  return multiplierFor(systemType) * I * Lkm * Ze;
+}
+
+function runCalculation(){
+  const current = parseFloat(document.getElementById('in_current').value);
+  const pf = parseFloat(document.getElementById('in_pf').value);
+  const target = parseFloat(document.getElementById('in_target').value);
+  const parallel = Math.max(1, parseInt(document.getElementById('in_parallel').value) || 1);
+  state.inputs.current=current; state.inputs.pf=pf; state.inputs.target=target; state.inputs.parallel=parallel;
+
+  if(!current || current<=0){ alert(UI[currentLang].alertCurrent); return; }
+
+  if(state.mode==='size'){
+    const length = parseFloat(document.getElementById('in_length').value);
+    if(!length||length<=0){ alert(UI[currentLang].alertLength); return; }
+    state.inputs.length=lenToM(length);
+    const Lkm = state.inputs.length/1000;
+    const rows = CONDUCTORS.filter(c=> state.material==='Cu'?c.cuR!==null:c.alR!==null).map(c=>{
+      const {R,X} = getRX(c.size, state.material);
+      const Reff = R/parallel, Xeff = X/parallel;
+      const vd = vdVolts(current, Lkm, Reff, Xeff, pf, state.systemType);
+      const pct = vd/state.voltage*100;
+      const amp = getAmpacity(c.size, state.material, state.tempRating)*parallel;
+      return {size:c.size, R:Reff, X:Xeff, vd, pct, amp, ampOk: amp>=current, vdOk: pct<=target};
+    });
+    const chosen = rows.find(r=>r.ampOk && r.vdOk);
+    state.result = {mode:'size', rows, chosen};
+  }
+
+  if(state.mode==='distance'){
+    const size = document.getElementById('in_size').value;
+    state.inputs.size=size;
+    const rxD = getRX(size, state.material);
+    if(!rxD || rxD.R===null || rxD.X===null){ alert(UI[currentLang].alertNoData); return; }
+    const {R,X} = rxD;
+    const Reff = R/parallel, Xeff = X/parallel;
+    const Ze = effectiveImpedance(Reff,Xeff,pf,state.systemType);
+    const mult = multiplierFor(state.systemType);
+    const maxVd = target/100*state.voltage;
+    const maxLkm = maxVd/(mult*current*Ze);
+    const maxLm = maxLkm*1000;
+    const amp = getAmpacity(size, state.material, state.tempRating)*parallel;
+    state.result = {mode:'distance', size, R:Reff, X:Xeff, maxLm, amp, ampOk: amp>=current};
+  }
+
+  if(state.mode==='percent'){
+    const size = document.getElementById('in_size').value;
+    const length = parseFloat(document.getElementById('in_length').value);
+    if(!length||length<=0){ alert(UI[currentLang].alertLength); return; }
+    state.inputs.size=size; state.inputs.length=lenToM(length);
+    const Lkm = state.inputs.length/1000;
+    const rxP = getRX(size, state.material);
+    if(!rxP || rxP.R===null || rxP.X===null){ alert(UI[currentLang].alertNoData); return; }
+    const {R,X} = rxP;
+    const Reff = R/parallel, Xeff = X/parallel;
+    const vd = vdVolts(current, Lkm, Reff, Xeff, pf, state.systemType);
+    const pct = vd/state.voltage*100;
+    const amp = getAmpacity(size, state.material, state.tempRating)*parallel;
+    state.result = {mode:'percent', size, R:Reff, X:Xeff, vd, pct, amp, ampOk: amp>=current};
+  }
+
+  goStep(4);
+}
+
+/* ===================== RENDER: RESULTS ===================== */
+function statusTag(pct){
+  const L = UI[currentLang];
+  if(pct<=3) return {c:'good', l:L.statusGood};
+  if(pct<=5) return {c:'warn', l:L.statusWarn};
+  return {c:'bad', l:L.statusBad};
+}
+
+function upsizeAndRecalc(size){
+  state.inputs.size = size;
+  const parallel = state.inputs.parallel || 1;
+  const {R,X} = getRX(size, state.material);
+  const Reff = R/parallel, Xeff = X/parallel;
+  const Lkm = state.inputs.length/1000;
+  const vd = vdVolts(state.inputs.current, Lkm, Reff, Xeff, state.inputs.pf, state.systemType);
+  const pct = vd/state.voltage*100;
+  const amp = getAmpacity(size, state.material, state.tempRating)*parallel;
+  state.result = {mode:'percent', size, R:Reff, X:Xeff, vd, pct, amp, ampOk: amp>=state.inputs.current};
+  renderResults();
+}
+
+function schemeStoreKey(){ return 'ohmzone-vd-schemes'; }
+function getSchemes(){
+  try { return JSON.parse(localStorage.getItem(schemeStoreKey())||'{}'); } catch(e){ return {}; }
+}
+function setSchemes(obj){
+  try { localStorage.setItem(schemeStoreKey(), JSON.stringify(obj)); } catch(e){}
+}
+function saveScheme(){
+  const L = UI[currentLang];
+  const name = prompt(L.schemeNamePrompt);
+  if(!name) return;
+  const schemes = getSchemes();
+  schemes[name] = {
+    voltage: state.voltage, systemType: state.systemType, material: state.material,
+    tempRating: state.tempRating, mode: state.mode, inputs: state.inputs
+  };
+  setSchemes(schemes);
+  populateSchemeSelect();
+  alert(L.schemeSaved.replace('{name}', name));
+}
+function populateSchemeSelect(){
+  const sel = document.getElementById('loadSchemeSelect');
+  if(!sel) return;
+  const schemes = getSchemes();
+  const L = UI[currentLang];
+  sel.innerHTML = `<option value="">${L.schemeSelectPlaceholder}</option>` +
+    Object.keys(schemes).map(name=>`<option value="${name}">${name}</option>`).join('');
+}
+function loadScheme(name){
+  if(!name) return;
+  const schemes = getSchemes();
+  const s = schemes[name];
+  if(!s) return;
+  state.voltage = s.voltage; state.systemType = s.systemType; state.material = s.material;
+  state.tempRating = s.tempRating; state.mode = s.mode; state.inputs = s.inputs || {};
+  renderSetupStep(); renderModeGrid();
+  goStep(3);
+  renderDynamicInputs(); renderCableTable();
+  document.getElementById('toStep2').disabled = false;
+  document.getElementById('toStep3').disabled = false;
+}
+function deleteScheme(){
+  const sel = document.getElementById('loadSchemeSelect');
+  const name = sel.value;
+  if(!name) return;
+  const L = UI[currentLang];
+  if(!confirm(L.schemeDeleteConfirm.replace('{name}', name))) return;
+  const schemes = getSchemes();
+  delete schemes[name];
+  setSchemes(schemes);
+  populateSchemeSelect();
+}
+
+function renderResults(){
+  const r = state.result;
+  const target = state.inputs.target;
+  const L = UI[currentLang];
+  let html = '';
+
+  if(state.inputs.parallel && state.inputs.parallel>1){
+    html += `<div class="callout info" style="margin-bottom:12px;">${L.parallelNote.replace('{n}', state.inputs.parallel)}</div>`;
+  }
+
+  if(r.mode==='size'){
+    const c = r.chosen;
+    html += `<div class="result-summary">
+      <div class="stat"><span>${L.stRecSize}</span><b>${c?c.size:L.noneMet}</b></div>
+      <div class="stat"><span>${L.stDropAt}</span><b class="${c&&c.vdOk?'pass':'fail'}">${c?c.pct.toFixed(2)+'%':'—'}</b></div>
+      <div class="stat"><span>${L.stAmpacity} (${state.tempRating ?? 75}°C)</span><b>${c?c.amp+' A':'—'}</b></div>
+      <div class="stat"><span>${L.stTarget}</span><b>${target}%</b></div>
+    </div>`;
+    if(!c) html += `<div class="callout bad">${L.calloutNoSize.replace('{target}',target).replace('{current}',state.inputs.current)}</div>`;
+    html += `<div class="card"><h3>${L.allSizesEval}</h3><div class="table-wrap"><table>
+      <tr><th>${L.thSize}</th><th>R (Ω/km)</th><th>${L.thDrop}</th><th>${L.thAmpacity}</th><th>${L.thMeetsTarget}</th></tr>
+      ${r.rows.map(row=>`<tr class="${c&&row.size===c.size?'hl':''}"><td>${row.size}</td><td>${row.R.toFixed(3)}</td><td>${row.pct.toFixed(2)}%</td><td>${row.amp} A</td><td>${row.vdOk&&row.ampOk?'✓ '+L.yes:'✗ '+L.no}</td></tr>`).join('')}
+    </table></div></div>`;
+  }
+
+  if(r.mode==='distance'){
+    html += `<div class="result-summary">
+      <div class="stat"><span>${L.stConductor}</span><b>${r.size}</b></div>
+      <div class="stat"><span>${L.stMaxLength}</span><b>${lenStr(r.maxLm,1)}</b></div>
+      <div class="stat"><span>${L.stAmpCheck}</span><b class="${r.ampOk?'pass':'fail'}">${r.ampOk?L.ok:L.undersized}</b></div>
+      <div class="stat"><span>${L.stTarget}</span><b>${target}%</b></div>
+    </div>`;
+    if(!r.ampOk) html += `<div class="callout bad">${L.calloutUndersized.replace('{amp}',r.amp).replace('{current}',state.inputs.current)}</div>`;
+  }
+
+  if(r.mode==='percent'){
+    const st = statusTag(r.pct);
+    html += `<div class="result-summary">
+      <div class="stat"><span>${L.stConductor}</span><b>${r.size}</b></div>
+      <div class="stat"><span>${L.stVd}</span><b>${r.vd.toFixed(2)} V</b></div>
+      <div class="stat"><span>${L.stDropPct}</span><b class="${st.c==='good'?'pass':'fail'}">${r.pct.toFixed(2)}%</b></div>
+      <div class="stat"><span>${L.stAmpCheck}</span><b class="${r.ampOk?'pass':'fail'}">${r.ampOk?L.ok:L.undersized}</b></div>
+    </div>
+    <div class="callout ${st.c}">${st.l}</div>`;
+    if(st.c!=='good' || !r.ampOk){
+      const idx = CONDUCTORS.findIndex(c=>c.size===r.size);
+      const next = CONDUCTORS.slice(idx+1).find(c=> state.material==='Cu'?c.cuR!==null:c.alR!==null);
+      if(next){
+        html += `<div class="btn-row no-print" style="margin-top:8px;">
+          <button class="btn secondary" onclick="upsizeAndRecalc('${next.size}')">${L.upsizeBtn.replace('{size}', next.size)}</button>
+        </div>`;
+      }
+    }
+  }
+
+  document.getElementById('resultsArea').innerHTML = html;
+  document.getElementById('reportPreview').innerHTML = buildReportHTML();
+}
+function buildReportHTML(){
+  const r = state.result;
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  let resultBlock = '';
+  if(r.mode==='size'){
+    resultBlock = `<div class="kv">
+      <div><span>${L.repRecSize}</span><span>${r.chosen?r.chosen.size:L.noneMet}</span></div>
+      <div><span>${L.repResultingVd}</span><span>${r.chosen?r.chosen.pct.toFixed(2)+'%':'—'}</span></div>
+      <div><span>${L.repAmpAtRating}</span><span>${r.chosen?r.chosen.amp+' A':'—'}</span></div>
+      <div><span>${L.repTargetDrop}</span><span>${state.inputs.target}%</span></div>
+    </div>`;
+  } else if(r.mode==='distance'){
+    resultBlock = `<div class="kv">
+      <div><span>${L.repCondSize}</span><span>${r.size}</span></div>
+      <div><span>${L.repMaxLength}</span><span>${lenStr(r.maxLm,1)}</span></div>
+      <div><span>${L.repAmpCheck}</span><span>${r.ampOk?L.pass:L.undersizedLoad}</span></div>
+      <div><span>${L.repTargetDrop}</span><span>${state.inputs.target}%</span></div>
+    </div>`;
+  } else {
+    resultBlock = `<div class="kv">
+      <div><span>${L.repCondSize}</span><span>${r.size}</span></div>
+      <div><span>${L.repRunLength}</span><span>${lenStr(state.inputs.length,1)}</span></div>
+      <div><span>${L.repVd}</span><span>${r.vd.toFixed(2)} V</span></div>
+      <div><span>${L.repVdPct}</span><span>${r.pct.toFixed(2)}%</span></div>
+      <div><span>${L.repAmpCheck}</span><span>${r.ampOk?L.pass:L.undersizedLoad}</span></div>
+    </div>`;
+  }
+
+  return `
+  <div class="report-page">
+    <h2>${L.repTitle1}</h2>
+    <div class="sub">${L.repGenerated} ${today}</div>
+    <div class="report-section">
+      <h4>${L.repWhyChecked}</h4>
+      <p style="font-size:13.5px;">${L.repWhyBody}</p>
+      <h4 style="margin-top:18px;">${L.repFormulaUsed}</h4>
+      <p style="font-size:13.5px;" class="mono">
+        ${L.repFormulaLine}
+      </p>
+    </div>
+  </div>
+  <div class="report-page">
+    <h2>${L.repTitle2}</h2>
+    <div class="report-section">
+      <div class="kv">
+        <div><span>${L.repSysVoltage}</span><span>${state.voltage} V</span></div>
+        <div><span>${L.repSysType}</span><span>${state.systemType==='1P'?L.repAc1p:state.systemType==='3P'?L.repAc3p:L.repDc}</span></div>
+        <div><span>${L.repCondMaterial}</span><span>${state.material==='Cu'?L.copper:L.aluminum}</span></div>
+        <div><span>${L.repInsulation}</span><span>${state.tempRating ?? 75}°C</span></div>
+        <div><span>${L.repLoadCurrent}</span><span>${state.inputs.current} A</span></div>
+        <div><span>${L.repPf}</span><span>${state.inputs.pf}</span></div>
+        <div><span>${L.lblParallel}</span><span>${state.inputs.parallel||1}</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="report-page">
+    <h2>${L.repTitle3} — ${MODES().find(m=>m.k===state.mode).title}</h2>
+    <div class="report-section">${resultBlock}</div>
+    <div class="report-section">
+      <h4>${L.repDisclaimer}</h4>
+      <p style="font-size:12px;color:var(--ink-soft);">${L.repDisclaimerBody}</p>
+    </div>
+  </div>`;
+}
+
+/* ===================== EXPORTS ===================== */
+function exportWord(){
+  const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><meta charset="utf-8"><title>Voltage Drop Report</title></head>
+  <body style="font-family:Calibri,Arial,sans-serif;">${document.getElementById('reportPreview').innerHTML}<div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;">© 2026 OhmZone. All rights reserved.</div>
+<div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></div>
+<nav class="seo-related" aria-label="Related calculators" style="max-width:1040px;margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25)"><h2 style="font-size:16px;margin:0 0 8px" data-en="Related calculators" data-fr="Calculateurs connexes" data-zh="相关计算器" data-es="Calculadoras relacionadas">Related calculators</h2><ul style="margin:0;padding-left:18px;line-height:1.9"><li><a href="generator-motor-starting-calculator.html" data-en="Generator &amp; Transformer — Max DOL Motor HP" data-fr="Génératrice et transformateur — HP max démarrage direct" data-zh="发电机与变压器最大直接启动电机 HP" data-es="Generador y transformador — HP máx arranque directo">Generator &amp; Transformer — Max DOL Motor HP</a></li><li><a href="cable-tray-calculator.html" data-en="Cable Tray Fill" data-fr="Remplissage des chemins de câbles" data-zh="电缆桥架填充" data-es="Llenado de bandeja portacables">Cable Tray Fill</a></li><li><a href="load-diagram.html" data-en="Plant Load Single-Line" data-fr="Schéma unifilaire des charges" data-zh="工厂负荷单线图" data-es="Unifilar de carga de la planta">Plant Load Single-Line</a></li><li><a href="transformer_sizing_tool.html" data-en="Small Transformer — Cable Sizing &amp; Protection" data-fr="Petit transformateur — Câbles et protection" data-zh="小型变压器 — 电缆选型 &amp; 保护" data-es="Transformador pequeño — dimensionamiento de cables &amp; protección">Small Transformer — Cable Sizing &amp; Protection</a></li><li><a href="motor-circuit-calculator.html" data-en="Motor Circuit — Cable, Protection &amp; Starting Current" data-fr="Circuit moteur — Câbles, protection et démarrage" data-zh="电动机回路 — 电缆、保护 &amp; 起动电流" data-es="Circuito del motor — cable, protección &amp; corriente de arranque">Motor Circuit — Cable, Protection &amp; Starting Current</a></li><li><a href="index.html" data-en="All OhmZone calculators — Canada / CSA / ASHRAE" data-fr="Tous les calculateurs OhmZone — Canada / CSA / ASHRAE" data-zh="全部 OhmZone 计算器 — Canada / CSA / ASHRAE" data-es="Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav></body></html>`;
+  const blob = new Blob(['\ufeff', html], {type:'application/msword'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'voltage_drop_report.doc';
+  link.click();
+}
+
+function exportExcel(){
+  const L = UI[currentLang];
+  const wb = XLSX.utils.book_new();
+
+  const dbRows = [["Size","Area (mm2)","Cu R (Ω/km)","Cu X (Ω/km)","Al R (Ω/km)","Al X (Ω/km)",
+    "Cu Amp 75C","Cu Amp 90C","Al Amp 75C","Al Amp 90C"]];
+  CONDUCTORS.forEach(c=>dbRows.push([c.size,c.area,c.cuR,c.cuX,c.alR,c.alX,c.cuAmp75,c.cuAmp90,c.alAmp75,c.alAmp90]));
+  const wsDb = XLSX.utils.aoa_to_sheet(dbRows);
+  XLSX.utils.book_append_sheet(wb, wsDb, L.xlsCableDb);
+
+  const r = state.result;
+  const resRows = [[L.xlsParam,L.xlsValue],
+    [L.repSysVoltage+" (V)", state.voltage],
+    [L.repSysType, state.systemType],
+    [L.repCondMaterial, state.material],
+    [L.repInsulation+" (C)", state.tempRating ?? 75],
+    [L.repLoadCurrent+" (A)", state.inputs.current],
+    [L.repPf, state.inputs.pf],
+    [L.xlsMode, state.mode]];
+  if(r.mode==='size'){
+    resRows.push([L.repTargetDrop+" (%)", state.inputs.target],[L.repRunLength+" ("+state.unit+")", parseFloat(lenDisplay(state.inputs.length).toFixed(1))]);
+    resRows.push([L.xlsRecSize, r.chosen?r.chosen.size:L.noneMet]);
+    resRows.push([L.xlsResultingDrop+" (%)", r.chosen?r.chosen.pct.toFixed(2):"—"]);
+  } else if(r.mode==='distance'){
+    resRows.push([L.repTargetDrop+" (%)", state.inputs.target],[L.repCondSize, r.size]);
+    resRows.push([L.xlsMaxLength+" ("+state.unit+")", parseFloat(lenDisplay(r.maxLm).toFixed(1))]);
+  } else {
+    resRows.push([L.repCondSize, r.size],[L.repRunLength+" ("+state.unit+")", parseFloat(lenDisplay(state.inputs.length).toFixed(1))]);
+    resRows.push([L.repVd+" (V)", r.vd.toFixed(2)],[L.repVdPct+" (%)", r.pct.toFixed(2)]);
+  }
+  const wsRes = XLSX.utils.aoa_to_sheet(resRows);
+  XLSX.utils.book_append_sheet(wb, wsRes, L.xlsCalculation);
+
+  if(r.mode==='size'){
+    const evalRows = [[L.thSize,"R (Ω/km)",L.xlsDropPct,L.xlsAmpacityA,L.xlsMeetsTarget]];
+    r.rows.forEach(row=>evalRows.push([row.size,row.R,row.pct.toFixed(2),row.amp,(row.vdOk&&row.ampOk)?L.yes:L.no]));
+    const wsEval = XLSX.utils.aoa_to_sheet(evalRows);
+    XLSX.utils.book_append_sheet(wb, wsEval, L.xlsSizesEval);
+  }
+
+  XLSX.writeFile(wb, "voltage_drop_report.xlsx");
+}
+
+/* ===================== INIT ===================== */
+const UI = {
+  en: {
+    brandLine1:"Voltage Drop Studio", brandLine2:"CSA C22.1 · CEC PART I",
+    sidebarFoot:"Reference values are compiled for engineering estimation. Confirm against the current CSA C22.1 tables and manufacturer datasheets before final design.",
+    unitLabel:"Length units",
+    p0eyebrow:"01 · Reference", p0h1:"Voltage drop under CSA C22.1",
+    p0intro:"This page opens every generated report. It sets out why voltage drop is checked, and the formula this tool uses.",
+    p0h3a:"Why it's checked",
+    p0pa:"Excess voltage drop starves connected equipment of the voltage it was designed for — motors run hot and lose torque, lighting dims, electronic loads misbehave, and heating elements under-perform. CSA C22.1 (the Canadian Electrical Code, Part I) addresses this through Rule 8-102 and the associated Appendix B note.",
+    p0calloutb:"Rule 8-102 (mandatory):",
+    p0calloutrest:"voltage drop should not exceed <b>3%</b> on either the feeder or the branch circuit alone, and should not exceed a combined <b>5%</b> from the service/supply point to the farthest point of utilization.",
+    p0pb:"Rule 8-102 is mandatory (the Appendix B note explains its application), and an authority having jurisdiction can apply stricter project-specific limits — always confirm the target percentage against the governing specification before relying on this tool's default.",
+    p0h3b:"The formula this tool applies",
+    p0pc:"Voltage drop is calculated from conductor resistance (R) and reactance (X), current, one-way circuit length, and the load's power factor angle θ:",
+    p0th1:"System", p0th2:"Formula", p0r1:"DC", p0r2:"AC — single phase", p0r3:"AC — three phase",
+    p0pd:"Where <b>I</b> is load current (A), <b>L</b> is one-way conductor length (km), and <b>R</b>/<b>X</b> come from the conductor's resistance/reactance table for the chosen material and temperature rating (per the methodology of CSA C22.1 Appendix D, Table D3). Percentage drop is <span class=\"mono\">Vd ÷ Vsystem × 100</span>.",
+    p0startBtn:"Start a calculation →",
+    p1eyebrow:"02 · System setup", p1h1:"Describe the electrical system",
+    p1intro:"These choices set the resistance/reactance table and the drop formula used downstream.",
+    p1h3a:"System voltage", p1customLabel:"Or enter a custom voltage (V)",
+    p1h3b:"System type", p1h3c:"Conductor material", p1h3d:"Insulation temperature rating",
+    backBtn:"← Back", chooseCalcBtn:"Choose calculation →",
+    p2eyebrow:"03 · Calculation type", p2h1:"What do you need to find?", continueBtn:"Continue →",
+    p3eyebrow:"04 · Inputs", p3h3a:"Load & circuit",
+    p3h3b:"Cable reference database", p3pill:"sample data — verify before use",
+    p3dbnote:"Representative R/X and base ampacity values compiled per the CSA C22.1 Table D3 / Table 2 & 4 methodology, plus a few illustrative North American cable references. R is tabulated at 75 °C and corrected to the selected temperature rating (Cu ×1.048 at 90 °C, Al ×1.050 at 90 °C). Not a substitute for a manufacturer datasheet.",
+    calcBtn:"Calculate →",
+    p4eyebrow:"05 · Results & report", p4h1:"Results", p4h3a:"Export report",
+    p4exportnote:"The report opens with the CSA reference page from Step 1, followed by your system setup and results.",
+    printBtn:"🖨 Print / Save as PDF", wordBtn:"📄 Download Word (.doc)", excelBtn:"📊 Download Excel (.xlsx)",
+    adjustBtn:"← Adjust inputs",
+    lblCurrent:"Load current, I (A)", lblPf:"Power factor (cosθ)", lblTarget:"Target voltage drop (%)",
+    lblLength:"One-way run length", lblSize:"Conductor size",
+    copper:"Copper", aluminum:"Aluminum", insulation:"insulation",
+    thSize:"Size", thArea:"Area (mm²)", thAmpacity:"Base ampacity", thDrop:"Drop", thMeetsTarget:"Meets target?",
+    alertCurrent:"Enter a load current greater than 0.", alertLength:"Enter a run length greater than 0.", alertNoData:"No resistance/reactance data for this size in aluminum — the conductor table has no 14 AWG aluminum. Choose copper or a larger size.",
+    statusGood:"Within 3% — meets the Rule 8-102 feeder/branch limit",
+    statusWarn:"Between 3–5% — check combined run against the 5% total",
+    statusBad:"Exceeds 5% — recommended to resize or shorten the run",
+    stRecSize:"Recommended size", stDropAt:"Drop at that size", stAmpacity:"Ampacity", stTarget:"Target",
+    noneMet:"None met criteria", yes:"Yes", no:"No",
+    calloutNoSize:"No listed size meets both the {target}% drop target and the {current}A ampacity requirement — consider parallel conductors or a lower target reassessment.",
+    allSizesEval:"All sizes evaluated",
+    stConductor:"Conductor", stMaxLength:"Max one-way length", stAmpCheck:"Ampacity check", ok:"OK", undersized:"Undersized",
+    calloutUndersized:"This conductor's base ampacity ({amp} A) is below the {current}A load current — increase conductor size regardless of the length result above.",
+    stVd:"Voltage drop", stDropPct:"Drop %",
+    repRecSize:"Recommended conductor size", repResultingVd:"Resulting voltage drop", repAmpAtRating:"Ampacity at rating", repTargetDrop:"Target drop",
+    repCondSize:"Conductor size", repMaxLength:"Maximum one-way length", repAmpCheck:"Ampacity check", pass:"Pass", undersizedLoad:"Undersized for load",
+    repRunLength:"Run length", repVd:"Voltage drop", repVdPct:"Voltage drop %",
+    repTitle1:"Voltage Drop Reference — CSA C22.1", repGenerated:"Generated",
+    repWhyChecked:"Why voltage drop is checked",
+    repWhyBody:"Excess voltage drop reduces the voltage available to connected equipment. CSA C22.1 Rule 8-102 requires that voltage drop not exceed 3% on a feeder or branch circuit alone, and not exceed 5% combined from the supply point to the farthest point of utilization. This is a mandatory Code requirement — confirm any stricter project-specific limits with the governing specification or authority having jurisdiction.",
+    repFormulaUsed:"Formula used",
+    repFormulaLine:"DC: Vd = 2·I·L·R &nbsp;|&nbsp; 1-phase: Vd = 2·I·L·(R·cosθ+X·sinθ) &nbsp;|&nbsp; 3-phase: Vd = √3·I·L·(R·cosθ+X·sinθ)",
+    repTitle2:"System Parameters", repSysVoltage:"System voltage", repSysType:"System type",
+    repAc1p:"AC Single Phase", repAc3p:"AC Three Phase", repDc:"DC",
+    repCondMaterial:"Conductor material", repInsulation:"Insulation rating", repLoadCurrent:"Load current", repPf:"Power factor",
+    repTitle3:"Calculation Result",
+    repDisclaimer:"Disclaimer",
+    repDisclaimerBody:"Conductor R/X and ampacity values used in this report are representative engineering estimates compiled for planning purposes and are not a substitute for the current CSA C22.1 tables or the applicable manufacturer's cable datasheet. Ampacity shown is a base table value only and does not include derating for ambient temperature, grouping, or installation method.",
+    xlsCableDb:"Cable Database", xlsParam:"Parameter", xlsValue:"Value", xlsMode:"Mode",
+    xlsRecSize:"Recommended size", xlsResultingDrop:"Resulting drop", xlsMaxLength:"Max one-way length",
+    xlsCalculation:"Calculation", xlsDropPct:"Drop (%)", xlsAmpacityA:"Ampacity (A)", xlsMeetsTarget:"Meets target",
+    xlsSizesEval:"Sizes Evaluated",
+    lblParallel: "Parallel conductors per phase (n)", parallelHint: "Each parallel conductor is identical length/size. Ampacity and R/X scale with n; grouping derating is not applied automatically — verify separately.",
+    parallelNote: "Result reflects {n} parallel conductors per phase. Confirm ampacity grouping/derating for {n} conductors in the same raceway per CSA C22.1.",
+    upsizeBtn: "↑ Try next size up ({size}) and recalculate",
+    p4h3b: "Save / load this calculation",
+    schemeNamePrompt: "Name this calculation scheme:",
+    schemeSaved: "Saved scheme \"{name}\".",
+    schemeSelectPlaceholder: "— Load a saved scheme —",
+    schemeDeleteConfirm: "Delete saved scheme \"{name}\"?",
+    saveBtnText: "💾 Save scheme", deleteBtnText: "🗑 Delete selected"
+  },
+  fr: {
+    brandLine1:"Studio de chute de tension", brandLine2:"CSA C22.1 · CCE PARTIE I",
+    sidebarFoot:"Les valeurs de référence sont compilées à des fins d'estimation technique. Vérifiez auprès des tableaux CSA C22.1 en vigueur et des fiches techniques du fabricant avant la conception finale.",
+    unitLabel:"Unités de longueur",
+    p0eyebrow:"01 · Référence", p0h1:"Chute de tension selon la norme CSA C22.1",
+    p0intro:"Cette page ouvre chaque rapport généré. Elle explique pourquoi la chute de tension est vérifiée et la formule utilisée par cet outil.",
+    p0h3a:"Pourquoi elle est vérifiée",
+    p0pa:"Une chute de tension excessive prive les équipements raccordés de la tension pour laquelle ils ont été conçus — les moteurs chauffent et perdent du couple, l'éclairage faiblit, les charges électroniques fonctionnent mal et les éléments chauffants sous-performent. La norme CSA C22.1 (Code canadien de l'électricité, Partie I) traite ce sujet à la règle 8-102 et dans la note associée de l'annexe B.",
+    p0calloutb:"Règle 8-102 (obligatoire) :",
+    p0calloutrest:"la chute de tension ne devrait pas dépasser <b>3 %</b> sur le départ ou le circuit de dérivation pris séparément, et ne devrait pas dépasser <b>5 %</b> au total entre le point d'alimentation et le point d'utilisation le plus éloigné.",
+    p0pb:"La règle 8-102 est obligatoire (la note de l'annexe B en explique l'application), et l'autorité compétente peut imposer des limites plus strictes propres au projet — validez toujours le pourcentage cible auprès du devis applicable avant de vous fier à la valeur par défaut de cet outil.",
+    p0h3b:"Formule appliquée par cet outil",
+    p0pc:"La chute de tension est calculée à partir de la résistance (R) et de la réactance (X) du conducteur, du courant, de la longueur unidirectionnelle du circuit et de l'angle de facteur de puissance θ de la charge :",
+    p0th1:"Système", p0th2:"Formule", p0r1:"CC", p0r2:"CA — monophasé", p0r3:"CA — triphasé",
+    p0pd:"Où <b>I</b> est le courant de charge (A), <b>L</b> est la longueur unidirectionnelle du conducteur (km), et <b>R</b>/<b>X</b> proviennent du tableau de résistance/réactance du conducteur pour le matériau et la température choisis (selon la méthodologie de l'annexe D, tableau D3, de la CSA C22.1). Le pourcentage de chute est <span class=\"mono\">Vd ÷ Vsystème × 100</span>.",
+    p0startBtn:"Commencer un calcul →",
+    p1eyebrow:"02 · Configuration du système", p1h1:"Décrire le système électrique",
+    p1intro:"Ces choix déterminent le tableau de résistance/réactance et la formule de chute utilisée par la suite.",
+    p1h3a:"Tension du système", p1customLabel:"Ou entrez une tension personnalisée (V)",
+    p1h3b:"Type de système", p1h3c:"Matériau du conducteur", p1h3d:"Température nominale d'isolation",
+    backBtn:"← Retour", chooseCalcBtn:"Choisir le calcul →",
+    p2eyebrow:"03 · Type de calcul", p2h1:"Que souhaitez-vous déterminer ?", continueBtn:"Continuer →",
+    p3eyebrow:"04 · Données", p3h3a:"Charge et circuit",
+    p3h3b:"Base de données des câbles de référence", p3pill:"données d'exemple — à vérifier avant utilisation",
+    p3dbnote:"Valeurs représentatives de R/X et d'ampacité de base compilées selon la méthodologie du tableau D3 / tableaux 2 et 4 de la CSA C22.1, ainsi que quelques références de câbles nord-américains à titre indicatif. R est tabulé à 75 °C et corrigé selon la température sélectionnée (Cu ×1,048 à 90 °C, Al ×1,050 à 90 °C). Ne remplace pas une fiche technique du fabricant.",
+    calcBtn:"Calculer →",
+    p4eyebrow:"05 · Résultats et rapport", p4h1:"Résultats", p4h3a:"Exporter le rapport",
+    p4exportnote:"Le rapport s'ouvre avec la page de référence CSA de l'étape 1, suivie de la configuration du système et des résultats.",
+    printBtn:"🖨 Imprimer / Enregistrer en PDF", wordBtn:"📄 Télécharger en Word (.doc)", excelBtn:"📊 Télécharger en Excel (.xlsx)",
+    adjustBtn:"← Ajuster les données",
+    lblCurrent:"Courant de charge, I (A)", lblPf:"Facteur de puissance (cosθ)", lblTarget:"Chute de tension cible (%)",
+    lblLength:"Longueur unidirectionnelle", lblSize:"Section du conducteur",
+    copper:"Cuivre", aluminum:"Aluminium", insulation:"isolation",
+    thSize:"Section", thArea:"Aire (mm²)", thAmpacity:"Ampacité de base", thDrop:"Chute", thMeetsTarget:"Cible atteinte?",
+    alertCurrent:"Entrez un courant de charge supérieur à 0.", alertLength:"Entrez une longueur de parcours supérieure à 0.", alertNoData:"Aucune donnée de résistance/réactance pour cette taille en aluminium — le tableau ne contient pas l'aluminium 14 AWG. Choisissez le cuivre ou une taille supérieure.",
+    statusGood:"Sous 3 % — respecte la limite recommandée pour un départ/circuit de dérivation",
+    statusWarn:"Entre 3 et 5 % — vérifiez le parcours combiné par rapport au total de 5 %",
+    statusBad:"Dépasse 5 % — il est recommandé de redimensionner ou de raccourcir le parcours",
+    stRecSize:"Section recommandée", stDropAt:"Chute à cette section", stAmpacity:"Ampacité", stTarget:"Cible",
+    noneMet:"Aucune section ne satisfait aux critères", yes:"Oui", no:"Non",
+    calloutNoSize:"Aucune section de la liste ne respecte à la fois la cible de chute de {target} % et l'exigence d'ampacité de {current} A — envisagez des conducteurs en parallèle ou une réévaluation de la cible.",
+    allSizesEval:"Toutes les sections évaluées",
+    stConductor:"Conducteur", stMaxLength:"Longueur max. unidirectionnelle", stAmpCheck:"Vérification d'ampacité", ok:"OK", undersized:"Sous-dimensionné",
+    calloutUndersized:"L'ampacité de base de ce conducteur ({amp} A) est inférieure au courant de charge de {current} A — augmentez la section du conducteur, peu importe le résultat de longueur ci-dessus.",
+    stVd:"Chute de tension", stDropPct:"Chute (%)",
+    repRecSize:"Section de conducteur recommandée", repResultingVd:"Chute de tension résultante", repAmpAtRating:"Ampacité à la température nominale", repTargetDrop:"Chute cible",
+    repCondSize:"Section du conducteur", repMaxLength:"Longueur unidirectionnelle maximale", repAmpCheck:"Vérification d'ampacité", pass:"Conforme", undersizedLoad:"Sous-dimensionné pour la charge",
+    repRunLength:"Longueur du parcours", repVd:"Chute de tension", repVdPct:"Chute de tension (%)",
+    repTitle1:"Référence — Chute de tension CSA C22.1", repGenerated:"Généré le",
+    repWhyChecked:"Pourquoi la chute de tension est vérifiée",
+    repWhyBody:"Une chute de tension excessive réduit la tension disponible pour les équipements raccordés. La règle 8-102 de la CSA C22.1 exige que la chute de tension ne dépasse pas 3 % sur un départ ou un circuit de dérivation pris seul, et ne dépasse pas 5 % au total entre le point d'alimentation et le point d'utilisation le plus éloigné. Il s'agit d'une exigence obligatoire du Code — validez toute limite plus stricte propre au projet auprès du devis applicable ou de l'autorité compétente.",
+    repFormulaUsed:"Formule utilisée",
+    repFormulaLine:"CC : Vd = 2·I·L·R &nbsp;|&nbsp; monophasé : Vd = 2·I·L·(R·cosθ+X·sinθ) &nbsp;|&nbsp; triphasé : Vd = √3·I·L·(R·cosθ+X·sinθ)",
+    repTitle2:"Paramètres du système", repSysVoltage:"Tension du système", repSysType:"Type de système",
+    repAc1p:"CA monophasé", repAc3p:"CA triphasé", repDc:"CC",
+    repCondMaterial:"Matériau du conducteur", repInsulation:"Température nominale d'isolation", repLoadCurrent:"Courant de charge", repPf:"Facteur de puissance",
+    repTitle3:"Résultat du calcul",
+    repDisclaimer:"Avis",
+    repDisclaimerBody:"Les valeurs de R/X et d'ampacité du conducteur utilisées dans ce rapport sont des estimations techniques représentatives compilées à des fins de planification et ne remplacent pas les tableaux CSA C22.1 en vigueur ni la fiche technique du câble du fabricant applicable. L'ampacité indiquée est une valeur de tableau de base uniquement et n'inclut aucun déclassement pour la température ambiante, le groupement ou la méthode d'installation.",
+    xlsCableDb:"Base de données des câbles", xlsParam:"Paramètre", xlsValue:"Valeur", xlsMode:"Mode",
+    xlsRecSize:"Section recommandée", xlsResultingDrop:"Chute résultante", xlsMaxLength:"Longueur max. unidirectionnelle",
+    xlsCalculation:"Calcul", xlsDropPct:"Chute (%)", xlsAmpacityA:"Ampacité (A)", xlsMeetsTarget:"Cible atteinte",
+    xlsSizesEval:"Sections évaluées",
+    lblParallel: "Conducteurs en parallèle par phase (n)", parallelHint: "Chaque conducteur en parallèle a la même longueur/section. L'ampacité et R/X sont mises à l'échelle selon n; le déclassement pour groupement n'est pas appliqué automatiquement — à vérifier séparément.",
+    parallelNote: "Le résultat reflète {n} conducteurs en parallèle par phase. Confirmez le déclassement pour groupement de {n} conducteurs dans le même chemin de câbles selon la CSA C22.1.",
+    upsizeBtn: "↑ Essayer la section supérieure ({size}) et recalculer",
+    p4h3b: "Sauvegarder / charger ce calcul",
+    schemeNamePrompt: "Nommez ce scénario de calcul :",
+    schemeSaved: "Scénario « {name} » sauvegardé.",
+    schemeSelectPlaceholder: "— Charger un scénario sauvegardé —",
+    schemeDeleteConfirm: "Supprimer le scénario sauvegardé « {name} » ?",
+    saveBtnText: "💾 Sauvegarder le scénario", deleteBtnText: "🗑 Supprimer la sélection"
+  }
+,zh:{"brandLine1":"电压降工作室","brandLine2":"CSA C22.1 · CEC 第 I 部分","sidebarFoot":"参考值汇编用于工程估算。最终设计前请对照现行 CSA C22.1 表格和制造商数据表确认。","unitLabel":"长度单位","p0eyebrow":"01 · 参考","p0h1":"CSA C22.1 下的电压降","p0intro":"本页是每份生成报告的开篇。它阐述了为何要校核电压降，以及本工具使用的公式。","p0h3a":"为什么要校核它","p0pa":"电压降过大使所连接设备得不到其设计电压——电动机发热并损失扭矩、照明变暗、电子负荷工作异常、加热元件出力不足。CSA C22.1（加拿大电气规范，第 I 部分）通过规则 8-102 及相关附录 B 注处理这一问题。","p0calloutb":"规则 8-102（强制性）：","p0calloutrest":"电压降在馈线或分支回路单独上均不应超过 <b>3%</b>，且从供电/电源点到最远用电点的合计不应超过 <b>5%</b>。","p0pb":"规则 8-102 为强制性规则（附录 B 注说明其应用），主管机构还可实施更严格的项目特定限值——在依赖本工具的默认值之前，务必对照适用的技术规格确认目标百分比。","p0h3b":"此工具应用的公式","p0pc":"电压降根据导线电阻 (R) 和电抗 (X)、电流、电路单程长度以及负荷功率因数角 θ 计算：","p0th1":"系统","p0th2":"公式","p0r1":"DC","p0r2":"交流 — 单相","p0r3":"交流 — 三相","p0pd":"其中 <b>I</b> 为负荷电流 (A)，<b>L</b> 为导线单程长度 (km)，<b>R</b>/<b>X</b> 取自所选材料和温度等级对应的导线电阻/电抗表（按 CSA C22.1 附录 D 表 D3 的方法）。电压降百分比为 <span class=\"mono\">Vd ÷ Vsystem × 100</span>。","p0startBtn":"开始计算 →","p1eyebrow":"02 · 系统设置","p1h1":"描述电气系统","p1intro":"这些选择决定了后续使用的电阻/电抗表和压降公式。","p1h3a":"系统电压","p1customLabel":"或输入自定义电压 (V)","p1h3b":"系统类型","p1h3c":"导线材料","p1h3d":"绝缘温度额定值","backBtn":"← 返回","chooseCalcBtn":"选择计算 →","p2eyebrow":"03 · 计算类型","p2h1":"您需要求什么？","continueBtn":"继续 →","p3eyebrow":"04 · 输入","p3h3a":"负荷与回路","p3h3b":"电缆参考数据库","p3pill":"示例数据——使用前请核实","p3dbnote":"按 CSA C22.1 表 D3 / 表 2 与 4 方法汇编的代表性 R/X 和基准载流量值，以及一些北美电缆示例参考。R 在 75 °C 下列表，并修正到所选温度等级（Cu 在 90 °C 时 ×1.048，Al 在 90 °C 时 ×1.050）。不能替代制造商数据表。","calcBtn":"计算 →","p4eyebrow":"05 · 结果与报告","p4h1":"结果","p4h3a":"导出报告","p4exportnote":"报告以步骤 1 的 CSA 参考页开头，随后是您的系统设置和结果。","printBtn":"🖨 打印 / 保存为 PDF","wordBtn":"📄 下载 Word (.doc)","excelBtn":"📊 下载 Excel (.xlsx)","adjustBtn":"← 调整输入","lblCurrent":"负荷电流，I (A)","lblPf":"功率因数 (cosθ)","lblTarget":"目标电压降（%）","lblLength":"单程线路长度","lblSize":"导线规格","copper":"铜","aluminum":"铝","insulation":"绝缘","thSize":"规格","thArea":"面积 (mm²)","thAmpacity":"基本载流量","thDrop":"压降","thMeetsTarget":"达到目标？","alertCurrent":"请输入大于 0 的负荷电流。","alertLength":"请输入大于 0 的线路长度。","alertNoData":"此规格铝材无电阻/电抗数据 — 导线表中没有 14 AWG 铝线。请选择铜线或更大规格。","statusGood":"在 3% 以内 — 满足规则 8-102 馈线/支路限值","statusWarn":"在 3–5% 之间——对照 5% 总限值检查组合线路","statusBad":"超过 5%——建议重新选型或缩短敷设长度","stRecSize":"推荐规格","stDropAt":"该规格下的压降","stAmpacity":"载流量","stTarget":"目标","noneMet":"无一满足标准","yes":"是","no":"否","calloutNoSize":"没有所列规格同时满足 {target}% 压降目标和 {current}A 载流量要求 — 请考虑并联导线或重新评估较低的目标。","allSizesEval":"已评估全部规格","stConductor":"导线","stMaxLength":"最大单程长度","stAmpCheck":"载流量检查","ok":"OK","undersized":"规格不足","calloutUndersized":"该导线的基本载流量（{amp} A）低于 {current}A 负荷电流——无论上方长度结果如何，都应增大导线规格。","stVd":"电压降","stDropPct":"压降 %","repRecSize":"推荐导线规格","repResultingVd":"所得电压降","repAmpAtRating":"额定值下载流量","repTargetDrop":"目标压降","repCondSize":"导线规格","repMaxLength":"最大单程长度","repAmpCheck":"载流量检查","pass":"通过","undersizedLoad":"对负荷而言规格不足","repRunLength":"敷设长度","repVd":"电压降","repVdPct":"电压降 %","repTitle1":"电压降参考 — CSA C22.1","repGenerated":"已生成","repWhyChecked":"为什么要校核电压降","repWhyBody":"电压降过大将降低所连接设备可获得的电压。CSA C22.1 规则 8-102 要求：单独一条馈线或支路的电压降不超过 3%，从供电点到最远用电点的合计电压降不超过 5%。这是规范的强制要求——请向适用规范或主管当局确认是否有更严格的项目特定限值。","repFormulaUsed":"所用公式","repFormulaLine":"DC: Vd = 2·I·L·R &nbsp;|&nbsp; 1相: Vd = 2·I·L·(R·cosθ+X·sinθ) &nbsp;|&nbsp; 3相: Vd = √3·I·L·(R·cosθ+X·sinθ)","repTitle2":"系统参数","repSysVoltage":"系统电压","repSysType":"系统类型","repAc1p":"交流单相","repAc3p":"交流三相","repDc":"DC","repCondMaterial":"导线材料","repInsulation":"绝缘额定值","repLoadCurrent":"负荷电流","repPf":"功率因数","repTitle3":"计算结果","repDisclaimer":"免责声明","repDisclaimerBody":"本报告中使用的导线 R/X 和载流量值是为规划目的汇编的代表性工程估算，不能替代现行 CSA C22.1 表格或适用制造商的电缆数据表。所示载流量仅为基本表格值，不包括环境温度、成组或安装方法的降额。","xlsCableDb":"电缆数据库","xlsParam":"参数","xlsValue":"值","xlsMode":"模式","xlsRecSize":"推荐规格","xlsResultingDrop":"所得压降","xlsMaxLength":"最大单程长度","xlsCalculation":"计算","xlsDropPct":"压降 (%)","xlsAmpacityA":"载流量 (A)","xlsMeetsTarget":"达到目标","xlsSizesEval":"已评估规格","lblParallel":"每相并联导线数 (n)","parallelHint":"每根并联导线长度/规格相同。载流量和 R/X 随 n 缩放；不自动应用成组降额——请另行核实。","parallelNote":"结果反映每相 {n} 根并联导线。请按 CSA C22.1 确认同一线槽中 {n} 根导线的载流量成组/降容。","upsizeBtn":"↑ 尝试下一规格（{size}）并重新计算","p4h3b":"保存 / 加载此计算","schemeNamePrompt":"为此计算方案命名：","schemeSaved":"已保存方案 \"{name}\"。","schemeSelectPlaceholder":"— 加载已保存方案 —","schemeDeleteConfirm":"删除已保存的方案 \"{name}\"？","saveBtnText":"💾 保存方案","deleteBtnText":"🗑 删除所选"},es:{"brandLine1":"Estudio de caída de tensión","brandLine2":"CSA C22.1 · CEC PARTE I","sidebarFoot":"Los valores de referencia se compilan para estimación en ingeniería. Confirme con las tablas vigentes de CSA C22.1 y las fichas técnicas del fabricante antes del diseño final.","unitLabel":"Unidades de longitud","p0eyebrow":"01 · Referencia","p0h1":"Caída de tensión según CSA C22.1","p0intro":"Esta página abre cada informe generado. Expone por qué se verifica la caída de tensión y la fórmula que utiliza esta herramienta.","p0h3a":"Por qué se comprueba","p0pa":"Una caída de tensión excesiva priva a los equipos conectados de la tensión para la que fueron diseñados: los motores se calientan y pierden par, la iluminación se atenúa, las cargas electrónicas funcionan mal y los elementos calefactores rinden menos. CSA C22.1 (el Código Eléctrico Canadiense, Parte I) aborda esto mediante la Regla 8-102 y la nota asociada del Apéndice B.","p0calloutb":"Regla 8-102 (obligatoria):","p0calloutrest":"la caída de tensión no debe superar <b>3%</b> ni en el alimentador ni en el circuito derivado por separado, y no debe superar un total combinado de <b>5%</b> desde el punto de servicio/suministro hasta el punto de utilización más lejano.","p0pb":"La Regla 8-102 es obligatoria (la nota del Apéndice B explica su aplicación) y la autoridad competente puede aplicar límites más estrictos específicos del proyecto; confirme siempre el porcentaje objetivo con la especificación aplicable antes de confiar en el valor predeterminado de esta herramienta.","p0h3b":"La fórmula que aplica esta herramienta","p0pc":"La caída de tensión se calcula a partir de la resistencia (R) y la reactancia (X) del conductor, la corriente, la longitud de ida del circuito y el ángulo del factor de potencia de la carga θ:","p0th1":"Sistema","p0th2":"Fórmula","p0r1":"DC","p0r2":"CA — monofásica","p0r3":"CA — trifásica","p0pd":"Donde <b>I</b> es la corriente de carga (A), <b>L</b> es la longitud de ida del conductor (km) y <b>R</b>/<b>X</b> provienen de la tabla de resistencia/reactancia del conductor para el material y la clase de temperatura elegidos (según la metodología del Apéndice D de CSA C22.1, Tabla D3). La caída porcentual es <span class=\"mono\">Vd ÷ Vsystem × 100</span>.","p0startBtn":"Iniciar un cálculo →","p1eyebrow":"02 · Configuración del sistema","p1h1":"Describa el sistema eléctrico","p1intro":"Estas opciones definen la tabla de resistencia/reactancia y la fórmula de caída de tensión utilizadas aguas abajo.","p1h3a":"Tensión del sistema","p1customLabel":"O ingrese una tensión personalizada (V)","p1h3b":"Tipo de sistema","p1h3c":"Material del conductor","p1h3d":"Temperatura nominal del aislamiento","backBtn":"← Atrás","chooseCalcBtn":"Elegir cálculo →","p2eyebrow":"03 · Tipo de cálculo","p2h1":"¿Qué necesita encontrar?","continueBtn":"Continuar →","p3eyebrow":"04 · Entradas","p3h3a":"Carga y circuito","p3h3b":"Base de datos de referencia de cables","p3pill":"datos de ejemplo — verifique antes de usar","p3dbnote":"Valores representativos de R/X y ampacidad base compilados según la metodología de la Tabla D3 / Tablas 2 y 4 de CSA C22.1, más algunas referencias ilustrativas de cables norteamericanos. R se tabula a 75 °C y se corrige a la clasificación de temperatura seleccionada (Cu ×1.048 a 90 °C, Al ×1.050 a 90 °C). No sustituye una ficha técnica del fabricante.","calcBtn":"Calcular →","p4eyebrow":"05 · Resultados e informe","p4h1":"Resultados","p4h3a":"Exportar informe","p4exportnote":"El informe comienza con la página de referencia CSA del Paso 1, seguida de la configuración de su sistema y resultados.","printBtn":"🖨 Imprimir / Guardar como PDF","wordBtn":"📄 Descargar Word (.doc)","excelBtn":"📊 Descargar Excel (.xlsx)","adjustBtn":"← Ajustar entradas","lblCurrent":"Corriente de carga, I (A)","lblPf":"Factor de potencia (cosθ)","lblTarget":"Caída de tensión objetivo (%)","lblLength":"Longitud del tendido en un sentido","lblSize":"Calibre del conductor","copper":"Cobre","aluminum":"Aluminio","insulation":"aislamiento","thSize":"Tamaño","thArea":"Área (mm²)","thAmpacity":"Ampacidad base","thDrop":"Caída","thMeetsTarget":"¿Cumple el objetivo?","alertCurrent":"Ingrese una corriente de carga mayor que 0.","alertLength":"Ingrese una longitud de recorrido mayor que 0.","alertNoData":"No hay datos de resistencia/reactancia para este tamaño en aluminio — la tabla de conductores no tiene aluminio de 14 AWG. Elija cobre o un tamaño mayor.","statusGood":"Dentro del 3% — cumple el límite de la Regla 8-102 para alimentador/ramal","statusWarn":"Entre 3–5%: verifique el recorrido combinado frente al total de 5%","statusBad":"Supera el 5%: se recomienda redimensionar o acortar el recorrido","stRecSize":"Tamaño recomendado","stDropAt":"Caída con ese calibre","stAmpacity":"Ampacidad","stTarget":"Objetivo","noneMet":"Ninguno cumplió los criterios","yes":"Sí","no":"No","calloutNoSize":"Ningún tamaño listado cumple a la vez el objetivo de caída de {target}% y el requisito de ampacidad de {current}A — considere conductores en paralelo o reevaluar un objetivo menor.","allSizesEval":"Todos los tamaños evaluados","stConductor":"Conductor","stMaxLength":"Longitud máxima de ida","stAmpCheck":"Verificación de ampacidad","ok":"OK","undersized":"Subdimensionado","calloutUndersized":"La ampacidad base de este conductor ({amp} A) es inferior a la corriente de carga de {current}A: aumente el calibre del conductor independientemente del resultado de longitud anterior.","stVd":"Caída de tensión","stDropPct":"Caída %","repRecSize":"Tamaño de conductor recomendado","repResultingVd":"Caída de tensión resultante","repAmpAtRating":"Ampacidad a la clasificación","repTargetDrop":"Caída objetivo","repCondSize":"Calibre del conductor","repMaxLength":"Longitud máxima de ida","repAmpCheck":"Verificación de ampacidad","pass":"Aprobado","undersizedLoad":"Subdimensionado para la carga","repRunLength":"Longitud del recorrido","repVd":"Caída de tensión","repVdPct":"Caída de tensión %","repTitle1":"Referencia de caída de tensión — CSA C22.1","repGenerated":"Generado","repWhyChecked":"Por qué se comprueba la caída de tensión","repWhyBody":"Una caída de tensión excesiva reduce la tensión disponible para los equipos conectados. La Regla 8-102 de CSA C22.1 exige que la caída de tensión no supere el 3% en un alimentador o circuito ramal por sí solo, ni el 5% combinado desde el punto de suministro hasta el punto de utilización más lejano. Es un requisito obligatorio del Código: confirme cualquier límite más estricto específico del proyecto con la especificación aplicable o la autoridad competente.","repFormulaUsed":"Fórmula utilizada","repFormulaLine":"DC: Vd = 2·I·L·R &nbsp;|&nbsp; 1 fase: Vd = 2·I·L·(R·cosθ+X·sinθ) &nbsp;|&nbsp; 3 fases: Vd = √3·I·L·(R·cosθ+X·sinθ)","repTitle2":"Parámetros del sistema","repSysVoltage":"Tensión del sistema","repSysType":"Tipo de sistema","repAc1p":"CA monofásica","repAc3p":"CA trifásica","repDc":"DC","repCondMaterial":"Material del conductor","repInsulation":"Valor nominal de aislamiento","repLoadCurrent":"Corriente de carga","repPf":"Factor de potencia","repTitle3":"Resultado del cálculo","repDisclaimer":"Aviso legal","repDisclaimerBody":"Los valores de R/X y ampacidad del conductor usados en este informe son estimaciones de ingeniería representativas recopiladas con fines de planificación y no sustituyen las tablas vigentes de CSA C22.1 ni la hoja de datos del cable del fabricante aplicable. La ampacidad mostrada es solo un valor básico de tabla y no incluye reducción por temperatura ambiente, agrupamiento o método de instalación.","xlsCableDb":"Base de datos de cables","xlsParam":"Parámetro","xlsValue":"Valor","xlsMode":"Modo","xlsRecSize":"Tamaño recomendado","xlsResultingDrop":"Caída resultante","xlsMaxLength":"Longitud máxima de ida","xlsCalculation":"Cálculo","xlsDropPct":"Caída (%)","xlsAmpacityA":"Ampacidad (A)","xlsMeetsTarget":"Cumple el objetivo","xlsSizesEval":"Tamaños evaluados","lblParallel":"Conductores en paralelo por fase (n)","parallelHint":"Cada conductor en paralelo tiene la misma longitud/calibre. La ampacidad y R/X escalan con n; la reducción por agrupamiento no se aplica automáticamente; verifíquela por separado.","parallelNote":"El resultado refleja {n} conductores en paralelo por fase. Confirme el agrupamiento/reducción de ampacidad para {n} conductores en la misma canalización según CSA C22.1.","upsizeBtn":"↑ Probar el siguiente tamaño ({size}) y recalcular","p4h3b":"Guardar / cargar este cálculo","schemeNamePrompt":"Nombre este esquema de cálculo:","schemeSaved":"Esquema guardado \"{name}\".","schemeSelectPlaceholder":"— Cargar un esquema guardado —","schemeDeleteConfirm":"¿Eliminar el esquema guardado \"{name}\"?","saveBtnText":"💾 Guardar esquema","deleteBtnText":"🗑 Eliminar seleccionados"}};
+
+function applyStaticI18n(){
+  const L = UI[currentLang];
+  var _ut=document.getElementById('unitToggle');if(_ut)_ut.setAttribute('aria-label',{en:'Length units',fr:'Unités de longueur',zh:'长度单位',es:'Unidades de longitud'}[currentLang]);
+  var _ls=document.getElementById('loadSchemeSelect');if(_ls)_ls.setAttribute('aria-label',{en:'Load a saved scheme',fr:'Charger un schéma enregistré',zh:'加载已保存方案',es:'Cargar un esquema guardado'}[currentLang]);
+  document.getElementById('brandText').innerHTML = L.brandLine1 + '<span>' + L.brandLine2 + '</span>';
+  document.getElementById('sidebarFoot').textContent = L.sidebarFoot;
+  document.getElementById('unitLabel').textContent = L.unitLabel;
+  document.getElementById('p0-eyebrow').textContent = L.p0eyebrow;
+  document.getElementById('p0-h1').textContent = L.p0h1;
+  document.getElementById('p0-intro').textContent = L.p0intro;
+  document.getElementById('p0-h3a').textContent = L.p0h3a;
+  document.getElementById('p0-pa').textContent = L.p0pa;
+  document.getElementById('p0-callout-b').textContent = L.p0calloutb;
+  document.getElementById('p0-callout-rest').innerHTML = L.p0calloutrest;
+  document.getElementById('p0-pb').textContent = L.p0pb;
+  document.getElementById('p0-h3b').textContent = L.p0h3b;
+  document.getElementById('p0-pc').textContent = L.p0pc;
+  document.getElementById('p0-th1').textContent = L.p0th1;
+  document.getElementById('p0-th2').textContent = L.p0th2;
+  document.getElementById('p0-r1').textContent = L.p0r1;
+  document.getElementById('p0-r2').textContent = L.p0r2;
+  document.getElementById('p0-r3').textContent = L.p0r3;
+  document.getElementById('p0-pd').innerHTML = L.p0pd;
+  document.getElementById('p0-start-btn').textContent = L.p0startBtn;
+  document.getElementById('p1-eyebrow').textContent = L.p1eyebrow;
+  document.getElementById('p1-h1').textContent = L.p1h1;
+  document.getElementById('p1-intro').textContent = L.p1intro;
+  document.getElementById('p1-h3a').textContent = L.p1h3a;
+  document.getElementById('p1-custom-label').childNodes[0].textContent = L.p1customLabel + ' ';
+  document.getElementById('p1-h3b').textContent = L.p1h3b;
+  document.getElementById('p1-h3c').textContent = L.p1h3c;
+  document.getElementById('p1-h3d').textContent = L.p1h3d;
+  document.getElementById('p1-back-btn').textContent = L.backBtn;
+  document.getElementById('toStep2').textContent = L.chooseCalcBtn;
+  document.getElementById('p2-eyebrow').textContent = L.p2eyebrow;
+  document.getElementById('p2-h1').textContent = L.p2h1;
+  document.getElementById('p2-back-btn').textContent = L.backBtn;
+  document.getElementById('toStep3').textContent = L.continueBtn;
+  document.getElementById('p3-eyebrow').textContent = L.p3eyebrow;
+  document.getElementById('p3-h3a').textContent = L.p3h3a;
+  document.getElementById('p3-h3b').firstChild.textContent = L.p3h3b+' '; document.getElementById('p3-pill').textContent = L.p3pill; document.getElementById('p4-pill').textContent = L.p3pill;
+  document.getElementById('p3-dbnote').textContent = L.p3dbnote;
+  document.getElementById('p3-back-btn').textContent = L.backBtn;
+  document.getElementById('p3-calc-btn').textContent = L.calcBtn;
+  document.getElementById('p4-eyebrow').textContent = L.p4eyebrow;
+  document.getElementById('p4-h1').textContent = L.p4h1;
+  document.getElementById('p4-h3a').textContent = L.p4h3a;
+  document.getElementById('p4-exportnote').textContent = L.p4exportnote;
+  document.getElementById('p4-print-btn').textContent = L.printBtn;
+  document.getElementById('p4-word-btn').textContent = L.wordBtn;
+  document.getElementById('p4-excel-btn').textContent = L.excelBtn;
+  document.getElementById('p4-back-btn').textContent = L.adjustBtn;
+  document.getElementById('customVoltage').placeholder = ({fr:'p. ex. 415',zh:'例如 415',es:'p. ej. 415'}[currentLang]||'e.g. 415');
+  document.getElementById('p4-h3b').textContent = L.p4h3b;
+  document.getElementById('p4-save-btn').textContent = L.saveBtnText;
+  document.getElementById('p4-delete-btn').textContent = L.deleteBtnText;
+  populateSchemeSelect();
+}
+
+function setLang(lang){
+  currentLang = lang;
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  document.getElementById('btn-fr').classList.toggle('active', lang==='fr');document.getElementById('btn-zh').classList.toggle('active',lang==='zh');document.getElementById('btn-es').classList.toggle('active',lang==='es');
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
+  applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang !== 'en') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
+  renderStepNav();
+  renderSetupStep();
+  renderModeGrid();
+  if(state.step===3){ renderDynamicInputs(); renderCableTable(); }
+  if(state.step===4 && state.result){ renderResults(); }
+}
+
+renderStepNav();
+renderSetupStep();
+renderModeGrid();
+goStep(0);
+(function(){
+  let saved = 'en';
+  try { saved = localStorage.getItem('ohmzone-lang') || 'en'; } catch(e) {}
+  setLang(saved);
+})();
+</script>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en],.seo-related [data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+
+
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/es/voltage_drop_calculator.html" data-oz-cite-copied="Copiado al portapapeles." data-oz-cite-failed="No se pudo copiar: selecciona el texto anterior y cópialo manualmente." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Citar esta calculadora</h2><p>Elige un formato para copiar una cita lista para usar con un enlace a esta página.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Texto sin formato</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Caída de tensión según CSA C22.1. OhmZone. Referencia normativa: CSA C22.1. Disponible en: https://www.ohmzone.space/es/voltage_drop_calculator.html (consultado el 2026-12-24).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Caída de tensión según CSA C22.1. OhmZone. Referencia normativa: CSA C22.1. Disponible en: https://www.ohmzone.space/es/voltage_drop_calculator.html (consultado el __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/es/voltage_drop_calculator.html"&gt;Caída de tensión según CSA C22.1 — OhmZone&lt;/a&gt;. Referencia normativa: CSA C22.1. Consultado el __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-voltage-drop-calculator,
+  author   = {{OhmZone}},
+  title    = {{Caída de tensión según CSA C22.1}},
+  url      = {https://www.ohmzone.space/es/voltage_drop_calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__},
+  note     = {Referencia normativa: CSA C22.1}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="Calculadoras relacionadas"><h2>Calculadoras relacionadas</h2><ul><li><a href="/es/harmonic-emission-calculator.html">Evaluación de emisión armónica</a></li><li><a href="/es/load-diagram.html">Unifilar de carga de la planta</a></li><li><a href="/es/motor-circuit-calculator.html">⚡ Circuito del motor (eléctrico)</a></li><li><a href="/es/mv-transformer-cable-calculator.html">Transformador de MT — dimensionamiento del cable primario</a></li><li><a href="/es/pfc-capacitor-calculator.html">Corrección del factor de potencia — dimensionamiento de capacitores</a></li><li><a href="/es/protection-coordination-calculator.html">Coordinación de protección / Estudio TCC</a></li><li><a href="/es/short-circuit-calculator.html">Estudio de corriente máxima de cortocircuito</a></li><li><a href="/es/transformer_sizing_tool.html">Transformador pequeño — dimensionamiento de cables &amp; protección</a></li><li><a href="/es/">Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE</a></li></ul></nav><script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>

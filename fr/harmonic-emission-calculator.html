@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Évaluation des émissions harmoniques — OhmZone</title>
+<meta name="description" content="Évaluation des émissions harmoniques selon CSA C61000-3-6 / Hydro-Québec C.25-01 : THD_I et THD_U au point de couplage commun.">
+<link rel="canonical" href="https://www.ohmzone.space/fr/harmonic-emission-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/harmonic-emission-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/harmonic-emission-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/harmonic-emission-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/harmonic-emission-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/harmonic-emission-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Évaluation des émissions harmoniques — OhmZone">
+<meta property="og:description" content="Évaluation des émissions harmoniques selon CSA C61000-3-6 / Hydro-Québec C.25-01 : THD_I et THD_U au point de couplage commun.">
+<meta property="og:url" content="https://www.ohmzone.space/fr/harmonic-emission-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Évaluation des émissions harmoniques — OhmZone">
+<meta name="twitter:description" content="Évaluation des émissions harmoniques selon CSA C61000-3-6 / Hydro-Québec C.25-01 : THD_I et THD_U au point de couplage commun.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Évaluation des émissions harmoniques — OhmZone","url":"https://www.ohmzone.space/fr/harmonic-emission-calculator.html","description":"Évaluation des émissions harmoniques selon CSA C61000-3-6 / Hydro-Québec C.25-01 : THD_I et THD_U au point de couplage commun.","inLanguage":"fr","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OhmZone">
+<meta name="theme-color" content="#0a1728">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pizzip@3.1.6/dist/pizzip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docxtemplater@3.47.2/js/docxtemplater.js"></script>
+<style>
+@media print{ .no-print{display:none !important;} body{background:#fff !important;} }
+:root{
+  --bg:#080c14; --bg2:#0d1420; --panel:#111a2a; --panel-soft:#0c1220;
+  --line:#233350; --line-soft:#182238; --grid-line: rgba(96,140,196,0.09);
+  --ink:#e7edf7; --ink-dim:#8497b8; --ink-faint:#516085;
+  --trace:#3b9eff; --trace-soft:#1a3a5c; --gold:#e8b545;
+  --alarm:#ff5d77; --warn:#e3a83b; --radius:2px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;}
+body{background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:28px 28px;min-height:100vh;}
+::selection{background:var(--trace);color:#04120f;}
+a{color:var(--trace);}
+input:focus-visible, select:focus-visible, button:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
+.lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button.active, .lang-switch a.active {background:var(--trace);color:#04120f;font-weight:700;}
+
+.titleblock{border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(17,26,42,.9),rgba(13,20,32,.7));padding:18px 22px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between;}
+.titleblock .brand{display:flex;align-items:baseline;gap:12px;}
+.titleblock .brand .mark{width:34px;height:34px;border:1.5px solid var(--trace);border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--trace);font-family:'IBM Plex Mono';font-weight:700;font-size:12px;flex:none;box-shadow:0 0 14px rgba(59, 158, 255,.18) inset;}
+.titleblock h1{font-family:'IBM Plex Sans Condensed';font-weight:700;letter-spacing:.3px;font-size:20px;margin:0;text-transform:uppercase;}
+.titleblock .sub{color:var(--ink-dim);font-size:12.5px;margin-top:2px;}
+.stamp{display:grid;grid-template-columns:repeat(4,auto);gap:0 22px;font-family:'IBM Plex Mono';font-size:10.5px;color:var(--ink-dim);}
+.stamp div b{display:block;color:var(--ink-faint);font-weight:500;font-size:9px;letter-spacing:.06em;text-transform:uppercase;}
+.stamp div span{color:var(--trace);font-weight:600;font-size:12px;}
+
+.top-disclaimer{max-width:1480px;margin:14px auto 0;padding:10px 16px;border:1px solid var(--warn);background:rgba(227,168,59,.07);border-radius:var(--radius);font-size:11.5px;color:var(--ink-dim);line-height:1.6;}
+.top-disclaimer b{color:var(--warn);}
+
+.app{display:grid;grid-template-columns:420px 1fr;gap:1px;background:var(--line);max-width:1560px;margin:0 auto;}
+@media (max-width:1000px){ .app{grid-template-columns:1fr;} }
+.steps{background:var(--bg2);padding:18px 16px 40px;display:flex;flex-direction:column;gap:14px;}
+.canvas-col{background:var(--line);display:flex;flex-direction:column;gap:1px;}
+.canvas-col > *{background:var(--bg2);}
+
+.step{border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--panel-soft);overflow:hidden;}
+.step-head{display:flex;align-items:center;gap:10px;padding:11px 13px;background:var(--panel);cursor:pointer;user-select:none;border-bottom:1px solid var(--line-soft);}
+.step-num{font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:var(--bg);background:var(--trace);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
+.step.optional .step-num{background:var(--ink-faint);color:var(--bg2);}
+.step.optional.on .step-num{background:var(--gold);}
+.step-title{font-size:13px;font-weight:600;letter-spacing:.2px;flex:1;}
+.step-title small{display:block;font-weight:400;color:var(--ink-dim);font-size:10.5px;margin-top:1px;}
+.chev{color:var(--ink-faint);font-size:11px;transition:transform .15s;}
+.step.closed .chev{transform:rotate(-90deg);}
+.step-body{padding:13px;display:flex;flex-direction:column;gap:11px;}
+.step.closed .step-body{display:none;}
+
+label.field{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--ink-dim);}
+label.field b{color:var(--ink);font-weight:500;font-size:12px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+input[type=number],input[type=text],select{background:var(--bg2);border:1px solid var(--line);color:var(--ink);font-family:'IBM Plex Mono';font-size:13px;padding:8px 9px;border-radius:var(--radius);width:100%;}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238497b8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:26px;}
+input:focus,select:focus{border-color:var(--trace);}
+
+.seg{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;width:max-content;max-width:100%;flex-wrap:wrap;}
+.seg button{background:transparent;border:none;color:var(--ink-dim);font-family:'IBM Plex Mono';font-size:10.5px;padding:5px 12px;cursor:pointer;}
+.seg button.active{background:var(--trace);color:#04120f;font-weight:600;}
+
+.switch{position:relative;width:34px;height:19px;flex:none;}
+.switch input{opacity:0;width:0;height:0;position:absolute;}
+.switch .track{position:absolute;inset:0;background:var(--line);border-radius:20px;transition:.15s;}
+.switch .track:before{content:'';position:absolute;width:13px;height:13px;left:3px;top:3px;background:var(--ink-dim);border-radius:50%;transition:.15s;}
+.switch input:checked + .track{background:var(--trace-soft);border:1px solid var(--trace);}
+.switch input:checked + .track:before{transform:translateX(15px);background:var(--trace);}
+
+.hint{font-size:10.5px;color:var(--ink-faint);line-height:1.5;}
+.hint em{color:var(--ink-dim);font-style:normal;}
+.example-btn{align-self:flex-start;font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:#0a1220;background:var(--trace);border:1px solid var(--trace);padding:9px 16px;border-radius:20px;cursor:pointer;box-shadow:0 4px 12px -4px var(--trace-soft);}
+.example-btn:hover{filter:brightness(1.08);}
+.add-btn{font-family:'IBM Plex Mono';font-size:11.5px;font-weight:600;color:#0a1220;background:var(--gold);border:1px solid var(--gold);padding:8px 14px;border-radius:6px;cursor:pointer;align-self:flex-start;}
+.add-btn:hover{filter:brightness(1.06);}
+.item-row{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);font-size:11.5px;}
+.item-row .lbl{flex:1;color:var(--ink);}
+.item-row .lbl small{display:block;color:var(--ink-faint);font-size:9.5px;}
+.item-row button{background:transparent;border:none;color:var(--alarm);cursor:pointer;font-size:14px;padding:2px 6px;}
+.empty-note{font-size:11px;color:var(--ink-faint);font-style:italic;padding:8px 2px;}
+
+.panel{padding:16px;}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;gap:10px;flex-wrap:wrap;}
+.panel-head h2{font-family:'IBM Plex Sans Condensed';font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-dim);margin:0;font-weight:600;}
+.panel-head .tag{font-family:'IBM Plex Mono';font-size:10px;color:var(--ink-faint);}
+
+.result-grid{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:center;}
+@media (max-width:640px){ .result-grid{grid-template-columns:1fr;} }
+.gauge-box{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.gauge-num{font-family:'IBM Plex Mono';font-weight:700;font-size:26px;color:var(--gold);text-align:center;}
+.gauge-lbl{font-size:10px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.1em;text-align:center;}
+.stat-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media (max-width:480px){ .stat-list{grid-template-columns:1fr;} }
+.stat{border:1px solid var(--line-soft);border-radius:var(--radius);padding:9px 11px;background:var(--panel-soft);}
+.stat .k{font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;}
+.stat .v{font-family:'IBM Plex Mono';font-size:15px;font-weight:600;margin-top:3px;}
+.stat.hot{border-color:var(--gold);background:linear-gradient(180deg,rgba(232,181,69,.08),transparent);}
+.stat.hot .v{color:var(--gold);}
+
+.risk-box{border-radius:var(--radius);padding:11px 13px;margin-top:12px;font-size:12px;line-height:1.6;border:1px solid;}
+.risk-ok{border-color:var(--trace);background:rgba(59, 158, 255,.06);color:var(--ink-dim);}
+.risk-warn{border-color:var(--warn);background:rgba(227,168,59,.08);color:var(--ink-dim);}
+.risk-alarm{border-color:var(--alarm);background:rgba(255,93,119,.08);color:var(--ink-dim);}
+.risk-box b{color:var(--ink);}
+
+.ref-table{width:100%;border-collapse:collapse;font-size:11px;}
+.ref-table th,.ref-table td{padding:5px 7px;border-bottom:1px solid var(--line-soft);text-align:left;}
+.ref-table th{color:var(--ink-faint);font-weight:500;text-transform:uppercase;font-size:9px;letter-spacing:.06em;}
+.ref-table td{color:var(--ink-dim);font-family:'IBM Plex Mono';}
+.ref-table tr.bad td{color:var(--alarm);font-weight:600;}
+.ref-table input{background:var(--bg2);border:1px solid var(--line);color:var(--ink);font-family:'IBM Plex Mono';font-size:11px;padding:3px 5px;width:64px;border-radius:2px;}
+
+.ledger{display:flex;flex-direction:column;}
+.lstep{padding:13px 16px;border-bottom:1px solid var(--line-soft);display:grid;grid-template-columns:26px 1fr;gap:12px;}
+.lstep:last-child{border-bottom:none;}
+.lstep .ln{font-family:'IBM Plex Mono';color:var(--ink-faint);font-size:11px;padding-top:2px;}
+.lstep h3{margin:0 0 5px;font-size:12.5px;font-weight:600;color:var(--ink);}
+.lstep .formula{font-family:'IBM Plex Mono';font-size:12px;color:var(--trace);background:rgba(59, 158, 255,.06);padding:8px 10px;border-radius:var(--radius);border:1px solid var(--trace-soft);margin:6px 0;overflow-x:auto;white-space:pre;}
+.cite{font-size:9.5px;color:var(--ink-faint);margin-top:6px;line-height:1.5;border-left:2px solid var(--line);padding-left:8px;}
+.cite b{color:var(--ink-dim);font-weight:500;}
+.clause{font-family:'IBM Plex Mono';font-size:9.5px;color:var(--gold);background:rgba(232,181,69,.08);border:1px solid rgba(232,181,69,.25);border-radius:3px;padding:1px 5px;margin-right:4px;white-space:nowrap;}
+
+.spectrum-wrap{overflow-x:auto;}
+#spectrumChart{display:block;width:100%;max-width:720px;height:auto;margin:0 auto;}
+
+footer.note{max-width:1560px;margin:22px auto 60px;padding:0 16px;font-size:10.5px;color:var(--ink-faint);line-height:1.7;}
+footer.note b{color:var(--ink-dim);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* OhmZone aesthetic unification 2026-12-19 */
+.diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+body{font-size:15px;line-height:1.6;letter-spacing:.002em}
+.panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+.sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
+label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
+input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+input{padding-right:14px;font-family:var(--mono)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
+.io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
+.io-row label{min-height:2.7em}
+.io-total{padding-top:34px;text-align:right;font-size:17px}
+.io-del{margin-top:30px;height:48px;border-color:rgba(248,113,113,.45);color:#FCA5A5;background:rgba(127,29,29,.14)}
+.io-del:hover{background:rgba(127,29,29,.3)}
+.io-sub{font-size:12px!important}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
+</style>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Harmonic Emission Assessment","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/fr/harmonic-emission-calculator.html","description":"Évaluation des émissions harmoniques selon CSA C61000-3-6 / Hydro-Québec C.25-01 : THD_I et THD_U au point de couplage commun.","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"fr"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/fr/","inLanguage":"fr"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="fr_CA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><style data-oz-top6-style="">.oz-top6{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.65}.oz-top6 h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-top6 h3{margin:16px 0 4px;font-size:.98rem;line-height:1.35}.oz-top6 p{margin:0 0 10px;overflow-wrap:break-word}</style><script type="application/ld+json" data-oz-top6-faq="">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Quelle est la différence entre THD_I et TDD ?","acceptedAnswer":{"@type":"Answer","text":"Le THD_I exprime le courant harmonique en pourcentage du courant fondamental I₁ de l'appareil ; le TDD exprime le même courant harmonique en pourcentage du courant nominal Ir de l'installation. Ils ne sont égaux que si I₁ = Ir, comme dans l'exemple chiffré. Les limites d'émission sont normalement énoncées par rapport à Ir : un petit variateur sur un gros branchement peut donc avoir un THD_I élevé mais un TDD faible."}},{"@type":"Question","name":"Pourquoi le rapport Scc/Sr est-il important ?","acceptedAnswer":{"@type":"Answer","text":"Il mesure la rigidité du réseau par rapport à l'installation. Un Scc/Sr plus élevé signifie que le même courant harmonique produit moins de distorsion de tension au PCC, de sorte que la CSA C61000-3-6 et la pratique Hydro-Québec C.25-01 permettent une émission en pourcentage plus élevée. Vérifiez toujours la puissance de court-circuit minimale comme cas le plus défavorable, pas seulement le niveau général."}},{"@type":"Question","name":"Cette page peut-elle servir à une soumission de conformité à Hydro-Québec ?","acceptedAnswer":{"@type":"Answer","text":"Non. Il s'agit d'une estimation de dépistage fondée sur la loi de sommation de la CSA C61000-3-6 et un modèle d'impédance linéaire X = hX₁. Une soumission de conformité exige les données d'impédance harmonique du réseau, les mesures de distorsion de fond et les tableaux de limites propres au projet émis par Hydro-Québec."}}]}</script></head>
+<body>
+<a href="/fr/" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
+<div class="lang-switch no-print">
+  <a id="btn-en" class="" href="/harmonic-emission-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
+  <a id="btn-fr" class="active" href="/fr/harmonic-emission-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}" aria-current="true">FR</a><a id="btn-zh" href="/zh/harmonic-emission-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" href="/es/harmonic-emission-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
+</div>
+
+<div class="titleblock">
+  <div class="brand">
+    <div class="mark">THD</div>
+    <div>
+      <h1 id="titleH1">Évaluation des émissions harmoniques</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">Dernière mise à jour : <time datetime="2026-12-22">2026-12-22</time></p>
+      <div class="sub" id="titleSub">Évaluation préliminaire des émissions de courant harmonique et de la distorsion de tension au PCC — CSA C61000-3-6 / Hydro-Québec C.25-01</div><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Outils souvent utilisés ensemble</h2><p>À utiliser avec <a href="/fr/battery-sizing-calculator.html">Dimensionnement de batterie d'accumulateurs</a>, <a href="/fr/cable-ampacity-calculator.html">Ampacité des câbles — Recherche et correction</a>, <a href="/fr/cable-tray-calculator.html">Remplissage des chemins de câbles</a> et <a href="/fr/conduit-fill-calculator.html">Calculateur de remplissage de conduit</a>. Pour les vérifications voisines, voir <a href="/fr/generator-motor-starting-calculator.html">Génératrice et transformateur — HP max démarrage direct</a>, <a href="/fr/grounding-calculator.html">Conception d'un réseau de mise à la terre — IEEE 80-2013</a> et <a href="/fr/load-diagram.html">Schéma unifilaire des charges</a>.</p></section>
+    </div>
+  </div>
+  <div class="stamp">
+    <div><b id="lblDwg">N° dessin</b><span>THD-001</span></div>
+    <div><b id="lblScale">Échelle</b><span>NTS</span></div>
+    <div><b id="lblMethod">Méthode</b><span>CSA C61000-3-6</span></div>
+    <div><b id="lblRev">Rév.</b><span id="revTag">2026-12-24</span></div>
+  </div>
+</div>
+
+<div class="top-disclaimer no-print">
+  <b id="topDiscB">Évaluation préliminaire seulement.</b> <span id="topDiscTxt">Cet outil effectue une estimation simplifiée, à fréquence unique par rang, des émissions et de la distorsion de tension en utilisant la loi de sommation harmonique de la CSA C61000-3-6 et un modèle d'impédance système linéaire (X = hX₁). Il ne remplace pas les données d'impédance harmonique du réseau, les mesures de distorsion de fond, ni l'étude détaillée de balayage fréquentiel qu'Hydro-Québec exige pour une soumission de conformité réelle — et ne remplace pas les tableaux de limites par rang harmonique spécifiques qu'HQ ou la norme CSA applicable fournit pour votre point de raccordement. Les valeurs limites par défaut affichées sont des chiffres représentatifs couramment publiés et doivent être remplacées par les valeurs réelles émises pour votre projet avant toute utilisation à des fins de conformité.</span>
+</div>
+
+<div class="app">
+  <div class="steps">
+
+    <button class="example-btn" id="loadExample">▸ <span id="loadExampleTxt">Charger l'exemple</span></button>
+
+    <!-- STEP 1: PROJECT & PCC -->
+    <div class="step" id="step1">
+      <div class="step-head" data-toggle="step1">
+        <div class="step-num">1</div>
+        <div class="step-title" id="step1Title">Projet et point d'évaluation <small id="step1Small">Repère, norme applicable, tension PCC, puissance de court-circuit</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblTag">Repère du projet / de l'équipement</b>
+          <input type="text" id="eqTag" placeholder="ex. : PCC-1, PROJ-2026-014" data-oz-ph="e.g. PCC-1, PROJ-2026-014">
+        </label>
+        <label class="field"><b id="lblStandard">Norme applicable</b>
+          <select id="stdSel"><option value="hq_dist">Hydro-Québec Distribution (C.25-01)</option><option value="hq_trans">Transport d’Hydro-Québec (limites d’émission)</option><option value="csa">CSA C61000-3-6 (méthode générale)</option><option value="ieee519">IEEE 519 (référence, hors du territoire d’HQ)</option></select>
+        </label>
+        <div class="hint" id="hintStandard">La CSA C61000-3-6 et les documents propres à Hydro-Québec (C.25-01 pour la distribution, le document de limites d'émission pour le transport en HT) sont des méthodologies étroitement liées — HQ émet généralement des valeurs limites et des données d'impédance propres au projet qui priment sur les tableaux génériques de cet outil.</div>
+        <div class="row2">
+          <label class="field"><b id="lblPccV">Tension PCC (V, ligne à ligne)</b>
+            <div class="seg" id="pccVUnitSeg">
+              <button data-u="V" class="active" data-oz-en="V">V</button>
+              <button data-u="kV" data-oz-en="kV">kV</button>
+            </div>
+            <input type="number" id="pccV" value="25000" min="1">
+          </label>
+          <label class="field"><b id="lblVoltClass">Classe de tension</b>
+            <div class="seg" id="voltClassSeg">
+              <button data-v="lv" data-oz-en="BT">BT</button>
+              <button data-v="mv" class="active" data-oz-en="MT">MT</button>
+              <button data-v="hv" data-oz-en="HT">HT</button>
+            </div>
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field"><b id="lblSccGen">Puissance de court-circuit, générale (MVA)</b>
+            <input type="number" id="sccGen" value="150" min="0.1" step="0.1">
+          </label>
+          <label class="field"><b id="lblSccMin">Puissance de court-circuit, minimale (MVA)</b>
+            <input type="number" id="sccMin" value="110" min="0.1" step="0.1">
+          </label>
+        </div>
+        <label class="field"><b id="lblSr">Puissance nominale de l'installation, S<sub>r</sub> (kVA)</b>
+          <input type="number" id="sr" value="2000" min="1">
+        </label>
+        <div class="hint" id="hintStep1">Scc/Sr est le rapport clé qui détermine le niveau d'émission permis selon la CSA C61000-3-6 — un système plus rigide (Scc élevé par rapport à l'installation) permet un pourcentage d'émission plus élevé de la charge. Utilisez le niveau de court-circuit général (fonctionnement typique) pour l'évaluation principale, et le niveau minimal pour vérifier le pire cas.</div>
+      </div>
+    </div>
+
+    <!-- STEP 2: HARMONIC SOURCES -->
+    <div class="step" id="step2">
+      <div class="step-head" data-toggle="step2">
+        <div class="step-num">2</div>
+        <div class="step-title" id="step2Title">Dispositifs sources d'harmoniques <small id="step2Small">Charges non linéaires et leurs spectres de courant</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblDevPreset">Préréglage de spectre de dispositif</b>
+          <select id="devPreset"><option value="vfd6">Variateur 6 impulsions (sans réactance)</option><option value="vfd6r">Variateur 6 impulsions (avec réactance de ligne/bobine&nbsp;CC)</option><option value="vfd12">Convertisseur 12&nbsp;impulsions</option><option value="ups">ASI/redresseur à découpage</option><option value="led">Éclairage DEL/électronique (agrégé)</option><option value="custom">Personnalisé (saisir le spectre manuellement)</option></select>
+        </label>
+        <div class="row3">
+          <label class="field"><b id="lblDevName">Repère</b>
+            <input type="text" id="devName" placeholder="ex. : VFD-1" data-oz-ph="e.g. VFD-1">
+          </label>
+          <label class="field"><b id="lblDevI1">Courant fondamental, I₁ (A)</b>
+            <input type="number" id="devI1" value="50" min="0.1" step="0.1">
+          </label>
+          <label class="field"><b id="lblDevQty">Qté (unités identiques)</b>
+            <input type="number" id="devQty" value="1" min="1" step="1">
+          </label>
+        </div>
+        <button class="add-btn" id="addDeviceBtn">+ <span id="addDeviceTxt">Ajouter le dispositif</span></button>
+        <div id="devWarn" class="hint" role="alert" style="color:var(--alarm,#ff5d77);"></div>
+        <div id="deviceList" style="display:flex;flex-direction:column;gap:6px;"><div class="empty-note">Aucun dispositif ajouté — choisissez un préréglage, entrez I₁, puis cliquez sur Ajouter le dispositif. <button type="button" class="example-btn" style="margin-left:8px;vertical-align:middle" onclick="document.getElementById('loadExample').click()">▸ Charger l'exemple</button></div></div>
+        <div class="hint" id="hintStep2">Les préréglages sont des spectres représentatifs/typiques pour les topologies de convertisseur courantes — remplacez toujours par le spectre réel de la fiche technique du fabricant pour une soumission de conformité réelle. Plusieurs dispositifs sont combinés par rang harmonique selon la loi de sommation de la CSA C61000-3-6 (arithmétique pour h&lt;5, exposant 1,4 pour 5–10, RMS pour h&gt;10).</div>
+      </div>
+    </div>
+
+    <!-- STEP 3: OPERATING CONDITION -->
+    <div class="step" id="step3">
+      <div class="step-head" data-toggle="step3">
+        <div class="step-num">3</div>
+        <div class="step-title" id="step3Title">Condition d'exploitation <small id="step3Small">Générale vs occasionnelle, distorsion de fond</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblCondition">Condition</b>
+          <div class="seg" id="conditionSeg">
+            <button data-v="general" class="active" data-oz-en="Général">Général</button>
+            <button data-v="occasional" data-oz-en="Occasionnel (≤ 1&nbsp;% du temps)">Occasionnel (≤ 1&nbsp;% du temps)</button>
+          </div>
+        </label>
+        <div class="hint" id="hintCondition">Les conditions « générales » s'appliquent la majorité du temps d'exploitation. Les conditions « occasionnelles » (présentes ≤1 % du temps selon la pratique HQ/CSA typique) sont permises à un niveau d'émission plus élevé — généralement ×1,5 la limite générale.</div>
+        <label class="field"><b id="lblBackgroundThdu">THD de tension de fond au PCC, si connu (%)</b>
+          <input type="number" id="backgroundThdu" value="0" min="0" max="20" step="0.1">
+        </label>
+        <div class="hint" id="hintStep3">La distorsion de fond (provenant d'autres clients/sources déjà sur le réseau) s'ajoute à la contribution de votre installation au PCC — les données de mesure d'HQ font autorité; laissez à 0 si inconnu, mais notez que cela sous-estime le THDU réel.</div>
+      </div>
+    </div>
+
+    <!-- STEP 4: CAPACITOR / RESONANCE (optional) -->
+    <div class="step optional" id="step4">
+      <div class="step-head" data-toggle="step4">
+        <div class="step-num">4</div>
+        <div class="step-title" id="step4Title">Banc de condensateurs / vérification de résonance <span style="color:var(--ink-faint)" id="optionalTag4">(facultatif)</span><small id="step4Small">Les condensateurs de correction du facteur de puissance peuvent déplacer le point de résonance</small></div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" id="capOn"><span class="track"></span>
+        </label>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblQc">Calibre du banc de condensateurs (kVAR)</b>
+          <input type="number" id="qc" value="500" min="0" step="10">
+        </label>
+        <div class="hint" id="hintStep4">Un banc de condensateurs forme un circuit résonant parallèle avec la réactance inductive du système à hr ≈ √(Scc/Qc). Si un courant harmonique significatif est présent près de ce rang, l'amplification de tension résultante peut être sévère — ceci est une vérification préliminaire seulement.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="canvas-col">
+    <div class="panel">
+      <div class="panel-head"><h2 id="resultTitle">Résultat — Sommaire des émissions et de la distorsion</h2></div>
+      <div class="result-grid">
+        <div class="gauge-box">
+          <div class="gauge-num" id="gaugeNum">0.0%</div>
+          <div class="gauge-lbl" id="gaugeLbl">THD<sub>I</sub> au PCC (% de I<sub>1,total</sub> des dispositifs)</div>
+        </div>
+        <div class="stat-list">
+          <div class="stat hot"><div class="k" id="lblStatTdd">TDD (% de I<sub>r</sub>)</div><div class="v" id="statTdd">0.00%</div></div>
+          <div class="stat hot"><div class="k" id="lblStatThdiLimit">Limite TDD (% de I<sub>r</sub>, cette condition)</div><div class="v" id="statThdiLimit">15.0%</div></div>
+          <div class="stat"><div class="k" id="lblStatSccRatio">Rapport S<sub>cc</sub>/S<sub>r</sub></div><div class="v" id="statSccRatio">75</div></div>
+          <div class="stat"><div class="k" id="lblStatThdu">THD<sub>U</sub> au PCC (estimé)</div><div class="v" id="statThdu">0.00%</div></div>
+          <div class="stat"><div class="k" id="lblStatThduLimit">Niveau de compatibilité THD<sub>U</sub></div><div class="v" id="statThduLimit">6.5%</div></div>
+          <div class="stat"><div class="k" id="lblStatThduWorst">THD<sub>U</sub> pire cas à Scc min</div><div class="v" id="statThduWorst">0.00%</div></div>
+          <div class="stat"><div class="k" id="lblStatWorstOrder">Rang harmonique le plus défavorable</div><div class="v" id="statWorstOrder">h=2</div></div>
+          <div class="stat"><div class="k" id="lblStatResonance">Rang de résonance estimé</div><div class="v" id="statResonance">—</div></div>
+        </div>
+      </div>
+      <div id="verdictBox"><div class="risk-box risk-warn"><b>Aucun dispositif source saisi.</b> Ajoutez au moins un dispositif source d'harmoniques à l'étape 2 pour exécuter l'évaluation.</div></div>
+      <div id="resonanceBox"></div>
+      <div id="worstThduBox"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="spectrumTitle">Spectre harmonique vs limite</h2><span class="tag" id="spectrumTag">I<sub>h</sub> calculé au PCC comparé au tableau de limites</span></div>
+      <div class="spectrum-wrap"><svg id="spectrumChart" viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg"><line x1="44" y1="220" x2="708" y2="220" stroke="#1d2a42" stroke-width="1"></line><text x="38" y="223.5" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">0</text><line x1="44" y1="121" x2="708" y2="121" stroke="#1d2a42" stroke-width="1"></line><text x="38" y="124.5" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">3</text><line x1="44" y1="22" x2="708" y2="22" stroke="#1d2a42" stroke-width="1"></line><text x="38" y="25.5" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">6</text><line x1="44" y1="22" x2="44" y2="220" stroke="#516085" stroke-width="1"></line><line x1="44" y1="220" x2="708" y2="220" stroke="#516085" stroke-width="1"></line><rect x="58.8123076923077" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="55.8123076923077" y1="154" x2="83.2646153846154" y2="154" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="69.53846153846155" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h2</text><rect x="109.88923076923076" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="106.88923076923076" y1="121" x2="134.34153846153845" y2="121" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="120.61538461538461" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h3</text><rect x="160.96615384615384" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="157.96615384615384" y1="22" x2="185.41846153846151" y2="22" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="171.69230769230768" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h5</text><rect x="212.04307692307694" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="209.04307692307694" y1="55" x2="236.4953846153846" y2="55" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="222.76923076923077" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h7</text><rect x="263.11999999999995" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="260.11999999999995" y1="170.5" x2="287.5723076923077" y2="170.5" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="273.8461538461538" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h9</text><rect x="314.19692307692304" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="311.19692307692304" y1="121" x2="338.64923076923077" y2="121" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="324.9230769230769" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h11</text><rect x="365.27384615384614" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="362.27384615384614" y1="137.5" x2="389.72615384615386" y2="137.5" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="376" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h13</text><rect x="416.35076923076923" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="413.35076923076923" y1="203.5" x2="440.80307692307696" y2="203.5" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="427.0769230769231" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h15</text><rect x="467.42769230769227" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="464.42769230769227" y1="170.5" x2="491.88" y2="170.5" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="478.15384615384613" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h17</text><rect x="518.5046153846155" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="515.5046153846155" y1="187" x2="542.9569230769231" y2="187" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="529.2307692307693" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h19</text><rect x="569.5815384615385" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="566.5815384615385" y1="210.1" x2="594.0338461538461" y2="210.1" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="580.3076923076923" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h21</text><rect x="620.6584615384616" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="617.6584615384616" y1="196.9" x2="645.1107692307692" y2="196.9" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="631.3846153846154" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h23</text><rect x="671.7353846153846" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="668.7353846153846" y1="203.5" x2="696.1876923076923" y2="203.5" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="682.4615384615385" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h25</text><text x="44" y="14" font-family="IBM Plex Mono" font-size="10" fill="#516085">% of Ir</text></svg></div>
+    </div>
+
+    <div class="panel no-print" style="border:none;background:transparent;">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;font-size:11.5px;color:var(--ink-dim);">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLedger" checked="" style="width:auto;">
+          <span id="lblIncludeLedger">Inclure le registre de calcul dans le rapport</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeSizesTable" checked="" style="width:auto;">
+          <span id="lblIncludeSizes">Inclure le tableau du spectre harmonique dans le rapport</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLogo" checked="" style="width:auto;">
+          <span id="lblIncludeLogo">Inclure la marque OhmZone dans le rapport</span>
+        </label>
+      </div>
+      <div class="btn-row" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="printBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">🖨 Imprimer / Enregistrer en PDF</button>
+        <button id="exportWordBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📄 Exporter l'étude (Word)</button>
+        <button id="exportExcelBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📊 Exporter l'étude (Excel)</button>
+      </div>
+      <div style="border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;">
+        <div class="field"><b id="lblUploadTemplate">Modèle de rapport (.docx, facultatif)</b>
+          <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:2px;"><button type="button" id="templateFileBtn" style="padding:8px 14px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;font-size:12.5px;">Choisir un fichier</button><span id="templateFileName" style="font-size:12px;color:var(--ink-dim,#9fb3c8);word-break:break-all;">Aucun fichier choisi</span></span>
+          <input type="file" id="templateFile" accept=".docx" style="display:none;" aria-label="Choisir un fichier (.docx)">
+        </div>
+        <div id="templateStatus" style="font-size:11px;color:var(--trace);margin-top:4px;"></div>
+        <div class="hint" id="hintUploadTemplate" style="margin-top:6px;">Téléversez le modèle Word de votre entreprise pour habiller les exports. Le modèle doit contenir des espaces réservés en texte brut exactement comme indiqué : {tag} {standard} {date} {pccV} {voltClass} {sccGen} {sr} {condition} {thdi} {tdd} {thdiLimit} {thdu} {thduLimit} {sccRatio} {worstOrder} {resonanceOrder} {result}. Saisissez chaque balise d'un seul coup — le correcteur/la vérification orthographique de Word peut diviser une balise.</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="ledgerTitle">Registre de calcul</h2><span class="tag" id="ledgerTag">article par article</span></div>
+      <div class="ledger" id="ledger"><div class="lstep"><div class="ln">01</div><div>
+    <h3><span class="clause">—</span>Courant de référence et rapport Scc/Sr</h3><div class="formula">Sr = 2,000 kVA
+Ir = Sr×1000 / (√3 × V) = 2,000×1000 / (1.732×25,000) = 46.19 A
+Scc(general) = 150.0 MVA,  Scc/Sr = 75</div><div class="cite">Le courant de référence établit la base pour exprimer les limites harmoniques en pourcentage; le rapport Scc/Sr est le paramètre clé déterminant quelle bande de limite d'émission s'applique selon la méthodologie de type CSA C61000-3-6.</div></div></div><div class="lstep"><div class="ln">02</div><div>
+    <h3><span class="clause">CSA C61000-3-6 §5 (summation law)</span>Agrégation du courant par rang harmonique</h3><div class="formula">Ih = (Σ Ih,i^α)^(1/α),  α = 1 (h&lt;5), 1.4 (5≤h≤10), 2 (h&gt;10)
+(aucun dispositif source saisi)</div><div class="cite">La loi de sommation de la CSA C61000-3-6 reflète que les harmoniques de rang inférieur provenant de sources multiples ont tendance à s'additionner à peu près en phase (somme arithmétique), tandis que les harmoniques de rang supérieur sont de plus en plus décorrélées en phase (se rapprochant d'une combinaison RMS).</div></div></div><div class="lstep"><div class="ln">03</div><div>
+    <h3><span class="clause">—</span>Distorsion totale de la demande (TDD) et THD<sub>I</sub></h3><div class="formula">TDD = √(Σ Ih²) / Ir × 100 = 0.00%
+THDI = √(Σ Ih²) / I1,total × 100 = 0.00%
+Limite TDD = 15.0% (condition générale)</div><div class="cite">Le TDD est la valeur RMS de tous les courants harmoniques individuels divisée par le courant de référence de l'installation Ir, et c'est la grandeur comparée à la limite d'émission. Le THDI utilise plutôt le courant fondamental total des dispositifs I1,total comme base; il décrit donc la distorsion de forme d'onde des dispositifs et n'est pas comparé à la limite basée sur Ir.</div></div></div><div class="lstep"><div class="ln">04</div><div>
+    <h3><span class="clause">IEC 61000-4-7 / modèle linéaire simplifié</span>Estimation de la distorsion de tension au PCC</h3><div class="formula">Z1 = V² / Scc = 25,000² / (150.0×10⁶) = 4.1667 Ω
+Zh = h × Z1
+Uh = Ih × Zh   (summed as √ΣUh²)
+Contribution THDU de l'installation = 0.00%
+THDU de fond = 0.00%
+THDU = √(contribution² + background²) = 0.00%
+THDU en pire cas à Scc min (110.0 MVA) = 0.00%</div><div class="cite">Ceci utilise un modèle de réactance système linéaire simplifié (X varie directement avec le rang harmonique à partir de la réactance de court-circuit fondamentale) — une évaluation réelle nécessite les données d'impédance harmonique réelles du réseau, qu'Hydro-Québec fournit généralement pour le PCC.</div></div></div><div class="lstep"><div class="ln">05</div><div>
+    <h3><span class="clause">HQ C.25-01</span>Vérification de conformité par rapport au niveau de compatibilité</h3><div class="formula">Niveau de compatibilité THDU (MT) = 6.5%
+Résultat: sous la limite (THDU en pire cas à Scc min)</div><div class="cite">La distorsion de tension calculée au PCC est comparée au niveau de compatibilité pour la classe de tension — cela représente le niveau en dessous duquel l'équipement sur le réseau est censé fonctionner de façon compatible selon la CSA C61000-2-2/2-12.</div></div></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="limitTableTitle">Tableau des limites de courant harmonique (modifiable)</h2><span class="tag" id="limitTableTag">remplacez par le tableau HQ / CSA réel pour ce projet</span></div>
+      <div style="overflow-x:auto;">
+        <table class="ref-table">
+          <thead><tr><th id="thOrder">Rang h</th><th id="thIh">I<sub>h</sub> calculé (A)</th><th id="thPctI1">% de I<sub>r</sub></th><th id="thLimit">Limite (% de I<sub>r</sub>)</th><th id="thOk">Conforme?</th></tr></thead>
+          <tbody id="limitTableBody"><tr class="">
+    <td>h2</td>
+    <td>0.00</td>
+    <td>0.00%</td>
+    <td><input type="number" step="0.1" min="0" value="2" onchange="updateLimit(2, this.value)" aria-label="Limite de courant harmonique 2 (% de Ir)"> <span class="limit-applied">appliquée 2.00%</span></td>
+    <td>✓ Oui</td>
+  </tr><tr class="">
+    <td>h3</td>
+    <td>0.00</td>
+    <td>0.00%</td>
+    <td><input type="number" step="0.1" min="0" value="3" onchange="updateLimit(3, this.value)" aria-label="Limite de courant harmonique 3 (% de Ir)"> <span class="limit-applied">appliquée 3.00%</span></td>
+    <td>✓ Oui</td>
+  </tr><tr class="">
+    <td>h5</td>
+    <td>0.00</td>
+    <td>0.00%</td>
+    <td><input type="number" step="0.1" min="0" value="6" onchange="updateLimit(5, this.value)" aria-label="Limite de courant harmonique 5 (% de Ir)"> <span class="limit-applied">appliquée 6.00%</span></td>
+    <td>✓ Oui</td>
+  </tr><tr class="">
+    <td>h7</td>
+    <td>0.00</td>
+    <td>0.00%</td>
+    <td><input type="number" step="0.1" min="0" value="5" onchange="updateLimit(7, this.value)" aria-label="Limite de courant harmonique 7 (% de Ir)"> <span class="limit-applied">appliquée 5.00%</span></td>
+    <td>✓ Oui</td>
+  </tr><tr class="">
+    <td>h9</td>
+    <td>0.00</td>
+    <td>0.00%</td>
+    <td><input type="number" step="0.1" min="0" value="1.5" onchange="updateLimit(9, this.value)" aria-label="Limite de courant harmonique 9 (% de Ir)"> <span class="limit-applied">appliquée 1.50%</span></td>
+    <td>✓ Oui</td>
+  </tr><tr class="">
+    <td>h11</td>
+    <td>0.00</td>
+    <td>0.00%</td>
+    <td><input type="number" step="0.1" min="0" value="3" onchange="updateLimit(11, this.value)" aria-label="Limite de courant harmonique 11 (% de Ir)"> <span class="limit-applied">appliquée 3.00%</span></td>
+    <td>✓ Oui</td>
+  </tr><tr class="">
+    <td>h13</td>
+    <td>0.00</td>
+    <td>0.00%</td>
+    <td><input type="number" step="0.1" min="0" value="2.5" onchange="updateLimit(13, this.value)" aria-label="Limite de courant harmonique 13 (% de Ir)"> <span class="limit-applied">appliquée 2.50%</span></td>
+    <td>✓ Oui</td>
+  </tr><tr class="">
+    <td>h15</td>
+    <td>0.00</td>
+    <td>0.00%</td>
+    <td><input type="number" step="0.1" min="0" value="0.5" onchange="updateLimit(15, this.value)" aria-label="Limite de courant harmonique 15 (% de Ir)"> <span class="limit-applied">appliquée 0.50%</span></td>
+    <td>✓ Oui</td>
+  </tr><tr class="">
+    <td>h17</td>
+    <td>0.00</td>
+    <td>0.00%</td>
+    <td><input type="number" step="0.1" min="0" value="1.5" onchange="updateLimit(17, this.value)" aria-label="Limite de courant harmonique 17 (% de Ir)"> <span class="limit-applied">appliquée 1.50%</span></td>
+    <td>✓ Oui</td>
+  </tr><tr class="">
+    <td>h19</td>
+    <td>0.00</td>
+    <td>0.00%</td>
+    <td><input type="number" step="0.1" min="0" value="1" onchange="updateLimit(19, this.value)" aria-label="Limite de courant harmonique 19 (% de Ir)"> <span class="limit-applied">appliquée 1.00%</span></td>
+    <td>✓ Oui</td>
+  </tr><tr class="">
+    <td>h21</td>
+    <td>0.00</td>
+    <td>0.00%</td>
+    <td><input type="number" step="0.1" min="0" value="0.3" onchange="updateLimit(21, this.value)" aria-label="Limite de courant harmonique 21 (% de Ir)"> <span class="limit-applied">appliquée 0.30%</span></td>
+    <td>✓ Oui</td>
+  </tr><tr class="">
+    <td>h23</td>
+    <td>0.00</td>
+    <td>0.00%</td>
+    <td><input type="number" step="0.1" min="0" value="0.7" onchange="updateLimit(23, this.value)" aria-label="Limite de courant harmonique 23 (% de Ir)"> <span class="limit-applied">appliquée 0.70%</span></td>
+    <td>✓ Oui</td>
+  </tr><tr class="">
+    <td>h25</td>
+    <td>0.00</td>
+    <td>0.00%</td>
+    <td><input type="number" step="0.1" min="0" value="0.5" onchange="updateLimit(25, this.value)" aria-label="Limite de courant harmonique 25 (% de Ir)"> <span class="limit-applied">appliquée 0.50%</span></td>
+    <td>✓ Oui</td>
+  </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section data-oz-top6="" class="oz-top6"><h2>Exemple chiffré</h2><p>Un variateur 6 impulsions sans réactance de ligne, courant fondamental I₁ = 100 A, spectre prédéfini h5 = 38 %, h7 = 15 %, h11 = 9 %, h13 = 6 %, h17 = 4 %, h19 = 3 %, h23 = 2 %, h25 = 1,5 % de I₁. THD_I = √(38² + 15² + 9² + 6² + 4² + 3² + 2² + 1,5²) = 42,6 %. À un PCC de 25 kV avec une puissance d'installation Sr = 4 330 kVA, Ir = 4 330 / (√3 × 25) = 100 A, donc le TDD vaut aussi 42,6 % de Ir. Avec une puissance de court-circuit Scc = 150 MVA, Scc/Sr = 34,6 et Isc = 3 464 A ; U_h ≈ h·I_h/Isc donne h5 = 5,48 %, h7 = 3,03 %, h11 = 2,86 % et un THD_U quadratique de 7,87 %. Au Scc minimal de 110 MVA, la même émission donne THD_U = 7,87 % × 150/110 = 10,74 %. Entrez ces valeurs ci-dessus pour reproduire le résultat ; le tableau de limites affiché est représentatif et doit être remplacé par le tableau Hydro-Québec / CSA émis pour le projet.</p><h2>Questions fréquentes</h2><h3>Quelle est la différence entre THD_I et TDD ?</h3><p>Le THD_I exprime le courant harmonique en pourcentage du courant fondamental I₁ de l'appareil ; le TDD exprime le même courant harmonique en pourcentage du courant nominal Ir de l'installation. Ils ne sont égaux que si I₁ = Ir, comme dans l'exemple chiffré. Les limites d'émission sont normalement énoncées par rapport à Ir : un petit variateur sur un gros branchement peut donc avoir un THD_I élevé mais un TDD faible.</p><h3>Pourquoi le rapport Scc/Sr est-il important ?</h3><p>Il mesure la rigidité du réseau par rapport à l'installation. Un Scc/Sr plus élevé signifie que le même courant harmonique produit moins de distorsion de tension au PCC, de sorte que la CSA C61000-3-6 et la pratique Hydro-Québec C.25-01 permettent une émission en pourcentage plus élevée. Vérifiez toujours la puissance de court-circuit minimale comme cas le plus défavorable, pas seulement le niveau général.</p><h3>Cette page peut-elle servir à une soumission de conformité à Hydro-Québec ?</h3><p>Non. Il s'agit d'une estimation de dépistage fondée sur la loi de sommation de la CSA C61000-3-6 et un modèle d'impédance linéaire X = hX₁. Une soumission de conformité exige les données d'impédance harmonique du réseau, les mesures de distorsion de fond et les tableaux de limites propres au projet émis par Hydro-Québec.</p></section><section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/fr/harmonic-emission-calculator.html" data-oz-cite-copied="Copié dans le presse-papiers." data-oz-cite-failed="Échec de la copie — sélectionnez le texte ci-dessus et copiez-le manuellement." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Citer ce calculateur</h2><p>Choisissez un format pour copier une citation prête à l'emploi avec un lien vers cette page.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Texte brut</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Évaluation des émissions harmoniques. OhmZone. Référence normative : CSA C61000-3-6, Hydro-Québec C.25-01. Disponible à l'adresse : https://www.ohmzone.space/fr/harmonic-emission-calculator.html (consulté le 2026-12-24).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Évaluation des émissions harmoniques. OhmZone. Référence normative : CSA C61000-3-6, Hydro-Québec C.25-01. Disponible à l'adresse : https://www.ohmzone.space/fr/harmonic-emission-calculator.html (consulté le __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/fr/harmonic-emission-calculator.html"&gt;Évaluation des émissions harmoniques — OhmZone&lt;/a&gt;. Référence normative : CSA C61000-3-6, Hydro-Québec C.25-01. Consulté le __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-harmonic-emission-calculator,
+  author   = {{OhmZone}},
+  title    = {{Évaluation des émissions harmoniques}},
+  url      = {https://www.ohmzone.space/fr/harmonic-emission-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__},
+  note     = {Référence normative : CSA C61000-3-6, Hydro-Québec C.25-01}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="Calculateurs connexes"><h2>Calculateurs connexes</h2><ul><li><a href="/fr/lv-cable-selection-calculator.html">Sélection de câble pour équipement BT</a></li><li><a href="/fr/motor-circuit-calculator.html">⚡ Circuit moteur (électrique)</a></li><li><a href="/fr/mv-transformer-cable-calculator.html">Transformateur MT — Dimensionnement du câble primaire</a></li><li><a href="/fr/pfc-capacitor-calculator.html">Correction du facteur de puissance — Dimensionnement des condensateurs</a></li><li><a href="/fr/protection-coordination-calculator.html">Étude de coordination des protections / TCC</a></li><li><a href="/fr/short-circuit-calculator.html">Étude du courant de court-circuit maximal</a></li><li><a href="/fr/transformer_sizing_tool.html">Petit transformateur — Câbles et protection</a></li><li><a href="/fr/voltage_drop_calculator.html">Chute de tension</a></li><li><a href="/fr/">Tous les calculateurs OhmZone — Canada / CSA / ASHRAE</a></li></ul></nav><footer class="note" id="footerNote"><b>Notes sur la méthode et les données.</b> Cet outil effectue une estimation préliminaire, de niveau évaluation, des émissions harmoniques et de la distorsion de tension, suivant approximativement la structure de la <b>CSA C61000-3-6</b> (évaluation des limites d'émission pour les installations perturbatrices raccordées aux réseaux MT/HT/THT) et faisant référence au <b>C.25-01 d'Hydro-Québec</b> (installations de clients de distribution) et à la documentation des limites d'émission pour le transport, pour le cadre propre au Québec. La <b>sommation du courant harmonique</b> à travers plusieurs dispositifs utilise la loi de sommation exponentielle standard (Ih = (ΣIh,i^α)^(1/α), α=1 pour h&lt;5, α=1,4 pour 5≤h≤10, α=2 pour h&gt;10), une approche bien documentée reflétant la corrélation de phase décroissante entre les sources aux rangs harmoniques supérieurs. Les <b>spectres de courant des dispositifs</b> (préréglages VFD 6/12 impulsions, ASI, DEL) sont des valeurs représentatives/typiques couramment publiées à des fins d'illustration et d'évaluation seulement — le spectre réel de la fiche technique du fabricant pour l'équipement spécifique doit être utilisé pour une soumission réelle. La <b>distorsion de tension au PCC</b> est estimée à l'aide d'un modèle d'impédance système linéaire simplifié (Zh = h × V²/Scc), qui suppose une réactance système purement inductive et linéaire en fréquence — ceci est une simplification standard à des fins d'évaluation mais ne capture pas les résonances réelles du réseau, les effets capacitifs des transformateurs/câbles, ni les données réelles d'impédance harmonique en fonction de la fréquence qu'Hydro-Québec fournit normalement pour un PCC spécifique. Les <b>limites de courant harmonique par défaut</b> affichées dans le tableau modifiable sont des chiffres représentatifs modélisés approximativement sur la structure de bandes Scc/Sr courante dans les tableaux de type CEI/CSA 61000-3-6 — ce sont des espaces réservés seulement; Hydro-Québec émet des valeurs limites propres au projet et au point (souvent en ampères absolus) qui doivent remplacer ces valeurs par défaut avant que l'outil soit utilisé pour une soumission de conformité réelle. Les <b>niveaux de compatibilité THDU</b> affichés par classe de tension sont des chiffres représentatifs conformes aux plages couramment publiées de la CSA C61000-2-2/2-12 et doivent être confirmés auprès de l'édition en vigueur. La <b>vérification préliminaire de résonance</b> du banc de condensateurs est une estimation à fréquence unique de première approche (hr ≈ √(Scc/Qc)) et ne remplace pas un balayage complet impédance-fréquence. Cet outil n'effectue pas d'analyse dans le domaine temporel, ne modélise pas les interharmoniques, et ne calcule pas le facteur d'influence téléphonique (produit I·T) parfois requis pour les soumissions au niveau transport d'HQ. Aide à la planification préliminaire seulement — la documentation de conformité finale doit être préparée à l'aide des données d'impédance et des tableaux de limites réellement émis par Hydro-Québec, et revue par un ingénieur électricien qualifié.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+function fmt(n,d=2){ if(n===undefined||n===null||isNaN(n)) return "—"; return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+/* ===================== reference data ===================== */
+const HARMONIC_ORDERS = [2,3,5,7,9,11,13,15,17,19,21,23,25];
+
+/* Representative device current-spectra presets (% of fundamental I1), commonly
+   published approximate values for typical drive/converter topologies — always
+   replace with the actual nameplate/datasheet spectrum for the device used. */
+const DEVICE_PRESETS = {
+  vfd6: {name:"6-pulse VFD (no reactor)", nameFr:"Variateur 6 impulsions (sans réactance)", nameZh:"6 脉冲变频器（无电抗器）", nameEs:"Variador de 6 pulsos (sin reactor)", spectrum:{5:38,7:15,11:9,13:6,17:4,19:3,23:2,25:1.5}},
+  vfd6r: {name:"6-pulse VFD (with line reactor/DC choke)", nameFr:"Variateur 6 impulsions (avec réactance de ligne/bobine CC)", nameZh:"6 脉冲变频器（带线路电抗器/直流电抗器）", nameEs:"Variador de 6 pulsos (con reactor de línea/bobina CC)", spectrum:{5:28,7:10,11:6,13:4,17:2.5,19:2,23:1.2,25:1}},
+  vfd12: {name:"12-pulse converter", nameFr:"Convertisseur 12 impulsions", nameZh:"12 脉冲变流器", nameEs:"Convertidor de 12 pulsos", spectrum:{5:2,7:1.5,11:8,13:5,17:1,19:0.8,23:1,25:0.8}},
+  ups: {name:"UPS / switch-mode rectifier", nameFr:"ASI/redresseur à découpage", nameZh:"UPS / 开关模式整流器", nameEs:"UPS / rectificador de modo conmutado", spectrum:{3:20,5:12,7:6,9:4,11:3,13:2}},
+  led: {name:"LED/electronic lighting (aggregate)", nameFr:"Éclairage DEL/électronique (agrégé)", nameZh:"LED/电子照明（汇总）", nameEs:"Iluminación LED/electrónica (agregada)", spectrum:{3:25,5:18,7:12,9:8,11:5,13:3}},
+  custom: {name:"Custom (enter spectrum manually)", nameFr:"Personnalisé (saisir le spectre manuellement)", nameZh:"自定义（手动输入频谱）", nameEs:"Personalizado (ingresar espectro manualmente)", spectrum:{}}
+};
+
+/* IEEE 519 voltage-distortion limits below are IEEE 519-2014 Table 1
+   (verified 2026-11-16 against the published table): V ≤ 1.0 kV → THD 8.0%
+   (individual 5.0%); 1 kV < V ≤ 69 kV → THD 5.0%; 69 kV < V ≤ 161 kV →
+   THD 2.5%; V > 161 kV → THD 1.5%. The tool's 3-band LV/MV/HV selector
+   maps HV to the >161 kV band (1.5%); the 69–161 kV band (2.5%) is not
+   separately modelled — users at 69–161 kV must confirm the limit. */
+const STD_LIMITS_META = {
+  hq_dist: {name:"Hydro-Québec Distribution (C.25-01)", nameFr:"Hydro-Québec Distribution (C.25-01)", nameZh:"Hydro-Québec 配电（C.25-01）", nameEs:"Hydro-Québec Distribución (C.25-01)", thduCompat:{lv:8,mv:6.5,hv:3}, thdiBase:15},
+  hq_trans:{name:"Hydro-Québec Transmission", nameFr:"Transport d’Hydro-Québec (limites d’émission)", nameZh:"Hydro-Québec 输电", nameEs:"Hydro-Québec Transmisión", thduCompat:{lv:8,mv:6.5,hv:2.5}, thdiBase:12},
+  csa:     {name:"CSA C61000-3-6 (general method)", nameFr:"CSA C61000-3-6 (méthode générale)", nameZh:"CSA C61000-3-6（通用方法）", nameEs:"CSA C61000-3-6 (método general)", thduCompat:{lv:8,mv:6.5,hv:3}, thdiBase:15},
+  ieee519: {name:"IEEE 519", nameFr:"IEEE 519 (référence, hors du territoire d’HQ)", nameZh:"IEEE 519", nameEs:"IEEE 519", thduCompat:{lv:8,mv:5,hv:1.5}, thdiBase:15}
+};
+/* Representative individual-harmonic current limit table, expressed as % of the
+   installation's reference/rated current, scaled by the Scc/Sr ratio banding
+   commonly used in IEC 61000-3-6-style assessments. These are placeholder
+   defaults for screening use only — Hydro-Québec issues project-specific limit
+   values (often in A, not %) that must replace this table for an actual
+   compliance submission. */
+function defaultLimitPct(sccRatio){
+  // banding loosely modeled on published IEC 61000-3-6 style tables: higher
+  // Scc/Sr ratio (stiffer system relative to load) permits higher % emission.
+  let band;
+  if(sccRatio < 33) band = 0.6;
+  else if(sccRatio < 66) band = 0.8;
+  else if(sccRatio < 120) band = 1.0;
+  else if(sccRatio < 250) band = 1.5;
+  else band = 2.0;
+  const base = {2:2.0,3:3.0,5:6.0,7:5.0,9:1.5,11:3.0,13:2.5,15:0.5,17:1.5,19:1.0,21:0.3,23:0.7,25:0.5};
+  const out = {};
+  HARMONIC_ORDERS.forEach(h=>{ out[h] = Math.round((base[h]||0.3)*band*100)/100; });
+  return out;
+}
+
+let currentLang = 'en';
+/* Saved PCC-voltage unit preference (V / kV), validated; default V. */
+let _savedPccVUnit = 'V';
+try { _savedPccVUnit = localStorage.getItem('ohmzone-harmonic-pccv-unit') || 'V'; } catch(e) {}
+if(_savedPccVUnit !== 'V' && _savedPccVUnit !== 'kV') _savedPccVUnit = 'V';
+let state = { voltClass:"mv", condition:"general", devices:[], limits:{}, pccVUnit:_savedPccVUnit };
+let devSeq = 1;
+
+document.querySelectorAll(".step-head").forEach(h=>{
+  h.addEventListener("click", ()=>{ $(h.dataset.toggle).classList.toggle("closed"); });
+});
+function wireOptionalToggle(stepId, checkboxId){
+  const cb = $(checkboxId), step = $(stepId);
+  const sync = ()=> step.classList.toggle("on", cb.checked);
+  cb.addEventListener("change", ()=>{ sync(); recalc(); });
+  sync();
+}
+wireOptionalToggle("step4","capOn");
+
+function wireSeg(segId, stateKey){
+  $(segId).addEventListener("click", e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    document.querySelectorAll("#"+segId+" button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    state[stateKey] = b.dataset.v;
+    recalc();
+  });
+}
+wireSeg("voltClassSeg","voltClass");
+wireSeg("conditionSeg","condition");
+
+/* ===== PCC-voltage unit segmented control (V / kV) ===== */
+/* Displayed PCC voltage is in state.pccVUnit; the calc always works in volts. */
+function pccVVolts(){
+  const v = parseFloat($("pccV").value)||0;
+  return state.pccVUnit==="kV" ? v*1000 : v;
+}
+/* Display string for a volts value: kV mode shows both ("25 kV (25000 V)"), V mode stays plain. */
+function pccVStr(v){
+  if(state.pccVUnit==="kV") return fmt(v/1000,3)+" kV ("+fmt(v,0)+" V)";
+  return fmt(v,0)+" V";
+}
+/* Display number (no unit) for Excel rows: kV mode in kV, V mode in volts. */
+function pccVNum(v){
+  return state.pccVUnit==="kV" ? fmt(v/1000,3) : fmt(v,0);
+}
+/* Field label with the unit symbol following the display unit (no new French words:
+   both dicts carry "(V, line-to-line)" / "(V, ligne à ligne)", so the same two
+   replaces cover EN and FR). */
+function pccVLbl(){
+  const L = UI[currentLang];
+  if(state.pccVUnit==="kV") return L.lblPccV.replace("(V, line-to-line)","(kV, line-to-line)").replace("(V, ligne à ligne)","(kV, ligne à ligne)");
+  return L.lblPccV;
+}
+function renderPccVLabels(){ $("lblPccV").textContent = pccVLbl(); }
+$("pccVUnitSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const u = b.dataset.u;
+  if(u===state.pccVUnit) return;
+  const inp = $("pccV");
+  const v = parseFloat(inp.value);
+  if(!isNaN(v)){
+    if(state.pccVUnit==="V" && u==="kV") inp.value = (v/1000).toFixed(3);
+    if(state.pccVUnit==="kV" && u==="V") inp.value = (v*1000).toFixed(0);
+  }
+  inp.step = u==="kV" ? 0.001 : 1;
+  inp.min = u==="kV" ? 0.001 : 1;
+  state.pccVUnit = u;
+  try { localStorage.setItem('ohmzone-harmonic-pccv-unit', u); } catch(e) {}
+  document.querySelectorAll("#pccVUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u===u));
+  renderPccVLabels();
+  recalc();
+});
+/* apply a saved kV preference to the default input before the first recalc
+   (labels are set later by applyStaticI18n -> renderPccVLabels, so UI is defined by then) */
+if(state.pccVUnit==="kV"){
+  document.querySelectorAll("#pccVUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u==="kV"));
+  const inp = $("pccV");
+  const v = parseFloat(inp.value);
+  if(!isNaN(v)) inp.value = (v/1000).toFixed(3);
+  inp.step = 0.001; inp.min = 0.001;
+}
+
+function presetDisplayName(p){ return p[{fr:'nameFr',zh:'nameZh',es:'nameEs'}[currentLang]]||p.name; }
+function populateDevicePresets(){
+  const sel = $("devPreset"); const cur = sel.value;
+  sel.innerHTML = Object.keys(DEVICE_PRESETS).map(k=>`<option value="${k}">${presetDisplayName(DEVICE_PRESETS[k])}</option>`).join("");
+  if(DEVICE_PRESETS[cur]) sel.value = cur;
+}
+// Voltage-class label: BT/MT/HT in French, LV/MV/HV in English.
+function vcLabel(v){ return currentLang==='fr' ? ({lv:"BT",mv:"MT",hv:"HT"}[v]||v.toUpperCase()) : (currentLang==='zh' ? ({lv:"低压",mv:"中压",hv:"高压"}[v]||v.toUpperCase()) : v.toUpperCase()); }
+const STD_OPTIONS = [
+  {v:"hq_dist", name:"Hydro-Québec Distribution (C.25-01)", nameFr:"Hydro-Québec Distribution (C.25-01)", nameZh:"Hydro-Québec 配电（C.25-01）", nameEs:"Hydro-Québec Distribución (C.25-01)"},
+  {v:"hq_trans", name:"Hydro-Québec Transmission (emission limits)", nameFr:"Transport d’Hydro-Québec (limites d’émission)", nameZh:"Hydro-Québec 输电（排放限值）", nameEs:"Hydro-Québec Transmisión (límites de emisión)"},
+  {v:"csa", name:"CSA C61000-3-6 (general method)", nameFr:"CSA C61000-3-6 (méthode générale)", nameZh:"CSA C61000-3-6（通用方法）", nameEs:"CSA C61000-3-6 (método general)"},
+  {v:"ieee519", name:"IEEE 519 (reference, non-HQ jurisdictions)", nameFr:"IEEE 519 (référence, hors du territoire d’HQ)", nameZh:"IEEE 519（参考，非 HQ 辖区）", nameEs:"IEEE 519 (referencia, jurisdicciones no HQ)"}
+];
+function populateStdOptions(){
+  const sel = $("stdSel"); const cur = sel.value || "hq_dist";
+  sel.innerHTML = STD_OPTIONS.map(o=>`<option value="${o.v}">${o[{fr:'nameFr',zh:'nameZh',es:'nameEs'}[currentLang]]||o.name}</option>`).join("");
+  sel.value = cur;
+}
+
+$("addDeviceBtn").addEventListener("click", ()=>{
+  const presetKey = $("devPreset").value;
+  const preset = DEVICE_PRESETS[presetKey];
+  const name = $("devName").value.trim() || presetDisplayName(preset);
+  const I1 = parseFloat($("devI1").value)||0;
+  const qtyRaw = parseFloat($("devQty").value);
+  const qty = Math.floor(qtyRaw);
+  if(!(qtyRaw>=1) || qty!==qtyRaw){ $("devWarn").textContent = UI[currentLang].qtyInvalid; return; }
+  $("devWarn").textContent = "";
+  if(I1<=0) return;
+  state.devices.push({ id:"d"+(devSeq++), name, I1, qty, spectrum: Object.assign({}, preset.spectrum) });
+  renderDeviceList();
+  recalc();
+});
+function removeDevice(id){
+  state.devices = state.devices.filter(d=>d.id!==id);
+  renderDeviceList();
+  recalc();
+}
+function renderDeviceList(){
+  const L = UI[currentLang];
+  const list = $("deviceList");
+  if(state.devices.length===0){
+    list.innerHTML = `<div class="empty-note">${L.noDevices} <button type="button" class="example-btn" style="margin-left:8px;vertical-align:middle" onclick="document.getElementById('loadExample').click()">▸ ${L.loadExampleTxt}</button></div>`;
+    return;
+  }
+  list.innerHTML = state.devices.map(d=>`<div class="item-row">
+    <span class="lbl">${d.name} — I₁=${fmt(d.I1,1)} A × ${d.qty}
+    <small>h5=${d.spectrum[5]||0}% h7=${d.spectrum[7]||0}% h11=${d.spectrum[11]||0}% h13=${d.spectrum[13]||0}%</small></span>
+    <button onclick="removeDevice('${d.id}')">✕</button>
+  </div>`).join("");
+}
+
+["pccV","sccGen","sccMin","sr","backgroundThdu","qc","eqTag","stdSel"].forEach(id=>{
+  $(id).addEventListener("input", recalc);
+  $(id).addEventListener("change", recalc);
+});
+
+$("loadExample").addEventListener("click", ()=>{
+  $("eqTag").value = "PCC-1"; $("stdSel").value = "hq_dist";
+  $("pccV").value = state.pccVUnit==="kV" ? 25 : 25000; state.voltClass="mv";
+  document.querySelectorAll("#voltClassSeg button").forEach(x=>x.classList.toggle("active", x.dataset.v==="mv"));
+  $("sccGen").value = 150; $("sccMin").value = 110; $("sr").value = 2000;
+  state.condition="general";
+  document.querySelectorAll("#conditionSeg button").forEach(x=>x.classList.toggle("active", x.dataset.v==="general"));
+  $("backgroundThdu").value = 1.5;
+  $("capOn").checked = true; $("qc").value = 500;
+  wireOptionalToggle("step4","capOn");
+  state.devices = []; devSeq=1;
+  state.devices.push({id:"d"+(devSeq++), name:"VFD-1 (6-pulse)", I1:80, qty:2, spectrum: Object.assign({}, DEVICE_PRESETS.vfd6.spectrum)});
+  state.devices.push({id:"d"+(devSeq++), name:"UPS-1", I1:30, qty:1, spectrum: Object.assign({}, DEVICE_PRESETS.ups.spectrum)});
+  renderDeviceList();
+  recalc();
+});
+
+/* ===== core calc ===== */
+function combineHarmonic(values, h){
+  if(values.length===0) return 0;
+  const alpha = h<5 ? 1 : (h<=10 ? 1.4 : 2);
+  const sum = values.reduce((s,v)=>s+Math.pow(v,alpha),0);
+  return Math.pow(sum, 1/alpha);
+}
+
+function calcAll(){
+  const std = $("stdSel").value;
+  // Invalid (<=0 or blank) base inputs: flag them and let recalc() suppress
+  // all results with a warning instead of silently clamping to 1 and
+  // reporting absurd percentages. Safe fallbacks below only keep the
+  // arithmetic finite; they are never displayed when inputErrors is non-empty.
+  const pccVRaw = pccVVolts();
+  const sccGenRaw = parseFloat($("sccGen").value);
+  const sccMinRaw = parseFloat($("sccMin").value);
+  const srRaw = parseFloat($("sr").value);
+  const inputErrors = [];
+  if(!(pccVRaw>0)) inputErrors.push("pccV");
+  if(!(sccGenRaw>0)) inputErrors.push("sccGen");
+  if(!(sccMinRaw>0)) inputErrors.push("sccMin");
+  if(!(srRaw>0)) inputErrors.push("sr");
+  const pccV = pccVRaw>0 ? pccVRaw : 1;
+  const sccGen = sccGenRaw>0 ? sccGenRaw : 1;
+  const sccMin = sccMinRaw>0 ? sccMinRaw : sccGen;
+  const sr = srRaw>0 ? srRaw : 1;
+  const backgroundThdu = parseFloat($("backgroundThdu").value)||0;
+  const capOn = $("capOn").checked;
+  const qc = parseFloat($("qc").value)||0;
+
+  const sccRatio = (sccGen*1000)/sr; // both in kVA basis: sccGen MVA*1000 = kVA
+  const limitPct = defaultLimitPct(sccRatio);
+  Object.keys(limitPct).forEach(h=>{ if(state.limits[h]===undefined) state.limits[h]=limitPct[h]; });
+
+  // reference current Ir from Sr (assume 3-phase)
+  const Ir = (sr*1000)/(Math.sqrt(3)*pccV);
+
+  // per-harmonic aggregated current from all devices
+  const Ih = {};
+  HARMONIC_ORDERS.forEach(h=>{
+    const contributions = [];
+    state.devices.forEach(d=>{
+      const pct = d.spectrum[h] || 0;
+      if(pct>0) contributions.push((pct/100)*d.I1*d.qty);
+    });
+    Ih[h] = combineHarmonic(contributions, h);
+  });
+
+  const sumSq = HARMONIC_ORDERS.reduce((s,h)=>s+Ih[h]*Ih[h],0);
+  const I1total = state.devices.reduce((s,d)=>s + d.I1*d.qty, 0) || 1;
+  const thdi = Math.sqrt(sumSq)/I1total*100;
+  // TDD: same harmonic RMS referred to the installation reference current
+  // Ir. The emission limit (thdiBase) is Ir-based, so compliance compares
+  // TDD against it; THDI (device I1,total base) is display-only. Comparing
+  // THDI to the Ir-based limit falsely failed small devices / large Sr.
+  const tdd = Ir>0 ? Math.sqrt(sumSq)/Ir*100 : 0;
+
+  const meta = STD_LIMITS_META[std];
+  const occasionalMult = state.condition==="occasional" ? 1.5 : 1.0;
+  const thdiLimit = meta.thdiBase * occasionalMult;
+
+  // simplified linear system impedance model: Z1 = V^2/Scc (base reactance at
+  // fundamental), Zh = h * Z1 -- a standard simplification for screening only.
+  const Z1 = (pccV*pccV)/(sccGen*1e6);
+  const Uh = {};
+  HARMONIC_ORDERS.forEach(h=>{
+    const Zh = h*Z1;
+    Uh[h] = Ih[h]*Zh; // volts
+  });
+  const sumUsq = HARMONIC_ORDERS.reduce((s,h)=>s+Uh[h]*Uh[h],0);
+  // pccV is line-to-line: the fundamental reference for a phase-voltage
+  // distortion ratio is V_LL/sqrt(3). (Previously divided by V_LL itself,
+  // which understated THDu by sqrt(3).)
+  const phaseV = pccV/Math.sqrt(3);
+  const thduContribution = Math.sqrt(sumUsq)/phaseV*100;
+  const thdu = Math.sqrt(thduContribution*thduContribution + backgroundThdu*backgroundThdu);
+  const thduLimit = meta.thduCompat[state.voltClass];
+
+  // Worst case at minimum short-circuit capacity: the weakest system gives
+  // the highest voltage distortion. sccMin defaults to sccGen when blank;
+  // take the smaller of the two so an accidental sccMin > sccGen cannot
+  // understate the result.
+  const sccWorst = Math.min(sccGen, sccMin);
+  const Z1min = (pccV*pccV)/(sccWorst*1e6);
+  const sumUsqMin = HARMONIC_ORDERS.reduce((s,h)=>{ const u = Ih[h]*(h*Z1min); return s+u*u; },0);
+  const thduContributionWorst = Math.sqrt(sumUsqMin)/phaseV*100;
+  const thduWorst = Math.sqrt(thduContributionWorst*thduContributionWorst + backgroundThdu*backgroundThdu);
+
+  // resonance estimate if capacitor bank present
+  let resonanceOrder = null, resonanceWarn = false;
+  if(capOn && qc>0){
+    resonanceOrder = Math.sqrt((sccGen*1000)/qc);
+    resonanceWarn = HARMONIC_ORDERS.some(h=>Math.abs(h-resonanceOrder)<=0.7 && (Ih[h]/Ir*100) > 0.5);
+  }
+
+  // worst-case order = highest ratio of calculated% vs limit%
+  let worstOrder = null, worstRatio = -1;
+  HARMONIC_ORDERS.forEach(h=>{
+    const pctOfIr = Ih[h]/Ir*100;
+    const lim = state.limits[h]*occasionalMult;
+    const ratio = lim>0 ? pctOfIr/lim : 0;
+    if(ratio>worstRatio){ worstRatio=ratio; worstOrder=h; }
+  });
+
+  const rows = HARMONIC_ORDERS.map(h=>{
+    const pctOfIr = Ih[h]/Ir*100;
+    const lim = state.limits[h]*occasionalMult;
+    return {h, Ih:Ih[h], pctOfIr, limit: state.limits[h], limitApplied: lim, ok: pctOfIr <= lim};
+  });
+  const anyFail = rows.some(r=>!r.ok) || tdd>thdiLimit || thdu>thduLimit || thduWorst>thduLimit;
+
+  return {std, stdName: meta[{fr:'nameFr',zh:'nameZh',es:'nameEs'}[currentLang]]||meta.name, pccV, sccGen, sccMin, sccWorst, sr, sccRatio, Ir, backgroundThdu,
+    condition: state.condition, occasionalMult, voltClass: state.voltClass,
+    Ih, rows, thdi, tdd, thdiLimit, thdu, thduLimit, thduContribution, thduWorst, thduContributionWorst, inputErrors,
+    capOn, qc, resonanceOrder, resonanceWarn, worstOrder, worstRatio, anyFail,
+    tag: $("eqTag").value.trim(), devices: state.devices.slice()};
+}
+
+function invalidFieldLabels(d, L){
+  const names = {pccV:L.lblPccV, sccGen:L.lblSccGen, sccMin:L.lblSccMin, sr:L.lblSr};
+  return d.inputErrors.map(f=>(names[f]||f).replace(/<[^>]+>/g,"")).join(", ");
+}
+
+function recalc(){
+  const L = UI[currentLang];
+  const d = calcAll();
+  const invalid = d.inputErrors.length>0;
+
+  $("gaugeNum").textContent = invalid ? "—" : fmt(d.thdi,1)+"%";
+  $("statTdd").textContent = invalid ? "—" : fmt(d.tdd,2)+"%";
+  $("statThdiLimit").textContent = invalid ? "—" : fmt(d.thdiLimit,1)+"%";
+  $("statSccRatio").textContent = invalid ? "—" : fmt(d.sccRatio,0);
+  $("statThdu").textContent = invalid ? "—" : fmt(d.thdu,2)+"%";
+  $("statThduLimit").textContent = invalid ? "—" : fmt(d.thduLimit,1)+"%";
+  $("statThduWorst").textContent = invalid ? "—" : fmt(d.thduWorst,2)+"%";
+  $("statWorstOrder").textContent = invalid ? "—" : (d.worstOrder ? "h="+d.worstOrder : "—");
+  $("statResonance").textContent = invalid ? "—" : (d.resonanceOrder ? "h≈"+fmt(d.resonanceOrder,1) : "—");
+  $("revTag").textContent = new Date().toISOString().slice(0,10);
+
+  const verdictBox = $("verdictBox");
+  if(invalid){
+    verdictBox.innerHTML = `<div class="risk-box risk-alarm"><b>${L.invalidTitle}</b> ${L.invalidBody.replace('{fields}',invalidFieldLabels(d,L))}</div>`;
+  } else if(state.devices.length===0){
+    verdictBox.innerHTML = `<div class="risk-box risk-warn"><b>${L.noDevTitle}</b> ${L.noDevBody}</div>`;
+  } else if(d.anyFail){
+    verdictBox.innerHTML = `<div class="risk-box risk-alarm"><b>${L.failTitle}</b> ${L.failBody.replace('{h}',d.worstOrder)}</div>`;
+  } else {
+    verdictBox.innerHTML = `<div class="risk-box risk-ok"><b>${L.passTitle}</b> ${L.passBody}</div>`;
+  }
+
+  const resBox = $("resonanceBox");
+  if(!invalid && d.capOn && d.qc>0){
+    if(d.resonanceWarn){
+      resBox.innerHTML = `<div class="risk-box risk-alarm"><b>${L.resWarnTitle}</b> ${L.resWarnBody.replace('{h}',fmt(d.resonanceOrder,1))}</div>`;
+    } else {
+      resBox.innerHTML = `<div class="risk-box risk-ok"><b>${L.resOkTitle}</b> ${L.resOkBody.replace('{h}',fmt(d.resonanceOrder,1))}</div>`;
+    }
+  } else { resBox.innerHTML = ""; }
+
+  const worstBox = $("worstThduBox");
+  if(!invalid && d.thduWorst > d.thduLimit){
+    worstBox.innerHTML = `<div class="risk-box risk-warn"><b>${L.thduWorstTitle}</b> ${L.thduWorstBody.replace('{sccMin}',fmt(d.sccMin,1)).replace('{worst}',fmt(d.thduWorst,2)).replace('{limit}',fmt(d.thduLimit,1)).replace('{gen}',fmt(d.thdu,2))}</div>`;
+  } else { worstBox.innerHTML = ""; }
+
+  renderLimitTable(d);
+  renderSpectrumChart(d);
+  renderLedger(d);
+  window._lastResults = d;
+}
+
+function renderLimitTable(d){
+  const L = UI[currentLang];
+  const invalid = d.inputErrors.length>0;
+  // The editable input holds the base limit; the applied limit (base x
+  // occasional multiplier) is also printed as text so the column is never
+  // blank and the value actually judged against is visible.
+  $("limitTableBody").innerHTML = d.rows.map(r=>`<tr class="${(!invalid && !r.ok)?'bad':''}">
+    <td>h${r.h}</td>
+    <td>${invalid ? "—" : fmt(r.Ih,2)}</td>
+    <td>${invalid ? "—" : fmt(r.pctOfIr,2)+"%"}</td>
+    <td><input type="number" step="0.1" min="0" value="${r.limit}" onchange="updateLimit(${r.h}, this.value)" aria-label="${({fr:'Limite de courant harmonique '+r.h+' (% de Ir)',zh:'谐波 '+r.h+' 电流限值（Ir 的 %）',es:'Límite de corriente armónica '+r.h+' (% de Ir)'}[currentLang]||'Harmonic '+r.h+' current limit (% of Ir)')}"> <span class="limit-applied">${L.appliedShort} ${fmt(r.limitApplied,2)}%</span></td>
+    <td>${invalid ? "—" : (r.ok ? '✓ '+L.yes : '✗ '+L.no)}</td>
+  </tr>`).join("");
+}
+function updateLimit(h, val){
+  state.limits[h] = parseFloat(val)||0;
+  recalc();
+}
+
+function renderSpectrumChart(d){
+  const svg = $("spectrumChart");
+  if(d.inputErrors.length>0){ svg.innerHTML = ""; return; }
+  const W=720, H=250, padL=44, padB=30, padT=22, padR=12;
+  const plotW = W-padL-padR, plotH = H-padT-padB;
+  const n = HARMONIC_ORDERS.length;
+  const bw = plotW/n*0.42;
+  const maxVal = Math.max(1, ...d.rows.map(r=>Math.max(r.pctOfIr, r.limitApplied)));
+  const y = v => padT + plotH - (v/maxVal)*plotH;
+  let s = "";
+  [0,0.5,1].forEach(f=>{
+    const v=maxVal*f, gy=y(v);
+    s += `<line x1="${padL}" y1="${gy}" x2="${W-padR}" y2="${gy}" stroke="#1d2a42" stroke-width="1"/>`;
+    s += `<text x="${padL-6}" y="${gy+3.5}" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">${(+v.toFixed(1))}</text>`;
+  });
+  s += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+plotH}" stroke="#516085" stroke-width="1"/>`;
+  s += `<line x1="${padL}" y1="${padT+plotH}" x2="${W-padR}" y2="${padT+plotH}" stroke="#516085" stroke-width="1"/>`;
+  d.rows.forEach((r,i)=>{
+    const cx = padL + plotW*(i+0.5)/n;
+    const barIh = y(r.pctOfIr), barLim = y(r.limitApplied);
+    const color = r.ok ? "#3b9eff" : "#ff5d77";
+    s += `<rect x="${cx-bw/2}" y="${barIh}" width="${bw}" height="${(padT+plotH)-barIh}" fill="${color}" fill-opacity="0.85"/>`;
+    s += `<line x1="${cx-bw/2-3}" y1="${barLim}" x2="${cx+bw/2+3}" y2="${barLim}" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"/>`;
+    s += `<text x="${cx}" y="${padT+plotH+17}" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h${r.h}</text>`;
+  });
+  s += `<text x="${padL}" y="${padT-8}" font-family="IBM Plex Mono" font-size="10" fill="#516085">% of Ir</text>`;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  svg.innerHTML = s;
+}
+
+/* ===== ledger ===== */
+function buildLedgerSteps(d){
+  const L = UI[currentLang];
+  const steps = [];
+  const devLines = d.devices.map(dv=>`${dv.name}: I1=${fmt(dv.I1,1)} A × ${dv.qty}`).join("\n") || L.noDevicesShort;
+
+  if(d.inputErrors.length>0){
+    return [{num:1, title:L.invalidTitle, clause:"—",
+      note:L.invalidBody.replace('{fields}',invalidFieldLabels(d,L)),
+      formula:invalidFieldLabels(d,L)}];
+  }
+  steps.push({num:1, title:L.ls1Title, clause:"—", note:L.ls1Note, formula:
+`Sr = ${fmt(d.sr,0)} kVA
+Ir = Sr×1000 / (√3 × V) = ${fmt(d.sr,0)}×1000 / (1.732×${fmt(d.pccV,0)}) = ${fmt(d.Ir,2)} A
+Scc(general) = ${fmt(d.sccGen,1)} MVA,  Scc/Sr = ${fmt(d.sccRatio,0)}`});
+
+  steps.push({num:2, title:L.ls2Title, clause:"CSA C61000-3-6 §5 (summation law)", note:L.ls2Note, formula:
+`Ih = (Σ Ih,i^α)^(1/α),  α = 1 (h&lt;5), 1.4 (5≤h≤10), 2 (h&gt;10)
+${devLines}`});
+
+  steps.push({num:3, title:L.ls3Title, clause:"—", note:L.ls3Note, formula:
+`TDD = √(Σ Ih²) / Ir × 100 = ${fmt(d.tdd,2)}%
+THDI = √(Σ Ih²) / I1,total × 100 = ${fmt(d.thdi,2)}%
+${L.limitLbl} = ${fmt(d.thdiLimit,1)}% (${d.condition==='occasional'?L.occasionalNote:L.generalNote})`});
+
+  steps.push({num:4, title:L.ls4Title, clause:({fr:"IEC 61000-4-7 / modèle linéaire simplifié",zh:"IEC 61000-4-7 / 简化线性模型",es:"IEC 61000-4-7 / modelo lineal simplificado"}[currentLang]||"IEC 61000-4-7 / simplified linear model"), note:L.ls4Note, formula:
+`Z1 = V² / Scc = ${fmt(d.pccV,0)}² / (${fmt(d.sccGen,1)}×10⁶) = ${fmt((d.pccV*d.pccV)/(d.sccGen*1e6),4)} Ω
+Zh = h × Z1
+Uh = Ih × Zh   (summed as √ΣUh²)
+${L.thduContribLbl} = ${fmt(d.thduContribution,2)}%
+${L.backgroundLbl} = ${fmt(d.backgroundThdu,2)}%
+THDU = √(contribution² + background²) = ${fmt(d.thdu,2)}%
+${L.thduWorstLbl} (${fmt(d.sccMin,1)} MVA) = ${fmt(d.thduWorst,2)}%`});
+
+  steps.push({num:5, title:L.ls5Title, clause: d.std==="hq_dist"?"HQ C.25-01":(d.std==="hq_trans"?(({fr:"Limites d’émission du transport d’HQ",zh:"Hydro-Québec 输电排放限值",es:"Límites de emisión de transmisión de HQ"}[currentLang]||"HQ Transmission emission limits")):(d.std==="ieee519"?"IEEE 519":"CSA C61000-3-6")), note:L.ls5Note, formula:
+`${L.thduLimitLbl} (${vcLabel(d.voltClass)}) = ${fmt(d.thduLimit,1)}%
+${L.resultLbl}: ${d.thduWorst<=d.thduLimit ? L.resultPass : L.resultFail} (${L.thduWorstLbl})`});
+
+  if(d.capOn && d.qc>0){
+    steps.push({num:6, title:L.ls6Title, clause:"—", note:L.ls6Note, formula:
+`hr ≈ √(Scc / Qc) = √(${fmt(d.sccGen*1000,0)} kVA / ${fmt(d.qc,0)} kVAR) = ${fmt(d.resonanceOrder,2)}
+${d.resonanceWarn ? L.resFlagged : L.resClear}`});
+  }
+  return steps;
+}
+function renderLedger(d){
+  const steps = buildLedgerSteps(d);
+  $("ledger").innerHTML = steps.map(s=>`<div class="lstep"><div class="ln">${String(s.num).padStart(2,'0')}</div><div>
+    <h3><span class="clause">${s.clause}</span>${s.title}</h3><div class="formula">${s.formula}</div><div class="cite">${s.note}</div></div></div>`).join("");
+}
+
+/* ===== report ===== */
+function buildReportPageHTML(d, includeLedger, includeSpectrum, includeLogo){
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  const cell = (k,v)=>`<td style="padding:2.5pt 6pt 2.5pt 0;color:#333;font-size:9.5pt;white-space:nowrap;">${k}</td><td style="padding:2.5pt 14pt 2.5pt 0;font-weight:600;font-size:9.5pt;border-bottom:0.5pt solid #ddd;">${v}</td>`;
+  const gridRows = (pairs)=>{
+    let html = "";
+    for(let i=0;i<pairs.length;i+=2){
+      const a = pairs[i], b = pairs[i+1];
+      html += `<tr>${cell(a[0],a[1])}${b?cell(b[0],b[1]):'<td></td><td></td>'}</tr>`;
+    }
+    return html;
+  };
+  const sectionHead = (t)=>`<div style="font-size:9.5pt;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1pt solid #1a1a1a;padding-bottom:2pt;margin:12pt 0 5pt;">${t}</div>`;
+
+  const invalid = d.inputErrors.length>0;
+  const bad = f => d.inputErrors.includes(f);
+  const dash = v => invalid ? "—" : v;
+  const inputPairs = [
+    [L.lblStandard, d.stdName], [pccVLbl(), bad("pccV") ? "—" : pccVStr(d.pccV)],
+    [L.lblVoltClass, vcLabel(d.voltClass)], [L.lblSccGen, bad("sccGen") ? "—" : fmt(d.sccGen,1)+" MVA"],
+    [L.lblSccMin, bad("sccMin") ? "—" : fmt(d.sccMin,1)+" MVA"], [L.lblSr, bad("sr") ? "—" : fmt(d.sr,0)+" kVA"],
+    [L.lblCondition, d.condition==='occasional'?L.occasionalShort:L.generalShort], [L.lblBackgroundThdu, fmt(d.backgroundThdu,2)+"%"]
+  ];
+  const resultPairs = [
+    [L.gaugeLbl, dash(fmt(d.thdi,1)+"%")], [L.lblStatTdd, dash(fmt(d.tdd,2)+"%")],
+    [L.lblStatThdiLimit, dash(fmt(d.thdiLimit,1)+"%")], [L.lblStatThdu, dash(fmt(d.thdu,2)+"%")],
+    [L.lblStatThduLimit, dash(fmt(d.thduLimit,1)+"%")], [L.lblStatSccRatio, dash(fmt(d.sccRatio,0))],
+    [L.lblStatWorstOrder, dash(d.worstOrder?("h="+d.worstOrder):"—")],
+    [L.lblStatResonance, dash(d.resonanceOrder?("h≈"+fmt(d.resonanceOrder,1)):"—")], [L.lblStatThduWorst, dash(fmt(d.thduWorst,2)+"%")]
+  ];
+
+  let spectrumHtml = "";
+  if(includeSpectrum){
+    const rows = d.rows.map(r=>`<tr style="${(!invalid && !r.ok)?'background:#fdeceb;':''}">
+      <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">h${r.h}</td>
+      <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${invalid?"—":fmt(r.Ih,2)+" A"}</td>
+      <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${invalid?"—":fmt(r.pctOfIr,2)+"%"}</td>
+      <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${fmt(r.limitApplied,2)}%</td>
+      <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${invalid?"—":(r.ok?'✓':'✗')}</td></tr>`).join("");
+    spectrumHtml = sectionHead(L.limitTableTitle) + `<table style="width:100%;border-collapse:collapse;">
+      <tr>
+        <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.thOrder}</td>
+        <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.thIh}</td>
+        <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.thPctI1}</td>
+        <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.thLimit}</td>
+        <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.thOk}</td>
+      </tr>${rows}</table>`;
+  }
+
+  let ledgerHtml = "";
+  if(includeLedger){
+    const steps = buildLedgerSteps(d);
+    ledgerHtml = sectionHead(L.ledgerTitle) + `<table style="width:100%;border-collapse:collapse;">` +
+      steps.map(s=>`<tr>
+        <td style="padding:5pt 8pt 5pt 0;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;font-weight:700;vertical-align:top;">${String(s.num).padStart(2,'0')}</td>
+        <td style="padding:5pt 8pt;border-bottom:0.5pt solid #e5e5e5;vertical-align:top;">
+          <div style="font-size:8.5pt;font-weight:700;margin-bottom:2pt;"><span style="color:#b8860b;font-family:'Courier New',monospace;font-size:7.5pt;margin-right:5pt;">${s.clause}</span>${s.title}</div>
+          <div style="font-family:'Courier New',monospace;font-size:8pt;color:#333;line-height:1.5;">${s.formula.split("\n").map(l=>l===""?"&nbsp;":l).join("<br>")}</div>
+          <div style="font-size:7.5pt;color:#888;margin-top:3pt;">${s.note}</div>
+        </td></tr>`).join("") + `</table>`;
+  }
+
+  return `
+  <div style="font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;background:#fff;padding:4pt 2pt;font-size:9.5pt;line-height:1.4;">
+    <table style="width:100%;border-collapse:collapse;border-bottom:1.5pt solid #1a1a1a;padding-bottom:6pt;margin-bottom:4pt;">
+      <tr><td style="font-size:13pt;font-weight:700;padding-bottom:6pt;">${L.titleH1}</td>
+      <td style="text-align:right;font-size:8.5pt;color:#555;padding-bottom:6pt;">${includeLogo?'Ω OHMZONE':''}</td></tr>
+      <tr><td style="font-size:9pt;color:#333;"><b>${L.lblTag}:</b> ${d.tag || L.untitledTag} &nbsp;&nbsp; <b>${L.lblMethod}:</b> ${d.stdName}</td>
+      <td style="text-align:right;font-size:8.5pt;color:#555;">${today}</td></tr>
+    </table>
+    ${invalid?`<div style="border:1pt solid #b00020;color:#b00020;padding:6pt 8pt;margin:8pt 0;font-size:9.5pt;"><b>${L.invalidTitle}</b> ${L.invalidBody.replace('{fields}',invalidFieldLabels(d,L))}</div>`:""}
+    ${sectionHead(L.repInputData)}
+    <table style="width:100%;border-collapse:collapse;">${gridRows(inputPairs)}</table>
+    ${sectionHead(L.repResults)}
+    <table style="width:100%;border-collapse:collapse;">${gridRows(resultPairs)}</table>
+    ${spectrumHtml}
+    ${ledgerHtml}
+    <p style="font-size:7.5pt;color:#888;margin-top:14pt;border-top:0.5pt solid #ddd;padding-top:6pt;">${L.disclaimerBody}</p>
+  </div>`;
+}
+
+function downloadBlob(content, mime, filename){
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+}
+
+$("printBtn").addEventListener("click", ()=>{
+  const d = window._lastResults;
+  if(!d) return;
+  const html = buildReportPageHTML(d, $("includeLedger").checked, $("includeSizesTable").checked, $("includeLogo").checked);
+  const w = window.open("", "_blank");
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${$('titleH1').textContent}</title>
+  <style>body{margin:0;padding:18px;} @media print{body{padding:0;}}</style></head>
+  <body>${html}<script>window.onload=()=>window.print();<\/script><div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></div>
+<nav class="seo-related" aria-label="Related calculators" style="max-width:1040px;margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25)"><h2 style="font-size:16px;margin:0 0 8px" data-en="Related calculators" data-fr="Calculateurs connexes" data-zh="相关计算器" data-es="Calculadoras relacionadas">Related calculators</h2><ul style="margin:0;padding-left:18px;line-height:1.9"><li><a href="generator-motor-starting-calculator.html" data-en="Generator &amp; Transformer — Max DOL Motor HP" data-fr="Génératrice et transformateur — HP max démarrage direct" data-zh="发电机与变压器最大直接启动电机 HP" data-es="Generador y transformador — HP máx arranque directo">Generator &amp; Transformer — Max DOL Motor HP</a></li><li><a href="cable-tray-calculator.html" data-en="Cable Tray Fill" data-fr="Remplissage des chemins de câbles" data-zh="电缆桥架填充" data-es="Llenado de bandeja portacables">Cable Tray Fill</a></li><li><a href="voltage_drop_calculator.html" data-en="Voltage Drop" data-fr="Chute de tension" data-zh="电压降" data-es="Caída de tensión">Voltage Drop</a></li><li><a href="load-diagram.html" data-en="Plant Load Single-Line" data-fr="Schéma unifilaire des charges" data-zh="工厂负荷单线图" data-es="Unifilar de carga de la planta">Plant Load Single-Line</a></li><li><a href="transformer_sizing_tool.html" data-en="Small Transformer — Cable Sizing &amp; Protection" data-fr="Petit transformateur — Câbles et protection" data-zh="小型变压器 — 电缆选型 &amp; 保护" data-es="Transformador pequeño — dimensionamiento de cables &amp; protección">Small Transformer — Cable Sizing &amp; Protection</a></li><li><a href="index.html" data-en="All OhmZone calculators — Canada / CSA / ASHRAE" data-fr="Tous les calculateurs OhmZone — Canada / CSA / ASHRAE" data-zh="全部 OhmZone 计算器 — Canada / CSA / ASHRAE" data-es="Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav></body></html>`);
+  w.document.close();
+});
+
+/* ===== report template upload ===== */
+let uploadedTemplateBuffer = null, uploadedTemplateName = "";
+$("templateFile").addEventListener("change", (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev)=>{ uploadedTemplateBuffer = ev.target.result; uploadedTemplateName = file.name; inspectTemplate(file.name); };
+  reader.readAsArrayBuffer(file);
+});
+function templateTagValues(d){
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  return {
+    tag: d.tag || L.untitledTag, standard: d.stdName, date: today,
+    pccV: pccVStr(d.pccV), voltClass: vcLabel(d.voltClass),
+    sccGen: fmt(d.sccGen,1)+" MVA", sr: fmt(d.sr,0)+" kVA",
+    condition: d.condition==='occasional'?L.occasionalShort:L.generalShort,
+    thdi: d.inputErrors.length?"—":fmt(d.thdi,1)+"%", tdd: d.inputErrors.length?"—":fmt(d.tdd,2)+"%",
+    thdiLimit: d.inputErrors.length?"—":fmt(d.thdiLimit,1)+"%",
+    thdu: d.inputErrors.length?"—":fmt(d.thdu,2)+"%", thduLimit: d.inputErrors.length?"—":fmt(d.thduLimit,1)+"%",
+    sccRatio: d.inputErrors.length?"—":fmt(d.sccRatio,0), worstOrder: d.inputErrors.length?"—":(d.worstOrder?("h="+d.worstOrder):"—"),
+    resonanceOrder: d.inputErrors.length?"—":(d.resonanceOrder?fmt(d.resonanceOrder,1):"—"),
+    result: d.inputErrors.length ? L.invalidTitle : (d.anyFail ? L.failWord : L.passWord)
+  };
+}
+function showTemplateStatus(msg, color){ const el=$("templateStatus"); if(el){ el.textContent=msg; el.style.color=color||"var(--trace)"; } }
+function inspectTemplate(fileName){
+  const L = UI[currentLang];
+  const known = Object.keys(templateTagValues(window._lastResults || calcAll()));
+  try{
+    const zip = new PizZip(uploadedTemplateBuffer);
+    let xml = "";
+    Object.keys(zip.files).forEach(name=>{
+      if(/^word\/(document|header\d*|footer\d*)\.xml$/.test(name)) xml += zip.files[name].asText();
+    });
+    const plain = xml.replace(/<[^>]+>/g, "");
+    const found = known.filter(k => plain.includes("{"+k+"}"));
+    const missing = known.filter(k => !found.includes(k));
+    const allTags = [...plain.matchAll(/\{([a-zA-Z0-9_]+)\}/g)].map(m=>m[1]);
+    const unknown = [...new Set(allTags.filter(t => !known.includes(t)))];
+    let msg = L.templateLoadedMsg.replace("{name}", fileName) + " — ";
+    let color = "var(--trace)";
+    if(found.length === 0){ msg += L.templateNoTagsFound; color = "var(--alarm)"; }
+    else {
+      msg += L.templateTagsFound.replace("{n}", found.length).replace("{total}", known.length);
+      if(missing.length) msg += " " + L.templateTagsMissing.replace("{list}", missing.join(", "));
+      if(unknown.length){ msg += " " + L.templateTagsUnknown.replace("{list}", unknown.join(", ")); color = "var(--warn)"; }
+      if(missing.length && !unknown.length) color = "var(--warn)";
+    }
+    showTemplateStatus(msg, color);
+  } catch(err){
+    console.error(err);
+    showTemplateStatus(L.templateErrorMsg + " " + (err.message||""), "var(--alarm)");
+  }
+}
+function exportWithTemplate(d){
+  const L = UI[currentLang];
+  try{
+    const zip = new PizZip(uploadedTemplateBuffer);
+    const docx = new window.docxtemplater(zip, { paragraphLoop:true, linebreaks:true, nullGetter:p=>"«"+(p.value||"?")+"»" });
+    docx.render(templateTagValues(d));
+    const out = docx.getZip().generate({ type:"blob", mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+    const url = URL.createObjectURL(out);
+    const a = document.createElement("a"); a.href=url; a.download="harmonic_emission_assessment.docx";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 2000);
+    showTemplateStatus(L.templateExportOk, "var(--trace)");
+  } catch(err){
+    console.error(err);
+    let detail = err.message || String(err);
+    if(err.properties && err.properties.errors && err.properties.errors.length){
+      detail = err.properties.errors.map(e=>(e.properties&&e.properties.explanation?e.properties.explanation:e.message)).join(" · ");
+    }
+    showTemplateStatus(L.templateErrorMsg+" "+detail, "var(--alarm)");
+    alert(L.templateErrorMsg+"\n\n"+detail);
+    exportWithBuiltInLayout(d);
+  }
+}
+function exportWithBuiltInLayout(d){
+  const html = buildReportPageHTML(d, $("includeLedger").checked, $("includeSizesTable").checked, $("includeLogo").checked);
+  const doc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><meta charset="utf-8"><title>Harmonic Emission Assessment</title>
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--></head><body>${html}</body></html>`;
+  downloadBlob(doc, "application/msword", "harmonic_emission_assessment.doc");
+}
+$("exportWordBtn").addEventListener("click", ()=>{
+  const d = window._lastResults;
+  if(!d) return;
+  if(uploadedTemplateBuffer) exportWithTemplate(d); else exportWithBuiltInLayout(d);
+});
+
+$("exportExcelBtn").addEventListener("click", ()=>{
+  const d = window._lastResults;
+  if(!d) return;
+  const L = UI[currentLang];
+  const invalid = d.inputErrors.length>0;
+  const wb = XLSX.utils.book_new();
+  const main = [
+    [L.repInputData,""],
+    [L.lblTag, d.tag || L.untitledTag], [L.lblStandard, d.stdName],
+    [pccVLbl(), pccVNum(d.pccV)], [L.lblVoltClass, vcLabel(d.voltClass)],
+    [L.lblSccGen, fmt(d.sccGen,1)], [L.lblSccMin, fmt(d.sccMin,1)], [L.lblSr, fmt(d.sr,0)],
+    [L.lblCondition, d.condition], [L.lblBackgroundThdu, fmt(d.backgroundThdu,2)],
+    ["",""], [L.repResults,""],
+    ...(invalid?[[L.invalidTitle, L.invalidBody.replace('{fields}',invalidFieldLabels(d,L))]]:[]),
+    [L.gaugeLbl, invalid?"—":fmt(d.thdi,1)], [L.lblStatTdd, invalid?"—":fmt(d.tdd,2)],
+    [L.lblStatThdiLimit, invalid?"—":fmt(d.thdiLimit,1)],
+    [L.lblStatThdu, invalid?"—":fmt(d.thdu,2)], [L.lblStatThduLimit, invalid?"—":fmt(d.thduLimit,1)],
+    [L.lblStatThduWorst, invalid?"—":fmt(d.thduWorst,2)],
+    [L.lblStatSccRatio, invalid?"—":fmt(d.sccRatio,0)], [L.lblStatWorstOrder, invalid?"—":(d.worstOrder||"—")],
+    [L.lblStatResonance, invalid?"—":(d.resonanceOrder?fmt(d.resonanceOrder,1):"—")],
+    ["",""], [L.disclaimerLbl, L.disclaimerBody]
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(main), "Harmonic Assessment");
+
+  if($("includeSizesTable").checked){
+    const spec = [[L.thOrder, L.thIh, L.thPctI1, L.thLimit, L.thOk]];
+    d.rows.forEach(r=>spec.push(["h"+r.h, invalid?"—":fmt(r.Ih,2), invalid?"—":fmt(r.pctOfIr,2), fmt(r.limitApplied,2), invalid?"—":(r.ok?L.yes:L.no)]));
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(spec), "Spectrum vs Limit");
+  }
+  const devs = [["Device","I1 (A)","Qty"].concat(HARMONIC_ORDERS.map(h=>"h"+h+" %"))];
+  d.devices.forEach(dv=>{
+    devs.push([dv.name, fmt(dv.I1,1), dv.qty].concat(HARMONIC_ORDERS.map(h=>dv.spectrum[h]||0)));
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(devs), "Device Spectra");
+
+  if($("includeLedger").checked){
+    const led = [["Clause","Formula","Note"]];
+    buildLedgerSteps(d).forEach(s=>{
+      led.push([s.clause+" — "+s.title,"",""]);
+      s.formula.split("\n").forEach(l=>{ if(l.trim()!=="") led.push(["", l, ""]); });
+      led.push(["","",s.note]); led.push(["","",""]);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(led), "Calculation Ledger");
+  }
+  XLSX.writeFile(wb, "harmonic_emission_assessment.xlsx");
+});
+
+/* ===================== i18n ===================== */
+const UI = {
+  en: {
+    titleH1:"Harmonic Emission Assessment", titleSub:"Screening-level harmonic current emission &amp; PCC voltage distortion — CSA C61000-3-6 / Hydro-Québec C.25-01",
+    lblDwg:"Dwg No.", lblScale:"Scale", lblMethod:"Method", lblRev:"Rev",
+    topDiscB:"Screening-level assessment only.",
+    topDiscTxt:"This tool performs a simplified, single-frequency-per-order emission and voltage-distortion estimate using the CSA C61000-3-6 harmonic summation law and a linear (X = hX₁) system impedance model. It is not a substitute for the network harmonic impedance data, background distortion measurements, and detailed frequency-scan study that Hydro-Québec requires for an actual compliance submission — and it does not replace the specific per-harmonic limit tables that HQ or the applicable CSA standard provides for your point of connection. Default limit values shown are commonly published representative figures and must be replaced with the actual values issued for your project before this is used for compliance purposes.",
+    loadExampleTxt:"Load example",
+    step1Title:"Project & Point of Evaluation", step1Small:"Tag, governing standard, PCC voltage, short-circuit capacity",
+    lblTag:"Project / equipment tag", lblStandard:"Governing standard",
+    hintStandard:"CSA C61000-3-6 and Hydro-Québec's own documents (C.25-01 for distribution, the transmission emission-limits document for HV) are closely related methodologies — HQ typically issues project-specific limit values and impedance data that take precedence over the generic tables in this tool.",
+    lblPccV:"PCC voltage (V, line-to-line)", lblVoltClass:"Voltage class",
+    lblSccGen:"Short-circuit capacity, general (MVA)", lblSccMin:"Short-circuit capacity, minimum (MVA)",
+    lblSr:"Installation rated power, S<sub>r</sub> (kVA)",
+    hintStep1:"Scc/Sr is the key ratio that sets the permitted emission level under CSA C61000-3-6 — a stiffer system (higher Scc relative to the installation) permits a higher percentage emission from the load. Use the general (typical operating) short-circuit level for the main assessment, and the minimum level to check the worst case.",
+    step2Title:"Harmonic Source Devices", step2Small:"Non-linear loads and their current spectra",
+    lblDevPreset:"Device spectrum preset", lblDevName:"Label", lblDevI1:"Fundamental current, I₁ (A)", lblDevQty:"Qty (identical units)", addDeviceTxt:"Add device",
+    hintStep2:"Presets are representative/typical spectra for common converter topologies — always replace with the actual manufacturer datasheet spectrum for a real compliance submission. Multiple devices are combined per harmonic order using the CSA C61000-3-6 summation law (arithmetic for h&lt;5, exponent 1.4 for 5–10, RMS for h&gt;10).",
+    noDevices:"No devices added yet — pick a preset, enter I₁, then click Add device.", noDevicesShort:"(no source devices entered)",
+    step3Title:"Operating Condition", step3Small:"General vs. occasional, background distortion",
+    lblCondition:"Condition",
+    hintCondition:"\"General\" conditions apply for the majority of operating time. \"Occasional\" conditions (present ≤1% of the time per typical HQ/CSA practice) are permitted a higher emission level — commonly ×1.5 the general limit.",
+    lblBackgroundThdu:"Background voltage THD at PCC, if known (%)",
+    hintStep3:"Background distortion (from other customers/sources already on the system) adds to your installation's contribution at the PCC — HQ measurement data is the authoritative source; leave at 0 if unknown, but note this understates the true THDU.",
+    step4Title:"Capacitor Bank / Resonance Check", optionalTag4:"(optional)", step4Small:"Power-factor correction capacitors can shift the resonance point",
+    lblQc:"Capacitor bank rating (kVAR)",
+    hintStep4:"A capacitor bank forms a parallel resonant circuit with the system's inductive reactance at hr ≈ √(Scc/Qc). If a significant harmonic current is present near that order, the resulting voltage magnification can be severe — this is a first-pass screening check only.",
+    resultTitle:"Result — Emission &amp; Distortion Summary", gaugeLbl:"THD<sub>I</sub> at PCC (% of device I<sub>1,total</sub>)",
+    lblStatTdd:"TDD (% of I<sub>r</sub>)", lblStatThdiLimit:"TDD limit (% of I<sub>r</sub>, this condition)", lblStatSccRatio:"S<sub>cc</sub>/S<sub>r</sub> ratio",
+    lblStatThdu:"THD<sub>U</sub> at PCC (estimated)", lblStatThduLimit:"THD<sub>U</sub> compatibility level",
+    lblStatThduWorst:"THD<sub>U</sub> worst case @ Scc min",
+    thduWorstTitle:"Worst-case THDU at minimum Scc exceeds the limit.", thduWorstBody:"At minimum short-circuit capacity ({sccMin} MVA) the estimated THDU is {worst}% — above the {limit}% compatibility level, even though THDU at general Scc is {gen}%. Check mitigation for the weakest-system condition.",
+    lblStatWorstOrder:"Worst-case harmonic order", lblStatResonance:"Estimated resonance order",
+    noDevTitle:"No source devices entered.", noDevBody:"Add at least one harmonic source device in Step 2 to run the assessment.",
+    invalidTitle:"Invalid input — assessment not run.", invalidBody:"The following must be greater than 0: {fields}. Correct the value(s) to run the assessment; no result is shown for invalid inputs.",
+    qtyInvalid:"Qty must be a whole number of at least 1 — device not added.", appliedShort:"applied",
+    passTitle:"Within all limits checked.", passBody:"TDD, THDU and every individual harmonic order shown are within the limits/table entered — this is a screening-level result only.",
+    failTitle:"One or more limits exceeded.", failBody:"The worst-case order is h={h} — review the spectrum table below and consider mitigation (filtering, multi-pulse conversion, line reactors, or operating restrictions).",
+    resWarnTitle:"Resonance risk flagged.", resWarnBody:"Estimated resonance order h≈{h} coincides with a harmonic order carrying meaningful current — this combination can produce significant voltage magnification. A detuned reactor or reactor-capacitor retuning should be evaluated.",
+    resOkTitle:"Estimated resonance point clear of significant harmonics.", resOkBody:"Estimated resonance order h≈{h}. This is a simplified single-frequency estimate — a full impedance scan is recommended for final confirmation.",
+    spectrumTitle:"Harmonic Spectrum vs. Limit", spectrumTag:"calculated I<sub>h</sub> at PCC compared to the limit table",
+    lblIncludeLedger:"Include Calculation Ledger in report", lblIncludeSizes:"Include Harmonic Spectrum table in report", lblIncludeLogo:"Include OhmZone brand mark in report",
+    printBtnLabel:"🖨 Print / Save as PDF", exportWordLabel:"📄 Export study (Word)", exportBtnLabel:"📊 Export study (Excel)",
+    lblUploadTemplate:"Report template (.docx, optional)",
+    hintUploadTemplate:"Upload your firm's Word template to brand exports with it. The template must contain plain-text placeholders exactly as shown: {tag} {standard} {date} {pccV} {voltClass} {sccGen} {sr} {condition} {thdi} {tdd} {thdiLimit} {thdu} {thduLimit} {sccRatio} {worstOrder} {resonanceOrder} {result}. Type each tag in one uninterrupted go — Word's autocorrect/spellcheck can split a tag across internal runs.",
+    templateLoadedMsg:"Template loaded: {name}", templateErrorMsg:"Could not read this file as a Word template — using the built-in layout instead.",
+    templateNoTagsFound:"no OhmZone placeholders found in this document.", templateTagsFound:"{n} of {total} placeholders found.",
+    templateTagsMissing:"Not present (will be left out): {list}.", templateTagsUnknown:"Unrecognised tags that will render as «name»: {list}.", templateExportOk:"Template export completed.",
+    ledgerTitle:"Calculation Ledger", ledgerTag:"clause-by-clause",
+    ls1Title:"Reference current &amp; Scc/Sr ratio", ls1Note:"The reference current sets the base for expressing harmonic limits as a percentage; the Scc/Sr ratio is the key parameter setting which emission-limit band applies under CSA C61000-3-6-style methodology.",
+    ls2Title:"Per-harmonic current aggregation", ls2Note:"CSA C61000-3-6's summation law reflects that low-order harmonics from multiple sources tend to add roughly in phase (arithmetic sum), while higher-order harmonics are increasingly uncorrelated in phase (approaching RMS combination).",
+    ls3Title:"Total demand distortion (TDD) &amp; THD<sub>I</sub>", ls3Note:"TDD is the RMS of all individual harmonic currents divided by the installation reference current Ir, and is the quantity compared with the emission limit. THDI uses the total device fundamental current I1,total as its base instead, so it describes device waveform distortion and is not compared with the Ir-based limit.",
+    limitLbl:"TDD limit", occasionalNote:"occasional condition, ×1.5 applied", generalNote:"general condition",
+    ls4Title:"PCC voltage distortion estimate", ls4Note:"This uses a simplified linear system reactance model (X scales directly with harmonic order from the fundamental short-circuit reactance) — a real assessment requires the network's actual harmonic impedance data, which Hydro-Québec typically provides for the PCC.",
+    thduContribLbl:"Installation's THDU contribution", backgroundLbl:"Background THDU",
+    thduWorstLbl:"Worst-case THDU at Scc min",
+    ls5Title:"Compliance check against compatibility level", ls5Note:"The calculated PCC voltage distortion is compared against the compatibility level for the voltage class — this represents the level below which equipment on the system is expected to operate compatibly per CSA C61000-2-2/2-12.",
+    thduLimitLbl:"THDU compatibility level", resultLbl:"Result", resultPass:"within limit", resultFail:"exceeds limit",
+    ls6Title:"Capacitor bank resonance screening", ls6Note:"A simplified parallel-resonance estimate — treats the system as a single inductive source impedance and the capacitor bank as the only capacitive element. Confirm against a full frequency scan if a resonance risk is flagged.",
+    resFlagged:"⚠ Resonance order coincides with meaningful harmonic current — flagged for further review.",
+    resClear:"No coincidence with a significant harmonic current order at this screening level.",
+    thOrder:"Order h", thIh:"Calculated I<sub>h</sub> (A)", thPctI1:"% of I<sub>r</sub>", thLimit:"Limit (% of I<sub>r</sub>)", thOk:"OK?",
+    limitTableTitle:"Harmonic Current Limit Table (editable)", limitTableTag:"replace with the actual HQ / CSA table for this project",
+    repInputData:"Input Data", repResults:"Results", untitledTag:"(untitled)",
+    occasionalShort:"Occasional", generalShort:"General", yes:"Yes", no:"No", passWord:"PASS", failWord:"FAIL",
+    disclaimerLbl:"Disclaimer",
+    disclaimerBody:"Screening-level assessment only, using the CSA C61000-3-6 summation law and a simplified linear system impedance model. Default harmonic limit values and compatibility levels shown are representative placeholders and must be replaced with the actual project-specific values issued by Hydro-Québec (or the applicable CSA table) before use for compliance purposes. Does not replace a full frequency-domain network study, measured background distortion data, or Hydro-Québec's own harmonic impedance data for the point of connection. Final submission must be reviewed by a qualified electrical engineer.",
+    footerHtml:`<b>Method &amp; data notes.</b> This tool performs a preliminary, screening-level harmonic emission and voltage-distortion estimate loosely following the structure of <b>CSA C61000-3-6</b> (assessment of emission limits for distorting installations connected to MV/HV/EHV systems) and referencing <b>Hydro-Québec's C.25-01</b> (distribution customer installations) and transmission emission-limits documentation for the Québec-specific framework. <b>Harmonic current summation</b> across multiple devices uses the standard exponential summation law (Ih = (ΣIh,i^α)^(1/α), α=1 for h&lt;5, α=1.4 for 5≤h≤10, α=2 for h&gt;10), a well-documented approach reflecting decreasing phase correlation between sources at higher harmonic orders. <b>Device current spectra</b> (6-pulse/12-pulse VFD, UPS, LED presets) are commonly published representative/typical values for illustration and screening only — the actual manufacturer datasheet spectrum for the specific equipment must be used for a real submission. <b>PCC voltage distortion</b> is estimated using a simplified linear system impedance model (Zh = h × V²/Scc), which assumes a purely inductive, frequency-linear system reactance — this is a standard simplification for screening purposes but does not capture real network resonances, transformer/cable capacitive effects, or the actual harmonic impedance versus frequency data that Hydro-Québec normally supplies for a specific PCC. <b>Default harmonic current limits</b> shown in the editable table are representative figures loosely modeled on the Scc/Sr-banding structure common to IEC/CSA 61000-3-6-style tables — they are placeholders only; Hydro-Québec issues project- and point-specific limit values (often in absolute amperes) that must replace these defaults before the tool is used for an actual compliance submission. <b>THDU compatibility levels</b> shown by voltage class are representative figures consistent with commonly published CSA C61000-2-2/2-12 ranges and must be confirmed against the current edition. The capacitor-bank <b>resonance screening</b> is a first-pass single-frequency estimate (hr ≈ √(Scc/Qc)) and does not replace a full impedance-frequency scan. This tool does not perform time-domain analysis, does not model interharmonics, and does not compute telephone influence factor (I·T product) sometimes required for HQ transmission-level submissions. Preliminary planning aid only — final compliance documentation must be prepared using Hydro-Québec's actual issued impedance data and limit tables, and reviewed by a qualified electrical engineer.`
+  },
+  fr: {
+    titleH1:"Évaluation des émissions harmoniques", titleSub:"Évaluation préliminaire des émissions de courant harmonique et de la distorsion de tension au PCC — CSA C61000-3-6 / Hydro-Québec C.25-01",
+    lblDwg:"N° dessin", lblScale:"Échelle", lblMethod:"Méthode", lblRev:"Rév.",
+    topDiscB:"Évaluation préliminaire seulement.",
+    topDiscTxt:"Cet outil effectue une estimation simplifiée, à fréquence unique par rang, des émissions et de la distorsion de tension en utilisant la loi de sommation harmonique de la CSA C61000-3-6 et un modèle d'impédance système linéaire (X = hX₁). Il ne remplace pas les données d'impédance harmonique du réseau, les mesures de distorsion de fond, ni l'étude détaillée de balayage fréquentiel qu'Hydro-Québec exige pour une soumission de conformité réelle — et ne remplace pas les tableaux de limites par rang harmonique spécifiques qu'HQ ou la norme CSA applicable fournit pour votre point de raccordement. Les valeurs limites par défaut affichées sont des chiffres représentatifs couramment publiés et doivent être remplacées par les valeurs réelles émises pour votre projet avant toute utilisation à des fins de conformité.",
+    loadExampleTxt:"Charger l'exemple",
+    step1Title:"Projet et point d'évaluation", step1Small:"Repère, norme applicable, tension PCC, puissance de court-circuit",
+    lblTag:"Repère du projet / de l'équipement", lblStandard:"Norme applicable",
+    hintStandard:"La CSA C61000-3-6 et les documents propres à Hydro-Québec (C.25-01 pour la distribution, le document de limites d'émission pour le transport en HT) sont des méthodologies étroitement liées — HQ émet généralement des valeurs limites et des données d'impédance propres au projet qui priment sur les tableaux génériques de cet outil.",
+    lblPccV:"Tension PCC (V, ligne à ligne)", lblVoltClass:"Classe de tension",
+    lblSccGen:"Puissance de court-circuit, générale (MVA)", lblSccMin:"Puissance de court-circuit, minimale (MVA)",
+    lblSr:"Puissance nominale de l'installation, S<sub>r</sub> (kVA)",
+    hintStep1:"Scc/Sr est le rapport clé qui détermine le niveau d'émission permis selon la CSA C61000-3-6 — un système plus rigide (Scc élevé par rapport à l'installation) permet un pourcentage d'émission plus élevé de la charge. Utilisez le niveau de court-circuit général (fonctionnement typique) pour l'évaluation principale, et le niveau minimal pour vérifier le pire cas.",
+    step2Title:"Dispositifs sources d'harmoniques", step2Small:"Charges non linéaires et leurs spectres de courant",
+    lblDevPreset:"Préréglage de spectre de dispositif", lblDevName:"Repère", lblDevI1:"Courant fondamental, I₁ (A)", lblDevQty:"Qté (unités identiques)", addDeviceTxt:"Ajouter le dispositif",
+    hintStep2:"Les préréglages sont des spectres représentatifs/typiques pour les topologies de convertisseur courantes — remplacez toujours par le spectre réel de la fiche technique du fabricant pour une soumission de conformité réelle. Plusieurs dispositifs sont combinés par rang harmonique selon la loi de sommation de la CSA C61000-3-6 (arithmétique pour h&lt;5, exposant 1,4 pour 5–10, RMS pour h&gt;10).",
+    noDevices:"Aucun dispositif ajouté — choisissez un préréglage, entrez I₁, puis cliquez sur Ajouter le dispositif.", noDevicesShort:"(aucun dispositif source saisi)",
+    step3Title:"Condition d'exploitation", step3Small:"Générale vs occasionnelle, distorsion de fond",
+    lblCondition:"Condition",
+    hintCondition:"Les conditions « générales » s'appliquent la majorité du temps d'exploitation. Les conditions « occasionnelles » (présentes ≤1 % du temps selon la pratique HQ/CSA typique) sont permises à un niveau d'émission plus élevé — généralement ×1,5 la limite générale.",
+    lblBackgroundThdu:"THD de tension de fond au PCC, si connu (%)",
+    hintStep3:"La distorsion de fond (provenant d'autres clients/sources déjà sur le réseau) s'ajoute à la contribution de votre installation au PCC — les données de mesure d'HQ font autorité; laissez à 0 si inconnu, mais notez que cela sous-estime le THDU réel.",
+    step4Title:"Banc de condensateurs / vérification de résonance", optionalTag4:"(facultatif)", step4Small:"Les condensateurs de correction du facteur de puissance peuvent déplacer le point de résonance",
+    lblQc:"Calibre du banc de condensateurs (kVAR)",
+    hintStep4:"Un banc de condensateurs forme un circuit résonant parallèle avec la réactance inductive du système à hr ≈ √(Scc/Qc). Si un courant harmonique significatif est présent près de ce rang, l'amplification de tension résultante peut être sévère — ceci est une vérification préliminaire seulement.",
+    resultTitle:"Résultat — Sommaire des émissions et de la distorsion", gaugeLbl:"THD<sub>I</sub> au PCC (% de I<sub>1,total</sub> des dispositifs)",
+    lblStatTdd:"TDD (% de I<sub>r</sub>)", lblStatThdiLimit:"Limite TDD (% de I<sub>r</sub>, cette condition)", lblStatSccRatio:"Rapport S<sub>cc</sub>/S<sub>r</sub>",
+    lblStatThdu:"THD<sub>U</sub> au PCC (estimé)", lblStatThduLimit:"Niveau de compatibilité THD<sub>U</sub>",
+    lblStatThduWorst:"THD<sub>U</sub> pire cas à Scc min",
+    thduWorstTitle:"Le THDU en pire cas à Scc minimal dépasse la limite.", thduWorstBody:"À la puissance de court-circuit minimale ({sccMin} MVA), le THDU estimé est de {worst} % — au-dessus du niveau de compatibilité de {limit} %, même si le THDU à Scc général est de {gen} %. Vérifiez les mesures d'atténuation pour la condition de réseau la plus faible.",
+    lblStatWorstOrder:"Rang harmonique le plus défavorable", lblStatResonance:"Rang de résonance estimé",
+    noDevTitle:"Aucun dispositif source saisi.", noDevBody:"Ajoutez au moins un dispositif source d'harmoniques à l'étape 2 pour exécuter l'évaluation.",
+    invalidTitle:"Saisie invalide — évaluation non exécutée.", invalidBody:"Les valeurs suivantes doivent être supérieures à 0 : {fields}. Corrigez la ou les valeurs pour exécuter l'évaluation; aucun résultat n'est affiché pour des saisies invalides.",
+    qtyInvalid:"La quantité doit être un nombre entier d'au moins 1 — dispositif non ajouté.", appliedShort:"appliquée",
+    passTitle:"Conforme à toutes les limites vérifiées.", passBody:"Le TDD, le THDU et chaque rang harmonique individuel affiché sont conformes aux limites/tableau saisis — ceci est un résultat préliminaire seulement.",
+    failTitle:"Une ou plusieurs limites dépassées.", failBody:"Le rang le plus défavorable est h={h} — examinez le tableau du spectre ci-dessous et envisagez des mesures d'atténuation (filtrage, conversion multi-impulsions, réactances de ligne, ou restrictions d'exploitation).",
+    resWarnTitle:"Risque de résonance signalé.", resWarnBody:"Le rang de résonance estimé h≈{h} coïncide avec un rang harmonique portant un courant significatif — cette combinaison peut produire une amplification de tension importante. Une réactance déclassée ou un réaccordage réactance-condensateur devrait être évalué.",
+    resOkTitle:"Le point de résonance estimé est éloigné des harmoniques significatifs.", resOkBody:"Rang de résonance estimé h≈{h}. Il s'agit d'une estimation simplifiée à fréquence unique — un balayage d'impédance complet est recommandé pour confirmation finale.",
+    spectrumTitle:"Spectre harmonique vs limite", spectrumTag:"I<sub>h</sub> calculé au PCC comparé au tableau de limites",
+    lblIncludeLedger:"Inclure le registre de calcul dans le rapport", lblIncludeSizes:"Inclure le tableau du spectre harmonique dans le rapport", lblIncludeLogo:"Inclure la marque OhmZone dans le rapport",
+    printBtnLabel:"🖨 Imprimer / Enregistrer en PDF", exportWordLabel:"📄 Exporter l'étude (Word)", exportBtnLabel:"📊 Exporter l'étude (Excel)",
+    lblUploadTemplate:"Modèle de rapport (.docx, facultatif)",
+    hintUploadTemplate:"Téléversez le modèle Word de votre entreprise pour habiller les exports. Le modèle doit contenir des espaces réservés en texte brut exactement comme indiqué : {tag} {standard} {date} {pccV} {voltClass} {sccGen} {sr} {condition} {thdi} {tdd} {thdiLimit} {thdu} {thduLimit} {sccRatio} {worstOrder} {resonanceOrder} {result}. Saisissez chaque balise d'un seul coup — le correcteur/la vérification orthographique de Word peut diviser une balise.",
+    templateLoadedMsg:"Modèle chargé : {name}", templateErrorMsg:"Impossible de lire ce fichier comme modèle Word — utilisation de la mise en page intégrée à la place.",
+    templateNoTagsFound:"aucun espace réservé OhmZone trouvé dans ce document.", templateTagsFound:"{n} espaces réservés sur {total} trouvés.",
+    templateTagsMissing:"Absents (seront omis) : {list}.", templateTagsUnknown:"Balises non reconnues qui s'afficheront comme «nom» : {list}.", templateExportOk:"Export du modèle terminé.",
+    ledgerTitle:"Registre de calcul", ledgerTag:"article par article",
+    ls1Title:"Courant de référence et rapport Scc/Sr", ls1Note:"Le courant de référence établit la base pour exprimer les limites harmoniques en pourcentage; le rapport Scc/Sr est le paramètre clé déterminant quelle bande de limite d'émission s'applique selon la méthodologie de type CSA C61000-3-6.",
+    ls2Title:"Agrégation du courant par rang harmonique", ls2Note:"La loi de sommation de la CSA C61000-3-6 reflète que les harmoniques de rang inférieur provenant de sources multiples ont tendance à s'additionner à peu près en phase (somme arithmétique), tandis que les harmoniques de rang supérieur sont de plus en plus décorrélées en phase (se rapprochant d'une combinaison RMS).",
+    ls3Title:"Distorsion totale de la demande (TDD) et THD<sub>I</sub>", ls3Note:"Le TDD est la valeur RMS de tous les courants harmoniques individuels divisée par le courant de référence de l'installation Ir, et c'est la grandeur comparée à la limite d'émission. Le THDI utilise plutôt le courant fondamental total des dispositifs I1,total comme base; il décrit donc la distorsion de forme d'onde des dispositifs et n'est pas comparé à la limite basée sur Ir.",
+    limitLbl:"Limite TDD", occasionalNote:"condition occasionnelle, ×1,5 appliqué", generalNote:"condition générale",
+    ls4Title:"Estimation de la distorsion de tension au PCC", ls4Note:"Ceci utilise un modèle de réactance système linéaire simplifié (X varie directement avec le rang harmonique à partir de la réactance de court-circuit fondamentale) — une évaluation réelle nécessite les données d'impédance harmonique réelles du réseau, qu'Hydro-Québec fournit généralement pour le PCC.",
+    thduContribLbl:"Contribution THDU de l'installation", backgroundLbl:"THDU de fond",
+    thduWorstLbl:"THDU en pire cas à Scc min",
+    ls5Title:"Vérification de conformité par rapport au niveau de compatibilité", ls5Note:"La distorsion de tension calculée au PCC est comparée au niveau de compatibilité pour la classe de tension — cela représente le niveau en dessous duquel l'équipement sur le réseau est censé fonctionner de façon compatible selon la CSA C61000-2-2/2-12.",
+    thduLimitLbl:"Niveau de compatibilité THDU", resultLbl:"Résultat", resultPass:"sous la limite", resultFail:"dépasse la limite",
+    ls6Title:"Vérification préliminaire de résonance du banc de condensateurs", ls6Note:"Une estimation simplifiée de résonance parallèle — traite le système comme une seule impédance de source inductive et le banc de condensateurs comme le seul élément capacitif. Confirmez auprès d'un balayage d'impédance complet si un risque de résonance est signalé.",
+    resFlagged:"⚠ Le rang de résonance coïncide avec un courant harmonique significatif — signalé pour examen approfondi.",
+    resClear:"Aucune coïncidence avec un rang de courant harmonique significatif à ce niveau d'évaluation préliminaire.",
+    thOrder:"Rang h", thIh:"I<sub>h</sub> calculé (A)", thPctI1:"% de I<sub>r</sub>", thLimit:"Limite (% de I<sub>r</sub>)", thOk:"Conforme?",
+    limitTableTitle:"Tableau des limites de courant harmonique (modifiable)", limitTableTag:"remplacez par le tableau HQ / CSA réel pour ce projet",
+    repInputData:"Données d'entrée", repResults:"Résultats", untitledTag:"(sans titre)",
+    occasionalShort:"Occasionnelle", generalShort:"Générale", yes:"Oui", no:"Non", passWord:"CONFORME", failWord:"NON CONFORME",
+    disclaimerLbl:"Avis",
+    disclaimerBody:"Évaluation préliminaire seulement, utilisant la loi de sommation de la CSA C61000-3-6 et un modèle d'impédance système linéaire simplifié. Les valeurs limites harmoniques et niveaux de compatibilité par défaut affichés sont des espaces réservés représentatifs et doivent être remplacés par les valeurs réelles propres au projet émises par Hydro-Québec (ou le tableau CSA applicable) avant toute utilisation à des fins de conformité. Ne remplace pas une étude complète du réseau dans le domaine fréquentiel, des données de distorsion de fond mesurées, ni les données d'impédance harmonique propres d'Hydro-Québec pour le point de raccordement. La soumission finale doit être revue par un ingénieur électricien qualifié.",
+    footerHtml:`<b>Notes sur la méthode et les données.</b> Cet outil effectue une estimation préliminaire, de niveau évaluation, des émissions harmoniques et de la distorsion de tension, suivant approximativement la structure de la <b>CSA C61000-3-6</b> (évaluation des limites d'émission pour les installations perturbatrices raccordées aux réseaux MT/HT/THT) et faisant référence au <b>C.25-01 d'Hydro-Québec</b> (installations de clients de distribution) et à la documentation des limites d'émission pour le transport, pour le cadre propre au Québec. La <b>sommation du courant harmonique</b> à travers plusieurs dispositifs utilise la loi de sommation exponentielle standard (Ih = (ΣIh,i^α)^(1/α), α=1 pour h&lt;5, α=1,4 pour 5≤h≤10, α=2 pour h&gt;10), une approche bien documentée reflétant la corrélation de phase décroissante entre les sources aux rangs harmoniques supérieurs. Les <b>spectres de courant des dispositifs</b> (préréglages VFD 6/12 impulsions, ASI, DEL) sont des valeurs représentatives/typiques couramment publiées à des fins d'illustration et d'évaluation seulement — le spectre réel de la fiche technique du fabricant pour l'équipement spécifique doit être utilisé pour une soumission réelle. La <b>distorsion de tension au PCC</b> est estimée à l'aide d'un modèle d'impédance système linéaire simplifié (Zh = h × V²/Scc), qui suppose une réactance système purement inductive et linéaire en fréquence — ceci est une simplification standard à des fins d'évaluation mais ne capture pas les résonances réelles du réseau, les effets capacitifs des transformateurs/câbles, ni les données réelles d'impédance harmonique en fonction de la fréquence qu'Hydro-Québec fournit normalement pour un PCC spécifique. Les <b>limites de courant harmonique par défaut</b> affichées dans le tableau modifiable sont des chiffres représentatifs modélisés approximativement sur la structure de bandes Scc/Sr courante dans les tableaux de type CEI/CSA 61000-3-6 — ce sont des espaces réservés seulement; Hydro-Québec émet des valeurs limites propres au projet et au point (souvent en ampères absolus) qui doivent remplacer ces valeurs par défaut avant que l'outil soit utilisé pour une soumission de conformité réelle. Les <b>niveaux de compatibilité THDU</b> affichés par classe de tension sont des chiffres représentatifs conformes aux plages couramment publiées de la CSA C61000-2-2/2-12 et doivent être confirmés auprès de l'édition en vigueur. La <b>vérification préliminaire de résonance</b> du banc de condensateurs est une estimation à fréquence unique de première approche (hr ≈ √(Scc/Qc)) et ne remplace pas un balayage complet impédance-fréquence. Cet outil n'effectue pas d'analyse dans le domaine temporel, ne modélise pas les interharmoniques, et ne calcule pas le facteur d'influence téléphonique (produit I·T) parfois requis pour les soumissions au niveau transport d'HQ. Aide à la planification préliminaire seulement — la documentation de conformité finale doit être préparée à l'aide des données d'impédance et des tableaux de limites réellement émis par Hydro-Québec, et revue par un ingénieur électricien qualifié.`
+  }
+,zh:{"titleH1":"谐波发射评估","titleSub":"初步谐波电流发射 &amp; PCC 电压畸变 — CSA C61000-3-6 / Hydro-Québec C.25-01","lblDwg":"图号","lblScale":"比例","lblMethod":"方法","lblRev":"版次","topDiscB":"仅为初步评估。","topDiscTxt":"本工具使用 CSA C61000-3-6 谐波求和定律和线性（X = hX₁）系统阻抗模型，进行简化的、每次数单一频率的发射和电压畸变估算。它不能替代 Hydro-Québec 为实际合规提交所要求的电网谐波阻抗数据、背景畸变测量和详细频率扫描研究——也不能替代 HQ 或适用 CSA 标准为您的连接点提供的具体逐次谐波限值表。所示默认限值为常用的代表性公布数值，在用于合规目的之前，必须替换为您项目实际发布的数值。","loadExampleTxt":"加载算例","step1Title":"项目与评估点","step1Small":"位号、适用标准、PCC 电压、短路容量","lblTag":"项目 / 设备位号","lblStandard":"控制标准","hintStandard":"CSA C61000-3-6 和 Hydro-Québec 自身文件（配电用 C.25-01，高压用输电发射限值文件）是密切相关的方法——HQ 通常发布项目特定的限值和阻抗数据，其优先于本工具中的通用表格。","lblPccV":"PCC 电压 (V，线间)","lblVoltClass":"电压等级","lblSccGen":"短路容量，一般 (MVA)","lblSccMin":"短路容量，最小 (MVA)","lblSr":"安装额定功率，S<sub>r</sub> (kVA)","hintStep1":"Scc/Sr 是按 CSA C61000-3-6 决定允许发射水平的关键比值——系统越强（相对于装置的 Scc 越高），允许负荷发射的百分比越高。主要评估请用一般（典型运行）短路水平，并用最小水平校核最不利情况。","step2Title":"谐波源设备","step2Small":"非线性负荷及其电流频谱","lblDevPreset":"设备频谱预设","lblDevName":"标签","lblDevI1":"基波电流 I₁（A）","lblDevQty":"数量（相同单元）","addDeviceTxt":"添加装置","hintStep2":"预设值为常见变流器拓扑的代表性/典型频谱——正式合规提交时务必替换为制造商数据表的实际频谱。多个设备按谐波次数采用 CSA C61000-3-6 求和定律合并（h&lt;5 时算术求和，5–10 时指数 1.4，h&gt;10 时 RMS）。","noDevices":"尚未添加设备 — 选择预设，输入 I₁，然后点击添加设备。","noDevicesShort":"（未输入谐波源设备）","step3Title":"运行条件","step3Small":"一般与偶发、背景畸变","lblCondition":"状况","hintCondition":"“一般”条件适用于大部分运行时间。“偶发”条件（按典型的 HQ/CSA 做法，出现时间 ≤1%）允许较高的发射水平 — 通常为一般限值的 ×1.5。","lblBackgroundThdu":"PCC 处背景电压 THD，如已知 (%)","hintStep3":"背景畸变（来自系统中已有的其他用户/源）会叠加到您的装置在 PCC 处的贡献上——HQ 测量数据是权威来源；未知时留 0，但请注意这会低估真实 THDU。","step4Title":"电容器组 / 谐振检查","optionalTag4":"（可选）","step4Small":"功率因数校正电容器可移动谐振点","lblQc":"电容器组额定容量 (kVAR)","hintStep4":"电容器组与系统感抗在 hr ≈ √(Scc/Qc) 处形成并联谐振电路。若该次数附近存在显著谐波电流，产生的电压放大可能很严重——这仅是初步筛选检查。","resultTitle":"结果 — 发射 &amp; 畸变汇总","gaugeLbl":"PCC 处 THD<sub>I</sub>（设备 I<sub>1,total</sub> 的 %）","lblStatTdd":"TDD（I<sub>r</sub> 的 %）","lblStatThdiLimit":"TDD 限值（I<sub>r</sub> 的 %，此工况）","lblStatSccRatio":"S<sub>cc</sub>/S<sub>r</sub> 比值","lblStatThdu":"PCC 处 THD<sub>U</sub>（估算）","lblStatThduLimit":"THD<sub>U</sub> 兼容水平","lblStatThduWorst":"Scc 最小时 THD<sub>U</sub> 最坏情况","thduWorstTitle":"Scc 最小时的最不利 THDU 超过限值。","thduWorstBody":"在最小短路容量（{sccMin} MVA）下，估计 THDU 为 {worst}%——高于 {limit}% 兼容水平，即使一般 Scc 下的 THDU 为 {gen}%。请检查最弱系统工况的缓解措施。","lblStatWorstOrder":"最不利谐波次数","lblStatResonance":"估算谐振次数","noDevTitle":"未输入谐波源设备。","noDevBody":"在步骤 2 中至少添加一个谐波源装置以运行评估。","invalidTitle":"输入无效——未运行评估。","invalidBody":"以下数值必须大于 0：{fields}。请更正后重新评估；输入无效时不显示结果。","qtyInvalid":"数量必须为不小于 1 的整数——设备未添加。","appliedShort":"应用限值","passTitle":"在所有已校核限值以内。","passBody":"所示 TDD、THDU 和每个谐波次数均在所输入限值/表格范围内——这仅是筛查级结果。","failTitle":"超过一个或多个限值。","failBody":"最不利次数为 h={h}——请查看下方频谱表并考虑缓解措施（滤波、多脉冲变流、线路电抗器或运行限制）。","resWarnTitle":"已标记谐振风险。","resWarnBody":"估算谐振次数 h≈{h} 与一个载有显著电流的谐波次数重合——这种组合可能产生显著的电压放大。应评估失谐电抗器或电抗器-电容器重新调谐。","resOkTitle":"估算谐振点避开了显著谐波。","resOkBody":"估算谐振次数 h≈{h}。这只是简化的单频估算——建议进行完整的阻抗扫描以最终确认。","spectrumTitle":"谐波频谱与限值","spectrumTag":"在 PCC 处计算的 I<sub>h</sub> 与限值表比较","lblIncludeLedger":"在报告中包含计算明细账","lblIncludeSizes":"在报告中包含谐波频谱表","lblIncludeLogo":"在报告中包含 OhmZone 品牌标志","printBtnLabel":"🖨 打印 / 保存为 PDF","exportWordLabel":"📄 导出研究 (Word)","exportBtnLabel":"📊 导出研究 (Excel)","lblUploadTemplate":"报告模板 (.docx，可选)","hintUploadTemplate":"上传您公司的 Word 模板，用其为导出文件加品牌。模板必须包含与所示完全一致的纯文本占位符：{tag} {standard} {date} {pccV} {voltClass} {sccGen} {sr} {condition} {thdi} {tdd} {thdiLimit} {thdu} {thduLimit} {sccRatio} {worstOrder} {resonanceOrder} {result}。每个标签须一气呵成地输入，不得中断——Word 的自动更正/拼写检查可能把标签拆分到多个内部文本段中。","templateLoadedMsg":"模板已加载：{name}","templateErrorMsg":"无法将此文件读取为 Word 模板——改用内置布局。","templateNoTagsFound":"本文档中未找到 OhmZone 占位符。","templateTagsFound":"找到 {n} / {total} 个占位符。","templateTagsMissing":"不存在（将省略）：{list}。","templateTagsUnknown":"将显示为 «name» 的未识别标签：{list}。","templateExportOk":"模板导出完成。","ledgerTitle":"计算台账","ledgerTag":"逐条","ls1Title":"参考电流 &amp; Scc/Sr 比","ls1Note":"参考电流设定以百分比表示谐波限值的基础；Scc/Sr 比是决定 CSA C61000-3-6 式方法下适用哪一发射限值区间的关键参数。","ls2Title":"逐次谐波电流汇总","ls2Note":"CSA C61000-3-6 的求和定律反映：多个来源的低次谐波趋于大致同相相加（算术和），而高次谐波的相位相关性越来越弱（趋近于 RMS 组合）。","ls3Title":"总需求畸变 (TDD) 与 THD<sub>I</sub>","ls3Note":"TDD 是各次谐波电流的 RMS 除以安装参考电流 Ir，是与发射限值比较的量。THDI 则以设备总基波电流 I1,total 为基准，描述设备波形畸变，不与基于 Ir 的限值比较。","limitLbl":"TDD 限值","occasionalNote":"偶发工况，应用 ×1.5","generalNote":"一般工况","ls4Title":"PCC 电压畸变估算","ls4Note":"这使用简化的线性系统电抗模型（X 从基波短路电抗起随谐波次数直接成比例）——真实评估需要电网的实际谐波阻抗数据，Hydro-Québec 通常为 PCC 提供该数据。","thduContribLbl":"该装置的 THDU 贡献","backgroundLbl":"背景 THDU","thduWorstLbl":"Scc 最小时的最不利 THDU","ls5Title":"对照兼容水平的合规检查","ls5Note":"计算的 PCC 电压畸变与该电压等级的兼容水平进行比较——这代表系统上设备预期能兼容运行的水平上限，依据 CSA C61000-2-2/2-12。","thduLimitLbl":"THDU 兼容水平","resultLbl":"结果","resultPass":"在限值内","resultFail":"超出限值","ls6Title":"电容器组谐振筛选","ls6Note":"简化的并联谐振估算——将系统视为单一感性电源阻抗，将电容器组视为唯一容性元件。若标记谐振风险，请对照完整频率扫描确认。","resFlagged":"⚠ 谐振阶次与显著谐波电流重合——已标记需进一步审查。","resClear":"在此初步筛查级别，未与显著谐波电流次数重合。","thOrder":"阶次 h","thIh":"计算 I<sub>h</sub> (A)","thPctI1":"I<sub>r</sub> 的 %","thLimit":"限值（I<sub>r</sub> 的 %）","thOk":"OK?","limitTableTitle":"谐波电流限值表（可编辑）","limitTableTag":"用本项目的实际 HQ / CSA 表替换","repInputData":"输入数据","repResults":"结果","untitledTag":"（未命名）","occasionalShort":"偶发","generalShort":"一般","yes":"是","no":"否","passWord":"通过","failWord":"不合格","disclaimerLbl":"免责声明","disclaimerBody":"仅为初步评估，采用 CSA C61000-3-6 求和定律和简化的线性系统阻抗模型。所示默认谐波限值和兼容水平为代表性占位值，用于合规目的前必须替换为 Hydro-Québec 发布的实际项目专用值（或适用 CSA 表）。不能替代完整的频域电网研究、实测背景畸变数据或 Hydro-Québec 自身的连接点谐波阻抗数据。最终提交必须由有资质的电气工程师审核。","footerHtml":"<b>方法与数据说明。</b>本工具进行初步、筛选级的谐波发射和电压畸变估算，大致遵循 <b>CSA C61000-3-6</b>（连接到 MV/HV/EHV 系统的畸变装置发射限值评估）的结构，并参考 <b>Hydro-Québec 的 C.25-01</b>（配电客户装置）及输电发射限值文件，以了解魁北克专用框架。多个设备间的<b>谐波电流求和</b>采用标准指数求和定律（Ih = (ΣIh,i^α)^(1/α)，h&lt;5 时 α=1，5≤h≤10 时 α=1.4，h&gt;10 时 α=2），这是一种有充分文献依据的方法，反映源之间在较高谐波次数下相位相关性降低。<b>设备电流频谱</b>（6 脉冲/12 脉冲 VFD、UPS、LED 预设）是常公布的代表性/典型值，仅供说明和筛选——真实提交时必须使用具体设备的实际制造商数据表频谱。<b>PCC 电压畸变</b>采用简化的线性系统阻抗模型（Zh = h × V²/Scc）估算，该模型假设纯电感、频率线性的系统电抗——这是筛选用途的标准简化，但不能反映真实网络谐振、变压器/电缆电容效应，或 Hydro-Québec 通常为具体 PCC 提供的实际谐波阻抗对频率数据。可编辑表中显示的<b>默认谐波电流限值</b>是代表值，大致按 IEC/CSA 61000-3-6 型表格常见的 Scc/Sr 分档结构建模——它们仅为占位值；Hydro-Québec 会发布项目和点位专用的限值（常以绝对安培计），在本工具用于实际合规提交前，必须用这些值替代默认值。按电压等级显示的 <b>THDU 兼容水平</b>是与常公布的 CSA C61000-2-2/2-12 范围一致的代表值，必须对照现行版本予以确认。电容器组<b>谐振筛选</b>是初步单频估算（hr ≈ √(Scc/Qc)），不能替代完整的阻抗-频率扫描。本工具不进行时域分析，不模拟间谐波，也不计算 HQ 输电级提交有时要求的电话影响系数（I·T 乘积）。仅为初步规划辅助工具——最终合规文件必须使用 Hydro-Québec 实际发布的阻抗数据和限值表编制，并由有资质电气工程师审查。"},es:{"titleH1":"Evaluación de emisión armónica","titleSub":"Emisión de corriente armónica &amp; distorsión de tensión en el PCC, nivel preliminar — CSA C61000-3-6 / Hydro-Québec C.25-01","lblDwg":"N.º de plano","lblScale":"Escala","lblMethod":"Método","lblRev":"Rev","topDiscB":"Evaluación preliminar solamente.","topDiscTxt":"Esta herramienta realiza una estimación simplificada de emisión y distorsión de tensión, con una sola frecuencia por orden, mediante la ley de suma de armónicos de CSA C61000-3-6 y un modelo lineal de impedancia del sistema (X = hX₁). No sustituye los datos de impedancia armónica de la red, las mediciones de distorsión de fondo ni el estudio detallado de barrido de frecuencia que Hydro-Québec exige para una presentación real de cumplimiento, ni reemplaza las tablas específicas de límites por armónico que HQ o la norma CSA aplicable proporcionan para su punto de conexión. Los valores límite predeterminados mostrados son cifras representativas comúnmente publicadas y deben reemplazarse con los valores reales emitidos para su proyecto antes de utilizar esto con fines de cumplimiento.","loadExampleTxt":"Cargar ejemplo","step1Title":"Proyecto y punto de evaluación","step1Small":"Etiqueta, norma aplicable, tensión del PCC, capacidad de cortocircuito","lblTag":"Proyecto / etiqueta de equipo","lblStandard":"Norma gobernante","hintStandard":"CSA C61000-3-6 y los documentos propios de Hydro-Québec (C.25-01 para distribución, el documento de límites de emisión de transmisión para AT) son metodologías estrechamente relacionadas: HQ suele emitir valores límite y datos de impedancia específicos del proyecto que tienen prioridad sobre las tablas genéricas de esta herramienta.","lblPccV":"Tensión en el PCC (V, entre líneas)","lblVoltClass":"Clase de tensión","lblSccGen":"Capacidad de cortocircuito, general (MVA)","lblSccMin":"Capacidad de cortocircuito, mínima (MVA)","lblSr":"Potencia nominal de la instalación, S<sub>r</sub> (kVA)","hintStep1":"Scc/Sr es la relación clave que fija el nivel de emisión permitido según CSA C61000-3-6: un sistema más rígido (Scc mayor respecto a la instalación) permite un porcentaje de emisión mayor de la carga. Use el nivel de cortocircuito general (operación típica) para la evaluación principal y el nivel mínimo para verificar el peor caso.","step2Title":"Dispositivos fuente de armónicos","step2Small":"Cargas no lineales y sus espectros de corriente","lblDevPreset":"Preajuste de espectro del dispositivo","lblDevName":"Etiqueta","lblDevI1":"Corriente fundamental, I₁ (A)","lblDevQty":"Cant. (unidades idénticas)","addDeviceTxt":"Añadir dispositivo","hintStep2":"Los valores preestablecidos son espectros representativos/típicos de topologías comunes de convertidores: reemplácelos siempre por el espectro real de la ficha técnica del fabricante para una presentación formal de cumplimiento. Varios dispositivos se combinan por orden armónico usando la ley de suma de CSA C61000-3-6 (aritmética para h&lt;5, exponente 1.4 para 5–10, RMS para h&gt;10).","noDevices":"Aún no se agregaron dispositivos — elija un preajuste, ingrese I₁ y luego haga clic en Agregar dispositivo.","noDevicesShort":"(sin equipos de fuente ingresados)","step3Title":"Condición de operación","step3Small":"General frente a ocasional, distorsión de fondo","lblCondition":"Condición","hintCondition":"Las condiciones «generales» se aplican durante la mayor parte del tiempo de operación. Las condiciones «ocasionales» (presentes ≤1% del tiempo según la práctica típica de HQ/CSA) permiten un nivel de emisión más alto, comúnmente ×1.5 el límite general.","lblBackgroundThdu":"THD de tensión de fondo en el PCC, si se conoce (%)","hintStep3":"La distorsión de fondo (de otros clientes/fuentes ya en el sistema) se suma a la contribución de su instalación en el PCC — los datos de medición de HQ son la fuente autorizada; déjelo en 0 si se desconoce, pero tenga en cuenta que esto subestima la THDU real.","step4Title":"Banco de capacitores / Verificación de resonancia","optionalTag4":"(opcional)","step4Small":"Los capacitores de corrección del factor de potencia pueden desplazar el punto de resonancia","lblQc":"Capacidad nominal del banco de capacitores (kVAR)","hintStep4":"Un banco de capacitores forma un circuito resonante en paralelo con la reactancia inductiva del sistema en hr ≈ √(Scc/Qc). Si cerca de ese orden existe una corriente armónica significativa, la magnificación de tensión resultante puede ser grave — esto es solo una verificación preliminar de cribado.","resultTitle":"Resultado — Resumen de emisión &amp; distorsión","gaugeLbl":"THD<sub>I</sub> en el PCC (% de I<sub>1,total</sub> de los dispositivos)","lblStatTdd":"TDD (% de I<sub>r</sub>)","lblStatThdiLimit":"Límite de TDD (% de I<sub>r</sub>, esta condición)","lblStatSccRatio":"Relación S<sub>cc</sub>/S<sub>r</sub>","lblStatThdu":"THD<sub>U</sub> en el PCC (estimado)","lblStatThduLimit":"Nivel de compatibilidad de THD<sub>U</sub>","lblStatThduWorst":"THD<sub>U</sub> en el peor caso @ Scc mín","thduWorstTitle":"El THDU más desfavorable con Scc mínimo supera el límite.","thduWorstBody":"A la capacidad mínima de cortocircuito ({sccMin} MVA) la THDU estimada es {worst}% — por encima del nivel de compatibilidad de {limit}%, aunque la THDU a la Scc general es {gen}%. Verifique la mitigación para la condición de sistema más débil.","lblStatWorstOrder":"Orden armónico más desfavorable","lblStatResonance":"Orden de resonancia estimado","noDevTitle":"No se ingresaron dispositivos de fuente.","noDevBody":"Añada al menos un dispositivo fuente de armónicos en el Paso 2 para ejecutar la evaluación.","invalidTitle":"Entrada no válida: evaluación no ejecutada.","invalidBody":"Los valores siguientes deben ser mayores que 0: {fields}. Corrija el valor o los valores para ejecutar la evaluación; no se muestra ningún resultado para entradas no válidas.","qtyInvalid":"La cantidad debe ser un número entero de al menos 1: dispositivo no añadido.","appliedShort":"aplicado","passTitle":"Dentro de todos los límites comprobados.","passBody":"TDD, THDU y cada orden armónico mostrado están dentro de los límites/tabla ingresados: este es solo un resultado de nivel de cribado.","failTitle":"Se superaron uno o más límites.","failBody":"El orden más desfavorable es h={h}: revise la tabla de espectro siguiente y considere medidas de mitigación (filtrado, conversión multipulso, reactores de línea o restricciones de operación).","resWarnTitle":"Riesgo de resonancia señalado.","resWarnBody":"El orden de resonancia estimado h≈{h} coincide con un orden armónico que transporta una corriente significativa; esta combinación puede producir una magnificación de tensión importante. Debe evaluarse un reactor desintonizado o una resintonización reactor-condensador.","resOkTitle":"El punto de resonancia estimado está libre de armónicos significativos.","resOkBody":"Orden de resonancia estimado h≈{h}. Esta es una estimación simplificada de una sola frecuencia; se recomienda un barrido completo de impedancia para la confirmación final.","spectrumTitle":"Espectro armónico frente al límite","spectrumTag":"I<sub>h</sub> calculada en el PCC comparada con la tabla de límites","lblIncludeLedger":"Incluir el registro de cálculo en el informe","lblIncludeSizes":"Incluir la tabla del espectro armónico en el informe","lblIncludeLogo":"Incluir la marca OhmZone en el informe","printBtnLabel":"🖨 Imprimir / Guardar como PDF","exportWordLabel":"📄 Exportar estudio (Word)","exportBtnLabel":"📊 Exportar estudio (Excel)","lblUploadTemplate":"Plantilla de informe (.docx, opcional)","hintUploadTemplate":"Suba la plantilla de Word de su empresa para aplicar su marca a las exportaciones. La plantilla debe contener marcadores de texto sin formato exactamente como se muestran: {tag} {standard} {date} {pccV} {voltClass} {sccGen} {sr} {condition} {thdi} {tdd} {thdiLimit} {thdu} {thduLimit} {sccRatio} {worstOrder} {resonanceOrder} {result}. Escriba cada etiqueta de una sola vez sin interrupción: la autocorrección y la revisión ortográfica de Word pueden dividir una etiqueta entre fragmentos internos.","templateLoadedMsg":"Plantilla cargada: {name}","templateErrorMsg":"No se pudo leer este archivo como plantilla de Word; se usará el diseño integrado.","templateNoTagsFound":"No se encontraron marcadores de OhmZone en este documento.","templateTagsFound":"Se encontraron {n} de {total} marcadores.","templateTagsMissing":"No presente (se omitirá): {list}.","templateTagsUnknown":"Etiquetas no reconocidas que se mostrarán como «name»: {list}.","templateExportOk":"Exportación de plantilla completada.","ledgerTitle":"Registro de cálculo","ledgerTag":"cláusula por cláusula","ls1Title":"Corriente de referencia &amp; relación Scc/Sr","ls1Note":"La corriente de referencia establece la base para expresar los límites armónicos como porcentaje; la relación Scc/Sr es el parámetro clave que determina qué banda de límites de emisión se aplica según la metodología tipo CSA C61000-3-6.","ls2Title":"Agregación de corriente por armónico","ls2Note":"La ley de suma de CSA C61000-3-6 refleja que los armónicos de orden bajo de múltiples fuentes tienden a sumarse aproximadamente en fase (suma aritmética), mientras que los armónicos de orden alto están cada vez menos correlacionados en fase (acercándose a la combinación RMS).","ls3Title":"Distorsión total de la demanda (TDD) y THD<sub>I</sub>","ls3Note":"El TDD es el RMS de todas las corrientes armónicas individuales dividido por la corriente de referencia de la instalación Ir, y es la magnitud que se compara con el límite de emisión. El THDI usa en cambio la corriente fundamental total de los dispositivos I1,total como base, por lo que describe la distorsión de forma de onda de los dispositivos y no se compara con el límite basado en Ir.","limitLbl":"Límite de TDD","occasionalNote":"condición ocasional, ×1.5 aplicado","generalNote":"condición general","ls4Title":"Estimación de distorsión de tensión en el PCC","ls4Note":"Esto utiliza un modelo simplificado lineal de reactancia del sistema (X escala directamente con el orden armónico desde la reactancia de cortocircuito fundamental): una evaluación real requiere los datos reales de impedancia armónica de la red, que Hydro-Québec suele proporcionar para el PCC.","thduContribLbl":"Contribución de THDU de la instalación","backgroundLbl":"THDU de fondo","thduWorstLbl":"THDU más desfavorable con Scc mínimo","ls5Title":"Verificación de cumplimiento frente al nivel de compatibilidad","ls5Note":"La distorsión de tensión calculada en el PCC se compara con el nivel de compatibilidad para la clase de tensión: esto representa el nivel por debajo del cual se espera que los equipos del sistema funcionen de forma compatible según CSA C61000-2-2/2-12.","thduLimitLbl":"Nivel de compatibilidad de THDU","resultLbl":"Resultado","resultPass":"dentro del límite","resultFail":"supera el límite","ls6Title":"Evaluación de resonancia del banco de capacitores","ls6Note":"Una estimación simplificada de resonancia en paralelo — trata el sistema como una única impedancia inductiva de fuente y el banco de capacitores como el único elemento capacitivo. Confirme con un barrido de frecuencia completo si se señala un riesgo de resonancia.","resFlagged":"⚠ El orden de resonancia coincide con una corriente armónica significativa — marcado para revisión adicional.","resClear":"Sin coincidencia con un orden de corriente armónica significativa en este nivel de cribado.","thOrder":"Orden h","thIh":"I<sub>h</sub> calculada (A)","thPctI1":"% de I<sub>r</sub>","thLimit":"Límite (% de I<sub>r</sub>)","thOk":"¿OK?","limitTableTitle":"Tabla de límites de corriente armónica (editable)","limitTableTag":"reemplazar con la tabla real HQ / CSA de este proyecto","repInputData":"Datos de entrada","repResults":"Resultados","untitledTag":"(sin título)","occasionalShort":"Ocasional","generalShort":"General","yes":"Sí","no":"No","passWord":"APROBADO","failWord":"NO CUMPLE","disclaimerLbl":"Aviso legal","disclaimerBody":"Evaluación preliminar solamente, usando la ley de suma de CSA C61000-3-6 y un modelo simplificado de impedancia lineal del sistema. Los valores límite de armónicos y niveles de compatibilidad por defecto mostrados son valores representativos de referencia y deben reemplazarse por los valores reales específicos del proyecto emitidos por Hydro-Québec (o la tabla CSA aplicable) antes de usarlos con fines de cumplimiento. No sustituye un estudio completo de red en el dominio de la frecuencia, datos medidos de distorsión de fondo ni los datos propios de impedancia armónica de Hydro-Québec para el punto de conexión. La presentación final debe ser revisada por un ingeniero eléctrico calificado.","footerHtml":"<b>Notas sobre el método y los datos.</b> Esta herramienta realiza una estimación preliminar, de nivel de selección, de emisión de armónicos y distorsión de tensión, siguiendo vagamente la estructura de <b>CSA C61000-3-6</b> (evaluación de límites de emisión para instalaciones distorsionantes conectadas a sistemas MV/HV/EHV) y haciendo referencia a <b>C.25-01 de Hydro-Québec</b> (instalaciones de clientes de distribución) y a la documentación de límites de emisión de transmisión para el marco específico de Québec. La <b>suma de corrientes armónicas</b> entre múltiples dispositivos usa la ley estándar de suma exponencial (Ih = (ΣIh,i^α)^(1/α), α=1 para h&lt;5, α=1.4 para 5≤h≤10, α=2 para h&gt;10), un enfoque bien documentado que refleja la menor correlación de fase entre fuentes en órdenes armónicos más altos. Los <b>espectros de corriente de dispositivos</b> (VFD de 6 pulsos/12 pulsos, UPS, preajustes LED) son valores representativos/típicos publicados comúnmente, solo para ilustración y selección: para una presentación real debe usarse el espectro real de la hoja de datos del fabricante del equipo específico. La <b>distorsión de tensión en el PCC</b> se estima con un modelo simplificado lineal de impedancia del sistema (Zh = h × V²/Scc), que supone una reactancia del sistema puramente inductiva y lineal con la frecuencia: es una simplificación estándar con fines de selección, pero no capta las resonancias reales de la red, los efectos capacitivos de transformador/cable ni los datos reales de impedancia armónica frente a frecuencia que Hydro-Québec normalmente suministra para un PCC específico. Los <b>límites predeterminados de corriente armónica</b> mostrados en la tabla editable son cifras representativas modeladas vagamente según la estructura de bandas Scc/Sr común en las tablas tipo IEC/CSA 61000-3-6: son solo valores de reserva; Hydro-Québec emite valores límite específicos del proyecto y del punto (a menudo en amperios absolutos) que deben reemplazar estos valores predeterminados antes de usar la herramienta para una presentación real de cumplimiento. Los <b>niveles de compatibilidad THDU</b> mostrados por clase de tensión son cifras representativas coherentes con los rangos de CSA C61000-2-2/2-12 publicados comúnmente y deben confirmarse con la edición vigente. La <b>selección de resonancia</b> del banco de capacitores es una primera estimación de frecuencia única (hr ≈ √(Scc/Qc)) y no sustituye un barrido completo impedancia-frecuencia. Esta herramienta no realiza análisis en el dominio del tiempo, no modela interarmónicos y no calcula el factor de influencia telefónica (producto I·T) que a veces se requiere para presentaciones de HQ a nivel de transmisión. Solo es una ayuda preliminar de planificación: la documentación final de cumplimiento debe prepararse usando los datos reales de impedancia y las tablas de límites emitidos por Hydro-Québec, y ser revisada por un ingeniero eléctrico calificado."}};
+
+function applyStaticI18n(){
+  const L = UI[currentLang];
+  document.querySelectorAll('[placeholder^="e.g."]').forEach(function(el){if(!el.dataset.ozPh)el.dataset.ozPh=el.getAttribute('placeholder');var t=el.dataset.ozPh;var M={'e.g. Your company':{fr:'ex. : Votre entreprise',zh:'例如：您的公司',es:'ej.: Su empresa'},'e.g. Tray CT-104 fill check':{fr:'ex. : Chemin de câbles CT-104',zh:'例如：桥架 CT-104 填充校核',es:'ej.: Bandeja CT-104'},'e.g. Substation grounding grid':{fr:'ex. : Grille de mise à la terre du poste',zh:'例如：变电站接地网',es:'ej.: Malla de puesta a tierra de la subestación'},'e.g. Main substation grid':{fr:'ex. : Grille principale du poste',zh:'例如：主变电站接地网',es:'ej.: Malla principal de la subestación'}};el.setAttribute('placeholder',(M[t]&&M[t][currentLang])||(currentLang==='fr'?t.replace('e.g.','ex. :'):currentLang==='zh'?t.replace('e.g.','例如：'):currentLang==='es'?t.replace('e.g.','ej.:'):t));});
+  $('titleH1').innerHTML=L.titleH1; $('titleSub').innerHTML=L.titleSub;
+  $('lblDwg').textContent=L.lblDwg; $('lblScale').textContent=L.lblScale; $('lblMethod').textContent=L.lblMethod; $('lblRev').textContent=L.lblRev;
+  $('topDiscB').textContent=L.topDiscB; $('topDiscTxt').textContent=L.topDiscTxt;
+  $('loadExampleTxt').textContent=L.loadExampleTxt;
+  $('step1Title').childNodes[0].textContent=L.step1Title+' '; $('step1Small').textContent=L.step1Small;
+  $('lblTag').textContent=L.lblTag; $('lblStandard').textContent=L.lblStandard; $('hintStandard').textContent=L.hintStandard;
+  renderPccVLabels(); $('lblVoltClass').textContent=L.lblVoltClass;
+  $('lblSccGen').innerHTML=L.lblSccGen; $('lblSccMin').innerHTML=L.lblSccMin; $('lblSr').innerHTML=L.lblSr; $('hintStep1').textContent=L.hintStep1;
+  $('step2Title').childNodes[0].textContent=L.step2Title+' '; $('step2Small').textContent=L.step2Small;
+  $('lblDevPreset').textContent=L.lblDevPreset; $('lblDevName').textContent=L.lblDevName; $('lblDevI1').innerHTML=L.lblDevI1;
+  $('lblDevQty').textContent=L.lblDevQty; $('addDeviceTxt').textContent=L.addDeviceTxt; $('hintStep2').innerHTML=L.hintStep2;
+  $('step3Title').childNodes[0].textContent=L.step3Title+' '; $('step3Small').textContent=L.step3Small;
+  $('lblCondition').textContent=L.lblCondition; $('hintCondition').innerHTML=L.hintCondition;
+  $('lblBackgroundThdu').textContent=L.lblBackgroundThdu; $('hintStep3').textContent=L.hintStep3;
+  $('step4Title').childNodes[0].textContent=L.step4Title+' '; $('optionalTag4').textContent=L.optionalTag4; $('step4Small').textContent=L.step4Small;
+  $('lblQc').textContent=L.lblQc; $('hintStep4').innerHTML=L.hintStep4;
+  $('resultTitle').innerHTML=L.resultTitle; $('gaugeLbl').innerHTML=L.gaugeLbl;
+  $('lblStatTdd').innerHTML=L.lblStatTdd; $('lblStatThdiLimit').innerHTML=L.lblStatThdiLimit; $('devWarn').textContent=''; $('lblStatSccRatio').innerHTML=L.lblStatSccRatio;
+  $('lblStatThdu').innerHTML=L.lblStatThdu; $('lblStatThduLimit').innerHTML=L.lblStatThduLimit;
+  $('lblStatThduWorst').innerHTML=L.lblStatThduWorst;
+  $('lblStatWorstOrder').textContent=L.lblStatWorstOrder; $('lblStatResonance').textContent=L.lblStatResonance;
+  $('spectrumTitle').textContent=L.spectrumTitle; $('spectrumTag').innerHTML=L.spectrumTag;
+  $('lblIncludeLedger').textContent=L.lblIncludeLedger; $('lblIncludeSizes').textContent=L.lblIncludeSizes; $('lblIncludeLogo').textContent=L.lblIncludeLogo;
+  $('printBtn').textContent=L.printBtnLabel; $('exportWordBtn').textContent=L.exportWordLabel; $('exportExcelBtn').textContent=L.exportBtnLabel;
+  $('lblUploadTemplate').textContent=L.lblUploadTemplate; $('hintUploadTemplate').textContent=L.hintUploadTemplate;
+  $('ledgerTitle').textContent=L.ledgerTitle; $('ledgerTag').textContent=L.ledgerTag;
+  $('limitTableTitle').textContent=L.limitTableTitle; $('limitTableTag').textContent=L.limitTableTag;
+  $('thOrder').innerHTML=L.thOrder; $('thIh').innerHTML=L.thIh; $('thPctI1').innerHTML=L.thPctI1; $('thLimit').innerHTML=L.thLimit; $('thOk').textContent=L.thOk;
+  $('footerNote').innerHTML=L.footerHtml;
+  populateDevicePresets();
+  populateStdOptions();
+  document.querySelectorAll("#voltClassSeg button").forEach(b=>{ b.textContent = vcLabel(b.dataset.v); });
+  document.querySelectorAll("#conditionSeg button").forEach(b=>{ b.textContent = ({fr:{general:"Général",occasional:"Occasionnel (≤ 1 % du temps)"},zh:{general:"一般",occasional:"偶发（≤1% 时间）"},es:{general:"General",occasional:"Ocasional (≤1 % del tiempo)"}}[currentLang]||{general:"General",occasional:"Occasional (≤1% of time)"})[b.dataset.v]; });
+  renderDeviceList();
+}
+
+function setLang(lang){
+  currentLang = lang;
+  $('btn-en').classList.toggle('active', lang==='en');
+  $('btn-fr').classList.toggle('active', lang==='fr');$('btn-zh').classList.toggle('active', lang==='zh');$('btn-es').classList.toggle('active', lang==='es');
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
+  applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang !== 'en') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
+  recalc();
+}
+(function(){
+  let saved='en';
+  try{ saved=localStorage.getItem('ohmzone-lang')||'en'; }catch(e){}
+  setLang(saved);
+})();
+</script>
+<div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;" data-oz-foot="© 2026 OhmZone. All rights reserved.">© 2026 OhmZone. Tous droits réservés.</div>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en],.seo-related [data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Localized file picker: native <input type=file> text follows the browser/OS language, not the page language, so hide it behind a custom button. */
+(function(){
+  var T={en:{choose:'Choose file',none:'No file chosen'},fr:{choose:'Choisir un fichier',none:'Aucun fichier choisi'},zh:{choose:'选择文件',none:'未选择文件'},es:{choose:'Elegir archivo',none:'Ning\u00fan archivo elegido'}};
+  function lang(){var l='en';try{l=(document.documentElement.lang||localStorage.getItem('ohmzone-lang')||'en').slice(0,2);}catch(e){}return T[l]?l:'en';}
+  var btn=document.getElementById('templateFileBtn'),name=document.getElementById('templateFileName'),inp=document.getElementById('templateFile');
+  if(!btn||!name||!inp)return;
+  function upd(){var t=T[lang()];btn.textContent=t.choose;inp.setAttribute('aria-label',t.choose+' (.docx)');if(!inp.files||!inp.files.length)name.textContent=t.none;}
+  btn.addEventListener('click',function(){inp.click();});
+  inp.addEventListener('change',function(){name.textContent=(inp.files&&inp.files.length)?inp.files[0].name:T[lang()].none;});
+  new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  upd();
+})();
+</script>
+
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>

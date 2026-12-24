@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>可信度与方法论 — OhmZone</title>
+<meta name="description" content="OhmZone 是一个免费的工程计算工具站。本页说明它的计算器如何构建、依据什么、如何复核，以及如何引用或报告错误——让你自己判断一个结果值得多大的信任。">
+<link rel="canonical" href="https://www.ohmzone.space/zh/credibility.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/credibility.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/credibility.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/credibility.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/credibility.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/credibility.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="可信度与方法论 — OhmZone">
+<meta property="og:description" content="OhmZone 是一个免费的工程计算工具站。本页说明它的计算器如何构建、依据什么、如何复核，以及如何引用或报告错误——让你自己判断一个结果值得多大的信任。">
+<meta property="og:url" content="https://www.ohmzone.space/zh/credibility.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="可信度与方法论 — OhmZone">
+<meta name="twitter:description" content="OhmZone 是一个免费的工程计算工具站。本页说明它的计算器如何构建、依据什么、如何复核，以及如何引用或报告错误——让你自己判断一个结果值得多大的信任。">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"可信度与方法论 — OhmZone","url":"https://www.ohmzone.space/zh/credibility.html","description":"OhmZone 是一个免费的工程计算工具站。本页说明它的计算器如何构建、依据什么、如何复核，以及如何引用或报告错误——让你自己判断一个结果值得多大的信任。","inLanguage":"zh-CN"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OhmZone">
+<meta name="theme-color" content="#0a1728">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#0a1120; --panel:#111a2a; --line:#233350; --ink:#e7edf7; --ink-dim:#8497b8; --trace:#3b9eff; --gold:#e8b545; }
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.7;}
+a{color:var(--trace);}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px;}
+@media (max-width:680px){
+  .wrap{padding:64px 16px 48px;}
+  h1{font-size:21px;}
+  h2{font-size:15px;margin:26px 0 8px;}
+  p,li{font-size:13.5px;}
+  .lang-switch{top:10px;right:10px;padding:2px;}
+  .lang-switch button, .lang-switch a {padding:4px 10px;font-size:10px;}
+  .back{font-size:11px;padding:5px 12px;}
+}
+h1{font-size:26px;margin-bottom:6px;}
+.updated{color:var(--ink-dim);font-size:13px;margin-bottom:32px;font-family:'IBM Plex Mono',monospace;}
+h2{font-size:17px;color:var(--gold);margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:8px;}
+p, li{color:var(--ink-dim);font-size:14.5px;}
+ul{padding-left:22px;}
+.back{display:inline-block;margin-bottom:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-dim);text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:6px 14px;}
+.back:hover{color:var(--trace);border-color:var(--trace);}
+.lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:14px;right:14px;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button.active, .lang-switch a.active {background:var(--trace);color:#04120f;font-weight:700;}
+a:focus-visible,button:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
+code{background:#0d1420;border:1px solid var(--line);border-radius:3px;padding:1px 6px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gold);}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:18px 20px;background:var(--panel);}
+.empty p{margin:0;}
+</style>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style></head>
+<body>
+<div class="lang-switch">
+  <a id="btn-en" class="" href="/credibility.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
+  <a id="btn-fr" href="/fr/credibility.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" class="active" href="/zh/credibility.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" aria-current="true">中文</a><a id="btn-es" href="/es/credibility.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
+</div>
+<div class="wrap">
+  <a class="back" href="/zh/" data-i18n="back">← OhmZone</a>
+
+  <h1 data-i18n="title">可信度与方法论</h1>
+  <p class="updated" data-i18n="updated">最近复核：2026 年 12 月</p>
+  <p data-i18n="intro">OhmZone 是一个免费的工程计算工具站。本页说明它的计算器如何构建、依据什么、如何复核，以及如何引用或报告错误——让你自己判断一个结果值得多大的信任。</p>
+
+  <h2 data-i18n="h1t">方法论：没有黑箱</h2><div data-i18n="h1b"><p>每个计算器都为可审计而建，而不是要你盲目信任：</p><ul><li>主导公式展示在页面上，每个变量都有定义。</li><li>假设、默认值与适用限值标注在受影响的输入旁。</li><li>附一个整数例题，可手工复算。</li><li>结果依赖表格时（载流量、填充率、间距），表格来源按标准编号注明，可自行查原值。</li></ul></div>
+  <h2 data-i18n="h2t">规范与标准依据</h2><div data-i18n="h2b"><p>涉及规范依据时，OhmZone 以加拿大实践为主，其他口径作对比展示。标准<strong>只引编号</strong>——从不复制标准原文；请始终以文件现行版本为准。全站使用的依据包括：</p><ul><li><code>CSA C22.1</code>——加拿大电气规范（CEC），导线、线槽与保护选型的主要依据。</li><li><code>NFPA 70</code>——美国国家电气规范（NEC），在与 CEC 不同处对照展示。</li><li><code>IEEE 519</code>——谐波限值；<code>IEEE 485</code>——蓄电池选型。</li><li><code>NFPA 72</code>——火灾报警可听度、探测器间距与电池计算。</li><li><code>ASHRAE 62.1</code>——通风量。</li><li><code>CSA A23.3</code> 与 <code>ACI 318</code>——钢筋混凝土设计。</li></ul><p>每个工具页都注明自身依据；若某页未注明，请把结果视为基本原理估算，而非规范校核。</p></div>
+  <h2 data-i18n="h3t">复核流程</h2><div data-i18n="h3b"><p>计算器发布前、以及每次变更时：</p><ul><li>填入测试值，按页面公式独立复算结果。</li><li>检查边界情形：零值与极端输入、单位换算、公式失效的限值。</li><li>在四种语言（英文、法文、中文、西班牙文）下逐一操作页面，包括下拉选项与默认值。</li><li>已知局限写在页面上，不留给用户自己发现。</li></ul><p>复核能减少错误，不能消灭错误。所以公式始终可见。</p></div>
+  <h2 data-i18n="h4t">更新机制</h2><div data-i18n="h4b"><p>每个工具页都带最后更新日期，并按周期排期复核——所引标准修订或收到错误报告时提前复核。计算变更时页面日期同步变更；早先保存的结果可能与新版不一致。重要数字请连同页面日期一并记录。</p></div>
+  <h2 data-i18n="h5t">如何引用 OhmZone</h2><div data-i18n="h5b"><p>每个计算器页都有 <strong>Cite（引用）</strong>区块，可生成纯文本、HTML 与 BibTeX 三种现成引用格式，含页面链接与你的访问日期。欢迎在课程作业、报告、资源清单与文档中引用。请链接到你实际使用的那个计算器，而不只是主页；也不要把 OhmZone 的结果当作所引标准本身的替代品。</p></div>
+  <h2 data-i18n="h6t">被引用与收录</h2>
+  <div class="empty"><p data-i18n="h6b">目前尚无外部引用收录。本区将在首条经核实的引用到手时开启——链接到 OhmZone 计算器的课程页、资源清单或出版物——且只收录可在源头核查的引用。在真实存在之前，这里不宣称任何引用。</p></div>
+  <h2 data-i18n="h7t">报告错误或请求更正</h2><div data-i18n="h7b"><p>若公式、表格值、默认值或翻译看起来有误，请告诉我们——更正是方法的一部分。通过<a href="/zh/contact.html">联系页</a>，或写信至 <a href="mailto:contact@ohmzone.space">contact@ohmzone.space</a>，附页面链接、你的输入、得到的结果与期望的结果。附标准编号与条款的报告优先处理。</p></div>
+  <h2 data-i18n="h8t">免责声明</h2><p data-i18n="h8b">OhmZone 仅提供初步设计估算。结果在施工或采购前必须经项目所在地持牌专业工程师复核。请始终对照现行规范版本与主管机构要求确认。</p>
+
+  <p style="margin-top:40px"><a href="/zh/about.html" data-i18n="nav-about">关于</a> · <a href="/zh/credibility.html" data-i18n="nav-credibility">可信度</a> · <a href="/zh/contact.html" data-i18n="nav-contact">联系</a> · <a href="/zh/privacy.html" data-i18n="nav-privacy">隐私政策</a> · <a href="/zh/terms.html">Terms of Use</a></p>
+</div>
+<script>
+const translations = {
+"en": {
+"nav-about": "About", "nav-credibility": "Credibility", "nav-contact": "Contact", "nav-privacy": "Privacy Policy",
+"back": "← OhmZone",
+"title": "Credibility &amp; Methodology",
+"updated": "Last reviewed: December 2026",
+"intro": "OhmZone is a free engineering calculation toolboard. This page explains how its calculators are built, what they are based on, how they are checked, and how to cite them or report an error — so you can judge for yourself how much weight to put on a result.",
+"h1t": "Methodology: no black boxes",
+"h1b": "<p>Every calculator is built to be audited, not trusted blindly:</p><ul><li>The governing formula is shown on the page, with every variable defined.</li><li>Assumptions, default values and applicability limits are stated next to the inputs they affect.</li><li>A worked example with round numbers lets you reproduce the calculation by hand.</li><li>Where a result depends on a table (ampacity, fill, spacing), the table source is named by standard number so you can look the value up yourself.</li></ul>",
+"h2t": "Code and standard basis",
+"h2b": "<p>Where a code basis matters, OhmZone leads with Canadian practice and shows other bases for comparison. Standards are cited <strong>by number only</strong> — the text of a standard is never reproduced; always work from the current edition of the document itself. Bases used across the toolboard include:</p><ul><li><code>CSA C22.1</code> — Canadian Electrical Code (CEC), the primary basis for conductor, raceway and protection sizing.</li><li><code>NFPA 70</code> — National Electrical Code (NEC), shown where it differs from the CEC.</li><li><code>IEEE 519</code> — harmonic limits; <code>IEEE 485</code> — battery sizing.</li><li><code>NFPA 72</code> — fire alarm audibility, detector spacing and battery calculations.</li><li><code>ASHRAE 62.1</code> — ventilation rates.</li><li><code>CSA A23.3</code> and <code>ACI 318</code> — reinforced-concrete design.</li></ul><p>Each tool page names its own basis; if a page does not name one, treat the result as a first-principles estimate, not a code check.</p>",
+"h3t": "Review process",
+"h3b": "<p>Before a calculator is published, and again when it changes:</p><ul><li>Inputs are filled with test values and the result is recomputed independently from the stated formula.</li><li>Edge cases are checked: zero and extreme inputs, unit conversions, and the limits where the formula stops applying.</li><li>The page is exercised in all four languages (English, French, Chinese, Spanish), including dropdowns and defaults.</li><li>Known limitations are written on the page rather than left for the user to discover.</li></ul><p>Review reduces errors; it does not eliminate them. That is why the formula is always visible.</p>",
+"h4t": "Update mechanism",
+"h4b": "<p>Each tool page carries a last-updated date, and pages are scheduled for periodic review — sooner when a referenced standard is revised or an error is reported. When a calculation changes, the page date changes with it; results you saved earlier may not match a later version. If a number matters, note the date of the page you took it from.</p>",
+"h5t": "How to cite OhmZone",
+"h5b": "<p>Every calculator page has a <strong>Cite</strong> block that generates a ready-made citation in plain text, HTML and BibTeX, including the page URL and your access date. Citing is welcome for coursework, reports, resource lists and documentation. Please link to the specific calculator you used rather than only the homepage, and do not present OhmZone results as a substitute for the cited standard itself.</p>",
+"h6t": "Featured &amp; cited",
+"h6b": "No external citations are listed yet. This section will open with the first verified reference — a course page, resource list or publication that links to an OhmZone calculator — and will only ever list references that can be checked at the source. Nothing here is claimed before it exists.",
+"h7t": "Report an error or request a correction",
+"h7b": "<p>If a formula, table value, default or translation looks wrong, tell us — corrections are part of the method. Use the <a href=\"contact.html\">contact page</a> or write to <a href=\"mailto:contact@ohmzone.space\">contact@ohmzone.space</a> with the page URL, your inputs, the result you got and the result you expected. Reports that include a standard number and clause are acted on first.</p>",
+"h8t": "Disclaimer",
+"h8b": "OhmZone provides preliminary-design estimates only. Results must be reviewed by a licensed professional engineer for the project jurisdiction before construction or procurement. Always confirm against the current edition of the applicable code and the authority having jurisdiction."
+},
+"fr": {
+"nav-about": "À propos", "nav-credibility": "Crédibilité", "nav-contact": "Contact", "nav-privacy": "Politique de confidentialité",
+"back": "← OhmZone",
+"title": "Crédibilité et méthodologie",
+"updated": "Dernière révision : décembre 2026",
+"intro": "OhmZone est un tableau d’outils de calcul d’ingénierie gratuit. Cette page explique comment ses calculatrices sont construites, sur quoi elles reposent, comment elles sont vérifiées, et comment les citer ou signaler une erreur — pour que vous puissiez juger vous-même du poids à accorder à un résultat.",
+"h1t": "Méthodologie : aucune boîte noire",
+"h1b": "<p>Chaque calculatrice est conçue pour être vérifiée, pas crue aveuglément :</p><ul><li>La formule directrice est affichée sur la page, avec chaque variable définie.</li><li>Les hypothèses, valeurs par défaut et limites d’applicabilité sont indiquées à côté des entrées concernées.</li><li>Un exemple calculé avec des nombres ronds permet de reproduire le calcul à la main.</li><li>Lorsqu’un résultat dépend d’un tableau (courant admissible, remplissage, espacement), la source du tableau est nommée par numéro de norme, pour que vous puissiez retrouver la valeur vous-même.</li></ul>",
+"h2t": "Base normative",
+"h2b": "<p>Lorsque la base normative compte, OhmZone privilégie la pratique canadienne et montre les autres bases en comparaison. Les normes sont citées <strong>par numéro seulement</strong> — le texte d’une norme n’est jamais reproduit; travaillez toujours à partir de l’édition courante du document lui-même. Les bases utilisées dans l’ensemble des outils comprennent :</p><ul><li><code>CSA C22.1</code> — Code canadien de l’électricité (CCE), base principale pour le dimensionnement des conducteurs, des canalisations et des protections.</li><li><code>NFPA 70</code> — National Electrical Code (NEC), montré lorsqu’il diffère du CCE.</li><li><code>IEEE 519</code> — limites d’harmoniques; <code>IEEE 485</code> — dimensionnement des batteries.</li><li><code>NFPA 72</code> — audibilité d’alarme incendie, espacement des détecteurs et calculs de batterie.</li><li><code>ASHRAE 62.1</code> — débits de ventilation.</li><li><code>CSA A23.3</code> et <code>ACI 318</code> — conception du béton armé.</li></ul><p>Chaque page d’outil nomme sa propre base; si une page n’en nomme aucune, considérez le résultat comme une estimation de principes de base, pas comme une vérification normative.</p>",
+"h3t": "Processus de révision",
+"h3b": "<p>Avant la publication d’une calculatrice, et de nouveau lorsqu’elle change :</p><ul><li>Les entrées sont remplies avec des valeurs d’essai et le résultat est recalculé indépendamment à partir de la formule énoncée.</li><li>Les cas limites sont vérifiés : entrées nulles et extrêmes, conversions d’unités et limites où la formule cesse de s’appliquer.</li><li>La page est essayée dans les quatre langues (anglais, français, chinois, espagnol), y compris les listes déroulantes et les valeurs par défaut.</li><li>Les limites connues sont écrites sur la page plutôt que laissées à découvrir par l’utilisateur.</li></ul><p>La révision réduit les erreurs; elle ne les élimine pas. C’est pourquoi la formule est toujours visible.</p>",
+"h4t": "Mécanisme de mise à jour",
+"h4b": "<p>Chaque page d’outil porte une date de dernière mise à jour, et les pages sont révisées périodiquement — plus tôt lorsqu’une norme référencée est révisée ou qu’une erreur est signalée. Lorsqu’un calcul change, la date de la page change avec lui; un résultat enregistré plus tôt peut ne plus correspondre à une version ultérieure. Si un chiffre compte, notez la date de la page d’où il provient.</p>",
+"h5t": "Comment citer OhmZone",
+"h5b": "<p>Chaque page de calculatrice comporte un bloc <strong>Citer</strong> qui génère une citation prête à l’emploi en texte brut, HTML et BibTeX, avec l’URL de la page et votre date d’accès. La citation est bienvenue pour les travaux de cours, rapports, listes de ressources et documentation. Veuillez lier la calculatrice précise que vous avez utilisée plutôt que seulement la page d’accueil, et ne présentez pas les résultats d’OhmZone comme un substitut à la norme citée elle-même.</p>",
+"h6t": "Mentions et citations",
+"h6b": "Aucune citation externe n’est encore répertoriée. Cette section s’ouvrira avec la première référence vérifiée — une page de cours, une liste de ressources ou une publication qui lie une calculatrice OhmZone — et ne répertoriera que des références vérifiables à la source. Rien n’est revendiqué ici avant d’exister.",
+"h7t": "Signaler une erreur ou demander une correction",
+"h7b": "<p>Si une formule, une valeur de tableau, une valeur par défaut ou une traduction semble erronée, dites-le-nous — les corrections font partie de la méthode. Utilisez la <a href=\"contact.html\">page de contact</a> ou écrivez à <a href=\"mailto:contact@ohmzone.space\">contact@ohmzone.space</a> avec l’URL de la page, vos entrées, le résultat obtenu et le résultat attendu. Les signalements qui incluent un numéro de norme et un article sont traités en premier.</p>",
+"h8t": "Avertissement",
+"h8b": "OhmZone fournit des estimations de conception préliminaire seulement. Les résultats doivent être révisés par un ingénieur professionnel licencié dans la juridiction du projet avant construction ou approvisionnement. Confirmez toujours avec l’édition courante du code applicable et l’autorité compétente."
+},
+"zh": {
+"nav-about": "关于", "nav-credibility": "可信度", "nav-contact": "联系", "nav-privacy": "隐私政策",
+"back": "← OhmZone",
+"title": "可信度与方法论",
+"updated": "最近复核：2026 年 12 月",
+"intro": "OhmZone 是一个免费的工程计算工具站。本页说明它的计算器如何构建、依据什么、如何复核，以及如何引用或报告错误——让你自己判断一个结果值得多大的信任。",
+"h1t": "方法论：没有黑箱",
+"h1b": "<p>每个计算器都为可审计而建，而不是要你盲目信任：</p><ul><li>主导公式展示在页面上，每个变量都有定义。</li><li>假设、默认值与适用限值标注在受影响的输入旁。</li><li>附一个整数例题，可手工复算。</li><li>结果依赖表格时（载流量、填充率、间距），表格来源按标准编号注明，可自行查原值。</li></ul>",
+"h2t": "规范与标准依据",
+"h2b": "<p>涉及规范依据时，OhmZone 以加拿大实践为主，其他口径作对比展示。标准<strong>只引编号</strong>——从不复制标准原文；请始终以文件现行版本为准。全站使用的依据包括：</p><ul><li><code>CSA C22.1</code>——加拿大电气规范（CEC），导线、线槽与保护选型的主要依据。</li><li><code>NFPA 70</code>——美国国家电气规范（NEC），在与 CEC 不同处对照展示。</li><li><code>IEEE 519</code>——谐波限值；<code>IEEE 485</code>——蓄电池选型。</li><li><code>NFPA 72</code>——火灾报警可听度、探测器间距与电池计算。</li><li><code>ASHRAE 62.1</code>——通风量。</li><li><code>CSA A23.3</code> 与 <code>ACI 318</code>——钢筋混凝土设计。</li></ul><p>每个工具页都注明自身依据；若某页未注明，请把结果视为基本原理估算，而非规范校核。</p>",
+"h3t": "复核流程",
+"h3b": "<p>计算器发布前、以及每次变更时：</p><ul><li>填入测试值，按页面公式独立复算结果。</li><li>检查边界情形：零值与极端输入、单位换算、公式失效的限值。</li><li>在四种语言（英文、法文、中文、西班牙文）下逐一操作页面，包括下拉选项与默认值。</li><li>已知局限写在页面上，不留给用户自己发现。</li></ul><p>复核能减少错误，不能消灭错误。所以公式始终可见。</p>",
+"h4t": "更新机制",
+"h4b": "<p>每个工具页都带最后更新日期，并按周期排期复核——所引标准修订或收到错误报告时提前复核。计算变更时页面日期同步变更；早先保存的结果可能与新版不一致。重要数字请连同页面日期一并记录。</p>",
+"h5t": "如何引用 OhmZone",
+"h5b": "<p>每个计算器页都有 <strong>Cite（引用）</strong>区块，可生成纯文本、HTML 与 BibTeX 三种现成引用格式，含页面链接与你的访问日期。欢迎在课程作业、报告、资源清单与文档中引用。请链接到你实际使用的那个计算器，而不只是主页；也不要把 OhmZone 的结果当作所引标准本身的替代品。</p>",
+"h6t": "被引用与收录",
+"h6b": "目前尚无外部引用收录。本区将在首条经核实的引用到手时开启——链接到 OhmZone 计算器的课程页、资源清单或出版物——且只收录可在源头核查的引用。在真实存在之前，这里不宣称任何引用。",
+"h7t": "报告错误或请求更正",
+"h7b": "<p>若公式、表格值、默认值或翻译看起来有误，请告诉我们——更正是方法的一部分。通过<a href=\"contact.html\">联系页</a>，或写信至 <a href=\"mailto:contact@ohmzone.space\">contact@ohmzone.space</a>，附页面链接、你的输入、得到的结果与期望的结果。附标准编号与条款的报告优先处理。</p>",
+"h8t": "免责声明",
+"h8b": "OhmZone 仅提供初步设计估算。结果在施工或采购前必须经项目所在地持牌专业工程师复核。请始终对照现行规范版本与主管机构要求确认。"
+},
+"es": {
+"nav-about": "Acerca de", "nav-credibility": "Credibilidad", "nav-contact": "Contacto", "nav-privacy": "Política de privacidad",
+"back": "← OhmZone",
+"title": "Credibilidad y metodología",
+"updated": "Última revisión: diciembre de 2026",
+"intro": "OhmZone es un tablero gratuito de herramientas de cálculo de ingeniería. Esta página explica cómo se construyen sus calculadoras, en qué se basan, cómo se revisan y cómo citarlas o reportar un error, para que usted juzgue cuánto peso darle a un resultado.",
+"h1t": "Metodología: sin cajas negras",
+"h1b": "<p>Cada calculadora está hecha para ser auditada, no para creerse a ciegas:</p><ul><li>La fórmula principal se muestra en la página, con cada variable definida.</li><li>Los supuestos, valores predeterminados y límites de aplicabilidad se indican junto a las entradas que afectan.</li><li>Un ejemplo con números redondos permite reproducir el cálculo a mano.</li><li>Cuando un resultado depende de una tabla (ampacidad, llenado, espaciamiento), la fuente se nombra por número de norma para que pueda consultar el valor usted mismo.</li></ul>",
+"h2t": "Base normativa",
+"h2b": "<p>Cuando importa la base normativa, OhmZone lidera con la práctica canadiense y muestra otras bases para comparación. Las normas se citan <strong>solo por número</strong>: el texto de una norma nunca se reproduce; trabaje siempre con la edición vigente del documento. Las bases usadas en todo el tablero incluyen:</p><ul><li><code>CSA C22.1</code>: Código Eléctrico Canadiense (CEC), base principal para conductores, canalizaciones y protecciones.</li><li><code>NFPA 70</code>: National Electrical Code (NEC), mostrado donde difiere del CEC.</li><li><code>IEEE 519</code>: límites de armónicos; <code>IEEE 485</code>: dimensionamiento de baterías.</li><li><code>NFPA 72</code>: audibilidad de alarma de incendios, espaciamiento de detectores y cálculos de batería.</li><li><code>ASHRAE 62.1</code>: caudales de ventilación.</li><li><code>CSA A23.3</code> y <code>ACI 318</code>: diseño de concreto reforzado.</li></ul><p>Cada página de herramienta nombra su propia base; si una página no nombra ninguna, trate el resultado como una estimación de primeros principios, no como una verificación normativa.</p>",
+"h3t": "Proceso de revisión",
+"h3b": "<p>Antes de publicar una calculadora, y de nuevo cuando cambia:</p><ul><li>Se llenan las entradas con valores de prueba y el resultado se recalcula de forma independiente desde la fórmula indicada.</li><li>Se verifican los casos límite: entradas cero y extremas, conversiones de unidades y los límites donde la fórmula deja de aplicar.</li><li>La página se prueba en los cuatro idiomas (inglés, francés, chino y español), incluidos menús desplegables y valores predeterminados.</li><li>Las limitaciones conocidas se escriben en la página en lugar de dejar que el usuario las descubra.</li></ul><p>La revisión reduce los errores; no los elimina. Por eso la fórmula siempre está visible.</p>",
+"h4t": "Mecanismo de actualización",
+"h4b": "<p>Cada página de herramienta lleva una fecha de última actualización y las páginas se revisan periódicamente, antes si una norma citada se revisa o se reporta un error. Cuando un cálculo cambia, la fecha de la página cambia con él; un resultado guardado antes puede no coincidir con una versión posterior. Si un número importa, anote la fecha de la página de la que lo tomó.</p>",
+"h5t": "Cómo citar OhmZone",
+"h5b": "<p>Cada página de calculadora tiene un bloque <strong>Citar</strong> que genera una cita lista en texto plano, HTML y BibTeX, con la URL de la página y su fecha de acceso. Citar es bienvenido en trabajos de curso, informes, listas de recursos y documentación. Enlace la calculadora específica que usó, no solo la página principal, y no presente los resultados de OhmZone como sustituto de la norma citada.</p>",
+"h6t": "Menciones y citas",
+"h6b": "Aún no hay citas externas registradas. Esta sección se abrirá con la primera referencia verificada —una página de curso, lista de recursos o publicación que enlace una calculadora de OhmZone— y solo registrará referencias comprobables en la fuente. Aquí no se afirma nada antes de que exista.",
+"h7t": "Reportar un error o pedir una corrección",
+"h7b": "<p>Si una fórmula, un valor de tabla, un valor predeterminado o una traducción parece incorrecto, díganoslo: las correcciones son parte del método. Use la <a href=\"contact.html\">página de contacto</a> o escriba a <a href=\"mailto:contact@ohmzone.space\">contact@ohmzone.space</a> con la URL de la página, sus entradas, el resultado obtenido y el esperado. Los reportes con número de norma y cláusula se atienden primero.</p>",
+"h8t": "Aviso",
+"h8b": "OhmZone ofrece solo estimaciones de diseño preliminar. Los resultados deben ser revisados por un ingeniero profesional licenciado en la jurisdicción del proyecto antes de construir o comprar. Confirme siempre con la edición vigente del código aplicable y la autoridad competente."
+}
+};
+function setLang(lang){
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var key=el.getAttribute('data-i18n');
+    if(translations[lang] && translations[lang][key]!==undefined) el.innerHTML=translations[lang][key];
+  });
+  ['en','fr','zh','es'].forEach(function(l){document.getElementById('btn-'+l).classList.toggle('active',lang===l);});
+  document.documentElement.lang=lang;
+  try{localStorage.setItem('ohmzone-lang',lang);}catch(e){}
+}
+(function(){var s='en';try{s=localStorage.getItem('ohmzone-lang')||'en';}catch(e){} if(!translations[s])s='en'; setLang(s);})();
+</script>
+<div style="position:fixed;bottom:6px;right:12px;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;">© 2026 OhmZone. All rights reserved.</div>
+
+
+</body></html>

@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最大短路电流研究 — OhmZone</title>
+<meta name="description" content="最大短路电流研究：电源、变压器与电缆阻抗，以及按 IEEE 551 / ANSI C37 计算的对称与峰值不对称故障电流。">
+<link rel="canonical" href="https://www.ohmzone.space/zh/short-circuit-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/short-circuit-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/short-circuit-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/short-circuit-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/short-circuit-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/short-circuit-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="最大短路电流研究 — OhmZone">
+<meta property="og:description" content="最大短路电流研究：电源、变压器与电缆阻抗，以及按 IEEE 551 / ANSI C37 计算的对称与峰值不对称故障电流。">
+<meta property="og:url" content="https://www.ohmzone.space/zh/short-circuit-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="最大短路电流研究 — OhmZone">
+<meta name="twitter:description" content="最大短路电流研究：电源、变压器与电缆阻抗，以及按 IEEE 551 / ANSI C37 计算的对称与峰值不对称故障电流。">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"最大短路电流研究 — OhmZone","url":"https://www.ohmzone.space/zh/short-circuit-calculator.html","description":"最大短路电流研究：电源、变压器与电缆阻抗，以及按 IEEE 551 / ANSI C37 计算的对称与峰值不对称故障电流。","inLanguage":"zh-CN","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OhmZone">
+<meta name="theme-color" content="#0a1728">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pizzip@3.1.6/dist/pizzip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docxtemplater@3.47.2/js/docxtemplater.js"></script>
+<style>
+@media print{
+  .no-print{display:none !important;}
+  body{background:#fff !important;}
+}
+:root{
+  --bg:#080c14;
+  --bg2:#0d1420;
+  --panel:#111a2a;
+  --panel-soft:#0c1220;
+  --line:#233350;
+  --line-soft:#182238;
+  --grid-line: rgba(96,140,196,0.09);
+  --ink:#e7edf7;
+  --ink-dim:#8497b8;
+  --ink-faint:#516085;
+  --trace:#3b9eff;
+  --trace-soft:#1a3a5c;
+  --gold:#e8b545;
+  --alarm:#ff5d77;
+  --alarm-soft:#4a1f2b;
+  --radius:2px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;}
+body{
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:28px 28px;
+  min-height:100vh;
+}
+::selection{background:var(--trace);color:#04120f;}
+a{color:var(--trace);}
+.mono{font-family:'IBM Plex Mono',monospace;}
+input:focus-visible, select:focus-visible, button:focus-visible{
+  outline:2px solid var(--trace); outline-offset:2px;
+}
+
+/* ===== Title block ===== */
+.titleblock{
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(17,26,42,.9), rgba(13,20,32,.7));
+  padding:18px 22px;
+  display:flex; flex-wrap:wrap; gap:14px 28px; align-items:flex-end; justify-content:space-between;
+}
+.titleblock .brand{display:flex; align-items:baseline; gap:12px;}
+.titleblock .brand .mark{
+  width:34px;height:34px;border:1.5px solid var(--trace); border-radius:3px;
+  display:flex;align-items:center;justify-content:center;color:var(--trace);
+  font-family:'IBM Plex Mono';font-weight:700;font-size:15px;flex:none;
+  box-shadow:0 0 14px rgba(59, 158, 255,.18) inset;
+}
+.titleblock h1{
+  font-family:'IBM Plex Sans Condensed'; font-weight:700; letter-spacing:.3px;
+  font-size:20px; margin:0; text-transform:uppercase;
+}
+.titleblock .sub{color:var(--ink-dim); font-size:12.5px; margin-top:2px;}
+.stamp{
+  display:grid; grid-template-columns:repeat(4,auto); gap:0 22px;
+  font-family:'IBM Plex Mono'; font-size:10.5px; color:var(--ink-dim);
+}
+.stamp div b{display:block; color:var(--ink-faint); font-weight:500; font-size:9px; letter-spacing:.06em; text-transform:uppercase;}
+.stamp div span{color:var(--trace); font-weight:600; font-size:12px;}
+
+/* ===== layout ===== */
+.app{
+  display:grid; grid-template-columns:378px 1fr;
+  gap:1px; background:var(--line);
+  max-width:1480px; margin:0 auto;
+}
+@media (max-width:980px){ .app{grid-template-columns:1fr;} }
+
+.steps{background:var(--bg2); padding:18px 16px 40px; display:flex; flex-direction:column; gap:14px;}
+.canvas-col{background:var(--bg2); display:flex; flex-direction:column; gap:1px; background:var(--line);}
+.canvas-col > *{background:var(--bg2);}
+
+/* ===== step cards ===== */
+.step{
+  border:1px solid var(--line-soft); border-radius:var(--radius); background:var(--panel-soft);
+  overflow:hidden;
+}
+.step-head{
+  display:flex; align-items:center; gap:10px; padding:11px 13px;
+  background:var(--panel); cursor:pointer; user-select:none;
+  border-bottom:1px solid var(--line-soft);
+}
+.step-num{
+  font-family:'IBM Plex Mono'; font-size:11px; font-weight:600; color:var(--bg);
+  background:var(--trace); width:22px; height:22px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; flex:none;
+}
+.step.optional .step-num{background:var(--ink-faint); color:var(--bg2);}
+.step.optional.on .step-num{background:var(--gold);}
+.step-title{font-size:13px; font-weight:600; letter-spacing:.2px; flex:1;}
+.step-title small{display:block; font-weight:400; color:var(--ink-dim); font-size:10.5px; margin-top:1px;}
+.step-toggle{
+  font-family:'IBM Plex Mono'; font-size:9.5px; color:var(--ink-dim);
+  border:1px solid var(--line); border-radius:20px; padding:3px 9px;
+  display:flex; align-items:center; gap:6px;
+}
+.chev{color:var(--ink-faint); font-size:11px; transition:transform .15s;}
+.step.closed .chev{transform:rotate(-90deg);}
+.step-body{padding:13px; display:flex; flex-direction:column; gap:11px;}
+.step.closed .step-body{display:none;}
+
+label.field{display:flex; flex-direction:column; gap:5px; font-size:11.5px; color:var(--ink-dim);}
+label.field b{color:var(--ink); font-weight:500; font-size:12px;}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px;}
+
+input[type=number], select{
+  background:var(--bg2); border:1px solid var(--line); color:var(--ink);
+  font-family:'IBM Plex Mono'; font-size:13px; padding:8px 9px; border-radius:var(--radius);
+  width:100%;
+}
+select{appearance:none; -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238497b8'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 10px center; padding-right:26px;
+}
+input[type=number]:focus, select:focus{border-color:var(--trace);}
+
+.chip-row{display:flex; flex-wrap:wrap; gap:6px;}
+.chip{
+  font-family:'IBM Plex Mono'; font-size:10.5px; color:var(--ink-dim);
+  border:1px solid var(--line); padding:4px 8px; border-radius:20px; cursor:pointer;
+  background:var(--bg2);
+}
+.chip:hover{border-color:var(--trace); color:var(--ink);}
+.chip.active{border-color:var(--trace); color:var(--trace); background:var(--trace-soft);}
+
+.seg{display:flex; border:1px solid var(--line); border-radius:20px; overflow:hidden; width:max-content;}
+.seg button{
+  background:transparent; border:none; color:var(--ink-dim); font-family:'IBM Plex Mono';
+  font-size:10.5px; padding:5px 12px; cursor:pointer;
+}
+.seg button.active{background:var(--trace); color:#04120f; font-weight:600;}
+
+.switch{position:relative; width:34px; height:19px; flex:none;}
+.switch input{opacity:0; width:0; height:0; position:absolute;}
+.switch .track{position:absolute; inset:0; background:var(--line); border-radius:20px; transition:.15s;}
+.switch .track:before{content:''; position:absolute; width:13px; height:13px; left:3px; top:3px; background:var(--ink-dim); border-radius:50%; transition:.15s;}
+.switch input:checked + .track{background:var(--trace-soft); border:1px solid var(--trace);}
+.switch input:checked + .track:before{transform:translateX(15px); background:var(--trace);}
+
+.hint{font-size:10.5px; color:var(--ink-faint); line-height:1.5;}
+.hint em{color:var(--ink-dim); font-style:normal;}
+.override-box{
+  border:1px dashed var(--line); border-radius:var(--radius); padding:9px 10px;
+  display:flex; flex-direction:column; gap:8px; background:rgba(255,255,255,.015);
+}
+.override-head{display:flex; align-items:center; gap:8px; font-size:11px; color:var(--ink-dim);}
+
+.example-btn{
+  align-self:flex-start; font-family:'IBM Plex Mono'; font-size:11px; font-weight:600; color:#0a1220;
+  background:var(--trace); border:1px solid var(--trace); padding:9px 16px; border-radius:20px; cursor:pointer;
+  box-shadow:0 0 0 1px rgba(0,0,0,0), 0 4px 12px -4px var(--trace-soft);
+}
+.example-btn:hover{filter:brightness(1.08);}
+
+/* ===== diagram panel ===== */
+.panel{padding:16px;}
+.panel-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px; gap:10px; flex-wrap:wrap;}
+.panel-head h2{font-family:'IBM Plex Sans Condensed'; font-size:13px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-dim); margin:0; font-weight:600;}
+.panel-head .tag{font-family:'IBM Plex Mono'; font-size:10px; color:var(--ink-faint);}
+
+.sld-wrap{border:1px solid var(--line-soft); border-radius:var(--radius); overflow:hidden; background:
+  repeating-linear-gradient(0deg, transparent, transparent 27px, var(--grid-line) 28px),
+  repeating-linear-gradient(90deg, transparent, transparent 27px, var(--grid-line) 28px), var(--panel-soft);
+}
+#sld{display:block; width:100%; max-width:560px; height:auto; margin:0 auto;}
+.sld-cap{
+  display:flex; justify-content:space-between; padding:7px 12px; border-top:1px solid var(--line-soft);
+  font-family:'IBM Plex Mono'; font-size:9.5px; color:var(--ink-faint);
+}
+
+/* ===== gauge + summary ===== */
+.result-grid{display:grid; grid-template-columns:220px 1fr; gap:16px; align-items:center;}
+@media (max-width:640px){ .result-grid{grid-template-columns:1fr;} .row3{grid-template-columns:1fr 1fr;} .stamp{grid-template-columns:repeat(2,auto);} .titleblock{padding:14px 16px;} }
+.gauge-box{display:flex; flex-direction:column; align-items:center; gap:4px;}
+.gauge-num{font-family:'IBM Plex Mono'; font-weight:700; font-size:30px; color:var(--gold); text-shadow:0 0 22px rgba(232,181,69,.35);}
+.gauge-lbl{font-size:10px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.1em;}
+
+.stat-list{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+@media (max-width:480px){ .stat-list{grid-template-columns:1fr;} .row2,.row3{grid-template-columns:1fr;} }
+.stat{
+  border:1px solid var(--line-soft); border-radius:var(--radius); padding:9px 11px; background:var(--panel-soft);
+}
+.stat .k{font-size:10px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em;}
+.stat .v{font-family:'IBM Plex Mono'; font-size:16px; font-weight:600; margin-top:3px;}
+.stat.hot{border-color:var(--alarm); background:linear-gradient(180deg, rgba(255,93,119,.08), transparent);}
+.stat.hot .v{color:var(--alarm);}
+
+/* ===== ledger ===== */
+.ledger{display:flex; flex-direction:column;}
+.lstep{
+  padding:13px 16px; border-bottom:1px solid var(--line-soft); display:grid; grid-template-columns:26px 1fr; gap:12px;
+}
+.lstep:last-child{border-bottom:none;}
+.lstep .ln{font-family:'IBM Plex Mono'; color:var(--ink-faint); font-size:11px; padding-top:2px;}
+.lstep h3{margin:0 0 5px; font-size:12.5px; font-weight:600; color:var(--ink);}
+.lstep .formula{
+  font-family:'IBM Plex Mono'; font-size:12px; color:var(--trace); background:rgba(59, 158, 255,.06);
+  padding:8px 10px; border-radius:var(--radius); border:1px solid var(--trace-soft); margin:6px 0; overflow-x:auto; white-space:pre;
+}
+.lstep .sub{font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--ink-dim); line-height:1.7;}
+.cite{font-size:9.5px; color:var(--ink-faint); margin-top:6px; line-height:1.5; border-left:2px solid var(--line); padding-left:8px;}
+.cite b{color:var(--ink-dim); font-weight:500;}
+
+footer.note{
+  max-width:1480px; margin:22px auto 60px; padding:0 16px; font-size:10.5px; color:var(--ink-faint); line-height:1.7;
+}
+footer.note b{color:var(--ink-dim);}
+.lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button.active, .lang-switch a.active {background:#f2a93b;color:#1a1000;font-weight:700;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* OhmZone aesthetic unification 2026-12-19 */
+.diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+body{font-size:15px;line-height:1.6;letter-spacing:.002em}
+.panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+.sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
+label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
+input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+input{padding-right:14px;font-family:var(--mono)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
+.io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
+.io-row label{min-height:2.7em}
+.io-total{padding-top:34px;text-align:right;font-size:17px}
+.io-del{margin-top:30px;height:48px;border-color:rgba(248,113,113,.45);color:#FCA5A5;background:rgba(127,29,29,.14)}
+.io-del:hover{background:rgba(127,29,29,.3)}
+.io-sub{font-size:12px!important}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
+</style>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Maximum Short-Circuit Current Study","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/zh/short-circuit-calculator.html","description":"最大短路电流研究：电源、变压器与电缆阻抗，以及按 IEEE 551 / ANSI C37 计算的对称与峰值不对称故障电流。","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"zh-CN"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/zh/","inLanguage":"zh-CN"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
+<body>
+<a href="/zh/" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
+<div class="lang-switch no-print">
+  <a id="btn-en" class="" href="/short-circuit-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
+  <a id="btn-fr" href="/fr/short-circuit-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" class="active" href="/zh/short-circuit-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" aria-current="true">中文</a><a id="btn-es" href="/es/short-circuit-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
+</div>
+
+<div class="titleblock">
+  <div class="brand">
+    <div class="mark">Isc</div>
+    <div>
+      <h1 id="titleH1">最大短路电流研究</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">最后更新：<time datetime="2026-12-22">2026-12-22</time></p>
+      <div class="sub" id="titleSub">并网点 → 电缆 → 变压器 → 电缆，串联 R–X（欧姆）方法</div><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p>常与<a href="/zh/motor-circuit-calculator.html">⚡ 电动机回路（电气）</a>、<a href="/zh/battery-sizing-calculator.html">电池组选型计算</a>、<a href="/zh/cable-ampacity-calculator.html">电缆载流量 — 查询与修正</a>、<a href="/zh/cable-tray-calculator.html">电缆桥架填充</a>配合使用。 相邻校核可看<a href="/zh/conduit-fill-calculator.html">导管填充率计算器</a>、<a href="/zh/generator-motor-starting-calculator.html">发电机与变压器最大直接启动电机 HP</a>、<a href="/zh/grounding-calculator.html">接地系统设计——IEEE 80-2013</a>。</p></section>
+    </div>
+  </div>
+  <div class="stamp">
+    <div><b id="lblDwg">图号</b><span>SC-001</span></div>
+    <div><b id="lblScale">比例</b><span>NTS</span></div>
+    <div><b id="lblMethod">方法</b><span>IEEE 551 / ANSI C37</span></div>
+    <div><b id="lblRev">版次</b><span id="revTag">2026-12-24</span></div>
+  </div>
+</div>
+
+<div class="app">
+  <div class="steps">
+
+    <button class="example-btn" id="loadExample">▸ <span id="loadExampleTxt">加载完整算例</span></button>
+
+    <!-- STEP 1 -->
+    <div class="step" id="step1">
+      <div class="step-head" data-toggle="step1">
+        <div class="step-num">1</div>
+        <div class="step-title" id="step1Title">电源 / 并网点<small id="step1Small">公用事业或上游系统数据</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblTag">研究 / 设备位号</b>
+          <input type="text" id="eqTag" placeholder="例如： SC-101, BUS-1" data-oz-ph="e.g. SC-101, BUS-1">
+        </label>
+        <label class="field"><b id="lblSrcV">POI 处系统电压（V，线电压）</b>
+          <input type="number" id="srcV" value="25000" min="1">
+        </label>
+        <div class="chip-row" data-chips-for="srcV">
+          <div class="chip" data-v="600">600 V</div>
+          <div class="chip" data-v="4160">4160 V</div>
+          <div class="chip" data-v="12470">12.47 kV</div>
+          <div class="chip" data-v="13800">13.8 kV</div>
+          <div class="chip" data-v="25000">25 kV</div>
+          <div class="chip" data-v="34500">34.5 kV</div>
+        </div>
+        <div class="row2">
+          <label class="field"><b id="lblSrcIsc">POI 处最大 3φ 对称 Isc</b>
+            <input type="number" id="srcIsc" value="8.5" step="0.1" min="0">
+          </label>
+          <label class="field"><b id="lblUnit1">单位</b>
+            <select id="srcIscUnit"><option value="kA">kA</option><option value="A">A</option></select>
+          </label>
+        </div>
+        <label class="field"><b id="lblSrcXR">POI 处 X/R 比</b>
+          <input type="number" id="srcXR" value="15" step="0.1" min="0.1">
+        </label>
+        <div class="hint" id="hintStep1">如果供电公司只给出 Isc 而未给出 X/R，<em>IEEE Std 242</em> 指出，对于输电供电的电源，常用的保守假设为 12–15。</div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step optional" id="step2">
+      <div class="step-head" data-toggle="step2">
+        <div class="step-num">2</div>
+        <div class="step-title" id="step2Title">一次电缆 <span style="color:var(--ink-faint)" id="optionalTag1">（可选）</span><small id="step2Small">POI 与变压器一次侧之间</small></div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" id="cable1On"><span class="track"></span>
+        </label>
+      </div>
+      <div class="step-body">
+        <div class="row2">
+          <label class="field"><b id="lblLength1">长度</b><input type="number" id="c1Len" value="150" min="0"></label>
+          <label class="field"><b id="lblUnit2">单位</b>
+            <div class="seg" id="c1Unit"><button data-u="m" class="active" data-oz-en="m">m</button><button data-u="ft" data-oz-en="ft">ft</button></div>
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field"><b id="lblCond1">导线</b>
+            <select id="c1Mat"><option value="cu" id="optCu1">铜</option><option value="al" id="optAl1">铝</option></select>
+          </label>
+          <label class="field"><b id="lblRaceway1">线槽</b>
+            <select id="c1Conduit"><option value="steel" id="optSteel1">钢（磁性）</option><option value="pvc" id="optPvc1">PVC（非磁性）</option></select>
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field"><b id="lblSize1">导线规格</b>
+            <select id="c1Size"><option value="0">10 AWG</option><option value="1">8 AWG</option><option value="2">6 AWG</option><option value="3">4 AWG</option><option value="4">2 AWG</option><option value="5">1 AWG</option><option value="6">1/0 AWG</option><option value="7">2/0 AWG</option><option value="8">3/0 AWG</option><option value="9">4/0 AWG</option><option value="10">250 kcmil</option><option value="11">300 kcmil</option><option value="12">350 kcmil</option><option value="13">400 kcmil</option></select>
+          </label>
+          <label class="field"><b id="lblSets1">每相组数（并联）</b>
+            <input type="number" id="c1Par" value="1" min="1" step="1">
+          </label>
+        </div>
+        <div class="hint" id="hintStep2">电缆阻抗<em>降低</em>下游 Isc — 每增加一段线路，总阻抗路径都会变长。</div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step" id="step3">
+      <div class="step-head" data-toggle="step3">
+        <div class="step-num">3</div>
+        <div class="step-title" id="step3Title">变压器<small id="step3Small">容量、二次电压、%Z / X-R</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <div class="row2">
+          <label class="field"><b id="lblRatingX">额定值</b>
+            <select id="xKVA"><option value="0">15 kVA</option><option value="1">30 kVA</option><option value="2">45 kVA</option><option value="3">75 kVA</option><option value="4">112.5 kVA</option><option value="5">150 kVA</option><option value="6">225 kVA</option><option value="7">300 kVA</option><option value="8">500 kVA</option><option value="9">750 kVA</option><option value="10">1000 kVA</option><option value="11">1500 kVA</option><option value="12">2000 kVA</option><option value="13">2500 kVA</option><option value="14">3000 kVA</option><option value="15">3750 kVA</option><option value="16">5000 kVA</option><option value="17">7500 kVA</option><option value="18">10000 kVA</option></select>
+          </label>
+          <label class="field"><b id="lblConstruction">结构</b>
+            <select id="xType"><option value="liquid" id="optLiquid">油浸式</option><option value="dry" id="optDry">干式</option></select>
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field"><b id="lblSecV">二次电压 (V, L-L)</b>
+            <input type="number" id="xV2" value="600" min="1">
+          </label>
+          <label class="field"><b id="lblVendor">厂商系列 <span style="color:var(--ink-faint)" id="refOnlyTag">（仅供参考）</span></b>
+            <select id="xVendor">
+              <optgroup label="大功率（中/高压侧）" id="optgLarge">
+                <option>Hitachi Energy</option>
+                <option>Siemens Energy</option>
+                <option>GE Vernova (Prolec GE)</option>
+              </optgroup>
+              <optgroup label="配电等级" id="optgDist">
+                <option>Eaton</option>
+                <option>Howard Industries</option>
+                <option>ERMCO</option>
+                <option>Hammond Power Solutions (HPS)</option>
+                <option>Central Moloney</option>
+              </optgroup>
+            </select>
+          </label>
+        </div>
+        <div class="chip-row" data-chips-for="xV2">
+          <div class="chip" data-v="208">208 V</div>
+          <div class="chip" data-v="240">240 V</div>
+          <div class="chip" data-v="480">480 V</div>
+          <div class="chip" data-v="600">600 V</div>
+          <div class="chip" data-v="4160">4160 V</div>
+        </div>
+
+        <div class="override-box">
+          <div class="override-head">
+            <label class="switch"><input type="checkbox" id="xOverrideOn"><span class="track"></span></label>
+            <span id="overrideLabel">使用铭牌实际 %Z / X-R，而非典型值表</span>
+          </div>
+          <div class="row2" id="xOverrideFields" style="opacity:.4; pointer-events:none;">
+            <label class="field"><b id="lblZOverride">铭牌 %Z</b><input type="number" id="xZOverride" value="5.75" step="0.01" min="0.1"></label>
+            <label class="field"><b id="lblXROverride">铭牌 X/R</b><input type="number" id="xXROverride" value="6" step="0.1" min="0.1"></label>
+          </div>
+        </div>
+        <div class="hint" id="xTypical">1000 kVA 充液式 的典型值： <em>%Z ≈ 5.75%, X/R ≈ 5.00</em> — 根据所选制造商的工厂试验报告核实。</div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step optional" id="step4">
+      <div class="step-head" data-toggle="step4">
+        <div class="step-num">4</div>
+        <div class="step-title" id="step4Title">二次侧电缆<span style="color:var(--ink-faint)" id="optionalTag2">（可选）</span><small id="step4Small">变压器二次侧与设备之间</small></div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" id="cable2On" checked=""><span class="track"></span>
+        </label>
+      </div>
+      <div class="step-body">
+        <div class="row2">
+          <label class="field"><b id="lblLength2">长度</b><input type="number" id="c2Len" value="30" min="0"></label>
+          <label class="field"><b id="lblUnit3">单位</b>
+            <div class="seg" id="c2Unit"><button data-u="m" class="active" data-oz-en="m">m</button><button data-u="ft" data-oz-en="ft">ft</button></div>
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field"><b id="lblCond2">导线</b>
+            <select id="c2Mat"><option value="cu" id="optCu2">铜</option><option value="al" id="optAl2">铝</option></select>
+          </label>
+          <label class="field"><b id="lblRaceway2">线槽</b>
+            <select id="c2Conduit"><option value="steel" id="optSteel2">钢（磁性）</option><option value="pvc" id="optPvc2">PVC（非磁性）</option></select>
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field"><b id="lblSize2">导线规格</b>
+            <select id="c2Size"><option value="0">10 AWG</option><option value="1">8 AWG</option><option value="2">6 AWG</option><option value="3">4 AWG</option><option value="4">2 AWG</option><option value="5">1 AWG</option><option value="6">1/0 AWG</option><option value="7">2/0 AWG</option><option value="8">3/0 AWG</option><option value="9">4/0 AWG</option><option value="10">250 kcmil</option><option value="11">300 kcmil</option><option value="12">350 kcmil</option><option value="13">400 kcmil</option></select>
+          </label>
+          <label class="field"><b id="lblSets2">每相组数（并联）</b>
+            <input type="number" id="c2Par" value="2" min="1" step="1">
+          </label>
+        </div>
+        <div class="hint" id="hintStep4">这是为“二次设备”供电的电缆——下方最终结果是它必须额定开断的 Isc。</div>
+      </div>
+    </div>
+
+    <!-- STEP 5: SECONDARY GROUNDING -->
+    <div class="step optional" id="step5">
+      <div class="step-head" data-toggle="step5">
+        <div class="step-num">5</div>
+        <div class="step-title" id="step5Title">二次侧接地 <span style="color:var(--ink-faint)" id="optionalTag3">（可选）</span><small id="step5Small">直接接地、低电阻或高电阻中性点接地</small></div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" id="groundOn"><span class="track"></span>
+        </label>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblGroundType">接地类型</b>
+          <select id="groundType">
+            <option value="solid" id="optSolid">直接接地</option>
+            <option value="lrg" id="optLrg">低电阻接地 (LRG)</option>
+            <option value="hrg" selected="" id="optHrg">高电阻接地（HRG）</option>
+          </select>
+        </label>
+        <div id="ngrFields">
+          <label class="field"><b id="lblNgrInputMode">NGR 指定方式</b>
+            <div class="seg" id="ngrModeSeg">
+              <button data-u="resistance" class="active" data-oz-en="Resistance (Ω)">电阻 (Ω)</button>
+              <button data-u="current" data-oz-en="Target ground-fault current (A)">目标接地故障电流 (A)</button>
+            </div>
+          </label>
+          <label class="field" id="ngrRWrap"><b id="lblNgrR">中性点接地电阻，R<sub>NGR</sub> (Ω)</b>
+            <input type="number" id="ngrR" value="70" min="0.1" step="0.1">
+          </label>
+          <label class="field" id="ngrIWrap" style="display:none;"><b id="lblNgrI">目标最大接地故障电流（A）</b>
+            <input type="number" id="ngrI" value="5" min="0.1" step="0.1">
+          </label>
+          <label class="field"><b id="lblIc">系统充电电流，I<sub>C</sub>（A，可选）</b>
+            <input type="number" id="chargingIc" value="" min="0" step="0.1" placeholder="例如： 3.5" data-oz-ph="e.g. 3.5">
+          </label>
+          <label class="field"><b id="lblNgrDuty">电阻额定占空比</b>
+            <div class="seg" id="ngrDutySeg">
+              <button data-u="10s" class="active" data-oz-en="10-second">10 秒</button>
+              <button data-u="continuous" data-oz-en="Continuous / extended time">连续 / 延时</button>
+            </div>
+          </label>
+        </div>
+        <div class="hint" id="hintStep5">高电阻接地将接地故障电流限制在低值（通常为数安培至约 10 A），使首次接地故障可以报警而非立即跳闸——在连续工艺的 MV/LV 系统中常见。按 IEEE 142（Green Book）做法，电阻器的选型应使其电流 I<sub>R</sub>（≈V<sub>phase</sub>/R<sub>NGR</sub>）不小于系统自身的充电电流 I<sub>C</sub>，以避免反复电弧重燃引起的暂态过电压。CSA C22.1 规则 10 规定了加拿大高电阻接地系统的允许使用和标识要求——请核实当前版本适用的子规则和电压等级限值。</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="canvas-col">
+    <div class="panel">
+      <div class="panel-head"><h2 id="sldTitle">单线图</h2><span class="tag" id="sldTag">添加组件时实时更新</span></div>
+      <div class="sld-wrap"><svg id="sld" viewBox="0 0 400 208" xmlns="http://www.w3.org/2000/svg"><defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3b9eff"></path>
+    </marker>
+  </defs><line x1="52" y1="118" x2="348" y2="118" stroke="#3b9eff" stroke-width="2"></line><g>
+    <circle cx="62" cy="118" r="16" fill="none" stroke="#3b9eff" stroke-width="2"></circle>
+    <path d="M 53 124 L 62 109 L 71 124 Z" fill="none" stroke="#3b9eff" stroke-width="1.6"></path>
+    <line x1="53" y1="124" x2="71" y2="124" stroke="#3b9eff" stroke-width="1.6"></line>
+  </g>
+    <circle cx="155" cy="118" r="17" fill="#0c1220" stroke="#3b9eff" stroke-width="2"></circle>
+    <circle cx="173" cy="118" r="17" fill="none" stroke="#3b9eff" stroke-width="2"></circle>
+    <text x="164" y="156" text-anchor="middle" font-family="IBM Plex Mono" font-size="10.5" fill="#e7edf7" font-weight="600">1000 kVA</text>
+  <path d="M 212 118 L 221.16666666666666 109 L 239.5 127 L 257.8333333333333 109 L 276.16666666666663 127 L 294.5 109 L 312.8333333333333 127 L 322 118" fill="none" stroke="#3b9eff" stroke-width="1.6"></path>
+    <text x="267" y="100" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8" font-weight="500">250 kcmil</text><g>
+    <line x1="349" y1="107" x2="371" y2="129" stroke="#ff5d77" stroke-width="3"></line>
+    <line x1="349" y1="129" x2="371" y2="107" stroke="#ff5d77" stroke-width="3"></line>
+    <circle cx="360" cy="118" r="17" fill="none" stroke="#ff5d77" stroke-width="1.4" stroke-dasharray="3 3"></circle>
+  </g><text x="62" y="60" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#e7edf7" font-weight="700">POI</text><text x="62" y="76" text-anchor="middle" font-family="IBM Plex Mono" font-size="10.5" fill="#8497b8" font-weight="500">25,000 V</text><text x="212" y="60" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#e7edf7" font-weight="700">SECONDARY BUS</text><text x="212" y="76" text-anchor="middle" font-family="IBM Plex Mono" font-size="10.5" fill="#e8b545" font-weight="500">600 V  ·  15.99 kA</text><text x="344" y="164" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#ff5d77" font-weight="700">FAULT POINT</text><text x="344" y="180" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#ff5d77" font-weight="700">13.98 kA sym.</text></svg>
+      <div class="sld-cap"><span id="sldCapTxt">ANSI/IEEE 单线图符号 · 示意图，未按比例</span><span id="sldVoltTag">25,000 V → 600 V</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="resultTitle">结果 — 二次设备</h2></div>
+      <div class="result-grid">
+        <div class="gauge-box">
+          <svg id="gauge" width="200" height="130" viewBox="0 0 200 130">
+    <path d="M 14 109.99999999999999 A 86 86 0 0 1 186 110" fill="none" stroke="#182238" stroke-width="10" stroke-linecap="round"></path>
+    <path d="M 14 109.99999999999999 A 86 86 0 0 1 150.32922535197582 40.265008242131174" fill="none" stroke="#e8b545" stroke-width="10" stroke-linecap="round"></path>
+    <line x1="12" y1="109.99999999999999" x2="20" y2="109.99999999999999" stroke="#233350" stroke-width="2"></line><line x1="16.307026566026494" y1="82.80650449500462" x2="23.915478696387723" y2="85.2786404500042" stroke="#233350" stroke-width="2"></line><line x1="28.80650449500463" y1="58.27489779826235" x2="35.27864045000422" y2="62.97717981660214" stroke="#233350" stroke-width="2"></line><line x1="48.27489779826237" y1="38.80650449500462" x2="52.97717981660216" y2="45.278640450004204" stroke="#233350" stroke-width="2"></line><line x1="72.80650449500463" y1="26.30702656602648" x2="75.27864045000422" y2="33.91547869638771" stroke="#233350" stroke-width="2"></line><line x1="100" y1="22" x2="100" y2="30" stroke="#233350" stroke-width="2"></line><line x1="127.19349550499538" y1="26.307026566026494" x2="124.7213595499958" y2="33.91547869638772" stroke="#233350" stroke-width="2"></line><line x1="151.72510220173763" y1="38.80650449500462" x2="147.02282018339784" y2="45.27864045000419" stroke="#233350" stroke-width="2"></line><line x1="171.19349550499538" y1="58.274897798262366" x2="164.72135954999578" y2="62.977179816602145" stroke="#233350" stroke-width="2"></line><line x1="183.69297343397352" y1="82.80650449500463" x2="176.0845213036123" y2="85.2786404500042" stroke="#233350" stroke-width="2"></line><line x1="188" y1="110" x2="180" y2="110" stroke="#233350" stroke-width="2"></line>
+    <line x1="100" y1="110" x2="142.13609564351464" y2="51.61721620271447" stroke="#ff5d77" stroke-width="3" stroke-linecap="round"></line>
+    <circle cx="100" cy="110" r="6" fill="#ff5d77"></circle>
+    <text x="12" y="127" fill="#516085" font-family="IBM Plex Mono" font-size="10">0</text>
+    <text x="188" y="127" text-anchor="end" fill="#516085" font-family="IBM Plex Mono" font-size="10">20kA</text>
+  </svg>
+          <div class="gauge-num" id="gaugeNum">13.98</div>
+          <div class="gauge-lbl" id="gaugeLbl">kA 对称 RMS</div>
+        </div>
+        <div class="stat-list">
+          <div class="stat hot"><div class="k" id="lblStatFinal">最大 Isc，二次侧设备</div><div class="v" id="statFinal">13.98 kA</div></div>
+          <div class="stat"><div class="k" id="lblStatXfmr">变压器二次侧母线处 Isc</div><div class="v" id="statXfmr">15.99 kA</div></div>
+          <div class="stat"><div class="k" id="lblStatZ">至故障点的总 Z</div><div class="v" id="statZ">0.02478 Ω</div></div>
+          <div class="stat"><div class="k" id="lblStatXR">所得 X/R</div><div class="v" id="statXR">3.51</div></div>
+          <div class="stat"><div class="k" id="lblStatPeak">峰值非对称（波峰）电流</div><div class="v" id="statPeak">28.42 kA</div></div>
+          <div class="stat"><div class="k" id="lblStatKappa">κ（不对称系数）</div><div class="v" id="statKappa">1.437</div></div>
+        </div>
+      </div>
+      <div class="hint" id="ratingHint" style="margin-top:10px;">⚡ 该母线处的下游设备（断路器、开关设备、配电盘）应具有至少 <b>14 kA</b> 的分断/耐受额定值（计算值 13.98 kA 之上的下一标准等级）——请对照设备实际的短路额定依据（对称与非对称）以及所用的串联额定或限流熔断器布置，确认确切要求。</div>
+      <div id="groundFaultBox"></div>
+    </div>
+
+    <div class="panel no-print" style="border:none;background:transparent;">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;font-size:11.5px;color:var(--ink-dim);">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLedger" checked="" style="width:auto;">
+          <span id="lblIncludeLedger">在报告中包含计算明细账</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLogo" checked="" style="width:auto;">
+          <span id="lblIncludeLogo">在报告中包含 OhmZone 品牌标志</span>
+        </label>
+      </div>
+      <div class="btn-row" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="printBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">🖨 打印 / 保存为 PDF</button>
+        <button id="exportWordBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📄 导出研究 (Word)</button>
+        <button id="exportExcelBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📊 导出研究 (Excel)</button>
+      </div>
+      <div style="border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;">
+        <div class="field"><b id="lblUploadTemplate">报告模板 (.docx，可选)</b>
+          <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:2px;"><button type="button" id="templateFileBtn" style="padding:8px 14px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;font-size:12.5px;">选择文件</button><span id="templateFileName" style="font-size:12px;color:var(--ink-dim,#9fb3c8);word-break:break-all;">未选择文件</span></span>
+          <input type="file" id="templateFile" accept=".docx" style="display:none;" aria-label="选择文件 (.docx)">
+        </div>
+        <div id="templateStatus" style="font-size:11px;color:var(--trace);margin-top:4px;"></div>
+        <div class="hint" id="hintUploadTemplate" style="margin-top:6px;">上传您公司的 Word 模板，用其为导出文件加品牌。模板必须包含与所示完全一致的纯文本占位符：{tag} {date} {srcV} {srcIsc} {kva} {v2} {iscFinal} {xrFinal} {kappa} {peak} {groundType} {ngrR} {groundFaultI}。每个标签须一气呵成地输入，不得中断——Word 的自动更正/拼写检查可能把标签拆分到多个内部文本段中。</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="ledgerTitle">计算台账</h2><span class="tag" id="ledgerTag">欧姆 (Ω) 法，所有阻抗折算至二次侧电压基准</span></div>
+      <div class="ledger" id="ledger"><div class="lstep"><div class="ln">01</div><div>
+    <h3>电源 / 并网点</h3>
+    <div class="formula">Z_src = V1 / (√3 × Isc_POI)
+     = 25,000 / (√3 × 8,500 A)  =  1.69809 Ω
+
+θ = atan(X/R) = atan(15) = 86.2°
+R_src = Z·cos θ = 0.11296 Ω     X_src = Z·sin θ = 1.69433 Ω</div>
+    <div class="cite"><b>方法 —</b> 复阻抗的串联 R + jX 求和（非标量 |Z| 相加），符合 IEEE Std 242（Buff Book）/ IEEE Std 551（Violet Book）对工业 &amp; 商业短路研究的推荐做法。</div>
+  </div></div><div class="lstep"><div class="ln">02</div><div>
+    <h3>一次电缆——不包含</h3>
+    <div class="formula">R1 = R_src = 0.11296 Ω     X1 = X_src = 1.69433 Ω</div>
+    <div class="cite">跳过此步：电源阻抗保持不变并向前传递。</div>
+  </div></div><div class="lstep"><div class="ln">03</div><div>
+    <h3>变压器</h3>
+    <div class="formula">Z2 = Z1 × (V2 / V1)²      ratio = (600 / 25,000)² = 0.000576
+
+R1_ref = R1 × ratio = 0.000065 Ω
+X1_ref = X1 × ratio = 0.000976 Ω</div>
+    <div class="cite"><b>依据 —</b> 透过理想变压器观察阻抗的标幺值 / 欧姆折算关系，是 IEEE Std 551 §4 所述标幺法和欧姆法的标准关系。</div>
+  </div></div><div class="lstep"><div class="ln">04</div><div>
+    <h3>二次侧电缆</h3>
+    <div class="formula">%Z = 5.75%   X/R = 5
+Z_base(sec) = V2² / S = 600² / (1000×1000 VA) = 0.36 Ω
+Z_xfmr = (%Z/100) × Z_base = 0.0207 Ω
+
+θ = atan(5) = 78.7°
+R_xfmr = 0.00406 Ω     X_xfmr = 0.0203 Ω</div>
+    <div class="cite"><b>典型 %Z</b> 与 ANSI/IEEE C57.12.00 / C57.12.26 标准阻抗水平一致（例如 750–2500 kVA 配电级机组为 5.75%）；<b>典型 X/R</b> 按 IEEE Std 242 按 kVA 和电压等级的建议值表。ANSI/IEEE C57.12.00 §9 将铭牌容差定为 ±7.5%（双绕组）/ ±10%（3 绕组、自耦变压器）——有出厂试验报告值时务必代入。</div>
+  </div></div><div class="lstep"><div class="ln">05</div><div>
+    <h3>变压器二次侧母线处的阻抗 &amp; Isc</h3>
+    <div class="formula">R_bus = R1_ref + R_xfmr = 0.00412 Ω
+X_bus = X1_ref + X_xfmr = 0.02127 Ω
+Z_bus = √(R² + X²) = 0.02167 Ω
+
+Isc_bus = V2 / (√3 × Z_bus) = 600 / (√3 × 0.02167) = 15,986 A  =  15.99 kA</div>
+    <div class="cite">变压器二次侧端子处、尚未加入任何二次侧导线时的最大 3 相对称故障电流。</div>
+  </div></div><div class="lstep"><div class="ln">06</div><div>
+    <h3>二次侧电缆阻抗 (250 kcmil, CU, 钢（磁性）)</h3>
+    <div class="formula">长度 = 98 ft, 2× 并联/相
+R_cable = 0.00266 Ω     X_cable = 0.00256 Ω
+
+R_final = R_bus + R_cable = 0.00678 Ω
+X_final = X_bus + X_cable = 0.02383 Ω</div>
+    <div class="cite"><b>参考 —</b> NEC 第 9 章，表 9 / CSA C22.1 附录 D 方法，与第 2 步相同。</div>
+  </div></div><div class="lstep"><div class="ln">07</div><div>
+    <h3>二次侧设备处最大短路电流</h3>
+    <div class="formula">Z_final = √(R_final² + X_final²) = 0.02478 Ω
+
+Isc_final = V2 / (√3 × Z_final)
+          = 600 / (√3 × 0.02478)
+          = 13,980 A  =  13.98 kA  (对称 RMS)</div>
+    <div class="cite">这是下游过电流装置/设备母线必须额定承受和开断的数值（设备短路电流额定值，例如按 NEC/CEC 110.9–110.10 或适用的 CSA 设备标准）。</div>
+  </div></div><div class="lstep"><div class="ln">08</div><div>
+    <h3>峰值非对称（波峰）电流</h3>
+    <div class="formula">X/R_final = X_final / R_final = 3.51
+κ = 1.02 + 0.98·e^(−3 / (X/R)) = 1.437
+
+I_peak = κ × √2 × Isc_final = 1.437 × 1.414 × 13.98 kA = 28.42 kA</div>
+    <div class="cite"><b>公式——</b> IEC 60909-0 §9.1.3.2 峰值电流近似。对于 ANSI 额定开关设备的选型，请改用 ANSI/IEEE C37.010 倍增系数表，该表专为北美断路器开断/瞬时耐受工况导出。</div>
+  </div></div></div>
+    </div>
+  </div>
+</div>
+
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/short-circuit-calculator.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p>选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">最大短路电流研究。OhmZone。网址：https://www.ohmzone.space/zh/short-circuit-calculator.html（访问日期：2026-12-24）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">最大短路电流研究。OhmZone。网址：https://www.ohmzone.space/zh/short-circuit-calculator.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/short-circuit-calculator.html"&gt;最大短路电流研究 — OhmZone&lt;/a&gt;。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-short-circuit-calculator,
+  author   = {{OhmZone}},
+  title    = {{最大短路电流研究}},
+  url      = {https://www.ohmzone.space/zh/short-circuit-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="相关计算器"><h2>相关计算器</h2><ul><li><a href="/zh/harmonic-emission-calculator.html">谐波发射评估</a></li><li><a href="/zh/load-diagram.html">工厂负荷单线图</a></li><li><a href="/zh/lv-cable-selection-calculator.html">低压设备电缆选型</a></li><li><a href="/zh/mv-transformer-cable-calculator.html">中压变压器 — 一次侧电缆选型</a></li><li><a href="/zh/pfc-capacitor-calculator.html">功率因数校正 — 电容器选型</a></li><li><a href="/zh/protection-coordination-calculator.html">保护配合 / TCC 研究</a></li><li><a href="/zh/transformer_sizing_tool.html">小型变压器 — 电缆选型 &amp; 保护</a></li><li><a href="/zh/voltage_drop_calculator.html">电压降</a></li><li><a href="/zh/">全部 OhmZone 计算器 — Canada / CSA / ASHRAE</a></li></ul></nav><footer class="note" id="footerNote"><b>方法说明。</b>本工具按 IEEE Std 242（Buff Book）/ IEEE Std 551（Violet Book）关于工业和商业电力系统短路计算的推荐做法指引，将电阻与电抗按矢量相加（而非仅相加阻抗幅值），再用 Z₂ = Z₁·(V₂/V₁)² 将上游阻抗折算到二次电压基准。变压器 %Z / X-R 默认值为与 ANSI/IEEE C57.12.00 和 C57.12.26 标准阻抗水平及 IEEE 242 建议 X/R 表一致的典型值——它们<b>不是</b>某一制造商的出厂试验结果；选定机组后务必代入铭牌 %Z 和 X/R（ANSI/IEEE C57.12.00 §9 的容差为双绕组机组 ±7.5%、自耦变压器/3 绕组机组 ±10%）。电缆电阻和电抗值取自 NEC 第 9 章表 9（600 V 电缆、3 相、60 Hz、75°C、导管内三根单芯导线）——CSA C22.1（加拿大电气规范第 I 部分）附录 D 表格对加拿大安装采用相同的基本方法；超出此参考集的导线规格或配置，请直接查阅适用表格。峰值（波峰）非对称电流系数 κ 采用 IEC 60909-0 近似式 κ = 1.02 + 0.98·e^(−3R/X)；选型 ANSI 额定开关设备时应改用 ANSI/IEEE C37.010 倍率表。本工具仅供初步规划——在规定或采购设备之前，必须由有资质工程师完成盖章的短路/配合研究。</footer>
+
+<script>
+/* ======================= reference data ======================= */
+
+// NEC Chapter 9, Table 9 — Ω per 1000 ft, 600V cables, 3φ, 60Hz, 75°C, 3 single conductors in conduit
+const CABLE_TABLE = [
+  {size:"10 AWG",  Rcu:{pvc:1.2,   steel:1.2  }, Ral:{pvc:2.0,   steel:2.0  }, X:{pvc:0.050, steel:0.063}},
+  {size:"8 AWG",   Rcu:{pvc:0.78,  steel:0.78 }, Ral:{pvc:1.3,   steel:1.3  }, X:{pvc:0.052, steel:0.065}},
+  {size:"6 AWG",   Rcu:{pvc:0.49,  steel:0.49 }, Ral:{pvc:0.81,  steel:0.81 }, X:{pvc:0.051, steel:0.064}},
+  {size:"4 AWG",   Rcu:{pvc:0.31,  steel:0.31 }, Ral:{pvc:0.51,  steel:0.51 }, X:{pvc:0.048, steel:0.060}},
+  {size:"2 AWG",   Rcu:{pvc:0.19,  steel:0.20 }, Ral:{pvc:0.32,  steel:0.32 }, X:{pvc:0.045, steel:0.057}},
+  {size:"1 AWG",   Rcu:{pvc:0.15,  steel:0.16 }, Ral:{pvc:0.25,  steel:0.25 }, X:{pvc:0.046, steel:0.057}},
+  {size:"1/0 AWG", Rcu:{pvc:0.12,  steel:0.12 }, Ral:{pvc:0.20,  steel:0.20 }, X:{pvc:0.044, steel:0.055}},
+  {size:"2/0 AWG", Rcu:{pvc:0.10,  steel:0.10 }, Ral:{pvc:0.16,  steel:0.16 }, X:{pvc:0.043, steel:0.054}},
+  {size:"3/0 AWG", Rcu:{pvc:0.077, steel:0.079}, Ral:{pvc:0.13,  steel:0.13 }, X:{pvc:0.042, steel:0.052}},
+  {size:"4/0 AWG", Rcu:{pvc:0.062, steel:0.063}, Ral:{pvc:0.10,  steel:0.10 }, X:{pvc:0.041, steel:0.051}},
+  {size:"250 kcmil",Rcu:{pvc:0.052,steel:0.054}, Ral:{pvc:0.085, steel:0.086}, X:{pvc:0.041, steel:0.052}},
+  {size:"300 kcmil",Rcu:{pvc:0.044,steel:0.045}, Ral:{pvc:0.071, steel:0.072}, X:{pvc:0.041, steel:0.051}},
+  {size:"350 kcmil",Rcu:{pvc:0.038,steel:0.039}, Ral:{pvc:0.061, steel:0.063}, X:{pvc:0.040, steel:0.050}},
+  {size:"400 kcmil",Rcu:{pvc:0.033,steel:0.035}, Ral:{pvc:0.054, steel:0.055}, X:{pvc:0.040, steel:0.049}},
+];
+
+// Typical transformer %Z / X-R by kVA (liquid-filled baseline), consistent with
+// ANSI/IEEE C57.12.00 / C57.12.26 standard impedance levels and IEEE 242 suggested X/R table.
+const XFMR_TABLE = [
+  {max:75,    Z:2.5,  XR:1.5},
+  {max:150,   Z:3.0,  XR:2.0},
+  {max:300,   Z:4.0,  XR:3.0},
+  {max:500,   Z:4.5,  XR:3.5},
+  {max:750,   Z:5.5,  XR:4.5},
+  {max:1000,  Z:5.75, XR:5.0},
+  {max:1500,  Z:5.75, XR:6.5},
+  {max:2500,  Z:5.75, XR:7.0},
+  {max:5000,  Z:6.5,  XR:8.0},
+  {max:7500,  Z:7.0,  XR:9.0},
+  {max:10000, Z:7.5,  XR:9.5},
+];
+const KVA_OPTIONS = [15,30,45,75,112.5,150,225,300,500,750,1000,1500,2000,2500,3000,3750,5000,7500,10000];
+
+function xfmrTypical(kva){
+  for(const row of XFMR_TABLE){ if(kva<=row.max) return row; }
+  return XFMR_TABLE[XFMR_TABLE.length-1];
+}
+
+/* ======================= dom helpers ======================= */
+const $ = id => document.getElementById(id);
+function fillSelect(sel, arr, fmt){ sel.innerHTML = arr.map((v,i)=>`<option value="${i}">${fmt(v)}</option>`).join(''); }
+
+fillSelect($('c1Size'), CABLE_TABLE, c=>c.size);
+fillSelect($('c2Size'), CABLE_TABLE, c=>c.size);
+$('c1Size').value = 6; $('c2Size').value = 10; // 250kcmil / 400kcmil defaults
+fillSelect($('xKVA'), KVA_OPTIONS, k=>`${k} kVA`);
+$('xKVA').value = 10; // 1000 kVA default
+
+/* step collapse */
+document.querySelectorAll('[data-toggle]').forEach(h=>{
+  h.addEventListener('click', ()=>{
+    const step = document.getElementById(h.dataset.toggle);
+    step.classList.toggle('closed');
+  });
+});
+// unit chips
+document.querySelectorAll('.chip-row').forEach(row=>{
+  const target = $(row.dataset.chipsFor);
+  row.querySelectorAll('.chip').forEach(ch=>{
+    ch.addEventListener('click', ()=>{ target.value = ch.dataset.v; recalc(); });
+  });
+});
+// segmented unit toggles
+function wireSeg(id, cb){
+  const seg = $(id);
+  seg.querySelectorAll('button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      seg.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active'); cb(b.dataset.u); recalc();
+    });
+  });
+}
+/* m/ft toggles must convert the displayed length so the physical length is
+   unchanged — same fix as the 2026-11-16 voltage-drop m/ft bug (before this
+   fix, switching units reinterpreted the number: 150 m became 150 ft). */
+function convertLenInput(id, oldU, newU){
+  if(oldU===newU) return;
+  const el = $(id); const v = parseFloat(el.value);
+  if(isNaN(v)) return;
+  el.value = newU==='m' ? (v/3.28084).toFixed(2) : (v*3.28084).toFixed(2);
+}
+let c1LenUnit='m', c2LenUnit='m';
+wireSeg('c1Unit', u=>{ convertLenInput('c1Len', c1LenUnit, u); c1LenUnit=u; });
+wireSeg('c2Unit', u=>{ convertLenInput('c2Len', c2LenUnit, u); c2LenUnit=u; });
+/* kA/A selector must convert the displayed value too (same reinterpretation
+   bug: 8.5 kA became 8.5 A on switching). Previous unit is tracked because
+   the select's value has already changed when 'change' fires. */
+let srcIscPrevUnit='kA';
+$('srcIscUnit').addEventListener('change', ()=>{
+  const nu = $('srcIscUnit').value, v = parseFloat($('srcIsc').value);
+  if(!isNaN(v) && nu!==srcIscPrevUnit){
+    $('srcIsc').value = nu==='A' ? (v*1000).toFixed(0) : (v/1000).toFixed(3);
+  }
+  srcIscPrevUnit = nu; recalc();
+});
+
+// enable/disable toggles auto-open their step
+function wireEnable(chkId, stepId){
+  $(chkId).addEventListener('change', ()=>{
+    const step = $(stepId);
+    step.classList.toggle('on', $(chkId).checked);
+    if($(chkId).checked) step.classList.remove('closed');
+    recalc();
+  });
+}
+wireEnable('cable1On','step1'); // no-op safe
+$('cable1On').addEventListener('change', ()=>{ $('step2').classList.toggle('on', $('cable1On').checked); });
+$('cable2On').addEventListener('change', ()=>{ $('step4').classList.toggle('on', $('cable2On').checked); });
+$('groundOn').addEventListener('change', ()=>{ $('step5').classList.toggle('on', $('groundOn').checked); recalc(); });
+$('groundType').addEventListener('change', ()=>{
+  const t = $('groundType').value;
+  $('ngrFields').style.display = (t==='hrg'||t==='lrg') ? 'flex' : 'none';
+  $('ngrFields').style.flexDirection = 'column';
+  $('ngrFields').style.gap = '11px';
+  recalc();
+});
+wireSeg('ngrModeSeg', v=>{
+  $('ngrRWrap').style.display = v==='resistance' ? 'flex' : 'none';
+  $('ngrIWrap').style.display = v==='current' ? 'flex' : 'none';
+});
+wireSeg('ngrDutySeg', ()=>{});
+
+$('xOverrideOn').addEventListener('change', ()=>{
+  const on = $('xOverrideOn').checked;
+  $('xOverrideFields').style.opacity = on ? 1 : .4;
+  $('xOverrideFields').style.pointerEvents = on ? 'auto' : 'none';
+  recalc();
+});
+
+document.querySelectorAll('input,select').forEach(el=>{
+  el.addEventListener('input', recalc);
+  el.addEventListener('change', recalc);
+});
+
+$('loadExample').addEventListener('click', ()=>{
+  $('srcV').value=25000; $('srcIsc').value=8.5; $('srcIscUnit').value='kA'; srcIscPrevUnit='kA'; $('srcXR').value=15;
+  $('cable1On').checked=true; $('step2').classList.add('on');
+  $('c1Len').value=150; c1LenUnit='m'; $('c1Unit').querySelectorAll('button').forEach(b=>b.classList.toggle('active', b.dataset.u==='m'));
+  $('c1Mat').value='al'; $('c1Conduit').value='steel'; $('c1Size').value=9; $('c1Par').value=1;
+  $('xKVA').value=10; $('xType').value='liquid'; $('xV2').value=600; $('xOverrideOn').checked=false;
+  $('xOverrideFields').style.opacity=.4; $('xOverrideFields').style.pointerEvents='none';
+  $('cable2On').checked=true; $('step4').classList.add('on');
+  $('c2Len').value=30; c2LenUnit='m'; $('c2Unit').querySelectorAll('button').forEach(b=>b.classList.toggle('active', b.dataset.u==='m'));
+  $('c2Mat').value='cu'; $('c2Conduit').value='steel'; $('c2Size').value=10; $('c2Par').value=2;
+  recalc();
+});
+
+/* ======================= core calc ======================= */
+function fmt(n, d=3){ if(!isFinite(n)) return '—'; return n.toLocaleString(undefined,{maximumFractionDigits:d, minimumFractionDigits:0}); }
+function toFeet(len, unit){ return unit==='m' ? len*3.28084 : len; }
+
+function cableImpedance(rowIdx, mat, conduit, lengthUserUnit, unit, parallel){
+  const row = CABLE_TABLE[rowIdx];
+  const Rper = (mat==='cu'? row.Rcu : row.Ral)[conduit];
+  const Xper = row.X[conduit];
+  const ft = toFeet(lengthUserUnit, unit);
+  const n = Math.max(1, parallel||1);
+  return { R: (Rper*ft/1000)/n, X: (Xper*ft/1000)/n, row, ft, Rper, Xper };
+}
+
+function recalc(){
+  const srcV = parseFloat($('srcV').value)||1;
+  let srcIsc = parseFloat($('srcIsc').value)||0;
+  if($('srcIscUnit').value==='kA') srcIsc*=1000;
+  const srcXR = Math.max(0.01, parseFloat($('srcXR').value)||0.01);
+
+  // Step A: source impedance at V1
+  const Zsrc = srcV/(Math.sqrt(3)*Math.max(srcIsc,1e-6));
+  const th1 = Math.atan(srcXR);
+  const Rsrc = Zsrc*Math.cos(th1), Xsrc = Zsrc*Math.sin(th1);
+
+  // Step B: optional primary cable (at V1)
+  const c1on = $('cable1On').checked;
+  let c1 = {R:0,X:0};
+  if(c1on){
+    c1 = cableImpedance(parseInt($('c1Size').value), $('c1Mat').value, $('c1Conduit').value,
+      parseFloat($('c1Len').value)||0, c1LenUnit, parseFloat($('c1Par').value)||1);
+  }
+  const R1 = Rsrc + c1.R, X1 = Xsrc + c1.X;
+
+  // Step C: refer to secondary voltage base
+  const V2 = parseFloat($('xV2').value)||1;
+  const ratio = Math.pow(V2/srcV, 2);
+  const R1ref = R1*ratio, X1ref = X1*ratio;
+
+  // Step D: transformer impedance
+  const kva = KVA_OPTIONS[parseInt($('xKVA').value)];
+  const typ = xfmrTypical(kva);
+  const dry = $('xType').value==='dry';
+  let Zpct = typ.Z + (dry? 0.5:0);
+  let XR = typ.XR * (dry? 0.8:1);
+  const overridden = $('xOverrideOn').checked;
+  if(overridden){ Zpct = parseFloat($('xZOverride').value)||Zpct; XR = parseFloat($('xXROverride').value)||XR; }
+  const Zbase2 = (V2*V2)/(kva*1000);
+  const Zx = (Zpct/100)*Zbase2;
+  const th2 = Math.atan(XR);
+  const Rx = Zx*Math.cos(th2), Xx = Zx*Math.sin(th2);
+
+  const Rbus = R1ref + Rx, Xbus = X1ref + Xx;
+  const Zbus = Math.hypot(Rbus, Xbus);
+  const IscBus = V2/(Math.sqrt(3)*Zbus);
+
+  const L0 = UI[currentLang];
+  $('xTypical').innerHTML = overridden
+    ? `${L0.usingNameplate} <em>%Z = ${Zpct.toFixed(2)}%, X/R = ${XR.toFixed(2)}</em>`
+    : `${L0.typicalFor.replace('{kva}',kva).replace('{type}',dry?L0.dryType:L0.liquidFilled)} <em>%Z ≈ ${Zpct.toFixed(2)}%, X/R ≈ ${XR.toFixed(2)}</em> — ${L0.verifyMfr}`;
+
+  // Step E: optional secondary cable
+  const c2on = $('cable2On').checked;
+  let c2 = {R:0,X:0};
+  if(c2on){
+    c2 = cableImpedance(parseInt($('c2Size').value), $('c2Mat').value, $('c2Conduit').value,
+      parseFloat($('c2Len').value)||0, c2LenUnit, parseFloat($('c2Par').value)||1);
+  }
+  const Rf = Rbus + c2.R, Xf = Xbus + c2.X;
+  const Zf = Math.hypot(Rf, Xf);
+  const IscFinal = V2/(Math.sqrt(3)*Zf);
+  const XRfinal = Xf/Math.max(Rf,1e-9);
+  const kappa = 1.02 + 0.98*Math.exp(-3/XRfinal);
+  const peak = kappa*Math.SQRT2*IscFinal;
+
+  // Step F: optional secondary neutral grounding (ground-fault current)
+  const groundOn = $('groundOn').checked;
+  const groundType = $('groundType').value;
+  let ground = null;
+  if(groundOn){
+    const phaseV2 = V2/Math.sqrt(3);
+    if(groundType==='hrg' || groundType==='lrg'){
+      const ngrMode = document.querySelector('#ngrModeSeg button.active').dataset.u;
+      let R_ngr;
+      if(ngrMode==='resistance'){
+        R_ngr = Math.max(0.01, parseFloat($('ngrR').value)||0.01);
+      } else {
+        const targetI = Math.max(0.01, parseFloat($('ngrI').value)||0.01);
+        R_ngr = phaseV2/targetI;
+      }
+      // NGR dominates the ground-fault loop impedance; system R/X included for completeness
+      const Zground = Math.hypot(Rf + R_ngr, Xf);
+      const Ig = phaseV2 / Zground;
+      const IcVal = parseFloat($('chargingIc').value);
+      const hasIc = !isNaN(IcVal) && IcVal>0;
+      const duty = document.querySelector('#ngrDutySeg button.active').dataset.u;
+      ground = {type:groundType, R_ngr, Ig, phaseV2, ngrMode, Ic: hasIc?IcVal:null,
+        satisfiesIrIc: hasIc ? (Ig>=IcVal) : null, duty};
+    } else {
+      ground = {type:'solid', phaseV2};
+    }
+  }
+
+  renderResults({srcV,srcIsc,srcXR,Zsrc,Rsrc,Xsrc,c1on,c1,R1,X1,V2,ratio,R1ref,X1ref,
+    kva,typ,dry,Zpct,XR,overridden,Zbase2,Zx,Rx,Xx,Rbus,Xbus,Zbus,IscBus,
+    c2on,c2,Rf,Xf,Zf,IscFinal,XRfinal,kappa,peak,groundOn,ground});
+  renderDiagram({c1on,c2on,srcV,V2,kva,IscBus,IscFinal,c1,c2});
+  renderGauge(IscFinal/1000);
+}
+
+function buildLedgerSteps(d){
+  const L = UI[currentLang];
+  const V1lbl = fmt(d.srcV,0), V2lbl = fmt(d.V2,0);
+  const steps = [];
+
+  steps.push({num:1, title:L.step1Title, note:`<b>${L.methodLbl}</b> ${L.step1Note}`, formula:
+`Z_src = V1 / (√3 × Isc_POI)
+     = ${V1lbl} / (√3 × ${fmt(d.srcIsc,0)} A)  =  ${fmt(d.Zsrc,5)} Ω
+
+θ = atan(X/R) = atan(${fmt(d.srcXR,2)}) = ${fmt(Math.atan(d.srcXR)*180/Math.PI,1)}°
+R_src = Z·cos θ = ${fmt(d.Rsrc,5)} Ω     X_src = Z·sin θ = ${fmt(d.Xsrc,5)} Ω`});
+
+  if(d.c1on){
+    steps.push({num:2, title:L.step2LedgerTitle.replace('{size}',d.c1.row.size).replace('{mat}',$('c1Mat').value.toUpperCase()).replace('{conduit}',$('c1Conduit').options[$('c1Conduit').selectedIndex].text),
+      note:`<b>${L.referenceLbl}</b> ${L.cableRefNote}`, formula:
+`${L.lengthLbl} = ${fmt(d.c1.ft,0)} ft, ${$('c1Par').value}× ${L.parallelPhase}
+R_cable = (${fmt(d.c1.Rper,4)} Ω/kft × ${fmt(d.c1.ft,0)} ft / 1000) ÷ ${($('c1Par').value)} = ${fmt(d.c1.R,5)} Ω
+X_cable = (${fmt(d.c1.Xper,4)} Ω/kft × ${fmt(d.c1.ft,0)} ft / 1000) ÷ ${($('c1Par').value)} = ${fmt(d.c1.X,5)} Ω
+
+R1 = R_src + R_cable = ${fmt(d.R1,5)} Ω     X1 = X_src + X_cable = ${fmt(d.X1,5)} Ω`});
+  } else {
+    steps.push({num:2, title:L.step2TitleSkipped, note:L.step2SkippedNote, formula:'R1 = R_src = '+fmt(d.R1,5)+' Ω     X1 = X_src = '+fmt(d.X1,5)+' Ω'});
+  }
+
+  steps.push({num:3, title:L.step3Title, note:`<b>${L.basisLbl}</b> ${L.step3Note}`, formula:
+`Z2 = Z1 × (V2 / V1)²      ratio = (${V2lbl} / ${V1lbl})² = ${fmt(d.ratio,8)}
+
+R1_ref = R1 × ratio = ${fmt(d.R1ref,6)} Ω
+X1_ref = X1 × ratio = ${fmt(d.X1ref,6)} Ω`});
+
+  steps.push({num:4, title:L.step4Title.replace('{kva}',d.kva).replace('{type}',d.dry?L.dryType:L.liquidFilled).replace('{src}',d.overridden?L.nameplateValuesTag:L.typicalTableTag),
+    note:L.step4Note, formula:
+`%Z = ${fmt(d.Zpct,2)}%   X/R = ${fmt(d.XR,2)}
+Z_base(sec) = V2² / S = ${V2lbl}² / (${d.kva}×1000 VA) = ${fmt(d.Zbase2,5)} Ω
+Z_xfmr = (%Z/100) × Z_base = ${fmt(d.Zx,5)} Ω
+
+θ = atan(${fmt(d.XR,2)}) = ${fmt(Math.atan(d.XR)*180/Math.PI,1)}°
+R_xfmr = ${fmt(d.Rx,5)} Ω     X_xfmr = ${fmt(d.Xx,5)} Ω`});
+
+  steps.push({num:5, title:L.step5Title, note:L.step5Note, formula:
+`R_bus = R1_ref + R_xfmr = ${fmt(d.Rbus,5)} Ω
+X_bus = X1_ref + X_xfmr = ${fmt(d.Xbus,5)} Ω
+Z_bus = √(R² + X²) = ${fmt(d.Zbus,5)} Ω
+
+Isc_bus = V2 / (√3 × Z_bus) = ${V2lbl} / (√3 × ${fmt(d.Zbus,5)}) = ${fmt(d.IscBus,0)} A  =  ${fmt(d.IscBus/1000,2)} kA`});
+
+  if(d.c2on){
+    steps.push({num:6, title:L.step6Title.replace('{size}',d.c2.row.size).replace('{mat}',$('c2Mat').value.toUpperCase()).replace('{conduit}',$('c2Conduit').options[$('c2Conduit').selectedIndex].text),
+      note:`<b>${L.referenceLbl}</b> ${L.step6Note}`, formula:
+`${L.lengthLbl} = ${fmt(d.c2.ft,0)} ft, ${$('c2Par').value}× ${L.parallelPhase}
+R_cable = ${fmt(d.c2.R,5)} Ω     X_cable = ${fmt(d.c2.X,5)} Ω
+
+R_final = R_bus + R_cable = ${fmt(d.Rf,5)} Ω
+X_final = X_bus + X_cable = ${fmt(d.Xf,5)} Ω`});
+  } else {
+    steps.push({num:6, title:L.step6TitleSkipped, note:L.step6SkippedNote, formula:'R_final = R_bus     X_final = X_bus'});
+  }
+
+  steps.push({num:7, title:L.step7Title, note:L.step7Note, formula:
+`Z_final = √(R_final² + X_final²) = ${fmt(d.Zf,5)} Ω
+
+Isc_final = V2 / (√3 × Z_final)
+          = ${V2lbl} / (√3 × ${fmt(d.Zf,5)})
+          = ${fmt(d.IscFinal,0)} A  =  ${fmt(d.IscFinal/1000,2)} kA  (${L.symRms})`});
+
+  steps.push({num:8, title:L.step8Title, note:`<b>${L.formulaLbl}</b> ${L.step8Note}`, formula:
+`X/R_final = X_final / R_final = ${fmt(d.XRfinal,2)}
+κ = 1.02 + 0.98·e^(−3 / (X/R)) = ${fmt(d.kappa,3)}
+
+I_peak = κ × √2 × Isc_final = ${fmt(d.kappa,3)} × 1.414 × ${fmt(d.IscFinal/1000,2)} kA = ${fmt(d.peak/1000,2)} kA`});
+
+  if(d.groundOn && d.ground){
+    const g = d.ground;
+    if(g.type==='solid'){
+      steps.push({num:9, title:L.step9TitleSolid, note:`<b>${L.clauseSolid}</b> ${L.step9NoteSolid}`, formula:`${L.solidFormulaNote}`});
+    } else {
+      const modeLine = g.ngrMode==='resistance'
+        ? `R_NGR = ${fmt(g.R_ngr,2)} Ω (${L.userEntered})`
+        : `R_NGR = V_phase / I_target = ${fmt(g.phaseV2,1)} / ${fmt(parseFloat($('ngrI').value)||0,2)} = ${fmt(g.R_ngr,2)} Ω`;
+      let formula = `${modeLine}
+
+Ig = V_phase / |R_final + R_NGR + jX_final|
+   = ${fmt(g.phaseV2,1)} / |${fmt(d.Rf,4)} + ${fmt(g.R_ngr,2)} + j${fmt(d.Xf,4)}|
+   = ${fmt(g.Ig,3)} A`;
+      if(g.type==='hrg' && g.Ic!==null){
+        formula += `\n\nI_R (resistor current) ≈ Ig = ${fmt(g.Ig,3)} A
+I_C (system charging current) = ${fmt(g.Ic,3)} A
+${g.satisfiesIrIc ? 'I_R ≥ I_C  →  '+L.criterionMet : 'I_R < I_C  →  '+L.criterionNotMet}`;
+      }
+      steps.push({num:9, title: g.type==='hrg' ? L.step9TitleHrg : L.step9TitleLrg,
+        note:`<b>${g.type==='hrg' ? L.clauseHrg : L.clauseLrg}</b> ${g.type==='hrg' ? L.step9NoteHrg : L.step9NoteLrg}`,
+        formula});
+    }
+  }
+  return steps;
+}
+
+function renderLedger(d){
+  const steps = buildLedgerSteps(d);
+  $('ledger').innerHTML = steps.map(s=>lstep(s.num, s.title, s.formula, s.note)).join("");
+}
+
+/* ======================= render: stats + ledger ======================= */
+function renderResults(d){
+  window._lastResults = d;
+  const L = UI[currentLang];
+  $('statFinal').textContent = fmt(d.IscFinal/1000,2)+' kA';
+  $('statXfmr').textContent = fmt(d.IscBus/1000,2)+' kA';
+  $('statZ').textContent = fmt(d.Zf,5)+' Ω';
+  $('statXR').textContent = fmt(d.XRfinal,2);
+  $('statPeak').textContent = fmt(d.peak/1000,2)+' kA';
+  $('statKappa').textContent = fmt(d.kappa,3);
+  $('gaugeNum').textContent = fmt(d.IscFinal/1000,2);
+  $('revTag').textContent = new Date().toISOString().slice(0,10);
+
+  const STD_KAIC = [10,14,18,22,25,35,42,50,65,85,100,125,150,200];
+  const iscKa = d.IscFinal/1000;
+  const suggested = STD_KAIC.find(r => r >= iscKa) || STD_KAIC[STD_KAIC.length-1];
+  const ratingEl = $('ratingHint');
+  if(ratingEl){
+    ratingEl.innerHTML = `⚡ ${L.ratingHintTxt.replace('{kA}',suggested).replace('{isc}',fmt(iscKa,2))}`;
+  }
+
+  const gfBox = $('groundFaultBox');
+  if(d.groundOn && d.ground){
+    const g = d.ground;
+    if(g.type==='solid'){
+      gfBox.innerHTML = `<div class="risk-box risk-warn"><b>${L.solidTitle}</b> ${L.solidBody}</div>`;
+    } else {
+      const typeLabel = g.type==='hrg' ? L.hrgLabel : L.lrgLabel;
+      let html = `<div class="risk-box risk-ok"><b>${typeLabel}</b> ${L.ngrSummary
+        .replace('{r}', fmt(g.R_ngr,1)).replace('{ig}', fmt(g.Ig,2))}</div>`;
+      if(g.type==='hrg'){
+        if(g.Ic!==null){
+          html += g.satisfiesIrIc
+            ? `<div class="risk-box risk-ok"><b>${L.irIcOkTitle}</b> ${L.irIcOkBody.replace('{ig}',fmt(g.Ig,2)).replace('{ic}',fmt(g.Ic,2))}</div>`
+            : `<div class="risk-box risk-alarm"><b>${L.irIcFailTitle}</b> ${L.irIcFailBody.replace('{ig}',fmt(g.Ig,2)).replace('{ic}',fmt(g.Ic,2))}</div>`;
+        } else {
+          html += `<div class="risk-box risk-warn"><b>${L.irIcUnknownTitle}</b> ${L.irIcUnknownBody}</div>`;
+        }
+        if(g.Ig > 10){
+          html += `<div class="risk-box risk-warn"><b>${L.hrgHighTitle}</b> ${L.hrgHighBody.replace('{ig}',fmt(g.Ig,2))}</div>`;
+        }
+      }
+      gfBox.innerHTML = html;
+    }
+  } else {
+    gfBox.innerHTML = '';
+  }
+
+  renderLedger(d);
+}
+function lstep(n,title,formula,sub_or_cite,cite){
+  const hasCite = cite!==undefined;
+  return `<div class="lstep"><div class="ln">${String(n).padStart(2,'0')}</div><div>
+    <h3>${title}</h3>
+    <div class="formula">${formula}</div>
+    ${hasCite? `<div class="cite">${sub_or_cite}</div>` : `<div class="cite">${sub_or_cite}</div>`}
+  </div></div>`;
+}
+
+/* ======================= gauge ======================= */
+function renderGauge(kA){
+  const svg = $('gauge');
+  let max = 10;
+  const rounds = [5,10,15,20,25,30,40,50,65,85,100,150,200];
+  for(const r of rounds){ if(kA<=r*0.92){ max=r; break; } max=r; }
+  const cx=100, cy=110, r=86;
+  const a0=180, a1=0; // degrees, left to right over top half
+  const frac = Math.max(0,Math.min(1, kA/max));
+  const ang = (180 - frac*180) * Math.PI/180;
+  const needleX = cx + (r-14)*Math.cos(ang);
+  const needleY = cy - (r-14)*Math.sin(ang);
+
+  let ticks='';
+  for(let i=0;i<=10;i++){
+    const f=i/10; const a=(180-f*180)*Math.PI/180;
+    const x1=cx+(r+2)*Math.cos(a), y1=cy-(r+2)*Math.sin(a);
+    const x2=cx+(r-6)*Math.cos(a), y2=cy-(r-6)*Math.sin(a);
+    ticks+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#233350" stroke-width="2"/>`;
+  }
+  const arcPath = describeArc(cx,cy,r,180,180-frac*180);
+  svg.innerHTML = `
+    <path d="${describeArc(cx,cy,r,180,0)}" fill="none" stroke="#182238" stroke-width="10" stroke-linecap="round"/>
+    <path d="${arcPath}" fill="none" stroke="#e8b545" stroke-width="10" stroke-linecap="round"/>
+    ${ticks}
+    <line x1="${cx}" y1="${cy}" x2="${needleX}" y2="${needleY}" stroke="#ff5d77" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="6" fill="#ff5d77"/>
+    <text x="${cx-r-2}" y="${cy+17}" fill="#516085" font-family="IBM Plex Mono" font-size="10">0</text>
+    <text x="${cx+r+2}" y="${cy+17}" text-anchor="end" fill="#516085" font-family="IBM Plex Mono" font-size="10">${max}kA</text>
+  `;
+}
+function polarToCartesian(cx,cy,r,angDeg){
+  const a=(angDeg)*Math.PI/180;
+  return {x: cx + r*Math.cos(a), y: cy - r*Math.sin(a)};
+}
+function describeArc(cx,cy,r,startAngle,endAngle){
+  const s = polarToCartesian(cx,cy,r,startAngle);
+  const e = polarToCartesian(cx,cy,r,endAngle);
+  const largeArc = Math.abs(startAngle-endAngle) <= 180 ? 0 : 1;
+  const sweep = endAngle<startAngle ? 1 : 0;
+  return `M ${s.x} ${s.y} A ${r} ${r} 0 ${largeArc} ${sweep} ${e.x} ${e.y}`;
+}
+
+/* ======================= single-line diagram ======================= */
+function renderDiagram(d){
+  const svg = $('sld');
+  const H=208,midY=118;
+  let x=52;
+  const nodes=[];
+  const segs=[];
+
+  nodes.push({x, label:'POI', sub:fmt(d.srcV,0)+' V'});
+  segs.push({type:'source', x0:x, x1:x+64}); x+=64;
+  nodes.push({x});
+
+  if(d.c1on){
+    segs.push({type:'cable', x0:x, x1:x+110, size:d.c1.row.size}); x+=110;
+    nodes.push({x});
+  }
+
+  segs.push({type:'xfmr', x0:x, x1:x+96, kva:d.kva}); x+=96;
+  nodes.push({x, label:'XFMR SEC', sub:fmt(d.V2,0)+' V · '+fmt(d.IscBus/1000,2)+' kA'});
+
+  if(d.c2on){
+    segs.push({type:'cable', x0:x, x1:x+110, size:d.c2.row.size}); x+=110;
+    nodes.push({x});
+  }
+  segs.push({type:'fault', x0:x, x1:x+44}); x+=44;
+  const endX = x;
+
+  let s = `<defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3b9eff"/>
+    </marker>
+  </defs>`;
+
+  // main bus line
+  s += `<line x1="52" y1="${midY}" x2="${endX-18}" y2="${midY}" stroke="#3b9eff" stroke-width="2"/>`;
+
+  segs.forEach(seg=>{
+    if(seg.type==='source'){
+      s += sourceSymbol(seg.x0+10, midY);
+    } else if(seg.type==='cable'){
+      s += cableSymbol(seg.x0, seg.x1, midY, seg.size);
+    } else if(seg.type==='xfmr'){
+      s += xfmrSymbol(seg.x0, seg.x1, midY, seg.kva);
+    } else if(seg.type==='fault'){
+      s += faultSymbol(seg.x1-6, midY);
+    }
+  });
+
+  // labels
+  s += textLbl(62, midY-58, 'POI', 12, '#e7edf7', 700);
+  s += textLbl(62, midY-42, fmt(d.srcV,0)+' V', 10.5, '#8497b8');
+
+  let xf_x = segs.find(sg=>sg.type==='xfmr').x1;
+  s += textLbl(xf_x, midY-58, 'SECONDARY BUS', 11, '#e7edf7', 700);
+  s += textLbl(xf_x, midY-42, fmt(d.V2,0)+' V  ·  '+fmt(d.IscBus/1000,2)+' kA', 10.5, '#e8b545');
+
+  s += textLbl(endX-22, midY+46, 'FAULT POINT', 11, '#ff5d77', 700);
+  s += textLbl(endX-22, midY+62, fmt(d.IscFinal/1000,2)+' kA sym.', 12, '#ff5d77', 700);
+
+  svg.setAttribute('viewBox', `0 0 ${endX+34} ${H}`);
+  svg.innerHTML = s;
+  $('sldVoltTag').textContent = fmt(d.srcV,0)+' V → '+fmt(d.V2,0)+' V';
+}
+function textLbl(x,y,t,size,color,weight){
+  return `<text x="${x}" y="${y}" text-anchor="middle" font-family="IBM Plex Mono" font-size="${size}" fill="${color}" font-weight="${weight||500}">${t}</text>`;
+}
+function sourceSymbol(cx,cy){
+  return `<g>
+    <circle cx="${cx}" cy="${cy}" r="16" fill="none" stroke="#3b9eff" stroke-width="2"/>
+    <path d="M ${cx-9} ${cy+6} L ${cx} ${cy-9} L ${cx+9} ${cy+6} Z" fill="none" stroke="#3b9eff" stroke-width="1.6"/>
+    <line x1="${cx-9}" y1="${cy+6}" x2="${cx+9}" y2="${cy+6}" stroke="#3b9eff" stroke-width="1.6"/>
+  </g>`;
+}
+function cableSymbol(x0,x1,cy,label){
+  const n=6, w=(x1-x0)/n;
+  let path=`M ${x0} ${cy}`;
+  for(let i=0;i<n;i++){
+    const xm=x0+w*(i+0.5);
+    const yTop = cy-9, yBot=cy+9;
+    path += ` L ${xm} ${i%2===0?yTop:yBot}`;
+  }
+  path += ` L ${x1} ${cy}`;
+  return `<path d="${path}" fill="none" stroke="#3b9eff" stroke-width="1.6"/>
+    ${textLbl((x0+x1)/2, cy-18, label, 10, '#8497b8')}`;
+}
+function xfmrSymbol(x0,x1,cy,kva){
+  const cx=(x0+x1)/2, r=17;
+  return `
+    <circle cx="${cx-9}" cy="${cy}" r="${r}" fill="#0c1220" stroke="#3b9eff" stroke-width="2"/>
+    <circle cx="${cx+9}" cy="${cy}" r="${r}" fill="none" stroke="#3b9eff" stroke-width="2"/>
+    ${textLbl(cx, cy+38, kva+' kVA', 10.5, '#e7edf7', 600)}
+  `;
+}
+function faultSymbol(cx,cy){
+  return `<g>
+    <line x1="${cx-11}" y1="${cy-11}" x2="${cx+11}" y2="${cy+11}" stroke="#ff5d77" stroke-width="3"/>
+    <line x1="${cx-11}" y1="${cy+11}" x2="${cx+11}" y2="${cy-11}" stroke="#ff5d77" stroke-width="3"/>
+    <circle cx="${cx}" cy="${cy}" r="17" fill="none" stroke="#ff5d77" stroke-width="1.4" stroke-dasharray="3 3"/>
+  </g>`;
+}
+
+/* ======================= init ======================= */
+$('xVendor').addEventListener('change', ()=>{});
+
+function downloadBlob(content, mime, filename){
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+}
+
+/* ===== report (compact grid style, matching MV Transformer Primary Cable Sizing) ===== */
+function buildReportPageHTML(d, includeLedger, includeLogo){
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  const cell = (k,v)=>`<td style="padding:2.5pt 6pt 2.5pt 0;color:#333;font-size:9.5pt;white-space:nowrap;">${k}</td><td style="padding:2.5pt 14pt 2.5pt 0;font-weight:600;font-size:9.5pt;border-bottom:0.5pt solid #ddd;">${v}</td>`;
+  const gridRows = (pairs)=>{
+    let html = "";
+    for(let i=0;i<pairs.length;i+=2){
+      const a = pairs[i], b = pairs[i+1];
+      html += `<tr>${cell(a[0],a[1])}${b?cell(b[0],b[1]):'<td></td><td></td>'}</tr>`;
+    }
+    return html;
+  };
+  const sectionHead = (t)=>`<div style="font-size:9.5pt;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1pt solid #1a1a1a;padding-bottom:2pt;margin:12pt 0 5pt;">${t}</div>`;
+
+  const inputPairs = [
+    [L.xlsSrcV, fmt(d.srcV,0)+" V"], [L.xlsSrcIsc, fmt(d.srcIsc,0)+" A"],
+    [L.xlsSrcXR, fmt(d.srcXR,2)], [L.xlsPriCableIncl, d.c1on?L.yes:L.no],
+    [L.xlsXfmrRating, d.kva+" kVA"], [L.xlsXfmrType, d.dry?L.dryType:L.liquidFilled],
+    [L.xlsZUsed, fmt(d.Zpct,2)+"%"], [L.xlsXRUsed, fmt(d.XR,2)],
+    [L.xlsSecV, fmt(d.V2,0)+" V"], [L.xlsSecCableIncl, d.c2on?L.yes:L.no]
+  ];
+  const resultPairs = [
+    [L.xlsMaxIscKa, fmt(d.IscFinal/1000,2)+" kA"], [L.xlsIscBus, fmt(d.IscBus,0)+" A"],
+    [L.xlsTotalZ, fmt(d.Zf,5)+" Ω"], [L.xlsResultingXR, fmt(d.XRfinal,2)],
+    [L.xlsKappa, fmt(d.kappa,3)], [L.xlsPeak, fmt(d.peak/1000,2)+" kA"]
+  ];
+  if(d.groundOn && d.ground){
+    const g = d.ground;
+    if(g.type==='solid'){
+      resultPairs.push([L.lblGroundType, L.optSolid]); resultPairs.push(["",""]);
+    } else {
+      resultPairs.push([L.lblGroundType, g.type==='hrg'?L.optHrg:L.optLrg]);
+      resultPairs.push(["R_NGR (Ω)", fmt(g.R_ngr,2)]);
+      resultPairs.push(["I_g (A)", fmt(g.Ig,3)]);
+      if(g.type==='hrg' && g.Ic!==null) resultPairs.push(["I_R ≥ I_C", g.satisfiesIrIc?L.passWord:L.failWord]);
+    }
+  }
+
+  let ledgerHtml = "";
+  if(includeLedger){
+    const steps = buildLedgerSteps(d);
+    ledgerHtml = sectionHead(L.ledgerTitle) + `<table style="width:100%;border-collapse:collapse;">` +
+      steps.map(s=>`<tr>
+        <td style="padding:5pt 8pt 5pt 0;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;font-weight:700;vertical-align:top;">${String(s.num).padStart(2,'0')}</td>
+        <td style="padding:5pt 8pt;border-bottom:0.5pt solid #e5e5e5;vertical-align:top;">
+          <div style="font-size:8.5pt;font-weight:700;margin-bottom:2pt;">${s.title}</div>
+          <div style="font-family:'Courier New',monospace;font-size:8pt;color:#333;line-height:1.5;">${s.formula.split("\n").map(l=>l===""?"&nbsp;":l).join("<br>")}</div>
+          <div style="font-size:7.5pt;color:#888;margin-top:3pt;">${s.note.replace(/<\/?b>/g,'')}</div>
+        </td></tr>`).join("") + `</table>`;
+  }
+
+  return `
+  <div style="font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;background:#fff;padding:4pt 2pt;font-size:9.5pt;line-height:1.4;">
+    <table style="width:100%;border-collapse:collapse;border-bottom:1.5pt solid #1a1a1a;padding-bottom:6pt;margin-bottom:4pt;">
+      <tr><td style="font-size:13pt;font-weight:700;padding-bottom:6pt;">${$('titleH1').textContent}</td>
+      <td style="text-align:right;font-size:8.5pt;color:#555;padding-bottom:6pt;">${includeLogo?'Ω OHMZONE':''}</td></tr>
+      <tr><td style="font-size:9pt;color:#333;"><b>${L.lblTag}:</b> ${d.tag || L.untitledTag} &nbsp;&nbsp; <b>${L.lblMethod}:</b> IEEE 551 / ANSI C37</td>
+      <td style="text-align:right;font-size:8.5pt;color:#555;">${today}</td></tr>
+    </table>
+    ${sectionHead(L.repInputData)}
+    <table style="width:100%;border-collapse:collapse;">${gridRows(inputPairs)}</table>
+    ${sectionHead(L.repResults)}
+    <table style="width:100%;border-collapse:collapse;">${gridRows(resultPairs)}</table>
+    ${ledgerHtml}
+    <p style="font-size:7.5pt;color:#888;margin-top:14pt;border-top:0.5pt solid #ddd;padding-top:6pt;">${L.xlsDisclaimerBody}</p>
+  </div>`;
+}
+
+document.getElementById('printBtn').addEventListener('click', () => {
+  const d = window._lastResults;
+  if(!d) return;
+  d.tag = $('eqTag').value.trim();
+  const html = buildReportPageHTML(d, $('includeLedger').checked, $('includeLogo').checked);
+  const w = window.open("", "_blank");
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${$('titleH1').textContent}</title>
+  <style>body{margin:0;padding:18px;} @media print{body{padding:0;}}</style></head>
+  <body>${html}<script>window.onload=()=>window.print();<\/script><div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></div>
+<nav class="seo-related" aria-label="Related calculators" style="max-width:1040px;margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25)"><h2 style="font-size:16px;margin:0 0 8px" data-en="Related calculators" data-fr="Calculateurs connexes" data-zh="相关计算器" data-es="Calculadoras relacionadas">Related calculators</h2><ul style="margin:0;padding-left:18px;line-height:1.9"><li><a href="generator-motor-starting-calculator.html" data-en="Generator &amp; Transformer — Max DOL Motor HP" data-fr="Génératrice et transformateur — HP max démarrage direct" data-zh="发电机与变压器最大直接启动电机 HP" data-es="Generador y transformador — HP máx arranque directo">Generator &amp; Transformer — Max DOL Motor HP</a></li><li><a href="cable-tray-calculator.html" data-en="Cable Tray Fill" data-fr="Remplissage des chemins de câbles" data-zh="电缆桥架填充" data-es="Llenado de bandeja portacables">Cable Tray Fill</a></li><li><a href="voltage_drop_calculator.html" data-en="Voltage Drop" data-fr="Chute de tension" data-zh="电压降" data-es="Caída de tensión">Voltage Drop</a></li><li><a href="load-diagram.html" data-en="Plant Load Single-Line" data-fr="Schéma unifilaire des charges" data-zh="工厂负荷单线图" data-es="Unifilar de carga de la planta">Plant Load Single-Line</a></li><li><a href="transformer_sizing_tool.html" data-en="Small Transformer — Cable Sizing &amp; Protection" data-fr="Petit transformateur — Câbles et protection" data-zh="小型变压器 — 电缆选型 &amp; 保护" data-es="Transformador pequeño — dimensionamiento de cables &amp; protección">Small Transformer — Cable Sizing &amp; Protection</a></li><li><a href="index.html" data-en="All OhmZone calculators — Canada / CSA / ASHRAE" data-fr="Tous les calculateurs OhmZone — Canada / CSA / ASHRAE" data-zh="全部 OhmZone 计算器 — Canada / CSA / ASHRAE" data-es="Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav></body></html>`);
+  w.document.close();
+});
+
+/* ===== report template upload ===== */
+let uploadedTemplateBuffer = null, uploadedTemplateName = "";
+document.getElementById("templateFile").addEventListener("change", (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev)=>{ uploadedTemplateBuffer = ev.target.result; uploadedTemplateName = file.name; inspectTemplate(file.name); };
+  reader.readAsArrayBuffer(file);
+});
+function templateTagValues(d){
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  const g = (d.groundOn && d.ground) ? d.ground : null;
+  return {
+    tag: d.tag || L.untitledTag, date: today,
+    srcV: fmt(d.srcV,0)+" V", srcIsc: fmt(d.srcIsc,0)+" A",
+    kva: String(d.kva), v2: fmt(d.V2,0)+" V",
+    iscFinal: fmt(d.IscFinal/1000,2)+" kA", xrFinal: fmt(d.XRfinal,2),
+    kappa: fmt(d.kappa,3), peak: fmt(d.peak/1000,2)+" kA",
+    groundType: g ? (g.type==='hrg'?L.optHrg:(g.type==='lrg'?L.optLrg:L.optSolid)) : "—",
+    ngrR: (g && g.type!=='solid') ? fmt(g.R_ngr,2)+" Ω" : "—",
+    groundFaultI: (g && g.type!=='solid') ? fmt(g.Ig,3)+" A" : "—"
+  };
+}
+function showTemplateStatus(msg, color){ const el=$("templateStatus"); if(el){ el.textContent=msg; el.style.color=color||"var(--trace)"; } }
+function inspectTemplate(fileName){
+  const L = UI[currentLang];
+  const known = Object.keys(templateTagValues(window._lastResults || {srcV:0,srcIsc:0,kva:0,V2:0,IscFinal:0,XRfinal:0,kappa:0,peak:0}));
+  try{
+    const zip = new PizZip(uploadedTemplateBuffer);
+    let xml = "";
+    Object.keys(zip.files).forEach(name=>{
+      if(/^word\/(document|header\d*|footer\d*)\.xml$/.test(name)) xml += zip.files[name].asText();
+    });
+    const plain = xml.replace(/<[^>]+>/g, "");
+    const found = known.filter(k => plain.includes("{"+k+"}"));
+    const missing = known.filter(k => !found.includes(k));
+    const allTags = [...plain.matchAll(/\{([a-zA-Z0-9_]+)\}/g)].map(m=>m[1]);
+    const unknown = [...new Set(allTags.filter(t => !known.includes(t)))];
+    let msg = L.templateLoadedMsg.replace("{name}", fileName) + " — ";
+    let color = "var(--trace)";
+    if(found.length === 0){ msg += L.templateNoTagsFound; color = "var(--alarm)"; }
+    else {
+      msg += L.templateTagsFound.replace("{n}", found.length).replace("{total}", known.length);
+      if(missing.length) msg += " " + L.templateTagsMissing.replace("{list}", missing.join(", "));
+      if(unknown.length){ msg += " " + L.templateTagsUnknown.replace("{list}", unknown.join(", ")); color = "var(--warn)"; }
+      if(missing.length && !unknown.length) color = "var(--warn)";
+    }
+    showTemplateStatus(msg, color);
+  } catch(err){
+    console.error(err);
+    showTemplateStatus(L.templateErrorMsg + " " + (err.message||""), "var(--alarm)");
+  }
+}
+function exportWithTemplate(d){
+  const L = UI[currentLang];
+  try{
+    const zip = new PizZip(uploadedTemplateBuffer);
+    const docx = new window.docxtemplater(zip, { paragraphLoop:true, linebreaks:true, nullGetter:p=>"«"+(p.value||"?")+"»" });
+    docx.render(templateTagValues(d));
+    const out = docx.getZip().generate({ type:"blob", mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+    const url = URL.createObjectURL(out);
+    const a = document.createElement("a"); a.href=url; a.download="short_circuit_study.docx";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 2000);
+    showTemplateStatus(L.templateExportOk, "var(--trace)");
+  } catch(err){
+    console.error(err);
+    let detail = err.message || String(err);
+    if(err.properties && err.properties.errors && err.properties.errors.length){
+      detail = err.properties.errors.map(e=>(e.properties&&e.properties.explanation?e.properties.explanation:e.message)).join(" · ");
+    }
+    showTemplateStatus(L.templateErrorMsg+" "+detail, "var(--alarm)");
+    alert(L.templateErrorMsg+"\n\n"+detail);
+    exportWithBuiltInLayout(d);
+  }
+}
+function exportWithBuiltInLayout(d){
+  const html = buildReportPageHTML(d, $('includeLedger').checked, $('includeLogo').checked);
+  const doc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><meta charset="utf-8"><title>Short-Circuit Study</title>
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--></head><body>${html}</body></html>`;
+  downloadBlob(doc, "application/msword", "short_circuit_study.doc");
+}
+document.getElementById('exportWordBtn').addEventListener('click', () => {
+  const d = window._lastResults;
+  if(!d) return;
+  d.tag = $('eqTag').value.trim();
+  if(uploadedTemplateBuffer) exportWithTemplate(d); else exportWithBuiltInLayout(d);
+});
+
+document.getElementById('exportExcelBtn').addEventListener('click', () => {
+  const d = window._lastResults;
+  if(!d) return;
+  d.tag = $('eqTag').value.trim();
+  const L = UI[currentLang];
+  const wb = XLSX.utils.book_new();
+  const main = [
+    [L.repInputData,""],
+    [L.lblTag, d.tag || L.untitledTag], [L.xlsMethod, "IEEE 551 / ANSI C37, " + L.xlsMethodDesc],
+    [L.xlsSrcV, fmt(d.srcV,0)], [L.xlsSrcIsc, fmt(d.srcIsc,0)], [L.xlsSrcXR, fmt(d.srcXR,2)],
+    [L.xlsPriCableIncl, d.c1on ? L.yes : L.no],
+    [L.xlsXfmrRating, d.kva], [L.xlsXfmrType, d.dry ? L.dryType : L.liquidFilled],
+    [L.xlsZUsed, fmt(d.Zpct,2)], [L.xlsXRUsed, fmt(d.XR,2)], [L.xlsZSource, d.overridden ? L.nameplateSrc : L.typicalSrc],
+    [L.xlsSecV, fmt(d.V2,0)], [L.xlsSecCableIncl, d.c2on ? L.yes : L.no],
+    ["",""], [L.repResults,""],
+    [L.xlsIscBus, fmt(d.IscBus,0)], [L.xlsTotalZ, fmt(d.Zf,5)],
+    [L.xlsMaxIscA, fmt(d.IscFinal,0)], [L.xlsMaxIscKa, fmt(d.IscFinal/1000,2)],
+    [L.xlsResultingXR, fmt(d.XRfinal,2)], [L.xlsKappa, fmt(d.kappa,3)], [L.xlsPeak, fmt(d.peak/1000,2)]
+  ];
+  if(d.groundOn && d.ground){
+    const g = d.ground;
+    main.push(["",""]); main.push([L.groundStepTitle,""]);
+    main.push([L.lblGroundType, g.type==='hrg'?L.optHrg:(g.type==='lrg'?L.optLrg:L.optSolid)]);
+    if(g.type!=='solid'){
+      main.push(["R_NGR (Ω)", fmt(g.R_ngr,3)]);
+      main.push(["I_g (A)", fmt(g.Ig,3)]);
+      if(g.type==='hrg' && g.Ic!==null){
+        main.push(["I_C (A)", fmt(g.Ic,3)]);
+        main.push(["I_R ≥ I_C", g.satisfiesIrIc?L.passWord:L.failWord]);
+      }
+    }
+  }
+  main.push(["",""]); main.push([L.xlsDisclaimerLbl, L.xlsDisclaimerBody]);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(main), "Short-Circuit Study");
+
+  if($('includeLedger').checked){
+    const led = [["#","Formula","Note"]];
+    buildLedgerSteps(d).forEach(s=>{
+      led.push([String(s.num).padStart(2,'0')+" — "+s.title,"",""]);
+      s.formula.split("\n").forEach(l=>{ if(l.trim()!=="") led.push(["", l, ""]); });
+      led.push(["","",s.note.replace(/<\/?b>/g,'')]); led.push(["","",""]);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(led), "Calculation Ledger");
+  }
+  XLSX.writeFile(wb, "short_circuit_study.xlsx");
+});
+
+/* ===================== i18n ===================== */
+let currentLang = 'en';
+const UI = {
+  en: {
+    titleH1: "Maximum Short-Circuit Current Study",
+    titleSub: "Point-of-interconnection → cable → transformer → cable, series R–X (ohmic) method",
+    lblDwg: "Dwg No.", lblScale: "Scale", lblMethod: "Method", lblRev: "Rev",
+    loadExampleTxt: "Load worked example",
+    step1Title: "Source / Point of Interconnection", step1Small: "Utility or upstream system data",
+    lblSrcV: "System voltage at POI (V, line-to-line)", lblSrcIsc: "Max 3φ sym. Isc at POI", lblUnit1: "Unit",
+    lblSrcXR: "X/R ratio at POI",
+    hintStep1: "If the utility gives only Isc with no X/R, <em>IEEE Std 242</em> notes a common conservative assumption of 12–15 for transmission-fed sources.",
+    step2Title: "Primary Cable", optionalTag1: "(optional)", step2Small: "Between POI and transformer primary",
+    lblLength1: "Length", lblUnit2: "Unit", lblCond1: "Conductor", lblRaceway1: "Raceway",
+    optCu1: "Copper", optAl1: "Aluminum", optSteel1: "Steel (magnetic)", optPvc1: "PVC (non-magnetic)",
+    lblSize1: "Conductor size", lblSets1: "Sets / phase (parallel)",
+    hintStep2: "Cable impedance <em>reduces</em> downstream Isc — every run added lengthens the total impedance path.",
+    step3Title: "Transformer", step3Small: "Size, secondary voltage, %Z / X-R",
+    lblRatingX: "Rating", lblConstruction: "Construction", optLiquid: "Liquid-filled", optDry: "Dry-type",
+    lblSecV: "Secondary voltage (V, L-L)", lblVendor: "Vendor family", refOnlyTag: "(reference only)",
+    optgLarge: "Large power (medium/high side)", optgDist: "Distribution class",
+    overrideLabel: "Use actual nameplate %Z / X-R instead of typical table",
+    lblZOverride: "Nameplate %Z", lblXROverride: "Nameplate X/R",
+    step4Title: "Secondary Cable", optionalTag2: "(optional)", step4Small: "Between transformer secondary and equipment",
+    lblLength2: "Length", lblUnit3: "Unit", lblCond2: "Conductor", lblRaceway2: "Raceway",
+    optCu2: "Copper", optAl2: "Aluminum", optSteel2: "Steel (magnetic)", optPvc2: "PVC (non-magnetic)",
+    lblSize2: "Conductor size", lblSets2: "Sets / phase (parallel)",
+    hintStep4: 'This is the cable feeding the "secondary equipment" — the final result below is the Isc it must be rated to interrupt.',
+    sldTitle: "Single-Line Diagram", sldTag: "updates live as components are added",
+    sldCapTxt: "ANSI/IEEE one-line symbols · schematic, not to scale",
+    resultTitle: "Result — Secondary Equipment", gaugeLbl: "kA symmetrical RMS",
+    lblStatFinal: "Max Isc, secondary equipment", lblStatXfmr: "Isc at transformer secondary bus",
+    lblStatZ: "Total Z to fault point", lblStatXR: "Resulting X/R",
+    lblStatPeak: "Peak asym. (crest) current", lblStatKappa: "κ (asymmetry factor)",
+    printBtnLabel: "🖨 Print / Save as PDF", exportWordLabel: "📄 Export study (Word)", exportBtnLabel: "📊 Export study (Excel)",
+    ledgerTitle: "Calculation Ledger", ledgerTag: "ohmic (Ω) method, all impedances referred to secondary voltage base",
+    footerNoteHtml: `<b>Method notes.</b> This tool sums resistance and reactance vectorially (not just impedance magnitudes) per the guidance in IEEE Std 242 (Buff Book) / IEEE Std 551 (Violet Book) recommended practice for short-circuit calculations in industrial and commercial power systems, then refers upstream impedance to the secondary voltage base using Z₂ = Z₁·(V₂/V₁)². Transformer %Z / X-R defaults are typical values consistent with ANSI/IEEE C57.12.00 and C57.12.26 standard impedance levels and the IEEE 242 suggested X/R table — they are <b>not</b> a specific manufacturer's factory test result; always substitute the nameplate %Z and X/R once a unit is selected (tolerance per ANSI/IEEE C57.12.00 §9 is ±7.5% for two-winding units, ±10% for autotransformers/3-winding units). Cable resistance and reactance values are taken from NEC Chapter 9, Table 9 (600 V cables, 3-phase, 60 Hz, 75°C, three single conductors in conduit) — the CSA C22.1 (Canadian Electrical Code Part I) Appendix D tables follow the same underlying methodology for Canadian installations; consult the applicable table directly for conductor sizes or configurations beyond this reference set. The peak (crest) asymmetrical current factor κ uses the IEC 60909-0 approximation κ = 1.02 + 0.98·e^(−3R/X); ANSI/IEEE C37.010 multiplying-factor tables should be used instead when sizing ANSI-rated switchgear. This tool is for preliminary planning only — a stamped short-circuit / coordination study by a qualified engineer is required before equipment is specified or purchased.`,
+    usingNameplate: "Using nameplate values:", typicalFor: "Typical for {kva} kVA {type}:", dryType: "dry-type", liquidFilled: "liquid-filled",
+    verifyMfr: "verify against the selected manufacturer's factory test report.",
+    ratingHintTxt: "Downstream equipment (breakers, switchgear, panelboards) at this bus should carry an interrupting/withstand rating of at least <b>{kA} kA</b> (next standard tier above the calculated {isc} kA) — confirm the exact requirement against the equipment's actual short-circuit rating basis (symmetrical vs. asymmetrical) and any series-rating or current-limiting fuse arrangement in use.",
+    step1Note: "series R + jX summation of complex impedance (not scalar |Z| addition), consistent with the recommended practice in IEEE Std 242 (Buff Book) / IEEE Std 551 (Violet Book) for industrial &amp; commercial short-circuit studies.",
+    methodLbl: "Method —", referenceLbl: "Reference —", basisLbl: "Basis —", formulaLbl: "Formula —",
+    step2LedgerTitle: "Primary cable impedance ({size}, {mat}, {conduit})",
+    lengthLbl: "length", parallelPhase: "parallel/phase",
+    cableRefNote: "resistance &amp; reactance per NEC Chapter 9, Table 9 (600 V cables, 3φ, 60 Hz, 75°C, three single conductors in conduit); CSA C22.1 (Canadian Electrical Code Part I) Appendix D applies the same series-impedance methodology for Canadian jurisdictions.",
+    step2TitleSkipped: "Primary cable — not included", step2SkippedNote: "Step skipped: source impedance carries forward unchanged.",
+    step3Title2: "Refer upstream impedance to secondary voltage base",
+    step3Note: "per-unit / ohmic-referral relationship for impedances viewed across an ideal transformer, standard to the per-unit and ohmic methods described in IEEE Std 551 §4.",
+    step4Title2: "Transformer impedance — {kva} kVA, {type} ({src})", nameplateValuesTag: "nameplate values", typicalTableTag: "typical table",
+    step4Note: "<b>Typical %Z</b> consistent with ANSI/IEEE C57.12.00 / C57.12.26 standard impedance levels (e.g. 5.75% for 750–2500 kVA distribution-class units); <b>typical X/R</b> per the IEEE Std 242 suggested-value table by kVA and voltage class. ANSI/IEEE C57.12.00 §9 sets nameplate tolerance at ±7.5% (two-winding) / ±10% (3-winding, autotransformer) — always substitute the factory test-report values when available.",
+    step5Title: "Impedance &amp; Isc at transformer secondary bus",
+    step5Note: "Maximum 3-phase symmetrical fault current available right at the transformer secondary terminals, before any secondary conductor is added.",
+    step6Title: "Secondary cable impedance ({size}, {mat}, {conduit})",
+    step6Note: "NEC Chapter 9, Table 9 / CSA C22.1 Appendix D methodology, same as Step 2.",
+    step6TitleSkipped: "Secondary cable — not included", step6SkippedNote: "Fault point taken directly at the transformer secondary bus.",
+    step7Title: "Maximum short-circuit current at secondary equipment", symRms: "symmetrical RMS",
+    step7Note: "This is the value the downstream overcurrent device / equipment bus must be rated to withstand and interrupt (equipment short-circuit current rating, e.g. per NEC/CEC 110.9–110.10 or the applicable CSA equipment standard).",
+    step8Title: "Peak asymmetrical (crest) current",
+    step8Note: "IEC 60909-0 §9.1.3.2 peak-current approximation. For sizing ANSI-rated switchgear, use the ANSI/IEEE C37.010 multiplying-factor tables instead, which are derived specifically for North American breaker interrupting/momentary duty.",
+    groundStepTitle: "Secondary Grounding", optionalTag3: "(optional)", step5Small: "Solid, low-resistance, or high-resistance neutral grounding",
+    lblGroundType: "Grounding type", optSolid: "Solidly grounded", optLrg: "Low-resistance grounded (LRG)", optHrg: "High-resistance grounded (HRG)",
+    lblNgrInputMode: "Specify NGR by", lblNgrR: "Neutral grounding resistor, R<sub>NGR</sub> (Ω)", lblNgrI: "Target maximum ground-fault current (A)",
+    lblIc: "System charging current, I<sub>C</sub> (A, optional)", lblNgrDuty: "Resistor duty rating",
+    hintStep5: "High-resistance grounding limits ground-fault current to a low value (typically a few amps up to ~10 A) so a first ground fault can be alarmed rather than tripped immediately — common on continuous-process MV/LV systems. Per IEEE 142 (Green Book) practice, the resistor should be sized so its current I<sub>R</sub> (≈V<sub>phase</sub>/R<sub>NGR</sub>) is not less than the system's own charging current I<sub>C</sub>, to avoid transient overvoltages from repeated arcing restrikes. CSA C22.1 Rule 10 covers the permitted use and marking requirements for high-resistance grounded systems in Canada — verify the applicable sub-rule and voltage-class limits for the current edition.",
+    hrgLabel: "High-resistance grounded (HRG).", lrgLabel: "Low-resistance grounded (LRG).",
+    ngrSummary: "R<sub>NGR</sub> = {r} Ω → estimated ground-fault current I<sub>g</sub> ≈ {ig} A.",
+    solidTitle: "Solidly grounded — full line-to-ground fault calculation not performed.", solidBody: "A rigorous line-to-ground fault current on a solidly grounded system requires the transformer's zero-sequence impedance (Z₀), which is not collected by this tool and can differ meaningfully from the positive-sequence impedance used for the 3-phase fault above depending on winding configuration and core construction. As a rough order-of-magnitude reference only, solidly grounded L-G fault current is often comparable to, and can exceed, the 3-phase fault value shown above — a dedicated sequence-impedance study is required for an actual L-G fault rating.",
+    irIcOkTitle: "Resistor current meets the I<sub>R</sub> ≥ I<sub>C</sub> criterion.", irIcOkBody: "I<sub>g</sub> ({ig} A) is greater than or equal to the entered charging current I<sub>C</sub> ({ic} A) — consistent with IEEE 142 practice for avoiding transient overvoltage from an intermittent (restriking) ground fault.",
+    irIcFailTitle: "Resistor current is below I<sub>C</sub> — review sizing.", irIcFailBody: "I<sub>g</sub> ({ig} A) is less than the entered charging current I<sub>C</sub> ({ic} A). Per IEEE 142 guidance this combination can allow transient overvoltages during an intermittent ground fault — consider a lower resistance (higher I<sub>g</sub>) or confirm the charging current estimate.",
+    irIcUnknownTitle: "System charging current not entered.", irIcUnknownBody: "Enter the system's charging current (from cable/cable-tray capacitance, or a manufacturer/utility estimate) to check the I<sub>R</sub> ≥ I<sub>C</sub> criterion recommended by IEEE 142 for HRG resistor sizing.",
+    hrgHighTitle: "Ground-fault current above typical HRG range.", hrgHighBody: "The calculated ground-fault current ({ig} A) is above the roughly 5–10 A range typical of alarm-only HRG design — confirm this is intentional (some HRG systems are designed up to ~25 A) and not simply a low resistor value entered by mistake.",
+    step9TitleSolid: "Line-to-ground fault (solidly grounded)", clauseSolid: "CSA C22.1 Rule 10",
+    step9NoteSolid: "Solidly grounded L-G fault current requires transformer zero-sequence impedance data not modeled by this tool — treat the note above as a planning-level flag only.",
+    solidFormulaNote: "L-G fault current not calculated — requires transformer Z₀ (zero-sequence impedance) data. See note above.",
+    step9TitleHrg: "Ground-fault current (HRG)", clauseHrg: "IEEE 142 / CSA C22.1 Rule 10",
+    step9NoteHrg: "The neutral grounding resistor dominates the fault-current loop impedance, so system R/X have only a minor effect on Ig. The I<sub>R</sub> ≥ I<sub>C</sub> check follows IEEE Std 142 (Green Book) guidance for avoiding restriking-ground-fault overvoltages on HRG systems.",
+    step9TitleLrg: "Ground-fault current (LRG)", clauseLrg: "IEEE 142 / CSA C22.1 Rule 10",
+    step9NoteLrg: "Low-resistance grounding is typically sized for selective ground-fault relay coordination (commonly in the 200–400 A range) rather than the alarm-only, restrike-overvoltage criterion used for HRG design.",
+    userEntered: "user entered", criterionMet: "criterion met", criterionNotMet: "criterion NOT met",
+    lblIncludeLedger: "Include Calculation Ledger in report", lblIncludeLogo: "Include OhmZone brand mark in report",
+    lblUploadTemplate: "Report template (.docx, optional)",
+    hintUploadTemplate: "Upload your firm's Word template to brand exports with it. The template must contain plain-text placeholders exactly as shown: {tag} {date} {srcV} {srcIsc} {kva} {v2} {iscFinal} {xrFinal} {kappa} {peak} {groundType} {ngrR} {groundFaultI}. Type each tag in one uninterrupted go — Word's autocorrect/spellcheck can split a tag across internal runs.",
+    templateLoadedMsg: "Template loaded: {name}", templateErrorMsg: "Could not read this file as a Word template — using the built-in layout instead.",
+    templateNoTagsFound: "no OhmZone placeholders found in this document.", templateTagsFound: "{n} of {total} placeholders found.",
+    templateTagsMissing: "Not present (will be left out): {list}.", templateTagsUnknown: "Unrecognised tags that will render as «name»: {list}.", templateExportOk: "Template export completed.",
+    repInputData: "Input Data", repResults: "Results", untitledTag: "(untitled)", tagLbl: "Tag",
+    lblTag: "Study / equipment tag",
+    xlsParam: "Parameter", xlsValue: "Value", xlsMethod: "Method", xlsMethodDesc: "ohmic (Ω) method, impedances referred to secondary voltage base",
+    xlsSrcV: "Source voltage (V)", xlsSrcIsc: "Source Isc (A)", xlsSrcXR: "Source X/R",
+    xlsPriCableIncl: "Primary cable included", xlsXfmrRating: "Transformer rating (kVA)", xlsXfmrType: "Transformer type",
+    xlsZUsed: "Transformer %Z used", xlsXRUsed: "Transformer X/R used", xlsZSource: "%Z / X/R source",
+    nameplateSrc: "Nameplate (user entered)", typicalSrc: "Typical value (ANSI/IEEE C57.12.00/C57.12.26)",
+    xlsSecV: "Secondary voltage (V)", xlsIscBus: "Isc at transformer secondary bus (A)", xlsSecCableIncl: "Secondary cable included",
+    xlsTotalZ: "Total Z to fault point (Ω)", xlsMaxIscA: "Max Isc, secondary equipment (A)", xlsMaxIscKa: "Max Isc, secondary equipment (kA)",
+    xlsResultingXR: "Resulting X/R", xlsKappa: "kappa (asymmetry factor)", xlsPeak: "Peak asymmetrical (crest) current (kA)",
+    xlsDisclaimerLbl: "Disclaimer", xlsDisclaimerBody: "This tool is for preliminary planning only — a stamped short-circuit / coordination study by a qualified engineer is required before equipment is specified or purchased.",
+    passWord: "PASS", failWord: "FAIL",
+    yes: "Yes", no: "No"
+  },
+  fr: {
+    titleH1: "Étude du courant de court-circuit maximal",
+    titleSub: "Point d'interconnexion → câble → transformateur → câble, méthode R–X série (ohmique)",
+    lblDwg: "N° dessin", lblScale: "Échelle", lblMethod: "Méthode", lblRev: "Rév.",
+    loadExampleTxt: "Charger l'exemple",
+    step1Title: "Source / Point d'interconnexion", step1Small: "Données du service public ou du réseau amont",
+    lblSrcV: "Tension du système au PDI (V, ligne à ligne)", lblSrcIsc: "Isc sym. 3φ max au PDI", lblUnit1: "Unité",
+    lblSrcXR: "Ratio X/R au PDI",
+    hintStep1: "Si le service public ne fournit que l'Isc sans X/R, la norme <em>IEEE Std 242</em> mentionne une hypothèse prudente courante de 12–15 pour les sources alimentées par transport.",
+    step2Title: "Câble primaire", optionalTag1: "(facultatif)", step2Small: "Entre le PDI et le primaire du transformateur",
+    lblLength1: "Longueur", lblUnit2: "Unité", lblCond1: "Conducteur", lblRaceway1: "Canalisation",
+    optCu1: "Cuivre", optAl1: "Aluminium", optSteel1: "Acier (magnétique)", optPvc1: "PVC (non magnétique)",
+    lblSize1: "Section du conducteur", lblSets1: "Ensembles / phase (parallèle)",
+    hintStep2: "L'impédance du câble <em>réduit</em> l'Isc en aval — chaque parcours ajouté allonge le chemin d'impédance total.",
+    step3Title: "Transformateur", step3Small: "Puissance, tension secondaire, %Z / X-R",
+    lblRatingX: "Puissance", lblConstruction: "Construction", optLiquid: "Rempli de liquide", optDry: "Type sec",
+    lblSecV: "Tension secondaire (V, L-L)", lblVendor: "Famille de fabricant", refOnlyTag: "(référence seulement)",
+    optgLarge: "Grande puissance (moyenne/haute tension)", optgDist: "Classe distribution",
+    overrideLabel: "Utiliser les valeurs réelles de plaque signalétique %Z / X-R au lieu du tableau typique",
+    lblZOverride: "%Z de plaque signalétique", lblXROverride: "X/R de plaque signalétique",
+    step4Title: "Câble secondaire", optionalTag2: "(facultatif)", step4Small: "Entre le secondaire du transformateur et l'équipement",
+    lblLength2: "Longueur", lblUnit3: "Unité", lblCond2: "Conducteur", lblRaceway2: "Canalisation",
+    optCu2: "Cuivre", optAl2: "Aluminium", optSteel2: "Acier (magnétique)", optPvc2: "PVC (non magnétique)",
+    lblSize2: "Section du conducteur", lblSets2: "Ensembles / phase (parallèle)",
+    hintStep4: "Il s'agit du câble alimentant l'« équipement secondaire » — le résultat final ci-dessous est l'Isc que celui-ci doit pouvoir interrompre.",
+    sldTitle: "Schéma unifilaire", sldTag: "se met à jour en direct à mesure que des composants sont ajoutés",
+    sldCapTxt: "Symboles unifilaires ANSI/IEEE · schématique, pas à l'échelle",
+    resultTitle: "Résultat — Équipement secondaire", gaugeLbl: "kA symétrique efficace",
+    lblStatFinal: "Isc max., équipement secondaire", lblStatXfmr: "Isc au jeu de barres secondaire du transformateur",
+    lblStatZ: "Z totale au point de défaut", lblStatXR: "X/R résultant",
+    lblStatPeak: "Courant de crête asymétrique", lblStatKappa: "κ (facteur d'asymétrie)",
+    printBtnLabel: "🖨 Imprimer / Enregistrer en PDF", exportWordLabel: "📄 Exporter l'étude (Word)", exportBtnLabel: "📊 Exporter l'étude (Excel)",
+    ledgerTitle: "Registre de calcul", ledgerTag: "méthode ohmique (Ω), toutes les impédances rapportées à la base de tension secondaire",
+    footerNoteHtml: `<b>Notes sur la méthode.</b> Cet outil additionne la résistance et la réactance de façon vectorielle (et non seulement les magnitudes d'impédance) selon les recommandations de la norme IEEE Std 242 (Buff Book) / IEEE Std 551 (Violet Book) pour les calculs de court-circuit dans les réseaux industriels et commerciaux, puis rapporte l'impédance amont à la base de tension secondaire à l'aide de Z₂ = Z₁·(V₂/V₁)². Les valeurs par défaut de %Z / X-R du transformateur sont des valeurs typiques conformes aux niveaux d'impédance normalisés ANSI/IEEE C57.12.00 et C57.12.26 et au tableau de valeurs suggérées X/R de la norme IEEE 242 — elles <b>ne sont pas</b> le résultat d'un essai d'usine d'un fabricant précis; substituez toujours les valeurs %Z et X/R de la plaque signalétique une fois l'unité sélectionnée (tolérance selon ANSI/IEEE C57.12.00 §9 : ±7,5 % pour les unités à deux enroulements, ±10 % pour les autotransformateurs/unités à 3 enroulements). Les valeurs de résistance et de réactance des câbles proviennent du NEC, chapitre 9, tableau 9 (câbles 600 V, triphasés, 60 Hz, 75 °C, trois conducteurs simples en conduit) — les tableaux de l'annexe D de la CSA C22.1 (Code canadien de l'électricité, Partie I) suivent la même méthodologie sous-jacente pour les installations canadiennes; consultez le tableau applicable directement pour les sections de conducteur ou configurations au-delà de cet ensemble de référence. Le facteur de courant de crête asymétrique κ utilise l'approximation CEI 60909-0 κ = 1,02 + 0,98·e^(−3R/X); les tableaux de facteurs multiplicateurs ANSI/IEEE C37.010 devraient plutôt être utilisés pour le dimensionnement d'appareillage à cote ANSI. Cet outil est destiné à la planification préliminaire seulement — une étude de court-circuit / coordination scellée par un ingénieur qualifié est requise avant de spécifier ou d'acheter l'équipement.`,
+    usingNameplate: "Utilisation des valeurs de plaque signalétique :", typicalFor: "Typique pour {kva} kVA {type} :", dryType: "type sec", liquidFilled: "rempli de liquide",
+    verifyMfr: "vérifiez auprès du rapport d'essai d'usine du fabricant sélectionné.",
+    ratingHintTxt: "L'équipement en aval (disjoncteurs, appareillage, panneaux) à ce jeu de barres devrait avoir une cote de coupure/tenue d'au moins <b>{kA} kA</b> (palier normalisé supérieur au {isc} kA calculé) — confirmez l'exigence exacte selon la base de la cote de court-circuit réelle de l'équipement (symétrique ou asymétrique) et tout arrangement de cote en série ou de fusible limiteur de courant utilisé.",
+    step1Note: "sommation vectorielle R + jX de l'impédance complexe (et non l'addition scalaire de |Z|), conforme à la pratique recommandée par la norme IEEE Std 242 (Buff Book) / IEEE Std 551 (Violet Book) pour les études de court-circuit industrielles et commerciales.",
+    methodLbl: "Méthode —", referenceLbl: "Référence —", basisLbl: "Base —", formulaLbl: "Formule —",
+    step2LedgerTitle: "Impédance du câble primaire ({size}, {mat}, {conduit})",
+    lengthLbl: "longueur", parallelPhase: "parallèle/phase",
+    cableRefNote: "résistance et réactance selon le NEC, chapitre 9, tableau 9 (câbles 600 V, triphasés, 60 Hz, 75 °C, trois conducteurs simples en conduit); l'annexe D de la CSA C22.1 (Code canadien de l'électricité, Partie I) applique la même méthodologie d'impédance série pour les juridictions canadiennes.",
+    step2TitleSkipped: "Câble primaire — non inclus", step2SkippedNote: "Étape ignorée : l'impédance de la source se poursuit inchangée.",
+    step3Title2: "Rapporter l'impédance amont à la base de tension secondaire",
+    step3Note: "relation de rapport par unité / ohmique pour les impédances vues à travers un transformateur idéal, standard aux méthodes par unité et ohmique décrites dans la norme IEEE Std 551 §4.",
+    step4Title2: "Impédance du transformateur — {kva} kVA, {type} ({src})", nameplateValuesTag: "valeurs de plaque signalétique", typicalTableTag: "tableau typique",
+    step4Note: "<b>%Z typique</b> conforme aux niveaux d'impédance normalisés ANSI/IEEE C57.12.00 / C57.12.26 (p. ex. 5,75 % pour les unités de classe distribution de 750–2500 kVA); <b>X/R typique</b> selon le tableau de valeurs suggérées de la norme IEEE Std 242 par kVA et classe de tension. ANSI/IEEE C57.12.00 §9 fixe la tolérance de plaque signalétique à ±7,5 % (deux enroulements) / ±10 % (3 enroulements, autotransformateur) — substituez toujours les valeurs du rapport d'essai d'usine lorsque disponibles.",
+    step5Title: "Impédance et Isc au jeu de barres secondaire du transformateur",
+    step5Note: "Courant de défaut symétrique triphasé maximal disponible directement aux bornes secondaires du transformateur, avant l'ajout d'un conducteur secondaire.",
+    step6Title: "Impédance du câble secondaire ({size}, {mat}, {conduit})",
+    step6Note: "Méthodologie du NEC, chapitre 9, tableau 9 / annexe D de la CSA C22.1, identique à l'étape 2.",
+    step6TitleSkipped: "Câble secondaire — non inclus", step6SkippedNote: "Le point de défaut est pris directement au jeu de barres secondaire du transformateur.",
+    step7Title: "Courant de court-circuit maximal à l'équipement secondaire", symRms: "symétrique efficace",
+    step7Note: "Il s'agit de la valeur que le dispositif de surintensité / jeu de barres en aval doit être en mesure de supporter et d'interrompre (cote de courant de court-circuit de l'équipement, p. ex. selon NEC/CCE 110.9–110.10 ou la norme CSA applicable à l'équipement).",
+    step8Title: "Courant de crête asymétrique",
+    step8Note: "Approximation du courant de crête CEI 60909-0 §9.1.3.2. Pour le dimensionnement d'appareillage à cote ANSI, utilisez plutôt les tableaux de facteurs multiplicateurs ANSI/IEEE C37.010, dérivés spécifiquement pour la cote de coupure/service momentané des disjoncteurs nord-américains.",
+    groundStepTitle: "Mise à la terre secondaire", optionalTag3: "(facultatif)", step5Small: "Mise à la terre du neutre solide, à basse résistance, ou à haute résistance",
+    lblGroundType: "Type de mise à la terre", optSolid: "Mise à la terre solide", optLrg: "Mise à la terre à basse résistance (LRG)", optHrg: "Mise à la terre à haute résistance (HRG)",
+    lblNgrInputMode: "Spécifier le NGR par", lblNgrR: "Résistance de mise à la terre du neutre, R<sub>NGR</sub> (Ω)", lblNgrI: "Courant de défaut à la terre maximal cible (A)",
+    lblIc: "Courant de charge capacitive du système, I<sub>C</sub> (A, facultatif)", lblNgrDuty: "Cote de service de la résistance",
+    hintStep5: "La mise à la terre à haute résistance limite le courant de défaut à la terre à une faible valeur (typiquement quelques ampères jusqu'à ~10 A) afin qu'un premier défaut à la terre puisse être signalé par alarme plutôt que déclenché immédiatement — courant sur les systèmes MT/BT à procédé continu. Selon la pratique de l'IEEE 142 (Green Book), la résistance devrait être dimensionnée pour que son courant I<sub>R</sub> (≈V<sub>phase</sub>/R<sub>NGR</sub>) ne soit pas inférieur au courant de charge capacitive propre du système I<sub>C</sub>, afin d'éviter les surtensions transitoires dues à des réamorçages répétés. La règle 10 de la CSA C22.1 couvre l'utilisation permise et les exigences de marquage pour les systèmes mis à la terre à haute résistance au Canada — vérifiez la sous-règle applicable et les limites de classe de tension pour l'édition en vigueur.",
+    hrgLabel: "Mise à la terre à haute résistance (HRG).", lrgLabel: "Mise à la terre à basse résistance (LRG).",
+    ngrSummary: "R<sub>NGR</sub> = {r} Ω → courant de défaut à la terre estimé I<sub>g</sub> ≈ {ig} A.",
+    solidTitle: "Mise à la terre solide — calcul complet du défaut ligne-terre non effectué.", solidBody: "Un calcul rigoureux du courant de défaut ligne-terre sur un système mis à la terre solidement nécessite l'impédance de séquence zéro (Z₀) du transformateur, qui n'est pas recueillie par cet outil et peut différer sensiblement de l'impédance de séquence positive utilisée pour le défaut triphasé ci-dessus selon la configuration des enroulements et la construction du noyau. À titre de référence d'ordre de grandeur seulement, le courant de défaut L-T d'un système mis à la terre solidement est souvent comparable à, et peut dépasser, la valeur de défaut triphasé indiquée ci-dessus — une étude d'impédance de séquence dédiée est requise pour une cote de défaut L-T réelle.",
+    irIcOkTitle: "Le courant de la résistance satisfait le critère I<sub>R</sub> ≥ I<sub>C</sub>.", irIcOkBody: "I<sub>g</sub> ({ig} A) est supérieur ou égal au courant de charge capacitive I<sub>C</sub> saisi ({ic} A) — conforme à la pratique de l'IEEE 142 pour éviter les surtensions transitoires dues à un défaut à la terre intermittent (réamorçage).",
+    irIcFailTitle: "Le courant de la résistance est inférieur à I<sub>C</sub> — révisez le dimensionnement.", irIcFailBody: "I<sub>g</sub> ({ig} A) est inférieur au courant de charge capacitive I<sub>C</sub> saisi ({ic} A). Selon les directives de l'IEEE 142, cette combinaison peut permettre des surtensions transitoires lors d'un défaut à la terre intermittent — envisagez une résistance plus faible (I<sub>g</sub> plus élevé) ou confirmez l'estimation du courant de charge capacitive.",
+    irIcUnknownTitle: "Courant de charge capacitive du système non saisi.", irIcUnknownBody: "Entrez le courant de charge capacitive du système (à partir de la capacitance des câbles/plateaux de câbles, ou une estimation du fabricant/distributeur) pour vérifier le critère I<sub>R</sub> ≥ I<sub>C</sub> recommandé par l'IEEE 142 pour le dimensionnement de la résistance HRG.",
+    hrgHighTitle: "Courant de défaut à la terre au-dessus de la plage HRG typique.", hrgHighBody: "Le courant de défaut à la terre calculé ({ig} A) est au-dessus de la plage typique d'environ 5–10 A d'une conception HRG à alarme seulement — confirmez que ceci est intentionnel (certains systèmes HRG sont conçus jusqu'à ~25 A) et non simplement une valeur de résistance faible saisie par erreur.",
+    step9TitleSolid: "Défaut ligne-terre (mise à la terre solide)", clauseSolid: "CSA C22.1 Règle 10",
+    step9NoteSolid: "Le courant de défaut L-T d'un système mis à la terre solidement nécessite les données d'impédance de séquence zéro (Z₀) du transformateur, non modélisées par cet outil — traitez la note ci-dessus comme un signalement de niveau planification seulement.",
+    solidFormulaNote: "Courant de défaut L-T non calculé — nécessite les données Z₀ (impédance de séquence zéro) du transformateur. Voir la note ci-dessus.",
+    step9TitleHrg: "Courant de défaut à la terre (HRG)", clauseHrg: "IEEE 142 / CSA C22.1 Règle 10",
+    step9NoteHrg: "La résistance de mise à la terre du neutre domine l'impédance de la boucle de courant de défaut, donc les R/X du système n'ont qu'un effet mineur sur Ig. La vérification I<sub>R</sub> ≥ I<sub>C</sub> suit les directives de l'IEEE Std 142 (Green Book) pour éviter les surtensions de défaut à la terre par réamorçage sur les systèmes HRG.",
+    step9TitleLrg: "Courant de défaut à la terre (LRG)", clauseLrg: "IEEE 142 / CSA C22.1 Règle 10",
+    step9NoteLrg: "La mise à la terre à basse résistance est généralement dimensionnée pour la coordination sélective des relais de défaut à la terre (couramment dans la plage de 200–400 A) plutôt que le critère de surtension par réamorçage à alarme seulement utilisé pour la conception HRG.",
+    userEntered: "saisi par l'utilisateur", criterionMet: "critère satisfait", criterionNotMet: "critère NON satisfait",
+    lblIncludeLedger: "Inclure le registre de calcul dans le rapport", lblIncludeLogo: "Inclure la marque OhmZone dans le rapport",
+    lblUploadTemplate: "Modèle de rapport (.docx, facultatif)",
+    hintUploadTemplate: "Téléversez le modèle Word de votre entreprise pour habiller les exports. Le modèle doit contenir des espaces réservés en texte brut exactement comme indiqué : {tag} {date} {srcV} {srcIsc} {kva} {v2} {iscFinal} {xrFinal} {kappa} {peak} {groundType} {ngrR} {groundFaultI}. Saisissez chaque balise d'un seul coup — le correcteur/la vérification orthographique de Word peut diviser une balise.",
+    templateLoadedMsg: "Modèle chargé : {name}", templateErrorMsg: "Impossible de lire ce fichier comme modèle Word — utilisation de la mise en page intégrée à la place.",
+    templateNoTagsFound: "aucun espace réservé OhmZone trouvé dans ce document.", templateTagsFound: "{n} espaces réservés sur {total} trouvés.",
+    templateTagsMissing: "Absents (seront omis) : {list}.", templateTagsUnknown: "Balises non reconnues qui s'afficheront comme «nom» : {list}.", templateExportOk: "Export du modèle terminé.",
+    repInputData: "Données d'entrée", repResults: "Résultats", untitledTag: "(sans titre)", tagLbl: "Repère",
+    lblTag: "Repère de l'étude / de l'équipement",
+    xlsParam: "Paramètre", xlsValue: "Valeur", xlsMethod: "Méthode", xlsMethodDesc: "méthode ohmique (Ω), impédances rapportées à la base de tension secondaire",
+    xlsSrcV: "Tension source (V)", xlsSrcIsc: "Isc source (A)", xlsSrcXR: "X/R source",
+    xlsPriCableIncl: "Câble primaire inclus", xlsXfmrRating: "Puissance du transformateur (kVA)", xlsXfmrType: "Type de transformateur",
+    xlsZUsed: "%Z du transformateur utilisé", xlsXRUsed: "X/R du transformateur utilisé", xlsZSource: "Source %Z / X/R",
+    nameplateSrc: "Plaque signalétique (saisie par l'utilisateur)", typicalSrc: "Valeur typique (ANSI/IEEE C57.12.00/C57.12.26)",
+    xlsSecV: "Tension secondaire (V)", xlsIscBus: "Isc au jeu de barres secondaire (A)", xlsSecCableIncl: "Câble secondaire inclus",
+    xlsTotalZ: "Z totale au point de défaut (Ω)", xlsMaxIscA: "Isc max., équipement secondaire (A)", xlsMaxIscKa: "Isc max., équipement secondaire (kA)",
+    xlsResultingXR: "X/R résultant", xlsKappa: "kappa (facteur d'asymétrie)", xlsPeak: "Courant de crête asymétrique (kA)",
+    xlsDisclaimerLbl: "Avis", xlsDisclaimerBody: "Cet outil est destiné à la planification préliminaire seulement — une étude de court-circuit / coordination scellée par un ingénieur qualifié est requise avant de spécifier ou d'acheter l'équipement.",
+    passWord: "CONFORME", failWord: "NON CONFORME",
+    yes: "Oui", no: "Non"
+  }
+,zh:{"titleH1":"最大短路电流研究","titleSub":"并网点 → 电缆 → 变压器 → 电缆，串联 R–X（欧姆）方法","lblDwg":"图号","lblScale":"比例","lblMethod":"方法","lblRev":"版次","loadExampleTxt":"加载完整算例","step1Title":"电源 / 并网点","step1Small":"公用事业或上游系统数据","lblSrcV":"POI 处系统电压（V，线电压）","lblSrcIsc":"POI 处最大 3φ 对称 Isc","lblUnit1":"单位","lblSrcXR":"POI 处 X/R 比","hintStep1":"如果供电公司只给出 Isc 而未给出 X/R，<em>IEEE Std 242</em> 指出，对于输电供电的电源，常用的保守假设为 12–15。","step2Title":"一次电缆","optionalTag1":"（可选）","step2Small":"POI 与变压器一次侧之间","lblLength1":"长度","lblUnit2":"单位","lblCond1":"导线","lblRaceway1":"线槽","optCu1":"铜","optAl1":"铝","optSteel1":"钢（磁性）","optPvc1":"PVC（非磁性）","lblSize1":"导线规格","lblSets1":"每相组数（并联）","hintStep2":"电缆阻抗<em>降低</em>下游 Isc — 每增加一段线路，总阻抗路径都会变长。","step3Title":"变压器","step3Small":"容量、二次电压、%Z / X-R","lblRatingX":"额定值","lblConstruction":"结构","optLiquid":"油浸式","optDry":"干式","lblSecV":"二次电压 (V, L-L)","lblVendor":"厂商系列","refOnlyTag":"（仅供参考）","optgLarge":"大功率（中/高压侧）","optgDist":"配电等级","overrideLabel":"使用铭牌实际 %Z / X-R，而非典型值表","lblZOverride":"铭牌 %Z","lblXROverride":"铭牌 X/R","step4Title":"二次侧电缆","optionalTag2":"（可选）","step4Small":"变压器二次侧与设备之间","lblLength2":"长度","lblUnit3":"单位","lblCond2":"导线","lblRaceway2":"线槽","optCu2":"铜","optAl2":"铝","optSteel2":"钢（磁性）","optPvc2":"PVC（非磁性）","lblSize2":"导线规格","lblSets2":"每相组数（并联）","hintStep4":"这是为“二次设备”供电的电缆——下方最终结果是它必须额定开断的 Isc。","sldTitle":"单线图","sldTag":"添加组件时实时更新","sldCapTxt":"ANSI/IEEE 单线图符号 · 示意图，未按比例","resultTitle":"结果 — 二次设备","gaugeLbl":"kA 对称 RMS","lblStatFinal":"最大 Isc，二次侧设备","lblStatXfmr":"变压器二次侧母线处 Isc","lblStatZ":"至故障点的总 Z","lblStatXR":"所得 X/R","lblStatPeak":"峰值非对称（波峰）电流","lblStatKappa":"κ（不对称系数）","printBtnLabel":"🖨 打印 / 保存为 PDF","exportWordLabel":"📄 导出研究 (Word)","exportBtnLabel":"📊 导出研究 (Excel)","ledgerTitle":"计算台账","ledgerTag":"欧姆 (Ω) 法，所有阻抗折算至二次侧电压基准","footerNoteHtml":"<b>方法说明。</b>本工具按 IEEE Std 242（Buff Book）/ IEEE Std 551（Violet Book）关于工业和商业电力系统短路计算的推荐做法指引，将电阻与电抗按矢量相加（而非仅相加阻抗幅值），再用 Z₂ = Z₁·(V₂/V₁)² 将上游阻抗折算到二次电压基准。变压器 %Z / X-R 默认值为与 ANSI/IEEE C57.12.00 和 C57.12.26 标准阻抗水平及 IEEE 242 建议 X/R 表一致的典型值——它们<b>不是</b>某一制造商的出厂试验结果；选定机组后务必代入铭牌 %Z 和 X/R（ANSI/IEEE C57.12.00 §9 的容差为双绕组机组 ±7.5%、自耦变压器/3 绕组机组 ±10%）。电缆电阻和电抗值取自 NEC 第 9 章表 9（600 V 电缆、3 相、60 Hz、75°C、导管内三根单芯导线）——CSA C22.1（加拿大电气规范第 I 部分）附录 D 表格对加拿大安装采用相同的基本方法；超出此参考集的导线规格或配置，请直接查阅适用表格。峰值（波峰）非对称电流系数 κ 采用 IEC 60909-0 近似式 κ = 1.02 + 0.98·e^(−3R/X)；选型 ANSI 额定开关设备时应改用 ANSI/IEEE C37.010 倍率表。本工具仅供初步规划——在规定或采购设备之前，必须由有资质工程师完成盖章的短路/配合研究。","usingNameplate":"使用铭牌值：","typicalFor":"{kva} kVA {type} 的典型值：","dryType":"干式","liquidFilled":"充液式","verifyMfr":"根据所选制造商的工厂试验报告核实。","ratingHintTxt":"该母线处的下游设备（断路器、开关设备、配电盘）应具有至少 <b>{kA} kA</b> 的分断/耐受额定值（计算值 {isc} kA 之上的下一标准等级）——请对照设备实际的短路额定依据（对称与非对称）以及所用的串联额定或限流熔断器布置，确认确切要求。","step1Note":"复阻抗的串联 R + jX 求和（非标量 |Z| 相加），符合 IEEE Std 242（Buff Book）/ IEEE Std 551（Violet Book）对工业 &amp; 商业短路研究的推荐做法。","methodLbl":"方法 —","referenceLbl":"参考 —","basisLbl":"依据 —","formulaLbl":"公式——","step2LedgerTitle":"一次电缆阻抗（{size}，{mat}，{conduit}）","lengthLbl":"长度","parallelPhase":"并联/相","cableRefNote":"按 NEC 第 9 章表 9 的电阻 &amp; 电抗（600 V 电缆，3φ，60 Hz，75°C，导管内三根单芯导线）；CSA C22.1（加拿大电气规范第 I 部分）附录 D 对加拿大辖区采用相同的串联阻抗方法。","step2TitleSkipped":"一次电缆——不包含","step2SkippedNote":"跳过此步：电源阻抗保持不变并向前传递。","step3Title2":"将上游阻抗折算到二次电压基准","step3Note":"透过理想变压器观察阻抗的标幺值 / 欧姆折算关系，是 IEEE Std 551 §4 所述标幺法和欧姆法的标准关系。","step4Title2":"变压器阻抗——{kva} kVA，{type}（{src}）","nameplateValuesTag":"铭牌值","typicalTableTag":"典型表","step4Note":"<b>典型 %Z</b> 与 ANSI/IEEE C57.12.00 / C57.12.26 标准阻抗水平一致（例如 750–2500 kVA 配电级机组为 5.75%）；<b>典型 X/R</b> 按 IEEE Std 242 按 kVA 和电压等级的建议值表。ANSI/IEEE C57.12.00 §9 将铭牌容差定为 ±7.5%（双绕组）/ ±10%（3 绕组、自耦变压器）——有出厂试验报告值时务必代入。","step5Title":"变压器二次侧母线处的阻抗 &amp; Isc","step5Note":"变压器二次侧端子处、尚未加入任何二次侧导线时的最大 3 相对称故障电流。","step6Title":"二次侧电缆阻抗 ({size}, {mat}, {conduit})","step6Note":"NEC 第 9 章，表 9 / CSA C22.1 附录 D 方法，与第 2 步相同。","step6TitleSkipped":"二次侧电缆 — 不包含","step6SkippedNote":"故障点直接取在变压器二次侧母线处。","step7Title":"二次侧设备处最大短路电流","symRms":"对称 RMS","step7Note":"这是下游过电流装置/设备母线必须额定承受和开断的数值（设备短路电流额定值，例如按 NEC/CEC 110.9–110.10 或适用的 CSA 设备标准）。","step8Title":"峰值非对称（波峰）电流","step8Note":"IEC 60909-0 §9.1.3.2 峰值电流近似。对于 ANSI 额定开关设备的选型，请改用 ANSI/IEEE C37.010 倍增系数表，该表专为北美断路器开断/瞬时耐受工况导出。","groundStepTitle":"二次侧接地","optionalTag3":"（可选）","step5Small":"直接接地、低电阻或高电阻中性点接地","lblGroundType":"接地类型","optSolid":"直接接地","optLrg":"低电阻接地 (LRG)","optHrg":"高电阻接地（HRG）","lblNgrInputMode":"NGR 指定方式","lblNgrR":"中性点接地电阻，R<sub>NGR</sub> (Ω)","lblNgrI":"目标最大接地故障电流（A）","lblIc":"系统充电电流，I<sub>C</sub>（A，可选）","lblNgrDuty":"电阻额定占空比","hintStep5":"高电阻接地将接地故障电流限制在低值（通常为数安培至约 10 A），使首次接地故障可以报警而非立即跳闸——在连续工艺的 MV/LV 系统中常见。按 IEEE 142（Green Book）做法，电阻器的选型应使其电流 I<sub>R</sub>（≈V<sub>phase</sub>/R<sub>NGR</sub>）不小于系统自身的充电电流 I<sub>C</sub>，以避免反复电弧重燃引起的暂态过电压。CSA C22.1 规则 10 规定了加拿大高电阻接地系统的允许使用和标识要求——请核实当前版本适用的子规则和电压等级限值。","hrgLabel":"高电阻接地（HRG）。","lrgLabel":"低电阻接地 (LRG)。","ngrSummary":"R<sub>NGR</sub> = {r} Ω → 估算接地故障电流 I<sub>g</sub> ≈ {ig} A。","solidTitle":"直接接地 — 未进行完整的线对地故障计算。","solidBody":"在直接接地系统上严格计算相对地故障电流需要变压器的零序阻抗（Z₀），本工具不收集该值，且视绕组配置和铁芯构造，它可能与上述 3 相故障所用的正序阻抗有明显差异。仅作数量级粗略参考，直接接地 L-G 故障电流通常与上方所示 3 相故障值相当，并可能超过它——实际 L-G 故障额定值需要专门的序阻抗研究。","irIcOkTitle":"电阻电流满足 I<sub>R</sub> ≥ I<sub>C</sub> 判据。","irIcOkBody":"I<sub>g</sub>（{ig} A）大于或等于所输入的充电电流 I<sub>C</sub>（{ic} A）——与 IEEE 142 避免间歇性（重燃）接地故障暂态过电压的做法一致。","irIcFailTitle":"电阻电流低于 I<sub>C</sub>——请审查选型计算。","irIcFailBody":"I<sub>g</sub>（{ig} A）小于所输入的充电电流 I<sub>C</sub>（{ic} A）。按 IEEE 142 指导，这种组合在间歇性接地故障时可能产生暂态过电压——请考虑更低的电阻（更高的 I<sub>g</sub>）或确认充电电流估算。","irIcUnknownTitle":"未输入系统充电电流。","irIcUnknownBody":"请输入系统充电电流（来自电缆/电缆桥架电容，或制造商/电力公司估算），以校核 IEEE 142 为 HRG 电阻选型推荐的 I<sub>R</sub> ≥ I<sub>C</sub> 判据。","hrgHighTitle":"接地故障电流高于典型 HRG 范围。","hrgHighBody":"计算的接地故障电流（{ig} A）高于仅报警 HRG 设计典型的约 5–10 A 范围——请确认这是否有意（有些 HRG 系统设计最高约 25 A），而不是误输入了过低的电阻值。","step9TitleSolid":"相对地故障（直接接地）","clauseSolid":"CSA C22.1 规则 10","step9NoteSolid":"直接接地单相接地故障电流需要本工具未建模的变压器零序阻抗数据——上述注记仅作规划层面的提示。","solidFormulaNote":"未计算 L-G 故障电流 — 需要变压器 Z₀（零序阻抗）数据。见上方注。","step9TitleHrg":"接地故障电流（HRG）","clauseHrg":"IEEE 142 / CSA C22.1 规则 10","step9NoteHrg":"中性点接地电阻主导故障电流回路阻抗，因此系统 R/X 对 Ig 影响很小。I<sub>R</sub> ≥ I<sub>C</sub> 检查遵循 IEEE Std 142（Green Book）关于避免 HRG 系统上重燃接地故障过电压的指导。","step9TitleLrg":"接地故障电流（LRG）","clauseLrg":"IEEE 142 / CSA C22.1 规则 10","step9NoteLrg":"低电阻接地通常按接地故障继电器选择性配合来选型（通常在 200–400 A 范围），而不是 HRG 设计所用的仅报警、重燃过电压准则。","userEntered":"用户输入","criterionMet":"满足判据","criterionNotMet":"未满足判据","lblIncludeLedger":"在报告中包含计算明细账","lblIncludeLogo":"在报告中包含 OhmZone 品牌标志","lblUploadTemplate":"报告模板 (.docx，可选)","hintUploadTemplate":"上传您公司的 Word 模板，用其为导出文件加品牌。模板必须包含与所示完全一致的纯文本占位符：{tag} {date} {srcV} {srcIsc} {kva} {v2} {iscFinal} {xrFinal} {kappa} {peak} {groundType} {ngrR} {groundFaultI}。每个标签须一气呵成地输入，不得中断——Word 的自动更正/拼写检查可能把标签拆分到多个内部文本段中。","templateLoadedMsg":"模板已加载：{name}","templateErrorMsg":"无法将此文件读取为 Word 模板——改用内置布局。","templateNoTagsFound":"本文档中未找到 OhmZone 占位符。","templateTagsFound":"找到 {n} / {total} 个占位符。","templateTagsMissing":"不存在（将省略）：{list}。","templateTagsUnknown":"将显示为 «name» 的未识别标签：{list}。","templateExportOk":"模板导出完成。","repInputData":"输入数据","repResults":"结果","untitledTag":"（未命名）","tagLbl":"位号","lblTag":"研究 / 设备位号","xlsParam":"参数","xlsValue":"值","xlsMethod":"方法","xlsMethodDesc":"欧姆 (Ω) 法，阻抗折算至二次侧电压基准","xlsSrcV":"电源电压 (V)","xlsSrcIsc":"电源 Isc (A)","xlsSrcXR":"电源 X/R","xlsPriCableIncl":"包含一次电缆","xlsXfmrRating":"变压器额定值 (kVA)","xlsXfmrType":"变压器类型","xlsZUsed":"使用的变压器 %Z","xlsXRUsed":"使用的变压器 X/R","xlsZSource":"%Z / X/R 来源","nameplateSrc":"铭牌（用户输入）","typicalSrc":"典型值 (ANSI/IEEE C57.12.00/C57.12.26)","xlsSecV":"二次电压 (V)","xlsIscBus":"变压器二次侧母线处 Isc (A)","xlsSecCableIncl":"包含二次侧电缆","xlsTotalZ":"至故障点的总 Z (Ω)","xlsMaxIscA":"最大 Isc，二次侧设备 (A)","xlsMaxIscKa":"最大 Isc，二次侧设备 (kA)","xlsResultingXR":"所得 X/R","xlsKappa":"kappa（不对称系数）","xlsPeak":"峰值非对称（波峰）电流 (kA)","xlsDisclaimerLbl":"免责声明","xlsDisclaimerBody":"本工具仅用于初步规划——在指定或采购设备之前，需要有资质工程师出具盖章的短路/配合研究报告。","passWord":"通过","failWord":"不合格","yes":"是","no":"否"},es:{"titleH1":"Estudio de corriente máxima de cortocircuito","titleSub":"Punto de interconexión → cable → transformador → cable, método serie R–X (óhmico)","lblDwg":"N.º de plano","lblScale":"Escala","lblMethod":"Método","lblRev":"Rev","loadExampleTxt":"Cargar ejemplo resuelto","step1Title":"Fuente / punto de interconexión","step1Small":"Datos de la empresa eléctrica o del sistema aguas arriba","lblSrcV":"Tensión del sistema en el POI (V, línea a línea)","lblSrcIsc":"Isc sim. 3φ máx. en el POI","lblUnit1":"Unidad","lblSrcXR":"Relación X/R en el POI","hintStep1":"Si la empresa eléctrica solo da Isc sin X/R, <em>IEEE Std 242</em> señala una suposición conservadora común de 12–15 para fuentes alimentadas desde transmisión.","step2Title":"Cable primario","optionalTag1":"(opcional)","step2Small":"Entre el POI y el primario del transformador","lblLength1":"Longitud","lblUnit2":"Unidad","lblCond1":"Conductor","lblRaceway1":"Canalización","optCu1":"Cobre","optAl1":"Aluminio","optSteel1":"Acero (magnético)","optPvc1":"PVC (no magnético)","lblSize1":"Calibre del conductor","lblSets1":"Conjuntos / fase (en paralelo)","hintStep2":"La impedancia del cable <em>reduce</em> la Isc aguas abajo: cada tramo añadido alarga la ruta total de impedancia.","step3Title":"Transformador","step3Small":"Tamaño, tensión secundaria, %Z / X-R","lblRatingX":"Valor nominal","lblConstruction":"Construcción","optLiquid":"Sumergido en líquido","optDry":"Tipo seco","lblSecV":"Tensión secundaria (V, L-L)","lblVendor":"Familia del fabricante","refOnlyTag":"(solo como referencia)","optgLarge":"Gran potencia (lado de media/alta tensión)","optgDist":"Clase de distribución","overrideLabel":"Usar el %Z / X-R real de placa en lugar de la tabla típica","lblZOverride":"%Z de placa","lblXROverride":"X/R de placa","step4Title":"Cable secundario","optionalTag2":"(opcional)","step4Small":"Entre el secundario del transformador y el equipo","lblLength2":"Longitud","lblUnit3":"Unidad","lblCond2":"Conductor","lblRaceway2":"Canalización","optCu2":"Cobre","optAl2":"Aluminio","optSteel2":"Acero (magnético)","optPvc2":"PVC (no magnético)","lblSize2":"Calibre del conductor","lblSets2":"Conjuntos / fase (en paralelo)","hintStep4":"Este es el cable que alimenta el «equipo secundario»: el resultado final siguiente es el Isc que debe poder interrumpir según su clasificación.","sldTitle":"Diagrama unifilar","sldTag":"se actualiza en vivo al agregar componentes","sldCapTxt":"Símbolos unifilares ANSI/IEEE · esquemático, no a escala","resultTitle":"Resultado — Equipo secundario","gaugeLbl":"kA simétricos RMS","lblStatFinal":"Isc máx., equipo secundario","lblStatXfmr":"Isc en la barra secundaria del transformador","lblStatZ":"Z total hasta el punto de falla","lblStatXR":"X/R resultante","lblStatPeak":"Corriente pico asimétrica (cresta)","lblStatKappa":"κ (factor de asimetría)","printBtnLabel":"🖨 Imprimir / Guardar como PDF","exportWordLabel":"📄 Exportar estudio (Word)","exportBtnLabel":"📊 Exportar estudio (Excel)","ledgerTitle":"Registro de cálculo","ledgerTag":"método óhmico (Ω), todas las impedancias referidas a la base de tensión secundaria","footerNoteHtml":"<b>Notas del método.</b> Esta herramienta suma la resistencia y la reactancia vectorialmente (no solo las magnitudes de impedancia) según la guía de IEEE Std 242 (Buff Book) / IEEE Std 551 (Violet Book), práctica recomendada para cálculos de cortocircuito en sistemas eléctricos industriales y comerciales, y luego refiere la impedancia aguas arriba a la base de tensión secundaria mediante Z₂ = Z₁·(V₂/V₁)². Los valores predeterminados de %Z / X-R del transformador son valores típicos coherentes con los niveles de impedancia estándar de ANSI/IEEE C57.12.00 y C57.12.26 y con la tabla X/R sugerida de IEEE 242 — <b>no</b> son el resultado de la prueba de fábrica de un fabricante específico; sustituya siempre el %Z y la X/R de placa una vez seleccionada la unidad (la tolerancia según ANSI/IEEE C57.12.00 §9 es ±7.5% para unidades de dos devanados y ±10% para autotransformadores/unidades de 3 devanados). Los valores de resistencia y reactancia de cables se toman del NEC, Capítulo 9, Tabla 9 (cables de 600 V, 3 fases, 60 Hz, 75°C, tres conductores individuales en conducto) — las tablas del Apéndice D de CSA C22.1 (Código Eléctrico Canadiense, Parte I) siguen la misma metodología subyacente para instalaciones canadienses; consulte directamente la tabla aplicable para calibres o configuraciones de conductor fuera de este conjunto de referencia. El factor de corriente asimétrica de pico (cresta) κ usa la aproximación de IEC 60909-0 κ = 1.02 + 0.98·e^(−3R/X); para dimensionar equipos de maniobra con clasificación ANSI deben usarse en su lugar las tablas de factores multiplicadores de ANSI/IEEE C37.010. Esta herramienta es solo para planificación preliminar — antes de especificar o comprar equipos se requiere un estudio de cortocircuito/coordinación sellado por un ingeniero calificado.","usingNameplate":"Con valores de placa:","typicalFor":"Típico para {kva} kVA {type}:","dryType":"tipo seco","liquidFilled":"lleno de líquido","verifyMfr":"verifique con el informe de prueba de fábrica del fabricante seleccionado.","ratingHintTxt":"Los equipos aguas abajo (interruptores automáticos, aparamenta, tableros) en esta barra deberían tener una capacidad de interrupción/soporte de al menos <b>{kA} kA</b> (el siguiente nivel estándar por encima de los {isc} kA calculados); confirme el requisito exacto con la base real de clasificación de cortocircuito del equipo (simétrica frente a asimétrica) y cualquier disposición de clasificación en serie o fusible limitador de corriente en uso.","step1Note":"suma en serie R + jX de impedancia compleja (no suma escalar |Z|), conforme a la práctica recomendada en IEEE Std 242 (Buff Book) / IEEE Std 551 (Violet Book) para estudios de cortocircuito industriales &amp; comerciales.","methodLbl":"Método —","referenceLbl":"Referencia —","basisLbl":"Base —","formulaLbl":"Fórmula: ","step2LedgerTitle":"Impedancia del cable primario ({size}, {mat}, {conduit})","lengthLbl":"longitud","parallelPhase":"en paralelo/fase","cableRefNote":"resistencia &amp; reactancia según NEC Capítulo 9, Tabla 9 (cables de 600 V, 3φ, 60 Hz, 75°C, tres conductores individuales en conducto); CSA C22.1 (Código Eléctrico Canadiense Parte I) Apéndice D aplica la misma metodología de impedancia en serie para jurisdicciones canadienses.","step2TitleSkipped":"Cable primario: no incluido","step2SkippedNote":"Paso omitido: la impedancia de la fuente se traslada sin cambios.","step3Title2":"Referir la impedancia aguas arriba a la base de tensión secundaria","step3Note":"relación por unidad / de referencia óhmica para impedancias vistas a través de un transformador ideal, estándar en los métodos por unidad y óhmico descritos en IEEE Std 551 §4.","step4Title2":"Impedancia del transformador: {kva} kVA, {type} ({src})","nameplateValuesTag":"valores de placa","typicalTableTag":"tabla típica","step4Note":"<b>%Z típico</b> coherente con los niveles de impedancia estándar de ANSI/IEEE C57.12.00 / C57.12.26 (p. ej. 5.75% para unidades de clase distribución de 750–2500 kVA); <b>X/R típica</b> según la tabla de valores sugeridos de IEEE Std 242 por kVA y clase de tensión. ANSI/IEEE C57.12.00 §9 fija la tolerancia de placa en ±7.5% (dos devanados) / ±10% (3 devanados, autotransformador) — sustituya siempre los valores del informe de prueba de fábrica cuando estén disponibles.","step5Title":"Impedancia &amp; Isc en la barra secundaria del transformador","step5Note":"Corriente máxima de falla simétrica de 3 fases disponible justo en los terminales secundarios del transformador, antes de agregar cualquier conductor secundario.","step6Title":"Impedancia del cable secundario ({size}, {mat}, {conduit})","step6Note":"NEC Capítulo 9, Tabla 9 / metodología del Apéndice D de CSA C22.1, igual que el Paso 2.","step6TitleSkipped":"Cable secundario — no incluido","step6SkippedNote":"Punto de falla tomado directamente en la barra secundaria del transformador.","step7Title":"Corriente máxima de cortocircuito en el equipo secundario","symRms":"RMS simétrico","step7Note":"Este es el valor que el dispositivo de sobrecorriente aguas abajo / la barra del equipo debe poder soportar e interrumpir según su clasificación (clasificación de corriente de cortocircuito del equipo, por ejemplo según NEC/CEC 110.9–110.10 o la norma CSA de equipos aplicable).","step8Title":"Corriente pico asimétrica (cresta)","step8Note":"Aproximación de corriente pico de IEC 60909-0 §9.1.3.2. Para dimensionar aparamenta con capacidad ANSI, use en su lugar las tablas de factores multiplicadores de ANSI/IEEE C37.010, derivadas específicamente para el servicio de interrupción/momentáneo de interruptores automáticos norteamericanos.","groundStepTitle":"Puesta a tierra secundaria","optionalTag3":"(opcional)","step5Small":"Puesta a tierra del neutro sólida, de baja resistencia o de alta resistencia","lblGroundType":"Tipo de puesta a tierra","optSolid":"Puesto a tierra sólidamente","optLrg":"Puesta a tierra de baja resistencia (LRG)","optHrg":"Puesta a tierra de alta resistencia (HRG)","lblNgrInputMode":"Especificar NGR por","lblNgrR":"Resistencia de puesta a tierra del neutro, R<sub>NGR</sub> (Ω)","lblNgrI":"Corriente máxima objetivo de falla a tierra (A)","lblIc":"Corriente de carga del sistema, I<sub>C</sub> (A, opcional)","lblNgrDuty":"Clasificación de servicio del resistor","hintStep5":"La puesta a tierra de alta resistencia limita la corriente de falla a tierra a un valor bajo (normalmente de unos pocos amperios hasta ~10 A) para que una primera falla a tierra pueda alarmarse en lugar de disparar de inmediato, algo común en sistemas MV/LV de proceso continuo. Según la práctica de IEEE 142 (Green Book), la resistencia debe dimensionarse de modo que su corriente I<sub>R</sub> (≈V<sub>phase</sub>/R<sub>NGR</sub>) no sea menor que la corriente de carga propia del sistema I<sub>C</sub>, para evitar sobretensiones transitorias por reencendidos repetidos del arco. La Regla 10 de CSA C22.1 cubre el uso permitido y los requisitos de marcado para sistemas con puesta a tierra de alta resistencia en Canadá: verifique la subregla aplicable y los límites de clase de tensión para la edición vigente.","hrgLabel":"Puesta a tierra de alta resistencia (HRG).","lrgLabel":"Puesta a tierra de baja resistencia (LRG).","ngrSummary":"R<sub>NGR</sub> = {r} Ω → corriente estimada de falla a tierra I<sub>g</sub> ≈ {ig} A.","solidTitle":"Puesto a tierra sólidamente — no se realizó el cálculo completo de falla línea-tierra.","solidBody":"Una corriente de falla línea-tierra rigurosa en un sistema sólidamente puesto a tierra requiere la impedancia de secuencia cero del transformador (Z₀), que esta herramienta no recoge y que puede diferir significativamente de la impedancia de secuencia positiva usada para la falla de 3 fases anterior, según la configuración de devanados y la construcción del núcleo. Solo como referencia aproximada de orden de magnitud, la corriente de falla L-G con puesta a tierra sólida suele ser comparable al valor de falla de 3 fases mostrado arriba, y puede superarlo — para una clasificación real de falla L-G se requiere un estudio dedicado de impedancias de secuencia.","irIcOkTitle":"La corriente del resistor cumple el criterio I<sub>R</sub> ≥ I<sub>C</sub>.","irIcOkBody":"I<sub>g</sub> ({ig} A) es mayor o igual que la corriente de carga ingresada I<sub>C</sub> ({ic} A), en consonancia con la práctica de IEEE 142 para evitar sobretensiones transitorias por una falla a tierra intermitente (con reencendido).","irIcFailTitle":"La corriente del resistor está por debajo de I<sub>C</sub>: revise el dimensionamiento.","irIcFailBody":"I<sub>g</sub> ({ig} A) es menor que la corriente de carga ingresada I<sub>C</sub> ({ic} A). Según la guía de IEEE 142, esta combinación puede permitir sobretensiones transitorias durante una falla a tierra intermitente: considere una resistencia menor (I<sub>g</sub> mayor) o confirme la estimación de la corriente de carga.","irIcUnknownTitle":"No se ingresó la corriente de carga del sistema.","irIcUnknownBody":"Ingrese la corriente de carga del sistema (de la capacitancia del cable/bandeja portacables, o una estimación del fabricante/compañía eléctrica) para verificar el criterio I<sub>R</sub> ≥ I<sub>C</sub> recomendado por IEEE 142 para el dimensionamiento de la resistencia HRG.","hrgHighTitle":"Corriente de falla a tierra por encima del rango típico de HRG.","hrgHighBody":"La corriente de falla a tierra calculada ({ig} A) está por encima del rango típico de aproximadamente 5–10 A del diseño HRG solo con alarma: confirme que es intencional (algunos sistemas HRG se diseñan hasta ~25 A) y no simplemente un valor de resistencia bajo ingresado por error.","step9TitleSolid":"Falla línea-tierra (puesta a tierra sólida)","clauseSolid":"CSA C22.1 Regla 10","step9NoteSolid":"La corriente de falla línea-tierra con puesta a tierra sólida requiere datos de impedancia de secuencia cero del transformador no modelados por esta herramienta; trate la nota anterior solo como aviso a nivel de planificación.","solidFormulaNote":"Corriente de falla L-G no calculada — requiere datos de Z₀ del transformador (impedancia de secuencia cero). Véase la nota anterior.","step9TitleHrg":"Corriente de falla a tierra (HRG)","clauseHrg":"IEEE 142 / Regla 10 de CSA C22.1","step9NoteHrg":"La resistencia de puesta a tierra del neutro domina la impedancia del lazo de corriente de falla, por lo que R/X del sistema tienen solo un efecto menor sobre Ig. La verificación I<sub>R</sub> ≥ I<sub>C</sub> sigue la guía de IEEE Std 142 (Green Book) para evitar sobretensiones por fallas a tierra con reencendido en sistemas HRG.","step9TitleLrg":"Corriente de falla a tierra (LRG)","clauseLrg":"IEEE 142 / Regla 10 de CSA C22.1","step9NoteLrg":"La puesta a tierra de baja resistencia suele dimensionarse para la coordinación selectiva de relés de falla a tierra (comúnmente en el rango de 200–400 A) y no según el criterio de solo alarma y sobretensión por reencendido usado en el diseño HRG.","userEntered":"ingresado por el usuario","criterionMet":"criterio cumplido","criterionNotMet":"criterio NO cumplido","lblIncludeLedger":"Incluir el registro de cálculo en el informe","lblIncludeLogo":"Incluir la marca OhmZone en el informe","lblUploadTemplate":"Plantilla de informe (.docx, opcional)","hintUploadTemplate":"Suba la plantilla de Word de su empresa para aplicar su marca a las exportaciones. La plantilla debe contener marcadores de texto sin formato exactamente como se muestran: {tag} {date} {srcV} {srcIsc} {kva} {v2} {iscFinal} {xrFinal} {kappa} {peak} {groundType} {ngrR} {groundFaultI}. Escriba cada etiqueta de una sola vez sin interrupción: la autocorrección y la revisión ortográfica de Word pueden dividir una etiqueta entre fragmentos internos.","templateLoadedMsg":"Plantilla cargada: {name}","templateErrorMsg":"No se pudo leer este archivo como plantilla de Word; se usará el diseño integrado.","templateNoTagsFound":"No se encontraron marcadores de OhmZone en este documento.","templateTagsFound":"Se encontraron {n} de {total} marcadores.","templateTagsMissing":"No presente (se omitirá): {list}.","templateTagsUnknown":"Etiquetas no reconocidas que se mostrarán como «name»: {list}.","templateExportOk":"Exportación de plantilla completada.","repInputData":"Datos de entrada","repResults":"Resultados","untitledTag":"(sin título)","tagLbl":"Etiqueta","lblTag":"Estudio / etiqueta del equipo","xlsParam":"Parámetro","xlsValue":"Valor","xlsMethod":"Método","xlsMethodDesc":"método óhmico (Ω), impedancias referidas a la base de tensión secundaria","xlsSrcV":"Tensión de la fuente (V)","xlsSrcIsc":"Isc de la fuente (A)","xlsSrcXR":"X/R de la fuente","xlsPriCableIncl":"Cable primario incluido","xlsXfmrRating":"Clasificación del transformador (kVA)","xlsXfmrType":"Tipo de transformador","xlsZUsed":"%Z del transformador utilizado","xlsXRUsed":"X/R del transformador utilizado","xlsZSource":"Fuente de %Z / X/R","nameplateSrc":"Placa de características (ingresado por el usuario)","typicalSrc":"Valor típico (ANSI/IEEE C57.12.00/C57.12.26)","xlsSecV":"Tensión secundaria (V)","xlsIscBus":"Isc en la barra secundaria del transformador (A)","xlsSecCableIncl":"Cable secundario incluido","xlsTotalZ":"Z total hasta el punto de falla (Ω)","xlsMaxIscA":"Isc máx., equipo secundario (A)","xlsMaxIscKa":"Isc máx., equipo secundario (kA)","xlsResultingXR":"X/R resultante","xlsKappa":"kappa (factor de asimetría)","xlsPeak":"Corriente pico asimétrica (cresta) (kA)","xlsDisclaimerLbl":"Aviso legal","xlsDisclaimerBody":"Esta herramienta es solo para planificación preliminar: se requiere un estudio de cortocircuito/coordinación sellado por un ingeniero calificado antes de especificar o comprar equipos.","passWord":"APROBADO","failWord":"NO CUMPLE","yes":"Sí","no":"No"}};
+
+function applyStaticI18n(){
+  const L = UI[currentLang];
+  document.querySelectorAll('[placeholder^="e.g."]').forEach(function(el){if(!el.dataset.ozPh)el.dataset.ozPh=el.getAttribute('placeholder');var t=el.dataset.ozPh;var M={'e.g. Your company':{fr:'ex. : Votre entreprise',zh:'例如：您的公司',es:'ej.: Su empresa'},'e.g. Tray CT-104 fill check':{fr:'ex. : Chemin de câbles CT-104',zh:'例如：桥架 CT-104 填充校核',es:'ej.: Bandeja CT-104'},'e.g. Substation grounding grid':{fr:'ex. : Grille de mise à la terre du poste',zh:'例如：变电站接地网',es:'ej.: Malla de puesta a tierra de la subestación'},'e.g. Main substation grid':{fr:'ex. : Grille principale du poste',zh:'例如：主变电站接地网',es:'ej.: Malla principal de la subestación'}};el.setAttribute('placeholder',(M[t]&&M[t][currentLang])||(currentLang==='fr'?t.replace('e.g.','ex. :'):currentLang==='zh'?t.replace('e.g.','例如：'):currentLang==='es'?t.replace('e.g.','ej.:'):t));});
+  document.getElementById('titleH1').textContent = L.titleH1;
+  document.getElementById('titleSub').textContent = L.titleSub;
+  document.getElementById('lblDwg').textContent = L.lblDwg;
+  document.getElementById('lblScale').textContent = L.lblScale;
+  document.getElementById('lblMethod').textContent = L.lblMethod;
+  document.getElementById('lblRev').textContent = L.lblRev;
+  document.getElementById('loadExampleTxt').textContent = L.loadExampleTxt;
+  document.getElementById('step1Title').childNodes[0].textContent = L.step1Title;
+  document.getElementById('step1Small').textContent = L.step1Small;
+  document.getElementById('lblTag').textContent = L.lblTag;
+  document.getElementById('lblSrcV').textContent = L.lblSrcV;
+  document.getElementById('lblSrcIsc').textContent = L.lblSrcIsc;
+  document.getElementById('lblUnit1').textContent = L.lblUnit1;
+  document.getElementById('lblSrcXR').textContent = L.lblSrcXR;
+  document.getElementById('hintStep1').innerHTML = L.hintStep1;
+  document.getElementById('step2Title').childNodes[0].textContent = L.step2Title + ' ';
+  document.getElementById('optionalTag1').textContent = L.optionalTag1;
+  document.getElementById('step2Small').textContent = L.step2Small;
+  document.getElementById('lblLength1').textContent = L.lblLength1;
+  document.getElementById('lblUnit2').textContent = L.lblUnit2;
+  document.getElementById('lblCond1').textContent = L.lblCond1;
+  document.getElementById('lblRaceway1').textContent = L.lblRaceway1;
+  document.getElementById('optCu1').textContent = L.optCu1;
+  document.getElementById('optAl1').textContent = L.optAl1;
+  document.getElementById('optSteel1').textContent = L.optSteel1;
+  document.getElementById('optPvc1').textContent = L.optPvc1;
+  document.getElementById('lblSize1').textContent = L.lblSize1;
+  document.getElementById('lblSets1').textContent = L.lblSets1;
+  document.getElementById('hintStep2').innerHTML = L.hintStep2;
+  document.getElementById('step3Title').childNodes[0].textContent = L.step3Title;
+  document.getElementById('step3Small').textContent = L.step3Small;
+  document.getElementById('lblRatingX').textContent = L.lblRatingX;
+  document.getElementById('lblConstruction').textContent = L.lblConstruction;
+  document.getElementById('optLiquid').textContent = L.optLiquid;
+  document.getElementById('optDry').textContent = L.optDry;
+  document.getElementById('lblSecV').textContent = L.lblSecV;
+  document.getElementById('lblVendor').childNodes[0].textContent = L.lblVendor + ' ';
+  document.getElementById('refOnlyTag').textContent = L.refOnlyTag;
+  document.getElementById('optgLarge').label = L.optgLarge;
+  document.getElementById('optgDist').label = L.optgDist;
+  document.getElementById('overrideLabel').textContent = L.overrideLabel;
+  document.getElementById('lblZOverride').textContent = L.lblZOverride;
+  document.getElementById('lblXROverride').textContent = L.lblXROverride;
+  document.getElementById('step4Title').childNodes[0].textContent = L.step4Title;
+  document.getElementById('optionalTag2').textContent = L.optionalTag2;
+  document.getElementById('step4Small').textContent = L.step4Small;
+  document.getElementById('lblLength2').textContent = L.lblLength2;
+  document.getElementById('lblUnit3').textContent = L.lblUnit3;
+  document.getElementById('lblCond2').textContent = L.lblCond2;
+  document.getElementById('lblRaceway2').textContent = L.lblRaceway2;
+  document.getElementById('optCu2').textContent = L.optCu2;
+  document.getElementById('optAl2').textContent = L.optAl2;
+  document.getElementById('optSteel2').textContent = L.optSteel2;
+  document.getElementById('optPvc2').textContent = L.optPvc2;
+  document.getElementById('lblSize2').textContent = L.lblSize2;
+  document.getElementById('lblSets2').textContent = L.lblSets2;
+  document.getElementById('hintStep4').textContent = L.hintStep4;
+  document.getElementById('step5Title').childNodes[0].textContent = L.groundStepTitle + ' ';
+  document.getElementById('optionalTag3').textContent = L.optionalTag3;
+  document.getElementById('step5Small').textContent = L.step5Small;
+  document.getElementById('lblGroundType').textContent = L.lblGroundType;
+  document.getElementById('optSolid').textContent = L.optSolid;
+  document.getElementById('optLrg').textContent = L.optLrg;
+  document.getElementById('optHrg').textContent = L.optHrg;
+  document.getElementById('lblNgrInputMode').textContent = L.lblNgrInputMode;
+  document.getElementById('lblNgrR').innerHTML = L.lblNgrR;
+  document.getElementById('lblNgrI').textContent = L.lblNgrI;
+  document.getElementById('lblIc').innerHTML = L.lblIc;
+  document.getElementById('lblNgrDuty').textContent = L.lblNgrDuty;
+  document.getElementById('hintStep5').innerHTML = L.hintStep5;
+  document.getElementById('sldTitle').textContent = L.sldTitle;
+  document.getElementById('sldTag').textContent = L.sldTag;
+  document.getElementById('sldCapTxt').textContent = L.sldCapTxt;
+  document.getElementById('resultTitle').textContent = L.resultTitle;
+  document.getElementById('gaugeLbl').textContent = L.gaugeLbl;
+  document.getElementById('lblStatFinal').textContent = L.lblStatFinal;
+  document.getElementById('lblStatXfmr').textContent = L.lblStatXfmr;
+  document.getElementById('lblStatZ').textContent = L.lblStatZ;
+  document.getElementById('lblStatXR').textContent = L.lblStatXR;
+  document.getElementById('lblStatPeak').textContent = L.lblStatPeak;
+  document.getElementById('lblStatKappa').textContent = L.lblStatKappa;
+  document.getElementById('lblIncludeLedger').textContent = L.lblIncludeLedger;
+  document.getElementById('lblIncludeLogo').textContent = L.lblIncludeLogo;
+  document.getElementById('printBtn').textContent = L.printBtnLabel;
+  document.getElementById('exportWordBtn').textContent = L.exportWordLabel;
+  document.getElementById('exportExcelBtn').textContent = L.exportBtnLabel;
+  document.getElementById('lblUploadTemplate').textContent = L.lblUploadTemplate;
+  document.getElementById('hintUploadTemplate').textContent = L.hintUploadTemplate;
+  document.getElementById('ledgerTitle').textContent = L.ledgerTitle;
+  document.getElementById('ledgerTag').textContent = L.ledgerTag;
+  document.getElementById('footerNote').innerHTML = L.footerNoteHtml;
+}
+
+function setLang(lang){
+  currentLang = lang;
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  document.getElementById('btn-fr').classList.toggle('active', lang==='fr');document.getElementById('btn-zh').classList.toggle('active',lang==='zh');document.getElementById('btn-es').classList.toggle('active',lang==='es');
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
+  applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang !== 'en') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
+  recalc();
+}
+
+(function(){
+  let saved = 'en';
+  try { saved = localStorage.getItem('ohmzone-lang') || 'en'; } catch(e) {}
+  setLang(saved);
+})();
+</script>
+<div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;" data-oz-foot="© 2026 OhmZone. All rights reserved.">© 2026 OhmZone. 版权所有。</div>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en],.seo-related [data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Localized file picker: native <input type=file> text follows the browser/OS language, not the page language, so hide it behind a custom button. */
+(function(){
+  var T={en:{choose:'Choose file',none:'No file chosen'},fr:{choose:'Choisir un fichier',none:'Aucun fichier choisi'},zh:{choose:'选择文件',none:'未选择文件'},es:{choose:'Elegir archivo',none:'Ning\u00fan archivo elegido'}};
+  function lang(){var l='en';try{l=(document.documentElement.lang||localStorage.getItem('ohmzone-lang')||'en').slice(0,2);}catch(e){}return T[l]?l:'en';}
+  var btn=document.getElementById('templateFileBtn'),name=document.getElementById('templateFileName'),inp=document.getElementById('templateFile');
+  if(!btn||!name||!inp)return;
+  function upd(){var t=T[lang()];btn.textContent=t.choose;inp.setAttribute('aria-label',t.choose+' (.docx)');if(!inp.files||!inp.files.length)name.textContent=t.none;}
+  btn.addEventListener('click',function(){inp.click();});
+  inp.addEventListener('change',function(){name.textContent=(inp.files&&inp.files.length)?inp.files[0].name:T[lang()].none;});
+  new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  upd();
+})();
+</script>
+
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>

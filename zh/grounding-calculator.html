@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>接地系统设计——IEEE 80-2013 — OhmZone</title>
+<meta name="description" content="按 IEEE 80 的接地系统设计：变电站接地网的网电阻、接触电压与跨步电压及其与允许限值的对比。">
+<link rel="canonical" href="https://www.ohmzone.space/zh/grounding-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/grounding-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/grounding-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/grounding-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/grounding-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/grounding-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="接地系统设计——IEEE 80-2013 — OhmZone">
+<meta property="og:description" content="按 IEEE 80 的接地系统设计：变电站接地网的网电阻、接触电压与跨步电压及其与允许限值的对比。">
+<meta property="og:url" content="https://www.ohmzone.space/zh/grounding-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="接地系统设计——IEEE 80-2013 — OhmZone">
+<meta name="twitter:description" content="按 IEEE 80 的接地系统设计：变电站接地网的网电阻、接触电压与跨步电压及其与允许限值的对比。">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"接地系统设计——IEEE 80-2013 — OhmZone","url":"https://www.ohmzone.space/zh/grounding-calculator.html","description":"按 IEEE 80 的接地系统设计：变电站接地网的网电阻、接触电压与跨步电压及其与允许限值的对比。","inLanguage":"zh-CN","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OhmZone">
+<meta name="theme-color" content="#0a1728">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+  :root{
+    --navy-950:#0B1F33;
+    --blue:#3b9eff;
+    --blue-soft:#1a3a5c;
+    --navy-900:#0F2942;
+    --navy-800:#173A5C;
+    --navy-700:#254C74;
+    --paper:#0a1120;
+    --paper-card:#111a2a;
+    --line:#233350;
+    --ink:#e7edf7;
+    --ink-soft:#8fa8c2;
+    --copper:#d9853a;
+    --copper-soft:#e8b57d;
+    --copper-tint:#2e2015;
+    --aluminum:#a8b4c4;
+    --good:#43c17e;
+    --warn:#e3a83b;
+    --bad:#ff5d77;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    line-height:1.5;
+  }
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;margin:0 0 8px 0;color:var(--ink);letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .app{display:flex;min-height:100vh;}
+
+  /* ---- Sidebar ---- */
+  .sidebar{
+    width:250px;flex-shrink:0;background:var(--navy-950);color:#DCE6F0;
+    padding:28px 20px;display:flex;flex-direction:column;gap:26px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{
+    width:34px;height:34px;border-radius:8px;
+    background:linear-gradient(135deg,var(--copper),var(--copper-soft));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk';font-weight:700;color:var(--ink);font-size:15px;
+  }
+  .brand-text{font-family:'Space Grotesk';font-weight:600;font-size:15px;color:#fff;line-height:1.2;}
+  .brand-text span{display:block;font-family:'IBM Plex Mono';font-weight:400;font-size:10.5px;color:#8FA6BF;letter-spacing:.06em;margin-top:2px;}
+
+  .steps{display:flex;flex-direction:column;gap:2px;}
+  .step-btn{
+    display:flex;align-items:flex-start;gap:12px;padding:11px 10px;border-radius:8px;
+    cursor:pointer;border:none;background:transparent;color:#B7C6D8;text-align:left;
+    font-family:'Inter';font-size:13.5px;transition:background .15s ease;
+  }
+  .step-btn:hover{background:var(--navy-900);}
+  .step-btn.active{background:var(--blue);color:#04101c;}
+  .step-btn.done .step-num{background:var(--blue);color:#04101c;}
+  .step-num{
+    width:22px;height:22px;border-radius:50%;background:var(--navy-800);color:#B7C6D8;
+    display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono';font-size:11px;flex-shrink:0;margin-top:1px;
+  }
+  .step-btn.active .step-num{background:var(--blue);color:#04101c;}
+  .step-label b{display:block;font-weight:600;}
+  .step-label small{display:block;color:#7C90A8;font-size:11.5px;margin-top:1px;}
+  .step-btn.active .step-label small{color:#B7C6D8;}
+
+  .sidebar-foot{margin-top:auto;font-size:11px;color:#5C7189;font-family:'IBM Plex Mono';line-height:1.6;border-top:1px solid var(--navy-800);padding-top:14px;}
+
+  /* ---- Main ---- */
+  .main{flex:1;padding:36px 44px 80px;max-width:980px;}
+  .panel{display:none;}
+  .panel.active{display:block;animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+  .eyebrow{font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-bottom:6px;font-weight:600;}
+  .panel-head{margin-bottom:28px;}
+  .panel-head p{color:var(--ink-soft);max-width:640px;margin-top:6px;}
+
+  .card{background:var(--paper-card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px;}
+  .card h3{font-size:15.5px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+
+  label.field{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-bottom:14px;}
+  .field-hint{font-size:11px;color:var(--ink-soft);font-weight:400;}
+  input,select{
+    font-family:'IBM Plex Mono';font-size:14px;color:var(--ink);
+    border:1px solid var(--line);border-radius:7px;padding:9px 11px;background:var(--paper-card);
+  }
+  input:focus,select:focus{outline:2px solid var(--copper-soft);outline-offset:1px;border-color:var(--copper);}
+  input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--copper-soft);outline-offset:1px;}
+  select{font-family:'Inter';}
+
+  .choice-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .choice{
+    border:1.5px solid var(--line);border-radius:8px;padding:10px 16px;cursor:pointer;
+    font-size:13.5px;font-weight:600;color:var(--ink-soft);background:var(--paper-card);transition:.15s;
+  }
+  .choice:hover{border-color:var(--copper-soft);}
+  .choice.selected{border-color:var(--blue);background:var(--blue-soft);color:var(--ink);}
+
+  .btn{
+    font-family:'Inter';font-weight:600;font-size:13.5px;border-radius:8px;padding:11px 20px;
+    border:1.5px solid var(--blue);background:var(--blue);color:#04101c;cursor:pointer;
+  }
+  .btn.secondary{background:transparent;color:var(--ink);}
+  .btn.copper{background:var(--copper);border-color:var(--copper);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .btn-row{display:flex;gap:12px;margin-top:26px;}
+
+  table{width:100%;border-collapse:collapse;font-family:'IBM Plex Mono';font-size:12.5px;}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);}
+  th{color:var(--ink-soft);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.03em;}
+  tr.hl{background:var(--copper-tint);}
+  tr.hl td{font-weight:600;}
+  .table-wrap{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:8px;}
+
+  .callout{border-left:3px solid var(--copper);background:var(--copper-tint);padding:14px 16px;border-radius:0 8px 8px 0;font-size:13.5px;color:var(--ink);margin:16px 0;}
+  .callout.info{border-color:var(--navy-700);background:#E4EAF1;color:#0B1F33;}
+  .callout.bad{border-color:var(--bad);background:#F6DEDA;color:#0B1F33;}
+  .callout.good{border-color:var(--good);background:#DCF0E7;color:#0B1F33;}
+
+  .result-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+  .stat{background:var(--paper-card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;}
+  .stat span{font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em;}
+  .stat b{display:block;font-family:'Space Grotesk';font-size:22px;margin-top:4px;color:var(--ink);}
+  .stat b.pass{color:var(--good);}
+  .stat b.fail{color:var(--bad);}
+  .stat small{display:block;font-size:11px;color:var(--ink-soft);margin-top:2px;}
+
+  .badge{display:inline-block;font-family:'IBM Plex Mono';font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;}
+  .badge.pass{background:var(--good);color:#04101c;}
+  .badge.fail{background:var(--bad);color:#fff;}
+
+  .export-row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;}
+  .export-btn{
+    display:flex;align-items:center;gap:9px;border:1.5px solid var(--navy-950);border-radius:8px;
+    padding:11px 18px;background:var(--paper-card);cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ink);
+  }
+  .export-btn:hover{background:var(--blue);color:#04101c;}
+
+  .report-preview{background:var(--paper-card);border:1px solid var(--line);border-radius:var(--radius);padding:34px;margin-top:22px;}
+  .report-preview h2{font-size:19px;border-bottom:2px solid var(--copper);padding-bottom:10px;margin-bottom:14px;}
+  .report-preview .sub{font-family:'IBM Plex Mono';font-size:11px;color:var(--ink-soft);margin-bottom:22px;}
+  .report-section{margin-bottom:26px;}
+  .report-section h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--copper);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px;}
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:13px;}
+  .kv div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding:4px 0;}
+  .kv div span:last-child{font-family:'IBM Plex Mono';font-weight:600;color:var(--ink);}
+
+  @media print{
+    .sidebar,.no-print{display:none !important;}
+    .main{padding:0;max-width:none;}
+    .panel{display:none !important;}
+    #printArea{display:block !important;}
+    .report-preview{border:none;padding:0;box-shadow:none;}
+    .report-page{page-break-after:always;}
+    html,body{background:#fff !important;}
+    .report-page, .report-preview, #printArea{background:#fff !important; color:#12233A !important;}
+    .report-page h1,.report-page h2,.report-page h3,.report-page h4{color:#0B1F33 !important;}
+    .report-page .kv div span:last-child{color:#0B1F33 !important;}
+    .report-page .callout{background:#F6E3CE !important; color:#0B1F33 !important;}
+    .report-page .sub{color:#4C6079 !important;}
+    .report-page .badge.pass{background:#43c17e !important;color:#04101c !important;}
+    .report-page .badge.fail{background:#ff5d77 !important;color:#fff !important;}
+  }
+  #printArea{display:none;}
+
+  @media (max-width:780px){
+    .app{flex-direction:column;min-height:0;}
+    .sidebar{width:100%;flex-shrink:1;padding:16px 16px 14px;gap:14px;}
+    .steps{flex-direction:row;flex-wrap:wrap;gap:6px;}
+    .step-btn{flex:1 1 auto;padding:8px 9px;font-size:12px;gap:8px;}
+    .step-label small{display:none;}
+    .sidebar-foot{display:none;}
+    .main{padding:18px 14px 60px;max-width:none;}
+    .grid2,.grid3{grid-template-columns:1fr;gap:10px;}
+    .result-summary{grid-template-columns:repeat(2,1fr);gap:10px;}
+    .card{padding:16px;}
+    .kv{grid-template-columns:1fr;gap:4px 0;}
+  }
+
+  .lang-switch{display:flex;align-items:center;background:var(--navy-900);border:1px solid var(--navy-800);border-radius:16px;padding:3px;gap:2px;font-family:'IBM Plex Mono';font-size:11px;}
+  .lang-switch button, .lang-switch a {border:none;background:transparent;color:#B7C6D8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+  .lang-switch button.active, .lang-switch a.active {background:var(--blue);color:#04101c;font-weight:700;}
+  .unit-switch{display:flex;align-items:center;background:var(--navy-900);border:1px solid var(--navy-800);border-radius:16px;padding:3px;gap:2px;font-family:'IBM Plex Mono';font-size:11px;}
+  .unit-switch button{border:none;background:transparent;color:#B7C6D8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+  .unit-switch button.active{background:var(--blue);color:#04101c;font-weight:700;}
+  .home-link{font-family:'IBM Plex Mono';font-size:11px;color:#7C90A8;text-decoration:none;border-bottom:1px dotted #7C90A8;}
+  .home-link:hover{color:var(--copper-soft);}
+  .brand-row{display:flex;align-items:center;justify-content:space-between;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.panel-head h2{font-size:2em;line-height:1.15}/* OhmZone aesthetic unification 2026-12-19 */
+.diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+body{font-size:15px;line-height:1.6;letter-spacing:.002em}
+.panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+.sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
+label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
+input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+input{padding-right:14px;font-family:var(--mono)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
+.io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
+.io-row label{min-height:2.7em}
+.io-total{padding-top:34px;text-align:right;font-size:17px}
+.io-del{margin-top:30px;height:48px;border-color:rgba(248,113,113,.45);color:#FCA5A5;background:rgba(127,29,29,.14)}
+.io-del:hover{background:rgba(127,29,29,.3)}
+.io-sub{font-size:12px!important}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
+</style>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Grounding System Design","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/zh/grounding-calculator.html","description":"按 IEEE 80 的接地系统设计：变电站接地网的网电阻、接触电压与跨步电压及其与允许限值的对比。","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"zh-CN"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/zh/","inLanguage":"zh-CN"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar no-print">
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-mark">Gr</div>
+        <div class="brand-text" id="brandText">接地系统设计<span>IEEE 80-2013 · CSA C22.1 第 10 节</span></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <a class="home-link no-print" href="/zh/">← OhmZone</a>
+      <div class="lang-switch no-print" role="group" aria-label="Language">
+        <a id="btn-en" class="" href="/grounding-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
+        <a id="btn-fr" href="/fr/grounding-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" class="active" href="/zh/grounding-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" aria-current="true">中文</a><a id="btn-es" href="/es/grounding-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <span style="font-family:'IBM Plex Mono';font-size:11px;color:#7C90A8;" id="unitLabel">单位</span>
+      <div class="unit-switch no-print" role="group" aria-label="Units">
+        <button type="button" id="btn-m" class="active" onclick="setUnit('m')">m</button>
+        <button type="button" id="btn-ft" onclick="setUnit('ft')">ft</button>
+      </div>
+    </div>
+    <div class="steps" id="stepNav"><button class="step-btn active" onclick="tryGoStep(0)">
+      <span class="step-num">1</span>
+      <span class="step-label"><b>IEEE 80 参考</b><small>公式与土壤数据</small></span>
+    </button><button class="step-btn " onclick="tryGoStep(1)">
+      <span class="step-num">2</span>
+      <span class="step-label"><b>土壤与地网几何</b><small>电阻率 · 布置 · 接地极</small></span>
+    </button><button class="step-btn " onclick="tryGoStep(2)">
+      <span class="step-num">3</span>
+      <span class="step-label"><b>故障与人体</b><small>电流 · 时间 · 体重</small></span>
+    </button><button class="step-btn " onclick="tryGoStep(3)">
+      <span class="step-num">4</span>
+      <span class="step-label"><b>结果与报告</b><small>通过 / 不通过 · PDF / Excel</small></span>
+    </button></div>
+    <div class="sidebar-foot" id="sidebarFoot">参考值汇编用于工程估算。最终设计前请对照现行 IEEE Std 80、CSA C22.1 和制造商数据表确认。</div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- STEP 1: REFERENCE / FORMULAS -->
+    <div class="panel active" id="panel-0">
+      <div class="panel-head">
+        <div class="eyebrow" id="p0-eyebrow">01 · 参考</div>
+        <h1 id="p0-h1">接地系统设计——IEEE 80-2013</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">最后更新：<time datetime="2026-12-22">2026-12-22</time></p>
+        <p id="p0-intro">本页是每份生成报告的开篇。它阐述了为何要校核接地网，以及本工具使用的公式。</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p>常与<a href="/zh/battery-sizing-calculator.html">电池组选型计算</a>、<a href="/zh/cable-ampacity-calculator.html">电缆载流量 — 查询与修正</a>、<a href="/zh/conduit-fill-calculator.html">导管填充率计算器</a>、<a href="/zh/harmonic-emission-calculator.html">谐波发射评估</a>配合使用。 相邻校核可看<a href="/zh/lv-cable-selection-calculator.html">低压设备电缆选型</a>、<a href="/zh/motor-circuit-calculator.html">⚡ 电动机回路（电气）</a>、<a href="/zh/mv-transformer-cable-calculator.html">中压变压器 — 一次侧电缆选型</a>。</p></section>
+      </div>
+
+      <div class="card">
+        <h3 id="p0-h3a">为什么要校核它</h3>
+        <p id="p0-pa">发生接地故障时，流经接地网的故障电流会抬高整个变电站场地的电位（地电位升，GPR）。站在场地内的人可能承受接触电压——接地构筑物与其双脚之间——或跨步电压——其双脚之间。IEEE Std 80-2013 根据人体在故障切除时间内可耐受的电流，给出了两者的允许限值。仅通过电阻校核的接地网，仍可能不通过接触电压校核。</p>
+        <div class="callout info" id="p0-callout"><b id="p0-callout-b">此工具校核什么：</b> <span id="p0-callout-rest">电网电阻（Sverak）、网孔（接触）电压和跨步电压与耐受限值的比较、地电位升，以及供参考的单根接地棒 Dwight 校核。</span>
+        </div>
+        <p id="p0-pb">土壤电阻率是最敏感的单一输入——现场实测 Wenner 四极法勘测始终优先于本工具的代表性预设。</p>
+      </div>
+
+      <div class="card">
+        <h3 id="p0-h3b">此工具应用的公式</h3>
+        <div class="table-wrap" style="max-height:none;">
+          <table>
+            <tbody><tr><th id="p0-th1">数量</th><th id="p0-th2">公式（IEEE Std 80-2013）</th></tr>
+            <tr><td id="p0-r1">单根接地极 — Dwight</td><td class="mono">R = ρ / (2πL) · [ln(4L/d) − 1]</td></tr>
+            <tr><td id="p0-r2">接地网电阻——Sverak（§14.2）</td><td class="mono">Rg = ρ · [1/LT + 1/√(20A) · (1 + 1/(1 + h·√(20/A)))]</td></tr>
+            <tr><td id="p0-r3">表层降额（§7.2）</td><td class="mono">Cs = 1 − 0.09 · (1 − ρ/ρs) / (2·hs + 0.09)</td></tr>
+            <tr><td id="p0-r4">可耐受人体电流 (§8)</td><td class="mono">IB = 0.116/√ts (50 kg) &nbsp;|&nbsp; 0.157/√ts (70 kg)</td></tr>
+            <tr><td id="p0-r5">可耐受接触/跨步电压 (§8)</td><td class="mono">Etol = (1000 + 1.5·Cs·ρs) · IB &nbsp;|&nbsp; Estep = (1000 + 6·Cs·ρs) · IB</td></tr>
+            <tr><td id="p0-r6">网孔电压 (§14.5)</td><td class="mono">Em = ρ · Km · Ki · Ig / LM</td></tr>
+            <tr><td id="p0-r7">跨步电压（§14.5）</td><td class="mono">Es = ρ · Ks · Ki · Ig / LS</td></tr>
+            <tr><td id="p0-r8">地电位升</td><td class="mono">GPR = Ig · Rg</td></tr>
+          </tbody></table>
+        </div>
+        <p style="margin-top:12px;" id="p0-pd">其中 ρ 为土壤电阻率 (Ω·m)，ρs 为表层电阻率 (Ω·m)，hs 为表层厚度 (m)，LT 为包括接地棒在内的埋地导线总长度 (m)，A 为接地网面积 (m²)，h 为埋深 (m)，Ig 为故障电流 (A)，ts 为切除时间 (s)，Km / Ks / Ki 为根据接地网布置计算的 IEEE 80 几何系数。</p>
+      </div>
+
+      <div class="card">
+        <h3 id="p0-h3c">土壤电阻率预设 — 代表值</h3>
+        <div class="table-wrap" style="max-height:none;">
+          <table>
+            <tbody><tr><th id="p0-th3">土壤 / 表面材料</th><th id="p0-th4">ρ (Ω·m)</th><th id="p0-th5">典型范围</th></tr>
+            <tr><td id="p0-s1">潮湿有机土</td><td>10</td><td>—</td></tr>
+            <tr><td id="p0-s2">潮湿黏土/壤土</td><td>100</td><td>20–150</td></tr>
+            <tr><td id="p0-s3">干燥砂土</td><td>500</td><td>200–1000</td></tr>
+            <tr><td id="p0-s4">基岩</td><td>3000</td><td>1000–10000</td></tr>
+            <tr><td id="p0-s5">碎石，湿（表层）</td><td>2500</td><td>1300–3000</td></tr>
+            <tr><td id="p0-s6">水洗花岗岩（表层）</td><td>4000</td><td>3000–5000</td></tr>
+          </tbody></table>
+        </div>
+        <p style="margin-top:12px;" id="p0-pe">预设值为按 IEEE 80 指南的代表值。务必通过现场测量（Wenner 法）确认——实际电阻率可能相差一个数量级。</p>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn copper" id="p0-start-btn" onclick="goStep(1)">开始计算 →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: SOIL & GRID GEOMETRY -->
+    <div class="panel" id="panel-1">
+      <div class="panel-head">
+        <div class="eyebrow" id="p1-eyebrow">02 · 土壤与接地网几何</div>
+        <h2 id="p1-h1">土壤、表面层和接地网布置</h2>
+        <p id="p1-intro">长度按侧边栏所选单位输入（m 或 ft）。电阻率始终保持 Ω·m。</p>
+      </div>
+
+      <div class="card">
+        <h3 id="p1-h3a">土壤 &amp; 表面层</h3>
+        <div class="grid3" id="soilInputs"></div>
+      </div>
+
+      <div class="card">
+        <h3 id="p1-h3b">接地网几何</h3>
+        <div class="grid3" id="gridInputs"></div>
+        <p style="color:var(--ink-soft);font-size:12.5px;margin:0;" id="p1-geonote">假定导线按标称间距 D 呈矩形网格布置。本工具根据导线数量计算两个方向的实际间距，并在 Km 和 Ks 中采用控制性的（较大的）间距。</p>
+      </div>
+
+      <div class="card">
+        <h3 id="p1-h3c">接地棒</h3>
+        <div class="grid3" id="rodInputs"></div>
+        <div style="margin-top:6px;">
+          <span style="font-size:12.5px;color:var(--ink-soft);font-weight:600;" id="p1-perim-label">接地网周边的接地极？</span>
+          <div class="choice-row" id="perimRow" style="margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn secondary" id="p1-back-btn" onclick="goStep(0)">← 返回</button>
+        <button class="btn copper" id="toStep2" onclick="goStep(2)">故障与人体输入 →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: FAULT & BODY -->
+    <div class="panel" id="panel-2">
+      <div class="panel-head">
+        <div class="eyebrow" id="p2-eyebrow">03 · 故障与人体</div>
+        <h2 id="p2-h1">故障电流、切除时间与体重</h2>
+        <p id="p2-intro">这些设定了接地网校核所依据的可耐受接触电压和跨步电压。</p>
+      </div>
+
+      <div class="card">
+        <h3 id="p2-h3a">故障电流与切除时间</h3>
+        <div class="grid2" id="faultInputs"></div>
+      </div>
+
+      <div class="card">
+        <h3 id="p2-h3b">体重 (IEEE 80 §8)</h3>
+        <div class="choice-row" id="bodyRow"></div>
+        <p style="color:var(--ink-soft);font-size:12.5px;margin:12px 0 0;" id="p2-bodynote">70 kg 人体是变电站工作人员的常用设计基础；50 kg 是有时用于公众的更保守基础。</p>
+      </div>
+
+      <div class="card">
+        <h3 id="p2-h3c">已应用的检查目标</h3>
+        <div class="table-wrap" style="max-height:none;">
+          <table>
+            <tbody><tr><th id="p2-th1">检查</th><th id="p2-th2">限值</th><th id="p2-th3">依据</th></tr>
+            <tr><td id="p2-t1">网孔（接触）电压 Em</td><td>≤ Etol</td><td id="p2-b1">IEEE 80 §14.5 / §8</td></tr>
+            <tr><td id="p2-t2">跨步电压 Es</td><td>≤ Estep</td><td id="p2-b2">IEEE 80 §14.5 / §8</td></tr>
+            <tr><td id="p2-t3">接地网电阻 Rg</td><td>≤ 1 Ω</td><td id="p2-b3">典型公用事业变电站目标——不是规范限值</td></tr>
+            <tr><td id="p2-t4">接地网电阻 Rg</td><td>≤ 25 Ω</td><td id="p2-b4">单电极参考，NEC 250.53(A)(2)</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn secondary" id="p2-back-btn" onclick="goStep(1)">← 返回</button>
+        <button class="btn copper" id="p2-calc-btn" onclick="runCalculation()">计算 →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: RESULTS -->
+    <div class="panel" id="panel-3">
+      <div class="panel-head">
+        <div class="eyebrow" id="p3-eyebrow">04 · 结果与报告</div>
+        <h2 id="p3-h1">结果</h2>
+      </div>
+
+      <div id="resultsArea"></div>
+
+      <div class="card no-print">
+        <h3 id="p3-h3a">标题栏</h3>
+        <div class="grid2">
+          <label class="field"><span id="tb-project-lbl">项目</span>
+            <input type="text" id="tbProject" placeholder="例如：变电站接地网" data-oz-ph="e.g. Substation grounding grid">
+          </label>
+          <label class="field"><span id="tb-element-lbl">元件 / 位置</span>
+            <input type="text" id="tbElement" placeholder="例如：主变电站接地网" data-oz-ph="e.g. Main substation grid">
+          </label>
+          <label class="field"><span id="tb-prepared-lbl">编制人</span>
+            <input type="text" id="tbPrepared" placeholder="Name, P.Eng.">
+          </label>
+          <label class="field"><span id="tb-checked-lbl">校核人</span>
+            <input type="text" id="tbChecked" placeholder="Name, P.Eng.">
+          </label>
+          <label class="field"><span id="tb-date-lbl">日期</span>
+            <input type="date" id="tbDate" lang="zh">
+          </label>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <h3 id="p3-h3b">导出报告</h3>
+        <p style="color:var(--ink-soft);font-size:13px;" id="p3-exportnote">报告以步骤 1 的 IEEE 80 参考页开头，随后是您的输入、中间值和 PASS/FAIL 检查。</p>
+        <div class="export-row">
+          <button class="export-btn" onclick="window.print()" id="p3-print-btn">🖨 打印 / 保存为 PDF</button>
+          <button class="export-btn" onclick="exportExcel()" id="p3-excel-btn">📊 下载 Excel (.xlsx)</button>
+        </div>
+      </div>
+
+      <div class="report-preview" id="reportPreview"></div>
+
+      <div class="btn-row no-print">
+        <button class="btn secondary" id="p3-back-btn" onclick="goStep(2)">← 调整输入</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+<script>
+/* =====================================================================
+   GROUNDING SYSTEM DESIGN — IEEE Std 80-2013
+   Grid resistance (Sverak §14.2), mesh/step voltages (§14.5),
+   tolerable voltages (§8), single-rod Dwight check.
+   Screening tool only — verify with a licensed engineer.
+===================================================================== */
+const SOIL_PRESETS = [
+  {key:'wet',     rho:10,   range:'—'},
+  {key:'clay',    rho:100,  range:'20–150'},
+  {key:'sandy',   rho:500,  range:'200–1000'},
+  {key:'bedrock', rho:3000, range:'1000–10000'},
+  {key:'rockWet', rho:2500, range:'1300–3000'},
+  {key:'granite', rho:4000, range:'3000–5000'}
+];
+
+/* ===================== STATE ===================== */
+/* All lengths are stored internally in SI (metres); the m/ft toggle only
+   changes how they are displayed and entered. Resistivity stays Ω·m. */
+const state = {
+  step:0,
+  unit:'m',
+  inputs:{
+    rho:100, rhoS:2500, hs:0.10,
+    Lx:40, Ly:30, D:10, h:0.5, dMm:10.7,
+    nR:10, Lr:3, rodDiaMm:15.9, rodsPerimeter:true,
+    Ig:5000, ts:0.5, body:70,
+    soilPreset:'clay'
+  },
+  result:null
+};
+
+let currentLang = 'en';
+
+const STEPS_I18N = {
+  en: [
+    {label:"IEEE 80 Reference", sub:"Formulas & soil data"},
+    {label:"Soil & Grid Geometry", sub:"Resistivity · layout · rods"},
+    {label:"Fault & Body", sub:"Current · time · weight"},
+    {label:"Results & Report", sub:"PASS / FAIL · PDF / Excel"}
+  ],
+  fr: [
+    {label:"Référence IEEE 80", sub:"Formules et données de sol"},
+    {label:"Sol et géométrie de grille", sub:"Résistivité · disposition · piquets"},
+    {label:"Défaut et corps humain", sub:"Courant · temps · poids"},
+    {label:"Résultats et rapport", sub:"CONFORME / NON CONFORME · PDF / Excel"}
+  ],
+  zh:[{label:"IEEE 80 参考",sub:"公式与土壤数据"},{label:"土壤与地网几何",sub:"电阻率 · 布置 · 接地极"},{label:"故障与人体",sub:"电流 · 时间 · 体重"},{label:"结果与报告",sub:"通过 / 不通过 · PDF / Excel"}],
+  es:[{label:"Referencia IEEE 80",sub:"Fórmulas y datos del suelo"},{label:"Suelo y geometría de la malla",sub:"Resistividad · disposición · varillas"},{label:"Falla y cuerpo humano",sub:"Corriente · tiempo · peso"},{label:"Resultados e informe",sub:"APROBADO / NO CUMPLE · PDF / Excel"}]
+};
+function STEPS(){ return STEPS_I18N[currentLang]; }
+
+/* ===================== CALCULATION ENGINE ===================== */
+/* Pure function of the inputs (SI units) — every intermediate is returned
+   so the report and the Excel export can show the full working. */
+function computeGrounding(inp){
+  const Lx = inp.Lx, Ly = inp.Ly, Dnom = inp.D, h = inp.h, d = inp.dMm / 1000;
+  const rho = inp.rho, rhoS = inp.rhoS, hs = inp.hs, Ig = inp.Ig, ts = inp.ts;
+  const nR = inp.nR, Lr = inp.Lr, rodD = inp.rodDiaMm / 1000;
+
+  // Grid geometry — IEEE 80 §14.5
+  const nx = Math.round(Lx / Dnom) + 1;   // conductors across the x direction
+  const ny = Math.round(Ly / Dnom) + 1;   // conductors across the y direction
+  const Dx = Lx / (nx - 1);               // actual spacing, x way
+  const Dy = Ly / (ny - 1);               // actual spacing, y way
+  const D = Math.max(Dx, Dy);             // governing (larger) spacing
+  const LC = nx * Ly + ny * Lx;           // horizontal conductor length (m)
+  const A = Lx * Ly;                      // grid area (m²)
+  const Lp = 2 * (Lx + Ly);               // grid perimeter (m)
+  const na = 2 * LC / Lp;
+  const nb = Math.sqrt(Lp / (4 * Math.sqrt(A)));
+  const n = na * nb;                      // geometric factor n
+  const Ki = 0.644 + 0.148 * n;           // irregularity factor
+  const Kh = Math.sqrt(1 + h);            // depth correction factor
+  const Kii = inp.rodsPerimeter ? 1 : Math.pow(2 * n, 2 / n);
+  const Km = (1 / (2 * Math.PI)) * (
+    Math.log(D * D / (16 * h * d) + Math.pow(D + 2 * h, 2) / (8 * D * d) - h / (4 * d))
+    + (Kii / Kh) * Math.log(8 / (Math.PI * (2 * n - 1)))
+  );
+  const Ks = (1 / Math.PI) * (
+    1 / (2 * h) + 1 / (D + h) + (1 / D) * (1 - Math.pow(0.5, n - 2))
+  );
+  const diag = Math.sqrt(Lx * Lx + Ly * Ly);
+  const LM = LC + (1.55 + 1.22 * Lr / diag) * (nR * Lr);  // effective length, mesh
+  const LS = 0.75 * LC + 0.85 * (nR * Lr);               // effective length, step
+  const LT = LC + nR * Lr;                               // total buried length
+
+  // Surface-layer derating — IEEE 80 §7.2
+  const Cs = 1 - 0.09 * (1 - rho / rhoS) / (2 * hs + 0.09);
+
+  // Tolerable voltages — IEEE 80 §8
+  const IB = (inp.body === 50 ? 0.116 : 0.157) / Math.sqrt(ts);
+  const Etol = (1000 + 1.5 * Cs * rhoS) * IB;
+  const Estep = (1000 + 6 * Cs * rhoS) * IB;
+
+  // Mesh / step voltages — IEEE 80 §14.5
+  const Em = rho * Km * Ki * Ig / LM;
+  const Es = rho * Ks * Ki * Ig / LS;
+
+  // Grid resistance — Sverak, IEEE 80 §14.2
+  const Rg = rho * (1 / LT + 1 / Math.sqrt(20 * A) * (1 + 1 / (1 + h * Math.sqrt(20 / A))));
+  const GPR = Ig * Rg;
+
+  // Single rod — Dwight
+  const Rrod = rho / (2 * Math.PI * Lr) * (Math.log(4 * Lr / rodD) - 1);
+
+  return {nx, ny, Dx, Dy, D, LC, A, Lp, na, nb, n, Ki, Kh, Kii, Km, Ks,
+          LM, LS, LT, Cs, IB, Etol, Estep, Em, Es, Rg, GPR, Rrod};
+}
+
+/* ===================== UNITS ===================== */
+const FT_PER_M = 1 / 0.3048;
+function toDisplay(m){ return state.unit === 'ft' ? m * FT_PER_M : m; }
+function toSI(v){ return state.unit === 'ft' ? v * 0.3048 : v; }
+function lenUnitLabel(){ return state.unit === 'ft' ? 'ft' : 'm'; }
+function fmtLen(m, digits){
+  const v = toDisplay(m);
+  return v.toFixed(digits === undefined ? 2 : digits) + ' ' + lenUnitLabel();
+}
+function fmt(n, digits){ return n.toFixed(digits === undefined ? 2 : digits); }
+
+/* ===================== I18N ===================== */
+const UI = {
+  en: {
+    brandLine1:"Grounding System Design", brandLine2:"IEEE 80-2013 · CSA C22.1 Sec. 10",
+    unitLabel:"Units",
+    sidebarFoot:"Reference values are compiled for engineering estimation. Confirm against the current IEEE Std 80, CSA C22.1 and manufacturer datasheets before final design.",
+    p0eyebrow:"01 · Reference", p0h1:"Grounding system design — IEEE 80-2013",
+    p0intro:"This page opens every generated report. It sets out why a grounding grid is checked, and the formulas this tool uses.",
+    p0h3a:"Why it is checked",
+    p0pa:"During a ground fault, fault current flowing through the grounding grid raises the potential of the whole substation yard (ground potential rise, GPR). A person standing on the yard can then be exposed to a touch voltage — between a grounded structure and their feet — or a step voltage — between their two feet. IEEE Std 80-2013 gives the tolerable limits for both, based on the current a human body can withstand for the fault-clearing time. A grid that passes the resistance check alone can still fail the touch-voltage check.",
+    p0calloutb:"What this tool checks:",
+    p0calloutrest:"grid resistance (Sverak), mesh (touch) voltage and step voltage against the tolerable limits, ground potential rise, and a single-rod Dwight check for reference.",
+    p0pb:"Soil resistivity is the single most sensitive input — a measured Wenner four-pin survey of the site always takes precedence over the representative presets in this tool.",
+    p0h3b:"The formulas this tool applies",
+    p0th1:"Quantity", p0th2:"Formula (IEEE Std 80-2013)",
+    p0r1:"Single rod — Dwight", p0r2:"Grid resistance — Sverak (§14.2)", p0r3:"Surface-layer derating (§7.2)",
+    p0r4:"Tolerable body current (§8)", p0r5:"Tolerable touch / step (§8)",
+    p0r6:"Mesh voltage (§14.5)", p0r7:"Step voltage (§14.5)", p0r8:"Ground potential rise",
+    p0pd:"Where ρ is soil resistivity (Ω·m), ρs surface-layer resistivity (Ω·m), hs surface-layer thickness (m), LT total buried conductor length including rods (m), A grid area (m²), h burial depth (m), Ig fault current (A), ts clearing time (s), and Km / Ks / Ki are the IEEE 80 geometric factors computed from the grid layout.",
+    p0h3c:"Soil resistivity presets — representative values",
+    p0th3:"Soil / surface material", p0th4:"ρ (Ω·m)", p0th5:"Typical range",
+    p0s1:"Wet organic soil", p0s2:"Moist clay / loam", p0s3:"Dry sandy soil", p0s4:"Bedrock",
+    p0s5:"Crushed rock, wet (surface layer)", p0s6:"Washed granite (surface layer)",
+    p0pe:"Presets are representative values per IEEE 80 guidance. Always confirm with a site measurement (Wenner method) — actual resistivity can differ by an order of magnitude.",
+    p0startBtn:"Start a calculation →",
+    p1eyebrow:"02 · Soil & grid geometry", p1h1:"Soil, surface layer and grid layout",
+    p1intro:"Lengths are entered in the unit selected in the sidebar (m or ft). Resistivity always stays in Ω·m.",
+    p1h3a:"Soil & surface layer", p1h3b:"Grid geometry",
+    p1geonote:"Conductors are assumed on a rectangular mesh at the nominal spacing D. The tool computes the actual spacing each way from the conductor count and uses the governing (larger) spacing in Km and Ks.",
+    p1h3c:"Ground rods", p1perimlabel:"Rods on the grid perimeter?",
+    p1backBtn:"← Back", toStep2Btn:"Fault & body inputs →",
+    lblSoilPreset:"Soil preset (representative)",
+    lblRho:"Soil resistivity, ρ (Ω·m)",
+    lblRhoS:"Surface-layer resistivity, ρs (Ω·m)",
+    lblHs:"Surface-layer thickness, hs",
+    lblLx:"Grid length, Lx", lblLy:"Grid width, Ly",
+    lblD:"Nominal conductor spacing, D",
+    lblH:"Burial depth, h",
+    lblDmm:"Grid conductor diameter, d (mm)",
+    hintDmm:"Default 10.7 mm = stranded 2/0 AWG bare copper.",
+    lblNR:"Number of rods, nR",
+    lblLr:"Rod length, Lr",
+    lblRodDia:"Rod diameter (mm)",
+    hintRodDia:"Default 15.9 mm = 5/8 in ground rod.",
+    perimYes:"Yes — on perimeter", perimNo:"No — inside the grid",
+    soilPresetNames:["Wet organic soil","Moist clay / loam","Dry sandy soil","Bedrock","Crushed rock, wet","Washed granite"],
+    soilPresetCustom:"Custom — enter ρ below",
+    p2eyebrow:"03 · Fault & body", p2h1:"Fault current, clearing time and body weight",
+    p2intro:"These set the tolerable touch and step voltages the grid is checked against.",
+    p2h3a:"Fault current & clearing time", p2h3b:"Body weight (IEEE 80 §8)", p2h3c:"Check targets applied",
+    p2bodynote:"The 70 kg body is the usual design basis for substation workers; 50 kg is the more conservative basis sometimes used for the general public.",
+    p2th1:"Check", p2th2:"Limit", p2th3:"Basis",
+    p2t1:"Mesh (touch) voltage Em", p2t2:"Step voltage Es", p2t3:"Grid resistance Rg", p2t4:"Grid resistance Rg",
+    p2b1:"IEEE 80 §14.5 / §8", p2b2:"IEEE 80 §14.5 / §8",
+    p2b3:"Typical utility substation target — not a code limit",
+    p2b4:"Single-electrode reference, NEC 250.53(A)(2)",
+    lblIg:"Fault current, Ig (A)", lblTs:"Clearing time, ts (s)",
+    body50:"50 kg", body70:"70 kg",
+    p2backBtn:"← Back", calcBtn:"Calculate →",
+    p3eyebrow:"04 · Results & report", p3h1:"Results",
+    p3h3a:"Title block", p3h3b:"Export report",
+    p3exportnote:"The report opens with the IEEE 80 reference page from Step 1, followed by your inputs, intermediate values and the PASS/FAIL checks.",
+    printBtn:"🖨 Print / Save as PDF", excelBtn:"📊 Download Excel (.xlsx)",
+    adjustBtn:"← Adjust inputs",
+    tbProject:"Project", tbElement:"Element / location", tbPrepared:"Prepared by", tbChecked:"Checked by", tbDate:"Date",
+    stRg:"Grid resistance Rg", stGpr:"Ground potential rise", stEm:"Mesh voltage Em", stEs:"Step voltage Es",
+    stEtol:"Tolerable touch Etol", stEstep:"Tolerable step Estep",
+    stRod:"Single rod (Dwight)", stCs:"Surface derating Cs",
+    checkTitle:"Checks", checkCol:"Check", checkValue:"Calculated", checkLimit:"Limit", checkResult:"Result",
+    checkTouch:"Mesh (touch) voltage", checkStep:"Step voltage",
+    checkRg1:"Grid resistance — 1 Ω target", checkRg25:"Grid resistance — 25 Ω reference",
+    pass:"PASS", fail:"FAIL",
+    warnTouch:"Mesh voltage Em exceeds the tolerable touch voltage Etol. IEEE 80-2013 §14.5 (mesh voltage) and §8 (tolerable voltages). Reduce Em by enlarging the grid, adding rods, increasing conductor density, or reduce the fault current / clearing time.",
+    warnStep:"Step voltage Es exceeds the tolerable step voltage Estep. IEEE 80-2013 §14.5 (step voltage) and §8 (tolerable voltages). A high-resistivity surface layer (crushed rock) or a larger grid usually brings Es down.",
+    warnRg1:"Grid resistance exceeds the typical 1 Ω substation design target. This is a common utility target, not a code limit — IEEE 80-2013 §14.2 (Sverak). Consider enlarging the grid, adding rods, or a lower-resistivity backfill.",
+    warnRg25:"Grid resistance exceeds the 25 Ω single-electrode reference. NEC 250.53(A)(2) requires a single rod, pipe or plate electrode above 25 Ω to be augmented by an additional electrode.",
+    interTitle:"Intermediate values",
+    interLC:"Horizontal conductor length, LC", interLT:"Total buried length, LT (incl. rods)",
+    interA:"Grid area, A", interLp:"Grid perimeter, Lp",
+    interDx:"Actual spacing, x way", interDy:"Actual spacing, y way", interDgov:"Governing spacing, D",
+    interN:"Geometric factor, n", interKi:"Irregularity factor, Ki", interKh:"Depth factor, Kh", interKii:"Kii",
+    interKm:"Mesh factor, Km", interKs:"Step factor, Ks",
+    interLM:"Effective length, mesh, LM", interLS:"Effective length, step, LS",
+    interIB:"Tolerable body current, IB",
+    alertInvalid:"Check the inputs: lengths, resistivity, current and clearing time must all be greater than 0, and at least one rod is required.",
+    repTitle1:"Grounding System Design — IEEE 80-2013", repGenerated:"Generated",
+    repWhyChecked:"Why the grid is checked",
+    repWhyBody:"During a ground fault, fault current through the grounding grid raises the potential of the substation yard (ground potential rise). A person on the yard can be exposed to a touch voltage (grounded structure to feet) or a step voltage (foot to foot). IEEE Std 80-2013 sets the tolerable limits for both from the body current withstand for the fault-clearing time. A grid can pass the resistance check and still fail the touch-voltage check.",
+    repFormulaUsed:"Formulas used",
+    repFormulaLine:"Sverak Rg = ρ·[1/LT + 1/√(20A)·(1 + 1/(1 + h·√(20/A)))] &nbsp;|&nbsp; Cs = 1 − 0.09·(1 − ρ/ρs)/(2·hs + 0.09) &nbsp;|&nbsp; IB = 0.116/√ts (50 kg) or 0.157/√ts (70 kg) &nbsp;|&nbsp; Etol = (1000 + 1.5·Cs·ρs)·IB &nbsp;|&nbsp; Estep = (1000 + 6·Cs·ρs)·IB &nbsp;|&nbsp; Em = ρ·Km·Ki·Ig/LM &nbsp;|&nbsp; Es = ρ·Ks·Ki·Ig/LS &nbsp;|&nbsp; GPR = Ig·Rg &nbsp;|&nbsp; Single rod: R = ρ/(2πL)·[ln(4L/d) − 1]",
+    repTitle2:"Inputs", repTitle3:"Results & checks",
+    repDisclaimer:"Disclaimer",
+    repDisclaimerBody:"This is a screening tool based on IEEE Std 80-2013 §14.2 (Sverak), §14.5 (mesh/step) and §8 (tolerable voltages). Soil resistivity presets are representative values — a site measurement takes precedence. The 1 Ω grid-resistance target is a typical utility design target, not a code limit. Verify the design with a licensed engineer and the current edition of IEEE 80 and CSA C22.1 Section 10 before construction.",
+    repSources:"Sources / standards",
+    repSourcesBody:"IEEE Std 80-2013, Guide for Safety in AC Substation Grounding — §14.2 (Sverak grid resistance), §14.5 (mesh and step voltages), §8 (tolerable touch and step voltages), §7.2 (surface-layer derating Cs); NEC 250.53(A)(2) (25 Ω single-electrode reference); CSA C22.1 Section 10 (grounding and bonding).",
+    xlsInputs:"Inputs", xlsResults:"Results", xlsChecks:"Checks",
+    xlsParam:"Parameter", xlsValue:"Value", xlsUnit:"Unit"
+  },
+  fr: {
+    brandLine1:"Conception d'un réseau de mise à la terre", brandLine2:"IEEE 80-2013 · CSA C22.1 art. 10",
+    unitLabel:"Unités",
+    sidebarFoot:"Les valeurs de référence sont compilées à des fins d'estimation technique. Vérifiez auprès de la norme IEEE 80 en vigueur, de la CSA C22.1 et des fiches techniques du fabricant avant la conception finale.",
+    p0eyebrow:"01 · Référence", p0h1:"Conception d'un réseau de mise à la terre — IEEE 80-2013",
+    p0intro:"Cette page ouvre chaque rapport généré. Elle explique pourquoi une grille de mise à la terre est vérifiée et les formules utilisées par cet outil.",
+    p0h3a:"Pourquoi elle est vérifiée",
+    p0pa:"Lors d'un défaut à la terre, le courant de défaut qui traverse la grille de mise à la terre élève le potentiel de toute la cour du poste (élévation du potentiel de terre, GPR). Une personne dans la cour peut alors être exposée à une tension de contact — entre une structure mise à la terre et ses pieds — ou à une tension de pas — entre ses deux pieds. La norme IEEE 80-2013 fixe les limites admissibles pour les deux, selon le courant que le corps humain peut supporter pendant le temps d'élimination du défaut. Une grille qui réussit le contrôle de résistance peut quand même échouer au contrôle de la tension de contact.",
+    p0calloutb:"Ce que cet outil vérifie :",
+    p0calloutrest:"la résistance de la grille (Sverak), la tension de maille (contact) et la tension de pas par rapport aux limites admissibles, l'élévation du potentiel de terre, ainsi qu'un contrôle de référence d'un piquet unique (Dwight).",
+    p0pb:"La résistivité du sol est la donnée la plus sensible — une mesure sur site par la méthode Wenner à quatre pointes prime toujours sur les valeurs représentatives proposées dans cet outil.",
+    p0h3b:"Les formules appliquées par cet outil",
+    p0th1:"Grandeur", p0th2:"Formule (IEEE 80-2013)",
+    p0r1:"Piquet unique — Dwight", p0r2:"Résistance de la grille — Sverak (§14.2)", p0r3:"Facteur de correction de la couche de surface (§7.2)",
+    p0r4:"Courant corporel admissible (§8)", p0r5:"Tensions de contact / de pas admissibles (§8)",
+    p0r6:"Tension de maille (§14.5)", p0r7:"Tension de pas (§14.5)", p0r8:"Élévation du potentiel de terre",
+    p0pd:"Où ρ est la résistivité du sol (Ω·m), ρs la résistivité de la couche de surface (Ω·m), hs l'épaisseur de la couche de surface (m), LT la longueur totale de conducteur enterré, piquets compris (m), A l'aire de la grille (m²), h la profondeur d'enfouissement (m), Ig le courant de défaut (A), ts le temps d'élimination (s), et Km / Ks / Ki les facteurs géométriques IEEE 80 calculés à partir de la disposition de la grille.",
+    p0h3c:"Valeurs types de résistivité du sol — valeurs représentatives",
+    p0th3:"Sol / matériau de surface", p0th4:"ρ (Ω·m)", p0th5:"Plage typique",
+    p0s1:"Sol organique humide", p0s2:"Argile / limon humide", p0s3:"Sol sablonneux sec", p0s4:"Roc",
+    p0s5:"Pierre concassée humide (couche de surface)", p0s6:"Granit lavé (couche de surface)",
+    p0pe:"Ces valeurs types sont représentatives, selon les indications de la norme IEEE 80. Confirmez toujours par une mesure sur site (méthode Wenner) — la résistivité réelle peut différer d'un ordre de grandeur.",
+    p0startBtn:"Commencer un calcul →",
+    p1eyebrow:"02 · Sol et géométrie de grille", p1h1:"Sol, couche de surface et disposition de la grille",
+    p1intro:"Les longueurs sont saisies dans l'unité choisie dans la barre latérale (m ou pi). La résistivité reste toujours en Ω·m.",
+    p1h3a:"Sol et couche de surface", p1h3b:"Géométrie de la grille",
+    p1geonote:"Les conducteurs sont supposés disposés en maille rectangulaire à l'espacement nominal D. L'outil calcule l'espacement réel dans chaque direction à partir du nombre de conducteurs et utilise l'espacement déterminant (le plus grand) dans Km et Ks.",
+    p1h3c:"Piquets de terre", p1perimlabel:"Piquets sur le périmètre de la grille?",
+    p1backBtn:"← Retour", toStep2Btn:"Données de défaut et du corps →",
+    lblSoilPreset:"Sol type (valeur représentative)",
+    lblRho:"Résistivité du sol, ρ (Ω·m)",
+    lblRhoS:"Résistivité de la couche de surface, ρs (Ω·m)",
+    lblHs:"Épaisseur de la couche de surface, hs",
+    lblLx:"Longueur de la grille, Lx", lblLy:"Largeur de la grille, Ly",
+    lblD:"Espacement nominal des conducteurs, D",
+    lblH:"Profondeur d'enfouissement, h",
+    lblDmm:"Diamètre du conducteur de grille, d (mm)",
+    hintDmm:"Par défaut 10,7 mm = cuivre nu toronné 2/0 AWG.",
+    lblNR:"Nombre de piquets, nR",
+    lblLr:"Longueur d'un piquet, Lr",
+    lblRodDia:"Diamètre du piquet (mm)",
+    hintRodDia:"Par défaut 15,9 mm = piquet de terre de 5/8 po.",
+    perimYes:"Oui — sur le périmètre", perimNo:"Non — à l'intérieur de la grille",
+    soilPresetNames:["Sol organique humide","Argile / limon humide","Sol sablonneux sec","Roc","Pierre concassée humide","Granit lavé"],
+    soilPresetCustom:"Personnalisé — saisir ρ ci-dessous",
+    p2eyebrow:"03 · Défaut et corps humain", p2h1:"Courant de défaut, temps d'élimination et poids corporel",
+    p2intro:"Ces données fixent les tensions de contact et de pas admissibles auxquelles la grille est comparée.",
+    p2h3a:"Courant de défaut et temps d'élimination", p2h3b:"Poids corporel (IEEE 80 §8)", p2h3c:"Cibles de vérification appliquées",
+    p2bodynote:"Le corps de 70 kg est la base de conception habituelle pour les travailleurs de poste; 50 kg est la base plus prudente parfois utilisée pour le grand public.",
+    p2th1:"Vérification", p2th2:"Limite", p2th3:"Référence",
+    p2t1:"Tension de maille (contact) Em", p2t2:"Tension de pas Es", p2t3:"Résistance de la grille Rg", p2t4:"Résistance de la grille Rg",
+    p2b1:"IEEE 80 §14.5 / §8", p2b2:"IEEE 80 §14.5 / §8",
+    p2b3:"Cible typique des services publics pour un poste — non une limite du Code",
+    p2b4:"Référence pour une électrode unique, NEC 250.53(A)(2)",
+    lblIg:"Courant de défaut, Ig (A)", lblTs:"Temps d'élimination, ts (s)",
+    body50:"50 kg", body70:"70 kg",
+    p2backBtn:"← Retour", calcBtn:"Calculer →",
+    p3eyebrow:"04 · Résultats et rapport", p3h1:"Résultats",
+    p3h3a:"Cartouche", p3h3b:"Exporter le rapport",
+    p3exportnote:"Le rapport s'ouvre avec la page de référence IEEE 80 de l'étape 1, suivie de vos données, des valeurs intermédiaires et des vérifications CONFORME / NON CONFORME.",
+    printBtn:"🖨 Imprimer / Enregistrer en PDF", excelBtn:"📊 Télécharger en Excel (.xlsx)",
+    adjustBtn:"← Ajuster les données",
+    tbProject:"Projet", tbElement:"Élément / emplacement", tbPrepared:"Préparé par", tbChecked:"Vérifié par", tbDate:"Date",
+    stRg:"Résistance de la grille Rg", stGpr:"Élévation du potentiel de terre", stEm:"Tension de maille Em", stEs:"Tension de pas Es",
+    stEtol:"Tension de contact admissible Etol", stEstep:"Tension de pas admissible Estep",
+    stRod:"Piquet unique (Dwight)", stCs:"Facteur de correction Cs",
+    checkTitle:"Vérifications", checkCol:"Vérification", checkValue:"Calculé", checkLimit:"Limite", checkResult:"Résultat",
+    checkTouch:"Tension de maille (contact)", checkStep:"Tension de pas",
+    checkRg1:"Résistance de la grille — cible de 1 Ω", checkRg25:"Résistance de la grille — référence de 25 Ω",
+    pass:"CONFORME", fail:"NON CONFORME",
+    warnTouch:"La tension de maille Em dépasse la tension de contact admissible Etol. IEEE 80-2013 §14.5 (tension de maille) et §8 (tensions admissibles). Réduisez Em en agrandissant la grille, en ajoutant des piquets, en resserrant la maille, ou réduisez le courant de défaut / le temps d'élimination.",
+    warnStep:"La tension de pas Es dépasse la tension de pas admissible Estep. IEEE 80-2013 §14.5 (tension de pas) et §8 (tensions admissibles). Une couche de surface à haute résistivité (pierre concassée) ou une grille plus grande ramène généralement Es sous la limite.",
+    warnRg1:"La résistance de la grille dépasse la cible typique de 1 Ω pour un poste. Il s'agit d'une cible courante des services publics, non d'une limite du Code — IEEE 80-2013 §14.2 (Sverak). Envisagez d'agrandir la grille, d'ajouter des piquets ou un remblai à faible résistivité.",
+    warnRg25:"La résistance de la grille dépasse la référence de 25 Ω pour une électrode unique. La norme NEC 250.53(A)(2) exige qu'une électrode unique (piquet, tuyau ou plaque) de plus de 25 Ω soit complétée par une électrode supplémentaire.",
+    interTitle:"Valeurs intermédiaires",
+    interLC:"Longueur horizontale des conducteurs, LC", interLT:"Longueur totale enterrée, LT (piquets compris)",
+    interA:"Aire de la grille, A", interLp:"Périmètre de la grille, Lp",
+    interDx:"Espacement réel, sens x", interDy:"Espacement réel, sens y", interDgov:"Espacement déterminant, D",
+    interN:"Facteur géométrique, n", interKi:"Facteur d'irrégularité, Ki", interKh:"Facteur de profondeur, Kh", interKii:"Kii",
+    interKm:"Facteur de maille, Km", interKs:"Facteur de pas, Ks",
+    interLM:"Longueur efficace, maille, LM", interLS:"Longueur efficace, pas, LS",
+    interIB:"Courant corporel admissible, IB",
+    alertInvalid:"Vérifiez les données : les longueurs, la résistivité, le courant et le temps d'élimination doivent tous être supérieurs à 0, et au moins un piquet est requis.",
+    repTitle1:"Conception d'un réseau de mise à la terre — IEEE 80-2013", repGenerated:"Généré le",
+    repWhyChecked:"Pourquoi la grille est vérifiée",
+    repWhyBody:"Lors d'un défaut à la terre, le courant de défaut qui traverse la grille de mise à la terre élève le potentiel de la cour du poste (élévation du potentiel de terre). Une personne dans la cour peut être exposée à une tension de contact (structure mise à la terre aux pieds) ou à une tension de pas (d'un pied à l'autre). La norme IEEE 80-2013 fixe les limites admissibles pour les deux à partir du courant corporel supportable pendant le temps d'élimination du défaut. Une grille peut réussir le contrôle de résistance et quand même échouer au contrôle de la tension de contact.",
+    repFormulaUsed:"Formules utilisées",
+    repFormulaLine:"Sverak Rg = ρ·[1/LT + 1/√(20A)·(1 + 1/(1 + h·√(20/A)))] &nbsp;|&nbsp; Cs = 1 − 0,09·(1 − ρ/ρs)/(2·hs + 0,09) &nbsp;|&nbsp; IB = 0,116/√ts (50 kg) ou 0,157/√ts (70 kg) &nbsp;|&nbsp; Etol = (1000 + 1,5·Cs·ρs)·IB &nbsp;|&nbsp; Estep = (1000 + 6·Cs·ρs)·IB &nbsp;|&nbsp; Em = ρ·Km·Ki·Ig/LM &nbsp;|&nbsp; Es = ρ·Ks·Ki·Ig/LS &nbsp;|&nbsp; GPR = Ig·Rg &nbsp;|&nbsp; Piquet unique : R = ρ/(2πL)·[ln(4L/d) − 1]",
+    repTitle2:"Données", repTitle3:"Résultats et vérifications",
+    repDisclaimer:"Avis",
+    repDisclaimerBody:"Cet outil de présélection est fondé sur la norme IEEE 80-2013 §14.2 (Sverak), §14.5 (tensions de maille et de pas) et §8 (tensions admissibles). Les valeurs types de résistivité du sol sont représentatives — une mesure sur site prime. La cible de 1 Ω pour la résistance de la grille est une cible typique de conception des services publics, non une limite du Code. Faites vérifier la conception par un ingénieur agréé et selon l'édition en vigueur des normes IEEE 80 et CSA C22.1, section 10, avant la construction.",
+    repSources:"Sources / normes",
+    repSourcesBody:"IEEE Std 80-2013, Guide for Safety in AC Substation Grounding — §14.2 (résistance de la grille, Sverak), §14.5 (tensions de maille et de pas), §8 (tensions de contact et de pas admissibles), §7.2 (facteur de correction de la couche de surface Cs); NEC 250.53(A)(2) (référence de 25 Ω pour une électrode unique); CSA C22.1, section 10 (mise à la terre et continuité des masses).",
+    xlsInputs:"Données", xlsResults:"Résultats", xlsChecks:"Vérifications",
+    xlsParam:"Paramètre", xlsValue:"Valeur", xlsUnit:"Unité"
+  }
+,zh:{"brandLine1":"接地系统设计","brandLine2":"IEEE 80-2013 · CSA C22.1 第 10 节","unitLabel":"单位","sidebarFoot":"参考值汇编用于工程估算。最终设计前请对照现行 IEEE Std 80、CSA C22.1 和制造商数据表确认。","p0eyebrow":"01 · 参考","p0h1":"接地系统设计——IEEE 80-2013","p0intro":"本页是每份生成报告的开篇。它阐述了为何要校核接地网，以及本工具使用的公式。","p0h3a":"为什么要校核它","p0pa":"发生接地故障时，流经接地网的故障电流会抬高整个变电站场地的电位（地电位升，GPR）。站在场地内的人可能承受接触电压——接地构筑物与其双脚之间——或跨步电压——其双脚之间。IEEE Std 80-2013 根据人体在故障切除时间内可耐受的电流，给出了两者的允许限值。仅通过电阻校核的接地网，仍可能不通过接触电压校核。","p0calloutb":"此工具校核什么：","p0calloutrest":"电网电阻（Sverak）、网孔（接触）电压和跨步电压与耐受限值的比较、地电位升，以及供参考的单根接地棒 Dwight 校核。","p0pb":"土壤电阻率是最敏感的单一输入——现场实测 Wenner 四极法勘测始终优先于本工具的代表性预设。","p0h3b":"此工具应用的公式","p0th1":"数量","p0th2":"公式（IEEE Std 80-2013）","p0r1":"单根接地极 — Dwight","p0r2":"接地网电阻——Sverak（§14.2）","p0r3":"表层降额（§7.2）","p0r4":"可耐受人体电流 (§8)","p0r5":"可耐受接触/跨步电压 (§8)","p0r6":"网孔电压 (§14.5)","p0r7":"跨步电压（§14.5）","p0r8":"地电位升","p0pd":"其中 ρ 为土壤电阻率 (Ω·m)，ρs 为表层电阻率 (Ω·m)，hs 为表层厚度 (m)，LT 为包括接地棒在内的埋地导线总长度 (m)，A 为接地网面积 (m²)，h 为埋深 (m)，Ig 为故障电流 (A)，ts 为切除时间 (s)，Km / Ks / Ki 为根据接地网布置计算的 IEEE 80 几何系数。","p0h3c":"土壤电阻率预设 — 代表值","p0th3":"土壤 / 表面材料","p0th4":"ρ (Ω·m)","p0th5":"典型范围","p0s1":"潮湿有机土","p0s2":"潮湿黏土/壤土","p0s3":"干燥砂土","p0s4":"基岩","p0s5":"碎石，湿（表层）","p0s6":"水洗花岗岩（表层）","p0pe":"预设值为按 IEEE 80 指南的代表值。务必通过现场测量（Wenner 法）确认——实际电阻率可能相差一个数量级。","p0startBtn":"开始计算 →","p1eyebrow":"02 · 土壤与接地网几何","p1h1":"土壤、表面层和接地网布置","p1intro":"长度按侧边栏所选单位输入（m 或 ft）。电阻率始终保持 Ω·m。","p1h3a":"土壤 & 表面层","p1h3b":"接地网几何","p1geonote":"假定导线按标称间距 D 呈矩形网格布置。本工具根据导线数量计算两个方向的实际间距，并在 Km 和 Ks 中采用控制性的（较大的）间距。","p1h3c":"接地棒","p1perimlabel":"接地网周边的接地极？","p1backBtn":"← 返回","toStep2Btn":"故障与人体输入 →","lblSoilPreset":"土壤预设（代表值）","lblRho":"土壤电阻率，ρ (Ω·m)","lblRhoS":"表层电阻率，ρs（Ω·m）","lblHs":"表层厚度，hs","lblLx":"接地网长度 Lx","lblLy":"接地网宽度 Ly","lblD":"标称导线间距，D","lblH":"埋深，h","lblDmm":"接地网导线直径 d（mm）","hintDmm":"默认值 10.7 mm = 绞合 2/0 AWG 裸铜线。","lblNR":"接地棒数量，nR","lblLr":"活塞杆长度，Lr","lblRodDia":"活塞杆直径 (mm)","hintRodDia":"默认值 15.9 mm = 5/8 in 接地棒。","perimYes":"是 — 在周界上","perimNo":"否 — 在网格内","soilPresetNames":["潮湿有机土","潮湿黏土/壤土","干燥砂土","基岩","碎石（潮湿）","水洗花岗岩"],"soilPresetCustom":"自定义——在下方输入 ρ","p2eyebrow":"03 · 故障与人体","p2h1":"故障电流、切除时间与体重","p2intro":"这些设定了接地网校核所依据的可耐受接触电压和跨步电压。","p2h3a":"故障电流与切除时间","p2h3b":"体重 (IEEE 80 §8)","p2h3c":"已应用的检查目标","p2bodynote":"70 kg 人体是变电站工作人员的常用设计基础；50 kg 是有时用于公众的更保守基础。","p2th1":"检查","p2th2":"限值","p2th3":"依据","p2t1":"网孔（接触）电压 Em","p2t2":"跨步电压 Es","p2t3":"接地网电阻 Rg","p2t4":"接地网电阻 Rg","p2b1":"IEEE 80 §14.5 / §8","p2b2":"IEEE 80 §14.5 / §8","p2b3":"典型公用事业变电站目标——不是规范限值","p2b4":"单电极参考，NEC 250.53(A)(2)","lblIg":"故障电流 Ig（A）","lblTs":"切除时间，ts (s)","body50":"50 kg","body70":"70 kg","p2backBtn":"← 返回","calcBtn":"计算 →","p3eyebrow":"04 · 结果与报告","p3h1":"结果","p3h3a":"标题栏","p3h3b":"导出报告","p3exportnote":"报告以步骤 1 的 IEEE 80 参考页开头，随后是您的输入、中间值和 PASS/FAIL 检查。","printBtn":"🖨 打印 / 保存为 PDF","excelBtn":"📊 下载 Excel (.xlsx)","adjustBtn":"← 调整输入","tbProject":"项目","tbElement":"元件 / 位置","tbPrepared":"编制人","tbChecked":"校核人","tbDate":"日期","stRg":"接地网电阻 Rg","stGpr":"地电位升","stEm":"网孔电压 Em","stEs":"跨步电压 Es","stEtol":"可耐受接触电压 Etol","stEstep":"可耐受跨步电压 Estep","stRod":"单根接地极 (Dwight)","stCs":"表面降额系数 Cs","checkTitle":"检查项","checkCol":"检查","checkValue":"已计算","checkLimit":"限值","checkResult":"结果","checkTouch":"网孔（接触）电压","checkStep":"跨步电压","checkRg1":"接地网电阻——1 Ω 目标","checkRg25":"接地网电阻——25 Ω 参考","pass":"通过","fail":"不合格","warnTouch":"网孔电压 Em 超过可耐受接触电压 Etol。IEEE 80-2013 §14.5（网孔电压）和 §8（可耐受电压）。通过扩大接地网、增加接地极、提高导线密度来降低 Em，或降低故障电流 / 分断时间。","warnStep":"跨步电压 Es 超过允许跨步电压 Estep。IEEE 80-2013 §14.5（跨步电压）和 §8（允许电压）。高电阻率表层（碎石）或更大的接地网通常可降低 Es。","warnRg1":"接地网电阻超过典型的 1 Ω 变电站设计目标。这是常见的电力公司目标，不是规范限值——IEEE 80-2013 §14.2（Sverak）。请考虑扩大接地网、增加接地棒，或使用电阻率更低的回填料。","warnRg25":"接地网电阻超过 25 Ω 单电极参考值。NEC 250.53(A)(2) 要求高于 25 Ω 的单根棒、管或板电极须增设一个电极。","interTitle":"中间值","interLC":"水平导线长度 LC","interLT":"总埋设长度，LT（含接地棒）","interA":"接地网面积 A","interLp":"接地网周长 Lp","interDx":"实际间距，x 方向","interDy":"实际间距，y 方向","interDgov":"控制间距 D","interN":"几何系数 n","interKi":"不规则系数，Ki","interKh":"深度系数 Kh","interKii":"Kii","interKm":"网孔系数，Km","interKs":"步距系数，Ks","interLM":"有效长度，网孔，LM","interLS":"有效长度，跨步，LS","interIB":"可耐受人体电流，IB","alertInvalid":"请检查输入：长度、电阻率、电流和切除时间必须全部大于 0，且至少需要一根接地棒。","repTitle1":"接地系统设计——IEEE 80-2013","repGenerated":"已生成","repWhyChecked":"为什么要校核接地网","repWhyBody":"发生接地故障时，流经接地网的故障电流会抬高变电站场地的电位（地电位升）。场地内的人可能承受接触电压（接地构筑物到双脚）或跨步电压（脚到脚）。IEEE Std 80-2013 根据故障切除时间内的身体耐受电流设定两者的允许限值。接地网可能通过电阻校核，却仍不通过接触电压校核。","repFormulaUsed":"所用公式","repFormulaLine":"Sverak Rg = ρ·[1/LT + 1/√(20A)·(1 + 1/(1 + h·√(20/A)))] &nbsp;|&nbsp; Cs = 1 − 0.09·(1 − ρ/ρs)/(2·hs + 0.09) &nbsp;|&nbsp; IB = 0.116/√ts (50 kg) 或 0.157/√ts (70 kg) &nbsp;|&nbsp; Etol = (1000 + 1.5·Cs·ρs)·IB &nbsp;|&nbsp; Estep = (1000 + 6·Cs·ρs)·IB &nbsp;|&nbsp; Em = ρ·Km·Ki·Ig/LM &nbsp;|&nbsp; Es = ρ·Ks·Ki·Ig/LS &nbsp;|&nbsp; GPR = Ig·Rg &nbsp;|&nbsp; 单根接地棒：R = ρ/(2πL)·[ln(4L/d) − 1]","repTitle2":"输入","repTitle3":"结果 & 校核","repDisclaimer":"免责声明","repDisclaimerBody":"这是基于 IEEE Std 80-2013 §14.2（Sverak）、§14.5（网孔/跨步）和 §8（可耐受电压）的筛选工具。土壤电阻率预设值为代表性数值——现场测量优先。1 Ω 接地网电阻目标是典型的公用事业设计目标，不是规范限值。施工前请与持证工程师一起，并依据现行版 IEEE 80 和 CSA C22.1 第 10 节核实设计。","repSources":"来源 / 标准","repSourcesBody":"IEEE Std 80-2013，《交流变电站接地安全指南》— §14.2（Sverak 接地网电阻）、§14.5（网孔电压和跨步电压）、§8（可耐受接触电压和跨步电压）、§7.2（表面层降额系数 Cs）；NEC 250.53(A)(2)（25 Ω 单电极参考值）；CSA C22.1 第 10 节（接地与等电位联结）。","xlsInputs":"输入","xlsResults":"结果","xlsChecks":"检查项","xlsParam":"参数","xlsValue":"值","xlsUnit":"单位"},es:{"brandLine1":"Diseño del sistema de puesta a tierra","brandLine2":"IEEE 80-2013 · CSA C22.1 Sec. 10","unitLabel":"Unidades","sidebarFoot":"Los valores de referencia se compilan para estimación en ingeniería. Confirme con IEEE Std 80, CSA C22.1 vigentes y las fichas técnicas del fabricante antes del diseño final.","p0eyebrow":"01 · Referencia","p0h1":"Diseño del sistema de puesta a tierra: IEEE 80-2013","p0intro":"Esta página abre cada informe generado. Expone por qué se verifica una malla de puesta a tierra y las fórmulas que utiliza esta herramienta.","p0h3a":"Por qué se comprueba","p0pa":"Durante una falla a tierra, la corriente de falla que fluye por la malla de puesta a tierra eleva el potencial de todo el patio de la subestación (elevación del potencial de tierra, GPR). Una persona de pie en el patio puede quedar expuesta a una tensión de contacto, entre una estructura puesta a tierra y sus pies, o a una tensión de paso, entre sus dos pies. IEEE Std 80-2013 establece los límites tolerables para ambas, según la corriente que el cuerpo humano puede soportar durante el tiempo de despeje de la falla. Una malla que supera solo la verificación de resistencia puede aun así no superar la verificación de tensión de contacto.","p0calloutb":"Qué comprueba esta herramienta:","p0calloutrest":"resistencia de la red (Sverak), tensión de malla (contacto) y tensión de paso frente a los límites tolerables, elevación del potencial de tierra y una verificación Dwight de una sola varilla como referencia.","p0pb":"La resistividad del suelo es la entrada individual más sensible: un estudio Wenner de cuatro pines medido en el sitio siempre tiene precedencia sobre los preajustes representativos de esta herramienta.","p0h3b":"Las fórmulas que aplica esta herramienta","p0th1":"Cantidad","p0th2":"Fórmula (IEEE Std 80-2013)","p0r1":"Electrodo único — Dwight","p0r2":"Resistencia de la malla: Sverak (§14.2)","p0r3":"Reducción por capa superficial (§7.2)","p0r4":"Corriente corporal tolerable (§8)","p0r5":"Contacto/paso tolerable (§8)","p0r6":"Tensión de malla (§14.5)","p0r7":"Tensión de paso (§14.5)","p0r8":"Elevación del potencial de tierra","p0pd":"Donde ρ es la resistividad del suelo (Ω·m), ρs la resistividad de la capa superficial (Ω·m), hs el espesor de la capa superficial (m), LT la longitud total del conductor enterrado incluidas las picas (m), A el área de la malla (m²), h la profundidad de enterramiento (m), Ig la corriente de falla (A), ts el tiempo de despeje (s), y Km / Ks / Ki los factores geométricos de IEEE 80 calculados a partir de la disposición de la malla.","p0h3c":"Preajustes de resistividad del suelo — valores representativos","p0th3":"Material de suelo / superficie","p0th4":"ρ (Ω·m)","p0th5":"Rango típico","p0s1":"Suelo orgánico húmedo","p0s2":"Arcilla / marga húmeda","p0s3":"Suelo arenoso seco","p0s4":"Roca madre","p0s5":"Roca triturada, húmeda (capa superficial)","p0s6":"Granito lavado (capa superficial)","p0pe":"Los valores preestablecidos son representativos según la guía IEEE 80. Confirme siempre con una medición en sitio (método Wenner): la resistividad real puede diferir en un orden de magnitud.","p0startBtn":"Iniciar un cálculo →","p1eyebrow":"02 · Suelo y geometría de la malla","p1h1":"Suelo, capa superficial y distribución de la malla","p1intro":"Las longitudes se ingresan en la unidad seleccionada en la barra lateral (m o ft). La resistividad siempre permanece en Ω·m.","p1h3a":"Suelo & capa superficial","p1h3b":"Geometría de la malla","p1geonote":"Se supone que los conductores están en una malla rectangular con el espaciamiento nominal D. La herramienta calcula el espaciamiento real en cada dirección a partir de la cantidad de conductores y usa el espaciamiento determinante (el mayor) en Km y Ks.","p1h3c":"Varillas de tierra","p1perimlabel":"¿Electrodos en el perímetro de la malla?","p1backBtn":"← Atrás","toStep2Btn":"Entradas de falla y cuerpo →","lblSoilPreset":"Preajuste de suelo (representativo)","lblRho":"Resistividad del suelo, ρ (Ω·m)","lblRhoS":"Resistividad de la capa superficial, ρs (Ω·m)","lblHs":"Espesor de la capa superficial, hs","lblLx":"Longitud de la malla, Lx","lblLy":"Ancho de la malla, Ly","lblD":"Espaciamiento nominal entre conductores, D","lblH":"Profundidad de enterramiento, h","lblDmm":"Diámetro del conductor de la malla, d (mm)","hintDmm":"Valor predeterminado 10.7 mm = cobre desnudo trenzado 2/0 AWG.","lblNR":"Número de varillas, nR","lblLr":"Longitud del vástago, Lr","lblRodDia":"Diámetro del vástago (mm)","hintRodDia":"Valor predeterminado 15.9 mm = varilla de puesta a tierra de 5/8 in.","perimYes":"Sí — en el perímetro","perimNo":"No — dentro de la rejilla","soilPresetNames":["Suelo orgánico húmedo","Arcilla / marga húmeda","Suelo arenoso seco","Roca madre","Roca triturada, húmeda","Granito lavado"],"soilPresetCustom":"Personalizado: ingrese ρ abajo","p2eyebrow":"03 · Falla y cuerpo","p2h1":"Corriente de falla, tiempo de despeje y peso corporal","p2intro":"Estos definen las tensiones de contacto y de paso tolerables frente a las que se verifica la malla.","p2h3a":"Corriente de falla y tiempo de despeje","p2h3b":"Peso corporal (IEEE 80 §8)","p2h3c":"Objetivos de verificación aplicados","p2bodynote":"El cuerpo de 70 kg es la base de diseño habitual para trabajadores de subestaciones; 50 kg es la base más conservadora usada a veces para el público general.","p2th1":"Verificar","p2th2":"Límite","p2th3":"Base","p2t1":"Tensión de malla (contacto) Em","p2t2":"Tensión de paso Es","p2t3":"Resistencia de la malla Rg","p2t4":"Resistencia de la malla Rg","p2b1":"IEEE 80 §14.5 / §8","p2b2":"IEEE 80 §14.5 / §8","p2b3":"Objetivo típico de subestación de empresa de servicios públicos: no es un límite de código","p2b4":"Referencia de electrodo único, NEC 250.53(A)(2)","lblIg":"Corriente de falla, Ig (A)","lblTs":"Tiempo de despeje, ts (s)","body50":"50 kg","body70":"70 kg","p2backBtn":"← Atrás","calcBtn":"Calcular →","p3eyebrow":"04 · Resultados e informe","p3h1":"Resultados","p3h3a":"Bloque de título","p3h3b":"Exportar informe","p3exportnote":"El informe comienza con la página de referencia IEEE 80 del Paso 1, seguida de sus entradas, valores intermedios y las verificaciones PASS/FAIL.","printBtn":"🖨 Imprimir / Guardar como PDF","excelBtn":"📊 Descargar Excel (.xlsx)","adjustBtn":"← Ajustar entradas","tbProject":"Proyecto","tbElement":"Elemento / ubicación","tbPrepared":"Preparado por","tbChecked":"Verificado por","tbDate":"Fecha","stRg":"Resistencia de la malla Rg","stGpr":"Elevación del potencial de tierra","stEm":"Tensión de malla Em","stEs":"Tensión de paso Es","stEtol":"Tensión de contacto tolerable Etol","stEstep":"Tensión de paso tolerable Estep","stRod":"Electrodo único (Dwight)","stCs":"Reducción superficial Cs","checkTitle":"Verificaciones","checkCol":"Verificar","checkValue":"Calculado","checkLimit":"Límite","checkResult":"Resultado","checkTouch":"Tensión de malla (contacto)","checkStep":"Tensión de paso","checkRg1":"Resistencia de la malla: objetivo de 1 Ω","checkRg25":"Resistencia de la malla: referencia de 25 Ω","pass":"APROBADO","fail":"NO CUMPLE","warnTouch":"La tensión de malla Em supera la tensión de contacto tolerable Etol. IEEE 80-2013 §14.5 (tensión de malla) y §8 (tensiones tolerables). Reduzca Em ampliando la malla, agregando electrodos, aumentando la densidad de conductores, o reduzca la corriente de falla / el tiempo de despeje.","warnStep":"La tensión de paso Es supera la tensión de paso tolerable Estep. IEEE 80-2013 §14.5 (tensión de paso) y §8 (tensiones tolerables). Una capa superficial de alta resistividad (piedra triturada) o una malla mayor suele reducir Es.","warnRg1":"La resistencia de la malla supera el objetivo típico de diseño de subestación de 1 Ω. Es un objetivo común de las empresas de servicios, no un límite de código: IEEE 80-2013 §14.2 (Sverak). Considere ampliar la malla, añadir varillas o un relleno de menor resistividad.","warnRg25":"La resistencia de la malla supera la referencia de 25 Ω para un solo electrodo. NEC 250.53(A)(2) exige que un electrodo único de varilla, tubería o placa por encima de 25 Ω se complemente con un electrodo adicional.","interTitle":"Valores intermedios","interLC":"Longitud del conductor horizontal, LC","interLT":"Longitud total enterrada, LT (incl. varillas)","interA":"Área de la malla, A","interLp":"Perímetro de la malla, Lp","interDx":"Espaciamiento real, dirección x","interDy":"Espaciamiento real, dirección y","interDgov":"Espaciamiento gobernante, D","interN":"Factor geométrico, n","interKi":"Factor de irregularidad, Ki","interKh":"Factor de profundidad, Kh","interKii":"Kii","interKm":"Factor de malla, Km","interKs":"Factor de paso, Ks","interLM":"Longitud efectiva, malla, LM","interLS":"Longitud efectiva, paso, LS","interIB":"Corriente corporal tolerable, IB","alertInvalid":"Verifique las entradas: las longitudes, la resistividad, la corriente y el tiempo de despeje deben ser todos mayores que 0, y se requiere al menos una varilla.","repTitle1":"Diseño del sistema de puesta a tierra: IEEE 80-2013","repGenerated":"Generado","repWhyChecked":"Por qué se comprueba la malla","repWhyBody":"Durante una falla a tierra, la corriente de falla a través de la malla de puesta a tierra eleva el potencial del patio de la subestación (elevación del potencial de tierra). Una persona en el patio puede quedar expuesta a una tensión de contacto (estructura puesta a tierra a los pies) o a una tensión de paso (de pie a pie). IEEE Std 80-2013 establece los límites tolerables para ambas a partir de la corriente corporal soportable durante el tiempo de despeje de la falla. Una malla puede superar la verificación de resistencia y aun así no superar la verificación de tensión de contacto.","repFormulaUsed":"Fórmulas utilizadas","repFormulaLine":"Sverak Rg = ρ·[1/LT + 1/√(20A)·(1 + 1/(1 + h·√(20/A)))] &nbsp;|&nbsp; Cs = 1 − 0.09·(1 − ρ/ρs)/(2·hs + 0.09) &nbsp;|&nbsp; IB = 0.116/√ts (50 kg) o 0.157/√ts (70 kg) &nbsp;|&nbsp; Etol = (1000 + 1.5·Cs·ρs)·IB &nbsp;|&nbsp; Estep = (1000 + 6·Cs·ρs)·IB &nbsp;|&nbsp; Em = ρ·Km·Ki·Ig/LM &nbsp;|&nbsp; Es = ρ·Ks·Ki·Ig/LS &nbsp;|&nbsp; GPR = Ig·Rg &nbsp;|&nbsp; Varilla única: R = ρ/(2πL)·[ln(4L/d) − 1]","repTitle2":"Entradas","repTitle3":"Resultados & verificaciones","repDisclaimer":"Aviso legal","repDisclaimerBody":"Esta es una herramienta de selección basada en IEEE Std 80-2013 §14.2 (Sverak), §14.5 (malla/paso) y §8 (tensiones tolerables). Los valores preestablecidos de resistividad del suelo son representativos: una medición en sitio tiene prioridad. El objetivo de resistencia de malla de 1 Ω es un objetivo típico de diseño de empresas de servicios públicos, no un límite de código. Verifique el diseño con un ingeniero autorizado y la edición vigente de IEEE 80 y la Sección 10 de CSA C22.1 antes de la construcción.","repSources":"Fuentes / normas","repSourcesBody":"IEEE Std 80-2013, Guía de seguridad en la puesta a tierra de subestaciones de CA — §14.2 (resistencia de malla de Sverak), §14.5 (tensiones de malla y de paso), §8 (tensiones tolerables de contacto y de paso), §7.2 (factor de reducción por capa superficial Cs); NEC 250.53(A)(2) (referencia de 25 Ω para un solo electrodo); CSA C22.1 Sección 10 (puesta a tierra y unión equipotencial).","xlsInputs":"Entradas","xlsResults":"Resultados","xlsChecks":"Verificaciones","xlsParam":"Parámetro","xlsValue":"Valor","xlsUnit":"Unidad"}};
+
+/* ===================== NAVIGATION ===================== */
+function renderStepNav(){
+  const el = document.getElementById('stepNav');
+  el.innerHTML = STEPS().map((s,i)=>{
+    const cls = i===state.step?'active':(i<state.step?'done':'');
+    return `<button class="step-btn ${cls}" onclick="tryGoStep(${i})">
+      <span class="step-num">${i+1}</span>
+      <span class="step-label"><b>${s.label}</b><small>${s.sub}</small></span>
+    </button>`;
+  }).join('');
+}
+function tryGoStep(i){
+  if(i===3 && !state.result) return;   // results only after a calculation
+  if(i<=state.step || i<=2) goStep(i);
+}
+function goStep(i){
+  state.step = i;
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+i).classList.add('active');
+  renderStepNav();
+  if(i===1){ renderSoilGridInputs(); }
+  if(i===2){ renderFaultInputs(); }
+  if(i===3){ renderResults(); }
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+
+/* ===================== INPUT RENDERING ===================== */
+function numField(id, label, value, step, min){
+  return `<label class="field">${label}
+    <input type="number" id="${id}" value="${value}" step="${step||'any'}" min="${min===undefined?0:min}">
+  </label>`;
+}
+function lenField(id, label, siValue){
+  return numField(id, label + ' (' + lenUnitLabel() + ')', fmt(toDisplay(siValue)), 'any');
+}
+
+function renderSoilGridInputs(){
+  const L = UI[currentLang];
+  const inp = state.inputs;
+  const presetOptions = SOIL_PRESETS.map((p,i)=>
+    `<option value="${p.key}" ${inp.soilPreset===p.key?'selected':''}>${L.soilPresetNames[i]} — ${p.rho} Ω·m (${p.range})</option>`).join('')
+    + `<option value="custom" ${inp.soilPreset==='custom'?'selected':''}>${L.soilPresetCustom}</option>`;
+  document.getElementById('soilInputs').innerHTML = `
+    <label class="field">${L.lblSoilPreset}
+      <select id="in_preset" onchange="onSoilPreset(this.value)">${presetOptions}</select>
+    </label>
+    ${numField('in_rho', L.lblRho, inp.rho, 'any')}
+    ${numField('in_rhoS', L.lblRhoS, inp.rhoS, 'any')}
+    ${lenField('in_hs', L.lblHs, inp.hs)}`;
+  document.getElementById('gridInputs').innerHTML = `
+    ${lenField('in_Lx', L.lblLx, inp.Lx)}
+    ${lenField('in_Ly', L.lblLy, inp.Ly)}
+    ${lenField('in_D', L.lblD, inp.D)}
+    ${lenField('in_h', L.lblH, inp.h)}
+    <label class="field">${L.lblDmm}
+      <input type="number" id="in_dMm" value="${inp.dMm}" step="0.1" min="0">
+      <span class="field-hint">${L.hintDmm}</span>
+    </label>`;
+  document.getElementById('rodInputs').innerHTML = `
+    ${numField('in_nR', L.lblNR, inp.nR, '1')}
+    ${lenField('in_Lr', L.lblLr, inp.Lr)}
+    <label class="field">${L.lblRodDia}
+      <input type="number" id="in_rodDiaMm" value="${inp.rodDiaMm}" step="0.1" min="0">
+      <span class="field-hint">${L.hintRodDia}</span>
+    </label>`;
+  renderPerimRow();
+}
+function renderPerimRow(){
+  const L = UI[currentLang];
+  document.getElementById('perimRow').innerHTML = `
+    <div class="choice ${state.inputs.rodsPerimeter?'selected':''}" onclick="pickPerim(true)">${L.perimYes}</div>
+    <div class="choice ${!state.inputs.rodsPerimeter?'selected':''}" onclick="pickPerim(false)">${L.perimNo}</div>`;
+}
+function pickPerim(v){ state.inputs.rodsPerimeter = v; renderPerimRow(); }
+function onSoilPreset(key){
+  state.inputs.soilPreset = key;
+  if(key !== 'custom'){
+    const p = SOIL_PRESETS.find(x=>x.key===key);
+    if(p){ state.inputs.rho = p.rho; document.getElementById('in_rho').value = p.rho; }
+  }
+}
+function renderFaultInputs(){
+  const L = UI[currentLang];
+  const inp = state.inputs;
+  document.getElementById('faultInputs').innerHTML = `
+    ${numField('in_Ig', L.lblIg, inp.Ig, 'any')}
+    ${numField('in_ts', L.lblTs, inp.ts, 'any')}`;
+  document.getElementById('bodyRow').innerHTML = `
+    <div class="choice ${inp.body===50?'selected':''}" onclick="pickBody(50)">${L.body50}</div>
+    <div class="choice ${inp.body===70?'selected':''}" onclick="pickBody(70)">${L.body70}</div>`;
+}
+function pickBody(v){ state.inputs.body = v; renderFaultInputs(); }
+
+/* Read the on-screen fields back into state (converting ft → m). */
+function readInputs(){
+  const inp = state.inputs;
+  const num = id => { const el = document.getElementById(id); return el ? parseFloat(el.value) : NaN; };
+  const rho = num('in_rho'), rhoS = num('in_rhoS'), hs = num('in_hs');
+  if(!isNaN(rho)) inp.rho = rho;
+  if(!isNaN(rhoS)) inp.rhoS = rhoS;
+  if(!isNaN(hs)) inp.hs = toSI(hs);
+  const Lx = num('in_Lx'), Ly = num('in_Ly'), D = num('in_D'), h = num('in_h'), dMm = num('in_dMm');
+  if(!isNaN(Lx)) inp.Lx = toSI(Lx);
+  if(!isNaN(Ly)) inp.Ly = toSI(Ly);
+  if(!isNaN(D)) inp.D = toSI(D);
+  if(!isNaN(h)) inp.h = toSI(h);
+  if(!isNaN(dMm)) inp.dMm = dMm;
+  const nR = num('in_nR'), Lr = num('in_Lr'), rodDiaMm = num('in_rodDiaMm');
+  if(!isNaN(nR)) inp.nR = Math.round(nR);
+  if(!isNaN(Lr)) inp.Lr = toSI(Lr);
+  if(!isNaN(rodDiaMm)) inp.rodDiaMm = rodDiaMm;
+  const Ig = num('in_Ig'), ts = num('in_ts');
+  if(!isNaN(Ig)) inp.Ig = Ig;
+  if(!isNaN(ts)) inp.ts = ts;
+}
+
+/* ===================== CALCULATION ===================== */
+function runCalculation(){
+  readInputs();
+  const inp = state.inputs;
+  const ok = inp.Lx>0 && inp.Ly>0 && inp.D>0 && inp.h>0 && inp.dMm>0
+    && inp.rho>0 && inp.rhoS>0 && inp.hs>0 && inp.Ig>0 && inp.ts>0
+    && inp.nR>=1 && inp.Lr>0 && inp.rodDiaMm>0;
+  if(!ok){ alert(UI[currentLang].alertInvalid); return; }
+  state.result = computeGrounding(inp);
+  goStep(3);
+}
+
+/* ===================== RESULTS ===================== */
+function checks(){
+  const r = state.result;
+  return [
+    {key:'touch', value:r.Em, limit:r.Etol, unit:'V', pass:r.Em<=r.Etol, warnKey:'warnTouch'},
+    {key:'step',  value:r.Es, limit:r.Estep, unit:'V', pass:r.Es<=r.Estep, warnKey:'warnStep'},
+    {key:'rg1',   value:r.Rg, limit:1,  unit:'Ω', pass:r.Rg<=1,  warnKey:'warnRg1'},
+    {key:'rg25',  value:r.Rg, limit:25, unit:'Ω', pass:r.Rg<=25, warnKey:'warnRg25'}
+  ];
+}
+function renderResults(){
+  const r = state.result;
+  const inp = state.inputs;
+  const L = UI[currentLang];
+  if(!r) return;
+  const ck = checks();
+  const badge = pass => `<span class="badge ${pass?'pass':'fail'}">${pass?L.pass:L.fail}</span>`;
+
+  let html = `<div class="result-summary">
+    <div class="stat"><span>${L.stRg}</span><b class="${r.Rg<=1?'pass':'fail'}">${fmt(r.Rg,3)} Ω</b><small>${L.checkRg1}</small></div>
+    <div class="stat"><span>${L.stGpr}</span><b>${fmt(r.GPR,1)} V</b><small>Ig × Rg</small></div>
+    <div class="stat"><span>${L.stEm}</span><b class="${r.Em<=r.Etol?'pass':'fail'}">${fmt(r.Em,2)} V</b><small>${L.stEtol}: ${fmt(r.Etol,2)} V</small></div>
+    <div class="stat"><span>${L.stEs}</span><b class="${r.Es<=r.Estep?'pass':'fail'}">${fmt(r.Es,2)} V</b><small>${L.stEstep}: ${fmt(r.Estep,2)} V</small></div>
+    <div class="stat"><span>${L.stRod}</span><b>${fmt(r.Rrod,2)} Ω</b><small>${inp.nR} × ${fmtLen(inp.Lr)}</small></div>
+    <div class="stat"><span>${L.stCs}</span><b>${fmt(r.Cs,4)}</b><small>ρs ${fmt(inp.rhoS,0)} Ω·m</small></div>
+    <div class="stat"><span>${L.stEtol}</span><b>${fmt(r.Etol,2)} V</b><small>IB ${fmt(r.IB,4)} A</small></div>
+    <div class="stat"><span>${L.stEstep}</span><b>${fmt(r.Estep,2)} V</b><small>IB ${fmt(r.IB,4)} A</small></div>
+  </div>`;
+
+  html += `<div class="card"><h3>${L.checkTitle}</h3><div class="table-wrap" style="max-height:none;"><table>
+    <tr><th>${L.checkCol}</th><th>${L.checkValue}</th><th>${L.checkLimit}</th><th>${L.checkResult}</th></tr>
+    ${ck.map(c=>`<tr><td>${L['check'+c.key[0].toUpperCase()+c.key.slice(1)]}</td><td>${fmt(c.value,2)} ${c.unit}</td><td>≤ ${fmt(c.limit,2)} ${c.unit}</td><td>${badge(c.pass)}</td></tr>`).join('')}
+  </table></div></div>`;
+
+  ck.filter(c=>!c.pass).forEach(c=>{
+    html += `<div class="callout bad"><b>${L['check'+c.key[0].toUpperCase()+c.key.slice(1)]} — ${L.fail}.</b> ${L[c.warnKey]}</div>`;
+  });
+
+  html += `<div class="card"><h3>${L.interTitle}</h3><div class="table-wrap" style="max-height:none;"><table>
+    <tr><th>${L.xlsParam}</th><th>${L.xlsValue}</th></tr>
+    <tr><td>${L.interLC}</td><td>${fmt(r.LC,1)} m (${fmt(toDisplay(r.LC),1)} ${lenUnitLabel()})</td></tr>
+    <tr><td>${L.interLT}</td><td>${fmt(r.LT,1)} m</td></tr>
+    <tr><td>${L.interA}</td><td>${fmt(r.A,1)} m²</td></tr>
+    <tr><td>${L.interLp}</td><td>${fmt(r.Lp,1)} m</td></tr>
+    <tr><td>${L.interDx}</td><td>${fmt(r.Dx,2)} m</td></tr>
+    <tr><td>${L.interDy}</td><td>${fmt(r.Dy,2)} m</td></tr>
+    <tr><td>${L.interDgov}</td><td>${fmt(r.D,2)} m</td></tr>
+    <tr><td>${L.interN}</td><td>${fmt(r.n,4)}</td></tr>
+    <tr><td>${L.interKi}</td><td>${fmt(r.Ki,4)}</td></tr>
+    <tr><td>${L.interKh}</td><td>${fmt(r.Kh,4)}</td></tr>
+    <tr><td>${L.interKii}</td><td>${fmt(r.Kii,4)}</td></tr>
+    <tr><td>${L.interKm}</td><td>${fmt(r.Km,4)}</td></tr>
+    <tr><td>${L.interKs}</td><td>${fmt(r.Ks,4)}</td></tr>
+    <tr><td>${L.interLM}</td><td>${fmt(r.LM,2)} m</td></tr>
+    <tr><td>${L.interLS}</td><td>${fmt(r.LS,2)} m</td></tr>
+    <tr><td>${L.interIB}</td><td>${fmt(r.IB,4)} A</td></tr>
+  </table></div></div>`;
+
+  document.getElementById('resultsArea').innerHTML = html;
+  document.getElementById('reportPreview').innerHTML = buildReportHTML();
+  document.getElementById('printArea').innerHTML = buildReportHTML();
+}
+
+function titleBlock(){
+  const v = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+  return {project:v('tbProject'), element:v('tbElement'), prepared:v('tbPrepared'), checked:v('tbChecked'), date:v('tbDate')};
+}
+
+function buildReportHTML(){
+  const r = state.result;
+  const inp = state.inputs;
+  const L = UI[currentLang];
+  const tb = titleBlock();
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  const dateShown = tb.date || today;
+  const ck = checks();
+  const badge = pass => `<span class="badge ${pass?'pass':'fail'}">${pass?L.pass:L.fail}</span>`;
+  const kvRow = (k,v)=>`<div><span>${k}</span><span>${v}</span></div>`;
+
+  return `
+  <div class="report-page">
+    <h2>${L.repTitle1}</h2>
+    <div class="sub">${L.repGenerated} ${dateShown} · OhmZone · GRD-18</div>
+    <div class="report-section">
+      <h4>${L.p3h3a}</h4>
+      <div class="kv">
+        ${kvRow(L.tbProject, tb.project || '—')}
+        ${kvRow(L.tbElement, tb.element || '—')}
+        ${kvRow(L.tbPrepared, tb.prepared || '—')}
+        ${kvRow(L.tbChecked, tb.checked || '—')}
+        ${kvRow(L.tbDate, dateShown)}
+      </div>
+    </div>
+    <div class="report-section">
+      <h4>${L.repWhyChecked}</h4>
+      <p style="font-size:13.5px;">${L.repWhyBody}</p>
+      <h4 style="margin-top:18px;">${L.repFormulaUsed}</h4>
+      <p style="font-size:13.5px;" class="mono">${L.repFormulaLine}</p>
+    </div>
+  </div>
+  <div class="report-page">
+    <h2>${L.repTitle2}</h2>
+    <div class="report-section">
+      <div class="kv">
+        ${kvRow(L.lblRho, fmt(inp.rho,0)+' Ω·m')}
+        ${kvRow(L.lblRhoS, fmt(inp.rhoS,0)+' Ω·m')}
+        ${kvRow(L.lblHs, fmt(inp.hs,2)+' m')}
+        ${kvRow(L.lblLx, fmt(inp.Lx,2)+' m')}
+        ${kvRow(L.lblLy, fmt(inp.Ly,2)+' m')}
+        ${kvRow(L.lblD, fmt(inp.D,2)+' m')}
+        ${kvRow(L.lblH, fmt(inp.h,2)+' m')}
+        ${kvRow(L.lblDmm, fmt(inp.dMm,1)+' mm')}
+        ${kvRow(L.lblNR, String(inp.nR))}
+        ${kvRow(L.lblLr, fmt(inp.Lr,2)+' m')}
+        ${kvRow(L.lblRodDia, fmt(inp.rodDiaMm,1)+' mm')}
+        ${kvRow(L.p1perimlabel, inp.rodsPerimeter?L.perimYes:L.perimNo)}
+        ${kvRow(L.lblIg, fmt(inp.Ig,0)+' A')}
+        ${kvRow(L.lblTs, fmt(inp.ts,2)+' s')}
+        ${kvRow(L.p2h3b, inp.body+' kg')}
+      </div>
+    </div>
+  </div>
+  <div class="report-page">
+    <h2>${L.repTitle3}</h2>
+    <div class="report-section">
+      <div class="kv">
+        ${kvRow(L.stRg, fmt(r.Rg,3)+' Ω')}
+        ${kvRow(L.stGpr, fmt(r.GPR,1)+' V')}
+        ${kvRow(L.stEm, fmt(r.Em,2)+' V')}
+        ${kvRow(L.stEtol, fmt(r.Etol,2)+' V')}
+        ${kvRow(L.stEs, fmt(r.Es,2)+' V')}
+        ${kvRow(L.stEstep, fmt(r.Estep,2)+' V')}
+        ${kvRow(L.stRod, fmt(r.Rrod,2)+' Ω')}
+        ${kvRow(L.stCs, fmt(r.Cs,4))}
+        ${kvRow(L.interKm, fmt(r.Km,4))}
+        ${kvRow(L.interKs, fmt(r.Ks,4))}
+        ${kvRow(L.interLM, fmt(r.LM,2)+' m')}
+        ${kvRow(L.interLS, fmt(r.LS,2)+' m')}
+      </div>
+    </div>
+    <div class="report-section">
+      <h4>${L.checkTitle}</h4>
+      <div class="table-wrap" style="max-height:none;"><table>
+        <tr><th>${L.checkCol}</th><th>${L.checkValue}</th><th>${L.checkLimit}</th><th>${L.checkResult}</th></tr>
+        ${ck.map(c=>`<tr><td>${L['check'+c.key[0].toUpperCase()+c.key.slice(1)]}</td><td>${fmt(c.value,2)} ${c.unit}</td><td>≤ ${fmt(c.limit,2)} ${c.unit}</td><td>${badge(c.pass)}</td></tr>`).join('')}
+      </table></div>
+      ${ck.filter(c=>!c.pass).map(c=>`<div class="callout bad" style="margin-top:12px;"><b>${L.fail}.</b> ${L[c.warnKey]}</div>`).join('')}
+    </div>
+    <div class="report-section">
+      <h4>${L.repSources}</h4>
+      <p style="font-size:12px;color:var(--ink-soft);">${L.repSourcesBody}</p>
+      <h4 style="margin-top:18px;">${L.repDisclaimer}</h4>
+      <p style="font-size:12px;color:var(--ink-soft);">${L.repDisclaimerBody}</p>
+    </div>
+  </div>`;
+}
+
+/* ===================== EXPORT: EXCEL ===================== */
+function exportExcel(){
+  const r = state.result;
+  const inp = state.inputs;
+  const L = UI[currentLang];
+  if(!r) return;
+  const wb = XLSX.utils.book_new();
+
+  const inRows = [[L.xlsParam, L.xlsValue, L.xlsUnit],
+    [L.lblRho, inp.rho, 'Ω·m'],
+    [L.lblRhoS, inp.rhoS, 'Ω·m'],
+    [L.lblHs, inp.hs, 'm'],
+    [L.lblLx, inp.Lx, 'm'],
+    [L.lblLy, inp.Ly, 'm'],
+    [L.lblD, inp.D, 'm'],
+    [L.lblH, inp.h, 'm'],
+    [L.lblDmm, inp.dMm, 'mm'],
+    [L.lblNR, inp.nR, '—'],
+    [L.lblLr, inp.Lr, 'm'],
+    [L.lblRodDia, inp.rodDiaMm, 'mm'],
+    [L.p1perimlabel, inp.rodsPerimeter ? L.perimYes : L.perimNo, '—'],
+    [L.lblIg, inp.Ig, 'A'],
+    [L.lblTs, inp.ts, 's'],
+    [L.p2h3b, inp.body, 'kg']];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(inRows), L.xlsInputs);
+
+  const resRows = [[L.xlsParam, L.xlsValue, L.xlsUnit],
+    [L.interLC, r.LC, 'm'], [L.interLT, r.LT, 'm'], [L.interA, r.A, 'm²'],
+    [L.interLp, r.Lp, 'm'], [L.interDx, r.Dx, 'm'], [L.interDy, r.Dy, 'm'],
+    [L.interDgov, r.D, 'm'], [L.interN, r.n, '—'], [L.interKi, r.Ki, '—'],
+    [L.interKh, r.Kh, '—'], [L.interKii, r.Kii, '—'], [L.interKm, r.Km, '—'],
+    [L.interKs, r.Ks, '—'], [L.interLM, r.LM, 'm'], [L.interLS, r.LS, 'm'],
+    [L.stCs, r.Cs, '—'], [L.interIB, r.IB, 'A'],
+    [L.stEtol, r.Etol, 'V'], [L.stEstep, r.Estep, 'V'],
+    [L.stEm, r.Em, 'V'], [L.stEs, r.Es, 'V'],
+    [L.stRg, r.Rg, 'Ω'], [L.stGpr, r.GPR, 'V'], [L.stRod, r.Rrod, 'Ω']];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(resRows), L.xlsResults);
+
+  const ckRows = [[L.checkCol, L.checkValue, L.checkLimit, L.checkResult]];
+  checks().forEach(c=>ckRows.push([
+    L['check'+c.key[0].toUpperCase()+c.key.slice(1)],
+    Number(c.value.toFixed(2)), Number(c.limit.toFixed(2)),
+    c.pass ? L.pass : L.fail]));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(ckRows), L.xlsChecks);
+
+  XLSX.writeFile(wb, 'grounding_system_design.xlsx');
+}
+
+/* ===================== I18N / UNITS ===================== */
+function applyStaticI18n(){
+  const L = UI[currentLang];
+  document.querySelectorAll('[placeholder^="e.g."]').forEach(function(el){if(!el.dataset.ozPh)el.dataset.ozPh=el.getAttribute('placeholder');var t=el.dataset.ozPh;var M={'e.g. Your company':{fr:'ex. : Votre entreprise',zh:'例如：您的公司',es:'ej.: Su empresa'},'e.g. Tray CT-104 fill check':{fr:'ex. : Chemin de câbles CT-104',zh:'例如：桥架 CT-104 填充校核',es:'ej.: Bandeja CT-104'},'e.g. Substation grounding grid':{fr:'ex. : Grille de mise à la terre du poste',zh:'例如：变电站接地网',es:'ej.: Malla de puesta a tierra de la subestación'},'e.g. Main substation grid':{fr:'ex. : Grille principale du poste',zh:'例如：主变电站接地网',es:'ej.: Malla principal de la subestación'}};el.setAttribute('placeholder',(M[t]&&M[t][currentLang])||(currentLang==='fr'?t.replace('e.g.','ex. :'):currentLang==='zh'?t.replace('e.g.','例如：'):currentLang==='es'?t.replace('e.g.','ej.:'):t));});
+  document.getElementById('brandText').innerHTML = L.brandLine1 + '<span>' + L.brandLine2 + '</span>';
+  document.getElementById('unitLabel').textContent = L.unitLabel;
+  document.getElementById('sidebarFoot').textContent = L.sidebarFoot;
+  const set = (id, txt) => { const el = document.getElementById(id); if(el) el.textContent = txt; };
+  const setHtml = (id, txt) => { const el = document.getElementById(id); if(el) el.innerHTML = txt; };
+  set('p0-eyebrow', L.p0eyebrow); set('p0-h1', L.p0h1); set('p0-intro', L.p0intro);
+  set('p0-h3a', L.p0h3a); set('p0-pa', L.p0pa);
+  set('p0-callout-b', L.p0calloutb); set('p0-callout-rest', L.p0calloutrest);
+  set('p0-pb', L.p0pb); set('p0-h3b', L.p0h3b);
+  set('p0-th1', L.p0th1); set('p0-th2', L.p0th2);
+  set('p0-r1', L.p0r1); set('p0-r2', L.p0r2); set('p0-r3', L.p0r3); set('p0-r4', L.p0r4);
+  set('p0-r5', L.p0r5); set('p0-r6', L.p0r6); set('p0-r7', L.p0r7); set('p0-r8', L.p0r8);
+  set('p0-pd', L.p0pd); set('p0-h3c', L.p0h3c);
+  set('p0-th3', L.p0th3); set('p0-th4', L.p0th4); set('p0-th5', L.p0th5);
+  set('p0-s1', L.p0s1); set('p0-s2', L.p0s2); set('p0-s3', L.p0s3); set('p0-s4', L.p0s4);
+  set('p0-s5', L.p0s5); set('p0-s6', L.p0s6); set('p0-pe', L.p0pe);
+  set('p0-start-btn', L.p0startBtn);
+  set('p1-eyebrow', L.p1eyebrow); set('p1-h1', L.p1h1); set('p1-intro', L.p1intro);
+  set('p1-h3a', L.p1h3a); set('p1-h3b', L.p1h3b); set('p1-geonote', L.p1geonote);
+  set('p1-h3c', L.p1h3c); set('p1-perim-label', L.p1perimlabel);
+  set('p1-back-btn', L.p1backBtn); set('toStep2', L.toStep2Btn);
+  set('p2-eyebrow', L.p2eyebrow); set('p2-h1', L.p2h1); set('p2-intro', L.p2intro);
+  set('p2-h3a', L.p2h3a); set('p2-h3b', L.p2h3b); set('p2-bodynote', L.p2bodynote);
+  set('p2-h3c', L.p2h3c);
+  set('p2-th1', L.p2th1); set('p2-th2', L.p2th2); set('p2-th3', L.p2th3);
+  set('p2-t1', L.p2t1); set('p2-t2', L.p2t2); set('p2-t3', L.p2t3); set('p2-t4', L.p2t4);
+  set('p2-b1', L.p2b1); set('p2-b2', L.p2b2); set('p2-b3', L.p2b3); set('p2-b4', L.p2b4);
+  set('p2-back-btn', L.p2backBtn); set('p2-calc-btn', L.calcBtn);
+  set('p3-eyebrow', L.p3eyebrow); set('p3-h1', L.p3h1);
+  set('p3-h3a', L.p3h3a); set('p3-h3b', L.p3h3b); set('p3-exportnote', L.p3exportnote);
+  set('p3-print-btn', L.printBtn); set('p3-excel-btn', L.excelBtn);
+  set('p3-back-btn', L.adjustBtn);
+  set('tb-project-lbl', L.tbProject); set('tb-element-lbl', L.tbElement);
+  set('tb-prepared-lbl', L.tbPrepared); set('tb-checked-lbl', L.tbChecked);
+  set('tb-date-lbl', L.tbDate);
+}
+
+function setLang(lang){
+  currentLang = lang;
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  document.getElementById('btn-fr').classList.toggle('active', lang==='fr');document.getElementById('btn-zh').classList.toggle('active',lang==='zh');document.getElementById('btn-es').classList.toggle('active',lang==='es');
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
+  readInputs();
+  applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang !== 'en') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
+  renderStepNav();
+  if(state.step===1) renderSoilGridInputs();
+  if(state.step===2) renderFaultInputs();
+  if(state.step===3 && state.result) renderResults();
+}
+
+function setUnit(unit){
+  readInputs();
+  state.unit = unit;
+  document.getElementById('btn-m').classList.toggle('active', unit==='m');
+  document.getElementById('btn-ft').classList.toggle('active', unit==='ft');
+  try { localStorage.setItem('ohmzone-unit', unit); } catch(e) {}
+  if(state.step===1) renderSoilGridInputs();
+  if(state.step===3 && state.result) renderResults();
+}
+
+/* ===================== INIT ===================== */
+renderStepNav();
+goStep(0);
+(function(){
+  let savedLang = 'en', savedUnit = 'm';
+  try {
+    savedLang = localStorage.getItem('ohmzone-lang') || 'en';
+    savedUnit = localStorage.getItem('ohmzone-unit') || 'm';
+  } catch(e) {}
+  if(savedUnit !== 'm' && savedUnit !== 'ft') savedUnit = 'm';
+  state.unit = savedUnit;
+  document.getElementById('btn-m').classList.toggle('active', savedUnit==='m');
+  document.getElementById('btn-ft').classList.toggle('active', savedUnit==='ft');
+  document.getElementById('tbDate').value = new Date().toISOString().slice(0,10);
+  setLang(savedLang);
+})();
+</script>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en],.seo-related [data-en],.oz-site-nav [data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});var _rn=document.querySelector('.seo-related');if(_rn)_rn.setAttribute('aria-label',{en:'Related calculators',fr:'Calculateurs connexes',zh:'相关计算器',es:'Calculadoras relacionadas'}[l]||'Related calculators');}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Native date-input format follows the element lang in supporting browsers; keep it in sync with the page language. */
+(function(){
+  function upd(){var l=(document.documentElement.lang||'en').slice(0,2);document.querySelectorAll('input[type="date"]').forEach(function(el){el.setAttribute('lang',l);});}
+  new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  upd();
+})();
+</script>
+<div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="/zh/about.html" data-en="About" data-fr="À propos" data-zh="关于" data-es="Acerca de">关于</a> · <a href="/zh/contact.html" data-en="Contact" data-fr="Contact" data-zh="联系" data-es="Contacto">联系</a> · <a href="/zh/privacy.html" data-en="Privacy Policy" data-fr="Politique de confidentialité" data-zh="隐私政策" data-es="Política de privacidad">隐私政策</a> · <a href="/zh/terms.html" data-en="Terms of Use" data-fr="Conditions d'utilisation" data-zh="使用条款" data-es="Términos de uso">使用条款</a></div>
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/grounding-calculator.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p>选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">接地系统设计——IEEE 80-2013。OhmZone。依据：IEEE 80。网址：https://www.ohmzone.space/zh/grounding-calculator.html（访问日期：2026-12-24）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">接地系统设计——IEEE 80-2013。OhmZone。依据：IEEE 80。网址：https://www.ohmzone.space/zh/grounding-calculator.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/grounding-calculator.html"&gt;接地系统设计——IEEE 80-2013 — OhmZone&lt;/a&gt;。依据：IEEE 80。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-grounding-calculator,
+  author   = {{OhmZone}},
+  title    = {{接地系统设计——IEEE 80-2013}},
+  url      = {https://www.ohmzone.space/zh/grounding-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__},
+  note     = {依据：IEEE 80}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="相关计算器"><h2>相关计算器</h2><ul><li><a href="/zh/generator-motor-starting-calculator.html">发电机与变压器最大直接启动电机 HP</a></li><li><a href="/zh/cable-tray-calculator.html">电缆桥架填充</a></li><li><a href="/zh/voltage_drop_calculator.html">电压降</a></li><li><a href="/zh/load-diagram.html">工厂负荷单线图</a></li><li><a href="/zh/transformer_sizing_tool.html">小型变压器 — 电缆选型 &amp; 保护</a></li><li><a href="/zh/pfc-capacitor-calculator.html">功率因数校正 — 电容器选型</a></li><li><a href="/zh/protection-coordination-calculator.html">保护配合 / TCC 研究</a></li><li><a href="/zh/short-circuit-calculator.html">最大短路电流研究</a></li><li><a href="/zh/">全部 OhmZone 计算器 — Canada / CSA / ASHRAE</a></li></ul></nav>
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>

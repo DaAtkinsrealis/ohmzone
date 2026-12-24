@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>功率因数校正 — 电容器选型 — OhmZone</title>
+<meta name="description" content="功率因数校正电容器选型：所需 kVAR、电容量、视在功率与线路电流降低量。">
+<link rel="canonical" href="https://www.ohmzone.space/zh/pfc-capacitor-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/pfc-capacitor-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/pfc-capacitor-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/pfc-capacitor-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/pfc-capacitor-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/pfc-capacitor-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="功率因数校正 — 电容器选型 — OhmZone">
+<meta property="og:description" content="功率因数校正电容器选型：所需 kVAR、电容量、视在功率与线路电流降低量。">
+<meta property="og:url" content="https://www.ohmzone.space/zh/pfc-capacitor-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="功率因数校正 — 电容器选型 — OhmZone">
+<meta name="twitter:description" content="功率因数校正电容器选型：所需 kVAR、电容量、视在功率与线路电流降低量。">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"功率因数校正 — 电容器选型 — OhmZone","url":"https://www.ohmzone.space/zh/pfc-capacitor-calculator.html","description":"功率因数校正电容器选型：所需 kVAR、电容量、视在功率与线路电流降低量。","inLanguage":"zh-CN","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OhmZone">
+<meta name="theme-color" content="#0a1728">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<style>
+@media print{
+  .no-print{display:none !important;}
+  body{background:#fff !important;}
+}
+:root{
+  --bg:#080c14;
+  --bg2:#0d1420;
+  --panel:#111a2a;
+  --panel-soft:#0c1220;
+  --line:#233350;
+  --line-soft:#182238;
+  --grid-line: rgba(96,140,196,0.09);
+  --ink:#e7edf7;
+  --ink-dim:#8497b8;
+  --ink-faint:#516085;
+  --trace:#3b9eff;
+  --trace-soft:#1a3a5c;
+  --gold:#e8b545;
+  --alarm:#ff5d77;
+  --alarm-soft:#4a1f2b;
+  --warn:#e3a83b;
+  --warn-soft:#4a3a1a;
+  --radius:2px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;}
+body{
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:28px 28px;
+  min-height:100vh;
+}
+::selection{background:var(--trace);color:#04120f;}
+a{color:var(--trace);}
+.mono{font-family:'IBM Plex Mono',monospace;}
+input:focus-visible, select:focus-visible, button:focus-visible{
+  outline:2px solid var(--trace); outline-offset:2px;
+}
+
+.lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button.active, .lang-switch a.active {background:var(--trace);color:#04120f;font-weight:700;}
+
+/* ===== Title block ===== */
+.titleblock{
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(17,26,42,.9), rgba(13,20,32,.7));
+  padding:18px 22px;
+  display:flex; flex-wrap:wrap; gap:14px 28px; align-items:flex-end; justify-content:space-between;
+}
+.titleblock .brand{display:flex; align-items:baseline; gap:12px;}
+.titleblock .brand .mark{
+  width:34px;height:34px;border:1.5px solid var(--trace); border-radius:3px;
+  display:flex;align-items:center;justify-content:center;color:var(--trace);
+  font-family:'IBM Plex Mono';font-weight:700;font-size:14px;flex:none;
+  box-shadow:0 0 14px rgba(59, 158, 255,.18) inset;
+}
+.titleblock h1{
+  font-family:'IBM Plex Sans Condensed'; font-weight:700; letter-spacing:.3px;
+  font-size:20px; margin:0; text-transform:uppercase;
+}
+.titleblock .sub{color:var(--ink-dim); font-size:12.5px; margin-top:2px;}
+.stamp{
+  display:grid; grid-template-columns:repeat(4,auto); gap:0 22px;
+  font-family:'IBM Plex Mono'; font-size:10.5px; color:var(--ink-dim);
+}
+.stamp div b{display:block; color:var(--ink-faint); font-weight:500; font-size:9px; letter-spacing:.06em; text-transform:uppercase;}
+.stamp div span{color:var(--trace); font-weight:600; font-size:12px;}
+
+.top-disclaimer{
+  max-width:1480px; margin:14px auto 0; padding:10px 16px; border:1px solid var(--warn);
+  background:rgba(227,168,59,.07); border-radius:var(--radius); font-size:11.5px; color:var(--ink-dim); line-height:1.6;
+}
+.top-disclaimer b{color:var(--warn);}
+
+/* ===== layout ===== */
+.app{
+  display:grid; grid-template-columns:378px 1fr;
+  gap:1px; background:var(--line);
+  max-width:1480px; margin:0 auto;
+}
+@media (max-width:980px){ .app{grid-template-columns:1fr;} }
+
+.steps{background:var(--bg2); padding:18px 16px 40px; display:flex; flex-direction:column; gap:14px;}
+.canvas-col{background:var(--bg2); display:flex; flex-direction:column; gap:1px; background:var(--line);}
+.canvas-col > *{background:var(--bg2);}
+
+/* ===== step cards ===== */
+.step{
+  border:1px solid var(--line-soft); border-radius:var(--radius); background:var(--panel-soft);
+  overflow:hidden;
+}
+.step-head{
+  display:flex; align-items:center; gap:10px; padding:11px 13px;
+  background:var(--panel); cursor:pointer; user-select:none;
+  border-bottom:1px solid var(--line-soft);
+}
+.step-num{
+  font-family:'IBM Plex Mono'; font-size:11px; font-weight:600; color:var(--bg);
+  background:var(--trace); width:22px; height:22px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; flex:none;
+}
+.step.optional .step-num{background:var(--ink-faint); color:var(--bg2);}
+.step.optional.on .step-num{background:var(--gold);}
+.step-title{font-size:13px; font-weight:600; letter-spacing:.2px; flex:1;}
+.step-title small{display:block; font-weight:400; color:var(--ink-dim); font-size:10.5px; margin-top:1px;}
+.chev{color:var(--ink-faint); font-size:11px; transition:transform .15s;}
+.step.closed .chev{transform:rotate(-90deg);}
+.step-body{padding:13px; display:flex; flex-direction:column; gap:11px;}
+.step.closed .step-body{display:none;}
+
+label.field{display:flex; flex-direction:column; gap:5px; font-size:11.5px; color:var(--ink-dim);}
+label.field b{color:var(--ink); font-weight:500; font-size:12px;}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px;}
+
+input[type=number], select{
+  background:var(--bg2); border:1px solid var(--line); color:var(--ink);
+  font-family:'IBM Plex Mono'; font-size:13px; padding:8px 9px; border-radius:var(--radius);
+  width:100%;
+}
+select{appearance:none; -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238497b8'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 10px center; padding-right:26px;
+}
+input[type=number]:focus, select:focus{border-color:var(--trace);}
+
+.chip-row{display:flex; flex-wrap:wrap; gap:6px;}
+.chip{
+  font-family:'IBM Plex Mono'; font-size:10.5px; color:var(--ink-dim);
+  border:1px solid var(--line); padding:4px 8px; border-radius:20px; cursor:pointer;
+  background:var(--bg2);
+}
+.chip:hover{border-color:var(--trace); color:var(--ink);}
+.chip.active{border-color:var(--trace); color:var(--trace); background:var(--trace-soft);}
+
+.seg{display:flex; border:1px solid var(--line); border-radius:20px; overflow:hidden; width:max-content;}
+.seg button{
+  background:transparent; border:none; color:var(--ink-dim); font-family:'IBM Plex Mono';
+  font-size:10.5px; padding:5px 12px; cursor:pointer;
+}
+.seg button.active{background:var(--trace); color:#04120f; font-weight:600;}
+
+.switch{position:relative; width:34px; height:19px; flex:none;}
+.switch input{opacity:0; width:0; height:0; position:absolute;}
+.switch .track{position:absolute; inset:0; background:var(--line); border-radius:20px; transition:.15s;}
+.switch .track:before{content:''; position:absolute; width:13px; height:13px; left:3px; top:3px; background:var(--ink-dim); border-radius:50%; transition:.15s;}
+.switch input:checked + .track{background:var(--trace-soft); border:1px solid var(--trace);}
+.switch input:checked + .track:before{transform:translateX(15px); background:var(--trace);}
+
+.hint{font-size:10.5px; color:var(--ink-faint); line-height:1.5;}
+.hint em{color:var(--ink-dim); font-style:normal;}
+.override-box{
+  border:1px dashed var(--line); border-radius:var(--radius); padding:9px 10px;
+  display:flex; flex-direction:column; gap:8px; background:rgba(255,255,255,.015);
+}
+.override-head{display:flex; align-items:center; gap:8px; font-size:11px; color:var(--ink-dim);}
+
+.example-btn{
+  align-self:flex-start; font-family:'IBM Plex Mono'; font-size:11px; font-weight:600; color:#0a1220;
+  background:var(--trace); border:1px solid var(--trace); padding:9px 16px; border-radius:20px; cursor:pointer;
+  box-shadow:0 0 0 1px rgba(0,0,0,0), 0 4px 12px -4px var(--trace-soft);
+}
+.example-btn:hover{filter:brightness(1.08);}
+
+/* ===== panels ===== */
+.panel{padding:16px;}
+.panel-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px; gap:10px; flex-wrap:wrap;}
+.panel-head h2{font-family:'IBM Plex Sans Condensed'; font-size:13px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-dim); margin:0; font-weight:600;}
+.panel-head .tag{font-family:'IBM Plex Mono'; font-size:10px; color:var(--ink-faint);}
+
+/* ===== gauge + summary ===== */
+.result-grid{display:grid; grid-template-columns:220px 1fr; gap:16px; align-items:center;}
+@media (max-width:640px){ .result-grid{grid-template-columns:1fr;} }
+.gauge-box{display:flex; flex-direction:column; align-items:center; gap:4px;}
+.gauge-num{font-family:'IBM Plex Mono'; font-weight:700; font-size:30px; color:var(--gold); text-shadow:0 0 22px rgba(232,181,69,.35);}
+.gauge-lbl{font-size:10px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.1em;}
+
+.stat-list{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+@media (max-width:480px){ .stat-list{grid-template-columns:1fr;} }
+.stat{
+  border:1px solid var(--line-soft); border-radius:var(--radius); padding:9px 11px; background:var(--panel-soft);
+}
+.stat .k{font-size:10px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em;}
+.stat .v{font-family:'IBM Plex Mono'; font-size:16px; font-weight:600; margin-top:3px;}
+.stat.hot{border-color:var(--gold); background:linear-gradient(180deg, rgba(232,181,69,.08), transparent);}
+.stat.hot .v{color:var(--gold);}
+
+.risk-box{border-radius:var(--radius); padding:11px 13px; margin-top:12px; font-size:12px; line-height:1.6; border:1px solid;}
+.risk-ok{border-color:var(--trace); background:rgba(59, 158, 255,.06); color:var(--ink-dim);}
+.risk-warn{border-color:var(--warn); background:rgba(227,168,59,.08); color:var(--ink-dim);}
+.risk-alarm{border-color:var(--alarm); background:rgba(255,93,119,.08); color:var(--ink-dim);}
+.risk-box b{color:var(--ink);}
+
+/* ===== ledger ===== */
+.ledger{display:flex; flex-direction:column;}
+.lstep{
+  padding:13px 16px; border-bottom:1px solid var(--line-soft); display:grid; grid-template-columns:26px 1fr; gap:12px;
+}
+.lstep:last-child{border-bottom:none;}
+.lstep .ln{font-family:'IBM Plex Mono'; color:var(--ink-faint); font-size:11px; padding-top:2px;}
+.lstep h3{margin:0 0 5px; font-size:12.5px; font-weight:600; color:var(--ink);}
+.lstep .formula{
+  font-family:'IBM Plex Mono'; font-size:12px; color:var(--trace); background:rgba(59, 158, 255,.06);
+  padding:8px 10px; border-radius:var(--radius); border:1px solid var(--trace-soft); margin:6px 0; overflow-x:auto; white-space:pre;
+}
+.cite{font-size:9.5px; color:var(--ink-faint); margin-top:6px; line-height:1.5; border-left:2px solid var(--line); padding-left:8px;}
+.cite b{color:var(--ink-dim); font-weight:500;}
+
+/* ===== reference table ===== */
+.ref-table{width:100%; border-collapse:collapse; font-size:11.5px;}
+.ref-table th, .ref-table td{padding:6px 9px; border-bottom:1px solid var(--line-soft); text-align:left;}
+.ref-table th{color:var(--ink-faint); font-weight:500; text-transform:uppercase; font-size:9.5px; letter-spacing:.06em;}
+.ref-table td{color:var(--ink-dim); font-family:'IBM Plex Mono';}
+
+footer.note{
+  max-width:1480px; margin:22px auto 60px; padding:0 16px; font-size:10.5px; color:var(--ink-faint); line-height:1.7;
+}
+footer.note b{color:var(--ink-dim);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* OhmZone aesthetic unification 2026-12-19 */
+.diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+body{font-size:15px;line-height:1.6;letter-spacing:.002em}
+.panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+.sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
+label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
+input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+input{padding-right:14px;font-family:var(--mono)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
+.io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
+.io-row label{min-height:2.7em}
+.io-total{padding-top:34px;text-align:right;font-size:17px}
+.io-del{margin-top:30px;height:48px;border-color:rgba(248,113,113,.45);color:#FCA5A5;background:rgba(127,29,29,.14)}
+.io-del:hover{background:rgba(127,29,29,.3)}
+.io-sub{font-size:12px!important}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
+</style>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Power Factor Correction — Capacitor Sizing","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/zh/pfc-capacitor-calculator.html","description":"功率因数校正电容器选型：所需 kVAR、电容量、视在功率与线路电流降低量。","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"zh-CN"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/zh/","inLanguage":"zh-CN"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
+<body>
+<a href="/zh/" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
+<div class="lang-switch no-print">
+  <a id="btn-en" class="" href="/pfc-capacitor-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
+  <a id="btn-fr" href="/fr/pfc-capacitor-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" class="active" href="/zh/pfc-capacitor-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" aria-current="true">中文</a><a id="btn-es" href="/es/pfc-capacitor-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
+</div>
+
+<div class="titleblock">
+  <div class="brand">
+    <div class="mark">PFC</div>
+    <div>
+      <h1 id="titleH1">功率因数校正 — 电容器选型</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">最后更新：<time datetime="2026-12-22">2026-12-22</time></p>
+      <div class="sub" id="titleSub">感性负荷功率因数校正的并联电容器选型——单相或平衡三相</div><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p>常与<a href="/zh/battery-sizing-calculator.html">电池组选型计算</a>、<a href="/zh/cable-ampacity-calculator.html">电缆载流量 — 查询与修正</a>、<a href="/zh/cable-tray-calculator.html">电缆桥架填充</a>、<a href="/zh/conduit-fill-calculator.html">导管填充率计算器</a>配合使用。 相邻校核可看<a href="/zh/generator-motor-starting-calculator.html">发电机与变压器最大直接启动电机 HP</a>、<a href="/zh/grounding-calculator.html">接地系统设计——IEEE 80-2013</a>、<a href="/zh/harmonic-emission-calculator.html">谐波发射评估</a>。</p></section>
+    </div>
+  </div>
+  <div class="stamp">
+    <div><b id="lblDwg">图号</b><span>PFC-001</span></div>
+    <div><b id="lblScale">比例</b><span>NTS</span></div>
+    <div><b id="lblMethod">方法</b><span>P·tanφ</span></div>
+    <div><b id="lblRev">版次</b><span id="revTag">2026-12-24</span></div>
+  </div>
+</div>
+
+<div class="top-disclaimer no-print">
+  <b id="topDiscB">仅作参考工具。</b> <span id="topDiscTxt">本计算器提供功率因数校正电容器选型的初步估算。它不能替代有资质电气工程师的设计、现场测量、谐波/谐振评估，也不能替代遵守当地规范和公用事业要求。</span>
+</div>
+
+<div class="app">
+  <div class="steps">
+
+    <button class="example-btn" id="loadExample">▸ <span id="loadExampleTxt">加载算例</span></button>
+
+    <!-- STEP 1: SYSTEM -->
+    <div class="step" id="step1">
+      <div class="step-head" data-toggle="step1">
+        <div class="step-num">1</div>
+        <div class="step-title" id="step1Title">系统与负荷 <small id="step1Small">相、连接、电压、频率、有功功率</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblPhase">相 / 连接</b>
+          <div class="seg" id="phaseSeg">
+            <button data-p="1p" class="active" data-oz-en="1φ">1φ</button>
+            <button data-p="3p-delta" data-oz-en="3φ Δ">3φ Δ</button>
+            <button data-p="3p-wye" data-oz-en="3φ Y">3φ Y</button>
+          </div>
+        </label>
+        <div class="row2">
+          <label class="field"><b id="lblVoltage">系统电压（V）</b>
+            <input type="number" id="sysV" value="600" min="1">
+          </label>
+          <label class="field"><b id="lblFreq">频率</b>
+            <div class="seg" id="freqSeg"><button data-f="60" class="active" data-oz-en="60 Hz">60 Hz</button><button data-f="50" data-oz-en="50 Hz">50 Hz</button></div>
+          </label>
+        </div>
+        <div class="chip-row" id="voltChips" data-chips-for="sysV">
+          <div class="chip" data-v="120">120 V</div>
+          <div class="chip" data-v="208">208 V</div>
+          <div class="chip" data-v="240">240 V</div>
+          <div class="chip" data-v="480">480 V</div>
+          <div class="chip" data-v="600">600 V</div>
+          <div class="chip" data-v="4160">4160 V</div>
+        </div>
+        <label class="field" id="voltNoteWrap"><span class="hint" id="voltNote">请输入单相系统电压。</span></label>
+        <label class="field"><b id="lblActiveP">有功功率，P (kW)</b>
+          <input type="number" id="P" value="150" min="0" step="0.1">
+          <div class="seg" id="pwrUnitSeg"><button data-u="kW" class="active" data-oz-en="kW">kW</button><button data-u="HP" data-oz-en="HP">HP</button></div>
+        </label>
+      </div>
+    </div>
+
+    <!-- STEP 2: POWER FACTOR -->
+    <div class="step" id="step2">
+      <div class="step-head" data-toggle="step2">
+        <div class="step-num">2</div>
+        <div class="step-title" id="step2Title">功率因数 <small id="step2Small">电流（滞后）与目标功率因数</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblPf1">当前功率因数 PF₁（滞后）</b>
+          <input type="number" id="pf1" value="0.75" min="0.1" max="0.999" step="0.01">
+        </label>
+        <label class="field"><b id="lblPf2">目标功率因数，PF₂</b>
+          <input type="number" id="pf2" value="0.95" min="0.1" max="0.99" step="0.01">
+        </label>
+        <div class="chip-row" id="pf2Chips" data-chips-for="pf2">
+          <div class="chip" data-v="0.90">0.90</div>
+          <div class="chip" data-v="0.92">0.92</div>
+          <div class="chip" data-v="0.95">0.95</div>
+          <div class="chip" data-v="0.98">0.98</div>
+        </div>
+        <div class="hint" id="pf2Hint">行业惯例通常以 0.90–0.98 为目标。避免将目标设为 1.00 — 这有在正常负荷波动下使负荷变为超前（过补偿）功率因数的风险。</div>
+      </div>
+    </div>
+
+    <!-- STEP 3: HARMONIC RISK (optional) -->
+    <div class="step optional" id="step3">
+      <div class="step-head" data-toggle="step3">
+        <div class="step-num">3</div>
+        <div class="step-title" id="step3Title">谐波 / 谐振校核 <span style="color:var(--ink-faint)" id="optionalTag3">（可选）</span><small id="step3Small">非线性负荷（VFD、UPS、整流器）可与并联电容器产生谐振</small></div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" id="harmOn"><span class="track"></span>
+        </label>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblSsc">母线短路容量，S<sub>sc</sub> (MVA)</b>
+          <input type="number" id="ssc" value="" min="0" step="0.1" placeholder="e.g. 15">
+        </label>
+        <label class="field"><b id="lblThd">实测 / 估算电压 THD (%)</b>
+          <input type="number" id="thdv" value="" min="0" step="0.1" placeholder="e.g. 4.5">
+        </label>
+        <div class="hint" id="hintStep3">提供母线短路容量（来自短路研究或电力公司数据）以估算谐振谐波次数。若不可得，至少标明此母线上是否存在已知非线性负荷（VFD、UPS、整流器、电弧/感应炉、LED 驱动器）。</div>
+        <label class="field" style="flex-direction:row;align-items:center;gap:8px;">
+          <input type="checkbox" id="nonlinearPresent" style="width:auto;">
+          <span id="lblNonlinear">该母线上存在已知非线性负荷</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- STEP 4: CROSS-CHECK (optional) -->
+    <div class="step optional" id="step4">
+      <div class="step-head" data-toggle="step4">
+        <div class="step-num">4</div>
+        <div class="step-title" id="step4Title">交叉核对 <span style="color:var(--ink-faint)" id="optionalTag4">（可选）</span><small id="step4Small">现有电容或实测电流/kVA，用于验证</small></div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" id="crossOn"><span class="track"></span>
+        </label>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblExistingC">现有电容器组（如有，kVAR）</b>
+          <input type="number" id="existingQc" value="" min="0" step="0.1" placeholder="e.g. 0">
+        </label>
+        <label class="field"><b id="lblMeasI">实测线路电流，如有 (A)</b>
+          <input type="number" id="measI" value="" min="0" step="0.1" placeholder="optional">
+        </label>
+        <div class="hint" id="hintStep4">这些字段不会改变选型计算——它们与结果一同显示，以便您将估算值与现场已安装或已测量的情况进行合理性核对。</div>
+      </div>
+    </div>
+
+    <div class="step optional" id="step5">
+      <div class="step-head" data-toggle="step5">
+        <div class="step-num">5</div>
+        <div class="step-title" id="step5Title">电容器组电缆 <span style="color:var(--ink-faint)" id="optionalTag5">（可选）</span><small id="step5Small">从配电盘到电容器组的馈线电缆——CSA C22.1</small></div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" id="cableOn"><span class="track"></span>
+        </label>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblCableMat">导线材料</b>
+          <div class="seg" id="cableMatSeg">
+            <button data-v="cu" class="active" data-oz-en="Copper">铜</button>
+            <button data-v="al" data-oz-en="Aluminum">铝</button>
+          </div>
+        </label>
+        <label class="field"><b id="lblCableInstall">安装方法</b>
+          <div class="seg" id="cableInstallSeg">
+            <button data-v="raceway" class="active" data-oz-en="≤3 in raceway/cable">≤3 根在导管/电缆中</button>
+            <button data-v="freeair" data-oz-en="Single conductor, free air">单根导体，自由空气</button>
+          </div>
+        </label>
+        <label class="field"><b id="lblCableTemp">载流量列（绝缘 / 端子额定值中较低者）</b>
+          <div class="seg" id="cableTempSeg">
+            <button data-v="60" data-oz-en="60°C">60°C</button>
+            <button data-v="75" class="active" data-oz-en="75°C">75°C</button>
+            <button data-v="90" data-oz-en="90°C">90°C</button>
+          </div>
+        </label>
+        <div class="hint" id="hintStep5">电容器组馈线导线通常按不小于电容器组额定电流的 135% 选型——这反映了北美实践中广泛应用的倍数（与 NEC 460.8(A) 原则一致），以涵盖谐波和高于额定值的电压引起的电容器持续过电流。请确认适用于该安装的 CSA C22.1 具体条款。</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="canvas-col">
+    <div class="panel">
+      <div class="panel-head"><h2 id="resultTitle">结果 — 所需补偿</h2></div>
+      <div class="result-grid">
+        <div class="gauge-box">
+          <div class="gauge-num" id="gaugeNum">82.98</div>
+          <div class="gauge-lbl" id="gaugeLbl">所需 kVAR (Qc)</div>
+        </div>
+        <div class="stat-list">
+          <div class="stat hot"><div class="k" id="lblStatC">电容</div><div class="v" id="statC">611.46 µF</div></div>
+          <div class="stat"><div class="k" id="lblStatStep">建议的标准电容器组</div><div class="v" id="statStep">100 kVAR</div></div>
+          <div class="stat"><div class="k" id="lblStatS1">补偿前视在功率 (S₁)</div><div class="v" id="statS1">200.0 kVA</div></div>
+          <div class="stat"><div class="k" id="lblStatS2">补偿后视在功率 (S₂)</div><div class="v" id="statS2">157.9 kVA</div></div>
+          <div class="stat"><div class="k" id="lblStatI1">修正前线路电流 (I₁)</div><div class="v" id="statI1">333.3 A</div></div>
+          <div class="stat"><div class="k" id="lblStatI2">修正后线路电流 (I₂)</div><div class="v" id="statI2">263.2 A</div></div>
+        </div>
+      </div>
+      <div class="stat" style="margin-top:10px;">
+        <div class="k" id="lblStatIRed">线路电流降低量</div><div class="v" id="statIRed" style="color:var(--trace);">21.1 %</div>
+      </div>
+      <div id="overCompBox"></div>
+      <div id="harmBox"></div>
+      <div id="crossCheckBox"></div>
+      <div id="cableBox"></div>
+    </div>
+
+    <div class="panel no-print" style="border:none;background:transparent;">
+      <div class="btn-row" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="printBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">🖨 打印 / 保存为 PDF</button>
+        <button id="exportWordBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📄 导出研究 (Word)</button>
+        <button id="exportExcelBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📊 导出研究 (Excel)</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="ledgerTitle">计算台账</h2><span class="tag" id="ledgerTag">P·tanφ 方法，展开查看完整推导</span></div>
+      <div class="ledger" id="ledger"><div class="lstep"><div class="ln">01</div><div>
+    <h3>功率因数角</h3>
+    <div class="formula">φ1 = acos(PF1) = acos(0.750) = 41.41°
+φ2 = acos(PF2) = acos(0.950) = 18.19°</div>
+    <div class="cite">φ 是有功功率与视在功率之间的夹角（等效负荷的阻抗角）；acos(PF) 可直接从功率因数恢复该角。</div>
+  </div></div><div class="lstep"><div class="ln">02</div><div>
+    <h3>所需无功补偿 Qc</h3>
+    <div class="formula">Qc = P × (tan φ1 − tan φ2)
+   = 150.0 kW × (tan 41.41° − tan 18.19°)
+   = 150.0 kW × (0.8819 − 0.3287)
+   = 82.985 kVAR</div>
+    <div class="cite">标准功率三角形法：电容器必须提供当前 PF 下吸收的无功功率与目标 PF 下将吸收的无功功率之差，两者均根据同一有功功率 P 计算。</div>
+  </div></div><div class="lstep"><div class="ln">03</div><div>
+    <h3>电容 — 单相</h3>
+    <div class="formula">C = Qc × 10⁹ / (2π f V²)
+  = 82.985 × 10⁹ / (2π × 60 × 600²)
+  = 611.46 µF  (电池组总计)</div>
+    <div class="cite">容性无功功率 Q = 2πfCV² (VAR)；求解 C 并换算为 µF 可得上式。对于 3 相，Qc 平均分配到三条支路，V 与每条支路的实际连接方式相匹配（Δ 为线间电压，Y 为线对中性点电压）。</div>
+  </div></div><div class="lstep"><div class="ln">04</div><div>
+    <h3>视在功率 &amp; 无功功率，补偿前/后</h3>
+    <div class="formula">S1 = P / PF1 = 150.0 kW / 0.750 = 200.00 kVA
+S2 = P / PF2 = 150.0 kW / 0.950 = 157.89 kVA
+Q1 = P × tan φ1 = 132.29 kVAR   (校正前)
+Q2 = P × tan φ2 = 49.30 kVAR   (校正后，残余)</div>
+    <div class="cite">仅供参考——确认功率三角形正确闭合，并给出补偿后仍从电源吸收的剩余无功功率 Q2。</div>
+  </div></div><div class="lstep"><div class="ln">05</div><div>
+    <h3>线路电流，修正前/后</h3>
+    <div class="formula">I1 = S1 × 1000 / V = 200.00×1000 / 600 = 333.33 A
+I2 = S2 × 1000 / V = 157.89×1000 / 600 = 263.16 A
+
+减小量 = (I1−I2)/I1 × 100 = 21.1%</div>
+    <div class="cite">这是公用事业/上游设备所见的电流减少量——有助于校核校正是否也减轻了馈线、变压器或开关设备的负荷。</div>
+  </div></div><div class="lstep"><div class="ln">06</div><div>
+    <h3>建议的标准电容器组容量</h3>
+    <div class="formula">下一标准档位: 100 kVAR</div>
+    <div class="cite">向上取整到下一个常用商用 kVAR 额定值。实际电容器组选型还应考虑制造公差（通常 +5% 至 +15%）、电压额定裕量，以及是否优先采用分级/自动投切而非单一固定组。</div>
+  </div></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="refTableTitle">典型功率因数参考</h2></div>
+      <div class="tbl-scroll">
+        <table class="ref-table">
+          <thead><tr><th id="refThLoad">负荷类型</th><th id="refThPf">典型 PF</th></tr></thead>
+          <tbody id="refTableBody"><tr><td>感应电动机，轻载（&lt;50%）</td><td>0.55 – 0.70</td></tr><tr><td>感应电动机，满载</td><td>0.80 – 0.90</td></tr><tr><td>焊接设备</td><td>0.40 – 0.60</td></tr><tr><td>荧光/放电照明（无补偿）</td><td>0.50 – 0.60</td></tr><tr><td>电阻加热</td><td>≈ 1.00</td></tr><tr><td>配电变压器，空载</td><td>0.10 – 0.40</td></tr><tr><td>工厂平均（未补偿，混合负荷）</td><td>0.65 – 0.85</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/pfc-capacitor-calculator.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p>选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">功率因数校正 — 电容器选型。OhmZone。网址：https://www.ohmzone.space/zh/pfc-capacitor-calculator.html（访问日期：2026-12-24）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">功率因数校正 — 电容器选型。OhmZone。网址：https://www.ohmzone.space/zh/pfc-capacitor-calculator.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/pfc-capacitor-calculator.html"&gt;功率因数校正 — 电容器选型 — OhmZone&lt;/a&gt;。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-pfc-capacitor-calculator,
+  author   = {{OhmZone}},
+  title    = {{功率因数校正 — 电容器选型}},
+  url      = {https://www.ohmzone.space/zh/pfc-capacitor-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="相关计算器"><h2>相关计算器</h2><ul><li><a href="/zh/load-diagram.html">工厂负荷单线图</a></li><li><a href="/zh/lv-cable-selection-calculator.html">低压设备电缆选型</a></li><li><a href="/zh/motor-circuit-calculator.html">⚡ 电动机回路（电气）</a></li><li><a href="/zh/mv-transformer-cable-calculator.html">中压变压器 — 一次侧电缆选型</a></li><li><a href="/zh/protection-coordination-calculator.html">保护配合 / TCC 研究</a></li><li><a href="/zh/short-circuit-calculator.html">最大短路电流研究</a></li><li><a href="/zh/transformer_sizing_tool.html">小型变压器 — 电缆选型 &amp; 保护</a></li><li><a href="/zh/voltage_drop_calculator.html">电压降</a></li><li><a href="/zh/">全部 OhmZone 计算器 — Canada / CSA / ASHRAE</a></li></ul></nav><footer class="note" id="footerNote"><b>假设 &amp; 限制。</b> 本工具假设电压/电流为正弦波且谐波含量可忽略，负荷为纯感性滞后功率因数，系统电压恒定且平衡，电容器理想（无损耗、温度影响或老化）。除可选谐波校核步骤中提供的简化单频估算外，它不会自动评估过补偿、自激或谐振。<b>安全。</b> 任何中功率或高功率系统的功率因数校正设备选型、选择和安装都必须由有资质的电气专业人员完成。此处计算的 kVAR/µF 值仅为起点 — 最终设备选择还必须考虑电容器额定电压（通常为系统电压的 1.10–1.15×）、电流耐受、环境温度、投切方式（接触器、晶闸管、自动控制器）和保护器件。避免在轻载或负荷变化的系统上使用单个大型固定电容器组 — 分级或自动投切的电容器组通常更安全。最终安装前应进行谐波测量和短路容量评估，尤其是在存在变频驱动器、UPS 系统、整流器、电弧炉或大量 LED/电子照明负荷的场所。本工具仅用于初步规划，不能替代盖章的工程设计。</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const STD_KVAR = [2.5,5,7.5,10,12.5,15,20,25,30,40,50,60,75,100,125,150,200,250,300,400,500,600,750,1000];
+
+/* Same CSA C22.1 Table 2 (Cu) / Table 4 (Al) ampacity basis used in the LV
+   Equipment Cable Selection tool — representative/commonly published values,
+   verify against the current edition for final design. */
+const CAP_SIZES = ["14","12","10","8","6","4","3","2","1","1/0","2/0","3/0","4/0","250","300","350","400","500","600","700","750"];
+const CAP_T2_CU = {
+  "14":{60:15,75:20,90:25}, "12":{60:20,75:25,90:30}, "10":{60:30,75:35,90:40},
+  "8":{60:40,75:50,90:55}, "6":{60:55,75:65,90:75}, "4":{60:70,75:85,90:95},
+  "3":{60:85,75:100,90:110}, "2":{60:95,75:115,90:130}, "1":{60:110,75:130,90:145},
+  "1/0":{60:125,75:150,90:170}, "2/0":{60:145,75:175,90:195}, "3/0":{60:165,75:200,90:225},
+  "4/0":{60:195,75:230,90:260}, "250":{60:215,75:255,90:290}, "300":{60:240,75:285,90:320},
+  "350":{60:260,75:310,90:350}, "400":{60:280,75:335,90:380}, "500":{60:320,75:380,90:430},
+  "600":{60:350,75:420,90:475}, "700":{60:385,75:460,90:520}, "750":{60:400,75:475,90:535}
+};
+const CAP_T4_AL = {
+  "12":{60:15,75:20,90:25}, "10":{60:25,75:30,90:35}, "8":{60:30,75:40,90:45},
+  "6":{60:40,75:50,90:55}, "4":{60:55,75:65,90:75}, "3":{60:65,75:75,90:85},
+  "2":{60:75,75:90,90:100}, "1":{60:85,75:100,90:115}, "1/0":{60:100,75:120,90:135},
+  "2/0":{60:115,75:135,90:150}, "3/0":{60:130,75:155,90:175}, "4/0":{60:150,75:180,90:205},
+  "250":{60:170,75:205,90:230}, "300":{60:195,75:230,90:260}, "350":{60:210,75:250,90:280},
+  "400":{60:225,75:270,90:305}, "500":{60:260,75:310,90:350}, "600":{60:285,75:340,90:385},
+  "700":{60:315,75:375,90:425}, "750":{60:320,75:385,90:435}
+};
+function capFreeAirFactor(size){
+  const big = ["250","300","350","400","500","600","700","750"];
+  if(big.includes(size)) return (size==="600"||size==="700"||size==="750") ? 1.15 : 1.18;
+  const small = ["14","12","10","8","6","4"];
+  return small.includes(size) ? 1.30 : 1.25;
+}
+function capAmpacityLookup(mat, install, size, col){
+  const base = (mat==="cu" ? CAP_T2_CU : CAP_T4_AL)[size];
+  if(!base) return null;
+  const v = base[col];
+  if(v===undefined) return null;
+  return install==="freeair" ? Math.round(v*capFreeAirFactor(size)) : v;
+}
+function sizeCapacitorCable(reqAmp, mat, install, col){
+  const rows = CAP_SIZES.map(sz=>({size:sz, perSet: capAmpacityLookup(mat, install, sz, col)})).filter(r=>r.perSet!==null);
+  let chosen=null, sets=1;
+  for(const r of rows){ if(r.perSet>=reqAmp){ chosen=r; sets=1; break; } }
+  if(!chosen){
+    const cap750 = rows.find(r=>r.size==="750");
+    const capVal = cap750 ? cap750.perSet : rows[rows.length-1].perSet;
+    sets = Math.ceil(reqAmp/capVal);
+    for(const r of rows){ if(r.perSet*sets>=reqAmp){ chosen=r; break; } }
+    if(!chosen){ chosen = rows[rows.length-1]; sets = Math.ceil(reqAmp/chosen.perSet); }
+  }
+  return {rows, chosen, sets, totalAmp: chosen?chosen.perSet*sets:null};
+}
+
+const REF_LOADS = [
+  {en:"Induction motor, lightly loaded (<50%)", fr:"Moteur à induction, faiblement chargé (<50 %)", zh:"感应电动机，轻载（<50%）", es:"Motor de inducción, carga ligera (<50 %)", pf:"0.55 – 0.70"},
+  {en:"Induction motor, fully loaded", fr:"Moteur à induction, pleinement chargé", zh:"感应电动机，满载", es:"Motor de inducción, plena carga", pf:"0.80 – 0.90"},
+  {en:"Welding equipment", fr:"Équipement de soudage", zh:"焊接设备", es:"Equipo de soldadura", pf:"0.40 – 0.60"},
+  {en:"Fluorescent / discharge lighting (no correction)", fr:"Éclairage fluorescent / à décharge (sans correction)", zh:"荧光/放电照明（无补偿）", es:"Iluminación fluorescente / de descarga (sin corrección)", pf:"0.50 – 0.60"},
+  {en:"Resistive heating", fr:"Chauffage résistif", zh:"电阻加热", es:"Calefacción resistiva", pf:"≈ 1.00"},
+  {en:"Distribution transformer, no load", fr:"Transformateur de distribution, à vide", zh:"配电变压器，空载", es:"Transformador de distribución, sin carga", pf:"0.10 – 0.40"},
+  {en:"Plant average (uncorrected, mixed load)", fr:"Moyenne d'usine (non corrigée, charge mixte)", zh:"工厂平均（未补偿，混合负荷）", es:"Promedio de planta (sin corregir, carga mixta)", pf:"0.65 – 0.85"},
+];
+
+const HP_KW = 0.7457; // 1 HP = 0.7457 kW  (HP = kW x 1.341, as in the MCC estimating rules)
+let _savedPwr = 'kW';
+try { _savedPwr = localStorage.getItem('ohmzone-pwr-unit') || 'kW'; } catch(e) {}
+if(_savedPwr !== 'kW' && _savedPwr !== 'HP') _savedPwr = 'kW';
+let state = { phase:"1p", V:600, f:60, pwrUnit:_savedPwr };
+let currentLang = 'en';
+
+function fmt(n,d=2){ if(n===undefined||n===null||isNaN(n)) return "—"; return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+/* ===== step collapse ===== */
+document.querySelectorAll(".step-head").forEach(h=>{
+  h.addEventListener("click", ()=>{
+    const step = document.getElementById(h.dataset.toggle);
+    step.classList.toggle("closed");
+  });
+});
+["step3","step4"].forEach(id=>{ /* start collapsed-ish but visible; leave open by default for clarity */ });
+
+/* toggle 'on' visual for optional steps */
+function wireOptionalToggle(stepId, checkboxId){
+  const cb = $(checkboxId), step = $(stepId);
+  const sync = ()=> step.classList.toggle("on", cb.checked);
+  cb.addEventListener("change", sync);
+  sync();
+}
+wireOptionalToggle("step3","harmOn");
+wireOptionalToggle("step4","crossOn");
+wireOptionalToggle("step5","cableOn");
+
+function wireCapSeg(segId, cb){
+  document.getElementById(segId).addEventListener("click", e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    document.querySelectorAll("#"+segId+" button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    cb(b.dataset.v);
+    recalc();
+  });
+}
+let capState = { mat:"cu", install:"raceway", col:75 };
+wireCapSeg("cableMatSeg", v=>capState.mat=v);
+wireCapSeg("cableInstallSeg", v=>capState.install=v);
+wireCapSeg("cableTempSeg", v=>capState.col=Number(v));
+document.getElementById("cableOn").addEventListener("change", recalc);
+
+/* ===== phase/connection segmented control ===== */
+$("phaseSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#phaseSeg button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  state.phase = b.dataset.p;
+  updateVoltNote();
+  recalc();
+});
+function updateVoltNote(){
+  const L = UI[currentLang];
+  $("voltNote").textContent = state.phase==="1p" ? L.voltNote1p : L.voltNote3p;
+}
+
+/* ===== frequency segmented control ===== */
+$("freqSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#freqSeg button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  state.f = Number(b.dataset.f);
+  recalc();
+});
+
+/* ===== active-power unit segmented control (kW / HP) ===== */
+function pwrKw(){
+  const v = parseFloat($("P").value)||0;
+  return state.pwrUnit==="HP" ? v*HP_KW : v;
+}
+function renderPLabel(){
+  const L = UI[currentLang];
+  $("lblActiveP").textContent = state.pwrUnit==="HP" ? L.lblActiveP.replace("(kW)","(HP)") : L.lblActiveP;
+}
+$("pwrUnitSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const u = b.dataset.u;
+  if(u===state.pwrUnit) return;
+  const inp = $("P");
+  const v = parseFloat(inp.value);
+  if(!isNaN(v)){
+    if(state.pwrUnit==="kW" && u==="HP") inp.value = Math.round(v/HP_KW*10)/10;
+    if(state.pwrUnit==="HP" && u==="kW") inp.value = Math.round(v*HP_KW*10)/10;
+  }
+  state.pwrUnit = u;
+  try { localStorage.setItem('ohmzone-pwr-unit', u); } catch(e) {}
+  document.querySelectorAll("#pwrUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u===u));
+  renderPLabel();
+  recalc();
+});
+/* apply a saved HP preference to the default input before the first recalc */
+if(state.pwrUnit==="HP"){
+  document.querySelectorAll("#pwrUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u==="HP"));
+  const inp = $("P");
+  const v = parseFloat(inp.value);
+  if(!isNaN(v)) inp.value = Math.round(v/HP_KW*10)/10;
+}
+
+/* ===== voltage chips ===== */
+$("voltChips").addEventListener("click", e=>{
+  const c = e.target.closest(".chip"); if(!c) return;
+  $("sysV").value = c.dataset.v;
+  recalc();
+});
+$("sysV").addEventListener("input", recalc);
+
+/* ===== pf2 chips ===== */
+$("pf2Chips").addEventListener("click", e=>{
+  const c = e.target.closest(".chip"); if(!c) return;
+  $("pf2").value = c.dataset.v;
+  recalc();
+});
+
+/* ===== inputs that trigger recalc ===== */
+["P","pf1","pf2","ssc","thdv","existingQc","measI"].forEach(id=>{
+  $(id).addEventListener("input", recalc);
+});
+$("nonlinearPresent").addEventListener("change", recalc);
+$("harmOn").addEventListener("change", recalc);
+$("crossOn").addEventListener("change", recalc);
+
+/* ===== example ===== */
+$("loadExample").addEventListener("click", ()=>{
+  document.querySelectorAll("#phaseSeg button").forEach(x=>x.classList.toggle("active", x.dataset.p==="3p-wye"));
+  state.phase = "3p-wye";
+  document.querySelectorAll("#freqSeg button").forEach(x=>x.classList.toggle("active", x.dataset.f==="60"));
+  state.f = 60;
+  $("sysV").value = 600;
+  $("P").value = state.pwrUnit==="HP" ? 335.3 : 250;
+  $("pf1").value = 0.72;
+  $("pf2").value = 0.95;
+  $("harmOn").checked = true;
+  $("ssc").value = 12;
+  $("thdv").value = 4.2;
+  $("nonlinearPresent").checked = true;
+  $("crossOn").checked = false;
+  $("existingQc").value = "";
+  $("measI").value = "";
+  wireOptionalToggle("step3","harmOn");
+  wireOptionalToggle("step4","crossOn");
+  updateVoltNote();
+  recalc();
+});
+
+/* ===== core calculation ===== */
+function capUF(Qkvar, Vv, f){
+  return Qkvar*1e9/(2*Math.PI*f*Vv*Vv);
+}
+
+function recalc(){
+  const L = UI[currentLang];
+  const P = pwrKw();
+  const pStr = state.pwrUnit==="HP" ? fmt(P/HP_KW,1)+" HP ("+fmt(P,1)+" kW)" : fmt(P,1)+" kW";
+  const pf1 = parseFloat($("pf1").value)||0.001;
+  const pf2 = parseFloat($("pf2").value)||0.999;
+  const V = parseFloat($("sysV").value)||1;
+  const f = state.f;
+  const phase = state.phase;
+
+  const phi1 = Math.acos(Math.min(Math.max(pf1,-1),1));
+  const phi2 = Math.acos(Math.min(Math.max(pf2,-1),1));
+  const Qc = P*(Math.tan(phi1)-Math.tan(phi2));
+  const Q1 = P*Math.tan(phi1);
+  const Q2 = P*Math.tan(phi2);
+  const S1 = pf1>0 ? P/pf1 : 0;
+  const S2 = pf2>0 ? P/pf2 : 0;
+
+  let Cuf, Cnote;
+  if(phase==="1p"){
+    Cuf = capUF(Qc, V, f);
+    Cnote = "total";
+  } else if(phase==="3p-delta"){
+    Cuf = capUF(Qc/3, V, f);
+    Cnote = "perphase-delta";
+  } else {
+    const Vph = V/Math.sqrt(3);
+    Cuf = capUF(Qc/3, Vph, f);
+    Cnote = "perphase-wye";
+  }
+
+  let I1, I2;
+  if(phase==="1p"){
+    I1 = S1*1000/V;
+    I2 = S2*1000/V;
+  } else {
+    I1 = S1*1000/(Math.sqrt(3)*V);
+    I2 = S2*1000/(Math.sqrt(3)*V);
+  }
+  const IRedPct = I1>0 ? (I1-I2)/I1*100 : 0;
+  const stdStep = STD_KVAR.find(s=>s>=Qc) || STD_KVAR[STD_KVAR.length-1];
+
+  $("gaugeNum").textContent = fmt(Qc,2);
+  $("statC").textContent = (Cuf>=0?fmt(Cuf,2):"—") + " µF";
+  $("statStep").textContent = Qc>0 ? stdStep + " kVAR" : "—";
+  $("statS1").textContent = fmt(S1,1) + " kVA";
+  $("statS2").textContent = fmt(S2,1) + " kVA";
+  $("statI1").textContent = fmt(I1,1) + " A";
+  $("statI2").textContent = fmt(I2,1) + " A";
+  $("statIRed").textContent = fmt(IRedPct,1) + " %";
+  $("revTag").textContent = new Date().toISOString().slice(0,10);
+
+  /* over-compensation warning */
+  const overBox = $("overCompBox");
+  if(pf2 >= 0.995){
+    overBox.innerHTML = `<div class="risk-box risk-alarm"><b>${L.overCompTitle}</b> ${L.overCompBody}</div>`;
+  } else if(Qc < 0){
+    overBox.innerHTML = `<div class="risk-box risk-alarm"><b>${L.negQcTitle}</b> ${L.negQcBody}</div>`;
+  } else {
+    overBox.innerHTML = "";
+  }
+
+  /* harmonic risk */
+  const harmBox = $("harmBox");
+  if($("harmOn").checked){
+    const ssc = parseFloat($("ssc").value);
+    const thd = parseFloat($("thdv").value);
+    const nonlinear = $("nonlinearPresent").checked;
+    let html = "";
+    if(ssc>0 && Qc>0){
+      const hr = Math.sqrt((ssc*1000)/Qc);
+      const nearOrders = [5,7,11,13].filter(h=>Math.abs(h-hr)<=0.5);
+      if(nearOrders.length>0){
+        html = `<div class="risk-box risk-alarm"><b>${L.harmAlarmTitle}</b> ${L.harmAlarmBody.replace('{hr}',fmt(hr,2)).replace('{orders}',nearOrders.join(', '))}</div>`;
+      } else {
+        html = `<div class="risk-box risk-ok"><b>${L.harmOkTitle}</b> ${L.harmOkBody.replace('{hr}',fmt(hr,2))}</div>`;
+      }
+    } else if(nonlinear || thd>5){
+      html = `<div class="risk-box risk-warn"><b>${L.harmWarnTitle}</b> ${L.harmWarnBody}</div>`;
+    } else {
+      html = `<div class="risk-box risk-warn"><b>${L.harmNoDataTitle}</b> ${L.harmNoDataBody}</div>`;
+    }
+    harmBox.innerHTML = html;
+  } else {
+    harmBox.innerHTML = "";
+  }
+
+  /* cross-check */
+  const crossBox = $("crossCheckBox");
+  if($("crossOn").checked){
+    const existingQc = parseFloat($("existingQc").value);
+    const measI = parseFloat($("measI").value);
+    let lines = [];
+    if(!isNaN(existingQc)){
+      const diff = Qc - existingQc;
+      lines.push(L.crossExisting.replace('{existing}',fmt(existingQc,1)).replace('{diff}',fmt(Math.abs(diff),1)).replace('{dir}', diff>0?L.crossMore:L.crossLess));
+    }
+    if(!isNaN(measI)){
+      const diffPct = I1>0 ? ((measI-I1)/I1*100) : 0;
+      lines.push(L.crossMeasured.replace('{measI}',fmt(measI,1)).replace('{calcI}',fmt(I1,1)).replace('{diffPct}',fmt(Math.abs(diffPct),1)));
+    }
+    crossBox.innerHTML = lines.length ? `<div class="risk-box risk-ok">${lines.map(l=>'<div>'+l+'</div>').join('')}</div>` : '';
+  } else {
+    crossBox.innerHTML = "";
+  }
+
+  /* capacitor bank feeder cable */
+  const cableBox = $("cableBox");
+  let cableResult = null;
+  if($("cableOn").checked && Qc>0){
+    const Ic = phase==="1p" ? (Qc*1000)/V : (Qc*1000)/(Math.sqrt(3)*V);
+    const reqAmpCable = Ic * 1.35;
+    cableResult = sizeCapacitorCable(reqAmpCable, capState.mat, capState.install, capState.col);
+    cableResult.Ic = Ic; cableResult.reqAmpCable = reqAmpCable;
+    if(cableResult.chosen){
+      const sizeLabel = (cableResult.sets>1 ? cableResult.sets+"× " : "") + cableResult.chosen.size;
+      cableBox.innerHTML = `<div class="risk-box risk-ok"><b>${L.cableTitle}</b> ${L.cableBody
+        .replace('{ic}', fmt(Ic,1)).replace('{req}', fmt(reqAmpCable,1))
+        .replace('{size}', sizeLabel).replace('{total}', fmt(cableResult.totalAmp,0))}</div>`;
+    } else {
+      cableBox.innerHTML = `<div class="risk-box risk-alarm"><b>${L.cableFailTitle}</b> ${L.cableFailBody}</div>`;
+    }
+  } else {
+    cableBox.innerHTML = "";
+  }
+
+  renderLedger({P,pStr,pf1,pf2,phi1,phi2,Qc,Q1,Q2,S1,S2,V,f,phase,Cuf,I1,I2,IRedPct,stdStep});
+  window._lastResults = {P,pf1,pf2,phi1,phi2,Qc,Q1,Q2,S1,S2,V,f,phase,Cuf,I1,I2,IRedPct,stdStep,
+    cableOn: $("cableOn").checked, cableResult, cableMat:capState.mat, cableInstall:capState.install, cableCol:capState.col};
+}
+
+function connectionLabel(phase, L){
+  if(phase==="1p") return L.conn1p;
+  if(phase==="3p-delta") return L.conn3pd;
+  return L.conn3py;
+}
+
+function renderLedger(d){
+  const L = UI[currentLang];
+  let html = "";
+
+  html += lstep(1, L.lstep1Title,
+`φ1 = acos(PF1) = acos(${fmt(d.pf1,3)}) = ${fmt(d.phi1*180/Math.PI,2)}°
+φ2 = acos(PF2) = acos(${fmt(d.pf2,3)}) = ${fmt(d.phi2*180/Math.PI,2)}°`,
+L.lstep1Note);
+
+  html += lstep(2, L.lstep2Title,
+`Qc = P × (tan φ1 − tan φ2)
+   = ${d.pStr} × (tan ${fmt(d.phi1*180/Math.PI,2)}° − tan ${fmt(d.phi2*180/Math.PI,2)}°)
+   = ${d.pStr} × (${fmt(Math.tan(d.phi1),4)} − ${fmt(Math.tan(d.phi2),4)})
+   = ${fmt(d.Qc,3)} kVAR`,
+L.lstep2Note);
+
+  const connLbl = connectionLabel(d.phase, L);
+  let capFormula;
+  if(d.phase==="1p"){
+    capFormula = `C = Qc × 10⁹ / (2π f V²)
+  = ${fmt(d.Qc,3)} × 10⁹ / (2π × ${d.f} × ${fmt(d.V,0)}²)
+  = ${fmt(d.Cuf,2)} µF  (${L.totalBank})`;
+  } else if(d.phase==="3p-delta"){
+    capFormula = `C_Δ (per phase) = (Qc/3) × 10⁹ / (2π f V_L²)
+  = (${fmt(d.Qc,3)}/3) × 10⁹ / (2π × ${d.f} × ${fmt(d.V,0)}²)
+  = ${fmt(d.Cuf,2)} µF  (${L.perLegDelta})`;
+  } else {
+    const Vph = d.V/Math.sqrt(3);
+    capFormula = `V_ph = V_L / √3 = ${fmt(d.V,0)} / 1.732 = ${fmt(Vph,1)} V
+C_Y (per phase) = (Qc/3) × 10⁹ / (2π f V_ph²)
+  = (${fmt(d.Qc,3)}/3) × 10⁹ / (2π × ${d.f} × ${fmt(Vph,1)}²)
+  = ${fmt(d.Cuf,2)} µF  (${L.perLegWye})`;
+  }
+  html += lstep(3, L.lstep3Title.replace('{conn}',connLbl), capFormula, L.lstep3Note);
+
+  html += lstep(4, L.lstep4Title,
+`S1 = P / PF1 = ${d.pStr} / ${fmt(d.pf1,3)} = ${fmt(d.S1,2)} kVA
+S2 = P / PF2 = ${d.pStr} / ${fmt(d.pf2,3)} = ${fmt(d.S2,2)} kVA
+Q1 = P × tan φ1 = ${fmt(d.Q1,2)} kVAR   (${L.reactiveBefore})
+Q2 = P × tan φ2 = ${fmt(d.Q2,2)} kVAR   (${L.reactiveAfter})`,
+L.lstep4Note);
+
+  const curFormula = d.phase==="1p"
+    ? `I1 = S1 × 1000 / V = ${fmt(d.S1,2)}×1000 / ${fmt(d.V,0)} = ${fmt(d.I1,2)} A
+I2 = S2 × 1000 / V = ${fmt(d.S2,2)}×1000 / ${fmt(d.V,0)} = ${fmt(d.I2,2)} A`
+    : `I1 = S1×1000 / (√3 × V_L) = ${fmt(d.S1,2)}×1000 / (1.732×${fmt(d.V,0)}) = ${fmt(d.I1,2)} A
+I2 = S2×1000 / (√3 × V_L) = ${fmt(d.S2,2)}×1000 / (1.732×${fmt(d.V,0)}) = ${fmt(d.I2,2)} A`;
+  html += lstep(5, L.lstep5Title, curFormula + `\n\n${L.reductionLbl} = (I1−I2)/I1 × 100 = ${fmt(d.IRedPct,1)}%`, L.lstep5Note);
+
+  html += lstep(6, L.lstep6Title,
+`${L.stdStepLbl}: ${d.stdStep} kVAR`,
+L.lstep6Note);
+
+  if(d.cableOn && d.cableResult && d.cableResult.chosen){
+    const cr = d.cableResult;
+    const icFormula = d.phase==="1p"
+      ? `Ic = Qc × 1000 / V = ${fmt(d.Qc,3)}×1000 / ${fmt(d.V,0)} = ${fmt(cr.Ic,1)} A`
+      : `Ic = Qc × 1000 / (√3 × V) = ${fmt(d.Qc,3)}×1000 / (1.732×${fmt(d.V,0)}) = ${fmt(cr.Ic,1)} A`;
+    const sizeLabel = (cr.sets>1 ? cr.sets+"× " : "") + cr.chosen.size;
+    html += lstep(7, L.lstep7Title,
+`${icFormula}
+${L.reqCableLbl} = 1.35 × Ic = 1.35 × ${fmt(cr.Ic,1)} = ${fmt(cr.reqAmpCable,1)} A
+${L.chosenCableLbl} = ${sizeLabel} → ${fmt(cr.totalAmp,0)} A (${d.cableMat==='cu'?L.copper:L.aluminum}, ${d.cableCol}°C, ${d.cableInstall==='raceway'?L.installRaceway:L.installFreeair})`,
+L.lstep7Note);
+  }
+
+  $("ledger").innerHTML = html;
+}
+
+function lstep(n,title,formula,note){
+  return `<div class="lstep"><div class="ln">${String(n).padStart(2,'0')}</div><div>
+    <h3>${title}</h3>
+    <div class="formula">${formula}</div>
+    <div class="cite">${note}</div>
+  </div></div>`;
+}
+
+function renderRefTable(){
+  const tbody = $("refTableBody");
+  tbody.innerHTML = REF_LOADS.map(r=>`<tr><td>${r[currentLang]||r.en}</td><td>${r.pf}</td></tr>`).join("");
+}
+
+/* ===== export ===== */
+function buildReportRows(){
+  const d = window._lastResults;
+  if(!d) return null;
+  const L = UI[currentLang];
+  const rows = [
+    [L.xlsParam, L.xlsValue],
+    [L.xlsPhase, connectionLabel(d.phase,L)],
+    [L.xlsVoltage, fmt(d.V,0)],
+    [L.xlsFreq, d.f],
+    [state.pwrUnit==="HP" ? L.xlsP.replace("(kW)","(HP)") : L.xlsP, state.pwrUnit==="HP" ? fmt(d.P/HP_KW,1) : fmt(d.P,1)],
+    [L.xlsPf1, fmt(d.pf1,3)],
+    [L.xlsPf2, fmt(d.pf2,3)],
+    ["", ""],
+    [L.xlsQc, fmt(d.Qc,3)],
+    [L.xlsC, fmt(d.Cuf,2)],
+    [L.xlsStdStep, d.stdStep],
+    [L.xlsS1, fmt(d.S1,2)],
+    [L.xlsS2, fmt(d.S2,2)],
+    [L.xlsI1, fmt(d.I1,2)],
+    [L.xlsI2, fmt(d.I2,2)],
+    [L.xlsIRed, fmt(d.IRedPct,1)]
+  ];
+  if(d.cableOn && d.cableResult && d.cableResult.chosen){
+    const cr = d.cableResult;
+    const sizeLabel = (cr.sets>1 ? cr.sets+"x " : "") + cr.chosen.size;
+    rows.push(["", ""]);
+    rows.push([L.lstep7Title, ""]);
+    rows.push(["Ic (A)", fmt(cr.Ic,1)]);
+    rows.push([L.reqCableLbl, fmt(cr.reqAmpCable,1)]);
+    rows.push([L.chosenCableLbl, sizeLabel]);
+    rows.push(["Ampacity (A)", fmt(cr.totalAmp,0)]);
+    rows.push([L.lblCableMat, d.cableMat==='cu'?L.copper:L.aluminum]);
+    rows.push([L.lblCableInstall, d.cableInstall==='raceway'?L.installRaceway:L.installFreeair]);
+    rows.push([L.lblCableTemp, d.cableCol+"°C"]);
+  }
+  rows.push(["", ""]);
+  rows.push([L.xlsDisclaimerLbl, L.xlsDisclaimerBody]);
+  return rows;
+}
+
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+document.getElementById('exportWordBtn').addEventListener('click', () => {
+  const rows = buildReportRows();
+  if(!rows) return;
+  const L = UI[currentLang];
+  const bodyRows = rows.map(r=>{
+    const isHeader = r[0]===L.xlsParam;
+    const isBlank = r[0]==="" && r[1]==="";
+    if(isBlank) return `<tr><td colspan="2" style="border:none;padding:4px;"></td></tr>`;
+    if(isHeader) return `<tr><td style="padding:6px 10px;background:#1a2f4a;color:#fff;font-weight:600;border:1px solid #ccc;">${r[0]}</td><td style="padding:6px 10px;background:#1a2f4a;color:#fff;font-weight:600;border:1px solid #ccc;">${r[1]}</td></tr>`;
+    return `<tr><td style="padding:5px 10px;border:1px solid #ccc;">${r[0]}</td><td style="padding:5px 10px;border:1px solid #ccc;">${r[1]}</td></tr>`;
+  }).join("");
+  const doc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><meta charset="utf-8"><title>PFC Capacitor Sizing Report</title>
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
+  </head><body style="font-family:Calibri,Arial,sans-serif;color:#1a1a1a;background:#fff;">
+  <h2 style="font-family:Calibri,Arial,sans-serif;">${$('titleH1').textContent}</h2>
+  <p style="color:#555;font-size:11pt;">${$('titleSub').textContent}</p>
+  <table style="border-collapse:collapse;width:100%;font-size:10.5pt;">${bodyRows}</table>
+  <p style="font-size:9pt;color:#777;margin-top:16px;">© 2026 OhmZone. All rights reserved.</p>
+  <div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></div>
+<nav class="seo-related" aria-label="Related calculators" style="max-width:1040px;margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25)"><h2 style="font-size:16px;margin:0 0 8px" data-en="Related calculators" data-fr="Calculateurs connexes" data-zh="相关计算器" data-es="Calculadoras relacionadas">Related calculators</h2><ul style="margin:0;padding-left:18px;line-height:1.9"><li><a href="generator-motor-starting-calculator.html" data-en="Generator &amp; Transformer — Max DOL Motor HP" data-fr="Génératrice et transformateur — HP max démarrage direct" data-zh="发电机与变压器最大直接启动电机 HP" data-es="Generador y transformador — HP máx arranque directo">Generator &amp; Transformer — Max DOL Motor HP</a></li><li><a href="cable-tray-calculator.html" data-en="Cable Tray Fill" data-fr="Remplissage des chemins de câbles" data-zh="电缆桥架填充" data-es="Llenado de bandeja portacables">Cable Tray Fill</a></li><li><a href="voltage_drop_calculator.html" data-en="Voltage Drop" data-fr="Chute de tension" data-zh="电压降" data-es="Caída de tensión">Voltage Drop</a></li><li><a href="load-diagram.html" data-en="Plant Load Single-Line" data-fr="Schéma unifilaire des charges" data-zh="工厂负荷单线图" data-es="Unifilar de carga de la planta">Plant Load Single-Line</a></li><li><a href="transformer_sizing_tool.html" data-en="Small Transformer — Cable Sizing &amp; Protection" data-fr="Petit transformateur — Câbles et protection" data-zh="小型变压器 — 电缆选型 &amp; 保护" data-es="Transformador pequeño — dimensionamiento de cables &amp; protección">Small Transformer — Cable Sizing &amp; Protection</a></li><li><a href="index.html" data-en="All OhmZone calculators — Canada / CSA / ASHRAE" data-fr="Tous les calculateurs OhmZone — Canada / CSA / ASHRAE" data-zh="全部 OhmZone 计算器 — Canada / CSA / ASHRAE" data-es="Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav></body></html>`;
+  downloadBlob(doc, "application/msword", "pfc_capacitor_sizing.doc");
+});
+
+function downloadBlob(content, mime, filename){
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+}
+
+document.getElementById('exportExcelBtn').addEventListener('click', () => {
+  const rows = buildReportRows();
+  if(!rows) return;
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "PFC Sizing");
+  XLSX.writeFile(wb, "pfc_capacitor_sizing.xlsx");
+});
+
+/* ===================== i18n ===================== */
+const UI = {
+  en: {
+    titleH1: "Power Factor Correction — Capacitor Sizing",
+    titleSub: "Shunt capacitor sizing for inductive-load power factor correction — single-phase or balanced three-phase",
+    lblDwg: "Dwg No.", lblScale: "Scale", lblMethod: "Method", lblRev: "Rev",
+    topDiscB: "Reference tool only.",
+    topDiscTxt: "This calculator provides a preliminary estimate of capacitor sizing for power factor correction. It is not a substitute for a qualified electrical engineer's design, site measurements, harmonic/resonance assessment, or compliance with local codes and utility requirements.",
+    loadExampleTxt: "Load example",
+    step1Title: "System & Load", step1Small: "Phase, connection, voltage, frequency, active power",
+    lblPhase: "Phase / connection",
+    lblVoltage: "System voltage (V)", lblFreq: "Frequency",
+    voltNote1p: "Enter the single-phase system voltage.",
+    voltNote3p: "For 3φ connections, enter the line-to-line voltage.",
+    lblActiveP: "Active power, P (kW)",
+    step2Title: "Power Factor", step2Small: "Current (lagging) and target power factor",
+    lblPf1: "Current power factor, PF₁ (lagging)", lblPf2: "Target power factor, PF₂",
+    pf2Hint: "Industry practice typically targets 0.90–0.98. Avoid setting the target at 1.00 — this risks tipping the load into leading (over-compensated) power factor under normal load swings.",
+    step3Title: "Harmonic / Resonance Check", optionalTag3: "(optional)",
+    step3Small: "Nonlinear loads (VFDs, UPS, rectifiers) can create resonance with shunt capacitors",
+    lblSsc: "Short-circuit capacity at bus, S<sub>sc</sub> (MVA)",
+    lblThd: "Measured / estimated voltage THD (%)",
+    hintStep3: "Provide the bus short-circuit capacity (from a short-circuit study or utility data) to estimate the resonant harmonic order. If unavailable, at minimum flag whether known nonlinear loads (VFDs, UPS, rectifiers, arc/induction furnaces, LED drivers) are present on this bus.",
+    lblNonlinear: "Known nonlinear loads present on this bus",
+    step4Title: "Cross-check", optionalTag4: "(optional)", step4Small: "Existing capacitance or measured current/kVA, for validation",
+    lblExistingC: "Existing capacitor bank, if any (kVAR)",
+    lblMeasI: "Measured line current, if available (A)",
+    hintStep4: "These fields don't change the sizing calculation — they're shown alongside the results so you can sanity-check the estimate against what's already installed or measured on site.",
+    resultTitle: "Result — Required Compensation", gaugeLbl: "kVAR required (Qc)",
+    lblStatC: "Capacitance", lblStatStep: "Suggested standard bank",
+    lblStatS1: "Apparent power before (S₁)", lblStatS2: "Apparent power after (S₂)",
+    lblStatI1: "Line current before (I₁)", lblStatI2: "Line current after (I₂)",
+    lblStatIRed: "Line current reduction",
+    printBtnLabel: "🖨 Print / Save as PDF", exportWordLabel: "📄 Export study (Word)", exportBtnLabel: "📊 Export study (Excel)",
+    ledgerTitle: "Calculation Ledger", ledgerTag: "P·tanφ method, expand for full derivation",
+    refTableTitle: "Typical Power Factor Reference", refThLoad: "Load type", refThPf: "Typical PF",
+    conn1p: "Single-phase", conn3pd: "Three-phase, Δ (delta)", conn3py: "Three-phase, Y (wye)",
+    overCompTitle: "Target power factor too close to unity.", overCompBody: "Setting PF₂ at 0.995 or higher risks leading (over-compensated) power factor during light-load periods, which can cause overvoltage and self-excitation issues, especially on motor terminals. Consider a target of 0.95–0.98 with staged/automatic switching instead of a single large fixed bank.",
+    negQcTitle: "Target power factor is lower than current power factor.", negQcBody: "No capacitor is needed — check that PF₂ is greater than PF₁.",
+    harmAlarmTitle: "Resonance risk — proceed with caution.", harmAlarmBody: "Estimated resonant harmonic order h ≈ {hr}, close to a common system harmonic ({orders}). A detuned reactor (typically 7% for moderate risk, 14% for higher-risk systems with significant 5th-harmonic content) is strongly recommended instead of a plain capacitor bank. Confirm with a harmonic study before installation.",
+    harmOkTitle: "Estimated resonance point is clear of common harmonics.", harmOkBody: "Estimated resonant harmonic order h ≈ {hr}. This is a simplified single-frequency estimate only — a full harmonic study is still recommended for buses with significant nonlinear load.",
+    harmWarnTitle: "Nonlinear loads or elevated THD flagged.", harmWarnBody: "Known nonlinear loads and/or voltage THD above 5% were indicated. Without short-circuit capacity data, the resonant point can't be estimated here — a detuned reactor should be considered by default, and a harmonic study is recommended before final selection.",
+    harmNoDataTitle: "Harmonic check enabled but no data entered.", harmNoDataBody: "Enter the bus short-circuit capacity to estimate the resonant harmonic order, or flag known nonlinear loads / THD if that data isn't available.",
+    crossExisting: "Existing bank: {existing} kVAR. This is {diff} kVAR {dir} the calculated requirement.",
+    crossMore: "more than", crossLess: "less than",
+    crossMeasured: "Measured current: {measI} A vs. calculated pre-correction current {calcI} A (difference {diffPct}%) — a large gap may indicate the entered P/PF values don't match actual site conditions.",
+    lstep1Title: "Power factor angles",
+    lstep1Note: "φ is the angle between real and apparent power (impedance angle for the equivalent load); acos(PF) recovers it directly from the power factor.",
+    lstep2Title: "Required reactive compensation, Qc",
+    lstep2Note: "Standard power-triangle method: the capacitor must supply the difference between the reactive power drawn at the current PF and the reactive power that would be drawn at the target PF, both computed from the same real power P.",
+    lstep3Title: "Capacitance — {conn}",
+    lstep3Note: "Capacitive reactive power Q = 2πfCV² (VAR); solving for C and converting to µF gives the formulas above. For 3-phase, Qc is split evenly across the three legs, with V matched to how each leg is actually connected (line-to-line for Δ, line-to-neutral for Y).",
+    totalBank: "total bank", perLegDelta: "per leg, connected line-to-line", perLegWye: "per leg, connected line-to-neutral",
+    lstep4Title: "Apparent power &amp; reactive power, before/after",
+    lstep4Note: "Shown for reference — confirms the power triangle closes correctly and gives the residual reactive power Q2 still drawn from the source after correction.",
+    reactiveBefore: "before correction", reactiveAfter: "after correction, residual",
+    lstep5Title: "Line current, before/after correction",
+    lstep5Note: "This is the current reduction the utility/upstream equipment sees — useful for checking whether correction also relieves loading on feeders, transformers or switchgear.",
+    reductionLbl: "Reduction",
+    lstep6Title: "Suggested standard capacitor bank size",
+    lstep6Note: "Rounded up to the next commonly available commercial kVAR rating. Actual bank selection should also account for manufacturing tolerance (commonly +5% to +15%), voltage rating margin, and whether staged/automatic switching is preferred over a single fixed bank.",
+    step5Title: "Capacitor Bank Cable", optionalTag5: "(optional)", step5Small: "Feeder cable from switchboard to the capacitor bank — CSA C22.1",
+    lblCableMat: "Conductor material", lblCableInstall: "Installation method", lblCableTemp: "Ampacity column (lower of insulation / terminal rating)",
+    hintStep5: "Capacitor bank feeder conductors are commonly sized at not less than 135% of the capacitor bank's rated current — this mirrors the multiplier widely applied in North American practice (paralleling the NEC 460.8(A) principle) to cover the capacitor's continuous overcurrent from harmonics and voltage above nominal. Confirm the exact CSA C22.1 provision for the installation.",
+    installRaceway: "≤3 conductors in raceway/cable", installFreeair: "single conductor, free air", copper: "Copper", aluminum: "Aluminum",
+    cableTitle: "Capacitor cable sized.", cableBody: "Rated current Ic = {ic} A → required ampacity (135%) = {req} A → {size} provides {total} A.",
+    cableFailTitle: "No cable configuration found.", cableFailBody: "Increase kVA or reduce PF correction so a valid capacitor kVAR results, then re-check.",
+    lstep7Title: "Capacitor bank feeder cable", lstep7Note: "Capacitor circuit conductors are sized at not less than 135% of the bank's rated current — this margin is standard North American practice (the same multiplier as NEC 460.8(A)) to account for continuous overcurrent from harmonics and above-nominal system voltage, not a starting/inrush allowance. Ampacity table basis is the same CSA C22.1 Table 2/4 methodology as the LV Equipment Cable Selection tool; verify against the current edition.",
+    reqCableLbl: "Required ampacity", chosenCableLbl: "Selected",
+    stdStepLbl: "Next standard step",
+    xlsParam: "Parameter", xlsValue: "Value", xlsPhase: "Phase / connection", xlsVoltage: "System voltage (V)",
+    xlsFreq: "Frequency (Hz)", xlsP: "Active power P (kW)", xlsPf1: "Current PF1", xlsPf2: "Target PF2",
+    xlsQc: "Required Qc (kVAR)", xlsC: "Capacitance (µF)", xlsStdStep: "Suggested standard bank (kVAR)",
+    xlsS1: "S1 before (kVA)", xlsS2: "S2 after (kVA)", xlsI1: "I1 before (A)", xlsI2: "I2 after (A)",
+    xlsIRed: "Current reduction (%)",
+    xlsDisclaimerLbl: "Disclaimer",
+    xlsDisclaimerBody: "Preliminary estimate only. Assumes sinusoidal conditions, negligible harmonics, purely inductive lagging load, constant balanced voltage, and ideal capacitors. Final selection requires a qualified electrical engineer, accounting for capacitor voltage rating margin, harmonic/resonance risk, switching method, protection, and applicable codes.",
+    footerHtml: `<b>Assumptions &amp; limitations.</b> This tool assumes sinusoidal voltage/current with negligible harmonic content, a purely inductive lagging-power-factor load, constant and balanced system voltage, and an ideal capacitor (no losses, temperature effects, or aging). It does not automatically evaluate over-compensation, self-excitation, or resonance beyond the simplified single-frequency estimate offered in the optional harmonic check step. <b>Safety.</b> Sizing, selection and installation of power factor correction equipment on any medium- or high-power system must be carried out by a qualified electrical professional. The kVAR/µF values calculated here are a starting point only — final equipment selection must also account for capacitor voltage rating (commonly 1.10–1.15× system voltage), current withstand, ambient temperature, switching method (contactor, thyristor, automatic controller), and protective devices. Avoid a single large fixed bank on lightly-loaded or variable systems — staged or automatically switched capacitor steps are generally safer. A harmonic measurement and short-circuit capacity assessment should be performed before final installation, particularly where variable-frequency drives, UPS systems, rectifiers, arc furnaces, or significant LED/electronic lighting loads are present. This tool is for preliminary planning only and does not replace a stamped engineering design.`
+  },
+  fr: {
+    titleH1: "Correction du facteur de puissance — Dimensionnement des condensateurs",
+    titleSub: "Dimensionnement de condensateurs shunt pour la correction du facteur de puissance de charges inductives — monophasé ou triphasé équilibré",
+    lblDwg: "N° dessin", lblScale: "Échelle", lblMethod: "Méthode", lblRev: "Rév.",
+    topDiscB: "Outil de référence seulement.",
+    topDiscTxt: "Ce calculateur fournit une estimation préliminaire du dimensionnement des condensateurs pour la correction du facteur de puissance. Il ne remplace pas la conception d'un ingénieur électricien qualifié, les mesures sur site, l'évaluation des harmoniques/résonance, ni la conformité aux codes locaux et exigences du distributeur.",
+    loadExampleTxt: "Charger l'exemple",
+    step1Title: "Système et charge", step1Small: "Phase, raccordement, tension, fréquence, puissance active",
+    lblPhase: "Phase / raccordement",
+    lblVoltage: "Tension du système (V)", lblFreq: "Fréquence",
+    voltNote1p: "Entrez la tension du système monophasé.",
+    voltNote3p: "Pour les raccordements triphasés, entrez la tension ligne à ligne.",
+    lblActiveP: "Puissance active, P (kW)",
+    step2Title: "Facteur de puissance", step2Small: "Facteur de puissance actuel (retard) et cible",
+    lblPf1: "Facteur de puissance actuel, FP₁ (retard)", lblPf2: "Facteur de puissance cible, FP₂",
+    pf2Hint: "La pratique courante vise généralement 0,90–0,98. Évitez de fixer la cible à 1,00 — cela risque de faire basculer la charge en facteur de puissance avancé (surcompensé) lors des variations normales de charge.",
+    step3Title: "Vérification harmonique / résonance", optionalTag3: "(facultatif)",
+    step3Small: "Les charges non linéaires (VFD, ASI, redresseurs) peuvent créer une résonance avec les condensateurs shunt",
+    lblSsc: "Puissance de court-circuit au jeu de barres, S<sub>cc</sub> (MVA)",
+    lblThd: "THD de tension mesuré / estimé (%)",
+    hintStep3: "Fournissez la puissance de court-circuit du jeu de barres (issue d'une étude de court-circuit ou de données du distributeur) pour estimer le rang harmonique de résonance. Si non disponible, indiquez au minimum si des charges non linéaires connues (VFD, ASI, redresseurs, fours à arc/induction, pilotes DEL) sont présentes sur ce jeu de barres.",
+    lblNonlinear: "Charges non linéaires connues présentes sur ce jeu de barres",
+    step4Title: "Vérification croisée", optionalTag4: "(facultatif)", step4Small: "Capacité existante ou courant/kVA mesuré, pour validation",
+    lblExistingC: "Banc de condensateurs existant, le cas échéant (kVAR)",
+    lblMeasI: "Courant de ligne mesuré, si disponible (A)",
+    hintStep4: "Ces champs ne modifient pas le calcul de dimensionnement — ils sont affichés à côté des résultats pour permettre une vérification de cohérence avec ce qui est déjà installé ou mesuré sur le terrain.",
+    resultTitle: "Résultat — Compensation requise", gaugeLbl: "kVAR requis (Qc)",
+    lblStatC: "Capacité", lblStatStep: "Banc normalisé suggéré",
+    lblStatS1: "Puissance apparente avant (S₁)", lblStatS2: "Puissance apparente après (S₂)",
+    lblStatI1: "Courant de ligne avant (I₁)", lblStatI2: "Courant de ligne après (I₂)",
+    lblStatIRed: "Réduction du courant de ligne",
+    printBtnLabel: "🖨 Imprimer / Enregistrer en PDF", exportWordLabel: "📄 Exporter l'étude (Word)", exportBtnLabel: "📊 Exporter l'étude (Excel)",
+    ledgerTitle: "Registre de calcul", ledgerTag: "méthode P·tanφ, déplier pour la dérivation complète",
+    refTableTitle: "Référence des facteurs de puissance typiques", refThLoad: "Type de charge", refThPf: "FP typique",
+    conn1p: "Monophasé", conn3pd: "Triphasé, Δ (triangle)", conn3py: "Triphasé, Y (étoile)",
+    overCompTitle: "Facteur de puissance cible trop près de l'unité.", overCompBody: "Fixer FP₂ à 0,995 ou plus risque de produire un facteur de puissance avancé (surcompensé) pendant les périodes de faible charge, pouvant causer une surtension et des problèmes d'auto-excitation, particulièrement aux bornes des moteurs. Envisagez une cible de 0,95–0,98 avec commutation étagée/automatique plutôt qu'un seul grand banc fixe.",
+    negQcTitle: "Le facteur de puissance cible est inférieur au facteur de puissance actuel.", negQcBody: "Aucun condensateur n'est requis — vérifiez que FP₂ est supérieur à FP₁.",
+    harmAlarmTitle: "Risque de résonance — procéder avec prudence.", harmAlarmBody: "Rang harmonique de résonance estimé h ≈ {hr}, proche d'un harmonique courant du système ({orders}). Une réactance déclassée (« detuned reactor », typiquement 7 % pour un risque modéré, 14 % pour les systèmes à risque plus élevé avec contenu important en 5e harmonique) est fortement recommandée plutôt qu'un simple banc de condensateurs. Confirmez avec une étude harmonique avant l'installation.",
+    harmOkTitle: "Le point de résonance estimé est éloigné des harmoniques courants.", harmOkBody: "Rang harmonique de résonance estimé h ≈ {hr}. Il s'agit d'une estimation simplifiée à fréquence unique seulement — une étude harmonique complète demeure recommandée pour les jeux de barres avec charge non linéaire importante.",
+    harmWarnTitle: "Charges non linéaires ou THD élevé signalés.", harmWarnBody: "Des charges non linéaires connues et/ou un THD de tension supérieur à 5 % ont été indiqués. Sans données de puissance de court-circuit, le point de résonance ne peut être estimé ici — une réactance déclassée devrait être envisagée par défaut, et une étude harmonique est recommandée avant la sélection finale.",
+    harmNoDataTitle: "Vérification harmonique activée mais aucune donnée saisie.", harmNoDataBody: "Entrez la puissance de court-circuit du jeu de barres pour estimer le rang harmonique de résonance, ou signalez les charges non linéaires connues / le THD si ces données ne sont pas disponibles.",
+    crossExisting: "Banc existant : {existing} kVAR. Cela représente {diff} kVAR {dir} l'exigence calculée.",
+    crossMore: "de plus que", crossLess: "de moins que",
+    crossMeasured: "Courant mesuré : {measI} A vs courant calculé avant correction {calcI} A (écart {diffPct} %) — un écart important peut indiquer que les valeurs de P/FP saisies ne correspondent pas aux conditions réelles du site.",
+    lstep1Title: "Angles de facteur de puissance",
+    lstep1Note: "φ est l'angle entre la puissance réelle et la puissance apparente (angle d'impédance de la charge équivalente); acos(FP) le retrouve directement à partir du facteur de puissance.",
+    lstep2Title: "Compensation réactive requise, Qc",
+    lstep2Note: "Méthode standard du triangle de puissance : le condensateur doit fournir la différence entre la puissance réactive appelée au FP actuel et celle qui serait appelée au FP cible, toutes deux calculées à partir de la même puissance réelle P.",
+    lstep3Title: "Capacité — {conn}",
+    lstep3Note: "La puissance réactive capacitive Q = 2πfCV² (VAR); en isolant C et en convertissant en µF, on obtient les formules ci-dessus. En triphasé, Qc est réparti également sur les trois branches, avec V correspondant au raccordement réel de chaque branche (ligne à ligne pour Δ, ligne à neutre pour Y).",
+    totalBank: "banc total", perLegDelta: "par branche, raccordée ligne à ligne", perLegWye: "par branche, raccordée ligne à neutre",
+    lstep4Title: "Puissance apparente et réactive, avant/après",
+    lstep4Note: "Affiché à titre de référence — confirme que le triangle de puissance se referme correctement et donne la puissance réactive résiduelle Q2 toujours appelée à la source après correction.",
+    reactiveBefore: "avant correction", reactiveAfter: "après correction, résiduelle",
+    lstep5Title: "Courant de ligne, avant/après correction",
+    lstep5Note: "Il s'agit de la réduction de courant vue par le distributeur/l'équipement amont — utile pour vérifier si la correction soulage aussi la charge des départs, transformateurs ou appareillage.",
+    reductionLbl: "Réduction",
+    lstep6Title: "Taille de banc de condensateurs normalisé suggérée",
+    lstep6Note: "Arrondi au calibre kVAR commercial couramment disponible supérieur. La sélection finale du banc devrait aussi tenir compte de la tolérance de fabrication (généralement +5 % à +15 %), de la marge de tension nominale et du choix entre commutation étagée/automatique ou un seul banc fixe.",
+    step5Title: "Câble du banc de condensateurs", optionalTag5: "(facultatif)", step5Small: "Câble d'alimentation du tableau vers le banc de condensateurs — CSA C22.1",
+    lblCableMat: "Matériau du conducteur", lblCableInstall: "Méthode d'installation", lblCableTemp: "Colonne d'ampacité (plus basse entre isolation / bornes)",
+    hintStep5: "Les conducteurs d'alimentation du banc de condensateurs sont généralement dimensionnés à au moins 135 % du courant nominal du banc — ceci reflète le multiplicateur largement appliqué en pratique nord-américaine (parallèle au principe de la règle 460.8(A) du NEC) pour couvrir la surintensité continue due aux harmoniques et à la tension supérieure à la nominale. Confirmez la disposition exacte de la CSA C22.1 pour l'installation.",
+    installRaceway: "≤3 conducteurs en canalisation/câble", installFreeair: "conducteur unique, air libre", copper: "Cuivre", aluminum: "Aluminium",
+    cableTitle: "Câble du condensateur dimensionné.", cableBody: "Courant nominal Ic = {ic} A → ampacité requise (135 %) = {req} A → {size} fournit {total} A.",
+    cableFailTitle: "Aucune configuration de câble trouvée.", cableFailBody: "Augmentez le kVA ou réduisez la correction du FP pour obtenir un kVAR de condensateur valide, puis revérifiez.",
+    lstep7Title: "Câble d'alimentation du banc de condensateurs", lstep7Note: "Les conducteurs du circuit de condensateurs sont dimensionnés à au moins 135 % du courant nominal du banc — cette marge est la pratique standard nord-américaine (même multiplicateur que la règle 460.8(A) du NEC) pour tenir compte de la surintensité continue due aux harmoniques et à la tension du système supérieure à la nominale, non une marge de démarrage/appel. La base du tableau d'ampacité est la même méthodologie des tableaux 2/4 de la CSA C22.1 que l'outil de sélection de câble BT; vérifiez auprès de l'édition en vigueur.",
+    reqCableLbl: "Ampacité requise", chosenCableLbl: "Sélectionné",
+    stdStepLbl: "Prochain palier normalisé",
+    xlsParam: "Paramètre", xlsValue: "Valeur", xlsPhase: "Phase / raccordement", xlsVoltage: "Tension du système (V)",
+    xlsFreq: "Fréquence (Hz)", xlsP: "Puissance active P (kW)", xlsPf1: "FP1 actuel", xlsPf2: "FP2 cible",
+    xlsQc: "Qc requis (kVAR)", xlsC: "Capacité (µF)", xlsStdStep: "Banc normalisé suggéré (kVAR)",
+    xlsS1: "S1 avant (kVA)", xlsS2: "S2 après (kVA)", xlsI1: "I1 avant (A)", xlsI2: "I2 après (A)",
+    xlsIRed: "Réduction de courant (%)",
+    xlsDisclaimerLbl: "Avis",
+    xlsDisclaimerBody: "Estimation préliminaire seulement. Suppose des conditions sinusoïdales, des harmoniques négligeables, une charge purement inductive en retard, une tension équilibrée constante et des condensateurs idéaux. La sélection finale requiert un ingénieur électricien qualifié, tenant compte de la marge de tension nominale du condensateur, du risque harmonique/résonance, de la méthode de commutation, de la protection et des codes applicables.",
+    footerHtml: `<b>Hypothèses et limites.</b> Cet outil suppose une tension/un courant sinusoïdaux avec un contenu harmonique négligeable, une charge purement inductive à facteur de puissance en retard, une tension du système constante et équilibrée, et un condensateur idéal (sans pertes, effets de température ou vieillissement). Il n'évalue pas automatiquement la surcompensation, l'auto-excitation, ni la résonance au-delà de l'estimation simplifiée à fréquence unique offerte dans l'étape facultative de vérification harmonique. <b>Sécurité.</b> Le dimensionnement, la sélection et l'installation d'équipement de correction du facteur de puissance sur tout système à moyenne ou haute puissance doivent être effectués par un professionnel électricien qualifié. Les valeurs de kVAR/µF calculées ici ne sont qu'un point de départ — la sélection finale de l'équipement doit aussi tenir compte de la tension nominale du condensateur (généralement 1,10–1,15× la tension du système), de la tenue en courant, de la température ambiante, de la méthode de commutation (contacteur, thyristor, contrôleur automatique) et des dispositifs de protection. Évitez un seul grand banc fixe sur les systèmes faiblement chargés ou variables — des étages de condensateurs commutés automatiquement sont généralement plus sûrs. Une mesure harmonique et une évaluation de la puissance de court-circuit devraient être effectuées avant l'installation finale, particulièrement en présence de variateurs de fréquence, systèmes ASI, redresseurs, fours à arc, ou charges d'éclairage DEL/électronique importantes. Cet outil est destiné à la planification préliminaire seulement et ne remplace pas une conception d'ingénierie scellée.`
+  }
+,zh:{"titleH1":"功率因数校正 — 电容器选型","titleSub":"感性负荷功率因数校正的并联电容器选型——单相或平衡三相","lblDwg":"图号","lblScale":"比例","lblMethod":"方法","lblRev":"版次","topDiscB":"仅作参考工具。","topDiscTxt":"本计算器提供功率因数校正电容器选型的初步估算。它不能替代有资质电气工程师的设计、现场测量、谐波/谐振评估，也不能替代遵守当地规范和公用事业要求。","loadExampleTxt":"加载算例","step1Title":"系统与负荷","step1Small":"相、连接、电压、频率、有功功率","lblPhase":"相 / 连接","lblVoltage":"系统电压（V）","lblFreq":"频率","voltNote1p":"请输入单相系统电压。","voltNote3p":"对于 3φ 连接，请输入线电压。","lblActiveP":"有功功率，P (kW)","step2Title":"功率因数","step2Small":"电流（滞后）与目标功率因数","lblPf1":"当前功率因数 PF₁（滞后）","lblPf2":"目标功率因数，PF₂","pf2Hint":"行业惯例通常以 0.90–0.98 为目标。避免将目标设为 1.00 — 这有在正常负荷波动下使负荷变为超前（过补偿）功率因数的风险。","step3Title":"谐波 / 谐振校核","optionalTag3":"（可选）","step3Small":"非线性负荷（VFD、UPS、整流器）可与并联电容器产生谐振","lblSsc":"母线短路容量，S<sub>sc</sub> (MVA)","lblThd":"实测 / 估算电压 THD (%)","hintStep3":"提供母线短路容量（来自短路研究或电力公司数据）以估算谐振谐波次数。若不可得，至少标明此母线上是否存在已知非线性负荷（VFD、UPS、整流器、电弧/感应炉、LED 驱动器）。","lblNonlinear":"该母线上存在已知非线性负荷","step4Title":"交叉核对","optionalTag4":"（可选）","step4Small":"现有电容或实测电流/kVA，用于验证","lblExistingC":"现有电容器组（如有，kVAR）","lblMeasI":"实测线路电流，如有 (A)","hintStep4":"这些字段不会改变选型计算——它们与结果一同显示，以便您将估算值与现场已安装或已测量的情况进行合理性核对。","resultTitle":"结果 — 所需补偿","gaugeLbl":"所需 kVAR (Qc)","lblStatC":"电容","lblStatStep":"建议的标准电容器组","lblStatS1":"补偿前视在功率 (S₁)","lblStatS2":"补偿后视在功率 (S₂)","lblStatI1":"修正前线路电流 (I₁)","lblStatI2":"修正后线路电流 (I₂)","lblStatIRed":"线路电流降低量","printBtnLabel":"🖨 打印 / 保存为 PDF","exportWordLabel":"📄 导出研究 (Word)","exportBtnLabel":"📊 导出研究 (Excel)","ledgerTitle":"计算台账","ledgerTag":"P·tanφ 方法，展开查看完整推导","refTableTitle":"典型功率因数参考","refThLoad":"负荷类型","refThPf":"典型 PF","conn1p":"单相","conn3pd":"三相，Δ（三角形）","conn3py":"三相，Y（星形）","overCompTitle":"目标功率因数太接近于一。","overCompBody":"将 PF₂ 设定为 0.995 或更高，有在轻负荷期间出现超前（过补偿）功率因数的风险，可能引起过电压和自励问题，尤其在电动机端子上。建议目标为 0.95–0.98，采用分级/自动投切而非单一大容量固定组。","negQcTitle":"目标功率因数低于当前功率因数。","negQcBody":"无需电容器 — 请检查 PF₂ 是否大于 PF₁。","harmAlarmTitle":"谐振风险——请谨慎进行。","harmAlarmBody":"估算谐振谐波次数 h ≈ {hr}，接近一个常见系统谐波 ({orders})。强烈建议采用失谐电抗器（中等风险通常为 7%，5 次谐波含量显著的较高风险系统为 14%），而非普通电容器组。安装前请通过谐波研究确认。","harmOkTitle":"估算谐振点避开了常见谐波。","harmOkBody":"估算谐振谐波次数 h ≈ {hr}。这只是简化的单频估算——对于非线性负荷显著的母线，仍建议进行完整的谐波研究。","harmWarnTitle":"已标记非线性负荷或 THD 升高。","harmWarnBody":"已指示存在已知非线性负荷和/或高于 5% 的电压 THD。没有短路容量数据，无法在此估算谐振点 — 默认应考虑失谐电抗器，并建议在最终选型前进行谐波研究。","harmNoDataTitle":"已启用谐波校核，但未输入数据。","harmNoDataBody":"请输入母线短路容量以估算谐振谐波次数，或在无此数据时标记已知的非线性负荷 / THD。","crossExisting":"现有电容器组：{existing} kVAR。这比计算所需值{dir} {diff} kVAR。","crossMore":"大于","crossLess":"小于","crossMeasured":"实测电流：{measI} A 与计算的修正前电流 {calcI} A（差 {diffPct}%）— 差距大可能表明输入的 P/PF 值与现场实际条件不符。","lstep1Title":"功率因数角","lstep1Note":"φ 是有功功率与视在功率之间的夹角（等效负荷的阻抗角）；acos(PF) 可直接从功率因数恢复该角。","lstep2Title":"所需无功补偿 Qc","lstep2Note":"标准功率三角形法：电容器必须提供当前 PF 下吸收的无功功率与目标 PF 下将吸收的无功功率之差，两者均根据同一有功功率 P 计算。","lstep3Title":"电容 — {conn}","lstep3Note":"容性无功功率 Q = 2πfCV² (VAR)；求解 C 并换算为 µF 可得上式。对于 3 相，Qc 平均分配到三条支路，V 与每条支路的实际连接方式相匹配（Δ 为线间电压，Y 为线对中性点电压）。","totalBank":"电池组总计","perLegDelta":"每支路，线-线连接","perLegWye":"每支路，线-中性线连接","lstep4Title":"视在功率 &amp; 无功功率，补偿前/后","lstep4Note":"仅供参考——确认功率三角形正确闭合，并给出补偿后仍从电源吸收的剩余无功功率 Q2。","reactiveBefore":"校正前","reactiveAfter":"校正后，残余","lstep5Title":"线路电流，修正前/后","lstep5Note":"这是公用事业/上游设备所见的电流减少量——有助于校核校正是否也减轻了馈线、变压器或开关设备的负荷。","reductionLbl":"减小量","lstep6Title":"建议的标准电容器组容量","lstep6Note":"向上取整到下一个常用商用 kVAR 额定值。实际电容器组选型还应考虑制造公差（通常 +5% 至 +15%）、电压额定裕量，以及是否优先采用分级/自动投切而非单一固定组。","step5Title":"电容器组电缆","optionalTag5":"（可选）","step5Small":"从配电盘到电容器组的馈线电缆——CSA C22.1","lblCableMat":"导线材料","lblCableInstall":"安装方法","lblCableTemp":"载流量列（绝缘 / 端子额定值中较低者）","hintStep5":"电容器组馈线导线通常按不小于电容器组额定电流的 135% 选型——这反映了北美实践中广泛应用的倍数（与 NEC 460.8(A) 原则一致），以涵盖谐波和高于额定值的电压引起的电容器持续过电流。请确认适用于该安装的 CSA C22.1 具体条款。","installRaceway":"导管/电缆内 ≤3 根导线","installFreeair":"单根导线，自由空气中","copper":"铜","aluminum":"铝","cableTitle":"电容器电缆已选型。","cableBody":"额定电流 Ic = {ic} A → 所需载流量 (135%) = {req} A → {size} 提供 {total} A。","cableFailTitle":"未找到电缆配置。","cableFailBody":"增大 kVA 或减小功率因数补偿，使电容器 kVAR 为有效值，然后重新校核。","lstep7Title":"电容器组馈线电缆","lstep7Note":"电容器回路导线按不小于电容器组额定电流的 135% 选型——这一裕量是北美标准实践（与 NEC 460.8(A) 相同的倍数），用于考虑谐波和高于额定系统电压引起的持续过电流，而非起动/涌流裕量。载流量表依据与低压设备电缆选型工具相同的 CSA C22.1 表 2/4 方法；请对照现行版本核实。","reqCableLbl":"所需载流量","chosenCableLbl":"已选","stdStepLbl":"下一标准档位","xlsParam":"参数","xlsValue":"值","xlsPhase":"相 / 连接","xlsVoltage":"系统电压（V）","xlsFreq":"频率（Hz）","xlsP":"有功功率 P (kW)","xlsPf1":"当前 PF1","xlsPf2":"目标 PF2","xlsQc":"所需 Qc (kVAR)","xlsC":"电容 (µF)","xlsStdStep":"建议的标准电容器组（kVAR）","xlsS1":"补偿前 S1 (kVA)","xlsS2":"补偿后 S2 (kVA)","xlsI1":"变化前 I1（A）","xlsI2":"变化后 I2（A）","xlsIRed":"电流降低 (%)","xlsDisclaimerLbl":"免责声明","xlsDisclaimerBody":"仅为初步估算。假设正弦条件、谐波可忽略、纯感性滞后负荷、恒定平衡电压和理想电容器。最终选型需要有资质的电气工程师，并考虑电容器电压额定裕量、谐波/谐振风险、投切方法、保护和适用规范。","footerHtml":"<b>假设 &amp; 限制。</b> 本工具假设电压/电流为正弦波且谐波含量可忽略，负荷为纯感性滞后功率因数，系统电压恒定且平衡，电容器理想（无损耗、温度影响或老化）。除可选谐波校核步骤中提供的简化单频估算外，它不会自动评估过补偿、自激或谐振。<b>安全。</b> 任何中功率或高功率系统的功率因数校正设备选型、选择和安装都必须由有资质的电气专业人员完成。此处计算的 kVAR/µF 值仅为起点 — 最终设备选择还必须考虑电容器额定电压（通常为系统电压的 1.10–1.15×）、电流耐受、环境温度、投切方式（接触器、晶闸管、自动控制器）和保护器件。避免在轻载或负荷变化的系统上使用单个大型固定电容器组 — 分级或自动投切的电容器组通常更安全。最终安装前应进行谐波测量和短路容量评估，尤其是在存在变频驱动器、UPS 系统、整流器、电弧炉或大量 LED/电子照明负荷的场所。本工具仅用于初步规划，不能替代盖章的工程设计。"},es:{"titleH1":"Corrección del factor de potencia — dimensionamiento de capacitores","titleSub":"Dimensionamiento de condensadores en derivación para corrección del factor de potencia de cargas inductivas: monofásico o trifásico equilibrado","lblDwg":"N.º de plano","lblScale":"Escala","lblMethod":"Método","lblRev":"Rev","topDiscB":"Solo herramienta de referencia.","topDiscTxt":"Esta calculadora proporciona una estimación preliminar del dimensionamiento de condensadores para corrección del factor de potencia. No sustituye el diseño de un ingeniero eléctrico calificado, las mediciones en sitio, la evaluación de armónicos/resonancia ni el cumplimiento de los códigos locales y requisitos de la empresa de servicios públicos.","loadExampleTxt":"Cargar ejemplo","step1Title":"Sistema y carga","step1Small":"Fases, conexión, tensión, frecuencia, potencia activa","lblPhase":"Fases / conexión","lblVoltage":"Tensión del sistema (V)","lblFreq":"Frecuencia","voltNote1p":"Ingrese la tensión del sistema monofásico.","voltNote3p":"Para conexiones 3φ, ingrese la tensión línea a línea.","lblActiveP":"Potencia activa, P (kW)","step2Title":"Factor de potencia","step2Small":"Corriente (en atraso) y factor de potencia objetivo","lblPf1":"Factor de potencia actual, PF₁ (en atraso)","lblPf2":"Factor de potencia objetivo, PF₂","pf2Hint":"La práctica de la industria suele apuntar a 0.90–0.98. Evite fijar el objetivo en 1.00 — esto arriesga llevar la carga a un factor de potencia en adelanto (sobrecompensado) con las variaciones normales de carga.","step3Title":"Verificación de armónicos / resonancia","optionalTag3":"(opcional)","step3Small":"Las cargas no lineales (VFD, UPS, rectificadores) pueden crear resonancia con capacitores en derivación","lblSsc":"Capacidad de cortocircuito en la barra, S<sub>sc</sub> (MVA)","lblThd":"THD de tensión medido / estimado (%)","hintStep3":"Proporcione la capacidad de cortocircuito de la barra (de un estudio de cortocircuito o datos de la compañía eléctrica) para estimar el orden armónico resonante. Si no está disponible, indique al menos si hay cargas no lineales conocidas (VFD, UPS, rectificadores, hornos de arco/inducción, controladores LED) en esta barra.","lblNonlinear":"Hay cargas no lineales conocidas en esta barra","step4Title":"Verificación cruzada","optionalTag4":"(opcional)","step4Small":"Capacitancia existente o corriente/kVA medidos, para validación","lblExistingC":"Banco de capacitores existente, si lo hay (kVAR)","lblMeasI":"Corriente de línea medida, si está disponible (A)","hintStep4":"Estos campos no modifican el cálculo de dimensionamiento: se muestran junto con los resultados para que pueda comprobar la estimación frente a lo ya instalado o medido en el sitio.","resultTitle":"Resultado — Compensación requerida","gaugeLbl":"kVAR requerido (Qc)","lblStatC":"Capacitancia","lblStatStep":"Banco estándar sugerido","lblStatS1":"Potencia aparente antes (S₁)","lblStatS2":"Potencia aparente después (S₂)","lblStatI1":"Corriente de línea antes (I₁)","lblStatI2":"Corriente de línea después (I₂)","lblStatIRed":"Reducción de corriente de línea","printBtnLabel":"🖨 Imprimir / Guardar como PDF","exportWordLabel":"📄 Exportar estudio (Word)","exportBtnLabel":"📊 Exportar estudio (Excel)","ledgerTitle":"Registro de cálculo","ledgerTag":"Método P·tanφ, expanda para ver la derivación completa","refTableTitle":"Referencia típica de factor de potencia","refThLoad":"Tipo de carga","refThPf":"PF típico","conn1p":"Monofásico","conn3pd":"Trifásico, Δ (delta)","conn3py":"Trifásico, Y (estrella)","overCompTitle":"El factor de potencia objetivo está demasiado cerca de la unidad.","overCompBody":"Fijar PF₂ en 0.995 o más arriesga un factor de potencia en adelanto (sobrecompensado) durante períodos de carga ligera, lo que puede causar sobretensión y problemas de autoexcitación, especialmente en terminales de motores. Considere un objetivo de 0.95–0.98 con conmutación por etapas/automática en lugar de un solo banco fijo grande.","negQcTitle":"El factor de potencia objetivo es menor que el factor de potencia actual.","negQcBody":"No se necesita capacitor — verifique que PF₂ sea mayor que PF₁.","harmAlarmTitle":"Riesgo de resonancia: proceda con precaución.","harmAlarmBody":"Orden armónico resonante estimado h ≈ {hr}, cercano a un armónico común del sistema ({orders}). Se recomienda encarecidamente un reactor desintonizado (normalmente 7% para riesgo moderado, 14% para sistemas de mayor riesgo con contenido significativo del 5.º armónico) en lugar de un banco de condensadores simple. Confirme con un estudio de armónicos antes de la instalación.","harmOkTitle":"El punto de resonancia estimado está libre de armónicos comunes.","harmOkBody":"Orden armónico resonante estimado h ≈ {hr}. Esta es solo una estimación simplificada de una sola frecuencia; aun así se recomienda un estudio completo de armónicos para barras con carga no lineal significativa.","harmWarnTitle":"Se señalaron cargas no lineales o THD elevado.","harmWarnBody":"Se indicaron cargas no lineales conocidas y/o THD de tensión superior al 5%. Sin datos de capacidad de cortocircuito, el punto de resonancia no puede estimarse aquí — por defecto debe considerarse un reactor desintonizado y se recomienda un estudio de armónicos antes de la selección final.","harmNoDataTitle":"Verificación de armónicos habilitada, pero no se ingresaron datos.","harmNoDataBody":"Ingrese la capacidad de cortocircuito de la barra para estimar el orden armónico resonante, o marque las cargas no lineales / THD conocidos si esos datos no están disponibles.","crossExisting":"Banco existente: {existing} kVAR. Esto está {diff} kVAR {dir} del requisito calculado.","crossMore":"más de","crossLess":"menos de","crossMeasured":"Corriente medida: {measI} A frente a corriente calculada antes de la corrección {calcI} A (diferencia {diffPct}%) — una brecha grande puede indicar que los valores P/PF ingresados no coinciden con las condiciones reales del sitio.","lstep1Title":"Ángulos del factor de potencia","lstep1Note":"φ es el ángulo entre la potencia real y la aparente (ángulo de impedancia para la carga equivalente); acos(PF) lo recupera directamente del factor de potencia.","lstep2Title":"Compensación reactiva requerida, Qc","lstep2Note":"Método estándar del triángulo de potencias: el capacitor debe suministrar la diferencia entre la potencia reactiva absorbida con el PF actual y la que se absorbería con el PF objetivo, ambas calculadas a partir de la misma potencia activa P.","lstep3Title":"Capacitancia — {conn}","lstep3Note":"La potencia reactiva capacitiva Q = 2πfCV² (VAR); al despejar C y convertir a µF se obtienen las fórmulas anteriores. Para 3 fases, Qc se divide por igual entre las tres ramas, con V acorde a cómo está conectada realmente cada rama (línea a línea para Δ, línea a neutro para Y).","totalBank":"banco total","perLegDelta":"por rama, conectado línea a línea","perLegWye":"por rama, conectado línea a neutro","lstep4Title":"Potencia aparente &amp; potencia reactiva, antes/después","lstep4Note":"Mostrado como referencia: confirma que el triángulo de potencias cierra correctamente y da la potencia reactiva residual Q2 aún tomada de la fuente tras la corrección.","reactiveBefore":"antes de la corrección","reactiveAfter":"después de la corrección, residual","lstep5Title":"Corriente de línea, antes/después de la corrección","lstep5Note":"Esta es la reducción de corriente que ve la empresa de servicios públicos/el equipo aguas arriba: útil para verificar si la corrección también alivia la carga en alimentadores, transformadores o tableros de distribución.","reductionLbl":"Reducción","lstep6Title":"Tamaño sugerido del banco estándar de capacitores","lstep6Note":"Redondeado hacia arriba al siguiente valor comercial común de kVAR. La selección real del banco también debe considerar la tolerancia de fabricación (normalmente +5% a +15%), el margen de tensión nominal y si se prefiere conmutación por etapas/automática en lugar de un solo banco fijo.","step5Title":"Cable del banco de capacitores","optionalTag5":"(opcional)","step5Small":"Cable alimentador desde el tablero hasta el banco de capacitores: CSA C22.1","lblCableMat":"Material del conductor","lblCableInstall":"Método de instalación","lblCableTemp":"Columna de ampacidad (la menor entre clasificación de aislamiento / terminal)","hintStep5":"Los conductores alimentadores del banco de capacitores se dimensionan comúnmente a no menos del 135% de la corriente nominal del banco de capacitores: esto refleja el multiplicador ampliamente aplicado en la práctica norteamericana (en paralelo con el principio de NEC 460.8(A)) para cubrir la sobrecorriente continua del capacitor por armónicos y tensión superior a la nominal. Confirme la disposición exacta de CSA C22.1 para la instalación.","installRaceway":"≤3 conductores en canalización/cable","installFreeair":"conductor único, aire libre","copper":"Cobre","aluminum":"Aluminio","cableTitle":"Cable del capacitor dimensionado.","cableBody":"Corriente nominal Ic = {ic} A → ampacidad requerida (135%) = {req} A → {size} proporciona {total} A.","cableFailTitle":"No se encontró ninguna configuración de cables.","cableFailBody":"Aumente los kVA o reduzca la corrección del factor de potencia para que resulte un kVAR de capacitor válido y luego vuelva a verificar.","lstep7Title":"Cable alimentador del banco de capacitores","lstep7Note":"Los conductores del circuito del capacitor se dimensionan a no menos del 135% de la corriente nominal del banco: este margen es práctica estándar norteamericana (el mismo multiplicador que NEC 460.8(A)) para tener en cuenta la sobrecorriente continua por armónicos y tensión del sistema superior a la nominal, no un margen de arranque/irrupción. La base de la tabla de ampacidad es la misma metodología de CSA C22.1 Tablas 2/4 que la herramienta de selección de cables para equipos de BT; verifique con la edición vigente.","reqCableLbl":"Ampacidad requerida","chosenCableLbl":"Seleccionado","stdStepLbl":"Siguiente escalón estándar","xlsParam":"Parámetro","xlsValue":"Valor","xlsPhase":"Fases / conexión","xlsVoltage":"Tensión del sistema (V)","xlsFreq":"Frecuencia (Hz)","xlsP":"Potencia activa P (kW)","xlsPf1":"PF1 actual","xlsPf2":"PF2 objetivo","xlsQc":"Qc requerido (kVAR)","xlsC":"Capacitancia (µF)","xlsStdStep":"Banco estándar sugerido (kVAR)","xlsS1":"S1 antes (kVA)","xlsS2":"S2 después (kVA)","xlsI1":"I1 antes (A)","xlsI2":"I2 después (A)","xlsIRed":"Reducción de corriente (%)","xlsDisclaimerLbl":"Aviso legal","xlsDisclaimerBody":"Solo estimación preliminar. Supone condiciones sinusoidales, armónicos despreciables, carga inductiva pura en atraso, tensión equilibrada constante y capacitores ideales. La selección final requiere un ingeniero eléctrico calificado, teniendo en cuenta el margen de tensión nominal del capacitor, el riesgo de armónicos/resonancia, el método de conmutación, la protección y los códigos aplicables.","footerHtml":"<b>Supuestos &amp; limitaciones.</b> Esta herramienta supone tensión/corriente sinusoidal con contenido armónico despreciable, una carga puramente inductiva con factor de potencia en atraso, tensión del sistema constante y equilibrada, y un capacitor ideal (sin pérdidas, efectos de temperatura ni envejecimiento). No evalúa automáticamente la sobrecompensación, la autoexcitación ni la resonancia más allá de la estimación simplificada de una sola frecuencia ofrecida en el paso opcional de verificación de armónicos. <b>Seguridad.</b> El dimensionamiento, la selección y la instalación de equipos de corrección del factor de potencia en cualquier sistema de media o alta potencia deben ser realizados por un profesional eléctrico calificado. Los valores de kVAR/µF calculados aquí son solo un punto de partida: la selección final del equipo también debe tener en cuenta la tensión nominal del capacitor (comúnmente 1.10–1.15× la tensión del sistema), la capacidad de corriente, la temperatura ambiente, el método de conmutación (contactor, tiristor, controlador automático) y los dispositivos de protección. Evite un solo banco fijo grande en sistemas con carga ligera o variable: los pasos de capacitores por etapas o con conmutación automática suelen ser más seguros. Debe realizarse una medición de armónicos y una evaluación de la capacidad de cortocircuito antes de la instalación final, especialmente donde haya variadores de frecuencia, sistemas UPS, rectificadores, hornos de arco o cargas importantes de iluminación LED/electrónica. Esta herramienta es solo para planificación preliminar y no reemplaza un diseño de ingeniería sellado."}};
+
+function applyStaticI18n(){
+  const L = UI[currentLang];
+  $('titleH1').textContent = L.titleH1;
+  $('titleSub').textContent = L.titleSub;
+  $('lblDwg').textContent = L.lblDwg;
+  $('lblScale').textContent = L.lblScale;
+  $('lblMethod').textContent = L.lblMethod;
+  $('lblRev').textContent = L.lblRev;
+  $('topDiscB').textContent = L.topDiscB;
+  $('topDiscTxt').textContent = L.topDiscTxt;
+  $('loadExampleTxt').textContent = L.loadExampleTxt;
+  $('step1Title').childNodes[0].textContent = L.step1Title + ' ';
+  $('step1Small').textContent = L.step1Small;
+  $('lblPhase').textContent = L.lblPhase;
+  $('lblVoltage').textContent = L.lblVoltage;
+  $('lblFreq').textContent = L.lblFreq;
+  updateVoltNote();
+  renderPLabel();
+  $('step2Title').childNodes[0].textContent = L.step2Title + ' ';
+  $('step2Small').textContent = L.step2Small;
+  $('lblPf1').textContent = L.lblPf1;
+  $('lblPf2').textContent = L.lblPf2;
+  $('pf2Hint').textContent = L.pf2Hint;
+  $('step3Title').childNodes[0].textContent = L.step3Title + ' ';
+  $('optionalTag3').textContent = L.optionalTag3;
+  $('step3Small').textContent = L.step3Small;
+  $('lblSsc').innerHTML = L.lblSsc;
+  $('lblThd').textContent = L.lblThd;
+  $('hintStep3').textContent = L.hintStep3;
+  $('lblNonlinear').textContent = L.lblNonlinear;
+  $('step4Title').childNodes[0].textContent = L.step4Title + ' ';
+  $('optionalTag4').textContent = L.optionalTag4;
+  $('step4Small').textContent = L.step4Small;
+  $('lblExistingC').textContent = L.lblExistingC;
+  $('lblMeasI').textContent = L.lblMeasI;
+  $('hintStep4').textContent = L.hintStep4;
+  $('step5Title').childNodes[0].textContent = L.step5Title + ' ';
+  $('optionalTag5').textContent = L.optionalTag5;
+  $('step5Small').textContent = L.step5Small;
+  $('lblCableMat').textContent = L.lblCableMat;
+  $('lblCableInstall').textContent = L.lblCableInstall;
+  $('lblCableTemp').textContent = L.lblCableTemp;
+  $('hintStep5').textContent = L.hintStep5;
+  $('resultTitle').textContent = L.resultTitle;
+  $('gaugeLbl').textContent = L.gaugeLbl;
+  $('lblStatC').textContent = L.lblStatC;
+  $('lblStatStep').textContent = L.lblStatStep;
+  $('lblStatS1').textContent = L.lblStatS1;
+  $('lblStatS2').textContent = L.lblStatS2;
+  $('lblStatI1').textContent = L.lblStatI1;
+  $('lblStatI2').textContent = L.lblStatI2;
+  $('lblStatIRed').textContent = L.lblStatIRed;
+  $('printBtn').textContent = L.printBtnLabel;
+  $('exportWordBtn').textContent = L.exportWordLabel;
+  $('exportExcelBtn').textContent = L.exportBtnLabel;
+  $('ledgerTitle').textContent = L.ledgerTitle;
+  $('ledgerTag').textContent = L.ledgerTag;
+  $('refTableTitle').textContent = L.refTableTitle;
+  $('refThLoad').textContent = L.refThLoad;
+  $('refThPf').textContent = L.refThPf;
+  $('footerNote').innerHTML = L.footerHtml;
+  renderRefTable();
+}
+
+function setLang(lang){
+  currentLang = lang;
+  $('btn-en').classList.toggle('active', lang==='en');
+  $('btn-fr').classList.toggle('active', lang==='fr');$('btn-zh').classList.toggle('active', lang==='zh');$('btn-es').classList.toggle('active', lang==='es');
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
+  applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang !== 'en') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
+  recalc();
+}
+
+(function(){
+  let saved = 'en';
+  try { saved = localStorage.getItem('ohmzone-lang') || 'en'; } catch(e) {}
+  setLang(saved);
+})();
+</script>
+<div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;" data-oz-foot="© 2026 OhmZone. All rights reserved.">© 2026 OhmZone. 版权所有。</div>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en],.seo-related [data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>

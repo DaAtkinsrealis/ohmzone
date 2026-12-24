@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selección de cables para equipos de BT — OhmZone</title>
+<meta name="description" content="Selección de cable de equipo de baja tensión según CSA C22.1: ampacidad, caída de tensión y protección de alimentadores y circuitos derivados.">
+<link rel="canonical" href="https://www.ohmzone.space/es/lv-cable-selection-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/lv-cable-selection-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/lv-cable-selection-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/lv-cable-selection-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/lv-cable-selection-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/lv-cable-selection-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Selección de cables para equipos de BT — OhmZone">
+<meta property="og:description" content="Selección de cable de equipo de baja tensión según CSA C22.1: ampacidad, caída de tensión y protección de alimentadores y circuitos derivados.">
+<meta property="og:url" content="https://www.ohmzone.space/es/lv-cable-selection-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Selección de cables para equipos de BT — OhmZone">
+<meta name="twitter:description" content="Selección de cable de equipo de baja tensión según CSA C22.1: ampacidad, caída de tensión y protección de alimentadores y circuitos derivados.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Selección de cables para equipos de BT — OhmZone","url":"https://www.ohmzone.space/es/lv-cable-selection-calculator.html","description":"Selección de cable de equipo de baja tensión según CSA C22.1: ampacidad, caída de tensión y protección de alimentadores y circuitos derivados.","inLanguage":"es","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OhmZone">
+<meta name="theme-color" content="#0a1728">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pizzip@3.1.6/dist/pizzip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docxtemplater@3.47.2/js/docxtemplater.js"></script>
+<style>
+@media print{ .no-print{display:none !important;} body{background:#fff !important;} }
+:root{
+  --bg:#080c14; --bg2:#0d1420; --panel:#111a2a; --panel-soft:#0c1220;
+  --line:#233350; --line-soft:#182238; --grid-line: rgba(96,140,196,0.09);
+  --ink:#e7edf7; --ink-dim:#8497b8; --ink-faint:#516085;
+  --trace:#3b9eff; --trace-soft:#1a3a5c; --gold:#e8b545;
+  --alarm:#ff5d77; --warn:#e3a83b; --radius:2px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;}
+body{background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:28px 28px;min-height:100vh;}
+::selection{background:var(--trace);color:#04120f;}
+a{color:var(--trace);}
+input:focus-visible, select:focus-visible, button:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
+.lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button.active, .lang-switch a.active {background:var(--trace);color:#04120f;font-weight:700;}
+
+.titleblock{border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(17,26,42,.9),rgba(13,20,32,.7));padding:18px 22px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between;}
+.titleblock .brand{display:flex;align-items:baseline;gap:12px;}
+.titleblock .brand .mark{width:34px;height:34px;border:1.5px solid var(--trace);border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--trace);font-family:'IBM Plex Mono';font-weight:700;font-size:12px;flex:none;box-shadow:0 0 14px rgba(59, 158, 255,.18) inset;}
+.titleblock h1{font-family:'IBM Plex Sans Condensed';font-weight:700;letter-spacing:.3px;font-size:20px;margin:0;text-transform:uppercase;}
+.titleblock .sub{color:var(--ink-dim);font-size:12.5px;margin-top:2px;}
+.stamp{display:grid;grid-template-columns:repeat(4,auto);gap:0 22px;font-family:'IBM Plex Mono';font-size:10.5px;color:var(--ink-dim);}
+.stamp div b{display:block;color:var(--ink-faint);font-weight:500;font-size:9px;letter-spacing:.06em;text-transform:uppercase;}
+.stamp div span{color:var(--trace);font-weight:600;font-size:12px;}
+
+.top-disclaimer{max-width:1480px;margin:14px auto 0;padding:10px 16px;border:1px solid var(--warn);background:rgba(227,168,59,.07);border-radius:var(--radius);font-size:11.5px;color:var(--ink-dim);line-height:1.6;}
+.top-disclaimer b{color:var(--warn);}
+
+.app{display:grid;grid-template-columns:400px 1fr;gap:1px;background:var(--line);max-width:1480px;margin:0 auto;}
+@media (max-width:980px){ .app{grid-template-columns:1fr;} }
+.steps{background:var(--bg2);padding:18px 16px 40px;display:flex;flex-direction:column;gap:14px;}
+.canvas-col{background:var(--line);display:flex;flex-direction:column;gap:1px;}
+.canvas-col > *{background:var(--bg2);}
+
+.step{border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--panel-soft);overflow:hidden;}
+.step-head{display:flex;align-items:center;gap:10px;padding:11px 13px;background:var(--panel);cursor:pointer;user-select:none;border-bottom:1px solid var(--line-soft);}
+.step-num{font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:var(--bg);background:var(--trace);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
+.step-title{font-size:13px;font-weight:600;letter-spacing:.2px;flex:1;}
+.step-title small{display:block;font-weight:400;color:var(--ink-dim);font-size:10.5px;margin-top:1px;}
+.chev{color:var(--ink-faint);font-size:11px;transition:transform .15s;}
+.step.closed .chev{transform:rotate(-90deg);}
+.step-body{padding:13px;display:flex;flex-direction:column;gap:11px;}
+.step.closed .step-body{display:none;}
+
+label.field{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--ink-dim);}
+label.field b{color:var(--ink);font-weight:500;font-size:12px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+input[type=number],input[type=text],select{background:var(--bg2);border:1px solid var(--line);color:var(--ink);font-family:'IBM Plex Mono';font-size:13px;padding:8px 9px;border-radius:var(--radius);width:100%;}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238497b8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:26px;}
+input:focus,select:focus{border-color:var(--trace);}
+
+.seg{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;width:max-content;flex-wrap:wrap;}
+.seg button{background:transparent;border:none;color:var(--ink-dim);font-family:'IBM Plex Mono';font-size:10.5px;padding:5px 12px;cursor:pointer;}
+.seg button.active{background:var(--trace);color:#04120f;font-weight:600;}
+
+.hint{font-size:10.5px;color:var(--ink-faint);line-height:1.5;}
+.hint em{color:var(--ink-dim);font-style:normal;}
+.example-btn{align-self:flex-start;font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:#0a1220;background:var(--trace);border:1px solid var(--trace);padding:9px 16px;border-radius:20px;cursor:pointer;box-shadow:0 4px 12px -4px var(--trace-soft);}
+.example-btn:hover{filter:brightness(1.08);}
+
+.panel{padding:16px;}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;gap:10px;flex-wrap:wrap;}
+.panel-head h2{font-family:'IBM Plex Sans Condensed';font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-dim);margin:0;font-weight:600;}
+.panel-head .tag{font-family:'IBM Plex Mono';font-size:10px;color:var(--ink-faint);}
+
+.result-grid{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:center;}
+@media (max-width:640px){ .result-grid{grid-template-columns:1fr;} }
+.gauge-box{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.gauge-num{font-family:'IBM Plex Mono';font-weight:700;font-size:26px;color:var(--gold);text-align:center;}
+.gauge-lbl{font-size:10px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.1em;text-align:center;}
+.stat-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media (max-width:480px){ .stat-list{grid-template-columns:1fr;} }
+.stat{border:1px solid var(--line-soft);border-radius:var(--radius);padding:9px 11px;background:var(--panel-soft);}
+.stat .k{font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;}
+.stat .v{font-family:'IBM Plex Mono';font-size:15px;font-weight:600;margin-top:3px;}
+.stat.hot{border-color:var(--gold);background:linear-gradient(180deg,rgba(232,181,69,.08),transparent);}
+.stat.hot .v{color:var(--gold);}
+
+.risk-box{border-radius:var(--radius);padding:11px 13px;margin-top:12px;font-size:12px;line-height:1.6;border:1px solid;}
+.risk-ok{border-color:var(--trace);background:rgba(59, 158, 255,.06);color:var(--ink-dim);}
+.risk-warn{border-color:var(--warn);background:rgba(227,168,59,.08);color:var(--ink-dim);}
+.risk-alarm{border-color:var(--alarm);background:rgba(255,93,119,.08);color:var(--ink-dim);}
+.risk-box b{color:var(--ink);}
+
+.ref-table{width:100%;border-collapse:collapse;font-size:11px;}
+.ref-table th,.ref-table td{padding:6px 8px;border-bottom:1px solid var(--line-soft);text-align:left;}
+.ref-table th{color:var(--ink-faint);font-weight:500;text-transform:uppercase;font-size:9px;letter-spacing:.06em;}
+.ref-table td{color:var(--ink-dim);font-family:'IBM Plex Mono';}
+.ref-table tr.hl td{color:var(--gold);font-weight:600;}
+
+.ledger{display:flex;flex-direction:column;}
+.lstep{padding:13px 16px;border-bottom:1px solid var(--line-soft);display:grid;grid-template-columns:26px 1fr;gap:12px;}
+.lstep:last-child{border-bottom:none;}
+.lstep .ln{font-family:'IBM Plex Mono';color:var(--ink-faint);font-size:11px;padding-top:2px;}
+.lstep h3{margin:0 0 5px;font-size:12.5px;font-weight:600;color:var(--ink);}
+.lstep .formula{font-family:'IBM Plex Mono';font-size:12px;color:var(--trace);background:rgba(59, 158, 255,.06);padding:8px 10px;border-radius:var(--radius);border:1px solid var(--trace-soft);margin:6px 0;overflow-x:auto;white-space:pre;}
+.cite{font-size:9.5px;color:var(--ink-faint);margin-top:6px;line-height:1.5;border-left:2px solid var(--line);padding-left:8px;}
+.cite b{color:var(--ink-dim);font-weight:500;}
+.clause{font-family:'IBM Plex Mono';font-size:9.5px;color:var(--gold);background:rgba(232,181,69,.08);border:1px solid rgba(232,181,69,.25);border-radius:3px;padding:1px 5px;margin-right:4px;white-space:nowrap;}
+
+footer.note{max-width:1480px;margin:22px auto 60px;padding:0 16px;font-size:10.5px;color:var(--ink-faint);line-height:1.7;}
+footer.note b{color:var(--ink-dim);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* OhmZone aesthetic unification 2026-12-19 */
+.diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+body{font-size:15px;line-height:1.6;letter-spacing:.002em}
+.panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+.sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
+label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
+input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+input{padding-right:14px;font-family:var(--mono)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
+.io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
+.io-row label{min-height:2.7em}
+.io-total{padding-top:34px;text-align:right;font-size:17px}
+.io-del{margin-top:30px;height:48px;border-color:rgba(248,113,113,.45);color:#FCA5A5;background:rgba(127,29,29,.14)}
+.io-del:hover{background:rgba(127,29,29,.3)}
+.io-sub{font-size:12px!important}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
+</style>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LV Equipment Cable Selection","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/es/lv-cable-selection-calculator.html","description":"Selección de cable de equipo de baja tensión según CSA C22.1: ampacidad, caída de tensión y protección de alimentadores y circuitos derivados.","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"es"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/es/","inLanguage":"es"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
+<body>
+<a href="/es/" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
+<div class="lang-switch no-print">
+  <a id="btn-en" class="" href="/lv-cable-selection-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
+  <a id="btn-fr" href="/fr/lv-cable-selection-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" href="/zh/lv-cable-selection-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" class="active" href="/es/lv-cable-selection-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}" aria-current="true">ES</a>
+</div>
+
+<div class="titleblock">
+  <div class="brand">
+    <div class="mark">LV</div>
+    <div>
+      <h1 id="titleH1">Selección de cables para equipos de BT</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">Última actualización: <time datetime="2026-12-22">2026-12-22</time></p>
+      <div class="sub" id="titleSub">Dimensionamiento del cable alimentador a MCC / aparamenta / tablero / panel: Tablas 1–4 de CSA C22.1</div><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Se usan a menudo juntos</h2><p>Combínala con <a href="/es/cable-ampacity-calculator.html">Ampacidad del cable — Consulta y corrección</a> y <a href="/es/cable-tray-calculator.html">Llenado de bandeja portacables</a>. Para comprobaciones cercanas, consulta <a href="/es/conduit-fill-calculator.html">Calculadora de llenado de conducto</a> y <a href="/es/mv-transformer-cable-calculator.html">Transformador de MT — dimensionamiento del cable primario</a>.</p></section>
+    </div>
+  </div>
+  <div class="stamp">
+    <div><b id="lblDwg">N.º de plano</b><span>LV-001</span></div>
+    <div><b id="lblScale">Escala</b><span>NTS</span></div>
+    <div><b id="lblMethod">Método</b><span>CSA C22.1 Tbl 1–4</span></div>
+    <div><b id="lblRev">Rev</b><span id="revTag">2026-12-24</span></div>
+  </div>
+</div>
+
+<div class="top-disclaimer no-print">
+  <b id="topDiscB">Solo herramienta de referencia.</b> <span id="topDiscTxt">Los valores de ampacidad son las cifras comúnmente publicadas de CSA C22.1 Tabla 2/4 para ≤3 conductores portadores de corriente a 30°C ambiente — verifique con la edición vigente el calibre exacto, y directamente con la Tabla 1/3 para instalaciones de un solo conductor al aire libre, donde esta herramienta usa una aproximación derivada. La selección final debe ser revisada por un profesional eléctrico calificado.</span>
+</div>
+
+<div class="app">
+  <div class="steps">
+
+    <button class="example-btn" id="loadExample">▸ <span id="loadExampleTxt">Cargar ejemplo</span></button>
+
+    <!-- STEP 1: LOAD -->
+    <div class="step" id="step1">
+      <div class="step-head" data-toggle="step1">
+        <div class="step-num">1</div>
+        <div class="step-title" id="step1Title">Carga <small id="step1Small">Etiqueta, corriente, servicio continuo</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblTag">Etiqueta de equipo</b>
+          <input type="text" id="eqTag" placeholder="ej.: MCC-1, FDR-101" data-oz-ph="e.g. MCC-1, FDR-101">
+        </label>
+        <label class="field"><b id="lblLoadA">Corriente de carga (A)</b>
+          <div class="seg" id="loadUnitSeg">
+            <button data-u="A" class="active" data-oz-en="A">A</button>
+            <button data-u="kA" data-oz-en="kA">kA</button>
+          </div>
+          <input type="number" id="loadA" value="150" min="0.1" step="0.1">
+        </label>
+        <label class="field"><b id="lblContinuous">¿Es una carga continua (funciona ≥3 h)?</b>
+          <div class="seg" id="continuousSeg">
+            <button data-v="yes" class="active" data-oz-en="Yes">Sí</button>
+            <button data-v="no" data-oz-en="No">No</button>
+          </div>
+        </label>
+        <div class="hint" id="hintStep1">Una carga continua, o una carga protegida por un interruptor automático clasificado al 80%, debe dimensionarse al 125% de la corriente real según CSA C22.1 Regla 8-104(6) — es el mismo principio funcione o no técnicamente la carga 3 horas o más.</div>
+      </div>
+    </div>
+
+    <!-- STEP 2: TEMPERATURE -->
+    <div class="step" id="step2">
+      <div class="step-head" data-toggle="step2">
+        <div class="step-num">2</div>
+        <div class="step-title" id="step2Title">Clasificaciones de temperatura <small id="step2Small">Aislamiento del conductor frente a terminales del equipo</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblInsulTemp">Clasificación del aislamiento del conductor</b>
+          <div class="seg" id="insulTempSeg">
+            <button data-v="75" class="active" data-oz-en="75°C">75°C</button>
+            <button data-v="90" data-oz-en="90°C">90°C</button>
+          </div>
+        </label>
+        <label class="field"><b id="lblTermTemp">Clasificación de terminales del equipo</b>
+          <div class="seg" id="termTempSeg">
+            <button data-v="60" data-oz-en="60°C">60°C</button>
+            <button data-v="75" class="active" data-oz-en="75°C">75°C</button>
+            <button data-v="90" data-oz-en="90°C">90°C</button>
+          </div>
+        </label>
+        <div class="hint" id="hintStep2">Según la Regla 4-006 de CSA C22.1, si el aislamiento del conductor tiene una temperatura nominal mayor que los terminales del equipo donde se conecta, la MENOR de las dos temperaturas rige la columna de ampacidad utilizada — un conductor con aislamiento de 90°C que termina en un equipo nominal de 75°C debe dimensionarse desde la columna de 75°C.</div>
+      </div>
+    </div>
+
+    <!-- STEP 3: MATERIAL & INSTALLATION -->
+    <div class="step" id="step3">
+      <div class="step-head" data-toggle="step3">
+        <div class="step-num">3</div>
+        <div class="step-title" id="step3Title">Material e instalación <small id="step3Small">Cobre/aluminio, en canalización o al aire libre</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblMat">Material del conductor</b>
+          <div class="seg" id="matSeg">
+            <button data-v="cu" class="active" data-oz-en="Copper">Cobre</button>
+            <button data-v="al" data-oz-en="Aluminum">Aluminio</button>
+          </div>
+        </label>
+        <label class="field"><b id="lblInstall">Método de instalación</b>
+          <div class="seg" id="installSeg">
+            <button data-v="raceway" class="active" data-oz-en="≤3 in raceway/cable">≤3 en canalización/cable</button>
+            <button data-v="freeair" data-oz-en="Single conductor, free air">Conductor único, aire libre</button>
+          </div>
+        </label>
+        <div class="hint" id="hintStep3">La Tabla 2 (cobre) / Tabla 4 (aluminio) se aplican a 3 o menos conductores portadores de corriente en un conducto o cable: el caso más común de alimentador de equipo. La Tabla 1 / Tabla 3 se aplican a un solo conductor en aire libre y generalmente permiten una mayor ampacidad para el mismo tamaño.</div>
+      </div>
+    </div>
+
+    <!-- STEP 4: BREAKER TYPE -->
+    <div class="step" id="step4">
+      <div class="step-head" data-toggle="step4">
+        <div class="step-num">4</div>
+        <div class="step-title" id="step4Title">Dispositivo de sobrecorriente <small id="step4Small">Interruptor automático de 80% nominal frente a uno de 100% nominal</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblBreakerType">Capacidad nominal del interruptor automático</b>
+          <div class="seg" id="breakerSeg">
+            <button data-v="80" class="active" data-oz-en="80% rated (standard)">80 % nominal (estándar)</button>
+            <button data-v="100" data-oz-en="100% rated">100 % nominal</button>
+          </div>
+        </label>
+        <div class="hint" id="hintStep4">Los interruptores automáticos estándar (clasificados al 80%) son la opción predeterminada en la mayoría de los tableros: solo están listados para carga continua hasta el 80% de su valor nominal, por lo que existe el factor de dimensionamiento del 125% para conductores/interruptores. Los interruptores clasificados al 100% (una combinación interruptor/gabinete especialmente listada y más costosa, común solo en tamaños de marco mayores) pueden cargarse continuamente hasta su valor nominal completo de placa, eliminando la necesidad del margen del 125%.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="canvas-col">
+    <div class="panel">
+      <div class="panel-head"><h2 id="resultTitle">Resultado — Cable recomendado</h2></div>
+      <div class="result-grid">
+        <div class="gauge-box">
+          <div class="gauge-num" id="gaugeNum">3/0</div>
+          <div class="gauge-lbl" id="gaugeLbl">Tamaño recomendado</div>
+        </div>
+        <div class="stat-list">
+          <div class="stat hot"><div class="k" id="lblStatReqAmp">Ampacidad requerida</div><div class="v" id="statReqAmp">187.5 A</div></div>
+          <div class="stat"><div class="k" id="lblStatColumn">Columna de ampacidad usada</div><div class="v" id="statColumn">75°C</div></div>
+          <div class="stat"><div class="k" id="lblStatSets">Conjuntos en paralelo por fase</div><div class="v" id="statSets">1</div></div>
+          <div class="stat"><div class="k" id="lblStatAmpacity">Ampacidad (por juego / total)</div><div class="v" id="statAmpacity">200 A / 200 A</div></div>
+          <div class="stat"><div class="k" id="lblStatBreaker">Tamaño estándar de interruptor automático</div><div class="v" id="statBreaker">200 A</div></div>
+          <div class="stat"><div class="k" id="lblStatTable">Tabla utilizada</div><div class="v" id="statTable">Table 2</div></div>
+        </div>
+      </div>
+      <div id="verdictBox"><div class="risk-box risk-ok"><b>Configuración recomendada encontrada.</b> 1× 3/0 proporciona 200 A, cumpliendo el requisito de 187.5 A.</div></div>
+      <div id="breakerNoteBox"><div class="risk-box risk-warn"><b>Interruptor automático de 80% nominal en uso.</b> Este es el tipo de interruptor automático estándar que se encuentra en la mayoría de los paneles y tableros de distribución. Solo está listado para operación continua hasta el 80% de su clasificación, por lo que, según la Regla 8-104(6) de CSA C22.1, tanto el interruptor automático como el conductor deben dimensionarse a no menos del 125% de la corriente de carga continua.</div></div>
+      <div id="terminalNoteBox"></div>
+    </div>
+
+    <div class="panel no-print" style="border:none;background:transparent;">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;font-size:11.5px;color:var(--ink-dim);">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLedger" checked="" style="width:auto;">
+          <span id="lblIncludeLedger">Incluir el registro de cálculo en el informe</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeSizesTable" checked="" style="width:auto;">
+          <span id="lblIncludeSizes">Incluir todos los tamaños evaluados en el informe</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLogo" checked="" style="width:auto;">
+          <span id="lblIncludeLogo">Incluir la marca OhmZone en el informe</span>
+        </label>
+      </div>
+      <div class="btn-row" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="printBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">🖨 Imprimir / Guardar como PDF</button>
+        <button id="exportWordBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📄 Exportar estudio (Word)</button>
+        <button id="exportExcelBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📊 Exportar estudio (Excel)</button>
+      </div>
+      <div style="border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;">
+        <div class="field"><b id="lblUploadTemplate">Plantilla de informe (.docx, opcional)</b>
+          <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:2px;"><button type="button" id="templateFileBtn" style="padding:8px 14px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;font-size:12.5px;">Elegir archivo</button><span id="templateFileName" style="font-size:12px;color:var(--ink-dim,#9fb3c8);word-break:break-all;">Ningún archivo elegido</span></span>
+          <input type="file" id="templateFile" accept=".docx" style="display:none;" aria-label="Elegir archivo (.docx)">
+        </div>
+        <div id="templateStatus" style="font-size:11px;color:var(--trace);margin-top:4px;"></div>
+        <div class="hint" id="hintUploadTemplate" style="margin-top:6px;">Suba la plantilla de Word de su empresa para aplicar su marca a las exportaciones. La plantilla debe contener marcadores de texto sin formato exactamente como se muestran, donde desee insertar cada valor: {tag} {standard} {date} {loadA} {continuous} {insulTemp} {termTemp} {usedColumn} {material} {installation} {breakerDuty} {reqAmp} {chosenSize} {ampPerSet} {totalAmp} {sets} {breaker} {tableUsed}. Escriba cada etiqueta de una sola vez sin interrupción: la autocorrección y la revisión ortográfica de Word pueden dividir una etiqueta entre fragmentos internos, lo que impide reconocerla.</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="ledgerTitle">Registro de cálculo</h2><span class="tag" id="ledgerTag">cláusula por cláusula</span></div>
+      <div class="ledger" id="ledger"><div class="lstep"><div class="ln">01</div><div>
+    <h3><span class="clause">CSA C22.1 Rule 8-104(6)</span>Ampacidad requerida a partir de la corriente de carga</h3><div class="formula">Corriente de carga = 150.0 A  (continuo)
+Factor de dimensionamiento = 1.25 (Se aplica el factor de 125% para carga continua)
+
+Ampacidad requerida = 150.0 A × 1.25 = 187.5 A</div><div class="cite">Las cargas continuas, y las cargas protegidas por un interruptor automático estándar clasificado al 80%, requieren conductores y dispositivos de sobrecorriente dimensionados a no menos del 125% de la corriente real.</div></div></div><div class="lstep"><div class="ln">02</div><div>
+    <h3><span class="clause">CSA C22.1 Rule 4-006</span>Columna de temperatura gobernante</h3><div class="formula">Aislamiento del conductor = 75°C
+Terminales del equipo = 75°C
+Columna usada = min(75°C, 75°C) = 75°C</div><div class="cite">La columna de la tabla de ampacidad utilizada es la menor entre la clasificación de aislamiento del conductor y la clasificación del terminal del equipo: usar la clasificación de aislamiento más alta cuando los terminales tienen una clasificación menor sobreestimaría la ampacidad segura.</div></div></div><div class="lstep"><div class="ln">03</div><div>
+    <h3><span class="clause">CSA C22.1 Table 2</span>Selección de tabla de ampacidad</h3><div class="formula">Material = Cobre
+Instalación = ≤3 conductores en canalización/cable
+Tabla seleccionada = Table 2 (en 75°C)</div><div class="cite">La selección de tabla depende del material del conductor y del método de instalación: conducto/cable (≤3 CCC) usa la Tabla 2 (Cu) / Tabla 4 (Al); un solo conductor en aire libre usa la Tabla 1 (Cu) / Tabla 3 (Al), normalmente con mayor ampacidad para el mismo tamaño.</div></div></div><div class="lstep"><div class="ln">04</div><div>
+    <h3><span class="clause">CSA C22.1 Rule 12-108</span>Calibre del conductor &amp; conjuntos en paralelo</h3><div class="formula">Seleccionado = 3/0 → 200 A ≥ 187.5 A requerido</div><div class="cite">Se selecciona el tamaño listado más pequeño cuya ampacidad cumple o supera la ampacidad requerida.</div></div></div><div class="lstep"><div class="ln">05</div><div>
+    <h3><span class="clause">CSA C22.1 Rule 14-104 / Table 13</span>Tamaño estándar del dispositivo de sobrecorriente</h3><div class="formula">Ampacidad requerida = 187.5 A
+Siguiente valor nominal estándar = 200 A</div><div class="cite">La ampacidad requerida se redondea hacia arriba al siguiente valor nominal estándar de interruptor/fusible según CSA C22.1 Tabla 13 / Regla 14-104.</div></div></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="sizesTitle">Todos los tamaños evaluados</h2></div>
+      <div style="overflow-x:auto;">
+        <table class="ref-table">
+          <thead><tr><th id="szThSize">Tamaño</th><th id="szThAmpSet">Ampacidad/juego</th><th id="szThAmpTotal">Ampacidad total</th><th id="szThOk">¿Cumple lo requerido?</th></tr></thead>
+          <tbody id="sizesTableBody"><tr class="">
+      <td>14</td><td>20 A</td><td>20 A</td>
+      <td>✗ No</td></tr><tr class="">
+      <td>12</td><td>25 A</td><td>25 A</td>
+      <td>✗ No</td></tr><tr class="">
+      <td>10</td><td>35 A</td><td>35 A</td>
+      <td>✗ No</td></tr><tr class="">
+      <td>8</td><td>50 A</td><td>50 A</td>
+      <td>✗ No</td></tr><tr class="">
+      <td>6</td><td>65 A</td><td>65 A</td>
+      <td>✗ No</td></tr><tr class="">
+      <td>4</td><td>85 A</td><td>85 A</td>
+      <td>✗ No</td></tr><tr class="">
+      <td>3</td><td>100 A</td><td>100 A</td>
+      <td>✗ No</td></tr><tr class="">
+      <td>2</td><td>115 A</td><td>115 A</td>
+      <td>✗ No</td></tr><tr class="">
+      <td>1</td><td>130 A</td><td>130 A</td>
+      <td>✗ No</td></tr><tr class="">
+      <td>1/0</td><td>150 A</td><td>150 A</td>
+      <td>✗ No</td></tr><tr class="">
+      <td>2/0</td><td>175 A</td><td>175 A</td>
+      <td>✗ No</td></tr><tr class="hl">
+      <td>3/0</td><td>200 A</td><td>200 A</td>
+      <td>✓ Sí</td></tr><tr class="">
+      <td>4/0</td><td>230 A</td><td>230 A</td>
+      <td>✓ Sí</td></tr><tr class="">
+      <td>250</td><td>255 A</td><td>255 A</td>
+      <td>✓ Sí</td></tr><tr class="">
+      <td>300</td><td>285 A</td><td>285 A</td>
+      <td>✓ Sí</td></tr><tr class="">
+      <td>350</td><td>310 A</td><td>310 A</td>
+      <td>✓ Sí</td></tr><tr class="">
+      <td>400</td><td>335 A</td><td>335 A</td>
+      <td>✓ Sí</td></tr><tr class="">
+      <td>500</td><td>380 A</td><td>380 A</td>
+      <td>✓ Sí</td></tr><tr class="">
+      <td>600</td><td>420 A</td><td>420 A</td>
+      <td>✓ Sí</td></tr><tr class="">
+      <td>700</td><td>460 A</td><td>460 A</td>
+      <td>✓ Sí</td></tr><tr class="">
+      <td>750</td><td>475 A</td><td>475 A</td>
+      <td>✓ Sí</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="mfrTitle">Catálogos de fabricantes — MCC / aparamenta / tablero de distribución / panel</h2></div>
+      <div style="overflow-x:auto;">
+        <table class="ref-table">
+          <thead><tr><th id="mfrThName">Fabricante</th><th id="mfrThProd">Líneas de producto</th><th id="mfrThLink">Catálogo</th></tr></thead>
+          <tbody id="mfrTableBody"><tr><td>Eaton</td><td>Freedom &amp; AMPGARD MCC, Magnum LV switchgear, Pow-R-Line switchboards, Pow-R-Line panelboards</td><td><a href="https://www.eaton.com/us/en-us/products/low-voltage-power-distribution-control-systems.html" target="_blank" rel="noopener">www.eaton.com/us/en-us/products/low-voltage-power-distribution-control-systems.html</a></td></tr><tr><td>Schneider Electric / Square D</td><td>Model 6 MCC, Masterpact/SeT Series switchgear, QED switchboards, NQ/NF panelboards</td><td><a href="https://www.se.com/us/en/product-subcategory/4010-switchboards-and-switchgear/" target="_blank" rel="noopener">www.se.com/us/en/product-subcategory/4010-switchboards-and-switchgear</a></td></tr><tr><td>ABB</td><td>MNS/MNS iS MCC, low-voltage switchgear, ReliaGear switchboards</td><td><a href="https://new.abb.com/low-voltage/products/switchgear" target="_blank" rel="noopener">new.abb.com/low-voltage/products/switchgear</a></td></tr><tr><td>Siemens</td><td>SIVACON S8 switchgear/MCC, low-voltage switchboards, panelboards</td><td><a href="https://www.siemens.com/us/en/products/energy/low-voltage/panelboards-switchboards-switchgear.html" target="_blank" rel="noopener">www.siemens.com/us/en/products/energy/low-voltage/panelboards-switchboards-switchgear.html</a></td></tr><tr><td>Rockwell Automation</td><td>CENTERLINE 2100/2500 motor control centers</td><td><a href="https://www.rockwellautomation.com/en-us/products/hardware/allen-bradley/motor-control/mcc.html" target="_blank" rel="noopener">www.rockwellautomation.com/en-us/products/hardware/allen-bradley/motor-control/mcc.html</a></td></tr><tr><td>GE Vernova / ABB (legacy GE)</td><td>Spectra Series switchboards, AV-Line/AKD switchgear</td><td><a href="https://www.gevernova.com/" target="_blank" rel="noopener">www.gevernova.com</a></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/es/lv-cable-selection-calculator.html" data-oz-cite-copied="Copiado al portapapeles." data-oz-cite-failed="No se pudo copiar: selecciona el texto anterior y cópialo manualmente." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Citar esta calculadora</h2><p>Elige un formato para copiar una cita lista para usar con un enlace a esta página.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Texto sin formato</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Selección de cables para equipos de BT. OhmZone. Referencia normativa: CSA C22.1. Disponible en: https://www.ohmzone.space/es/lv-cable-selection-calculator.html (consultado el 2026-12-24).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Selección de cables para equipos de BT. OhmZone. Referencia normativa: CSA C22.1. Disponible en: https://www.ohmzone.space/es/lv-cable-selection-calculator.html (consultado el __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/es/lv-cable-selection-calculator.html"&gt;Selección de cables para equipos de BT — OhmZone&lt;/a&gt;. Referencia normativa: CSA C22.1. Consultado el __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-lv-cable-selection-calculator,
+  author   = {{OhmZone}},
+  title    = {{Selección de cables para equipos de BT}},
+  url      = {https://www.ohmzone.space/es/lv-cable-selection-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__},
+  note     = {Referencia normativa: CSA C22.1}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="Calculadoras relacionadas"><h2>Calculadoras relacionadas</h2><ul><li><a href="/es/transformer_sizing_tool.html">Transformador pequeño — dimensionamiento de cables &amp; protección</a></li><li><a href="/es/voltage_drop_calculator.html">Caída de tensión</a></li><li><a href="/es/battery-sizing-calculator.html">Dimensionamiento del banco de baterías</a></li><li><a href="/es/generator-motor-starting-calculator.html">Generador y transformador — HP máx arranque directo</a></li><li><a href="/es/grounding-calculator.html">Diseño del sistema de puesta a tierra: IEEE 80-2013</a></li><li><a href="/es/harmonic-emission-calculator.html">Evaluación de emisión armónica</a></li><li><a href="/es/load-diagram.html">Unifilar de carga de la planta</a></li><li><a href="/es/motor-circuit-calculator.html">⚡ Circuito del motor (eléctrico)</a></li><li><a href="/es/">Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE</a></li></ul></nav><footer class="note" id="footerNote"><b>Método &amp; notas de datos.</b> La ampacidad requerida sigue <b>CSA C22.1, regla 8-104(6)</b>: las cargas continuas, y las cargas en interruptores automáticos estándar de 80% nominal, se dimensionan a no menos del 125% de la corriente real; los conjuntos de interruptor automático de 100% nominal pueden dimensionarse al 100% de la corriente real. La columna de temperatura de ampacidad aplicable sigue la <b>regla 4-006</b>: rige el menor entre el valor nominal del aislamiento del conductor y el valor nominal del terminal del equipo, independientemente del aislamiento del conductor realmente instalado. Los valores de ampacidad son las cifras comúnmente publicadas de <b>CSA C22.1 Tabla 2 (cobre) / Tabla 4 (aluminio)</b> para 3 o menos conductores portadores de corriente en canalización o cable a 30°C de temperatura ambiente: la orientación técnica publicada confirma que coinciden con NEC Tabla 310.16 para los tamaños más comunes, y aquí se usan sobre esa base; verifique siempre el valor exacto de la edición de CSA C22.1 antes del diseño final. Los valores al aire libre de un solo conductor de la <b>Tabla 1 (cobre) / Tabla 3 (aluminio)</b> se <b>derivan</b> aplicando un factor de aumento representativo a los valores base de la Tabla 2/4: esto es una aproximación solo para planificación y debe verificarse directamente contra la Tabla 1/3 para un diseño al aire libre. Cuando la ampacidad requerida supera la ampacidad de un solo conductor de 750 kcmil, esta herramienta pasa a conjuntos en paralelo por fase en lugar de un conductor individual más grande, en consonancia con la práctica habitual de CSA C22.1, regla 12-108 (los conductores en paralelo deben ser idénticos en longitud, material y tamaño, y terminarse juntos): verifique la regla exacta y cualquier reducción adicional para conductores en paralelo agrupados. El dimensionamiento estándar de interruptor automático/fusible redondea hacia arriba al siguiente valor nominal según la <b>Tabla 13 / regla 14-104</b>. Esta herramienta no evalúa la corrección por temperatura ambiente más allá de la base de 30°C, los factores de reducción por agrupamiento de conductores, la caída de tensión, la capacidad de cortocircuito ni el arco eléctrico: estos deben verificarse por separado. Ayuda de planificación preliminar solamente; el diseño final debe ser verificado por un profesional eléctrico calificado contra la edición vigente de CSA C22.1 y la autoridad competente.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+function fmt(n,d=2){ if(n===undefined||n===null||isNaN(n)) return "—"; return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+/* ===================== ampacity data ===================== */
+/* CSA C22.1 Table 2 (copper) / Table 4 (aluminum): ≤3 current-carrying insulated
+   conductors, rated 0–2000 V, in raceway or cable, 30°C ambient. These are the
+   commonly published values (confirmed to match NEC 310.16 "for the most common
+   sizes" per published technical guidance) — verify against the current CSA
+   C22.1 edition for the exact size before final design.
+   Table 1 (copper) / Table 3 (aluminum), single conductor in free air, are
+   derived here by applying a representative free-air uplift factor to the
+   Table 2/4 base values — this is an approximation, not an independently
+   sourced Table 1/3 value; verify directly against Table 1/3 for critical
+   free-air designs. */
+const SIZES = ["14","12","10","8","6","4","3","2","1","1/0","2/0","3/0","4/0","250","300","350","400","500","600","700","750"];
+
+const T2_CU = { // 60 / 75 / 90 columns
+  "14":{60:15,75:20,90:25}, "12":{60:20,75:25,90:30}, "10":{60:30,75:35,90:40},
+  "8":{60:40,75:50,90:55}, "6":{60:55,75:65,90:75}, "4":{60:70,75:85,90:95},
+  "3":{60:85,75:100,90:110}, "2":{60:95,75:115,90:130}, "1":{60:110,75:130,90:145},
+  "1/0":{60:125,75:150,90:170}, "2/0":{60:145,75:175,90:195}, "3/0":{60:165,75:200,90:225},
+  "4/0":{60:195,75:230,90:260}, "250":{60:215,75:255,90:290}, "300":{60:240,75:285,90:320},
+  "350":{60:260,75:310,90:350}, "400":{60:280,75:335,90:380}, "500":{60:320,75:380,90:430},
+  "600":{60:350,75:420,90:475}, "700":{60:385,75:460,90:520}, "750":{60:400,75:475,90:535}
+};
+const T4_AL = {
+  "12":{60:15,75:20,90:25}, "10":{60:25,75:30,90:35}, "8":{60:30,75:40,90:45},
+  "6":{60:40,75:50,90:55}, "4":{60:55,75:65,90:75}, "3":{60:65,75:75,90:85},
+  "2":{60:75,75:90,90:100}, "1":{60:85,75:100,90:115}, "1/0":{60:100,75:120,90:135},
+  "2/0":{60:115,75:135,90:150}, "3/0":{60:130,75:155,90:175}, "4/0":{60:150,75:180,90:205},
+  "250":{60:170,75:205,90:230}, "300":{60:195,75:230,90:260}, "350":{60:210,75:250,90:280},
+  "400":{60:225,75:270,90:305}, "500":{60:260,75:310,90:350}, "600":{60:285,75:340,90:385},
+  "700":{60:315,75:375,90:425}, "750":{60:320,75:385,90:435}
+};
+const FREEAIR_FACTOR = (size)=>{
+  const kcmilSizes = ["250","300","350","400","500","600","700","750"];
+  if(kcmilSizes.includes(size)) return size==="250"||size==="300" ? 1.20 : (size==="600"||size==="700"||size==="750" ? 1.15 : 1.18);
+  const smallSizes = ["14","12","10","8","6","4"];
+  return smallSizes.includes(size) ? 1.30 : 1.25;
+};
+function ampacityLookup(mat, install, size, col){
+  const base = (mat==="cu" ? T2_CU : T4_AL)[size];
+  if(!base) return null;
+  const v = base[col];
+  if(v===undefined) return null;
+  return install==="freeair" ? Math.round(v*FREEAIR_FACTOR(size)) : v;
+}
+const STD_BREAKER = [15,20,25,30,35,40,45,50,60,70,80,90,100,110,125,150,175,200,225,250,300,350,400,450,500,600,700,800,1000,1200,1600,2000,2500,3000,4000,5000,6000];
+function nextStdBreaker(a){ return STD_BREAKER.find(s=>s>=a) || STD_BREAKER[STD_BREAKER.length-1]; }
+
+const MANUFACTURERS = [
+  {name:"Eaton", prod:"Freedom &amp; AMPGARD MCC, Magnum LV switchgear, Pow-R-Line switchboards, Pow-R-Line panelboards", url:"https://www.eaton.com/us/en-us/products/low-voltage-power-distribution-control-systems.html"},
+  {name:"Schneider Electric / Square D", prod:"Model 6 MCC, Masterpact/SeT Series switchgear, QED switchboards, NQ/NF panelboards", url:"https://www.se.com/us/en/product-subcategory/4010-switchboards-and-switchgear/"},
+  {name:"ABB", prod:"MNS/MNS iS MCC, low-voltage switchgear, ReliaGear switchboards", url:"https://new.abb.com/low-voltage/products/switchgear"},
+  {name:"Siemens", prod:"SIVACON S8 switchgear/MCC, low-voltage switchboards, panelboards", url:"https://www.siemens.com/us/en/products/energy/low-voltage/panelboards-switchboards-switchgear.html"},
+  {name:"Rockwell Automation", prod:"CENTERLINE 2100/2500 motor control centers", url:"https://www.rockwellautomation.com/en-us/products/hardware/allen-bradley/motor-control/mcc.html"},
+  {name:"GE Vernova / ABB (legacy GE)", prod:"Spectra Series switchboards, AV-Line/AKD switchgear", url:"https://www.gevernova.com/"}
+];
+
+let currentLang = 'en';
+/* Saved load-current unit preference (A / kA), validated; default A. */
+let _savedLoadUnit = 'A';
+try { _savedLoadUnit = localStorage.getItem('ohmzone-lv-load-unit') || 'A'; } catch(e) {}
+if(_savedLoadUnit !== 'A' && _savedLoadUnit !== 'kA') _savedLoadUnit = 'A';
+let state = { continuous:"yes", insulTemp:75, termTemp:75, mat:"cu", install:"raceway", breakerType:"80", loadUnit:_savedLoadUnit };
+
+document.querySelectorAll(".step-head").forEach(h=>{
+  h.addEventListener("click", ()=>{ $(h.dataset.toggle).classList.toggle("closed"); });
+});
+
+function wireSeg(segId, stateKey, isNumber){
+  $(segId).addEventListener("click", e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    document.querySelectorAll("#"+segId+" button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    state[stateKey] = isNumber ? Number(b.dataset.v) : b.dataset.v;
+    recalc();
+  });
+}
+wireSeg("continuousSeg","continuous"); wireSeg("insulTempSeg","insulTemp",true); wireSeg("termTempSeg","termTemp",true);
+wireSeg("matSeg","mat"); wireSeg("installSeg","install"); wireSeg("breakerSeg","breakerType");
+
+/* ===== load-current unit segmented control (A / kA) ===== */
+/* Displayed load current is in state.loadUnit; the calc always works in A. */
+function loadAmps(){
+  const v = parseFloat($("loadA").value)||0;
+  return state.loadUnit==="kA" ? v*1000 : v;
+}
+/* Display string for an amp value: kA mode shows both ("0.420 kA (420.0 A)"), A mode stays plain. */
+function loadStrA(a){
+  if(state.loadUnit==="kA") return fmt(a/1000,3)+" kA ("+fmt(a,1)+" A)";
+  return fmt(a,1)+" A";
+}
+/* Display number (no unit) for Excel rows: kA mode in kA, A mode in amps. */
+function loadNum(a){
+  return state.loadUnit==="kA" ? fmt(a/1000,3) : fmt(a,1);
+}
+/* Field label with the unit symbol following the display unit (no new French words:
+   both dicts carry "(A)", so the same replace works in EN and FR). */
+function loadLbl(key){
+  const L = UI[currentLang];
+  return state.loadUnit==="kA" ? L[key].replace("(A)","(kA)") : L[key];
+}
+function renderLoadLabels(){ $("lblLoadA").textContent = loadLbl("lblLoadA"); }
+$("loadUnitSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const u = b.dataset.u;
+  if(u===state.loadUnit) return;
+  const inp = $("loadA");
+  const v = parseFloat(inp.value);
+  if(!isNaN(v)){
+    /* 4 decimals on the kA side so sub-amp values survive the round trip
+       (0.5 A -> 0.0005 kA -> 0.5 A); the FA-battery fix found the same
+       3-decimal trap for 0.5 mA. */
+    if(state.loadUnit==="A" && u==="kA") inp.value = (v/1000).toFixed(4);
+    if(state.loadUnit==="kA" && u==="A") inp.value = (v*1000).toFixed(1);
+  }
+  inp.step = u==="kA" ? 0.0001 : 0.1;
+  inp.min = u==="kA" ? 0.0001 : 0.1;
+  state.loadUnit = u;
+  try { localStorage.setItem('ohmzone-lv-load-unit', u); } catch(e) {}
+  document.querySelectorAll("#loadUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u===u));
+  renderLoadLabels();
+  recalc();
+});
+/* apply a saved kA preference to the default input before the first recalc
+   (labels are set later by applyStaticI18n -> renderLoadLabels) */
+if(state.loadUnit==="kA"){
+  document.querySelectorAll("#loadUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u==="kA"));
+  const inp = $("loadA");
+  const v = parseFloat(inp.value);
+  if(!isNaN(v)) inp.value = (v/1000).toFixed(4);
+  inp.step = 0.0001; inp.min = 0.0001;
+}
+
+["loadA","eqTag"].forEach(id=>{ $(id).addEventListener("input", recalc); });
+
+$("loadExample").addEventListener("click", ()=>{
+  $("eqTag").value = "MCC-1"; $("loadA").value = state.loadUnit==="kA" ? 0.420 : 420;
+  document.querySelectorAll("#continuousSeg button").forEach(x=>x.classList.toggle("active", x.dataset.v==="yes")); state.continuous="yes";
+  document.querySelectorAll("#insulTempSeg button").forEach(x=>x.classList.toggle("active", x.dataset.v==="90")); state.insulTemp=90;
+  document.querySelectorAll("#termTempSeg button").forEach(x=>x.classList.toggle("active", x.dataset.v==="75")); state.termTemp=75;
+  document.querySelectorAll("#matSeg button").forEach(x=>x.classList.toggle("active", x.dataset.v==="cu")); state.mat="cu";
+  document.querySelectorAll("#installSeg button").forEach(x=>x.classList.toggle("active", x.dataset.v==="raceway")); state.install="raceway";
+  document.querySelectorAll("#breakerSeg button").forEach(x=>x.classList.toggle("active", x.dataset.v==="80")); state.breakerType="80";
+  recalc();
+});
+
+/* ===== core calc ===== */
+function calcAll(){
+  const L = UI[currentLang];
+  const loadA = loadAmps();
+  const tag = $("eqTag").value.trim();
+  const continuous = state.continuous==="yes";
+  const factor = (continuous || state.breakerType==="80") ? 1.25 : 1.0;
+  const reqAmp = loadA * factor;
+
+  const usedColumn = Math.min(state.insulTemp, state.termTemp);
+  const tableName = state.mat==="cu" ? (state.install==="raceway" ? "Table 2" : "Table 1") : (state.install==="raceway" ? "Table 4" : "Table 3");
+
+  const rows = SIZES.map(sz=>{
+    const perSet = ampacityLookup(state.mat, state.install, sz, usedColumn);
+    return {size:sz, perSet};
+  }).filter(r=>r.perSet!==null);
+
+  // single-set solution first
+  let chosen = null, sets = 1;
+  for(const r of rows){
+    if(r.perSet >= reqAmp){ chosen = r; sets = 1; break; }
+  }
+  if(!chosen){
+    const capAt750 = rows.find(r=>r.size==="750");
+    const capVal = capAt750 ? capAt750.perSet : rows[rows.length-1].perSet;
+    sets = Math.ceil(reqAmp / capVal);
+    for(const r of rows){
+      if(r.perSet*sets >= reqAmp){ chosen = r; break; }
+    }
+    if(!chosen){ chosen = rows[rows.length-1]; sets = Math.ceil(reqAmp/chosen.perSet); }
+  }
+
+  const totalAmp = chosen ? chosen.perSet*sets : null;
+  const breaker = nextStdBreaker(reqAmp);
+
+  return {tag, loadA, continuous, factor, reqAmp, usedColumn, tableName, rows, chosen, sets, totalAmp, breaker,
+    mat:state.mat, install:state.install, insulTemp:state.insulTemp, termTemp:state.termTemp, breakerType:state.breakerType};
+}
+
+function recalc(){
+  const L = UI[currentLang];
+  const d = calcAll();
+
+  $("gaugeNum").textContent = d.chosen ? (d.sets>1 ? d.sets+"× "+d.chosen.size : d.chosen.size) : "—";
+  $("statReqAmp").textContent = fmt(d.reqAmp,1)+" A";
+  $("statColumn").textContent = d.usedColumn+"°C";
+  $("statSets").textContent = d.sets;
+  $("statAmpacity").textContent = d.chosen ? fmt(d.chosen.perSet,0)+" A / "+fmt(d.totalAmp,0)+" A" : "—";
+  $("statBreaker").textContent = d.breaker+" A";
+  $("statTable").textContent = d.tableName;
+  $("revTag").textContent = new Date().toISOString().slice(0,10);
+
+  const verdictBox = $("verdictBox");
+  if(d.chosen){
+    verdictBox.innerHTML = `<div class="risk-box risk-ok"><b>${L.passTitle}</b> ${L.passBody
+      .replace('{sets}', d.sets).replace('{size}', d.chosen.size)
+      .replace('{total}', fmt(d.totalAmp,0)).replace('{req}', fmt(d.reqAmp,1))}</div>`;
+  } else {
+    verdictBox.innerHTML = `<div class="risk-box risk-alarm"><b>${L.failTitle}</b> ${L.failBody}</div>`;
+  }
+
+  const breakerBox = $("breakerNoteBox");
+  breakerBox.innerHTML = state.breakerType==="80"
+    ? `<div class="risk-box risk-warn"><b>${L.b80Title}</b> ${L.b80Body}</div>`
+    : `<div class="risk-box risk-ok"><b>${L.b100Title}</b> ${L.b100Body}</div>`;
+
+  const termBox = $("terminalNoteBox");
+  if(d.insulTemp !== d.termTemp){
+    termBox.innerHTML = `<div class="risk-box risk-warn"><b>${L.termCapTitle}</b> ${L.termCapBody
+      .replace('{insul}', d.insulTemp).replace('{term}', d.termTemp).replace('{used}', d.usedColumn)}</div>`;
+  } else {
+    termBox.innerHTML = "";
+  }
+
+  $("sizesTableBody").innerHTML = d.rows.map(r=>{
+    const total = r.perSet * d.sets;
+    const ok = total >= d.reqAmp;
+    return `<tr class="${d.chosen && r.size===d.chosen.size ? 'hl':''}">
+      <td>${r.size}</td><td>${fmt(r.perSet,0)} A</td><td>${fmt(total,0)} A</td>
+      <td>${ok ? '✓ '+L.yes : '✗ '+L.no}</td></tr>`;
+  }).join("");
+
+  renderLedger(d);
+  window._lastResults = d;
+}
+
+/* ===== ledger ===== */
+function buildLedgerSteps(d){
+  const L = UI[currentLang];
+  const steps = [];
+
+  steps.push({num:1, title:L.ls1Title, clause:"CSA C22.1 Rule 8-104(6)", note:L.ls1Note, formula:
+`${L.loadLbl} = ${loadStrA(d.loadA)}  (${d.continuous ? L.continuousYes : L.continuousNo})
+${L.factorLbl} = ${d.factor===1.25 ? "1.25 ("+L.the125+")" : "1.00 ("+L.the100+")"}
+
+${L.reqAmpLbl} = ${loadStrA(d.loadA)} × ${fmt(d.factor,2)} = ${fmt(d.reqAmp,1)} A`});
+
+  steps.push({num:2, title:L.ls2Title, clause:"CSA C22.1 Rule 4-006", note:L.ls2Note, formula:
+`${L.insulLbl} = ${d.insulTemp}°C
+${L.termLbl} = ${d.termTemp}°C
+${L.usedColLbl} = min(${d.insulTemp}°C, ${d.termTemp}°C) = ${d.usedColumn}°C`});
+
+  steps.push({num:3, title:L.ls3Title, clause: d.mat==="cu" ? (d.install==="raceway"?"CSA C22.1 Table 2":"CSA C22.1 Table 1") : (d.install==="raceway"?"CSA C22.1 Table 4":"CSA C22.1 Table 3"), note:L.ls3Note, formula:
+`${L.matLbl} = ${d.mat==="cu" ? L.copper : L.aluminum}
+${L.installLbl} = ${d.install==="raceway" ? L.installRaceway : L.installFreeair}
+${L.tableLbl} = ${d.tableName} (${L.atColLbl} ${d.usedColumn}°C)`});
+
+  steps.push({num:4, title:L.ls4Title, clause:"CSA C22.1 Rule 12-108", note: d.sets>1 ? L.ls4NoteParallel : L.ls4NoteSingle, formula:
+d.sets>1
+? `750 kcmil ${L.isLimitLbl}
+${L.setsReqLbl} = ceil(${fmt(d.reqAmp,1)} / ${fmt(d.rows.find(r=>r.size==="750")?d.rows.find(r=>r.size==="750").perSet:0,0)}) = ${d.sets}
+${L.chosenSizeLbl} = ${d.sets} × ${d.chosen?d.chosen.size:"—"} = ${d.chosen?fmt(d.chosen.perSet,0):"—"} A × ${d.sets} = ${fmt(d.totalAmp,0)} A`
+: `${L.chosenSizeLbl} = ${d.chosen?d.chosen.size:"—"} → ${d.chosen?fmt(d.chosen.perSet,0):"—"} A ≥ ${fmt(d.reqAmp,1)} A ${L.required}`});
+
+  steps.push({num:5, title:L.ls5Title, clause:"CSA C22.1 Rule 14-104 / Table 13", note:L.ls5Note, formula:
+`${L.reqAmpLbl} = ${fmt(d.reqAmp,1)} A
+${L.nextStdLbl} = ${d.breaker} A`});
+
+  return steps;
+}
+function renderLedger(d){
+  const steps = buildLedgerSteps(d);
+  $("ledger").innerHTML = steps.map(s=>`<div class="lstep"><div class="ln">${String(s.num).padStart(2,'0')}</div><div>
+    <h3><span class="clause">${s.clause}</span>${s.title}</h3><div class="formula">${s.formula}</div><div class="cite">${s.note}</div></div></div>`).join("");
+}
+
+function renderMfrTable(){
+  $("mfrTableBody").innerHTML = MANUFACTURERS.map(m=>
+    `<tr><td>${m.name}</td><td>${({fr:{'Eaton':'MCC Freedom & AMPGARD, appareillage BT Magnum, tableaux Pow-R-Line','Schneider Electric / Square D':'MCC Model 6, appareillage Masterpact/SeT, tableaux QED, panneaux NQ/NF','ABB':'MCC MNS/MNS iS, appareillage basse tension, tableaux ReliaGear','Siemens':'Appareillage/MCC SIVACON S8, tableaux basse tension, panneaux','Rockwell Automation':'Centres de commande de moteurs CENTERLINE 2100/2500','GE Vernova / ABB (legacy GE)':'Tableaux Spectra Series, appareillage AV-Line/AKD'},zh:{'Eaton':'Freedom & AMPGARD MCC、Magnum 低压开关柜、Pow-R-Line 配电盘','Schneider Electric / Square D':'Model 6 MCC、Masterpact/SeT 开关柜、QED 配电盘、NQ/NF 配电箱','ABB':'MNS/MNS iS MCC、低压开关柜、ReliaGear 配电盘','Siemens':'SIVACON S8 开关柜/MCC、低压配电盘、配电箱','Rockwell Automation':'CENTERLINE 2100/2500 电机控制中心','GE Vernova / ABB (legacy GE)':'Spectra Series 配电盘、AV-Line/AKD 开关柜'}}[currentLang]||{})[m.name]||m.prod}</td><td><a href="${m.url}" target="_blank" rel="noopener">${m.url.replace('https://','').replace(/\/$/,'')}</a></td></tr>`
+  ).join("");
+}
+
+/* ===== report (built-in layout, mirrors on-screen steps) ===== */
+function buildReportPageHTML(d, includeLedger, includeSizes, includeLogo){
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  const cell = (k,v)=>`<td style="padding:2.5pt 6pt 2.5pt 0;color:#333;font-size:9.5pt;white-space:nowrap;">${k}</td><td style="padding:2.5pt 14pt 2.5pt 0;font-weight:600;font-size:9.5pt;border-bottom:0.5pt solid #ddd;">${v}</td>`;
+  const gridRows = (pairs)=>{
+    let html = "";
+    for(let i=0;i<pairs.length;i+=2){
+      const a = pairs[i], b = pairs[i+1];
+      html += `<tr>${cell(a[0],a[1])}${b?cell(b[0],b[1]):'<td></td><td></td>'}</tr>`;
+    }
+    return html;
+  };
+  const sectionHead = (t)=>`<div style="font-size:9.5pt;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1pt solid #1a1a1a;padding-bottom:2pt;margin:12pt 0 5pt;">${t}</div>`;
+
+  const inputPairs = [
+    [loadLbl("lblLoadA"), loadStrA(d.loadA)], [L.lblContinuous, d.continuous?L.continuousYes:L.continuousNo],
+    [L.lblInsulTemp, d.insulTemp+"°C"], [L.lblTermTemp, d.termTemp+"°C"],
+    [L.lblMat, d.mat==="cu"?L.copper:L.aluminum], [L.lblInstall, d.install==="raceway"?L.installRaceway:L.installFreeair],
+    [L.lblBreakerType, d.breakerType==="80"?L.b80Short:L.b100Short], ["",""]
+  ];
+  const resultPairs = d.chosen ? [
+    [L.gaugeLbl, (d.sets>1?d.sets+"× ":"")+d.chosen.size], [L.lblStatReqAmp, fmt(d.reqAmp,1)+" A"],
+    [L.lblStatColumn, d.usedColumn+"°C"], [L.lblStatSets, d.sets],
+    [L.lblStatAmpacity, fmt(d.chosen.perSet,0)+" A / "+fmt(d.totalAmp,0)+" A"], [L.lblStatBreaker, d.breaker+" A"],
+    [L.lblStatTable, d.tableName]
+  ] : [[L.gaugeLbl, "—"]];
+
+  let ledgerHtml = "";
+  if(includeLedger){
+    const steps = buildLedgerSteps(d);
+    ledgerHtml = sectionHead(L.ledgerTitle) + `<table style="width:100%;border-collapse:collapse;">` +
+      steps.map(s=>`<tr>
+        <td style="padding:5pt 8pt 5pt 0;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;font-weight:700;vertical-align:top;">${String(s.num).padStart(2,'0')}</td>
+        <td style="padding:5pt 8pt;border-bottom:0.5pt solid #e5e5e5;vertical-align:top;">
+          <div style="font-size:8.5pt;font-weight:700;margin-bottom:2pt;"><span style="color:#b8860b;font-family:'Courier New',monospace;font-size:7.5pt;margin-right:5pt;">${s.clause}</span>${s.title}</div>
+          <div style="font-family:'Courier New',monospace;font-size:8pt;color:#333;line-height:1.5;">${s.formula.split("\n").map(l=>l===""?"&nbsp;":l).join("<br>")}</div>
+          <div style="font-size:7.5pt;color:#888;margin-top:3pt;">${s.note}</div>
+        </td></tr>`).join("") + `</table>`;
+  }
+
+  let sizesHtml = "";
+  if(includeSizes){
+    const rows = d.rows.map(r=>{
+      const total = r.perSet*d.sets;
+      const ok = total >= d.reqAmp;
+      return `<tr style="${d.chosen && r.size===d.chosen.size?'background:#f2f8f6;':''}">
+        <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;${d.chosen && r.size===d.chosen.size?'font-weight:700;':''}">${r.size}</td>
+        <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${fmt(r.perSet,0)} A</td>
+        <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${fmt(total,0)} A</td>
+        <td style="padding:3pt 8pt;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;">${ok?'✓':'✗'}</td></tr>`;
+    }).join("");
+    sizesHtml = sectionHead(L.sizesTitle) + `<table style="width:100%;border-collapse:collapse;">
+      <tr>
+        <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.szThSize}</td>
+        <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.szThAmpSet}</td>
+        <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.szThAmpTotal}</td>
+        <td style="padding:4pt 8pt;font-size:7.5pt;font-weight:700;text-transform:uppercase;color:#666;border-bottom:1pt solid #999;">${L.szThOk}</td>
+      </tr>${rows}</table>`;
+  }
+
+  return `
+  <div style="font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;background:#fff;padding:4pt 2pt;font-size:9.5pt;line-height:1.4;">
+    <table style="width:100%;border-collapse:collapse;border-bottom:1.5pt solid #1a1a1a;padding-bottom:6pt;margin-bottom:4pt;">
+      <tr><td style="font-size:13pt;font-weight:700;padding-bottom:6pt;">${L.titleH1}</td>
+      <td style="text-align:right;font-size:8.5pt;color:#555;padding-bottom:6pt;">${includeLogo?'Ω OHMZONE':''}</td></tr>
+      <tr><td style="font-size:9pt;color:#333;"><b>${L.lblTag}:</b> ${d.tag || L.untitledTag} &nbsp;&nbsp; <b>${L.lblMethod}:</b> CSA C22.1</td>
+      <td style="text-align:right;font-size:8.5pt;color:#555;">${today}</td></tr>
+    </table>
+    ${sectionHead(L.repInputData)}
+    <table style="width:100%;border-collapse:collapse;">${gridRows(inputPairs)}</table>
+    ${sectionHead(L.repResults)}
+    <table style="width:100%;border-collapse:collapse;">${gridRows(resultPairs)}</table>
+    ${sizesHtml}
+    ${ledgerHtml}
+    <p style="font-size:7.5pt;color:#888;margin-top:14pt;border-top:0.5pt solid #ddd;padding-top:6pt;">${L.disclaimerBody}</p>
+  </div>`;
+}
+
+function downloadBlob(content, mime, filename){
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+}
+
+$("printBtn").addEventListener("click", ()=>{
+  const d = window._lastResults;
+  if(!d || !d.chosen) return;
+  const html = buildReportPageHTML(d, $("includeLedger").checked, $("includeSizesTable").checked, $("includeLogo").checked);
+  const w = window.open("", "_blank");
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${$('titleH1').textContent}</title>
+  <style>body{margin:0;padding:18px;} @media print{body{padding:0;}}</style></head>
+  <body>${html}<script>window.onload=()=>window.print();<\/script><div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></div>
+<nav class="seo-related" aria-label="Related calculators" style="max-width:1040px;margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25)"><h2 style="font-size:16px;margin:0 0 8px" data-en="Related calculators" data-fr="Calculateurs connexes" data-zh="相关计算器" data-es="Calculadoras relacionadas">Related calculators</h2><ul style="margin:0;padding-left:18px;line-height:1.9"><li><a href="generator-motor-starting-calculator.html" data-en="Generator &amp; Transformer — Max DOL Motor HP" data-fr="Génératrice et transformateur — HP max démarrage direct" data-zh="发电机与变压器最大直接启动电机 HP" data-es="Generador y transformador — HP máx arranque directo">Generator &amp; Transformer — Max DOL Motor HP</a></li><li><a href="cable-tray-calculator.html" data-en="Cable Tray Fill" data-fr="Remplissage des chemins de câbles" data-zh="电缆桥架填充" data-es="Llenado de bandeja portacables">Cable Tray Fill</a></li><li><a href="voltage_drop_calculator.html" data-en="Voltage Drop" data-fr="Chute de tension" data-zh="电压降" data-es="Caída de tensión">Voltage Drop</a></li><li><a href="load-diagram.html" data-en="Plant Load Single-Line" data-fr="Schéma unifilaire des charges" data-zh="工厂负荷单线图" data-es="Unifilar de carga de la planta">Plant Load Single-Line</a></li><li><a href="transformer_sizing_tool.html" data-en="Small Transformer — Cable Sizing &amp; Protection" data-fr="Petit transformateur — Câbles et protection" data-zh="小型变压器 — 电缆选型 &amp; 保护" data-es="Transformador pequeño — dimensionamiento de cables &amp; protección">Small Transformer — Cable Sizing &amp; Protection</a></li><li><a href="index.html" data-en="All OhmZone calculators — Canada / CSA / ASHRAE" data-fr="Tous les calculateurs OhmZone — Canada / CSA / ASHRAE" data-zh="全部 OhmZone 计算器 — Canada / CSA / ASHRAE" data-es="Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav></body></html>`);
+  w.document.close();
+});
+
+/* ===== report template upload ===== */
+let uploadedTemplateBuffer = null, uploadedTemplateName = "";
+$("templateFile").addEventListener("change", (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev)=>{ uploadedTemplateBuffer = ev.target.result; uploadedTemplateName = file.name; inspectTemplate(file.name); };
+  reader.readAsArrayBuffer(file);
+});
+function templateTagValues(d){
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  return {
+    tag: d.tag || L.untitledTag, standard: "CSA C22.1", date: today,
+    loadA: loadStrA(d.loadA), continuous: d.continuous?L.continuousYes:L.continuousNo,
+    insulTemp: d.insulTemp+"°C", termTemp: d.termTemp+"°C", usedColumn: d.usedColumn+"°C",
+    material: d.mat==="cu"?L.copper:L.aluminum, installation: d.install==="raceway"?L.installRaceway:L.installFreeair,
+    breakerDuty: d.breakerType==="80"?L.b80Short:L.b100Short,
+    reqAmp: fmt(d.reqAmp,1)+" A", chosenSize: d.chosen?((d.sets>1?d.sets+"× ":"")+d.chosen.size):"—",
+    ampPerSet: d.chosen?fmt(d.chosen.perSet,0)+" A":"—", totalAmp: d.chosen?fmt(d.totalAmp,0)+" A":"—",
+    sets: String(d.sets), breaker: d.breaker+" A", tableUsed: d.tableName
+  };
+}
+function showTemplateStatus(msg, color){ const el=$("templateStatus"); if(el){ el.textContent=msg; el.style.color=color||"var(--trace)"; } }
+function inspectTemplate(fileName){
+  const L = UI[currentLang];
+  const known = Object.keys(templateTagValues(window._lastResults || calcAll()));
+  try{
+    const zip = new PizZip(uploadedTemplateBuffer);
+    let xml = "";
+    Object.keys(zip.files).forEach(name=>{
+      if(/^word\/(document|header\d*|footer\d*)\.xml$/.test(name)) xml += zip.files[name].asText();
+    });
+    const plain = xml.replace(/<[^>]+>/g, "");
+    const found = known.filter(k => plain.includes("{"+k+"}"));
+    const missing = known.filter(k => !found.includes(k));
+    const allTags = [...plain.matchAll(/\{([a-zA-Z0-9_]+)\}/g)].map(m=>m[1]);
+    const unknown = [...new Set(allTags.filter(t => !known.includes(t)))];
+    let msg = L.templateLoadedMsg.replace("{name}", fileName) + " — ";
+    let color = "var(--trace)";
+    if(found.length === 0){ msg += L.templateNoTagsFound; color = "var(--alarm)"; }
+    else {
+      msg += L.templateTagsFound.replace("{n}", found.length).replace("{total}", known.length);
+      if(missing.length) msg += " " + L.templateTagsMissing.replace("{list}", missing.join(", "));
+      if(unknown.length){ msg += " " + L.templateTagsUnknown.replace("{list}", unknown.join(", ")); color = "var(--warn)"; }
+      if(missing.length && !unknown.length) color = "var(--warn)";
+    }
+    showTemplateStatus(msg, color);
+  } catch(err){
+    console.error(err);
+    showTemplateStatus(L.templateErrorMsg + " " + (err.message||""), "var(--alarm)");
+  }
+}
+function exportWithTemplate(d){
+  const L = UI[currentLang];
+  try{
+    const zip = new PizZip(uploadedTemplateBuffer);
+    const docx = new window.docxtemplater(zip, { paragraphLoop:true, linebreaks:true, nullGetter:p=>"«"+(p.value||"?")+"»" });
+    docx.render(templateTagValues(d));
+    const out = docx.getZip().generate({ type:"blob", mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+    const url = URL.createObjectURL(out);
+    const a = document.createElement("a"); a.href=url; a.download="lv_cable_selection.docx";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 2000);
+    showTemplateStatus(L.templateExportOk, "var(--trace)");
+  } catch(err){
+    console.error(err);
+    let detail = err.message || String(err);
+    if(err.properties && err.properties.errors && err.properties.errors.length){
+      detail = err.properties.errors.map(e=>(e.properties&&e.properties.explanation?e.properties.explanation:e.message)).join(" · ");
+    }
+    showTemplateStatus(L.templateErrorMsg+" "+detail, "var(--alarm)");
+    alert(L.templateErrorMsg+"\n\n"+detail);
+    exportWithBuiltInLayout(d);
+  }
+}
+function exportWithBuiltInLayout(d){
+  const html = buildReportPageHTML(d, $("includeLedger").checked, $("includeSizesTable").checked, $("includeLogo").checked);
+  const doc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><meta charset="utf-8"><title>LV Equipment Cable Selection</title>
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--></head><body>${html}</body></html>`;
+  downloadBlob(doc, "application/msword", "lv_cable_selection.doc");
+}
+$("exportWordBtn").addEventListener("click", ()=>{
+  const d = window._lastResults;
+  if(!d || !d.chosen) return;
+  if(uploadedTemplateBuffer) exportWithTemplate(d); else exportWithBuiltInLayout(d);
+});
+
+$("exportExcelBtn").addEventListener("click", ()=>{
+  const d = window._lastResults;
+  if(!d || !d.chosen) return;
+  const L = UI[currentLang];
+  const wb = XLSX.utils.book_new();
+  const main = [
+    [L.repInputData,""],
+    [L.lblTag, d.tag || L.untitledTag],
+    [loadLbl("lblLoadA"), loadNum(d.loadA)], [L.lblContinuous, d.continuous?L.continuousYes:L.continuousNo],
+    [L.lblInsulTemp, d.insulTemp], [L.lblTermTemp, d.termTemp],
+    [L.lblMat, d.mat==="cu"?L.copper:L.aluminum], [L.lblInstall, d.install==="raceway"?L.installRaceway:L.installFreeair],
+    [L.lblBreakerType, d.breakerType==="80"?L.b80Short:L.b100Short],
+    ["",""], [L.repResults,""],
+    [L.gaugeLbl, (d.sets>1?d.sets+"x ":"")+d.chosen.size],
+    [L.lblStatReqAmp, fmt(d.reqAmp,1)], [L.lblStatColumn, d.usedColumn],
+    [L.lblStatSets, d.sets], [L.lblStatAmpacity, fmt(d.chosen.perSet,0)+" / "+fmt(d.totalAmp,0)],
+    [L.lblStatBreaker, d.breaker], [L.lblStatTable, d.tableName],
+    ["",""], [L.disclaimerLbl, L.disclaimerBody]
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(main), "LV Cable Selection");
+
+  const sizes = [[L.szThSize, L.szThAmpSet, L.szThAmpTotal, L.szThOk]];
+  d.rows.forEach(r=>{ const total=r.perSet*d.sets; sizes.push([r.size, fmt(r.perSet,0), fmt(total,0), (total>=d.reqAmp)?L.yes:L.no]); });
+  if($("includeSizesTable").checked) XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sizes), "Sizes Evaluated");
+
+  if($("includeLedger").checked){
+    const led = [["Clause","Formula","Note"]];
+    buildLedgerSteps(d).forEach(s=>{
+      led.push([s.clause+" — "+s.title,"",""]);
+      s.formula.split("\n").forEach(l=>{ if(l.trim()!=="") led.push(["", l, ""]); });
+      led.push(["","",s.note]); led.push(["","",""]);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(led), "Calculation Ledger");
+  }
+  const mfr = [[L.mfrThName, L.mfrThProd, L.mfrThLink]];
+  MANUFACTURERS.forEach(m=>mfr.push([m.name, m.prod.replace(/&amp;/g,"&"), m.url]));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(mfr), "Manufacturers");
+
+  XLSX.writeFile(wb, "lv_cable_selection.xlsx");
+});
+
+/* ===================== i18n ===================== */
+const UI = {
+  en: {
+    titleH1:"LV Equipment Cable Selection", titleSub:"Feeder cable sizing to MCC / switchgear / switchboard / panel — CSA C22.1 Tables 1–4",
+    lblDwg:"Dwg No.", lblScale:"Scale", lblMethod:"Method", lblRev:"Rev",
+    topDiscB:"Reference tool only.",
+    topDiscTxt:"Ampacity values are the commonly published CSA C22.1 Table 2/4 figures for ≤3 current-carrying conductors at 30°C ambient — verify against the current edition for the exact size, and against Table 1/3 directly for single-conductor free-air installations, where this tool uses a derived approximation. Final selection must be reviewed by a qualified electrical professional.",
+    loadExampleTxt:"Load example",
+    step1Title:"Load", step1Small:"Tag, current, continuous duty",
+    lblTag:"Equipment tag", lblLoadA:"Load current (A)", lblContinuous:"Is this a continuous load (operates ≥3 h)?",
+    hintStep1:"A continuous load, or a load protected by an 80%-rated breaker, must be sized at 125% of the actual current per CSA C22.1 Rule 8-104(6) — this is the same principle whether or not the load technically runs 3 hours or more.",
+    step2Title:"Temperature Ratings", step2Small:"Conductor insulation vs. equipment terminals",
+    lblInsulTemp:"Conductor insulation rating", lblTermTemp:"Equipment terminal rating",
+    hintStep2:"Per CSA C22.1 Rule 4-006, if the conductor's insulation is rated higher than the equipment terminals it lands on, the LOWER of the two temperatures governs the ampacity column used — a 90°C-insulated conductor terminating on 75°C-rated equipment must be sized from the 75°C column.",
+    step3Title:"Material & Installation", step3Small:"Copper/aluminum, raceway or free air",
+    lblMat:"Conductor material", lblInstall:"Installation method",
+    hintStep3:"Table 2 (copper) / Table 4 (aluminum) apply to 3 or fewer current-carrying conductors in a raceway or cable — the most common equipment feeder case. Table 1 / Table 3 apply to a single conductor in free air and generally allow a higher ampacity for the same size.",
+    step4Title:"Overcurrent Device", step4Small:"80%-rated vs. 100%-rated breaker",
+    lblBreakerType:"Breaker duty rating",
+    hintStep4:"Standard (80%-rated) breakers are the default in most panels — they're only listed for continuous loading up to 80% of their rating, which is why the 125% conductor/breaker sizing factor exists. 100%-rated breakers (a specially listed, more expensive breaker/enclosure combination, common only at larger frame sizes) may be loaded to their full nameplate rating continuously, removing the need for the 125% margin.",
+    resultTitle:"Result — Recommended Cable", gaugeLbl:"Recommended size",
+    lblStatReqAmp:"Required ampacity", lblStatColumn:"Ampacity column used", lblStatSets:"Parallel sets per phase",
+    lblStatAmpacity:"Ampacity (per set / total)", lblStatBreaker:"Standard breaker size", lblStatTable:"Table used",
+    passTitle:"Recommended configuration found.", passBody:"{sets}× {size} provides {total} A, meeting the {req} A requirement.",
+    failTitle:"No configuration found.", failBody:"Enter a load current to size the cable.",
+    b80Title:"80%-rated breaker in use.", b80Body:"This is the standard breaker type found in most panels and switchboards. It is only listed for continuous operation up to 80% of its rating, so per CSA C22.1 Rule 8-104(6) both the breaker and the conductor must be sized at not less than 125% of the continuous load current.",
+    b100Title:"100%-rated breaker in use.", b100Body:"A 100%-rated breaker (and its matching enclosure/ventilation) is specifically listed to carry its full nameplate rating continuously. Where such a listed assembly is used, the conductor and breaker can be sized directly to the actual load current without the 125% continuous-load margin — though the breaker itself must still be at least equal to the load current.",
+    b80Short:"80% rated", b100Short:"100% rated",
+    termCapTitle:"Terminal temperature governs.", termCapBody:"Conductor insulation is rated {insul}°C but equipment terminals are only rated {term}°C — per Rule 4-006, ampacity is taken from the {used}°C column, not the conductor's own insulation rating.",
+    lblIncludeLedger:"Include Calculation Ledger in report", lblIncludeSizes:"Include All Sizes Evaluated in report", lblIncludeLogo:"Include OhmZone brand mark in report",
+    printBtnLabel:"🖨 Print / Save as PDF", exportWordLabel:"📄 Export study (Word)", exportBtnLabel:"📊 Export study (Excel)",
+    lblUploadTemplate:"Report template (.docx, optional)",
+    hintUploadTemplate:"Upload your firm's Word template to brand exports with it. The template must contain plain-text placeholders exactly as shown, wherever you want each value inserted: {tag} {standard} {date} {loadA} {continuous} {insulTemp} {termTemp} {usedColumn} {material} {installation} {breakerDuty} {reqAmp} {chosenSize} {ampPerSet} {totalAmp} {sets} {breaker} {tableUsed}. Type each tag in one uninterrupted go — Word's autocorrect/spellcheck can split a tag across internal runs, which stops it from being recognised.",
+    templateLoadedMsg:"Template loaded: {name}", templateErrorMsg:"Could not read this file as a Word template — using the built-in layout instead.",
+    templateNoTagsFound:"no OhmZone placeholders found in this document. Add tags such as {tag}, {reqAmp}, {chosenSize} to the template.",
+    templateTagsFound:"{n} of {total} placeholders found.", templateTagsMissing:"Not present (will be left out): {list}.",
+    templateTagsUnknown:"Unrecognised tags that will render as «name»: {list}.", templateExportOk:"Template export completed.",
+    ledgerTitle:"Calculation Ledger", ledgerTag:"clause-by-clause",
+    ls1Title:"Required ampacity from load current", ls1Note:"Continuous loads, and loads protected by a standard 80%-rated breaker, require conductors and overcurrent devices sized at not less than 125% of the actual current.",
+    loadLbl:"Load current", factorLbl:"Sizing factor", reqAmpLbl:"Required ampacity",
+    continuousYes:"continuous", continuousNo:"non-continuous", the125:"125% continuous-load factor applies", the100:"100%-rated breaker — no continuous-load margin needed",
+    ls2Title:"Governing temperature column", ls2Note:"The ampacity table column used is the lower of the conductor's insulation rating and the equipment terminal rating — using the higher insulation rating when terminals are rated lower would overstate the safe ampacity.",
+    insulLbl:"Conductor insulation", termLbl:"Equipment terminals", usedColLbl:"Column used",
+    ls3Title:"Ampacity table selection", ls3Note:"Table selection depends on conductor material and installation method — raceway/cable (≤3 CCC) uses Table 2 (Cu) / Table 4 (Al); single conductor in free air uses Table 1 (Cu) / Table 3 (Al), typically at a higher ampacity for the same size.",
+    matLbl:"Material", installLbl:"Installation", tableLbl:"Table selected", atColLbl:"at",
+    installRaceway:"≤3 conductors in raceway/cable", installFreeair:"single conductor, free air",
+    ls4Title:"Conductor size &amp; parallel sets", ls4NoteSingle:"The smallest listed size whose ampacity meets or exceeds the required ampacity is selected.", ls4NoteParallel:"750 kcmil is treated as the largest practical single conductor; beyond that, additional parallel sets per phase are used instead of a larger single conductor, per common practice under CSA C22.1 Rule 12-108 (conductors in parallel must be the same length, material, size and terminated together).",
+    isLimitLbl:"is the largest single conductor size considered.", setsReqLbl:"Sets required", chosenSizeLbl:"Selected", required:"required",
+    ls5Title:"Standard overcurrent device size", ls5Note:"The required ampacity is rounded up to the next standard breaker/fuse rating per CSA C22.1 Table 13 / Rule 14-104.",
+    nextStdLbl:"Next standard rating",
+    sizesTitle:"All Sizes Evaluated", szThSize:"Size", szThAmpSet:"Ampacity/set", szThAmpTotal:"Total ampacity", szThOk:"Meets required?",
+    mfrTitle:"Manufacturer Catalogues — MCC / Switchgear / Switchboard / Panel", mfrThName:"Manufacturer", mfrThProd:"Product lines", mfrThLink:"Catalogue",
+    repInputData:"Input Data", repResults:"Results", untitledTag:"(untitled)", copper:"Copper", aluminum:"Aluminum",
+    yes:"Yes", no:"No",
+    disclaimerLbl:"Disclaimer",
+    disclaimerBody:"Reference tool only. Ampacity values used are the commonly published CSA C22.1 Table 2/4 figures for ≤3 current-carrying conductors at 30°C ambient; Table 1/3 (free-air) values are a derived approximation, not independently sourced. Always verify against the current edition of CSA C22.1 and the equipment manufacturer's data before final design. This tool does not evaluate ambient temperature correction beyond the 30°C base, conductor bundling/grouping derating, voltage drop, or short-circuit withstand — these must be checked separately.",
+    footerHtml:`<b>Method &amp; data notes.</b> Required ampacity follows <b>CSA C22.1 Rule 8-104(6)</b>: continuous loads, and loads on standard 80%-rated breakers, are sized at not less than 125% of actual current; 100%-rated breaker assemblies may be sized at 100% of actual current. The governing ampacity temperature column follows <b>Rule 4-006</b> — the lower of the conductor insulation rating and the equipment terminal rating governs, regardless of which conductor insulation was actually installed. Ampacity values are the commonly published <b>CSA C22.1 Table 2 (copper) / Table 4 (aluminum)</b> figures for 3 or fewer current-carrying conductors in raceway or cable at 30°C ambient — published technical guidance confirms these match NEC Table 310.16 for the most common sizes, and they are used here on that basis; always verify the exact CSA C22.1 edition value before final design. <b>Table 1 (copper) / Table 3 (aluminum)</b> single-conductor free-air values are <b>derived</b> by applying a representative uplift factor to the Table 2/4 base values — this is an approximation for planning purposes only and must be verified directly against Table 1/3 for a free-air design. Where required ampacity exceeds the ampacity of a single 750 kcmil conductor, this tool moves to parallel sets per phase rather than a larger single conductor, consistent with common CSA C22.1 Rule 12-108 practice (parallel conductors must be identical in length, material, size, and terminated together) — verify the exact rule and any additional derating for grouped parallel conductors. Standard breaker/fuse sizing rounds up to the next rating per <b>Table 13 / Rule 14-104</b>. This tool does not evaluate ambient temperature correction beyond the 30°C base, conductor bundling/grouping derating factors, voltage drop, short-circuit withstand, or arc-flash — these must be checked separately. Preliminary planning aid only; final design must be verified by a qualified electrical professional against the current CSA C22.1 edition and the authority having jurisdiction.`
+  },
+  fr: {
+    titleH1:"Sélection de câble pour équipement BT", titleSub:"Dimensionnement du câble d'alimentation vers MCC / appareillage / tableau / panneau — CSA C22.1 tableaux 1–4",
+    lblDwg:"N° dessin", lblScale:"Échelle", lblMethod:"Méthode", lblRev:"Rév.",
+    topDiscB:"Outil de référence seulement.",
+    topDiscTxt:"Les valeurs d'ampacité sont les chiffres couramment publiés des tableaux 2/4 de la CSA C22.1 pour ≤3 conducteurs actifs à 30°C ambiante — vérifiez auprès de l'édition en vigueur pour la section exacte, et directement auprès des tableaux 1/3 pour les installations à conducteur unique en air libre, où cet outil utilise une approximation dérivée. La sélection finale doit être revue par un professionnel électricien qualifié.",
+    loadExampleTxt:"Charger l'exemple",
+    step1Title:"Charge", step1Small:"Repère, courant, service continu",
+    lblTag:"Repère de l'équipement", lblLoadA:"Courant de charge (A)", lblContinuous:"S'agit-il d'une charge continue (fonctionne ≥3 h)?",
+    hintStep1:"Une charge continue, ou une charge protégée par un disjoncteur à 80 %, doit être dimensionnée à 125 % du courant réel selon la règle 8-104(6) de la CSA C22.1 — même principe, que la charge fonctionne techniquement 3 heures ou plus ou non.",
+    step2Title:"Températures nominales", step2Small:"Isolation du conducteur vs bornes de l'équipement",
+    lblInsulTemp:"Température nominale de l'isolation", lblTermTemp:"Température nominale des bornes de l'équipement",
+    hintStep2:"Selon la règle 4-006 de la CSA C22.1, si l'isolation du conducteur est nominale plus élevée que les bornes de l'équipement sur lesquelles il se termine, la PLUS BASSE des deux températures détermine la colonne d'ampacité utilisée — un conducteur isolé à 90°C se terminant sur un équipement à 75°C doit être dimensionné selon la colonne 75°C.",
+    step3Title:"Matériau et installation", step3Small:"Cuivre/aluminium, canalisation ou air libre",
+    lblMat:"Matériau du conducteur", lblInstall:"Méthode d'installation",
+    hintStep3:"Le tableau 2 (cuivre) / tableau 4 (aluminium) s'appliquent à 3 conducteurs actifs ou moins dans une canalisation ou un câble — le cas le plus courant pour un départ d'équipement. Le tableau 1 / tableau 3 s'appliquent à un conducteur unique en air libre et permettent généralement une ampacité plus élevée pour la même section.",
+    step4Title:"Dispositif de surintensité", step4Small:"Disjoncteur à 80 % vs 100 %",
+    lblBreakerType:"Cote de service du disjoncteur",
+    hintStep4:"Les disjoncteurs standard (à 80 %) sont le type par défaut dans la plupart des panneaux — ils ne sont homologués que pour un fonctionnement continu jusqu'à 80 % de leur calibre, d'où l'existence du facteur de dimensionnement de 125 %. Les disjoncteurs à 100 % (ensemble disjoncteur/armoire spécialement homologué, plus coûteux, courant seulement dans les grands calibres) peuvent être chargés à leur calibre nominal complet en continu, éliminant le besoin de la marge de 125 %.",
+    resultTitle:"Résultat — Câble recommandé", gaugeLbl:"Section recommandée",
+    lblStatReqAmp:"Ampacité requise", lblStatColumn:"Colonne d'ampacité utilisée", lblStatSets:"Ensembles en parallèle par phase",
+    lblStatAmpacity:"Ampacité (par ensemble / total)", lblStatBreaker:"Calibre de disjoncteur normalisé", lblStatTable:"Tableau utilisé",
+    passTitle:"Configuration recommandée trouvée.", passBody:"{sets}× {size} fournit {total} A, répondant à l'exigence de {req} A.",
+    failTitle:"Aucune configuration trouvée.", failBody:"Entrez un courant de charge pour dimensionner le câble.",
+    b80Title:"Disjoncteur à 80 % utilisé.", b80Body:"Il s'agit du type de disjoncteur standard présent dans la plupart des panneaux et tableaux. Il n'est homologué que pour un fonctionnement continu jusqu'à 80 % de son calibre, donc selon la règle 8-104(6) de la CSA C22.1, le disjoncteur et le conducteur doivent tous deux être dimensionnés à au moins 125 % du courant de charge continue.",
+    b100Title:"Disjoncteur à 100 % utilisé.", b100Body:"Un disjoncteur à 100 % (avec son armoire/ventilation assortie) est spécifiquement homologué pour porter son calibre nominal complet en continu. Lorsqu'un tel ensemble homologué est utilisé, le conducteur et le disjoncteur peuvent être dimensionnés directement selon le courant de charge réel sans la marge de charge continue de 125 % — bien que le disjoncteur lui-même doive encore être au moins égal au courant de charge.",
+    b80Short:"80 %", b100Short:"100 %",
+    termCapTitle:"La température des bornes prévaut.", termCapBody:"L'isolation du conducteur est nominale {insul}°C mais les bornes de l'équipement ne sont nominales qu'à {term}°C — selon la règle 4-006, l'ampacité est tirée de la colonne {used}°C, non de la nominale propre du conducteur.",
+    lblIncludeLedger:"Inclure le registre de calcul dans le rapport", lblIncludeSizes:"Inclure toutes les sections évaluées dans le rapport", lblIncludeLogo:"Inclure la marque OhmZone dans le rapport",
+    printBtnLabel:"🖨 Imprimer / Enregistrer en PDF", exportWordLabel:"📄 Exporter l'étude (Word)", exportBtnLabel:"📊 Exporter l'étude (Excel)",
+    lblUploadTemplate:"Modèle de rapport (.docx, facultatif)",
+    hintUploadTemplate:"Téléversez le modèle Word de votre entreprise pour habiller les exports. Le modèle doit contenir des espaces réservés en texte brut exactement comme indiqué, là où vous voulez insérer chaque valeur : {tag} {standard} {date} {loadA} {continuous} {insulTemp} {termTemp} {usedColumn} {material} {installation} {breakerDuty} {reqAmp} {chosenSize} {ampPerSet} {totalAmp} {sets} {breaker} {tableUsed}. Saisissez chaque balise d'un seul coup — le correcteur/la vérification orthographique de Word peut diviser une balise, l'empêchant d'être reconnue.",
+    templateLoadedMsg:"Modèle chargé : {name}", templateErrorMsg:"Impossible de lire ce fichier comme modèle Word — utilisation de la mise en page intégrée à la place.",
+    templateNoTagsFound:"aucun espace réservé OhmZone trouvé dans ce document. Ajoutez des balises telles que {tag}, {reqAmp}, {chosenSize} au modèle.",
+    templateTagsFound:"{n} espaces réservés sur {total} trouvés.", templateTagsMissing:"Absents (seront omis) : {list}.",
+    templateTagsUnknown:"Balises non reconnues qui s'afficheront comme «nom» : {list}.", templateExportOk:"Export du modèle terminé.",
+    ledgerTitle:"Registre de calcul", ledgerTag:"article par article",
+    ls1Title:"Ampacité requise selon le courant de charge", ls1Note:"Les charges continues, et les charges protégées par un disjoncteur standard à 80 %, exigent des conducteurs et dispositifs de surintensité dimensionnés à au moins 125 % du courant réel.",
+    loadLbl:"Courant de charge", factorLbl:"Facteur de dimensionnement", reqAmpLbl:"Ampacité requise",
+    continuousYes:"continue", continuousNo:"non continue", the125:"facteur de charge continue de 125 % s'applique", the100:"disjoncteur à 100 % — aucune marge de charge continue requise",
+    ls2Title:"Colonne de température applicable", ls2Note:"La colonne du tableau d'ampacité utilisée est la plus basse entre la nominale d'isolation du conducteur et la nominale des bornes de l'équipement — utiliser la nominale d'isolation supérieure alors que les bornes sont nominales plus basses surestimerait l'ampacité sécuritaire.",
+    insulLbl:"Isolation du conducteur", termLbl:"Bornes de l'équipement", usedColLbl:"Colonne utilisée",
+    ls3Title:"Sélection du tableau d'ampacité", ls3Note:"Le choix du tableau dépend du matériau du conducteur et de la méthode d'installation — canalisation/câble (≤3 conducteurs actifs) utilise le tableau 2 (Cu) / tableau 4 (Al); conducteur unique en air libre utilise le tableau 1 (Cu) / tableau 3 (Al), généralement à une ampacité plus élevée pour la même section.",
+    matLbl:"Matériau", installLbl:"Installation", tableLbl:"Tableau sélectionné", atColLbl:"à",
+    installRaceway:"≤3 conducteurs en canalisation/câble", installFreeair:"conducteur unique, air libre",
+    ls4Title:"Section du conducteur et ensembles parallèles", ls4NoteSingle:"La plus petite section listée dont l'ampacité atteint ou dépasse l'ampacité requise est sélectionnée.", ls4NoteParallel:"Le 750 kcmil est traité comme la plus grande section de conducteur unique pratique; au-delà, des ensembles supplémentaires en parallèle par phase sont utilisés plutôt qu'un conducteur unique plus grand, conformément à la pratique courante selon la règle 12-108 de la CSA C22.1 (les conducteurs en parallèle doivent être de même longueur, matériau, section, et terminés ensemble).",
+    isLimitLbl:"est la plus grande section de conducteur unique considérée.", setsReqLbl:"Ensembles requis", chosenSizeLbl:"Sélectionné", required:"requis",
+    ls5Title:"Calibre normalisé du dispositif de surintensité", ls5Note:"L'ampacité requise est arrondie au calibre de disjoncteur/fusible normalisé supérieur selon le tableau 13 / règle 14-104 de la CSA C22.1.",
+    nextStdLbl:"Prochain calibre normalisé",
+    sizesTitle:"Toutes les sections évaluées", szThSize:"Section", szThAmpSet:"Ampacité/ensemble", szThAmpTotal:"Ampacité totale", szThOk:"Conforme?",
+    mfrTitle:"Catalogues des fabricants — MCC / Appareillage / Tableau / Panneau", mfrThName:"Fabricant", mfrThProd:"Gammes de produits", mfrThLink:"Catalogue",
+    repInputData:"Données d'entrée", repResults:"Résultats", untitledTag:"(sans titre)", copper:"Cuivre", aluminum:"Aluminium",
+    yes:"Oui", no:"Non",
+    disclaimerLbl:"Avis",
+    disclaimerBody:"Outil de référence seulement. Les valeurs d'ampacité utilisées sont les chiffres couramment publiés des tableaux 2/4 de la CSA C22.1 pour ≤3 conducteurs actifs à 30°C ambiante; les valeurs du tableau 1/3 (air libre) sont une approximation dérivée, non tirée indépendamment. Vérifiez toujours auprès de l'édition en vigueur de la CSA C22.1 et des données du fabricant de l'équipement avant la conception finale. Cet outil n'évalue pas la correction de température ambiante au-delà de la base de 30°C, le déclassement pour groupement de conducteurs, la chute de tension, ni la tenue au court-circuit — ceux-ci doivent être vérifiés séparément.",
+    footerHtml:`<b>Notes sur la méthode et les données.</b> L'ampacité requise suit la <b>règle 8-104(6) de la CSA C22.1</b> : les charges continues, et les charges sur disjoncteurs standard à 80 %, sont dimensionnées à au moins 125 % du courant réel; les ensembles de disjoncteurs à 100 % peuvent être dimensionnés à 100 % du courant réel. La colonne de température d'ampacité applicable suit la <b>règle 4-006</b> — la plus basse entre la nominale d'isolation du conducteur et la nominale des bornes de l'équipement prévaut, peu importe l'isolation du conducteur réellement installée. Les valeurs d'ampacité sont les chiffres couramment publiés des <b>tableaux 2 (cuivre) / 4 (aluminium) de la CSA C22.1</b> pour 3 conducteurs actifs ou moins en canalisation ou câble à 30°C ambiante — des références techniques publiées confirment que ceux-ci correspondent au tableau 310.16 du NEC pour les sections les plus courantes, et sont utilisés ici sur cette base; vérifiez toujours la valeur exacte de l'édition en vigueur de la CSA C22.1 avant la conception finale. Les valeurs de <b>tableau 1 (cuivre) / tableau 3 (aluminium)</b> à conducteur unique en air libre sont <b>dérivées</b> en appliquant un facteur de majoration représentatif aux valeurs de base des tableaux 2/4 — il s'agit d'une approximation à des fins de planification seulement et doit être vérifiée directement auprès du tableau 1/3 pour une conception en air libre. Lorsque l'ampacité requise dépasse celle d'un seul conducteur de 750 kcmil, cet outil passe à des ensembles en parallèle par phase plutôt qu'à un conducteur unique plus grand, conformément à la pratique courante de la règle 12-108 de la CSA C22.1 (les conducteurs en parallèle doivent être identiques en longueur, matériau, section, et terminés ensemble) — vérifiez la règle exacte et tout déclassement additionnel pour conducteurs parallèles groupés. Le dimensionnement normalisé du disjoncteur/fusible arrondit au calibre supérieur selon le <b>tableau 13 / règle 14-104</b>. Cet outil n'évalue pas la correction de température ambiante au-delà de la base de 30°C, les facteurs de déclassement pour groupement de conducteurs, la chute de tension, la tenue au court-circuit, ni l'arc électrique — ceux-ci doivent être vérifiés séparément. Aide à la planification préliminaire seulement; la conception finale doit être vérifiée par un professionnel électricien qualifié selon l'édition en vigueur de la CSA C22.1 et l'autorité compétente.`
+  }
+,zh:{"titleH1":"低压设备电缆选型","titleSub":"至 MCC / 开关设备 / 配电盘 / 配电箱的馈线电缆选型——CSA C22.1 表 1–4","lblDwg":"图号","lblScale":"比例","lblMethod":"方法","lblRev":"版次","topDiscB":"仅作参考工具。","topDiscTxt":"载流量值是通常公布的 CSA C22.1 表 2/4 数据，适用于 30°C 环境下 ≤3 根载流导线——请对照现行版本核实确切规格，并对单根导线自由空气安装直接对照表 1/3，本工具对此使用推导近似值。最终选择必须由有资质电气专业人员审查。","loadExampleTxt":"加载算例","step1Title":"负荷","step1Small":"位号、电流、连续工作制","lblTag":"设备位号","lblLoadA":"负荷电流 (A)","lblContinuous":"这是连续负荷吗（运行 ≥3 h）？","hintStep1":"连续负荷，或由 80% 额定断路器保护的负荷，必须按 CSA C22.1 规则 8-104(6) 按实际电流的 125% 选型——无论负荷技术上是否运行 3 小时或更久，原理相同。","step2Title":"温度等级","step2Small":"导线绝缘与设备端子","lblInsulTemp":"导线绝缘额定温度","lblTermTemp":"设备端子额定值","hintStep2":"按 CSA C22.1 规则 4-006，如果导线绝缘额定温度高于其连接的设备端子，则两者中较低的温度决定所用的载流量列 — 90°C 绝缘导线连接 75°C 额定设备时，必须按 75°C 列选型。","step3Title":"材料与安装","step3Small":"铜/铝，线槽内或自由空气中","lblMat":"导线材料","lblInstall":"安装方法","hintStep3":"表 2（铜）/ 表 4（铝）适用于导管或电缆中 3 根或更少的载流导线——最常见的设备馈线情况。表 1 / 表 3 适用于自由空气中的单根导线，通常对相同规格允许更高的载流量。","step4Title":"过电流器件","step4Small":"80% 额定与 100% 额定断路器对比","lblBreakerType":"断路器额定容量","hintStep4":"标准（80% 额定）断路器是大多数配电盘的默认选择——它们仅被认证可连续加载至其额定值的 80%，这正是 125% 导线/断路器选型系数存在的原因。100% 额定断路器（一种经专门认证、更昂贵的断路器/外壳组合，通常仅见于较大壳架尺寸）可连续加载至其完整铭牌额定值，从而无需 125% 裕量。","resultTitle":"结果 — 推荐电缆","gaugeLbl":"推荐规格","lblStatReqAmp":"所需载流量","lblStatColumn":"所用载流量列","lblStatSets":"每相并联组数","lblStatAmpacity":"载流量（每组 / 总计）","lblStatBreaker":"标准断路器规格","lblStatTable":"所用表格","passTitle":"已找到推荐配置。","passBody":"{sets}× {size} 提供 {total} A，满足 {req} A 要求。","failTitle":"未找到配置。","failBody":"请输入负荷电流以确定电缆规格。","b80Title":"正在使用 80% 额定断路器。","b80Body":"这是大多数配电盘和开关柜中常见的标准断路器类型。它仅列为可连续运行至其额定值的 80%，因此根据 CSA C22.1 规则 8-104(6)，断路器和导线都必须按不小于连续负荷电流 125% 选型。","b100Title":"正在使用 100% 额定断路器。","b100Body":"100% 额定断路器（及其配套外壳/通风）经专门列名，可持续承载其全部铭牌额定值。使用此类列名组件时，导线和断路器可直接按实际负荷电流选型，无需 125% 连续负荷裕量——但断路器本身仍须至少等于负荷电流。","b80Short":"80% 额定","b100Short":"100% 额定","termCapTitle":"端子温度起决定作用。","termCapBody":"导线绝缘额定温度为 {insul}°C，但设备端子额定温度仅为 {term}°C——按 Rule 4-006，载流量取 {used}°C 列，而非导线自身的绝缘额定值。","lblIncludeLedger":"在报告中包含计算明细账","lblIncludeSizes":"在报告中包含所有已评估规格","lblIncludeLogo":"在报告中包含 OhmZone 品牌标志","printBtnLabel":"🖨 打印 / 保存为 PDF","exportWordLabel":"📄 导出研究 (Word)","exportBtnLabel":"📊 导出研究 (Excel)","lblUploadTemplate":"报告模板 (.docx，可选)","hintUploadTemplate":"上传您公司的 Word 模板，用其为导出文件加品牌。模板必须在您希望插入每个值的位置包含与所示完全一致的纯文本占位符：{tag} {standard} {date} {loadA} {continuous} {insulTemp} {termTemp} {usedColumn} {material} {installation} {breakerDuty} {reqAmp} {chosenSize} {ampPerSet} {totalAmp} {sets} {breaker} {tableUsed}。每个标签须一气呵成地输入，不得中断——Word 的自动更正/拼写检查可能把标签拆分到多个内部文本段中，导致无法识别。","templateLoadedMsg":"模板已加载：{name}","templateErrorMsg":"无法将此文件读取为 Word 模板——改用内置布局。","templateNoTagsFound":"本文档中未找到 OhmZone 占位符。向模板添加 {tag}、{reqAmp}、{chosenSize} 等标签。","templateTagsFound":"找到 {n} / {total} 个占位符。","templateTagsMissing":"不存在（将省略）：{list}。","templateTagsUnknown":"将显示为 «name» 的未识别标签：{list}。","templateExportOk":"模板导出完成。","ledgerTitle":"计算台账","ledgerTag":"逐条","ls1Title":"由负荷电流得出的所需载流量","ls1Note":"连续负荷，以及由标准 80% 额定断路器保护的负荷，要求导线和过电流装置的规格不小于实际电流的 125%。","loadLbl":"负荷电流","factorLbl":"选型系数","reqAmpLbl":"所需载流量","continuousYes":"连续","continuousNo":"非连续","the125":"适用 125% 连续负荷系数","the100":"100% 额定断路器 — 无需连续负荷裕量","ls2Title":"控制温度列","ls2Note":"所用载流量表列取导线绝缘等级和设备端子等级中的较低者——当端子等级较低时使用较高的绝缘等级会高估安全载流量。","insulLbl":"导线绝缘","termLbl":"设备端子","usedColLbl":"所用列","ls3Title":"载流量表选择","ls3Note":"表格选择取决于导线材料和安装方法——导管/电缆（≤3 CCC）使用表 2（Cu）/ 表 4（Al）；自由空气中单根导线使用表 1（Cu）/ 表 3（Al），通常相同规格载流量更高。","matLbl":"材料","installLbl":"安装","tableLbl":"所选表格","atColLbl":"于","installRaceway":"导管/电缆内 ≤3 根导线","installFreeair":"单根导线，自由空气中","ls4Title":"导线规格 &amp; 并联组数","ls4NoteSingle":"选择其载流量满足或超过所需载流量的最小认证规格。","ls4NoteParallel":"750 kcmil 被视为实际可用的最大单根导线；超过该规格时，按 CSA C22.1 Rule 12-108 下的常见做法，改用每相增加并联组，而不是更大的单根导线（并联导线必须长度、材料、规格相同并共同端接）。","isLimitLbl":"是所考虑的最大单根导线规格。","setsReqLbl":"所需组数","chosenSizeLbl":"已选","required":"所需","ls5Title":"标准过电流保护装置规格","ls5Note":"所需载流量按 CSA C22.1 表 13 / 规则 14-104 向上取整到下一个标准断路器/熔断器额定值。","nextStdLbl":"下一标准额定值","sizesTitle":"已评估全部规格","szThSize":"规格","szThAmpSet":"载流量/组","szThAmpTotal":"总载流量","szThOk":"满足要求？","mfrTitle":"制造商目录 — MCC / 开关设备 / 配电盘 / 配电箱","mfrThName":"制造商","mfrThProd":"产品线","mfrThLink":"目录","repInputData":"输入数据","repResults":"结果","untitledTag":"（未命名）","copper":"铜","aluminum":"铝","yes":"是","no":"否","disclaimerLbl":"免责声明","disclaimerBody":"仅作参考工具。所用载流量值为常用公布的 CSA C22.1 表 2/4 数值，适用于 30°C 环境温度下 ≤3 根载流导线；表 1/3（自由空气）值为推导近似值，未经独立溯源。最终设计前务必对照 CSA C22.1 现行版本和设备制造商数据核实。本工具不评估 30°C 基准以外的环境温度修正、导线成束/成组降容、电压降或短路耐受能力——这些必须单独校核。","footerHtml":"<b>方法 &amp; 数据说明。</b> 所需载流量遵循 <b>CSA C22.1 Rule 8-104(6)</b>：连续负荷，以及标准 80% 额定断路器上的负荷，按不小于实际电流的 125% 选型；100% 额定断路器组件可按实际电流的 100% 选型。起决定作用的载流量温度列遵循 <b>Rule 4-006</b> — 导线绝缘额定值与设备端子额定值中较低者起决定作用，无论实际安装的是何种导线绝缘。载流量值为常见的 <b>CSA C22.1 Table 2（铜）/ Table 4（铝）</b>数值，适用于 30°C 环境温度下线槽或电缆中 3 根或更少的载流导线 — 已公布的技术指导确认，对于最常见规格，这些数值与 NEC Table 310.16 一致，此处在此基础上使用；最终设计前务必核实确切的 CSA C22.1 版本数值。<b>Table 1（铜）/ Table 3（铝）</b>单根导线自由空气值是通过对 Table 2/4 基准值应用代表性提升系数<b>推导</b>得出的 — 这仅为规划近似，自由空气设计必须直接对照 Table 1/3 核实。当所需载流量超过单根 750 kcmil 导线的载流量时，本工具改用每相并联组，而不是更大的单根导线，这与常见的 CSA C22.1 Rule 12-108 做法一致（并联导线必须长度、材料、规格相同并共同端接）— 请核实确切规则以及成组并联导线的任何额外降额。标准断路器/熔断器选型按 <b>Table 13 / Rule 14-104</b> 向上取至下一额定值。本工具不评估 30°C 基准以外的环境温度修正、导线成束/成组降额系数、电压降、短路耐受或电弧闪光 — 这些必须单独校核。仅为初步规划辅助工具；最终设计必须由有资质的电气专业人员对照现行 CSA C22.1 版本和主管机构核实。"},es:{"titleH1":"Selección de cables para equipos de BT","titleSub":"Dimensionamiento del cable alimentador a MCC / aparamenta / tablero / panel: Tablas 1–4 de CSA C22.1","lblDwg":"N.º de plano","lblScale":"Escala","lblMethod":"Método","lblRev":"Rev","topDiscB":"Solo herramienta de referencia.","topDiscTxt":"Los valores de ampacidad son las cifras comúnmente publicadas de CSA C22.1 Tabla 2/4 para ≤3 conductores portadores de corriente a 30°C ambiente — verifique con la edición vigente el calibre exacto, y directamente con la Tabla 1/3 para instalaciones de un solo conductor al aire libre, donde esta herramienta usa una aproximación derivada. La selección final debe ser revisada por un profesional eléctrico calificado.","loadExampleTxt":"Cargar ejemplo","step1Title":"Carga","step1Small":"Etiqueta, corriente, servicio continuo","lblTag":"Etiqueta de equipo","lblLoadA":"Corriente de carga (A)","lblContinuous":"¿Es una carga continua (funciona ≥3 h)?","hintStep1":"Una carga continua, o una carga protegida por un interruptor automático clasificado al 80%, debe dimensionarse al 125% de la corriente real según CSA C22.1 Regla 8-104(6) — es el mismo principio funcione o no técnicamente la carga 3 horas o más.","step2Title":"Clasificaciones de temperatura","step2Small":"Aislamiento del conductor frente a terminales del equipo","lblInsulTemp":"Clasificación del aislamiento del conductor","lblTermTemp":"Clasificación de terminales del equipo","hintStep2":"Según la Regla 4-006 de CSA C22.1, si el aislamiento del conductor tiene una temperatura nominal mayor que los terminales del equipo donde se conecta, la MENOR de las dos temperaturas rige la columna de ampacidad utilizada — un conductor con aislamiento de 90°C que termina en un equipo nominal de 75°C debe dimensionarse desde la columna de 75°C.","step3Title":"Material e instalación","step3Small":"Cobre/aluminio, en canalización o al aire libre","lblMat":"Material del conductor","lblInstall":"Método de instalación","hintStep3":"La Tabla 2 (cobre) / Tabla 4 (aluminio) se aplican a 3 o menos conductores portadores de corriente en un conducto o cable: el caso más común de alimentador de equipo. La Tabla 1 / Tabla 3 se aplican a un solo conductor en aire libre y generalmente permiten una mayor ampacidad para el mismo tamaño.","step4Title":"Dispositivo de sobrecorriente","step4Small":"Interruptor automático de 80% nominal frente a uno de 100% nominal","lblBreakerType":"Capacidad nominal del interruptor automático","hintStep4":"Los interruptores automáticos estándar (clasificados al 80%) son la opción predeterminada en la mayoría de los tableros: solo están listados para carga continua hasta el 80% de su valor nominal, por lo que existe el factor de dimensionamiento del 125% para conductores/interruptores. Los interruptores clasificados al 100% (una combinación interruptor/gabinete especialmente listada y más costosa, común solo en tamaños de marco mayores) pueden cargarse continuamente hasta su valor nominal completo de placa, eliminando la necesidad del margen del 125%.","resultTitle":"Resultado — Cable recomendado","gaugeLbl":"Tamaño recomendado","lblStatReqAmp":"Ampacidad requerida","lblStatColumn":"Columna de ampacidad usada","lblStatSets":"Conjuntos en paralelo por fase","lblStatAmpacity":"Ampacidad (por juego / total)","lblStatBreaker":"Tamaño estándar de interruptor automático","lblStatTable":"Tabla utilizada","passTitle":"Configuración recomendada encontrada.","passBody":"{sets}× {size} proporciona {total} A, cumpliendo el requisito de {req} A.","failTitle":"No se encontró ninguna configuración.","failBody":"Ingrese una corriente de carga para dimensionar el cable.","b80Title":"Interruptor automático de 80% nominal en uso.","b80Body":"Este es el tipo de interruptor automático estándar que se encuentra en la mayoría de los paneles y tableros de distribución. Solo está listado para operación continua hasta el 80% de su clasificación, por lo que, según la Regla 8-104(6) de CSA C22.1, tanto el interruptor automático como el conductor deben dimensionarse a no menos del 125% de la corriente de carga continua.","b100Title":"Interruptor automático de 100% nominal en uso.","b100Body":"Un interruptor automático clasificado al 100% (y su envolvente/ventilación correspondiente) está específicamente listado para llevar continuamente toda su clasificación de placa. Cuando se usa un conjunto listado de este tipo, el conductor y el interruptor automático pueden dimensionarse directamente según la corriente real de carga sin el margen del 125% por carga continua — aunque el interruptor automático en sí debe seguir siendo al menos igual a la corriente de carga.","b80Short":"80% nominal","b100Short":"100% nominal","termCapTitle":"La temperatura del terminal rige.","termCapBody":"El aislamiento del conductor tiene una clasificación de {insul}°C, pero los terminales del equipo solo están clasificados a {term}°C; según la Rule 4-006, la ampacidad se toma de la columna de {used}°C, no de la clasificación del aislamiento del propio conductor.","lblIncludeLedger":"Incluir el registro de cálculo en el informe","lblIncludeSizes":"Incluir todos los tamaños evaluados en el informe","lblIncludeLogo":"Incluir la marca OhmZone en el informe","printBtnLabel":"🖨 Imprimir / Guardar como PDF","exportWordLabel":"📄 Exportar estudio (Word)","exportBtnLabel":"📊 Exportar estudio (Excel)","lblUploadTemplate":"Plantilla de informe (.docx, opcional)","hintUploadTemplate":"Suba la plantilla de Word de su empresa para aplicar su marca a las exportaciones. La plantilla debe contener marcadores de texto sin formato exactamente como se muestran, donde desee insertar cada valor: {tag} {standard} {date} {loadA} {continuous} {insulTemp} {termTemp} {usedColumn} {material} {installation} {breakerDuty} {reqAmp} {chosenSize} {ampPerSet} {totalAmp} {sets} {breaker} {tableUsed}. Escriba cada etiqueta de una sola vez sin interrupción: la autocorrección y la revisión ortográfica de Word pueden dividir una etiqueta entre fragmentos internos, lo que impide reconocerla.","templateLoadedMsg":"Plantilla cargada: {name}","templateErrorMsg":"No se pudo leer este archivo como plantilla de Word; se usará el diseño integrado.","templateNoTagsFound":"No se encontraron marcadores de OhmZone en este documento. Agregue etiquetas como {tag}, {reqAmp}, {chosenSize} a la plantilla.","templateTagsFound":"Se encontraron {n} de {total} marcadores.","templateTagsMissing":"No presente (se omitirá): {list}.","templateTagsUnknown":"Etiquetas no reconocidas que se mostrarán como «name»: {list}.","templateExportOk":"Exportación de plantilla completada.","ledgerTitle":"Registro de cálculo","ledgerTag":"cláusula por cláusula","ls1Title":"Ampacidad requerida a partir de la corriente de carga","ls1Note":"Las cargas continuas, y las cargas protegidas por un interruptor automático estándar clasificado al 80%, requieren conductores y dispositivos de sobrecorriente dimensionados a no menos del 125% de la corriente real.","loadLbl":"Corriente de carga","factorLbl":"Factor de dimensionamiento","reqAmpLbl":"Ampacidad requerida","continuousYes":"continuo","continuousNo":"no continuo","the125":"Se aplica el factor de 125% para carga continua","the100":"Interruptor automático de 100% nominal — no se necesita margen para carga continua","ls2Title":"Columna de temperatura gobernante","ls2Note":"La columna de la tabla de ampacidad utilizada es la menor entre la clasificación de aislamiento del conductor y la clasificación del terminal del equipo: usar la clasificación de aislamiento más alta cuando los terminales tienen una clasificación menor sobreestimaría la ampacidad segura.","insulLbl":"Aislamiento del conductor","termLbl":"Terminales del equipo","usedColLbl":"Columna usada","ls3Title":"Selección de tabla de ampacidad","ls3Note":"La selección de tabla depende del material del conductor y del método de instalación: conducto/cable (≤3 CCC) usa la Tabla 2 (Cu) / Tabla 4 (Al); un solo conductor en aire libre usa la Tabla 1 (Cu) / Tabla 3 (Al), normalmente con mayor ampacidad para el mismo tamaño.","matLbl":"Material","installLbl":"Instalación","tableLbl":"Tabla seleccionada","atColLbl":"en","installRaceway":"≤3 conductores en canalización/cable","installFreeair":"conductor único, aire libre","ls4Title":"Calibre del conductor &amp; conjuntos en paralelo","ls4NoteSingle":"Se selecciona el tamaño listado más pequeño cuya ampacidad cumple o supera la ampacidad requerida.","ls4NoteParallel":"750 kcmil se considera el conductor individual práctico más grande; más allá de ese tamaño, se utilizan conjuntos adicionales en paralelo por fase en lugar de un conductor individual más grande, según la práctica habitual conforme a CSA C22.1, regla 12-108 (los conductores en paralelo deben tener la misma longitud, material y tamaño, y terminarse juntos).","isLimitLbl":"es el tamaño de conductor único más grande considerado.","setsReqLbl":"Conjuntos requeridos","chosenSizeLbl":"Seleccionado","required":"requerido","ls5Title":"Tamaño estándar del dispositivo de sobrecorriente","ls5Note":"La ampacidad requerida se redondea hacia arriba al siguiente valor nominal estándar de interruptor/fusible según CSA C22.1 Tabla 13 / Regla 14-104.","nextStdLbl":"Siguiente valor nominal estándar","sizesTitle":"Todos los tamaños evaluados","szThSize":"Tamaño","szThAmpSet":"Ampacidad/juego","szThAmpTotal":"Ampacidad total","szThOk":"¿Cumple lo requerido?","mfrTitle":"Catálogos de fabricantes — MCC / aparamenta / tablero de distribución / panel","mfrThName":"Fabricante","mfrThProd":"Líneas de producto","mfrThLink":"Catálogo","repInputData":"Datos de entrada","repResults":"Resultados","untitledTag":"(sin título)","copper":"Cobre","aluminum":"Aluminio","yes":"Sí","no":"No","disclaimerLbl":"Aviso legal","disclaimerBody":"Solo herramienta de referencia. Los valores de ampacidad utilizados son las cifras comúnmente publicadas de las Tablas 2/4 de CSA C22.1 para ≤3 conductores portadores de corriente a 30°C ambiente; los valores de las Tablas 1/3 (aire libre) son una aproximación derivada, sin fuente independiente. Verifique siempre con la edición vigente de CSA C22.1 y los datos del fabricante del equipo antes del diseño final. Esta herramienta no evalúa la corrección por temperatura ambiente más allá de la base de 30°C, la reducción por agrupamiento de conductores, la caída de tensión ni la resistencia al cortocircuito: estos deben verificarse por separado.","footerHtml":"<b>Método &amp; notas de datos.</b> La ampacidad requerida sigue <b>CSA C22.1, regla 8-104(6)</b>: las cargas continuas, y las cargas en interruptores automáticos estándar de 80% nominal, se dimensionan a no menos del 125% de la corriente real; los conjuntos de interruptor automático de 100% nominal pueden dimensionarse al 100% de la corriente real. La columna de temperatura de ampacidad aplicable sigue la <b>regla 4-006</b>: rige el menor entre el valor nominal del aislamiento del conductor y el valor nominal del terminal del equipo, independientemente del aislamiento del conductor realmente instalado. Los valores de ampacidad son las cifras comúnmente publicadas de <b>CSA C22.1 Tabla 2 (cobre) / Tabla 4 (aluminio)</b> para 3 o menos conductores portadores de corriente en canalización o cable a 30°C de temperatura ambiente: la orientación técnica publicada confirma que coinciden con NEC Tabla 310.16 para los tamaños más comunes, y aquí se usan sobre esa base; verifique siempre el valor exacto de la edición de CSA C22.1 antes del diseño final. Los valores al aire libre de un solo conductor de la <b>Tabla 1 (cobre) / Tabla 3 (aluminio)</b> se <b>derivan</b> aplicando un factor de aumento representativo a los valores base de la Tabla 2/4: esto es una aproximación solo para planificación y debe verificarse directamente contra la Tabla 1/3 para un diseño al aire libre. Cuando la ampacidad requerida supera la ampacidad de un solo conductor de 750 kcmil, esta herramienta pasa a conjuntos en paralelo por fase en lugar de un conductor individual más grande, en consonancia con la práctica habitual de CSA C22.1, regla 12-108 (los conductores en paralelo deben ser idénticos en longitud, material y tamaño, y terminarse juntos): verifique la regla exacta y cualquier reducción adicional para conductores en paralelo agrupados. El dimensionamiento estándar de interruptor automático/fusible redondea hacia arriba al siguiente valor nominal según la <b>Tabla 13 / regla 14-104</b>. Esta herramienta no evalúa la corrección por temperatura ambiente más allá de la base de 30°C, los factores de reducción por agrupamiento de conductores, la caída de tensión, la capacidad de cortocircuito ni el arco eléctrico: estos deben verificarse por separado. Ayuda de planificación preliminar solamente; el diseño final debe ser verificado por un profesional eléctrico calificado contra la edición vigente de CSA C22.1 y la autoridad competente."}};
+
+function applyStaticI18n(){
+  const L = UI[currentLang];
+  document.querySelectorAll('[placeholder^="e.g."]').forEach(function(el){if(!el.dataset.ozPh)el.dataset.ozPh=el.getAttribute('placeholder');var t=el.dataset.ozPh;var M={'e.g. Your company':{fr:'ex. : Votre entreprise',zh:'例如：您的公司',es:'ej.: Su empresa'},'e.g. Tray CT-104 fill check':{fr:'ex. : Chemin de câbles CT-104',zh:'例如：桥架 CT-104 填充校核',es:'ej.: Bandeja CT-104'},'e.g. Substation grounding grid':{fr:'ex. : Grille de mise à la terre du poste',zh:'例如：变电站接地网',es:'ej.: Malla de puesta a tierra de la subestación'},'e.g. Main substation grid':{fr:'ex. : Grille principale du poste',zh:'例如：主变电站接地网',es:'ej.: Malla principal de la subestación'}};el.setAttribute('placeholder',(M[t]&&M[t][currentLang])||(currentLang==='fr'?t.replace('e.g.','ex. :'):currentLang==='zh'?t.replace('e.g.','例如：'):currentLang==='es'?t.replace('e.g.','ej.:'):t));});
+  $('titleH1').textContent=L.titleH1; $('titleSub').textContent=L.titleSub;
+  $('lblDwg').textContent=L.lblDwg; $('lblScale').textContent=L.lblScale; $('lblMethod').textContent=L.lblMethod; $('lblRev').textContent=L.lblRev;
+  $('topDiscB').textContent=L.topDiscB; $('topDiscTxt').textContent=L.topDiscTxt;
+  $('loadExampleTxt').textContent=L.loadExampleTxt;
+  $('step1Title').childNodes[0].textContent=L.step1Title+' '; $('step1Small').textContent=L.step1Small;
+  $('lblTag').textContent=L.lblTag; renderLoadLabels(); $('lblContinuous').textContent=L.lblContinuous;
+  $('hintStep1').innerHTML=L.hintStep1;
+  $('step2Title').childNodes[0].textContent=L.step2Title+' '; $('step2Small').textContent=L.step2Small;
+  $('lblInsulTemp').textContent=L.lblInsulTemp; $('lblTermTemp').textContent=L.lblTermTemp; $('hintStep2').innerHTML=L.hintStep2;
+  $('step3Title').childNodes[0].textContent=L.step3Title+' '; $('step3Small').textContent=L.step3Small;
+  $('lblMat').textContent=L.lblMat; $('lblInstall').textContent=L.lblInstall; $('hintStep3').textContent=L.hintStep3;
+  $('step4Title').childNodes[0].textContent=L.step4Title+' '; $('step4Small').textContent=L.step4Small;
+  $('lblBreakerType').textContent=L.lblBreakerType; $('hintStep4').textContent=L.hintStep4;
+  $('resultTitle').textContent=L.resultTitle; $('gaugeLbl').textContent=L.gaugeLbl;
+  $('lblStatReqAmp').textContent=L.lblStatReqAmp; $('lblStatColumn').textContent=L.lblStatColumn; $('lblStatSets').textContent=L.lblStatSets;
+  $('lblStatAmpacity').textContent=L.lblStatAmpacity; $('lblStatBreaker').textContent=L.lblStatBreaker; $('lblStatTable').textContent=L.lblStatTable;
+  $('lblIncludeLedger').textContent=L.lblIncludeLedger; $('lblIncludeSizes').textContent=L.lblIncludeSizes; $('lblIncludeLogo').textContent=L.lblIncludeLogo;
+  $('printBtn').textContent=L.printBtnLabel; $('exportWordBtn').textContent=L.exportWordLabel; $('exportExcelBtn').textContent=L.exportBtnLabel;
+  $('lblUploadTemplate').textContent=L.lblUploadTemplate; $('hintUploadTemplate').textContent=L.hintUploadTemplate;
+  $('ledgerTitle').textContent=L.ledgerTitle; $('ledgerTag').textContent=L.ledgerTag;
+  $('sizesTitle').textContent=L.sizesTitle; $('szThSize').textContent=L.szThSize; $('szThAmpSet').textContent=L.szThAmpSet;
+  $('szThAmpTotal').textContent=L.szThAmpTotal; $('szThOk').textContent=L.szThOk;
+  $('mfrTitle').textContent=L.mfrTitle; $('mfrThName').textContent=L.mfrThName; $('mfrThProd').textContent=L.mfrThProd; $('mfrThLink').textContent=L.mfrThLink;
+  $('footerNote').innerHTML=L.footerHtml;
+  renderMfrTable();
+}
+
+function setLang(lang){
+  currentLang = lang;
+  $('btn-en').classList.toggle('active', lang==='en');
+  $('btn-fr').classList.toggle('active', lang==='fr');$('btn-zh').classList.toggle('active', lang==='zh');$('btn-es').classList.toggle('active', lang==='es');
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
+  applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang !== 'en') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
+  recalc();
+}
+(function(){
+  let saved='en';
+  try{ saved=localStorage.getItem('ohmzone-lang')||'en'; }catch(e){}
+  setLang(saved);
+})();
+</script>
+<div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;" data-oz-foot="© 2026 OhmZone. All rights reserved.">© 2026 OhmZone. Todos los derechos reservados.</div>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en],.seo-related [data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Localized file picker: native <input type=file> text follows the browser/OS language, not the page language, so hide it behind a custom button. */
+(function(){
+  var T={en:{choose:'Choose file',none:'No file chosen'},fr:{choose:'Choisir un fichier',none:'Aucun fichier choisi'},zh:{choose:'选择文件',none:'未选择文件'},es:{choose:'Elegir archivo',none:'Ning\u00fan archivo elegido'}};
+  function lang(){var l='en';try{l=(document.documentElement.lang||localStorage.getItem('ohmzone-lang')||'en').slice(0,2);}catch(e){}return T[l]?l:'en';}
+  var btn=document.getElementById('templateFileBtn'),name=document.getElementById('templateFileName'),inp=document.getElementById('templateFile');
+  if(!btn||!name||!inp)return;
+  function upd(){var t=T[lang()];btn.textContent=t.choose;inp.setAttribute('aria-label',t.choose+' (.docx)');if(!inp.files||!inp.files.length)name.textContent=t.none;}
+  btn.addEventListener('click',function(){inp.click();});
+  inp.addEventListener('change',function(){name.textContent=(inp.files&&inp.files.length)?inp.files[0].name:T[lang()].none;});
+  new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  upd();
+})();
+</script>
+
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>

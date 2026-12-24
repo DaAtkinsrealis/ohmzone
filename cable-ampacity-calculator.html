@@ -1,11 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<html lang="en"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cable Ampacity Calculator — CSA C22.1 Tables 1–5</title>
 <meta name="description" content="Cable ampacity per CSA C22.1 Tables 1–5: base ampacity with Table 5A/5C correction factors, terminal temperature limits and Rule 14-104 sizing. CEC ampacity calculator for Canada using CSA C22.1 Tables 1-5.">
-<link rel="canonical" href="https://www.ohmzone.space/cable-ampacity-calculator.html">
+<link rel="canonical" href="https://www.ohmzone.space/cable-ampacity-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/cable-ampacity-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/cable-ampacity-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/cable-ampacity-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/cable-ampacity-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/cable-ampacity-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OhmZone">
 <meta property="og:title" content="Cable Ampacity Calculator — CSA C22.1 Tables 1–5">
@@ -16,10 +37,10 @@
 <meta property="og:image:height" content="545">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Cable Ampacity Calculator — CSA C22.1 Tables 1–5">
-<meta name="twitter:description" content="Cable ampacity per CSA C22.1 Tables 1–5: base ampacity with Table 5A/5C correction factors, terminal temperature limits and Rule 14-104 sizing.">
+<meta name="twitter:description" content="Cable ampacity per CSA C22.1 Tables 1–5: base ampacity with Table 5A/5C correction factors, terminal temperature limits and Rule 14-104 sizing. CEC ampacity calculator for Canada using CSA C22.1 Tables 1-5.">
 <meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cable Ampacity Calculator — CSA C22.1 Tables 1–5","url":"https://www.ohmzone.space/cable-ampacity-calculator.html","description":"Cable ampacity per CSA C22.1 Tables 1–5: base ampacity with Table 5A/5C correction factors, terminal temperature limits and Rule 14-104 sizing."}</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cable Ampacity Calculator — CSA C22.1 Tables 1–5","url":"https://www.ohmzone.space/cable-ampacity-calculator.html","description":"Cable ampacity per CSA C22.1 Tables 1–5: base ampacity with Table 5A/5C correction factors, terminal temperature limits and Rule 14-104 sizing. CEC ampacity calculator for Canada using CSA C22.1 Tables 1-5.","inLanguage":"en","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -29,7 +50,7 @@
 <meta name="apple-mobile-web-app-title" content="OhmZone">
 <meta name="theme-color" content="#0a1728">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
   :root{
@@ -216,8 +237,8 @@
   }
 
   .lang-switch{display:flex;align-items:center;background:var(--navy-900);border:1px solid var(--navy-800);border-radius:16px;padding:3px;gap:2px;font-family:'IBM Plex Mono';font-size:11px;}
-  .lang-switch button{border:none;background:transparent;color:#B7C6D8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
-  .lang-switch button.active{background:var(--blue);color:#04101c;font-weight:700;}
+  .lang-switch button, .lang-switch a {border:none;background:transparent;color:#B7C6D8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+  .lang-switch button.active, .lang-switch a.active {background:var(--blue);color:#04101c;font-weight:700;}
   .home-link{font-family:'IBM Plex Mono';font-size:11px;color:#7C90A8;text-decoration:none;border-bottom:1px dotted #7C90A8;}
   .home-link:hover{color:var(--copper-soft);}
   .brand-row{display:flex;align-items:center;justify-content:space-between;}
@@ -275,8 +296,8 @@ select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 *{box-sizing:border-box}
 img,svg{max-width:100%}
 </style>
-<script defer src="/_vercel/insights/script.js"></script>
-<!--seo20261220--><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/cable-ampacity-calculator.html?lang=en"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/cable-ampacity-calculator.html?lang=fr"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/cable-ampacity-calculator.html?lang=zh"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/cable-ampacity-calculator.html?lang=es"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/cable-ampacity-calculator.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cable Ampacity — CEC Tables 1–5", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "url": "https://www.ohmzone.space/cable-ampacity-calculator.html", "description": "Cable ampacity per CSA C22.1 Tables 1–5: base ampacity with Table 5A/5C correction factors, terminal temperature limits and Rule 14-104 sizing.", "inLanguage": ["en", "fr", "zh-CN", "es"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "isPartOf": {"@type": "WebSite", "name": "OhmZone", "url": "https://www.ohmzone.space/"}}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script></head>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cable Ampacity — CEC Tables 1–5","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/cable-ampacity-calculator.html","description":"Cable ampacity per CSA C22.1 Tables 1–5: base ampacity with Table 5A/5C correction factors, terminal temperature limits and Rule 14-104 sizing. CEC ampacity calculator for Canada using CSA C22.1 Tables 1-5.","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"en"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/","inLanguage":"en"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
 <body>
 <div class="app">
 
@@ -291,10 +312,10 @@ img,svg{max-width:100%}
       </div>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-      <a class="home-link no-print" href="index.html">← OhmZone</a>
+      <a class="home-link no-print" href="/">← OhmZone</a>
       <div class="lang-switch no-print" role="group" aria-label="Language">
-        <button type="button" id="btn-en" class="active" onclick="setLang('en')">EN</button>
-        <button type="button" id="btn-fr" onclick="setLang('fr')">FR</button><button type="button" id="btn-zh" onclick="setLang('zh')">中文</button><button type="button" id="btn-es" onclick="setLang('es')">ES</button>
+        <a id="btn-en" class="active" href="/cable-ampacity-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}" aria-current="true">EN</a>
+        <a id="btn-fr" href="/fr/cable-ampacity-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" href="/zh/cable-ampacity-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" href="/es/cable-ampacity-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
       </div>
     </div>
     <div class="steps" id="stepNav"></div>
@@ -310,8 +331,8 @@ img,svg{max-width:100%}
     <div class="panel" id="panel-0">
       <div class="panel-head">
         <div class="eyebrow" id="p0-eyebrow">01 · Reference</div>
-        <h1 id="p0-h1">Cable Ampacity — Lookup &amp; Correction</h1>
-        <p id="p0-intro">Look up the base ampacity of a conductor from CSA C22.1 Tables 1–5, then correct it for ambient temperature (Table 5A) and the number of current-carrying conductors (Table 5C).</p>
+        <h1 id="p0-h1">Cable Ampacity — Lookup &amp; Correction</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">Last updated: <time datetime="2026-12-22">2026-12-22</time></p>
+        <p id="p0-intro">Look up the base ampacity of a conductor from CSA C22.1 Tables 1–5, then correct it for ambient temperature (Table 5A) and the number of current-carrying conductors (Table 5C).</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Often used together</h2><p>Pair this calculator with <a href="/lv-cable-selection-calculator.html">LV Equipment Cable Selection</a>, <a href="/conduit-fill-calculator.html">Conduit Fill Calculator</a>, <a href="/mv-transformer-cable-calculator.html">MV Transformer — Primary Cable Sizing</a> and <a href="/battery-sizing-calculator.html">Battery Bank Sizing</a>. For adjacent checks, see <a href="/grounding-calculator.html">Grounding system design — IEEE 80-2013</a>, <a href="/harmonic-emission-calculator.html">Harmonic Emission Assessment</a> and <a href="/motor-circuit-calculator.html">⚡ Motor Circuit (electrical)</a>.</p></section>
       </div>
 
       <div class="card">
@@ -327,7 +348,7 @@ img,svg{max-width:100%}
         <p id="p0-pd">Corrected ampacity = base ampacity × Table 5A factor × Table 5C factor. With parallel sets, the total ampacity is the per-set corrected ampacity × the number of sets.</p>
         <div class="table-wrap" style="max-height:none;">
           <table>
-            <tr><th id="p0-th1">Table 5A — ambient °C</th><th>60 °C</th><th>75 °C</th><th>90 °C</th></tr>
+            <tbody><tr><th id="p0-th1">Table 5A — ambient °C</th><th>60 °C</th><th>75 °C</th><th>90 °C</th></tr>
             <tr><td>21–25</td><td>1.08</td><td>1.05</td><td>1.04</td></tr>
             <tr><td>26–30</td><td>1.00</td><td>1.00</td><td>1.00</td></tr>
             <tr><td>31–35</td><td>0.91</td><td>0.94</td><td>0.96</td></tr>
@@ -337,18 +358,18 @@ img,svg{max-width:100%}
             <tr><td>51–55</td><td>0.41</td><td>0.67</td><td>0.76</td></tr>
             <tr><td>56–60</td><td>—</td><td>0.58</td><td>0.71</td></tr>
             <tr><td>61–70</td><td>—</td><td>0.33</td><td>0.58</td></tr>
-          </table>
+          </tbody></table>
         </div>
         <p style="margin-top:12px;" id="p0-pe">The factor is taken from the band containing the ambient temperature, using the band's upper temperature (e.g. 47 °C uses the 46–50 °C row). “—” means the conductor cannot be used at that ambient temperature with that insulation rating.</p>
         <div class="table-wrap" style="max-height:none;margin-top:14px;">
           <table>
-            <tr><th id="p0-th2">Table 5C — current-carrying conductors</th><th id="p0-th3">Factor</th></tr>
+            <tbody><tr><th id="p0-th2">Table 5C — current-carrying conductors</th><th id="p0-th3">Factor</th></tr>
             <tr><td>1–3</td><td>1.00</td></tr>
             <tr><td>4–6</td><td>0.80</td></tr>
             <tr><td>7–24</td><td>0.70</td></tr>
             <tr><td>25–42</td><td>0.60</td></tr>
             <tr><td>43+</td><td>0.50</td></tr>
-          </table>
+          </tbody></table>
         </div>
       </div>
 
@@ -356,13 +377,13 @@ img,svg{max-width:100%}
         <h3 id="p0-h3c">Rules applied by this tool</h3>
         <div class="table-wrap" style="max-height:none;">
           <table>
-            <tr><th id="p0-th4">Rule</th><th id="p0-th5">What it does here</th></tr>
+            <tbody><tr><th id="p0-th4">Rule</th><th id="p0-th5">What it does here</th></tr>
             <tr><td class="mono">4-004</td><td id="p0-r4004">Base ampacity tables are for 30 °C ambient and not more than 3 current-carrying conductors.</td></tr>
             <tr><td class="mono">4-006</td><td id="p0-r4006">Governing column = min(insulation rating, termination rating); corrected ampacity is capped at the termination-column ampacity.</td></tr>
             <tr><td class="mono">4-028(2)</td><td id="p0-r4028">On a 3-phase 4-wire system with non-linear loads, the neutral counts as a current-carrying conductor (triplen harmonics) — the tool adds 1 to the Table 5C conductor count.</td></tr>
             <tr><td class="mono">8-104</td><td id="p0-r8104">Continuous loads are assessed at 125% of the load current: required ampacity = load × 1.25.</td></tr>
             <tr><td class="mono">14-104</td><td id="p0-r14104">Overcurrent protection for small copper conductors is capped at 15 A (14 AWG), 20 A (12 AWG) and 30 A (10 AWG).</td></tr>
-          </table>
+          </tbody></table>
         </div>
       </div>
 
@@ -706,7 +727,7 @@ const STEPS_I18N = {
     {label:"Référence", sub:"Tableaux 1 à 5 et règles"},
     {label:"Conducteur et installation", sub:"Matériau · section · températures"},
     {label:"Facteurs de correction", sub:"Tableau 5A · Tableau 5C"},
-    {label:"Résultats et rapport", sub:"Export PDF / Excel"}
+    {label:"Résultats et rapport", sub:"Exporter PDF / Excel"}
   ],
   zh:[{label:"参考",sub:"表 1–5 与规则"},{label:"导线与安装",sub:"材料 · 规格 · 额定温度"},{label:"修正系数",sub:"表 5A · 表 5C"},{label:"结果与报告",sub:"导出 PDF / Excel"}],
   es:[{label:"Referencia",sub:"Tablas 1–5 y reglas"},{label:"Conductor e instalación",sub:"Material · calibre · temperaturas nominales"},{label:"Factores de corrección",sub:"Tabla 5A · Tabla 5C"},{label:"Resultados e informe",sub:"Exportar PDF / Excel"}]
@@ -1359,7 +1380,7 @@ goStep(0);
   setLang(saved);
 })();
 </script>
-<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en],.seo-related [data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en],.seo-related [data-en],.oz-site-nav [data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});var _rn=document.querySelector('.seo-related');if(_rn)_rn.setAttribute('aria-label',{en:'Related calculators',fr:'Calculateurs connexes',zh:'相关计算器',es:'Calculadoras relacionadas'}[l]||'Related calculators');}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
 <!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
 <script>
 (function(){
@@ -1439,6 +1460,35 @@ goStep(0);
   else init();
 })();
 </script>
-<div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></div>
-<nav class="seo-related" aria-label="Related calculators" style="max-width:1040px;margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25)"><h2 style="font-size:16px;margin:0 0 8px" data-en="Related calculators" data-fr="Calculateurs connexes" data-zh="相关计算器" data-es="Calculadoras relacionadas">Related calculators</h2><ul style="margin:0;padding-left:18px;line-height:1.9"><li><a href="generator-motor-starting-calculator.html" data-en="Generator &amp; Transformer — Max DOL Motor HP" data-fr="Génératrice et transformateur — HP max démarrage direct" data-zh="发电机与变压器最大直接启动电机 HP" data-es="Generador y transformador — HP máx arranque directo">Generator &amp; Transformer — Max DOL Motor HP</a></li><li><a href="cable-tray-calculator.html" data-en="Cable Tray Fill" data-fr="Remplissage des chemins de câbles" data-zh="电缆桥架填充" data-es="Llenado de bandeja portacables">Cable Tray Fill</a></li><li><a href="voltage_drop_calculator.html" data-en="Voltage Drop" data-fr="Chute de tension" data-zh="电压降" data-es="Caída de tensión">Voltage Drop</a></li><li><a href="load-diagram.html" data-en="Plant Load Single-Line" data-fr="Schéma unifilaire des charges" data-zh="工厂负荷单线图" data-es="Unifilar de carga de la planta">Plant Load Single-Line</a></li><li><a href="transformer_sizing_tool.html" data-en="Small Transformer — Cable Sizing &amp; Protection" data-fr="Petit transformateur — Câbles et protection" data-zh="小型变压器 — 电缆选型 &amp; 保护" data-es="Transformador pequeño — dimensionamiento de cables &amp; protección">Small Transformer — Cable Sizing &amp; Protection</a></li><li><a href="index.html" data-en="All OhmZone calculators — Canada / CSA / ASHRAE" data-fr="Tous les calculateurs OhmZone — Canada / CSA / ASHRAE" data-zh="全部 OhmZone 计算器 — Canada / CSA / ASHRAE" data-es="Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav></body>
-</html>
+<div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="about.html" data-en="About" data-fr="À propos" data-zh="关于" data-es="Acerca de">About</a> · <a href="contact.html" data-en="Contact" data-fr="Contact" data-zh="联系" data-es="Contacto">Contact</a> · <a href="privacy.html" data-en="Privacy Policy" data-fr="Politique de confidentialité" data-zh="隐私政策" data-es="Política de privacidad">Privacy Policy</a> · <a href="terms.html" data-en="Terms of Use" data-fr="Conditions d'utilisation" data-zh="使用条款" data-es="Términos de uso">Terms of Use</a></div>
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/cable-ampacity-calculator.html" data-oz-cite-copied="Copied to clipboard." data-oz-cite-failed="Copy failed — select the text above and copy it manually." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Cite this calculator</h2><p>Choose a format to copy a ready-made citation with a link to this page.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Plain text</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Cable Ampacity — Lookup &amp; Correction. OhmZone. Basis: CSA C22.1 Tables 1–5. Available at: https://www.ohmzone.space/cable-ampacity-calculator.html (accessed 2026-12-24).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Cable Ampacity — Lookup &amp; Correction. OhmZone. Basis: CSA C22.1 Tables 1–5. Available at: https://www.ohmzone.space/cable-ampacity-calculator.html (accessed __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/cable-ampacity-calculator.html"&gt;Cable Ampacity — Lookup &amp; Correction — OhmZone&lt;/a&gt;. Basis: CSA C22.1 Tables 1–5. Accessed __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-cable-ampacity-calculator,
+  author   = {{OhmZone}},
+  title    = {{Cable Ampacity — Lookup \&amp; Correction}},
+  url      = {https://www.ohmzone.space/cable-ampacity-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__},
+  note     = {Basis: CSA C22.1 Tables 1–5}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="Related calculators"><h2>Related calculators</h2><ul><li><a href="/generator-motor-starting-calculator.html">Generator &amp; Transformer — Max DOL Motor HP</a></li><li><a href="/cable-tray-calculator.html">Cable Tray Fill</a></li><li><a href="/voltage_drop_calculator.html">Voltage Drop</a></li><li><a href="/load-diagram.html">Plant Load Single-Line</a></li><li><a href="/transformer_sizing_tool.html">Small Transformer — Cable Sizing &amp; Protection</a></li><li><a href="/pfc-capacitor-calculator.html">Power Factor Correction — Capacitor Sizing</a></li><li><a href="/protection-coordination-calculator.html">Protection Coordination / TCC Study</a></li><li><a href="/short-circuit-calculator.html">Maximum Short-Circuit Current Study</a></li><li><a href="/">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav>
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>

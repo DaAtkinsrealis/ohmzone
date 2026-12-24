@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Étude de coordination des protections / TCC — OhmZone</title>
+<meta name="description" content="Coordination de la protection / étude TCC : FLA du transformateur, point d’appel de courant magnétisant et courants de défaut secondaires pour les vérifications de courbes temps-courant.">
+<link rel="canonical" href="https://www.ohmzone.space/fr/protection-coordination-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/protection-coordination-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/protection-coordination-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/protection-coordination-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/protection-coordination-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/protection-coordination-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Étude de coordination des protections / TCC — OhmZone">
+<meta property="og:description" content="Coordination de la protection / étude TCC : FLA du transformateur, point d’appel de courant magnétisant et courants de défaut secondaires pour les vérifications de courbes temps-courant.">
+<meta property="og:url" content="https://www.ohmzone.space/fr/protection-coordination-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Étude de coordination des protections / TCC — OhmZone">
+<meta name="twitter:description" content="Coordination de la protection / étude TCC : FLA du transformateur, point d’appel de courant magnétisant et courants de défaut secondaires pour les vérifications de courbes temps-courant.">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Étude de coordination des protections / TCC — OhmZone","url":"https://www.ohmzone.space/fr/protection-coordination-calculator.html","description":"Coordination de la protection / étude TCC : FLA du transformateur, point d’appel de courant magnétisant et courants de défaut secondaires pour les vérifications de courbes temps-courant.","inLanguage":"fr","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OhmZone">
+<meta name="theme-color" content="#0a1728">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pizzip@3.1.6/dist/pizzip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docxtemplater@3.47.2/js/docxtemplater.js"></script>
+<style>
+@media print{ .no-print{display:none !important;} body{background:#fff !important;} }
+:root{
+  --bg:#080c14; --bg2:#0d1420; --panel:#111a2a; --panel-soft:#0c1220;
+  --line:#233350; --line-soft:#182238; --grid-line: rgba(96,140,196,0.09);
+  --ink:#e7edf7; --ink-dim:#8497b8; --ink-faint:#516085;
+  --trace:#3b9eff; --trace-soft:#1a3a5c; --gold:#e8b545;
+  --alarm:#ff5d77; --warn:#e3a83b; --radius:2px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;}
+body{background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:28px 28px;min-height:100vh;}
+::selection{background:var(--trace);color:#04120f;}
+a{color:var(--trace);}
+input:focus-visible, select:focus-visible, button:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
+.lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button.active, .lang-switch a.active {background:var(--trace);color:#04120f;font-weight:700;}
+
+.titleblock{border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(17,26,42,.9),rgba(13,20,32,.7));padding:18px 22px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between;}
+.titleblock .brand{display:flex;align-items:baseline;gap:12px;}
+.titleblock .brand .mark{width:34px;height:34px;border:1.5px solid var(--trace);border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--trace);font-family:'IBM Plex Mono';font-weight:700;font-size:11px;flex:none;box-shadow:0 0 14px rgba(59, 158, 255,.18) inset;}
+.titleblock h1{font-family:'IBM Plex Sans Condensed';font-weight:700;letter-spacing:.3px;font-size:20px;margin:0;text-transform:uppercase;}
+.titleblock .sub{color:var(--ink-dim);font-size:12.5px;margin-top:2px;}
+.stamp{display:grid;grid-template-columns:repeat(4,auto);gap:0 22px;font-family:'IBM Plex Mono';font-size:10.5px;color:var(--ink-dim);}
+.stamp div b{display:block;color:var(--ink-faint);font-weight:500;font-size:9px;letter-spacing:.06em;text-transform:uppercase;}
+.stamp div span{color:var(--trace);font-weight:600;font-size:12px;}
+
+.top-disclaimer{max-width:1560px;margin:14px auto 0;padding:10px 16px;border:1px solid var(--warn);background:rgba(227,168,59,.07);border-radius:var(--radius);font-size:11.5px;color:var(--ink-dim);line-height:1.6;}
+.top-disclaimer b{color:var(--warn);}
+
+.app{display:grid;grid-template-columns:420px 1fr;gap:1px;background:var(--line);max-width:1560px;margin:0 auto;}
+@media (max-width:1000px){ .app{grid-template-columns:1fr;} }
+.steps{background:var(--bg2);padding:18px 16px 40px;display:flex;flex-direction:column;gap:14px;}
+.canvas-col{background:var(--line);display:flex;flex-direction:column;gap:1px;}
+.canvas-col > *{background:var(--bg2);}
+
+.step{border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--panel-soft);overflow:hidden;}
+.step-head{display:flex;align-items:center;gap:10px;padding:11px 13px;background:var(--panel);cursor:pointer;user-select:none;border-bottom:1px solid var(--line-soft);}
+.step-num{font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:var(--bg);background:var(--trace);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
+.step.optional .step-num{background:var(--ink-faint);color:var(--bg2);}
+.step.optional.on .step-num{background:var(--gold);}
+.step-title{font-size:13px;font-weight:600;letter-spacing:.2px;flex:1;}
+.step-title small{display:block;font-weight:400;color:var(--ink-dim);font-size:10.5px;margin-top:1px;}
+.chev{color:var(--ink-faint);font-size:11px;transition:transform .15s;}
+.step.closed .chev{transform:rotate(-90deg);}
+.step-body{padding:13px;display:flex;flex-direction:column;gap:11px;}
+.step.closed .step-body{display:none;}
+
+label.field{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--ink-dim);}
+label.field b{color:var(--ink);font-weight:500;font-size:12px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+input[type=number],input[type=text],select{background:var(--bg2);border:1px solid var(--line);color:var(--ink);font-family:'IBM Plex Mono';font-size:13px;padding:8px 9px;border-radius:var(--radius);width:100%;}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238497b8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:26px;}
+input:focus,select:focus{border-color:var(--trace);}
+
+.seg{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;width:max-content;flex-wrap:wrap;}
+.seg button{background:transparent;border:none;color:var(--ink-dim);font-family:'IBM Plex Mono';font-size:10.5px;padding:5px 12px;cursor:pointer;}
+.seg button.active{background:var(--trace);color:#04120f;font-weight:600;}
+
+.switch{position:relative;width:34px;height:19px;flex:none;}
+.switch input{opacity:0;width:0;height:0;position:absolute;}
+.switch .track{position:absolute;inset:0;background:var(--line);border-radius:20px;transition:.15s;}
+.switch .track:before{content:'';position:absolute;width:13px;height:13px;left:3px;top:3px;background:var(--ink-dim);border-radius:50%;transition:.15s;}
+.switch input:checked + .track{background:var(--trace-soft);border:1px solid var(--trace);}
+.switch input:checked + .track:before{transform:translateX(15px);background:var(--trace);}
+
+.hint{font-size:10.5px;color:var(--ink-faint);line-height:1.5;}
+.hint em{color:var(--ink-dim);font-style:normal;}
+.example-btn{align-self:flex-start;font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:#0a1220;background:var(--trace);border:1px solid var(--trace);padding:9px 16px;border-radius:20px;cursor:pointer;box-shadow:0 4px 12px -4px var(--trace-soft);}
+.example-btn:hover{filter:brightness(1.08);}
+.add-btn{font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:#0a1220;background:var(--gold);border:1px solid var(--gold);padding:6px 12px;border-radius:6px;cursor:pointer;align-self:flex-start;}
+.add-btn:hover{filter:brightness(1.06);}
+.item-row{display:flex;align-items:center;gap:8px;padding:6px 9px;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);font-size:11px;}
+.item-row .lbl{flex:1;color:var(--ink);font-family:'IBM Plex Mono';}
+.item-row button{background:transparent;border:none;color:var(--alarm);cursor:pointer;font-size:13px;padding:2px 6px;}
+.empty-note{font-size:10.5px;color:var(--ink-faint);font-style:italic;padding:4px 2px;}
+
+.panel{padding:16px;}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;gap:10px;flex-wrap:wrap;}
+.panel-head h2{font-family:'IBM Plex Sans Condensed';font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-dim);margin:0;font-weight:600;}
+.panel-head .tag{font-family:'IBM Plex Mono';font-size:10px;color:var(--ink-faint);}
+
+.stat-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media (max-width:480px){ .stat-list{grid-template-columns:1fr;} }
+.stat{border:1px solid var(--line-soft);border-radius:var(--radius);padding:9px 11px;background:var(--panel-soft);}
+.stat .k{font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;}
+.stat .v{font-family:'IBM Plex Mono';font-size:14px;font-weight:600;margin-top:3px;}
+.stat.hot{border-color:var(--gold);background:linear-gradient(180deg,rgba(232,181,69,.08),transparent);}
+.stat.hot .v{color:var(--gold);}
+
+.risk-box{border-radius:var(--radius);padding:11px 13px;margin-top:12px;font-size:12px;line-height:1.6;border:1px solid;}
+.risk-ok{border-color:var(--trace);background:rgba(59, 158, 255,.06);color:var(--ink-dim);}
+.risk-warn{border-color:var(--warn);background:rgba(227,168,59,.08);color:var(--ink-dim);}
+.risk-alarm{border-color:var(--alarm);background:rgba(255,93,119,.08);color:var(--ink-dim);}
+.risk-box b{color:var(--ink);}
+
+.ref-table{width:100%;border-collapse:collapse;font-size:11px;}
+.ref-table th,.ref-table td{padding:5px 7px;border-bottom:1px solid var(--line-soft);text-align:left;}
+.ref-table th{color:var(--ink-faint);font-weight:500;text-transform:uppercase;font-size:9px;letter-spacing:.06em;}
+.ref-table td{color:var(--ink-dim);font-family:'IBM Plex Mono';}
+.ref-table input{background:var(--bg2);border:1px solid var(--line);color:var(--ink);font-family:'IBM Plex Mono';font-size:11px;padding:3px 5px;width:72px;border-radius:2px;}
+
+.ledger{display:flex;flex-direction:column;}
+.lstep{padding:13px 16px;border-bottom:1px solid var(--line-soft);display:grid;grid-template-columns:26px 1fr;gap:12px;}
+.lstep:last-child{border-bottom:none;}
+.lstep .ln{font-family:'IBM Plex Mono';color:var(--ink-faint);font-size:11px;padding-top:2px;}
+.lstep h3{margin:0 0 5px;font-size:12.5px;font-weight:600;color:var(--ink);}
+.lstep .formula{font-family:'IBM Plex Mono';font-size:12px;color:var(--trace);background:rgba(59, 158, 255,.06);padding:8px 10px;border-radius:var(--radius);border:1px solid var(--trace-soft);margin:6px 0;overflow-x:auto;white-space:pre;}
+.cite{font-size:9.5px;color:var(--ink-faint);margin-top:6px;line-height:1.5;border-left:2px solid var(--line);padding-left:8px;}
+.cite b{color:var(--ink-dim);font-weight:500;}
+.clause{font-family:'IBM Plex Mono';font-size:9.5px;color:var(--gold);background:rgba(232,181,69,.08);border:1px solid rgba(232,181,69,.25);border-radius:3px;padding:1px 5px;margin-right:4px;white-space:nowrap;}
+
+.tcc-wrap{background:#0a0e18;border:1px solid var(--line-soft);border-radius:var(--radius);overflow-x:auto;}
+#tccChart{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:10px;font-size:10.5px;color:var(--ink-dim);}
+.legend span{display:flex;align-items:center;gap:5px;}
+.legend .sw{width:16px;height:2px;display:inline-block;}
+.legend .sw.dot{width:8px;height:8px;border-radius:50%;}
+
+footer.note{max-width:1560px;margin:22px auto 60px;padding:0 16px;font-size:10.5px;color:var(--ink-faint);line-height:1.7;}
+footer.note b{color:var(--ink-dim);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* OhmZone aesthetic unification 2026-12-19 */
+.diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+body{font-size:15px;line-height:1.6;letter-spacing:.002em}
+.panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+.sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
+label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
+input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+input{padding-right:14px;font-family:var(--mono)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
+.io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
+.io-row label{min-height:2.7em}
+.io-total{padding-top:34px;text-align:right;font-size:17px}
+.io-del{margin-top:30px;height:48px;border-color:rgba(248,113,113,.45);color:#FCA5A5;background:rgba(127,29,29,.14)}
+.io-del:hover{background:rgba(127,29,29,.3)}
+.io-sub{font-size:12px!important}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
+</style>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Protection Coordination / TCC Study","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/fr/protection-coordination-calculator.html","description":"Coordination de la protection / étude TCC : FLA du transformateur, point d’appel de courant magnétisant et courants de défaut secondaires pour les vérifications de courbes temps-courant.","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"fr"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/fr/","inLanguage":"fr"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="fr_CA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
+<body>
+<a href="/fr/" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
+<div class="lang-switch no-print">
+  <a id="btn-en" class="" href="/protection-coordination-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
+  <a id="btn-fr" class="active" href="/fr/protection-coordination-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}" aria-current="true">FR</a><a id="btn-zh" href="/zh/protection-coordination-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" href="/es/protection-coordination-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
+</div>
+
+<div class="titleblock">
+  <div class="brand">
+    <div class="mark">TCC</div>
+    <div>
+      <h1 id="titleH1">Étude de coordination des protections / TCC</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">Dernière mise à jour : <time datetime="2026-12-22">2026-12-22</time></p>
+      <div class="sub" id="titleSub">Coordination des courbes courant-temps — appel de courant du transformateur, tenue au défaut traversant, et courbes des dispositifs de protection</div><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Outils souvent utilisés ensemble</h2><p>À utiliser avec <a href="/fr/transformer_sizing_tool.html">Petit transformateur — Câbles et protection</a>, <a href="/fr/battery-sizing-calculator.html">Dimensionnement de batterie d'accumulateurs</a>, <a href="/fr/cable-ampacity-calculator.html">Ampacité des câbles — Recherche et correction</a> et <a href="/fr/cable-tray-calculator.html">Remplissage des chemins de câbles</a>. Pour les vérifications voisines, voir <a href="/fr/conduit-fill-calculator.html">Calculateur de remplissage de conduit</a>, <a href="/fr/generator-motor-starting-calculator.html">Génératrice et transformateur — HP max démarrage direct</a> et <a href="/fr/grounding-calculator.html">Conception d'un réseau de mise à la terre — IEEE 80-2013</a>.</p></section>
+    </div>
+  </div>
+  <div class="stamp">
+    <div><b id="lblDwg">N° dessin</b><span>TCC-001</span></div>
+    <div><b id="lblScale">Échelle</b><span>Log-log</span></div>
+    <div><b id="lblMethod">Méthode</b><span>IEEE C57.109</span></div>
+    <div><b id="lblRev">Rév.</b><span id="revTag">2026-12-24</span></div>
+  </div>
+</div>
+
+<div class="top-disclaimer no-print">
+  <b id="topDiscB">Évaluation de coordination préliminaire seulement.</b> <span id="topDiscTxt">Cet outil n'utilise pas de bibliothèque de courbes de fabricant sous licence comme ETAP ou EasyPower. Les courbes de classe de fusible et de disjoncteur standard sont maintenant calibrées à travers des points de test de calibration réels et cités de l'UL 248 / UL 489 (voir le texte d'indice sous chaque option de dispositif pour la clause exacte) — ce sont des minimums/maximums réglementaires que tout dispositif de fabricant homologué dans cette classe doit respecter, non la courbe exacte publiée d'un fabricant précis, qui dégage généralement plus rapidement que le simple point UL utilisé ici. Le point d'appel de courant du transformateur et la courbe de tenue au défaut traversant utilisent encore des approximations de planification couramment publiées (appel 12×FLA/0,1s; tenue I²t simplifiée ancrée à 25×FLA/2s) — non la courbe exacte de catégorie IEEE C57.109. Utilisez l'option de dispositif « Points personnalisés » pour tracer votre courbe réelle de fiche technique du fabricant pour une vérification de coordination entièrement précise. La coordination finale doit être vérifiée par un ingénieur en protection qualifié auprès des données TCC du fabricant et des normes IEEE/CSA/UL en vigueur.</span>
+</div>
+
+<div class="app">
+  <div class="steps">
+    <button class="example-btn" id="loadExample">▸ <span id="loadExampleTxt">Charger l'exemple</span></button>
+
+    <!-- STEP 1: TRANSFORMER & SYSTEM -->
+    <div class="step" id="step1">
+      <div class="step-head" data-toggle="step1">
+        <div class="step-num">1</div>
+        <div class="step-title" id="step1Title">Transformateur et système <small id="step1Small">Repère, puissance, tensions, impédance</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblTag">Repère de l'équipement</b>
+          <input type="text" id="eqTag" placeholder="ex. : TX-101" data-oz-ph="e.g. TX-101">
+        </label>
+        <div class="row2">
+          <label class="field"><b id="lblKva">Puissance du transformateur (kVA)</b>
+            <input type="number" id="kva" value="1500" min="1" step="1">
+          </label>
+          <label class="field"><b id="lblImped">Impédance, %Z</b>
+            <input type="number" id="impedZ" value="5.75" min="1" max="15" step="0.01">
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field"><b id="lblPriV">Tension primaire (V, L-L)</b>
+            <input type="number" id="priV" value="13800" min="1">
+          </label>
+          <label class="field"><b id="lblSecV">Tension secondaire (V, L-L)</b>
+            <input type="number" id="secV" value="600" min="1">
+          </label>
+        </div>
+        <div class="hint" id="hintStep1">L'impédance et un X/R de transformateur supposé (selon la plage de kVA) sont utilisés pour rapporter le courant de défaut du PCC au jeu de barres secondaire — la même méthode d'impédance série que le calculateur de court-circuit.</div>
+      </div>
+    </div>
+
+    <!-- STEP 2: SHORT-CIRCUIT AT POI -->
+    <div class="step" id="step2">
+      <div class="step-head" data-toggle="step2">
+        <div class="step-num">2</div>
+        <div class="step-title" id="step2Title">Court-circuit au PCC <small id="step2Small">Saisi manuellement — conforme à la convention de contribution du distributeur d'ETAP/EasyPower</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <div class="row2">
+          <label class="field"><b id="lblIscMax">Courant de défaut disponible max. (kA sym.)</b>
+            <div class="seg" id="iscUnitSeg">
+              <button data-u="kA" class="active" data-oz-en="kA">kA</button>
+              <button data-u="A" data-oz-en="A">A</button>
+            </div>
+            <input type="number" id="iscMax" value="8.5" min="0.1" step="0.1">
+          </label>
+          <label class="field"><b id="lblIscMin">Courant de défaut disponible min. (kA sym.)</b>
+            <input type="number" id="iscMin" value="4.0" min="0.1" step="0.1">
+          </label>
+        </div>
+        <label class="field"><b id="lblSrcXR">Rapport X/R au PCC</b>
+          <input type="number" id="srcXR" value="15" min="0.1" step="0.1">
+        </label>
+        <div class="hint" id="hintStep2">Entrez la contribution maximale et minimale du distributeur, comme vous le feriez dans ETAP ou EasyPower — le maximum détermine les exigences de pouvoir de coupure des dispositifs, le minimum est utilisé pour les vérifications de sensibilité/coordination à l'extrémité éloignée du système.</div>
+      </div>
+    </div>
+
+    <!-- STEP 3: TRANSFORMER INRUSH -->
+    <div class="step" id="step3">
+      <div class="step-head" data-toggle="step3">
+        <div class="step-num">3</div>
+        <div class="step-title" id="step3Title">Appel de courant du transformateur <small id="step3Small">Point(s) de référence d'appel de courant à l'énergisation</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <div class="row2">
+          <label class="field"><b id="lblInrushMult1">Point 1 — multiple du FLA</b>
+            <input type="number" id="inrushMult1" value="12" min="1" step="0.5">
+          </label>
+          <label class="field"><b id="lblInrushT1">Point 1 — durée (s)</b>
+            <input type="number" id="inrushT1" value="0.1" min="0.001" step="0.01">
+          </label>
+        </div>
+        <label class="field" style="flex-direction:row;align-items:center;gap:8px;">
+          <input type="checkbox" id="inrush2On" style="width:auto;">
+          <span id="lblInrush2On">Inclure le point de crête initiale (25×FLA @ 0,01s)</span>
+        </label>
+        <div class="hint" id="hintStep3">12×FLA pendant 0,1 s est la convention de planification à point unique la plus couramment citée pour l'appel de courant à l'énergisation du transformateur dans les guides de coordination des protections. La courbe du dispositif de protection primaire devrait se situer à droite de (c.-à-d. ne pas déclencher plus vite que) ce point.</div>
+      </div>
+    </div>
+
+    <!-- STEP 4: DAMAGE / WITHSTAND CURVE -->
+    <div class="step optional on" id="step4">
+      <div class="step-head" data-toggle="step4">
+        <div class="step-num">4</div>
+        <div class="step-title" id="step4Title">Courbe de tenue du transformateur <span style="color:var(--ink-faint)" id="optionalTag4">(facultatif)</span><small id="step4Small">Approximation I²t simplifiée du défaut traversant</small></div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" id="withstandOn" checked=""><span class="track"></span>
+        </label>
+      </div>
+      <div class="step-body">
+        <div class="row2">
+          <label class="field"><b id="lblWithstandMult">Point d'ancrage — multiple du FLA</b>
+            <input type="number" id="withstandMult" value="25" min="1" step="1">
+          </label>
+          <label class="field"><b id="lblWithstandT">Point d'ancrage — durée (s)</b>
+            <input type="number" id="withstandT" value="2" min="0.1" step="0.1">
+          </label>
+        </div>
+        <div class="hint" id="hintStep4">Ceci trace une ligne I²t = constante simplifiée ancrée au point saisi (25×FLA/2s est une approximation de planification couramment citée) — ce n'est pas la courbe réelle de défaut traversant de catégorie I-IV de l'IEEE C57.109, qui comporte plusieurs segments et dépend de la fréquence du défaut (fréquent vs peu fréquent). Utilisez ceci comme référence d'évaluation préliminaire seulement.</div>
+      </div>
+    </div>
+
+    <!-- STEP 5: PROTECTIVE DEVICE -->
+    <div class="step optional" id="step5">
+      <div class="step-head" data-toggle="step5">
+        <div class="step-num">5</div>
+        <div class="step-title" id="step5Title">Dispositif de protection <span style="color:var(--ink-faint)" id="optionalTag5">(facultatif)</span><small id="step5Small">Forme générique de fusible/disjoncteur, ou tracez vos propres points de fiche technique</small></div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" id="deviceOn"><span class="track"></span>
+        </label>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblDeviceType">Modèle de dispositif</b>
+          <select id="deviceType">
+            <option value="fuse" selected="">Fusible — par classe UL 248</option>
+            <option value="ul489">Disjoncteur — thermomagnétique standard (UL 489)</option>
+            <option value="breaker">Disjoncteur — déclenchement réglable générique</option>
+            <option value="custom">Points personnalisés (fiche technique)</option>
+          </select>
+        </label>
+
+        <div id="fuseFields">
+          <label class="field"><b id="lblFuseClass">Classe de fusible (UL 248)</b>
+            <select id="fuseClass"><option value="rk5">Classe RK5, temporisé double élément (p. ex. Bussmann Fusetron FRN-R/FRS-R)</option><option value="rk1">Classe RK1, temporisé (p. ex. Bussmann Low-Peak LPN-RK/LPS-RK)</option><option value="j">Classe J, temporisé double élément (p. ex. Bussmann Low-Peak LPJ)</option><option value="cc">Classe CC, option temporisée</option><option value="t">Classe T, rapide limiteur de courant</option><option value="l">Classe L, temporisé (UL ne vérifie pas indépendamment le marquage temporisé)</option></select>
+          </label>
+          <div class="hint" id="fuseClassHint">250/600 V, 200 kA interrupting — <em>Option temporisée UL 248-12 : ne doit pas ouvrir avant 10 s à 500 % du courant nominal</em></div>
+          <label class="field"><b id="lblFuseRating">Calibre du fusible (A)</b>
+            <input type="number" id="fuseRating" value="80" min="1" step="1">
+          </label>
+        </div>
+
+        <div id="ul489Fields" style="display:none;">
+          <label class="field"><b id="lblUl489Rating">Calibre du disjoncteur (A)</b>
+            <input type="number" id="ul489Rating" value="80" min="1" step="1">
+          </label>
+          <label class="field"><b id="lblUl489Inst">Seuil instantané (magnétique) (× calibre)</b>
+            <input type="number" id="ul489Inst" value="10" min="3" max="20" step="0.5">
+          </label>
+          <div class="hint" id="hintUl489">Les points de calibration à 135 % et 200 % sont des exigences réelles de temps de déclenchement maximal de l'UL 489 que tout disjoncteur thermomagnétique homologué UL 489 doit respecter — la courbe est calculée pour passer exactement par ces deux points. Le multiplicateur du seuil instantané (magnétique) est une valeur typique que vous définissez vous-même, non une exigence numérique de l'UL 489, car elle varie selon le châssis/l'unité de déclenchement.</div>
+        </div>
+
+        <div id="breakerFields" style="display:none;">
+          <div class="row2">
+            <label class="field"><b id="lblLtPickup">Seuil à long délai (A)</b>
+              <input type="number" id="ltPickup" value="80" min="1" step="1">
+            </label>
+            <label class="field"><b id="lblLtBand">Bande à long délai @ 6× seuil (s)</b>
+              <input type="number" id="ltBand" value="8" min="0.1" step="0.1">
+            </label>
+          </div>
+          <div class="row2">
+            <label class="field"><b id="lblStPickup">Seuil à court délai (× seuil LT)</b>
+              <input type="number" id="stPickup" value="6" min="1.5" step="0.5">
+            </label>
+            <label class="field"><b id="lblStDelay">Délai court (s)</b>
+              <input type="number" id="stDelay" value="0.2" min="0.01" step="0.01">
+            </label>
+          </div>
+          <label class="field"><b id="lblInstPickup">Seuil instantané (× seuil LT)</b>
+            <input type="number" id="instPickup" value="10" min="2" step="0.5">
+          </label>
+        </div>
+
+        <div id="customFields" style="display:none;">
+          <div id="customPointsList" style="display:flex;flex-direction:column;gap:5px;"><div class="empty-note">Aucun point ajouté — entrez le courant (A) et le temps (s) de votre courbe de fiche technique, puis cliquez sur Ajouter un point.</div></div>
+          <div class="row2">
+            <input type="number" id="customI" placeholder="A" step="1" aria-label="Courant du point personnalisé (A)">
+            <input type="number" id="customT" placeholder="s" step="0.001" aria-label="Temps du point personnalisé (s)">
+          </div>
+          <button class="add-btn" id="addCustomPoint">+ <span id="addPointTxt">Ajouter un point</span></button>
+        </div>
+        <div class="hint" id="hintStep5">Les courbes génériques de fusible/disjoncteur sont des formes illustratives seulement, construites à partir de formules caractéristiques standard — non la courbe publiée d'un fabricant précis. Pour une vérification de coordination réelle, utilisez « Points personnalisés » et entrez des valeurs lues directement sur le TCC du fabricant.</div>
+      </div>
+    </div>
+
+    <!-- STEP 6: CABLE WITHSTAND (optional) -->
+    <div class="step optional" id="step6">
+      <div class="step-head" data-toggle="step6">
+        <div class="step-num">6</div>
+        <div class="step-title" id="step6Title">Courbe de tenue du câble <span style="color:var(--ink-faint)" id="optionalTag6">(facultatif)</span><small id="step6Small">Limite thermique du conducteur ICEA P-32-382</small></div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" id="cableOn"><span class="track"></span>
+        </label>
+      </div>
+      <div class="step-body">
+        <div class="row2">
+          <label class="field"><b id="lblCableMat">Matériau du conducteur</b>
+            <div class="seg" id="cableMatSeg">
+              <button data-u="cu" class="active" data-oz-en="Copper">Cuivre</button>
+              <button data-u="al" data-oz-en="Aluminum">Aluminium</button>
+            </div>
+          </label>
+          <label class="field"><b id="lblCableCm">Section du conducteur (kcmil)</b>
+            <input type="number" id="cableCm" value="250" min="1" step="1">
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field"><b id="lblT1">Température normale, T1 (°C)</b>
+            <input type="number" id="cableT1" value="90" min="60" max="105" step="1">
+          </label>
+          <label class="field"><b id="lblT2">Température max. de court-circuit, T2 (°C)</b>
+            <input type="number" id="cableT2" value="250" min="150" max="350" step="5">
+          </label>
+        </div>
+        <div class="hint" id="hintStep6">Même formule d'échauffement de conducteur ICEA P-32-382 utilisée dans l'outil de dimensionnement du câble primaire de transformateur MT — confirmez T1/T2 auprès de la nominale d'isolation réelle.</div>
+      </div>
+    </div>
+  </div>
+  <div class="canvas-col">
+    <div class="panel">
+      <div class="panel-head"><h2 id="resultTitle">Résultat — Évaluation de coordination</h2></div>
+      <div class="stat-list">
+        <div class="stat hot"><div class="k" id="lblStatFlaP">FLA primaire</div><div class="v" id="statFlaP">62.8 A</div></div>
+        <div class="stat"><div class="k" id="lblStatFlaS">FLA secondaire</div><div class="v" id="statFlaS">1,443.4 A</div></div>
+        <div class="stat"><div class="k" id="lblStatIscS">Isc au jeu de barres secondaire</div><div class="v" id="statIscS">22.26 kA (max) / 19.74 kA (min)</div></div>
+        <div class="stat"><div class="k" id="lblStatInrush">Point d'appel de courant</div><div class="v" id="statInrush">753 A @ 0.1 s</div></div>
+      </div>
+      <div id="verdictBox"><div class="risk-box risk-warn"><b>Référence d'évaluation seulement.</b> Activez une courbe de dispositif de protection à l'étape 5 pour exécuter la vérification de dégagement de l'appel de courant.</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="tccTitle">Courbe courant-temps</h2><span class="tag" id="tccTag">log-log, courant en ampères, temps en secondes</span></div>
+      <div class="tcc-wrap"><svg id="tccChart" viewBox="0 0 760 460" xmlns="http://www.w3.org/2000/svg"><line x1="290.8097406264909" y1="16" x2="290.8097406264909" y2="420" stroke="#233350" stroke-width="1"></line><text x="290.8097406264909" y="436" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">100</text><line x1="614.5837808598317" y1="16" x2="614.5837808598317" y2="420" stroke="#233350" stroke-width="1"></line><text x="614.5837808598317" y="436" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">1k</text><line x1="56" y1="412.3185527789712" x2="744" y2="412.3185527789712" stroke="#233350" stroke-width="1"></line><text x="50" y="415.3185527789712" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">0.01</text><line x1="56" y1="333.05484222317693" x2="744" y2="333.05484222317693" stroke="#233350" stroke-width="1"></line><text x="50" y="336.05484222317693" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">0.1</text><line x1="56" y1="253.79113166738273" x2="744" y2="253.79113166738273" stroke="#233350" stroke-width="1"></line><text x="50" y="256.79113166738273" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">1</text><line x1="56" y1="174.52742111158847" x2="744" y2="174.52742111158847" stroke="#233350" stroke-width="1"></line><text x="50" y="177.52742111158847" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">10</text><line x1="56" y1="95.26371055579426" x2="744" y2="95.26371055579426" stroke="#233350" stroke-width="1"></line><text x="50" y="98.26371055579426" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">100</text><line x1="56" y1="16" x2="744" y2="16" stroke="#233350" stroke-width="1"></line><text x="50" y="19" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">1000</text><text x="400" y="456" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#516085">Courant (A)</text><text x="14" y="218" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#516085" transform="rotate(-90 14 218)">Temps (s)</text><path d="M56.0,16.0 L67.5,16.0 L78.9,16.0 L90.4,16.0 L101.9,16.0 L113.3,16.0 L124.8,16.0 L136.3,16.0 L147.7,16.0 L159.2,16.0 L170.7,16.0 L182.1,16.0 L193.6,16.0 L205.1,16.0 L216.5,16.0 L228.0,16.0 L239.5,16.0 L250.9,20.9 L262.4,26.5 L273.9,32.1 L285.3,37.7 L296.8,43.3 L308.3,48.9 L319.7,54.6 L331.2,60.2 L342.7,65.8 L354.1,71.4 L365.6,77.0 L377.1,82.6 L388.5,88.2 L400.0,93.9 L411.5,99.5 L422.9,105.1 L434.4,110.7 L445.9,116.3 L457.3,121.9 L468.8,127.5 L480.3,133.2 L491.7,138.8 L503.2,144.4 L514.7,150.0 L526.1,155.6 L537.6,161.2 L549.1,166.8 L560.5,172.5 L572.0,178.1 L583.5,183.7 L594.9,189.3 L606.4,194.9 L617.9,200.5 L629.3,206.1 L640.8,211.8 L652.3,217.4 L663.7,223.0 L675.2,228.6 L686.7,234.2 L698.1,239.8 L709.6,245.4 L721.1,251.1 L732.5,256.7 L744.0,262.3" fill="none" stroke="#ff5d77" stroke-width="2" stroke-dasharray="5 3"></path><circle cx="574.7054360884453" cy="333.05484222317693" r="4.5" fill="#e8b545" stroke="#0a0e18" stroke-width="1"></circle><rect x="593.0728554393875" y="16" width="16.89176585878556" height="404" fill="#5b9bd5" fill-opacity="0.08"></rect><line x1="593.0728554393875" y1="16" x2="593.0728554393875" y2="420" stroke="#5b9bd5" stroke-width="1" stroke-dasharray="2 2"></line><line x1="609.964621298173" y1="16" x2="609.964621298173" y2="420" stroke="#5b9bd5" stroke-width="1" stroke-dasharray="2 2"></line></svg></div>
+      <div class="legend" id="tccLegend"><span><span class="sw " style="background:#ff5d77;border-top:2px dashed #ff5d77;background:transparent;height:0;"></span>Tenue du transformateur (simplifiée)</span><span><span class="sw dot" style="background:#e8b545;"></span>Point(s) d'appel de courant</span><span><span class="sw " style="background:#5b9bd5;"></span>Plage Isc au secondaire (min–max)</span></div>
+    </div>
+
+    <div class="panel no-print" style="border:none;background:transparent;">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;font-size:11.5px;color:var(--ink-dim);">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLedger" checked="" style="width:auto;">
+          <span id="lblIncludeLedger">Inclure le registre de calcul dans le rapport</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLogo" checked="" style="width:auto;">
+          <span id="lblIncludeLogo">Inclure la marque OhmZone dans le rapport</span>
+        </label>
+      </div>
+      <div class="btn-row" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="printBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">🖨 Imprimer / Enregistrer en PDF</button>
+        <button id="exportWordBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📄 Exporter l'étude (Word)</button>
+        <button id="exportExcelBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">📊 Exporter l'étude (Excel)</button>
+      </div>
+      <div style="border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;">
+        <div class="field"><b id="lblUploadTemplate">Modèle de rapport (.docx, facultatif)</b>
+          <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:2px;"><button type="button" id="templateFileBtn" style="padding:8px 14px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;font-size:12.5px;">Choisir un fichier</button><span id="templateFileName" style="font-size:12px;color:var(--ink-dim,#9fb3c8);word-break:break-all;">Aucun fichier choisi</span></span>
+          <input type="file" id="templateFile" accept=".docx" style="display:none;" aria-label="Choisir un fichier (.docx)">
+        </div>
+        <div id="templateStatus" style="font-size:11px;color:var(--trace);margin-top:4px;"></div>
+        <div class="hint" id="hintUploadTemplate" style="margin-top:6px;">Téléversez le modèle Word de votre entreprise pour habiller les exports. Le modèle doit contenir des espaces réservés en texte brut exactement comme indiqué : {tag} {date} {kva} {priV} {secV} {flaP} {flaS} {iscSecMax} {iscSecMin} {inrushI} {inrushT}. Saisissez chaque balise d'un seul coup — le correcteur/la vérification orthographique de Word peut diviser une balise.</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="ledgerTitle">Registre de calcul</h2><span class="tag" id="ledgerTag">article par article</span></div>
+      <div class="ledger" id="ledger"><div class="lstep"><div class="ln">01</div><div>
+    <h3><span class="clause">—</span>Courant à pleine charge, primaire et secondaire</h3><div class="formula">FLA(primary) = kVA×1000 / (√3×Vp) = 1500×1000 / (1.732×13,800) = 62.8 A
+FLA(secondary) = kVA×1000 / (√3×Vs) = 1500×1000 / (1.732×600) = 1,443.4 A</div><div class="cite">Calcul standard du FLA triphasé, utilisé comme multiplicateur de base pour les points de référence d'appel de courant et de tenue.</div></div></div><div class="lstep"><div class="ln">02</div><div>
+    <h3><span class="clause">ETAP/EasyPower convention</span>Courant de défaut rapporté au jeu de barres secondaire</h3><div class="formula">max: 8.50 kA @ POI → 22.26 kA au jeu de barres secondaire
+min: 4.00 kA @ POI → 19.74 kA au jeu de barres secondaire
+X/R at POI = 15.0, transformer %Z = 5.75%</div><div class="cite">Utilise la même méthode d'impédance série source+transformateur que le calculateur de court-circuit — impédance de source à partir du courant de défaut au PCC saisi manuellement et du X/R, rapportée à la base de tension secondaire, combinée à l'impédance propre du transformateur.</div></div></div><div class="lstep"><div class="ln">03</div><div>
+    <h3><span class="clause">Convention de planification courante</span>Point(s) de référence d'appel de courant du transformateur</h3><div class="formula">Point 1: I = 12×FLA = 12×62.8 = 753 A @ 0.1 s</div><div class="cite">12×FLA pendant 0,1 s est l'approximation à point unique la plus largement citée pour l'appel de courant à l'énergisation du transformateur dans les références de coordination des protections; le point 25×FLA/0,01s approxime la crête asymétrique initiale. Aucun des deux n'est un modèle de forme d'onde précis.</div></div></div><div class="lstep"><div class="ln">04</div><div>
+    <h3><span class="clause">IEEE C57.109 (simplified)</span>Tenue simplifiée au défaut traversant du transformateur</h3><div class="formula">Anchor: I = 25×FLA = 1,569 A @ 2 s
+K = I²×t = 4,922,810
+t(I) = K / I²</div><div class="cite">Une seule ligne I²t=constante ancrée au point saisi — une simplification courante pour l'évaluation de niveau planification, non la courbe complète à segments multiples de catégorie IEEE C57.109 (qui dépend aussi de la classification de fréquence de défaut).</div></div></div></div>
+    </div>
+  </div>
+</div>
+
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/fr/protection-coordination-calculator.html" data-oz-cite-copied="Copié dans le presse-papiers." data-oz-cite-failed="Échec de la copie — sélectionnez le texte ci-dessus et copiez-le manuellement." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Citer ce calculateur</h2><p>Choisissez un format pour copier une citation prête à l'emploi avec un lien vers cette page.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Texte brut</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Étude de coordination des protections / TCC. OhmZone. Disponible à l'adresse : https://www.ohmzone.space/fr/protection-coordination-calculator.html (consulté le 2026-12-24).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Étude de coordination des protections / TCC. OhmZone. Disponible à l'adresse : https://www.ohmzone.space/fr/protection-coordination-calculator.html (consulté le __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/fr/protection-coordination-calculator.html"&gt;Étude de coordination des protections / TCC — OhmZone&lt;/a&gt;. Consulté le __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-protection-coordination-calculator,
+  author   = {{OhmZone}},
+  title    = {{Étude de coordination des protections / TCC}},
+  url      = {https://www.ohmzone.space/fr/protection-coordination-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="Calculateurs connexes"><h2>Calculateurs connexes</h2><ul><li><a href="/fr/harmonic-emission-calculator.html">Évaluation des émissions harmoniques</a></li><li><a href="/fr/load-diagram.html">Schéma unifilaire des charges</a></li><li><a href="/fr/lv-cable-selection-calculator.html">Sélection de câble pour équipement BT</a></li><li><a href="/fr/motor-circuit-calculator.html">⚡ Circuit moteur (électrique)</a></li><li><a href="/fr/mv-transformer-cable-calculator.html">Transformateur MT — Dimensionnement du câble primaire</a></li><li><a href="/fr/pfc-capacitor-calculator.html">Correction du facteur de puissance — Dimensionnement des condensateurs</a></li><li><a href="/fr/short-circuit-calculator.html">Étude du courant de court-circuit maximal</a></li><li><a href="/fr/voltage_drop_calculator.html">Chute de tension</a></li><li><a href="/fr/">Tous les calculateurs OhmZone — Canada / CSA / ASHRAE</a></li></ul></nav><footer class="note" id="footerNote"><b>Notes sur la méthode et les données.</b> Les courants à pleine charge utilisent les calculs triphasés standard. Le courant de défaut au jeu de barres secondaire est dérivé du courant de défaut au point de raccordement saisi manuellement (conforme à la convention de saisie manuelle de la contribution du distributeur utilisée dans ETAP et EasyPower) combiné en série avec l'impédance propre du transformateur, selon la même méthode d'impédance série source+transformateur déjà validée dans le calculateur de court-circuit de ce tableau d'outils; le X/R du transformateur est supposé selon la plage de kVA puisqu'il n'est pas recueilli comme saisie séparée ici. Le <b>point d'appel de courant du transformateur</b> (par défaut 12×FLA pendant 0,1 s, avec un point de crête initiale facultatif de 25×FLA/0,01s) est une approximation de planification à point unique largement citée pour l'appel de courant à l'énergisation trouvée dans de nombreuses références de coordination des protections — ce n'est pas un modèle précis de forme d'onde d'appel de courant, qui en réalité s'atténue sur plusieurs cycles et dépend de la conception du noyau, du flux résiduel et de l'angle de commutation. La <b>courbe de tenue au défaut traversant du transformateur</b> affichée est une seule ligne I²t=constante simplifiée ancrée à un point ajustable par l'utilisateur (par défaut 25×FLA pendant 2 s, une autre approximation de planification couramment citée) — ce <b>n'est pas</b> la courbe réelle de protection au défaut traversant de catégorie I-IV de l'IEEE C57.109, qui comporte plusieurs segments de courbe et dépend de la classification de l'installation pour incidence de défaut fréquente ou peu fréquente; une étude de coordination réelle doit utiliser la courbe de catégorie réelle de l'IEEE C57.109. Les <b>courbes génériques de fusible et de disjoncteur</b> sont construites à partir de formules de forme caractéristique standard (une formule de fusion/dégagement de type coude pour le fusible; une structure de bande à long délai/court délai/instantané pour le disjoncteur) pour illustrer les formes de courbe typiques — aucune ne représente le TCC publié d'un fabricant précis. L'option de dispositif <b>Points personnalisés</b> vous permet de tracer des paires courant/temps réelles lues sur une courbe de fiche technique de fabricant, ce qui est la seule façon d'obtenir une vérification de coordination réelle de cet outil. La <b>courbe de tenue du câble</b> réutilise la formule d'échauffement de conducteur ICEA P-32-382 déjà utilisée ailleurs dans ce tableau d'outils. Cet outil ne modélise pas la vérification du pouvoir de coupure, l'énergie d'arc électrique, les courbes de relais de protection (courbes de formule IEEE/IEC), les courbes de démarrage de moteur, ni l'interverrouillage sélectif de zone. Il s'agit d'une aide à l'évaluation préliminaire seulement — une étude complète de coordination des protections utilisant des données TCC réelles du fabricant doit être effectuée et scellée par un ingénieur en protection qualifié avant de finaliser tout réglage de dispositif.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+function fmt(n,d=2){ if(n===undefined||n===null||isNaN(n)) return "—"; return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+let currentLang = 'en';
+/* Saved fault-current unit preference (kA / A), validated; default kA. */
+let _savedIscUnit = 'kA';
+try { _savedIscUnit = localStorage.getItem('ohmzone-tcc-isc-unit') || 'kA'; } catch(e) {}
+if(_savedIscUnit !== 'kA' && _savedIscUnit !== 'A') _savedIscUnit = 'kA';
+let state = { cableMat:"cu", customPoints:[], iscUnit:_savedIscUnit };
+
+document.querySelectorAll(".step-head").forEach(h=>{
+  h.addEventListener("click", ()=>{ $(h.dataset.toggle).classList.toggle("closed"); });
+});
+function wireOptionalToggle(stepId, checkboxId){
+  const cb = $(checkboxId), step = $(stepId);
+  const sync = ()=> step.classList.toggle("on", cb.checked);
+  cb.addEventListener("change", ()=>{ sync(); recalc(); });
+  sync();
+}
+wireOptionalToggle("step4","withstandOn");
+wireOptionalToggle("step5","deviceOn");
+wireOptionalToggle("step6","cableOn");
+
+$("deviceType").addEventListener("change", ()=>{
+  const t = $("deviceType").value;
+  $("fuseFields").style.display = t==="fuse" ? "flex" : "none";
+  $("ul489Fields").style.display = t==="ul489" ? "flex" : "none";
+  $("breakerFields").style.display = t==="breaker" ? "flex" : "none";
+  $("customFields").style.display = t==="custom" ? "flex" : "none";
+  recalc();
+});
+function populateFuseClasses(){
+  const L = UI[currentLang];
+  const sel = $("fuseClass");
+  const prev = sel.value;
+  sel.innerHTML = Object.keys(FUSE_CLASSES).map(k=>`<option value="${k}">${FUSE_CLASSES[k][{fr:'labelFr',zh:'labelZh',es:'labelEs'}[currentLang]]||FUSE_CLASSES[k].label}</option>`).join("");
+  if(prev) sel.value = prev;
+  updateFuseClassHint();
+}
+function updateFuseClassHint(){
+  const cls = FUSE_CLASSES[$("fuseClass").value];
+  if(!cls) return;
+  $("fuseClassHint").innerHTML = `${cls.voltage}, ${cls.interrupt} interrupting — <em>${cls[{fr:'anchorCiteFr',zh:'anchorCiteZh',es:'anchorCiteEs'}[currentLang]]||cls.anchorCite}</em>`;
+}
+$("fuseClass").addEventListener("change", ()=>{ updateFuseClassHint(); recalc(); });
+$("ul489Inst").addEventListener("input", recalc);
+$("ul489Rating").addEventListener("input", recalc);
+
+document.getElementById("cableMatSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#cableMatSeg button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  state.cableMat = b.dataset.u;
+  recalc();
+});
+
+/* ===== fault-current unit segmented control (kA / A) ===== */
+/* Displayed Isc values are in state.iscUnit; the calc always works in kA. */
+function iscKa(id){
+  const v = parseFloat($(id).value)||0;
+  return state.iscUnit==="A" ? v/1000 : v;
+}
+/* Display string for a kA value: A mode shows both ("8500 A (8.50 kA)"), kA mode stays plain. */
+function iscStrKa(ka){
+  if(state.iscUnit==="A") return fmt(ka*1000,0)+" A ("+fmt(ka,2)+" kA)";
+  return fmt(ka,2)+" kA";
+}
+/* Display number (no unit) for Excel rows: A mode in amps, kA mode in kA. */
+function iscNum(ka){
+  return state.iscUnit==="A" ? fmt(ka*1000,0) : fmt(ka,2);
+}
+/* Field label with the unit symbol following the display unit (no new French words:
+   both dicts carry "(kA sym.)", so the same replace works in EN and FR). */
+function iscLbl(key){
+  const L = UI[currentLang];
+  return state.iscUnit==="A" ? L[key].replace("(kA sym.)","(A sym.)") : L[key];
+}
+function renderIscLabels(){ $("lblIscMax").textContent = iscLbl("lblIscMax"); $("lblIscMin").textContent = iscLbl("lblIscMin"); }
+$("iscUnitSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const u = b.dataset.u;
+  if(u===state.iscUnit) return;
+  ["iscMax","iscMin"].forEach(id=>{
+    const inp = $(id);
+    const v = parseFloat(inp.value);
+    if(!isNaN(v)){
+      if(state.iscUnit==="kA" && u==="A") inp.value = (v*1000).toFixed(0);
+      if(state.iscUnit==="A" && u==="kA") inp.value = (v/1000).toFixed(3);
+    }
+    inp.step = u==="A" ? 100 : 0.1;
+    inp.min = u==="A" ? 100 : 0.1;
+  });
+  state.iscUnit = u;
+  try { localStorage.setItem('ohmzone-tcc-isc-unit', u); } catch(e) {}
+  document.querySelectorAll("#iscUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u===u));
+  renderIscLabels();
+  recalc();
+});
+/* apply a saved A preference to the default inputs before the first recalc
+   (labels are set later by applyStaticI18n -> renderIscLabels, so UI is defined by then) */
+if(state.iscUnit==="A"){
+  document.querySelectorAll("#iscUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u==="A"));
+  ["iscMax","iscMin"].forEach(id=>{
+    const inp = $(id);
+    const v = parseFloat(inp.value);
+    if(!isNaN(v)) inp.value = (v*1000).toFixed(0);
+    inp.step = 100; inp.min = 100;
+  });
+}
+
+$("addCustomPoint").addEventListener("click", ()=>{
+  const I = parseFloat($("customI").value), t = parseFloat($("customT").value);
+  if(!(I>0) || !(t>0)) return;
+  state.customPoints.push({I,t});
+  state.customPoints.sort((a,b)=>a.I-b.I);
+  renderCustomPoints();
+  recalc();
+});
+function removeCustomPoint(i){
+  state.customPoints.splice(i,1);
+  renderCustomPoints();
+  recalc();
+}
+function renderCustomPoints(){
+  const L = UI[currentLang];
+  const list = $("customPointsList");
+  if(state.customPoints.length===0){
+    list.innerHTML = `<div class="empty-note">${L.noCustomPoints}</div>`;
+    return;
+  }
+  list.innerHTML = state.customPoints.map((p,i)=>`<div class="item-row">
+    <span class="lbl">${fmt(p.I,1)} A @ ${fmt(p.t,3)} s</span>
+    <button onclick="removeCustomPoint(${i})">✕</button>
+  </div>`).join("");
+}
+
+["eqTag","kva","impedZ","priV","secV","iscMax","iscMin","srcXR",
+ "inrushMult1","inrushT1","inrush2On","withstandMult","withstandT",
+ "fuseRating","ltPickup","ltBand","stPickup","stDelay","instPickup",
+ "cableCm","cableT1","cableT2"].forEach(id=>{
+  $(id).addEventListener("input", recalc);
+  $(id).addEventListener("change", recalc);
+});
+
+$("loadExample").addEventListener("click", ()=>{
+  $("eqTag").value = "TX-101";
+  $("kva").value = 1500; $("impedZ").value = 5.75;
+  $("priV").value = 13800; $("secV").value = 600;
+  if(state.iscUnit==="A"){ $("iscMax").value = 8500; $("iscMin").value = 4000; } else { $("iscMax").value = 8.5; $("iscMin").value = 4.0; }
+  $("srcXR").value = 15;
+  $("inrushMult1").value = 12; $("inrushT1").value = 0.1; $("inrush2On").checked = true;
+  $("withstandOn").checked = true; $("withstandMult").value = 25; $("withstandT").value = 2;
+  $("deviceOn").checked = true; $("deviceType").value = "fuse"; $("fuseClass").value = "rk1"; updateFuseClassHint(); $("fuseRating").value = 80;
+  $("fuseFields").style.display = "flex"; $("ul489Fields").style.display = "none"; $("breakerFields").style.display = "none"; $("customFields").style.display = "none";
+  $("cableOn").checked = false;
+  wireOptionalToggle("step4","withstandOn");
+  wireOptionalToggle("step5","deviceOn");
+  wireOptionalToggle("step6","cableOn");
+  recalc();
+});
+
+/* ===== curve generation ===== */
+function sampleLogRange(iMin, iMax, n){
+  const out = [];
+  const lo = Math.log10(iMin), hi = Math.log10(iMax);
+  for(let k=0;k<=n;k++){ out.push(Math.pow(10, lo + (hi-lo)*k/n)); }
+  return out;
+}
+
+/* Simplified I²t withstand line: t = K / I², K anchored at (mult×FLA, anchorT). */
+function withstandCurve(FLA, mult, anchorT, iMin, iMax){
+  const K = Math.pow(mult*FLA, 2) * anchorT;
+  const tMaxCap = 3600, tMinCap = 0.01;
+  return sampleLogRange(iMin, iMax, 60).map(I=>({I, t: Math.min(tMaxCap, Math.max(tMinCap, K/(I*I)))}));
+}
+
+/* Fuse class library — voltage/interrupting ratings and time-delay test points are
+   real, cited UL 248-series requirements that apply to every listed manufacturer's
+   fuse in that class (Bussmann/Eaton, Littelfuse, Mersen, Ferraz, etc. all must meet
+   the same UL minimum). Where a numeric time-delay test point is confirmed (RK1/RK5,
+   CC), the curve is calibrated through that real point. Where it is not (J, L, T —
+   UL either does not test time-delay for that class, or the specific number was not
+   independently confirmed here), the curve shape is representative only. The curve
+   SHAPE between/around that anchor point is still an interpolated approximation in
+   every case, not a specific manufacturer's exact published melt curve — a real
+   manufacturer's fuse in a given class typically clears faster (is more protective)
+   than the bare UL-minimum anchor used here. */
+const FUSE_CLASSES = {
+  rk5: { label:"Class RK5, dual-element time-delay (e.g. Bussmann Fusetron FRN-R/FRS-R)",labelFr:"Classe RK5, temporisé double élément (p. ex. Bussmann Fusetron FRN-R/FRS-R)",labelZh:"RK5 类，双元件延时（如 Bussmann Fusetron FRN-R/FRS-R）",labelEs:"Clase RK5, retardo de doble elemento (p. ej. Bussmann Fusetron FRN-R/FRS-R)", voltage:"250/600 V", interrupt:"200 kA", anchor:{mult:5, t:10}, anchorCite:"UL 248-12 time-delay option: shall not open before 10 s at 500% rated current",anchorCiteFr:"Option temporisée UL 248-12 : ne doit pas ouvrir avant 10 s à 500 % du courant nominal",anchorCiteZh:"UL 248-12 延时型：在 500% 额定电流下 10 s 内不得熔断",anchorCiteEs:"Opción de retardo UL 248-12: no debe abrir antes de 10 s al 500 % de la corriente nominal", shapeExp:2.0 },
+  rk1: { label:"Class RK1, time-delay (e.g. Bussmann Low-Peak LPN-RK/LPS-RK)",labelFr:"Classe RK1, temporisé (p. ex. Bussmann Low-Peak LPN-RK/LPS-RK)",labelZh:"RK1 类，延时（如 Bussmann Low-Peak LPN-RK/LPS-RK）",labelEs:"Clase RK1, retardo (p. ej. Bussmann Low-Peak LPN-RK/LPS-RK)", voltage:"250/600 V", interrupt:"300 kA", anchor:{mult:5, t:10}, anchorCite:"UL 248-12 time-delay option: shall not open before 10 s at 500% rated current",anchorCiteFr:"Option temporisée UL 248-12 : ne doit pas ouvrir avant 10 s à 500 % du courant nominal",anchorCiteZh:"UL 248-12 延时型：在 500% 额定电流下 10 s 内不得熔断",anchorCiteEs:"Opción de retardo UL 248-12: no debe abrir antes de 10 s al 500 % de la corriente nominal", shapeExp:2.6 },
+  j: { label:"Class J, dual-element time-delay (e.g. Bussmann Low-Peak LPJ)",labelFr:"Classe J, temporisé double élément (p. ex. Bussmann Low-Peak LPJ)",labelZh:"J 类，双元件延时（如 Bussmann Low-Peak LPJ）",labelEs:"Clase J, retardo de doble elemento (p. ej. Bussmann Low-Peak LPJ)", voltage:"600 V", interrupt:"200 kA", anchor:null, anchorCite:"UL 248-8 — specific numeric time-delay test point not independently confirmed here; representative curve shape only",anchorCiteFr:"UL 248-8 — point d'essai temporisé numérique non confirmé indépendamment ici; forme de courbe représentative seulement",anchorCiteZh:"UL 248-8 — 此处未独立确认具体延时试验点；仅为代表性曲线形状",anchorCiteEs:"UL 248-8: punto de prueba de retardo numérico no confirmado independientemente aquí; solo forma de curva representativa", shapeExp:2.2 },
+  cc: { label:"Class CC, time-delay option",labelFr:"Classe CC, option temporisée",labelZh:"CC 类，延时型",labelEs:"Clase CC, opción con retardo", voltage:"600 V", interrupt:"200 kA", anchor:{mult:2, t:12}, anchorCite:"UL 248 time-delay option (fuses >3 A): shall not open before 12 s at 200% rated current",anchorCiteFr:"Option temporisée UL 248 (fusibles >3 A) : ne doit pas ouvrir avant 12 s à 200 % du courant nominal",anchorCiteZh:"UL 248 延时型（熔断器 >3 A）：在 200% 额定电流下 12 s 内不得熔断",anchorCiteEs:"Opción de retardo UL 248 (fusibles >3 A): no debe abrir antes de 12 s al 200 % de la corriente nominal", shapeExp:1.8 },
+  t: { label:"Class T, fast-acting current-limiting",labelFr:"Classe T, rapide limiteur de courant",labelZh:"T 类，快速限流",labelEs:"Clase T, acción rápida limitadora de corriente", voltage:"300/600 V", interrupt:"200 kA", anchor:null, anchorCite:"UL 248-15 — fast-acting class, no standard time-delay test; representative curve shape only",anchorCiteFr:"UL 248-15 — classe rapide, aucun essai temporisé normalisé; forme de courbe représentative seulement",anchorCiteZh:"UL 248-15 — 快速类，无标准延时试验；仅为代表性曲线形状",anchorCiteEs:"UL 248-15: clase de acción rápida, sin prueba de retardo estándar; solo forma de curva representativa", shapeExp:2.4 },
+  l: { label:"Class L, time-delay (UL does not independently test time-delay marking)",labelFr:"Classe L, temporisé (UL ne vérifie pas indépendamment le marquage temporisé)",labelZh:"L 类，延时（UL 不独立测试延时标记）",labelEs:"Clase L, retardo (UL no prueba independientemente el marcado de retardo)", voltage:"600 V", interrupt:"200 kA", anchor:null, anchorCite:"UL 248-10 — manufacturers may mark time-delay but UL does not investigate it for this class; representative curve shape only",anchorCiteFr:"UL 248-10 — les fabricants peuvent marquer temporisé mais UL ne l'examine pas pour cette classe; forme de courbe représentative seulement",anchorCiteZh:"UL 248-10 — 制造商可标延时，但 UL 不审查该类；仅为代表性曲线形状",anchorCiteEs:"UL 248-10: los fabricantes pueden marcar retardo pero UL no lo investiga para esta clase; solo forma de curva representativa", shapeExp:1.6 }
+};
+
+/* Calibrated fuse melt/clear curve: shape follows the same knee-type formula as
+   before, but the coefficient is now solved so the curve passes through the real
+   UL anchor point when one exists for the selected class (see FUSE_CLASSES above). */
+function genericFuseCurve(rating, iMin, iMax, classKey){
+  const cls = FUSE_CLASSES[classKey] || FUSE_CLASSES.rk5;
+  const p = cls.shapeExp;
+  let A = 900; // fallback coefficient when no real anchor point exists for this class
+  if(cls.anchor){
+    const denomAnchor = Math.pow(cls.anchor.mult, p) - 1;
+    if(denomAnchor > 0) A = cls.anchor.t * denomAnchor;
+  }
+  const melt = [], clear = [];
+  const pts = sampleLogRange(Math.max(iMin, rating*1.05), iMax, 80);
+  pts.forEach(I=>{
+    const ratio = I/rating;
+    const denom = Math.pow(ratio, p) - 1;
+    if(denom<=0) return;
+    const tMelt = Math.min(300, Math.max(0.005, A/denom));
+    melt.push({I, t:tMelt});
+    // Total clearing = melt + arcing, so it must lie ABOVE (slower than) the
+    // minimum-melt curve: melt is typically ~72% of clearing time, i.e.
+    // tClear = tMelt/0.72. (Previously multiplied by 0.72, which inverted the
+    // two curves and put clearing below melting — physically impossible.)
+    clear.push({I, t:tMelt/0.72});
+  });
+  return {melt, clear};
+}
+
+/* Generic adjustable-trip breaker shape: long-time band (I²t-like), short-time flat
+   band, instantaneous vertical line. A legitimately standard generic MCCB/LVPCB
+   curve shape — still illustrative, not a specific manufacturer's curve. */
+function genericBreakerCurve(ltPickup, ltBandAt6x, stMult, stDelay, instMult){
+  const curve = [];
+  const stPickupA = ltPickup*stMult;
+  const instPickupA = ltPickup*instMult;
+  // long-time band: I^2 t = K, calibrated at 6x pickup = ltBandAt6x seconds
+  const K = Math.pow(ltPickup*6,2) * ltBandAt6x;
+  const ltPts = sampleLogRange(ltPickup*1.05, stPickupA, 40);
+  ltPts.forEach(I=> curve.push({I, t: Math.max(stDelay, K/(I*I))}));
+  // short-time flat band
+  curve.push({I:stPickupA, t:stDelay});
+  curve.push({I:instPickupA*0.999, t:stDelay});
+  // instantaneous vertical (drawn as a near-vertical drop)
+  curve.push({I:instPickupA, t:stDelay});
+  curve.push({I:instPickupA, t:0.008});
+  return curve;
+}
+
+/* Standard (non-adjustable) thermal-magnetic MCCB, calibrated to real UL 489
+   calibration test points — these are regulatory maximum trip times that every
+   UL 489-listed breaker must meet, not a specific manufacturer's exact curve:
+   - 135% of rated current: shall trip within 1 h (rating ≤50 A) or 2 h (>50 A)     [UL 489 §7.1.2.3 / §26.6, H3 calibration]
+   - 200% of rated current: shall trip within 2 min for the smaller-frame ratings
+     UL 489 documents (this tool applies that 2-minute figure as a representative
+     value across ratings; larger frames may be permitted a different time band —
+     verify against the specific breaker's published curve for the exact figure)
+   Instantaneous trip is set at a typical 8–12× rating range (magnetic pickup),
+   consistent with common thermal-magnetic breaker practice — not itself a UL 489
+   numeric requirement. */
+function ul489BreakerCurve(rating, instMult, iMin, iMax){
+  const t135 = rating<=50 ? 3600 : 7200;
+  const t200 = 120;
+  // fit t = C * (I/rating)^(-n) exactly through both real regulatory points —
+  // standard log-log linear interpolation between two known calibration points
+  const n = (Math.log(t135)-Math.log(t200)) / (Math.log(2.0)-Math.log(1.35));
+  const C = t135 * Math.pow(1.35, n);
+  const instPickupA = rating*instMult;
+  const curve = [];
+  const pts = sampleLogRange(Math.max(iMin, rating*1.1), Math.min(instPickupA*0.98, iMax), 60);
+  pts.forEach(I=>{
+    const mult = I/rating;
+    const t = mult>1.05 ? C/Math.pow(mult, n) : t135;
+    curve.push({I, t: Math.max(0.02, Math.min(t135, t))});
+  });
+  curve.push({I:instPickupA*0.999, t:0.02});
+  curve.push({I:instPickupA, t:0.02});
+  curve.push({I:instPickupA, t:0.008});
+  return curve;
+}
+
+/* Cable I^2t thermal withstand — ICEA P-32-382 formula, same methodology already
+   used in the MV Transformer Primary Cable Sizing tool. */
+function cableCurve(mat, cm, t1, t2, iMin, iMax){
+  return sampleLogRange(iMin, iMax, 60).map(I=>{
+    let t;
+    if(mat==="cu") t = 0.0297 * Math.pow(cm/I,2) * Math.log10((t2+234)/(t1+234));
+    else t = 0.0125 * Math.pow(cm/I,2) * Math.log10((t2+228)/(t1+228));
+    return {I, t: Math.min(3600, Math.max(0.005, t))};
+  });
+}
+
+/* ===== core calc ===== */
+function calcAll(){
+  const kva = parseFloat($("kva").value)||0;
+  const impedZ = parseFloat($("impedZ").value)||5;
+  const priV = parseFloat($("priV").value)||1;
+  const secV = parseFloat($("secV").value)||1;
+  const iscMaxKa = iscKa("iscMax");
+  const iscMinKa = iscKa("iscMin");
+  const srcXR = parseFloat($("srcXR").value)||10;
+
+  const flaP = (kva*1000)/(Math.sqrt(3)*priV);
+  const flaS = (kva*1000)/(Math.sqrt(3)*secV);
+
+  // secondary fault current via same series-impedance method as the Short-Circuit tool
+  function iscAtSecondary(iscPoiKa){
+    const iscPoiA = iscPoiKa*1000;
+    const Zsrc = priV/(Math.sqrt(3)*iscPoiA);
+    const theta = Math.atan(srcXR);
+    const Rsrc = Zsrc*Math.cos(theta), Xsrc = Zsrc*Math.sin(theta);
+    const ratio = Math.pow(secV/priV,2);
+    const Rsrc2 = Rsrc*ratio, Xsrc2 = Xsrc*ratio;
+    const Zbase2 = (secV*secV)/(kva*1000);
+    const Zxfmr = (impedZ/100)*Zbase2;
+    // assume transformer X/R ~ typical (use same 6x rule as short-circuit tool would with typical table, fallback X/R=6)
+    const xfmrXR = kva<=1000 ? 4 : (kva<=2500 ? 6 : 8);
+    const thetaX = Math.atan(xfmrXR);
+    const Rx = Zxfmr*Math.cos(thetaX), Xx = Zxfmr*Math.sin(thetaX);
+    const Rf = Rsrc2+Rx, Xf = Xsrc2+Xx;
+    const Zf = Math.hypot(Rf,Xf);
+    return (secV/(Math.sqrt(3)*Zf))/1000; // kA
+  }
+  const iscSecMax = iscAtSecondary(iscMaxKa);
+  const iscSecMin = iscAtSecondary(iscMinKa);
+
+  const inrushMult1 = parseFloat($("inrushMult1").value)||12;
+  const inrushT1 = parseFloat($("inrushT1").value)||0.1;
+  const inrush2On = $("inrush2On").checked;
+  const inrushPoints = [{I: flaP*inrushMult1, t: inrushT1, mult:inrushMult1}];
+  if(inrush2On) inrushPoints.push({I: flaP*25, t: 0.01, mult:25});
+
+  const withstandOn = $("withstandOn").checked;
+  const withstandMult = parseFloat($("withstandMult").value)||25;
+  const withstandT = parseFloat($("withstandT").value)||2;
+
+  const deviceOn = $("deviceOn").checked;
+  const deviceType = $("deviceType").value;
+
+  const cableOn = $("cableOn").checked;
+  const cableMat = state.cableMat;
+  const cableCm = parseFloat($("cableCm").value)||250;
+  const cableT1v = parseFloat($("cableT1").value)||90;
+  const cableT2v = parseFloat($("cableT2").value)||250;
+
+  // chart current range: from ~0.3x FLA to ~2x max Isc (primary-referred) or inrush, whichever bigger
+  const iMin = Math.max(1, flaP*0.3);
+  const iscSecMaxAsPrimary = iscSecMax*1000*(secV/priV); // rough primary-equivalent for range sizing only
+  const iMax = Math.max(flaP*40, iscSecMaxAsPrimary*1.5, inrushPoints[0].I*1.5);
+
+  return {kva, impedZ, priV, secV, iscMaxKa, iscMinKa, srcXR, flaP, flaS,
+    iscSecMax, iscSecMin, inrushPoints, withstandOn, withstandMult, withstandT,
+    deviceOn, deviceType, cableOn, cableMat, cableCm, cableT1:cableT1v, cableT2:cableT2v,
+    iMin, iMax, tag: $("eqTag").value.trim()};
+}
+
+/* ===== log-log TCC chart ===== */
+function xPix(I, iMin, iMax, padL, plotW){ return padL + (Math.log10(I)-Math.log10(iMin))/(Math.log10(iMax)-Math.log10(iMin)) * plotW; }
+function yPix(t, tMin, tMax, padT, plotH){ return padT + plotH - (Math.log10(t)-Math.log10(tMin))/(Math.log10(tMax)-Math.log10(tMin)) * plotH; }
+
+function pointsToPath(pts, iMin, iMax, tMin, tMax, padL, padT, plotW, plotH){
+  return pts.map((p,i)=>{
+    const x = xPix(Math.min(Math.max(p.I,iMin),iMax), iMin, iMax, padL, plotW);
+    const y = yPix(Math.min(Math.max(p.t,tMin),tMax), tMin, tMax, padT, plotH);
+    return (i===0?"M":"L")+x.toFixed(1)+","+y.toFixed(1);
+  }).join(" ");
+}
+
+function renderChart(d){
+  const L = UI[currentLang];
+  const svg = $("tccChart");
+  const W=760, H=460, padL=56, padR=16, padT=16, padB=40;
+  const plotW = W-padL-padR, plotH = H-padT-padB;
+  const iMin = d.iMin, iMax = d.iMax;
+  const tMin = 0.008, tMax = 1000;
+
+  let s = "";
+  // grid: decade lines
+  const iDecades = [];
+  for(let e=Math.floor(Math.log10(iMin)); e<=Math.ceil(Math.log10(iMax)); e++) iDecades.push(Math.pow(10,e));
+  const tDecades = [0.01,0.1,1,10,100,1000];
+  iDecades.forEach(v=>{
+    if(v<iMin||v>iMax) return;
+    const x = xPix(v,iMin,iMax,padL,plotW);
+    s += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT+plotH}" stroke="#233350" stroke-width="1"/>`;
+    s += `<text x="${x}" y="${padT+plotH+16}" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">${v>=1000?(v/1000)+"k":v}</text>`;
+  });
+  tDecades.forEach(v=>{
+    const y = yPix(v,tMin,tMax,padT,plotH);
+    s += `<line x1="${padL}" y1="${y}" x2="${padL+plotW}" y2="${y}" stroke="#233350" stroke-width="1"/>`;
+    s += `<text x="${padL-6}" y="${y+3}" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">${v}</text>`;
+  });
+  s += `<text x="${padL+plotW/2}" y="${H-4}" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#516085">${L.axisCurrent}</text>`;
+  s += `<text x="14" y="${padT+plotH/2}" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#516085" transform="rotate(-90 14 ${padT+plotH/2})">${L.axisTime}</text>`;
+
+  const legendItems = [];
+
+  // withstand curve
+  if(d.withstandOn){
+    const pts = withstandCurve(d.flaP, d.withstandMult, d.withstandT, iMin, iMax);
+    s += `<path d="${pointsToPath(pts,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#ff5d77" stroke-width="2" stroke-dasharray="5 3"/>`;
+    legendItems.push({color:"#ff5d77", label:L.legendWithstand, dash:true});
+  }
+
+  // cable curve
+  if(d.cableOn){
+    const pts = cableCurve(d.cableMat, d.cableCm, d.cableT1, d.cableT2, iMin, iMax);
+    s += `<path d="${pointsToPath(pts,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#c792ea" stroke-width="2" stroke-dasharray="2 2"/>`;
+    legendItems.push({color:"#c792ea", label:L.legendCable, dash:true});
+  }
+
+  // device curve
+  if(d.deviceOn){
+    if(d.deviceType==="fuse"){
+      const rating = parseFloat($("fuseRating").value)||80;
+      const classKey = $("fuseClass").value || "rk5";
+      const {melt,clear} = genericFuseCurve(rating, iMin, iMax, classKey);
+      s += `<path d="${pointsToPath(melt,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#3b9eff" stroke-width="2"/>`;
+      s += `<path d="${pointsToPath(clear,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#3b9eff" stroke-width="1.4" stroke-dasharray="3 2"/>`;
+      legendItems.push({color:"#3b9eff", label:L.legendFuseMelt});
+      legendItems.push({color:"#3b9eff", label:L.legendFuseClear, dash:true});
+    } else if(d.deviceType==="ul489"){
+      const rating = parseFloat($("ul489Rating").value)||80;
+      const instMult = parseFloat($("ul489Inst").value)||10;
+      const pts = ul489BreakerCurve(rating, instMult, iMin, iMax);
+      s += `<path d="${pointsToPath(pts,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#3b9eff" stroke-width="2"/>`;
+      legendItems.push({color:"#3b9eff", label:L.legendUl489});
+    } else if(d.deviceType==="breaker"){
+      const ltPickup = parseFloat($("ltPickup").value)||80;
+      const ltBand = parseFloat($("ltBand").value)||8;
+      const stMult = parseFloat($("stPickup").value)||6;
+      const stDelay = parseFloat($("stDelay").value)||0.2;
+      const instMult = parseFloat($("instPickup").value)||10;
+      const pts = genericBreakerCurve(ltPickup, ltBand, stMult, stDelay, instMult);
+      s += `<path d="${pointsToPath(pts,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#3b9eff" stroke-width="2"/>`;
+      legendItems.push({color:"#3b9eff", label:L.legendBreaker});
+    } else {
+      if(state.customPoints.length>=2){
+        s += `<path d="${pointsToPath(state.customPoints,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#3b9eff" stroke-width="2"/>`;
+      }
+      state.customPoints.forEach(p=>{
+        const x = xPix(Math.min(Math.max(p.I,iMin),iMax),iMin,iMax,padL,plotW);
+        const y = yPix(Math.min(Math.max(p.t,tMin),tMax),tMin,tMax,padT,plotH);
+        s += `<circle cx="${x}" cy="${y}" r="3" fill="#3b9eff"/>`;
+      });
+      legendItems.push({color:"#3b9eff", label:L.legendCustom});
+    }
+  }
+
+  // inrush points
+  d.inrushPoints.forEach(p=>{
+    const x = xPix(Math.min(Math.max(p.I,iMin),iMax),iMin,iMax,padL,plotW);
+    const y = yPix(Math.min(Math.max(p.t,tMin),tMax),tMin,tMax,padT,plotH);
+    s += `<circle cx="${x}" cy="${y}" r="4.5" fill="#e8b545" stroke="#0a0e18" stroke-width="1"/>`;
+  });
+  legendItems.push({color:"#e8b545", label:L.legendInrush, isDot:true});
+
+  // fault current band at secondary (shown at rated secondary side reference - vertical band using flaS reference is not meaningful for primary-referred chart, so we just show Isc as a marked vertical range at top)
+  const iscMinI = d.iscSecMin*1000*(d.secV/d.priV);
+  const iscMaxI = d.iscSecMax*1000*(d.secV/d.priV);
+  if(iscMinI>=iMin && iscMinI<=iMax){
+    const x1 = xPix(iscMinI,iMin,iMax,padL,plotW);
+    const x2 = xPix(Math.min(iscMaxI,iMax),iMin,iMax,padL,plotW);
+    s += `<rect x="${x1}" y="${padT}" width="${Math.max(1,x2-x1)}" height="${plotH}" fill="#5b9bd5" fill-opacity="0.08"/>`;
+    s += `<line x1="${x1}" y1="${padT}" x2="${x1}" y2="${padT+plotH}" stroke="#5b9bd5" stroke-width="1" stroke-dasharray="2 2"/>`;
+    s += `<line x1="${x2}" y1="${padT}" x2="${x2}" y2="${padT+plotH}" stroke="#5b9bd5" stroke-width="1" stroke-dasharray="2 2"/>`;
+    legendItems.push({color:"#5b9bd5", label:L.legendIscBand});
+  }
+
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  svg.innerHTML = s;
+
+  $("tccLegend").innerHTML = legendItems.map(li=>
+    `<span><span class="sw ${li.isDot?'dot':''}" style="background:${li.color};${li.dash?'border-top:2px dashed '+li.color+';background:transparent;height:0;':''}"></span>${li.label}</span>`
+  ).join("");
+}
+
+function recalc(){
+  const L = UI[currentLang];
+  const d = calcAll();
+
+  $("statFlaP").textContent = fmt(d.flaP,1)+" A";
+  $("statFlaS").textContent = fmt(d.flaS,1)+" A";
+  $("statIscS").textContent = iscStrKa(d.iscSecMax)+" ("+L.maxShort+") / "+iscStrKa(d.iscSecMin)+" ("+L.minShort+")";
+  $("statInrush").textContent = fmt(d.inrushPoints[0].I,0)+" A @ "+d.inrushPoints[0].t+" s";
+  $("revTag").textContent = new Date().toISOString().slice(0,10);
+
+  const verdictBox = $("verdictBox");
+  let html = "";
+  if(d.deviceOn){
+    let deviceTAtInrush = null;
+    const inrushI = d.inrushPoints[0].I;
+    if(d.deviceType==="fuse"){
+      const rating = parseFloat($("fuseRating").value)||80;
+      const classKey = $("fuseClass").value || "rk5";
+      const {melt} = genericFuseCurve(rating, d.iMin, d.iMax, classKey);
+      const near = melt.reduce((best,p)=> Math.abs(p.I-inrushI)<Math.abs(best.I-inrushI)?p:best, melt[0]||{I:0,t:999});
+      deviceTAtInrush = near.t;
+    } else if(d.deviceType==="ul489"){
+      const rating = parseFloat($("ul489Rating").value)||80;
+      const instMult = parseFloat($("ul489Inst").value)||10;
+      const pts = ul489BreakerCurve(rating, instMult, d.iMin, d.iMax);
+      const near = pts.reduce((best,p)=> Math.abs(p.I-inrushI)<Math.abs(best.I-inrushI)?p:best, pts[0]||{I:0,t:999});
+      deviceTAtInrush = near.t;
+    } else if(d.deviceType==="breaker"){
+      const ltPickup = parseFloat($("ltPickup").value)||80;
+      const instMult = parseFloat($("instPickup").value)||10;
+      deviceTAtInrush = inrushI >= ltPickup*instMult ? 0.008 : null;
+    }
+    if(deviceTAtInrush!==null){
+      if(deviceTAtInrush > d.inrushPoints[0].t*3){
+        html += `<div class="risk-box risk-ok"><b>${L.inrushClearTitle}</b> ${L.inrushClearBody}</div>`;
+      } else {
+        html += `<div class="risk-box risk-alarm"><b>${L.inrushRiskTitle}</b> ${L.inrushRiskBody}</div>`;
+      }
+    }
+  }
+  if(html==="") html = `<div class="risk-box risk-warn"><b>${L.screeningOnlyTitle}</b> ${L.screeningOnlyBody}</div>`;
+  verdictBox.innerHTML = html;
+
+  renderChart(d);
+  renderLedger(d);
+  window._lastResults = d;
+}
+
+/* ===== ledger ===== */
+function buildLedgerSteps(d){
+  const L = UI[currentLang];
+  const steps = [];
+  steps.push({num:1, title:L.ls1Title, clause:"—", note:L.ls1Note, formula:
+`FLA(primary) = kVA×1000 / (√3×Vp) = ${d.kva}×1000 / (1.732×${fmt(d.priV,0)}) = ${fmt(d.flaP,1)} A
+FLA(secondary) = kVA×1000 / (√3×Vs) = ${d.kva}×1000 / (1.732×${fmt(d.secV,0)}) = ${fmt(d.flaS,1)} A`});
+
+  steps.push({num:2, title:L.ls2Title, clause:"ETAP/EasyPower convention", note:L.ls2Note, formula:
+`${L.maxShort}: ${iscStrKa(d.iscMaxKa)} @ POI → ${iscStrKa(d.iscSecMax)} ${{fr:'au jeu de barres secondaire',zh:'于二次母线',es:'en la barra secundaria'}[currentLang]||'at secondary bus'}
+${L.minShort}: ${iscStrKa(d.iscMinKa)} @ POI → ${iscStrKa(d.iscSecMin)} ${{fr:'au jeu de barres secondaire',zh:'于二次母线',es:'en la barra secundaria'}[currentLang]||'at secondary bus'}
+X/R at POI = ${fmt(d.srcXR,1)}, transformer %Z = ${fmt(d.impedZ,2)}%`});
+
+  const p1 = d.inrushPoints[0];
+  let inrushFormula = `Point 1: I = ${p1.mult}×FLA = ${p1.mult}×${fmt(d.flaP,1)} = ${fmt(p1.I,0)} A @ ${p1.t} s`;
+  if(d.inrushPoints[1]) inrushFormula += `\nPoint 2 (initial peak): I = 25×FLA = ${fmt(d.inrushPoints[1].I,0)} A @ ${d.inrushPoints[1].t} s`;
+  steps.push({num:3, title:L.ls3Title, clause:L.clauseInrush, note:L.ls3Note, formula:inrushFormula});
+
+  if(d.withstandOn){
+    steps.push({num:4, title:L.ls4Title, clause:"IEEE C57.109 (simplified)", note:L.ls4Note, formula:
+`Anchor: I = ${d.withstandMult}×FLA = ${fmt(d.withstandMult*d.flaP,0)} A @ ${d.withstandT} s
+K = I²×t = ${fmt(Math.pow(d.withstandMult*d.flaP,2)*d.withstandT,0)}
+t(I) = K / I²`});
+  }
+
+  if(d.deviceOn){
+    let df = "", clause = "—";
+    if(d.deviceType==="fuse"){
+      const rating = parseFloat($("fuseRating").value)||80;
+      const classKey = $("fuseClass").value || "rk5";
+      const cls = FUSE_CLASSES[classKey];
+      clause = cls.anchor ? "UL 248 (real anchor point)" : "UL 248 (shape only)";
+      const anchorLine = cls.anchor
+        ? `Calibration point: ${cls[{fr:'anchorCiteFr',zh:'anchorCiteZh',es:'anchorCiteEs'}[currentLang]]||cls.anchorCite}\nCurve solved to pass exactly through (${(cls.anchor.mult*rating).toFixed(0)} A, ${cls.anchor.t} s)`
+        : `${cls[{fr:'anchorCiteFr',zh:'anchorCiteZh',es:'anchorCiteEs'}[currentLang]]||cls.anchorCite}`;
+      df = `${cls[{fr:'labelFr',zh:'labelZh',es:'labelEs'}[currentLang]]||cls.label}: ${rating} A, ${cls.voltage}, ${cls.interrupt} interrupting\n${anchorLine}\nt_melt(I) = A / ((I/Ir)^${cls.shapeExp.toFixed(1)} − 1)  [${L.illustrativeShape}]\nt_clear ≈ 0.72 × t_melt`;
+    } else if(d.deviceType==="ul489"){
+      const rating = parseFloat($("ul489Rating").value)||80;
+      const instMult = parseFloat($("ul489Inst").value)||10;
+      const t135 = rating<=50 ? "1 h (3600 s)" : "2 h (7200 s)";
+      clause = "UL 489 §7.1.2.3 / §26.8 (real anchor points)";
+      df = `Standard thermal-magnetic, ${rating} A\n135% calibration: shall not trip before ${t135}\n200% calibration: shall trip within 2 min (120 s)\nCurve fit: log-log linear interpolation exactly through both real points\nInstantaneous (magnetic) pickup: ${instMult}× rating [${L.illustrativeShape} — not a UL 489 numeric requirement]`;
+    } else if(d.deviceType==="breaker"){
+      clause = "—";
+      df = `${L.deviceBreakerLbl}\nLT pickup ${$("ltPickup").value} A, band ${$("ltBand").value}s @6×\nST pickup ${$("stPickup").value}×LT, delay ${$("stDelay").value}s\nInst. pickup ${$("instPickup").value}×LT  [${L.illustrativeShape}]`;
+    } else {
+      clause = "—";
+      df = `${L.deviceCustomLbl}: ${state.customPoints.length} ${L.pointsEntered}`;
+    }
+    steps.push({num:5, title:L.ls5Title, clause, note:L.ls5Note, formula:df});
+  }
+
+  if(d.cableOn){
+    steps.push({num:6, title:L.ls6Title, clause:"ICEA P-32-382", note:L.ls6Note, formula:
+`${d.cableMat==="cu"?"Cu":"Al"}, ${d.cableCm} kcmil, T1=${d.cableT1}°C, T2=${d.cableT2}°C
+t = ${d.cableMat==="cu"?"0.0297":"0.0125"} × (CM/I)² × log10((T2+${d.cableMat==="cu"?234:228})/(T1+${d.cableMat==="cu"?234:228}))`});
+  }
+  return steps;
+}
+function renderLedger(d){
+  const steps = buildLedgerSteps(d);
+  $("ledger").innerHTML = steps.map(s=>`<div class="lstep"><div class="ln">${String(s.num).padStart(2,'0')}</div><div>
+    <h3><span class="clause">${s.clause}</span>${s.title}</h3><div class="formula">${s.formula}</div><div class="cite">${s.note}</div></div></div>`).join("");
+}
+
+/* ===== report ===== */
+function buildReportPageHTML(d, includeLedger, includeLogo){
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  const cell = (k,v)=>`<td style="padding:2.5pt 6pt 2.5pt 0;color:#333;font-size:9.5pt;white-space:nowrap;">${k}</td><td style="padding:2.5pt 14pt 2.5pt 0;font-weight:600;font-size:9.5pt;border-bottom:0.5pt solid #ddd;">${v}</td>`;
+  const gridRows = (pairs)=>{
+    let html = "";
+    for(let i=0;i<pairs.length;i+=2){
+      const a = pairs[i], b = pairs[i+1];
+      html += `<tr>${cell(a[0],a[1])}${b?cell(b[0],b[1]):'<td></td><td></td>'}</tr>`;
+    }
+    return html;
+  };
+  const sectionHead = (t)=>`<div style="font-size:9.5pt;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1pt solid #1a1a1a;padding-bottom:2pt;margin:12pt 0 5pt;">${t}</div>`;
+
+  const inputPairs = [
+    [L.lblKva, d.kva+" kVA"], [L.lblImped, fmt(d.impedZ,2)+"%"],
+    [L.lblPriV, fmt(d.priV,0)+" V"], [L.lblSecV, fmt(d.secV,0)+" V"],
+    [iscLbl("lblIscMax"), iscStrKa(d.iscMaxKa)], [iscLbl("lblIscMin"), iscStrKa(d.iscMinKa)]
+  ];
+  const resultPairs = [
+    [L.lblStatFlaP, fmt(d.flaP,1)+" A"], [L.lblStatFlaS, fmt(d.flaS,1)+" A"],
+    [L.maxShort, iscStrKa(d.iscSecMax)], [L.minShort, iscStrKa(d.iscSecMin)],
+    [L.lblStatInrush, fmt(d.inrushPoints[0].I,0)+" A @ "+d.inrushPoints[0].t+" s"], ["",""]
+  ];
+
+  let ledgerHtml = "";
+  if(includeLedger){
+    const steps = buildLedgerSteps(d);
+    ledgerHtml = sectionHead(L.ledgerTitle) + `<table style="width:100%;border-collapse:collapse;">` +
+      steps.map(s=>`<tr>
+        <td style="padding:5pt 8pt 5pt 0;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;font-weight:700;vertical-align:top;">${String(s.num).padStart(2,'0')}</td>
+        <td style="padding:5pt 8pt;border-bottom:0.5pt solid #e5e5e5;vertical-align:top;">
+          <div style="font-size:8.5pt;font-weight:700;margin-bottom:2pt;"><span style="color:#b8860b;font-family:'Courier New',monospace;font-size:7.5pt;margin-right:5pt;">${s.clause}</span>${s.title}</div>
+          <div style="font-family:'Courier New',monospace;font-size:8pt;color:#333;line-height:1.5;">${s.formula.split("\n").map(l=>l===""?"&nbsp;":l).join("<br>")}</div>
+          <div style="font-size:7.5pt;color:#888;margin-top:3pt;">${s.note}</div>
+        </td></tr>`).join("") + `</table>`;
+  }
+
+  return `
+  <div style="font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;background:#fff;padding:4pt 2pt;font-size:9.5pt;line-height:1.4;">
+    <table style="width:100%;border-collapse:collapse;border-bottom:1.5pt solid #1a1a1a;padding-bottom:6pt;margin-bottom:4pt;">
+      <tr><td style="font-size:13pt;font-weight:700;padding-bottom:6pt;">${$('titleH1').textContent}</td>
+      <td style="text-align:right;font-size:8.5pt;color:#555;padding-bottom:6pt;">${includeLogo?'Ω OHMZONE':''}</td></tr>
+      <tr><td style="font-size:9pt;color:#333;"><b>${L.lblTag}:</b> ${d.tag || L.untitledTag} &nbsp;&nbsp; <b>${L.lblMethod}:</b> IEEE C57.109 (screening)</td>
+      <td style="text-align:right;font-size:8.5pt;color:#555;">${today}</td></tr>
+    </table>
+    ${sectionHead(L.repInputData)}
+    <table style="width:100%;border-collapse:collapse;">${gridRows(inputPairs)}</table>
+    ${sectionHead(L.repResults)}
+    <table style="width:100%;border-collapse:collapse;">${gridRows(resultPairs)}</table>
+    ${ledgerHtml}
+    <p style="font-size:7.5pt;color:#888;margin-top:14pt;border-top:0.5pt solid #ddd;padding-top:6pt;">${L.disclaimerBody}</p>
+  </div>`;
+}
+
+function downloadBlob(content, mime, filename){
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+}
+
+$("printBtn").addEventListener("click", ()=>{
+  const d = window._lastResults;
+  if(!d) return;
+  const html = buildReportPageHTML(d, $("includeLedger").checked, $("includeLogo").checked);
+  const w = window.open("", "_blank");
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${$('titleH1').textContent}</title>
+  <style>body{margin:0;padding:18px;} @media print{body{padding:0;}}</style></head>
+  <body>${html}<script>window.onload=()=>window.print();<\/script><div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></div>
+<nav class="seo-related" aria-label="Related calculators" style="max-width:1040px;margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25)"><h2 style="font-size:16px;margin:0 0 8px" data-en="Related calculators" data-fr="Calculateurs connexes" data-zh="相关计算器" data-es="Calculadoras relacionadas">Related calculators</h2><ul style="margin:0;padding-left:18px;line-height:1.9"><li><a href="generator-motor-starting-calculator.html" data-en="Generator &amp; Transformer — Max DOL Motor HP" data-fr="Génératrice et transformateur — HP max démarrage direct" data-zh="发电机与变压器最大直接启动电机 HP" data-es="Generador y transformador — HP máx arranque directo">Generator &amp; Transformer — Max DOL Motor HP</a></li><li><a href="cable-tray-calculator.html" data-en="Cable Tray Fill" data-fr="Remplissage des chemins de câbles" data-zh="电缆桥架填充" data-es="Llenado de bandeja portacables">Cable Tray Fill</a></li><li><a href="voltage_drop_calculator.html" data-en="Voltage Drop" data-fr="Chute de tension" data-zh="电压降" data-es="Caída de tensión">Voltage Drop</a></li><li><a href="load-diagram.html" data-en="Plant Load Single-Line" data-fr="Schéma unifilaire des charges" data-zh="工厂负荷单线图" data-es="Unifilar de carga de la planta">Plant Load Single-Line</a></li><li><a href="transformer_sizing_tool.html" data-en="Small Transformer — Cable Sizing &amp; Protection" data-fr="Petit transformateur — Câbles et protection" data-zh="小型变压器 — 电缆选型 &amp; 保护" data-es="Transformador pequeño — dimensionamiento de cables &amp; protección">Small Transformer — Cable Sizing &amp; Protection</a></li><li><a href="index.html" data-en="All OhmZone calculators — Canada / CSA / ASHRAE" data-fr="Tous les calculateurs OhmZone — Canada / CSA / ASHRAE" data-zh="全部 OhmZone 计算器 — Canada / CSA / ASHRAE" data-es="Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav></body></html>`);
+  w.document.close();
+});
+
+/* ===== report template upload ===== */
+let uploadedTemplateBuffer = null, uploadedTemplateName = "";
+$("templateFile").addEventListener("change", (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev)=>{ uploadedTemplateBuffer = ev.target.result; uploadedTemplateName = file.name; inspectTemplate(file.name); };
+  reader.readAsArrayBuffer(file);
+});
+function templateTagValues(d){
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  return {
+    tag: d.tag || L.untitledTag, date: today,
+    kva: String(d.kva), priV: fmt(d.priV,0)+" V", secV: fmt(d.secV,0)+" V",
+    flaP: fmt(d.flaP,1)+" A", flaS: fmt(d.flaS,1)+" A",
+    iscSecMax: iscStrKa(d.iscSecMax), iscSecMin: iscStrKa(d.iscSecMin),
+    inrushI: fmt(d.inrushPoints[0].I,0)+" A", inrushT: d.inrushPoints[0].t+" s"
+  };
+}
+function showTemplateStatus(msg, color){ const el=$("templateStatus"); if(el){ el.textContent=msg; el.style.color=color||"var(--trace)"; } }
+function inspectTemplate(fileName){
+  const L = UI[currentLang];
+  const known = Object.keys(templateTagValues(window._lastResults || calcAll()));
+  try{
+    const zip = new PizZip(uploadedTemplateBuffer);
+    let xml = "";
+    Object.keys(zip.files).forEach(name=>{
+      if(/^word\/(document|header\d*|footer\d*)\.xml$/.test(name)) xml += zip.files[name].asText();
+    });
+    const plain = xml.replace(/<[^>]+>/g, "");
+    const found = known.filter(k => plain.includes("{"+k+"}"));
+    const missing = known.filter(k => !found.includes(k));
+    const allTags = [...plain.matchAll(/\{([a-zA-Z0-9_]+)\}/g)].map(m=>m[1]);
+    const unknown = [...new Set(allTags.filter(t => !known.includes(t)))];
+    let msg = L.templateLoadedMsg.replace("{name}", fileName) + " — ";
+    let color = "var(--trace)";
+    if(found.length === 0){ msg += L.templateNoTagsFound; color = "var(--alarm)"; }
+    else {
+      msg += L.templateTagsFound.replace("{n}", found.length).replace("{total}", known.length);
+      if(missing.length) msg += " " + L.templateTagsMissing.replace("{list}", missing.join(", "));
+      if(unknown.length){ msg += " " + L.templateTagsUnknown.replace("{list}", unknown.join(", ")); color = "var(--warn)"; }
+      if(missing.length && !unknown.length) color = "var(--warn)";
+    }
+    showTemplateStatus(msg, color);
+  } catch(err){
+    console.error(err);
+    showTemplateStatus(L.templateErrorMsg + " " + (err.message||""), "var(--alarm)");
+  }
+}
+function exportWithTemplate(d){
+  const L = UI[currentLang];
+  try{
+    const zip = new PizZip(uploadedTemplateBuffer);
+    const docx = new window.docxtemplater(zip, { paragraphLoop:true, linebreaks:true, nullGetter:p=>"«"+(p.value||"?")+"»" });
+    docx.render(templateTagValues(d));
+    const out = docx.getZip().generate({ type:"blob", mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+    const url = URL.createObjectURL(out);
+    const a = document.createElement("a"); a.href=url; a.download="protection_coordination_study.docx";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 2000);
+    showTemplateStatus(L.templateExportOk, "var(--trace)");
+  } catch(err){
+    console.error(err);
+    let detail = err.message || String(err);
+    if(err.properties && err.properties.errors && err.properties.errors.length){
+      detail = err.properties.errors.map(e=>(e.properties&&e.properties.explanation?e.properties.explanation:e.message)).join(" · ");
+    }
+    showTemplateStatus(L.templateErrorMsg+" "+detail, "var(--alarm)");
+    alert(L.templateErrorMsg+"\n\n"+detail);
+    exportWithBuiltInLayout(d);
+  }
+}
+function exportWithBuiltInLayout(d){
+  const html = buildReportPageHTML(d, $("includeLedger").checked, $("includeLogo").checked);
+  const doc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><meta charset="utf-8"><title>Protection Coordination Study</title>
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--></head><body>${html}</body></html>`;
+  downloadBlob(doc, "application/msword", "protection_coordination_study.doc");
+}
+$("exportWordBtn").addEventListener("click", ()=>{
+  const d = window._lastResults;
+  if(!d) return;
+  if(uploadedTemplateBuffer) exportWithTemplate(d); else exportWithBuiltInLayout(d);
+});
+
+$("exportExcelBtn").addEventListener("click", ()=>{
+  const d = window._lastResults;
+  if(!d) return;
+  const L = UI[currentLang];
+  const wb = XLSX.utils.book_new();
+  const main = [
+    [L.repInputData,""],
+    [L.lblTag, d.tag || L.untitledTag],
+    [L.lblKva, d.kva], [L.lblImped, fmt(d.impedZ,2)],
+    [L.lblPriV, fmt(d.priV,0)], [L.lblSecV, fmt(d.secV,0)],
+    [iscLbl("lblIscMax"), iscNum(d.iscMaxKa)], [iscLbl("lblIscMin"), iscNum(d.iscMinKa)],
+    ["",""], [L.repResults,""],
+    [L.lblStatFlaP, fmt(d.flaP,1)], [L.lblStatFlaS, fmt(d.flaS,1)],
+    [L.maxShort, iscNum(d.iscSecMax)], [L.minShort, iscNum(d.iscSecMin)],
+    [L.lblStatInrush, fmt(d.inrushPoints[0].I,0)+" A @ "+d.inrushPoints[0].t+"s"],
+    ["",""], [L.disclaimerLbl, L.disclaimerBody]
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(main), "TCC Study");
+
+  if($("includeLedger").checked){
+    const led = [["Clause","Formula","Note"]];
+    buildLedgerSteps(d).forEach(s=>{
+      led.push([s.clause+" — "+s.title,"",""]);
+      s.formula.split("\n").forEach(l=>{ if(l.trim()!=="") led.push(["", l, ""]); });
+      led.push(["","",s.note]); led.push(["","",""]);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(led), "Calculation Ledger");
+  }
+  XLSX.writeFile(wb, "protection_coordination_study.xlsx");
+});
+
+/* ===================== i18n ===================== */
+const UI = {
+  en: {
+    titleH1:"Protection Coordination / TCC Study", titleSub:"Time-current curve coordination — transformer inrush, through-fault withstand, and protective device curves",
+    lblDwg:"Dwg No.", lblScale:"Scale", lblMethod:"Method", lblRev:"Rev",
+    topDiscB:"Preliminary coordination screening only.",
+    topDiscTxt:"This tool does not use a licensed manufacturer curve library like ETAP or EasyPower. Fuse-class and standard-breaker curves are now calibrated through real, cited UL 248 / UL 489 calibration test points (see the hint text under each device option for the exact clause) — these are regulatory minimums/maximums every listed manufacturer's device in that class must meet, not one specific manufacturer's exact published curve, which typically clears faster than the bare UL point used here. The transformer inrush point and through-fault withstand curve still use commonly published planning approximations (12×FLA/0.1s inrush; a simplified I²t withstand anchored at 25×FLA/2s) — not the exact IEEE C57.109 category curve. Use the \"Custom points\" device option to plot your actual manufacturer datasheet curve for a fully precise coordination check. Final coordination must be verified by a qualified protection engineer against manufacturer TCC data and the current IEEE/CSA/UL standards.",
+    loadExampleTxt:"Load example",
+    step1Title:"Transformer & System", step1Small:"Tag, rating, voltages, impedance",
+    lblTag:"Equipment tag", lblKva:"Transformer rating (kVA)", lblImped:"Impedance, %Z",
+    lblPriV:"Primary voltage (V, L-L)", lblSecV:"Secondary voltage (V, L-L)",
+    hintStep1:"Impedance and an assumed transformer X/R (by kVA band) are used to refer the POI fault current to the secondary bus — the same series-impedance method as the Short-Circuit Calculator.",
+    step2Title:"Short-Circuit at POI", step2Small:"Manually entered — matches ETAP/EasyPower utility-contribution convention",
+    lblIscMax:"Max. available fault current (kA sym.)", lblIscMin:"Min. available fault current (kA sym.)", lblSrcXR:"X/R ratio at POI",
+    hintStep2:"Enter both the maximum and minimum utility contribution, as you would in ETAP or EasyPower — the maximum sets device interrupting-rating requirements, the minimum is used for sensitivity/coordination checks at the far end of the system.",
+    step3Title:"Transformer Inrush", step3Small:"Energization inrush reference point(s)",
+    lblInrushMult1:"Point 1 — multiple of FLA", lblInrushT1:"Point 1 — duration (s)", lblInrush2On:"Include initial peak point (25×FLA @ 0.01s)",
+    hintStep3:"12×FLA for 0.1 s is the most commonly cited single-point planning convention for transformer energization inrush in protection coordination guides. The primary protective device curve should sit to the right of (i.e. not trip faster than) this point.",
+    step4Title:"Transformer Withstand Curve", optionalTag4:"(optional)", step4Small:"Simplified through-fault I²t approximation",
+    lblWithstandMult:"Anchor point — multiple of FLA", lblWithstandT:"Anchor point — duration (s)",
+    hintStep4:"This draws a simplified I²t = constant line anchored at the entered point (25×FLA/2s is a commonly cited planning approximation) — it is not the actual IEEE C57.109 category I-IV through-fault curve, which has multiple segments and depends on fault frequency (frequent vs. infrequent). Use this as a rough screening reference only.",
+    step5Title:"Protective Device", optionalTag5:"(optional)", step5Small:"Generic fuse/breaker shape, or plot your own datasheet points",
+    lblDeviceType:"Device model", lblFuseRating:"Fuse ampere rating (A)",
+    lblLtPickup:"Long-time pickup (A)", lblLtBand:"Long-time band @ 6× pickup (s)",
+    lblStPickup:"Short-time pickup (× LT pickup)", lblStDelay:"Short-time delay (s)", lblInstPickup:"Instantaneous pickup (× LT pickup)",
+    addPointTxt:"Add point", noCustomPoints:"No points added yet — enter current (A) and time (s) from your datasheet curve, then click Add point.",
+    hintStep5:"Generic fuse/breaker curves are illustrative shapes only, built from standard characteristic formulas — not a specific manufacturer's published curve. For an actual coordination check, use \"Custom points\" and enter values read directly from the manufacturer's TCC.",
+    step6Title:"Cable Withstand Curve", optionalTag6:"(optional)", step6Small:"ICEA P-32-382 conductor thermal limit",
+    lblCableMat:"Conductor material", lblCableCm:"Conductor size (kcmil)", lblT1:"Normal temp., T1 (°C)", lblT2:"Max short-circuit temp., T2 (°C)",
+    hintStep6:"Same ICEA P-32-382 conductor-heating formula used in the MV Transformer Primary Cable Sizing tool — confirm T1/T2 against the actual insulation rating.",
+    resultTitle:"Result — Coordination Screening",
+    lblStatFlaP:"Primary FLA", lblStatFlaS:"Secondary FLA", lblStatIscS:"Isc ${{fr:'au jeu de barres secondaire',zh:'于二次母线',es:'en la barra secundaria'}[currentLang]||'at secondary bus'}", lblStatInrush:"Inrush point",
+    maxShort:"max", minShort:"min",
+    inrushClearTitle:"Device curve appears clear of the inrush point.", inrushClearBody:"At the estimated screening level, the device does not appear to trip within roughly the inrush duration — verify against the real manufacturer curve before finalizing.",
+    inrushRiskTitle:"Device curve may trip on inrush — review.", inrushRiskBody:"At the estimated screening level, the device curve is close to or faster than the transformer inrush point, which risks nuisance tripping on energization. Consider a higher rating, a different curve shape, or verify with the real manufacturer curve.",
+    screeningOnlyTitle:"Screening reference only.", screeningOnlyBody:"Enable a protective device curve in Step 5 to run the inrush-clearance screening check.",
+    tccTitle:"Time-Current Curve", tccTag:"log-log, current in amperes, time in seconds",
+    axisCurrent:"Current (A)", axisTime:"Time (s)",
+    legendWithstand:"Transformer withstand (simplified)", legendCable:"Cable withstand (ICEA)",
+    legendFuseMelt:"Fuse — minimum melt", legendFuseClear:"Fuse — total clear", legendBreaker:"Breaker (generic adjustable-trip)", legendUl489:"Breaker (standard thermal-magnetic, UL 489)",
+    legendCustom:"Device (custom points)", legendInrush:"Inrush point(s)", legendIscBand:"Isc range at secondary (min–max)",
+    lblIncludeLedger:"Include Calculation Ledger in report", lblIncludeLogo:"Include OhmZone brand mark in report",
+    printBtnLabel:"🖨 Print / Save as PDF", exportWordLabel:"📄 Export study (Word)", exportBtnLabel:"📊 Export study (Excel)",
+    lblUploadTemplate:"Report template (.docx, optional)",
+    hintUploadTemplate:"Upload your firm's Word template to brand exports with it. The template must contain plain-text placeholders exactly as shown: {tag} {date} {kva} {priV} {secV} {flaP} {flaS} {iscSecMax} {iscSecMin} {inrushI} {inrushT}. Type each tag in one uninterrupted go — Word's autocorrect/spellcheck can split a tag across internal runs.",
+    templateLoadedMsg:"Template loaded: {name}", templateErrorMsg:"Could not read this file as a Word template — using the built-in layout instead.",
+    templateNoTagsFound:"no OhmZone placeholders found in this document.", templateTagsFound:"{n} of {total} placeholders found.",
+    templateTagsMissing:"Not present (will be left out): {list}.", templateTagsUnknown:"Unrecognised tags that will render as «name»: {list}.", templateExportOk:"Template export completed.",
+    ledgerTitle:"Calculation Ledger", ledgerTag:"clause-by-clause",
+    ls1Title:"Full-load current, primary &amp; secondary", ls1Note:"Standard three-phase FLA calculation, used as the base multiplier for the inrush and withstand reference points.",
+    ls2Title:"Fault current referred to secondary bus", ls2Note:"Uses the same series source+transformer impedance method as the Short-Circuit Calculator — source impedance from the manually entered POI fault current and X/R, referred to the secondary voltage base, combined with the transformer's own impedance.",
+    ls3Title:"Transformer inrush reference point(s)", clauseInrush:"Common planning convention",
+    ls3Note:"12×FLA for 0.1 s is the most widely cited single-point approximation for transformer energization inrush in protection coordination references; the 25×FLA/0.01s point approximates the initial asymmetrical peak. Neither is a precise waveform model.",
+    ls4Title:"Simplified transformer through-fault withstand", ls4Note:"A single I²t=constant line anchored at the entered point — a common simplification for planning-level screening, not the full multi-segment IEEE C57.109 category curve (which also depends on frequent vs. infrequent fault duty classification).",
+    ls5Title:"Protective device curve", ls5Note:"Generic fuse/breaker curves are built from standard characteristic-shape formulas for illustration only. Use Custom Points with real datasheet values for an actual coordination determination.",
+    deviceFuseLbl:"Generic time-delay fuse", deviceBreakerLbl:"Generic adjustable-trip breaker", deviceCustomLbl:"Custom points",
+    lblFuseClass:"Fuse class (UL 248)", lblUl489Rating:"Breaker ampere rating (A)", lblUl489Inst:"Instantaneous (magnetic) pickup (× rating)",
+    hintUl489:"135% and 200% calibration points are real UL 489 maximum trip-time requirements that every UL 489-listed thermal-magnetic breaker must meet — the curve is solved to pass exactly through both. The instantaneous (magnetic) pickup multiplier is a typical value you set yourself, not itself a UL 489 numeric requirement, since it varies by frame/trip unit.",
+    optFuseClass:"Fuse — by UL 248 class", optUl489:"Breaker — standard thermal-magnetic (UL 489)", optGenericBreaker:"Breaker — generic adjustable-trip", optCustomPoints:"Custom points (from datasheet)",
+    illustrativeShape:"illustrative shape only", pointsEntered:"points entered",
+    ls6Title:"Cable thermal withstand", ls6Note:"ICEA P-32-382 conductor-heating formula — same methodology as used elsewhere in this toolboard.",
+    repInputData:"Input Data", repResults:"Results", untitledTag:"(untitled)",
+    disclaimerLbl:"Disclaimer",
+    disclaimerBody:"Preliminary coordination screening only — this tool does not use a licensed manufacturer TCC library. Transformer inrush and withstand curves use commonly published planning approximations, not exact IEEE C57.109 category curves. Generic fuse/breaker curves are illustrative shapes, not manufacturer-specific data. Use the Custom Points device option with real datasheet values, and have final coordination verified by a qualified protection engineer against actual manufacturer curves and the current IEEE/CSA standards.",
+    footerHtml:`<b>Method &amp; data notes.</b> Full-load currents use standard three-phase calculations. The fault current at the secondary bus is derived from the manually entered point-of-interconnection fault current (matching the manual utility-contribution entry convention used in ETAP and EasyPower) combined in series with the transformer's own impedance, using the same source+transformer series-impedance method already validated in this toolboard's Short-Circuit Calculator; the transformer's X/R is assumed by kVA band since it isn't collected as a separate input here. The <b>transformer inrush point</b> (default 12×FLA for 0.1 s, with an optional 25×FLA/0.01s initial-peak point) is a widely cited single-point planning approximation for energization inrush found in many protection coordination references — it is not a precise inrush waveform model, which in reality decays over several cycles and depends on core design, residual flux, and switching angle. The <b>transformer through-fault withstand curve</b> shown is a simplified single I²t=constant line anchored at a user-adjustable point (default 25×FLA for 2 s, another commonly cited planning approximation) — it is <b>not</b> the actual IEEE C57.109 Category I-IV through-fault protection curve, which consists of multiple curve segments and depends on whether the installation is classified for frequent or infrequent fault incidence; a real coordination study must use the actual category curve from IEEE C57.109. The <b>generic fuse and breaker curves</b> are built from standard characteristic-shape formulas (a knee-type melt/clear formula for the fuse; a long-time/short-time/instantaneous band structure for the breaker) to illustrate typical curve shapes — neither represents any specific manufacturer's published TCC. The <b>Custom Points</b> device option lets you plot actual current/time pairs read from a manufacturer datasheet curve, which is the only way to get a real coordination check from this tool. The <b>cable withstand curve</b> reuses the ICEA P-32-382 conductor-heating formula already used elsewhere in this toolboard. This tool does not model interrupting-rating verification, arc-flash energy, protective relay curves (IEEE/IEC formula curves), motor starting curves, or Zone-Selective Interlocking. It is a preliminary screening aid only — a full protection coordination study using actual manufacturer TCC data must be performed and stamped by a qualified protection engineer before any device settings are finalized.`
+  },
+  fr: {
+    titleH1:"Étude de coordination des protections / TCC", titleSub:"Coordination des courbes courant-temps — appel de courant du transformateur, tenue au défaut traversant, et courbes des dispositifs de protection",
+    lblDwg:"N° dessin", lblScale:"Échelle", lblMethod:"Méthode", lblRev:"Rév.",
+    topDiscB:"Évaluation de coordination préliminaire seulement.",
+    topDiscTxt:"Cet outil n'utilise pas de bibliothèque de courbes de fabricant sous licence comme ETAP ou EasyPower. Les courbes de classe de fusible et de disjoncteur standard sont maintenant calibrées à travers des points de test de calibration réels et cités de l'UL 248 / UL 489 (voir le texte d'indice sous chaque option de dispositif pour la clause exacte) — ce sont des minimums/maximums réglementaires que tout dispositif de fabricant homologué dans cette classe doit respecter, non la courbe exacte publiée d'un fabricant précis, qui dégage généralement plus rapidement que le simple point UL utilisé ici. Le point d'appel de courant du transformateur et la courbe de tenue au défaut traversant utilisent encore des approximations de planification couramment publiées (appel 12×FLA/0,1s; tenue I²t simplifiée ancrée à 25×FLA/2s) — non la courbe exacte de catégorie IEEE C57.109. Utilisez l'option de dispositif « Points personnalisés » pour tracer votre courbe réelle de fiche technique du fabricant pour une vérification de coordination entièrement précise. La coordination finale doit être vérifiée par un ingénieur en protection qualifié auprès des données TCC du fabricant et des normes IEEE/CSA/UL en vigueur.",
+    loadExampleTxt:"Charger l'exemple",
+    step1Title:"Transformateur et système", step1Small:"Repère, puissance, tensions, impédance",
+    lblTag:"Repère de l'équipement", lblKva:"Puissance du transformateur (kVA)", lblImped:"Impédance, %Z",
+    lblPriV:"Tension primaire (V, L-L)", lblSecV:"Tension secondaire (V, L-L)",
+    hintStep1:"L'impédance et un X/R de transformateur supposé (selon la plage de kVA) sont utilisés pour rapporter le courant de défaut du PCC au jeu de barres secondaire — la même méthode d'impédance série que le calculateur de court-circuit.",
+    step2Title:"Court-circuit au PCC", step2Small:"Saisi manuellement — conforme à la convention de contribution du distributeur d'ETAP/EasyPower",
+    lblIscMax:"Courant de défaut disponible max. (kA sym.)", lblIscMin:"Courant de défaut disponible min. (kA sym.)", lblSrcXR:"Rapport X/R au PCC",
+    hintStep2:"Entrez la contribution maximale et minimale du distributeur, comme vous le feriez dans ETAP ou EasyPower — le maximum détermine les exigences de pouvoir de coupure des dispositifs, le minimum est utilisé pour les vérifications de sensibilité/coordination à l'extrémité éloignée du système.",
+    step3Title:"Appel de courant du transformateur", step3Small:"Point(s) de référence d'appel de courant à l'énergisation",
+    lblInrushMult1:"Point 1 — multiple du FLA", lblInrushT1:"Point 1 — durée (s)", lblInrush2On:"Inclure le point de crête initiale (25×FLA @ 0,01s)",
+    hintStep3:"12×FLA pendant 0,1 s est la convention de planification à point unique la plus couramment citée pour l'appel de courant à l'énergisation du transformateur dans les guides de coordination des protections. La courbe du dispositif de protection primaire devrait se situer à droite de (c.-à-d. ne pas déclencher plus vite que) ce point.",
+    step4Title:"Courbe de tenue du transformateur", optionalTag4:"(facultatif)", step4Small:"Approximation I²t simplifiée du défaut traversant",
+    lblWithstandMult:"Point d'ancrage — multiple du FLA", lblWithstandT:"Point d'ancrage — durée (s)",
+    hintStep4:"Ceci trace une ligne I²t = constante simplifiée ancrée au point saisi (25×FLA/2s est une approximation de planification couramment citée) — ce n'est pas la courbe réelle de défaut traversant de catégorie I-IV de l'IEEE C57.109, qui comporte plusieurs segments et dépend de la fréquence du défaut (fréquent vs peu fréquent). Utilisez ceci comme référence d'évaluation préliminaire seulement.",
+    step5Title:"Dispositif de protection", optionalTag5:"(facultatif)", step5Small:"Forme générique de fusible/disjoncteur, ou tracez vos propres points de fiche technique",
+    lblDeviceType:"Modèle de dispositif", lblFuseRating:"Calibre du fusible (A)",
+    lblLtPickup:"Seuil à long délai (A)", lblLtBand:"Bande à long délai @ 6× seuil (s)",
+    lblStPickup:"Seuil à court délai (× seuil LT)", lblStDelay:"Délai court (s)", lblInstPickup:"Seuil instantané (× seuil LT)",
+    addPointTxt:"Ajouter un point", noCustomPoints:"Aucun point ajouté — entrez le courant (A) et le temps (s) de votre courbe de fiche technique, puis cliquez sur Ajouter un point.",
+    hintStep5:"Les courbes génériques de fusible/disjoncteur sont des formes illustratives seulement, construites à partir de formules caractéristiques standard — non la courbe publiée d'un fabricant précis. Pour une vérification de coordination réelle, utilisez « Points personnalisés » et entrez des valeurs lues directement sur le TCC du fabricant.",
+    step6Title:"Courbe de tenue du câble", optionalTag6:"(facultatif)", step6Small:"Limite thermique du conducteur ICEA P-32-382",
+    lblCableMat:"Matériau du conducteur", lblCableCm:"Section du conducteur (kcmil)", lblT1:"Température normale, T1 (°C)", lblT2:"Température max. de court-circuit, T2 (°C)",
+    hintStep6:"Même formule d'échauffement de conducteur ICEA P-32-382 utilisée dans l'outil de dimensionnement du câble primaire de transformateur MT — confirmez T1/T2 auprès de la nominale d'isolation réelle.",
+    resultTitle:"Résultat — Évaluation de coordination",
+    lblStatFlaP:"FLA primaire", lblStatFlaS:"FLA secondaire", lblStatIscS:"Isc au jeu de barres secondaire", lblStatInrush:"Point d'appel de courant",
+    maxShort:"max", minShort:"min",
+    inrushClearTitle:"La courbe du dispositif semble dégagée du point d'appel de courant.", inrushClearBody:"Au niveau d'évaluation estimé, le dispositif ne semble pas déclencher dans environ la durée d'appel de courant — vérifiez auprès de la courbe réelle du fabricant avant de finaliser.",
+    inrushRiskTitle:"La courbe du dispositif pourrait déclencher sur l'appel de courant — à revoir.", inrushRiskBody:"Au niveau d'évaluation estimé, la courbe du dispositif est proche ou plus rapide que le point d'appel de courant du transformateur, ce qui risque un déclenchement intempestif à l'énergisation. Envisagez un calibre plus élevé, une forme de courbe différente, ou vérifiez avec la courbe réelle du fabricant.",
+    screeningOnlyTitle:"Référence d'évaluation seulement.", screeningOnlyBody:"Activez une courbe de dispositif de protection à l'étape 5 pour exécuter la vérification de dégagement de l'appel de courant.",
+    tccTitle:"Courbe courant-temps", tccTag:"log-log, courant en ampères, temps en secondes",
+    axisCurrent:"Courant (A)", axisTime:"Temps (s)",
+    legendWithstand:"Tenue du transformateur (simplifiée)", legendCable:"Tenue du câble (ICEA)",
+    legendFuseMelt:"Fusible — fusion minimale", legendFuseClear:"Fusible — dégagement total", legendBreaker:"Disjoncteur (déclenchement réglable générique)", legendUl489:"Disjoncteur (thermomagnétique standard, UL 489)",
+    legendCustom:"Dispositif (points personnalisés)", legendInrush:"Point(s) d'appel de courant", legendIscBand:"Plage Isc au secondaire (min–max)",
+    lblIncludeLedger:"Inclure le registre de calcul dans le rapport", lblIncludeLogo:"Inclure la marque OhmZone dans le rapport",
+    printBtnLabel:"🖨 Imprimer / Enregistrer en PDF", exportWordLabel:"📄 Exporter l'étude (Word)", exportBtnLabel:"📊 Exporter l'étude (Excel)",
+    lblUploadTemplate:"Modèle de rapport (.docx, facultatif)",
+    hintUploadTemplate:"Téléversez le modèle Word de votre entreprise pour habiller les exports. Le modèle doit contenir des espaces réservés en texte brut exactement comme indiqué : {tag} {date} {kva} {priV} {secV} {flaP} {flaS} {iscSecMax} {iscSecMin} {inrushI} {inrushT}. Saisissez chaque balise d'un seul coup — le correcteur/la vérification orthographique de Word peut diviser une balise.",
+    templateLoadedMsg:"Modèle chargé : {name}", templateErrorMsg:"Impossible de lire ce fichier comme modèle Word — utilisation de la mise en page intégrée à la place.",
+    templateNoTagsFound:"aucun espace réservé OhmZone trouvé dans ce document.", templateTagsFound:"{n} espaces réservés sur {total} trouvés.",
+    templateTagsMissing:"Absents (seront omis) : {list}.", templateTagsUnknown:"Balises non reconnues qui s'afficheront comme «nom» : {list}.", templateExportOk:"Export du modèle terminé.",
+    ledgerTitle:"Registre de calcul", ledgerTag:"article par article",
+    ls1Title:"Courant à pleine charge, primaire et secondaire", ls1Note:"Calcul standard du FLA triphasé, utilisé comme multiplicateur de base pour les points de référence d'appel de courant et de tenue.",
+    ls2Title:"Courant de défaut rapporté au jeu de barres secondaire", ls2Note:"Utilise la même méthode d'impédance série source+transformateur que le calculateur de court-circuit — impédance de source à partir du courant de défaut au PCC saisi manuellement et du X/R, rapportée à la base de tension secondaire, combinée à l'impédance propre du transformateur.",
+    ls3Title:"Point(s) de référence d'appel de courant du transformateur", clauseInrush:"Convention de planification courante",
+    ls3Note:"12×FLA pendant 0,1 s est l'approximation à point unique la plus largement citée pour l'appel de courant à l'énergisation du transformateur dans les références de coordination des protections; le point 25×FLA/0,01s approxime la crête asymétrique initiale. Aucun des deux n'est un modèle de forme d'onde précis.",
+    ls4Title:"Tenue simplifiée au défaut traversant du transformateur", ls4Note:"Une seule ligne I²t=constante ancrée au point saisi — une simplification courante pour l'évaluation de niveau planification, non la courbe complète à segments multiples de catégorie IEEE C57.109 (qui dépend aussi de la classification de fréquence de défaut).",
+    ls5Title:"Courbe du dispositif de protection", ls5Note:"Les courbes génériques de fusible/disjoncteur sont construites à partir de formules de forme caractéristique standard à des fins d'illustration seulement. Utilisez les Points personnalisés avec des valeurs réelles de fiche technique pour une détermination de coordination réelle.",
+    deviceFuseLbl:"Fusible générique à retard", deviceBreakerLbl:"Disjoncteur générique à déclenchement réglable", deviceCustomLbl:"Points personnalisés",
+    lblFuseClass:"Classe de fusible (UL 248)", lblUl489Rating:"Calibre du disjoncteur (A)", lblUl489Inst:"Seuil instantané (magnétique) (× calibre)",
+    hintUl489:"Les points de calibration à 135 % et 200 % sont des exigences réelles de temps de déclenchement maximal de l'UL 489 que tout disjoncteur thermomagnétique homologué UL 489 doit respecter — la courbe est calculée pour passer exactement par ces deux points. Le multiplicateur du seuil instantané (magnétique) est une valeur typique que vous définissez vous-même, non une exigence numérique de l'UL 489, car elle varie selon le châssis/l'unité de déclenchement.",
+    optFuseClass:"Fusible — par classe UL 248", optUl489:"Disjoncteur — thermomagnétique standard (UL 489)", optGenericBreaker:"Disjoncteur — déclenchement réglable générique", optCustomPoints:"Points personnalisés (fiche technique)",
+    illustrativeShape:"forme illustrative seulement", pointsEntered:"points saisis",
+    ls6Title:"Tenue thermique du câble", ls6Note:"Formule d'échauffement de conducteur ICEA P-32-382 — même méthodologie qu'utilisée ailleurs dans ce tableau d'outils.",
+    repInputData:"Données d'entrée", repResults:"Résultats", untitledTag:"(sans titre)",
+    disclaimerLbl:"Avis",
+    disclaimerBody:"Évaluation de coordination préliminaire seulement — cet outil n'utilise pas de bibliothèque TCC de fabricant sous licence. Les courbes d'appel de courant et de tenue du transformateur utilisent des approximations de planification couramment publiées, non les courbes exactes de catégorie IEEE C57.109. Les courbes génériques de fusible/disjoncteur sont des formes illustratives, non des données spécifiques au fabricant. Utilisez l'option de dispositif Points personnalisés avec des valeurs réelles de fiche technique, et faites vérifier la coordination finale par un ingénieur en protection qualifié auprès des courbes réelles du fabricant et des normes IEEE/CSA en vigueur.",
+    footerHtml:`<b>Notes sur la méthode et les données.</b> Les courants à pleine charge utilisent les calculs triphasés standard. Le courant de défaut au jeu de barres secondaire est dérivé du courant de défaut au point de raccordement saisi manuellement (conforme à la convention de saisie manuelle de la contribution du distributeur utilisée dans ETAP et EasyPower) combiné en série avec l'impédance propre du transformateur, selon la même méthode d'impédance série source+transformateur déjà validée dans le calculateur de court-circuit de ce tableau d'outils; le X/R du transformateur est supposé selon la plage de kVA puisqu'il n'est pas recueilli comme saisie séparée ici. Le <b>point d'appel de courant du transformateur</b> (par défaut 12×FLA pendant 0,1 s, avec un point de crête initiale facultatif de 25×FLA/0,01s) est une approximation de planification à point unique largement citée pour l'appel de courant à l'énergisation trouvée dans de nombreuses références de coordination des protections — ce n'est pas un modèle précis de forme d'onde d'appel de courant, qui en réalité s'atténue sur plusieurs cycles et dépend de la conception du noyau, du flux résiduel et de l'angle de commutation. La <b>courbe de tenue au défaut traversant du transformateur</b> affichée est une seule ligne I²t=constante simplifiée ancrée à un point ajustable par l'utilisateur (par défaut 25×FLA pendant 2 s, une autre approximation de planification couramment citée) — ce <b>n'est pas</b> la courbe réelle de protection au défaut traversant de catégorie I-IV de l'IEEE C57.109, qui comporte plusieurs segments de courbe et dépend de la classification de l'installation pour incidence de défaut fréquente ou peu fréquente; une étude de coordination réelle doit utiliser la courbe de catégorie réelle de l'IEEE C57.109. Les <b>courbes génériques de fusible et de disjoncteur</b> sont construites à partir de formules de forme caractéristique standard (une formule de fusion/dégagement de type coude pour le fusible; une structure de bande à long délai/court délai/instantané pour le disjoncteur) pour illustrer les formes de courbe typiques — aucune ne représente le TCC publié d'un fabricant précis. L'option de dispositif <b>Points personnalisés</b> vous permet de tracer des paires courant/temps réelles lues sur une courbe de fiche technique de fabricant, ce qui est la seule façon d'obtenir une vérification de coordination réelle de cet outil. La <b>courbe de tenue du câble</b> réutilise la formule d'échauffement de conducteur ICEA P-32-382 déjà utilisée ailleurs dans ce tableau d'outils. Cet outil ne modélise pas la vérification du pouvoir de coupure, l'énergie d'arc électrique, les courbes de relais de protection (courbes de formule IEEE/IEC), les courbes de démarrage de moteur, ni l'interverrouillage sélectif de zone. Il s'agit d'une aide à l'évaluation préliminaire seulement — une étude complète de coordination des protections utilisant des données TCC réelles du fabricant doit être effectuée et scellée par un ingénieur en protection qualifié avant de finaliser tout réglage de dispositif.`
+  }
+,zh:{"titleH1":"保护配合 / TCC 研究","titleSub":"时间-电流曲线配合——变压器励磁涌流、穿越故障耐受和保护装置曲线","lblDwg":"图号","lblScale":"比例","lblMethod":"方法","lblRev":"版次","topDiscB":"仅为初步协调筛查。","topDiscTxt":"本工具不使用 ETAP 或 EasyPower 那样的持证制造商曲线库。熔断器类别和标准断路器曲线现已通过真实、引用的 UL 248 / UL 489 校准试验点进行校准（确切条款见每个设备选项下方的提示文字）——这些是该类别中每个列名制造商设备都必须满足的法规最小值/最大值，而不是某个具体制造商确切公布的曲线，后者通常比此处使用的裸 UL 点更快清除。变压器励磁涌流点和穿越故障耐受曲线仍使用常用的规划近似值（12×FLA/0.1s 励磁涌流；以 25×FLA/2s 为锚点的简化 I²t 耐受）——不是确切的 IEEE C57.109 类别曲线。使用“自定义点”设备选项绘制您实际的制造商数据表曲线，以进行完全精确的配合校核。最终配合必须由有资质的保护工程师根据制造商 TCC 数据和现行 IEEE/CSA/UL 标准核实。","loadExampleTxt":"加载算例","step1Title":"变压器与系统","step1Small":"位号、额定值、电压、阻抗","lblTag":"设备位号","lblKva":"变压器额定值 (kVA)","lblImped":"阻抗，%Z","lblPriV":"一次电压 (V, L-L)","lblSecV":"二次电压 (V, L-L)","hintStep1":"利用阻抗和假定的变压器 X/R（按 kVA 区间）将 POI 故障电流折算到二次侧母线 — 与短路计算器相同的串联阻抗方法。","step2Title":"并网点短路","step2Small":"手动输入 — 与 ETAP/EasyPower 供电公司贡献约定一致","lblIscMax":"最大可用故障电流（kA 对称）","lblIscMin":"最小可用故障电流（kA 对称）","lblSrcXR":"POI 处 X/R 比","hintStep2":"请输入电力公司的最大和最小贡献，如在 ETAP 或 EasyPower 中那样——最大值决定设备分断额定要求，最小值用于系统远端的灵敏度/配合校核。","step3Title":"变压器励磁涌流","step3Small":"励磁涌流参考点","lblInrushMult1":"点 1 — FLA 倍数","lblInrushT1":"点 1 — 持续时间 (s)","lblInrush2On":"包含初始峰值点（25×FLA @ 0.01s）","hintStep3":"12×FLA 持续 0.1 s 是保护配合指南中最常引用的变压器励磁涌流单点规划惯例。一次侧保护器件曲线应位于该点右侧（即动作不快于该点）。","step4Title":"变压器耐受曲线","optionalTag4":"（可选）","step4Small":"简化穿越故障 I²t 近似","lblWithstandMult":"锚点 — FLA 的倍数","lblWithstandT":"锚点 — 持续时间 (s)","hintStep4":"这绘制了一条简化的 I²t = 常数曲线，以输入点为锚点（25×FLA/2s 是常用的规划近似值）——它不是实际的 IEEE C57.109 I-IV 类穿越故障曲线，该曲线有多个分段且取决于故障频率（频繁与不频繁）。仅将其用作粗略筛选参考。","step5Title":"保护器件","optionalTag5":"（可选）","step5Small":"通用熔断器/断路器形状，或绘制您自己的数据表点","lblDeviceType":"设备型号","lblFuseRating":"熔断器额定电流（A）","lblLtPickup":"长延时动作值 (A)","lblLtBand":"长延时带 @ 6× 动作值 (s)","lblStPickup":"短延时启动值（× 长延时启动值）","lblStDelay":"短延时 (s)","lblInstPickup":"瞬时动作值（× 长延时动作值）","addPointTxt":"添加点","noCustomPoints":"尚未添加点 — 从数据表曲线输入电流 (A) 和时间 (s)，然后点击添加点。","hintStep5":"通用熔断器/断路器曲线仅为示意形状，由标准特性公式构成——并非某制造商公布的曲线。实际配合校核请使用「自定义点」，填入直接从制造商 TCC 读取的数值。","step6Title":"电缆耐受曲线","optionalTag6":"（可选）","step6Small":"ICEA P-32-382 导线热限值","lblCableMat":"导线材料","lblCableCm":"导线规格 (kcmil)","lblT1":"正常温度，T1 (°C)","lblT2":"最大短路温度，T2 (°C)","hintStep6":"与中压变压器一次侧电缆选型计算工具所用的同一 ICEA P-32-382 导线发热公式——请根据实际绝缘额定值确认 T1/T2。","resultTitle":"结果 — 配合筛查","lblStatFlaP":"一次 FLA","lblStatFlaS":"二次侧 FLA","lblStatIscS":"二次侧母线处 Isc","lblStatInrush":"涌流点","maxShort":"最大","minShort":"最小","inrushClearTitle":"设备曲线似乎避开了涌流点。","inrushClearBody":"在估计筛选水平下，装置似乎不会在大约涌流持续时间内脱扣——定稿前请对照真实制造商曲线核实。","inrushRiskTitle":"设备曲线可能因涌流跳闸——请复核。","inrushRiskBody":"在估计筛选水平下，装置曲线接近或快于变压器涌流点，有在通电时误脱扣的风险。考虑更高额定值、不同曲线形状，或用真实制造商曲线核实。","screeningOnlyTitle":"仅供初步参考。","screeningOnlyBody":"在 Step 5 中启用一条保护装置曲线，以运行涌流清除筛查校核。","tccTitle":"时间-电流曲线","tccTag":"双对数，电流单位为安培，时间单位为秒","axisCurrent":"电流 (A)","axisTime":"时间 (s)","legendWithstand":"变压器耐受（简化）","legendCable":"电缆耐受 (ICEA)","legendFuseMelt":"熔断器——最小熔断","legendFuseClear":"熔断器——完全清除","legendBreaker":"断路器（通用可调脱扣）","legendUl489":"断路器（标准热磁式，UL 489）","legendCustom":"设备（自定义点）","legendInrush":"涌流点（多个）","legendIscBand":"二次侧 Isc 范围（最小–最大）","lblIncludeLedger":"在报告中包含计算明细账","lblIncludeLogo":"在报告中包含 OhmZone 品牌标志","printBtnLabel":"🖨 打印 / 保存为 PDF","exportWordLabel":"📄 导出研究 (Word)","exportBtnLabel":"📊 导出研究 (Excel)","lblUploadTemplate":"报告模板 (.docx，可选)","hintUploadTemplate":"上传您公司的 Word 模板，用其为导出文件加品牌。模板必须包含与所示完全一致的纯文本占位符：{tag} {date} {kva} {priV} {secV} {flaP} {flaS} {iscSecMax} {iscSecMin} {inrushI} {inrushT}。每个标签须一气呵成地输入，不得中断——Word 的自动更正/拼写检查可能把标签拆分到多个内部文本段中。","templateLoadedMsg":"模板已加载：{name}","templateErrorMsg":"无法将此文件读取为 Word 模板——改用内置布局。","templateNoTagsFound":"本文档中未找到 OhmZone 占位符。","templateTagsFound":"找到 {n} / {total} 个占位符。","templateTagsMissing":"不存在（将省略）：{list}。","templateTagsUnknown":"将显示为 «name» 的未识别标签：{list}。","templateExportOk":"模板导出完成。","ledgerTitle":"计算台账","ledgerTag":"逐条","ls1Title":"满载电流，一次侧 &amp; 二次侧","ls1Note":"标准三相 FLA 计算，用作浪涌和耐受参考点的基本乘数。","ls2Title":"折算到二次侧母线的故障电流","ls2Note":"采用与短路计算器相同的电源+变压器串联阻抗方法——电源阻抗由手动输入的 POI 故障电流和 X/R 得出，折算到二次电压基准，并与变压器自身阻抗合并。","ls3Title":"变压器励磁涌流参考点","clauseInrush":"常见规划惯例","ls3Note":"12×FLA 持续 0.1 s 是保护配合参考资料中最广泛引用的变压器励磁涌流单点近似；25×FLA/0.01s 点近似初始非对称峰值。两者都不是精确的波形模型。","ls4Title":"简化变压器穿越故障耐受","ls4Note":"一条锚定于输入点的 I²t=常数直线——规划级筛选的常见简化，而非完整的多段 IEEE C57.109 类别曲线（该曲线还取决于频繁与不频繁故障工况分类）。","ls5Title":"保护器件曲线","ls5Note":"通用熔断器/断路器曲线由标准特性形状公式构成，仅供说明。实际配合判定请使用「自定义点」并填入真实数据表数值。","deviceFuseLbl":"通用延时熔断器","deviceBreakerLbl":"通用可调脱扣断路器","deviceCustomLbl":"自定义点","lblFuseClass":"熔断器类别（UL 248）","lblUl489Rating":"断路器额定电流 (A)","lblUl489Inst":"瞬时（磁）动作值（× 额定值）","hintUl489":"135% 和 200% 校准点是真实的 UL 489 最大脱扣时间要求，每个经 UL 489 列名的热磁断路器都必须满足 — 曲线求解为恰好通过这两点。瞬时（磁）脱扣倍数是您自行设定的典型值，本身不是 UL 489 的数值要求，因为它随框架/脱扣单元而变化。","optFuseClass":"熔断器——按 UL 248 类别","optUl489":"断路器 — 标准热磁式 (UL 489)","optGenericBreaker":"断路器 — 通用可调脱扣","optCustomPoints":"自定义点（来自数据表）","illustrativeShape":"仅示意形状","pointsEntered":"已输入点数","ls6Title":"电缆热耐受","ls6Note":"ICEA P-32-382 导线发热公式——与本工具板其他处所用方法相同。","repInputData":"输入数据","repResults":"结果","untitledTag":"（未命名）","disclaimerLbl":"免责声明","disclaimerBody":"仅为初步协调筛查 — 本工具不使用持牌制造商 TCC 库。变压器涌流和耐受曲线使用常用公布的规划近似值，而不是精确的 IEEE C57.109 类别曲线。通用熔断器/断路器曲线为示意形状，不是制造商特定数据。请使用自定义点器件选项并填入真实数据表值，并请有资质的保护工程师对照实际制造商曲线和现行 IEEE/CSA 标准核实最终协调。","footerHtml":"<b>方法 &amp; 数据说明。</b> 满载电流采用标准三相计算。二次母线处的故障电流由手动输入的并网点故障电流（与 ETAP 和 EasyPower 中使用的手动公用事业贡献输入惯例一致）与变压器自身阻抗串联组合得出，采用与本工具板短路计算器中已验证的相同电源+变压器串联阻抗方法；变压器的 X/R 按 kVA 区间假设，因为此处不将其作为单独输入收集。<b>变压器涌流点</b>（默认 12×FLA 持续 0.1 s，可选 25×FLA/0.01s 初始峰值点）是许多保护配合参考资料中广泛引用的励磁涌流单点规划近似 — 它不是精确的涌流波形模型，实际涌流在数个周期内衰减，并取决于铁芯设计、剩磁和合闸角。所示的<b>变压器穿越故障耐受曲线</b>是一条简化的单条 I²t=常数 线，锚定于用户可调点（默认 25×FLA 持续 2 s，另一个常引用的规划近似）— 它<b>不是</b>实际的 IEEE C57.109 I-IV 类穿越故障保护曲线，该曲线由多段曲线组成，并取决于安装被归类为频繁还是不频繁故障发生；真实的配合研究必须使用 IEEE C57.109 的实际类别曲线。<b>通用熔断器和断路器曲线</b>由标准特性形状公式构建（熔断器为拐点式熔断/清除公式；断路器为长延时/短延时/瞬时带结构），用以说明典型曲线形状 — 两者都不代表任何特定制造商公布的 TCC。<b>自定义点</b>器件选项可让您绘制从制造商数据表曲线读取的实际电流/时间对，这是从本工具获得真实配合校核的唯一方法。<b>电缆耐受曲线</b>复用本工具板其他地方已使用的 ICEA P-32-382 导线加热公式。本工具不模拟分断能力核实、电弧闪光能量、保护继电器曲线（IEEE/IEC 公式曲线）、电动机启动曲线或区域选择性联锁。它仅为初步筛查辅助工具 — 在任何器件整定值最终确定之前，必须由有资质的保护工程师使用实际制造商 TCC 数据进行完整的保护配合研究并盖章。"},es:{"titleH1":"Coordinación de protección / Estudio TCC","titleSub":"Coordinación de curvas tiempo-corriente: corriente de inserción del transformador, resistencia a falla pasante y curvas de dispositivos de protección","lblDwg":"N.º de plano","lblScale":"Escala","lblMethod":"Método","lblRev":"Rev","topDiscB":"Solo cribado preliminar de coordinación.","topDiscTxt":"Esta herramienta no utiliza una biblioteca de curvas de fabricante con licencia como ETAP o EasyPower. Las curvas de clases de fusibles y de interruptores automáticos estándar ahora están calibradas mediante puntos de prueba de calibración reales y citados de UL 248 / UL 489 (consulte el texto de ayuda bajo cada opción de dispositivo para la cláusula exacta): son mínimos/máximos reglamentarios que todo dispositivo de fabricante listado en esa clase debe cumplir, no la curva exacta publicada de un fabricante específico, que normalmente despeja más rápido que el punto UL básico utilizado aquí. El punto de corriente de inserción del transformador y la curva de resistencia a falla pasante aún utilizan aproximaciones de planificación comúnmente publicadas (inserción 12×FLA/0.1s; una resistencia I²t simplificada anclada en 25×FLA/2s), no la curva exacta de categoría de IEEE C57.109. Utilice la opción de dispositivo «Puntos personalizados» para trazar la curva real de la hoja de datos de su fabricante y obtener una verificación de coordinación totalmente precisa. La coordinación final debe verificarla un ingeniero de protección calificado frente a los datos TCC del fabricante y las normas IEEE/CSA/UL vigentes.","loadExampleTxt":"Cargar ejemplo","step1Title":"Transformador y sistema","step1Small":"Etiqueta, clasificación, tensiones, impedancia","lblTag":"Etiqueta de equipo","lblKva":"Clasificación del transformador (kVA)","lblImped":"Impedancia, %Z","lblPriV":"Tensión primaria (V, L-L)","lblSecV":"Tensión secundaria (V, L-L)","hintStep1":"La impedancia y un X/R supuesto del transformador (por banda de kVA) se usan para referir la corriente de falla del POI a la barra secundaria — el mismo método de impedancia en serie que la calculadora de cortocircuito.","step2Title":"Cortocircuito en el punto de interconexión","step2Small":"Ingresado manualmente — coincide con la convención de contribución de la empresa eléctrica de ETAP/EasyPower","lblIscMax":"Corriente de falla disponible máxima (kA sim.)","lblIscMin":"Corriente de falla disponible mínima (kA sim.)","lblSrcXR":"Relación X/R en el POI","hintStep2":"Ingrese la contribución máxima y mínima de la compañía eléctrica, como lo haría en ETAP o EasyPower: la máxima establece los requisitos de capacidad de interrupción de los dispositivos y la mínima se usa para verificaciones de sensibilidad/coordinación en el extremo lejano del sistema.","step3Title":"Corriente de inserción del transformador","step3Small":"Punto(s) de referencia de corriente de inserción de energización","lblInrushMult1":"Punto 1 — múltiplo de FLA","lblInrushT1":"Punto 1 — duración (s)","lblInrush2On":"Incluir el punto de pico inicial (25×FLA @ 0.01s)","hintStep3":"12×FLA durante 0.1 s es la convención de planificación de un solo punto citada con mayor frecuencia para la corriente de inserción al energizar un transformador en las guías de coordinación de protecciones. La curva del dispositivo de protección primario debe quedar a la derecha de este punto (es decir, no disparar más rápido que este punto).","step4Title":"Curva de resistencia del transformador","optionalTag4":"(opcional)","step4Small":"Aproximación simplificada de I²t de falla pasante","lblWithstandMult":"Punto de anclaje — múltiplo de FLA","lblWithstandT":"Punto de anclaje — duración (s)","hintStep4":"Esto traza una línea simplificada I²t = constante anclada en el punto ingresado (25×FLA/2s es una aproximación de planificación comúnmente citada); no es la curva real de falla pasante de categorías I-IV de IEEE C57.109, que tiene múltiples segmentos y depende de la frecuencia de falla (frecuente frente a infrecuente). Úsela solo como referencia aproximada de selección.","step5Title":"Dispositivo de protección","optionalTag5":"(opcional)","step5Small":"Forma genérica de fusible/interruptor automático, o grafique sus propios puntos de hoja de datos","lblDeviceType":"Modelo del dispositivo","lblFuseRating":"Corriente nominal del fusible (A)","lblLtPickup":"Disparo de tiempo largo (A)","lblLtBand":"Banda de tiempo largo @ 6× disparo (s)","lblStPickup":"Arranque de retardo corto (× arranque LT)","lblStDelay":"Retardo corto (s)","lblInstPickup":"Disparo instantáneo (× disparo de tiempo largo)","addPointTxt":"Añadir punto","noCustomPoints":"Aún no se agregaron puntos — ingrese la corriente (A) y el tiempo (s) de la curva de su hoja de datos, luego haga clic en Agregar punto.","hintStep5":"Las curvas genéricas de fusible/interruptor automático son solo formas ilustrativas, construidas a partir de fórmulas características estándar, no la curva publicada de un fabricante específico. Para una verificación de coordinación real, use «Puntos personalizados» e ingrese valores leídos directamente de la TCC del fabricante.","step6Title":"Curva de soportabilidad del cable","optionalTag6":"(opcional)","step6Small":"Límite térmico del conductor ICEA P-32-382","lblCableMat":"Material del conductor","lblCableCm":"Calibre del conductor (kcmil)","lblT1":"Temp. normal, T1 (°C)","lblT2":"Temperatura máxima de cortocircuito, T2 (°C)","hintStep6":"La misma fórmula de calentamiento de conductores ICEA P-32-382 usada en la herramienta de dimensionamiento de cable primario de transformador de media tensión; confirme T1/T2 según la clasificación real del aislamiento.","resultTitle":"Resultado — Evaluación de coordinación","lblStatFlaP":"FLA primario","lblStatFlaS":"FLA secundario","lblStatIscS":"Isc en la barra secundaria","lblStatInrush":"Punto de corriente de arranque","maxShort":"máx.","minShort":"mín.","inrushClearTitle":"La curva del dispositivo parece quedar libre del punto de corriente de inserción.","inrushClearBody":"Al nivel estimado de cribado, el dispositivo no parece dispararse dentro de aproximadamente la duración de la corriente de entrada — verifique con la curva real del fabricante antes de finalizar.","inrushRiskTitle":"La curva del dispositivo podría disparar con la corriente de inserción; revíselo.","inrushRiskBody":"Al nivel estimado de cribado, la curva del dispositivo está cerca del punto de corriente de entrada del transformador o es más rápida que él, lo que arriesga disparos molestos al energizar. Considere una clasificación mayor, una forma de curva diferente, o verifique con la curva real del fabricante.","screeningOnlyTitle":"Solo referencia de evaluación preliminar.","screeningOnlyBody":"Active una curva de dispositivo de protección en el Step 5 para ejecutar la verificación de evaluación de despeje de la corriente de inserción.","tccTitle":"Curva tiempo-corriente","tccTag":"log-log, corriente en amperios, tiempo en segundos","axisCurrent":"Corriente (A)","axisTime":"Tiempo (s)","legendWithstand":"Resistencia del transformador (simplificada)","legendCable":"Soportabilidad del cable (ICEA)","legendFuseMelt":"Fusible: fusión mínima","legendFuseClear":"Fusible: despeje total","legendBreaker":"Interruptor automático (disparo ajustable genérico)","legendUl489":"Interruptor automático (termomagnético estándar, UL 489)","legendCustom":"Dispositivo (puntos personalizados)","legendInrush":"Punto(s) de corriente de arranque","legendIscBand":"Rango de Isc en el secundario (mín–máx)","lblIncludeLedger":"Incluir el registro de cálculo en el informe","lblIncludeLogo":"Incluir la marca OhmZone en el informe","printBtnLabel":"🖨 Imprimir / Guardar como PDF","exportWordLabel":"📄 Exportar estudio (Word)","exportBtnLabel":"📊 Exportar estudio (Excel)","lblUploadTemplate":"Plantilla de informe (.docx, opcional)","hintUploadTemplate":"Suba la plantilla de Word de su empresa para aplicar su marca a las exportaciones. La plantilla debe contener marcadores de texto sin formato exactamente como se muestran: {tag} {date} {kva} {priV} {secV} {flaP} {flaS} {iscSecMax} {iscSecMin} {inrushI} {inrushT}. Escriba cada etiqueta de una sola vez sin interrupción: la autocorrección y la revisión ortográfica de Word pueden dividir una etiqueta entre fragmentos internos.","templateLoadedMsg":"Plantilla cargada: {name}","templateErrorMsg":"No se pudo leer este archivo como plantilla de Word; se usará el diseño integrado.","templateNoTagsFound":"No se encontraron marcadores de OhmZone en este documento.","templateTagsFound":"Se encontraron {n} de {total} marcadores.","templateTagsMissing":"No presente (se omitirá): {list}.","templateTagsUnknown":"Etiquetas no reconocidas que se mostrarán como «name»: {list}.","templateExportOk":"Exportación de plantilla completada.","ledgerTitle":"Registro de cálculo","ledgerTag":"cláusula por cláusula","ls1Title":"Corriente a plena carga, primaria &amp; secundaria","ls1Note":"Cálculo estándar de FLA trifásica, usado como multiplicador base para los puntos de referencia de corriente de entrada y soportabilidad.","ls2Title":"Corriente de falla referida a la barra secundaria","ls2Note":"Usa el mismo método de impedancia en serie fuente+transformador que la calculadora de cortocircuito: la impedancia de la fuente se obtiene de la corriente de falla en el POI y la relación X/R ingresadas manualmente, referida a la base de tensión secundaria y combinada con la impedancia propia del transformador.","ls3Title":"Punto(s) de referencia de corriente de inserción del transformador","clauseInrush":"Convención común de planificación","ls3Note":"12×FLA durante 0.1 s es la aproximación de un solo punto citada más ampliamente para la corriente de inserción al energizar un transformador en las referencias de coordinación de protecciones; el punto de 25×FLA/0.01s aproxima el pico asimétrico inicial. Ninguno de los dos es un modelo preciso de la forma de onda.","ls4Title":"Resistencia simplificada del transformador a falla pasante","ls4Note":"Una sola línea I²t=constante anclada en el punto ingresado — una simplificación común para cribado a nivel de planificación, no la curva completa de categoría multisegmento de IEEE C57.109 (que también depende de la clasificación de servicio de falla frecuente frente a infrecuente).","ls5Title":"Curva del dispositivo de protección","ls5Note":"Las curvas genéricas de fusible/interruptor automático se construyen a partir de fórmulas estándar de forma característica solo con fines ilustrativos. Use Puntos personalizados con valores reales de la hoja de datos para una determinación de coordinación real.","deviceFuseLbl":"Fusible genérico de retardo","deviceBreakerLbl":"Interruptor automático genérico de disparo ajustable","deviceCustomLbl":"Puntos personalizados","lblFuseClass":"Clase de fusible (UL 248)","lblUl489Rating":"Corriente nominal del interruptor automático (A)","lblUl489Inst":"Disparo instantáneo (magnético) (× nominal)","hintUl489":"Los puntos de calibración de 135% y 200% son requisitos reales de tiempo máximo de disparo de UL 489 que todo interruptor automático termomagnético listado según UL 489 debe cumplir: la curva se resuelve para pasar exactamente por ambos. El multiplicador de actuación instantánea (magnética) es un valor típico que usted establece, no un requisito numérico de UL 489 en sí, ya que varía según la carcasa/unidad de disparo.","optFuseClass":"Fusible: por clase UL 248","optUl489":"Interruptor automático — termomagnético estándar (UL 489)","optGenericBreaker":"Interruptor automático — disparo ajustable genérico","optCustomPoints":"Puntos personalizados (de la hoja de datos)","illustrativeShape":"forma solo ilustrativa","pointsEntered":"puntos ingresados","ls6Title":"Soportabilidad térmica del cable","ls6Note":"Fórmula de calentamiento del conductor ICEA P-32-382: misma metodología que la usada en otras partes de este panel de herramientas.","repInputData":"Datos de entrada","repResults":"Resultados","untitledTag":"(sin título)","disclaimerLbl":"Aviso legal","disclaimerBody":"Solo cribado preliminar de coordinación — esta herramienta no usa una biblioteca TCC licenciada del fabricante. Las curvas de corriente de irrupción y de resistencia del transformador usan aproximaciones de planificación publicadas habitualmente, no las curvas exactas por categoría de IEEE C57.109. Las curvas genéricas de fusibles/interruptores automáticos son formas ilustrativas, no datos específicos del fabricante. Use la opción de dispositivo de Puntos personalizados con valores reales de la hoja de datos, y haga que un ingeniero de protección calificado verifique la coordinación final contra las curvas reales del fabricante y las normas IEEE/CSA vigentes.","footerHtml":"<b>Método &amp; notas de datos.</b> Las corrientes a plena carga usan cálculos trifásicos estándar. La corriente de falla en la barra secundaria se deriva de la corriente de falla del punto de interconexión ingresada manualmente (coincidiendo con la convención de ingreso manual de la contribución de la empresa de servicios usada en ETAP y EasyPower) combinada en serie con la impedancia propia del transformador, usando el mismo método de impedancia en serie fuente+transformador ya validado en la calculadora de cortocircuito de este tablero de herramientas; la X/R del transformador se supone por banda de kVA, ya que aquí no se recopila como entrada separada. El <b>punto de corriente de inserción del transformador</b> (por defecto 12×FLA durante 0.1 s, con un punto opcional de pico inicial de 25×FLA/0.01s) es una aproximación de planificación de un solo punto ampliamente citada para la corriente de inserción al energizar, que se encuentra en muchas referencias de coordinación de protecciones: no es un modelo preciso de la forma de onda de inserción, que en realidad decae durante varios ciclos y depende del diseño del núcleo, el flujo residual y el ángulo de conmutación. La <b>curva de capacidad de soportar fallas pasantes del transformador</b> mostrada es una línea simplificada única I²t=constante anclada en un punto ajustable por el usuario (por defecto 25×FLA durante 2 s, otra aproximación de planificación citada comúnmente): <b>no</b> es la curva real de protección contra fallas pasantes de IEEE C57.109 Categoría I-IV, que consta de múltiples segmentos de curva y depende de si la instalación se clasifica por incidencia frecuente o infrecuente de fallas; un estudio real de coordinación debe usar la curva de categoría real de IEEE C57.109. Las <b>curvas genéricas de fusible e interruptor automático</b> se construyen a partir de fórmulas estándar de forma característica (una fórmula de fusión/despeje tipo codo para el fusible; una estructura de bandas de tiempo largo/tiempo corto/instantáneo para el interruptor automático) para ilustrar formas típicas de curva: ninguna representa la TCC publicada de ningún fabricante específico. La opción de dispositivo <b>Puntos personalizados</b> le permite trazar pares reales de corriente/tiempo leídos de una curva de hoja de datos del fabricante, que es la única manera de obtener una verificación real de coordinación con esta herramienta. La <b>curva de capacidad del cable</b> reutiliza la fórmula de calentamiento de conductor ICEA P-32-382 ya usada en otras partes de este tablero de herramientas. Esta herramienta no modela la verificación de capacidad interruptiva, la energía de arco eléctrico, las curvas de relés de protección (curvas de fórmula IEEE/IEC), las curvas de arranque de motores ni el enclavamiento selectivo por zonas. Es solo una ayuda preliminar de evaluación: un estudio completo de coordinación de protecciones usando datos reales de TCC del fabricante debe ser realizado y sellado por un ingeniero de protecciones calificado antes de finalizar cualquier ajuste de dispositivo."}};
+
+function applyStaticI18n(){
+  const L = UI[currentLang];
+  document.querySelectorAll('[placeholder^="e.g."]').forEach(function(el){if(!el.dataset.ozPh)el.dataset.ozPh=el.getAttribute('placeholder');var t=el.dataset.ozPh;var M={'e.g. Your company':{fr:'ex. : Votre entreprise',zh:'例如：您的公司',es:'ej.: Su empresa'},'e.g. Tray CT-104 fill check':{fr:'ex. : Chemin de câbles CT-104',zh:'例如：桥架 CT-104 填充校核',es:'ej.: Bandeja CT-104'},'e.g. Substation grounding grid':{fr:'ex. : Grille de mise à la terre du poste',zh:'例如：变电站接地网',es:'ej.: Malla de puesta a tierra de la subestación'},'e.g. Main substation grid':{fr:'ex. : Grille principale du poste',zh:'例如：主变电站接地网',es:'ej.: Malla principal de la subestación'}};el.setAttribute('placeholder',(M[t]&&M[t][currentLang])||(currentLang==='fr'?t.replace('e.g.','ex. :'):currentLang==='zh'?t.replace('e.g.','例如：'):currentLang==='es'?t.replace('e.g.','ej.:'):t));});
+  var _ci=document.getElementById('customI'),_ct=document.getElementById('customT');if(_ci)_ci.setAttribute('aria-label',{en:'Custom point current (A)',fr:'Courant du point personnalisé (A)',zh:'自定义点电流 (A)',es:'Corriente del punto personalizado (A)'}[currentLang]);if(_ct)_ct.setAttribute('aria-label',{en:'Custom point time (s)',fr:'Temps du point personnalisé (s)',zh:'自定义点时间 (s)',es:'Tiempo del punto personalizado (s)'}[currentLang]);
+  $('titleH1').innerHTML=L.titleH1; $('titleSub').textContent=L.titleSub;
+  $('lblDwg').textContent=L.lblDwg; $('lblScale').textContent=L.lblScale; $('lblMethod').textContent=L.lblMethod; $('lblRev').textContent=L.lblRev;
+  $('topDiscB').textContent=L.topDiscB; $('topDiscTxt').textContent=L.topDiscTxt;
+  $('loadExampleTxt').textContent=L.loadExampleTxt;
+  $('step1Title').childNodes[0].textContent=L.step1Title+' '; $('step1Small').textContent=L.step1Small;
+  $('lblTag').textContent=L.lblTag; $('lblKva').textContent=L.lblKva; $('lblImped').textContent=L.lblImped;
+  $('lblPriV').textContent=L.lblPriV; $('lblSecV').textContent=L.lblSecV; $('hintStep1').textContent=L.hintStep1;
+  $('step2Title').childNodes[0].textContent=L.step2Title+' '; $('step2Small').textContent=L.step2Small;
+  renderIscLabels(); $('lblSrcXR').textContent=L.lblSrcXR; $('hintStep2').textContent=L.hintStep2;
+  $('step3Title').childNodes[0].textContent=L.step3Title+' '; $('step3Small').textContent=L.step3Small;
+  $('lblInrushMult1').textContent=L.lblInrushMult1; $('lblInrushT1').textContent=L.lblInrushT1; $('lblInrush2On').textContent=L.lblInrush2On; $('hintStep3').textContent=L.hintStep3;
+  $('step4Title').childNodes[0].textContent=L.step4Title+' '; $('optionalTag4').textContent=L.optionalTag4; $('step4Small').textContent=L.step4Small;
+  $('lblWithstandMult').textContent=L.lblWithstandMult; $('lblWithstandT').textContent=L.lblWithstandT; $('hintStep4').textContent=L.hintStep4;
+  $('step5Title').childNodes[0].textContent=L.step5Title+' '; $('optionalTag5').textContent=L.optionalTag5; $('step5Small').textContent=L.step5Small;
+  $('lblDeviceType').textContent=L.lblDeviceType; $('lblFuseRating').textContent=L.lblFuseRating;
+  $('lblFuseClass').textContent=L.lblFuseClass;
+  $('lblUl489Rating').textContent=L.lblUl489Rating; $('lblUl489Inst').textContent=L.lblUl489Inst; $('hintUl489').textContent=L.hintUl489;
+  const dtOpts = $('deviceType').options;
+  if(dtOpts[0]) dtOpts[0].textContent = L.optFuseClass;
+  if(dtOpts[1]) dtOpts[1].textContent = L.optUl489;
+  if(dtOpts[2]) dtOpts[2].textContent = L.optGenericBreaker;
+  if(dtOpts[3]) dtOpts[3].textContent = L.optCustomPoints;
+  populateFuseClasses();
+  $('lblLtPickup').textContent=L.lblLtPickup; $('lblLtBand').textContent=L.lblLtBand;
+  $('lblStPickup').textContent=L.lblStPickup; $('lblStDelay').textContent=L.lblStDelay; $('lblInstPickup').textContent=L.lblInstPickup;
+  $('addPointTxt').textContent=L.addPointTxt; $('hintStep5').textContent=L.hintStep5;
+  $('step6Title').childNodes[0].textContent=L.step6Title+' '; $('optionalTag6').textContent=L.optionalTag6; $('step6Small').textContent=L.step6Small;
+  $('lblCableMat').textContent=L.lblCableMat; $('lblCableCm').textContent=L.lblCableCm; $('lblT1').textContent=L.lblT1; $('lblT2').textContent=L.lblT2; $('hintStep6').textContent=L.hintStep6;
+  $('resultTitle').textContent=L.resultTitle;
+  $('lblStatFlaP').textContent=L.lblStatFlaP; $('lblStatFlaS').textContent=L.lblStatFlaS;
+  $('lblStatIscS').textContent=L.lblStatIscS; $('lblStatInrush').textContent=L.lblStatInrush;
+  $('tccTitle').textContent=L.tccTitle; $('tccTag').textContent=L.tccTag;
+  $('lblIncludeLedger').textContent=L.lblIncludeLedger; $('lblIncludeLogo').textContent=L.lblIncludeLogo;
+  $('printBtn').textContent=L.printBtnLabel; $('exportWordBtn').textContent=L.exportWordLabel; $('exportExcelBtn').textContent=L.exportBtnLabel;
+  $('lblUploadTemplate').textContent=L.lblUploadTemplate; $('hintUploadTemplate').textContent=L.hintUploadTemplate;
+  $('ledgerTitle').textContent=L.ledgerTitle; $('ledgerTag').textContent=L.ledgerTag;
+  $('footerNote').innerHTML=L.footerHtml;
+  renderCustomPoints();
+}
+
+function setLang(lang){
+  currentLang = lang;
+  $('btn-en').classList.toggle('active', lang==='en');
+  $('btn-fr').classList.toggle('active', lang==='fr');$('btn-zh').classList.toggle('active', lang==='zh');$('btn-es').classList.toggle('active', lang==='es');
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
+  applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang !== 'en') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
+  recalc();
+}
+(function(){
+  let saved='en';
+  try{ saved=localStorage.getItem('ohmzone-lang')||'en'; }catch(e){}
+  setLang(saved);
+})();
+</script>
+<div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;" data-oz-foot="© 2026 OhmZone. All rights reserved.">© 2026 OhmZone. Tous droits réservés.</div>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en],.seo-related [data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Localized file picker: native <input type=file> text follows the browser/OS language, not the page language, so hide it behind a custom button. */
+(function(){
+  var T={en:{choose:'Choose file',none:'No file chosen'},fr:{choose:'Choisir un fichier',none:'Aucun fichier choisi'},zh:{choose:'选择文件',none:'未选择文件'},es:{choose:'Elegir archivo',none:'Ning\u00fan archivo elegido'}};
+  function lang(){var l='en';try{l=(document.documentElement.lang||localStorage.getItem('ohmzone-lang')||'en').slice(0,2);}catch(e){}return T[l]?l:'en';}
+  var btn=document.getElementById('templateFileBtn'),name=document.getElementById('templateFileName'),inp=document.getElementById('templateFile');
+  if(!btn||!name||!inp)return;
+  function upd(){var t=T[lang()];btn.textContent=t.choose;inp.setAttribute('aria-label',t.choose+' (.docx)');if(!inp.files||!inp.files.length)name.textContent=t.none;}
+  btn.addEventListener('click',function(){inp.click();});
+  inp.addEventListener('change',function(){name.textContent=(inp.files&&inp.files.length)?inp.files[0].name:T[lang()].none;});
+  new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  upd();
+})();
+</script>
+
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>

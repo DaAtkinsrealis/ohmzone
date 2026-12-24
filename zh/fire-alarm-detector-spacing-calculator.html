@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>火灾报警探测器间距 &amp; 覆盖 — OhmZone</title>
+<meta name="description" content="按 NFPA 72 计算火灾报警探测器间距与覆盖：间距、覆盖面积和探测器布置。">
+<link rel="canonical" href="https://www.ohmzone.space/zh/fire-alarm-detector-spacing-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/fire-alarm-detector-spacing-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/fire-alarm-detector-spacing-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/fire-alarm-detector-spacing-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/fire-alarm-detector-spacing-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/fire-alarm-detector-spacing-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="火灾报警探测器间距 &amp; 覆盖 — OhmZone">
+<meta property="og:description" content="按 NFPA 72 计算火灾报警探测器间距与覆盖：间距、覆盖面积和探测器布置。">
+<meta property="og:url" content="https://www.ohmzone.space/zh/fire-alarm-detector-spacing-calculator.html">
+<meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="545">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="火灾报警探测器间距 &amp; 覆盖 — OhmZone">
+<meta name="twitter:description" content="按 NFPA 72 计算火灾报警探测器间距与覆盖：间距、覆盖面积和探测器布置。">
+<meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"火灾报警探测器间距 & 覆盖 — OhmZone","url":"https://www.ohmzone.space/zh/fire-alarm-detector-spacing-calculator.html","description":"按 NFPA 72 计算火灾报警探测器间距与覆盖：间距、覆盖面积和探测器布置。","inLanguage":"zh-CN","dateModified":"2026-12-22"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OhmZone">
+<meta name="theme-color" content="#0a1728">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pizzip@3.1.6/dist/pizzip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docxtemplater@3.47.2/js/docxtemplater.js"></script>
+<style>
+@media print{ .no-print{display:none !important;} body{background:#fff !important;} }
+:root{
+  --bg:#080c14; --bg2:#0d1420; --panel:#111a2a; --panel-soft:#0c1220;
+  --line:#233350; --line-soft:#182238; --grid-line: rgba(96,140,196,0.09);
+  --ink:#e7edf7; --ink-dim:#8497b8; --ink-faint:#516085;
+  --trace:#3b9eff; --trace-soft:#1a3a5c; --gold:#e8b545;
+  --alarm:#ff5d77; --warn:#e3a83b; --radius:2px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;}
+body{background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:28px 28px;min-height:100vh;}
+::selection{background:var(--trace);color:#04120f;}
+a{color:var(--trace);}
+input:focus-visible, select:focus-visible, button:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
+.lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button.active, .lang-switch a.active {background:var(--trace);color:#04120f;font-weight:700;}
+
+.titleblock{border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(17,26,42,.9),rgba(13,20,32,.7));padding:18px 22px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between;}
+.titleblock .brand{display:flex;align-items:baseline;gap:12px;}
+.titleblock .brand .mark{width:34px;height:34px;border:1.5px solid var(--trace);border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--trace);font-family:'IBM Plex Mono';font-weight:700;font-size:11px;flex:none;box-shadow:0 0 14px rgba(59, 158, 255,.18) inset;}
+.titleblock h1{font-family:'IBM Plex Sans Condensed';font-weight:700;letter-spacing:.3px;font-size:20px;margin:0;text-transform:uppercase;}
+.titleblock .sub{color:var(--ink-dim);font-size:12.5px;margin-top:2px;}
+.stamp{display:grid;grid-template-columns:repeat(4,auto);gap:0 22px;font-family:'IBM Plex Mono';font-size:10.5px;color:var(--ink-dim);}
+.stamp div b{display:block;color:var(--ink-faint);font-weight:500;font-size:9px;letter-spacing:.06em;text-transform:uppercase;}
+.stamp div span{color:var(--trace);font-weight:600;font-size:12px;}
+
+.top-disclaimer{max-width:1480px;margin:14px auto 0;padding:10px 16px;border:1px solid var(--warn);background:rgba(227,168,59,.07);border-radius:var(--radius);font-size:11.5px;color:var(--ink-dim);line-height:1.6;}
+.top-disclaimer b{color:var(--warn);}
+
+.app{display:grid;grid-template-columns:400px 1fr;gap:1px;background:var(--line);max-width:1480px;margin:0 auto;}
+@media (max-width:1000px){ .app{grid-template-columns:1fr;} }
+.steps{background:var(--bg2);padding:18px 16px 40px;display:flex;flex-direction:column;gap:14px;}
+.canvas-col{background:var(--line);display:flex;flex-direction:column;gap:1px;}
+.canvas-col > *{background:var(--bg2);}
+
+.step{border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--panel-soft);overflow:hidden;}
+.step-head{display:flex;align-items:center;gap:10px;padding:11px 13px;background:var(--panel);cursor:pointer;user-select:none;border-bottom:1px solid var(--line-soft);}
+.step-num{font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:var(--bg);background:var(--trace);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
+.step.optional .step-num{background:var(--ink-faint);color:var(--bg2);}
+.step.optional.on .step-num{background:var(--gold);}
+.step-title{font-size:13px;font-weight:600;letter-spacing:.2px;flex:1;}
+.step-title small{display:block;font-weight:400;color:var(--ink-dim);font-size:10.5px;margin-top:1px;}
+.chev{color:var(--ink-faint);font-size:11px;transition:transform .15s;}
+.step.closed .chev{transform:rotate(-90deg);}
+.step-body{padding:13px;display:flex;flex-direction:column;gap:11px;}
+.step.closed .step-body{display:none;}
+
+label.field{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--ink-dim);}
+label.field b{color:var(--ink);font-weight:500;font-size:12px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+input[type=number],input[type=text],select{background:var(--bg2);border:1px solid var(--line);color:var(--ink);font-family:'IBM Plex Mono';font-size:13px;padding:8px 9px;border-radius:var(--radius);width:100%;}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238497b8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:26px;}
+input:focus,select:focus{border-color:var(--trace);}
+
+.seg{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;width:max-content;flex-wrap:wrap;}
+.seg button{background:transparent;border:none;color:var(--ink-dim);font-family:'IBM Plex Mono';font-size:10.5px;padding:5px 12px;cursor:pointer;}
+.seg button.active{background:var(--trace);color:#04120f;font-weight:600;}
+
+.switch{position:relative;width:34px;height:19px;flex:none;}
+.switch input{opacity:0;width:0;height:0;position:absolute;}
+.switch .track{position:absolute;inset:0;background:var(--line);border-radius:20px;transition:.15s;}
+.switch .track:before{content:'';position:absolute;width:13px;height:13px;left:3px;top:3px;background:var(--ink-dim);border-radius:50%;transition:.15s;}
+.switch input:checked + .track{background:var(--trace-soft);border:1px solid var(--trace);}
+.switch input:checked + .track:before{transform:translateX(15px);background:var(--trace);}
+
+.hint{font-size:10.5px;color:var(--ink-faint);line-height:1.5;}
+.hint em{color:var(--ink-dim);font-style:normal;}
+.example-btn{align-self:flex-start;font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:#0a1220;background:var(--trace);border:1px solid var(--trace);padding:9px 16px;border-radius:20px;cursor:pointer;box-shadow:0 4px 12px -4px var(--trace-soft);}
+.example-btn:hover{filter:brightness(1.08);}
+.add-btn{font-family:'IBM Plex Mono';font-size:11px;font-weight:600;color:#0a1220;background:var(--gold);border:1px solid var(--gold);padding:6px 12px;border-radius:6px;cursor:pointer;align-self:flex-start;}
+.add-btn:hover{filter:brightness(1.06);}
+.item-row{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);font-size:11.5px;}
+.item-row .lbl{flex:1;color:var(--ink);}
+.item-row .lbl small{display:block;color:var(--ink-faint);font-size:9.5px;}
+.item-row button{background:transparent;border:none;color:var(--alarm);cursor:pointer;font-size:14px;padding:2px 6px;}
+.empty-note{font-size:11px;color:var(--ink-faint);font-style:italic;padding:8px 2px;}
+
+.panel{padding:16px;}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;gap:10px;flex-wrap:wrap;}
+.panel-head h2{font-family:'IBM Plex Sans Condensed';font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-dim);margin:0;font-weight:600;}
+.panel-head .tag{font-family:'IBM Plex Mono';font-size:10px;color:var(--ink-faint);}
+
+.result-grid{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:center;}
+@media (max-width:640px){ .result-grid{grid-template-columns:1fr;} }
+.gauge-box{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.gauge-num{font-family:'IBM Plex Mono';font-weight:700;font-size:26px;color:var(--gold);text-align:center;}
+.gauge-lbl{font-size:10px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.1em;text-align:center;}
+.stat-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media (max-width:480px){ .stat-list{grid-template-columns:1fr;} }
+.stat{border:1px solid var(--line-soft);border-radius:var(--radius);padding:9px 11px;background:var(--panel-soft);}
+.stat .k{font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;}
+.stat .v{font-family:'IBM Plex Mono';font-size:15px;font-weight:600;margin-top:3px;}
+.stat.hot{border-color:var(--gold);background:linear-gradient(180deg,rgba(232,181,69,.08),transparent);}
+.stat.hot .v{color:var(--gold);}
+
+.risk-box{border-radius:var(--radius);padding:11px 13px;margin-top:12px;font-size:12px;line-height:1.6;border:1px solid;}
+.risk-ok{border-color:var(--trace);background:rgba(59, 158, 255,.06);color:var(--ink-dim);}
+.risk-warn{border-color:var(--warn);background:rgba(227,168,59,.08);color:var(--ink-dim);}
+.risk-alarm{border-color:var(--alarm);background:rgba(255,93,119,.08);color:var(--ink-dim);}
+.risk-box b{color:var(--ink);}
+
+.ref-table{width:100%;border-collapse:collapse;font-size:11px;}
+.ref-table th,.ref-table td{padding:6px 8px;border-bottom:1px solid var(--line-soft);text-align:left;}
+.ref-table th{color:var(--ink-faint);font-weight:500;text-transform:uppercase;font-size:9px;letter-spacing:.06em;}
+.ref-table td{color:var(--ink-dim);font-family:'IBM Plex Mono';}
+
+.ledger{display:flex;flex-direction:column;}
+.lstep{padding:13px 16px;border-bottom:1px solid var(--line-soft);display:grid;grid-template-columns:26px 1fr;gap:12px;}
+.lstep:last-child{border-bottom:none;}
+.lstep .ln{font-family:'IBM Plex Mono';color:var(--ink-faint);font-size:11px;padding-top:2px;}
+.lstep h3{margin:0 0 5px;font-size:12.5px;font-weight:600;color:var(--ink);}
+.lstep .formula{font-family:'IBM Plex Mono';font-size:12px;color:var(--trace);background:rgba(59, 158, 255,.06);padding:8px 10px;border-radius:var(--radius);border:1px solid var(--trace-soft);margin:6px 0;overflow-x:auto;white-space:pre;}
+.cite{font-size:9.5px;color:var(--ink-faint);margin-top:6px;line-height:1.5;border-left:2px solid var(--line);padding-left:8px;}
+.cite b{color:var(--ink-dim);font-weight:500;}
+.clause{font-family:'IBM Plex Mono';font-size:9.5px;color:var(--gold);background:rgba(232,181,69,.08);border:1px solid rgba(232,181,69,.25);border-radius:3px;padding:1px 5px;margin-right:4px;white-space:nowrap;}
+
+footer.note{max-width:1480px;margin:22px auto 60px;padding:0 16px;font-size:10.5px;color:var(--ink-faint);line-height:1.7;}
+footer.note b{color:var(--ink-dim);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* OhmZone aesthetic unification 2026-12-19 */
+.diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+body{font-size:15px;line-height:1.6;letter-spacing:.002em}
+.panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
+.sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
+label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
+input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+input{padding-right:14px;font-family:var(--mono)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
+.io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
+.io-row label{min-height:2.7em}
+.io-total{padding-top:34px;text-align:right;font-size:17px}
+.io-del{margin-top:30px;height:48px;border-color:rgba(248,113,113,.45);color:#FCA5A5;background:rgba(127,29,29,.14)}
+.io-del:hover{background:rgba(127,29,29,.3)}
+.io-sub{font-size:12px!important}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-total{padding-top:12px;text-align:left}.io-del{margin-top:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.io-row{grid-template-columns:1fr 1fr}.panel,.res-card,.sec{padding:20px 18px}label{min-height:0}}
+
+/* layout fix 2026-12-19: io-row fit container, checkbox align */
+.io-row{grid-template-columns:minmax(0,2.2fr) 64px 80px minmax(0,1.4fr) 96px 76px 84px;gap:10px;padding:16px;box-sizing:border-box;max-width:100%}
+.io-row>*{min-width:0}
+.io-row select,.io-row input{width:100%;box-sizing:border-box}
+.io-total{text-align:right;padding-top:34px;white-space:nowrap}
+.io-del{width:84px;margin-top:30px;box-sizing:border-box}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{margin:0;flex:none}
+@media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
+@media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
+
+/* OhmZone Grok aesthetic pass 2026-12-19 */
+.grid,.form-grid,.fields{gap:20px 24px}
+label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+.res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
+.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
+input,select,textarea{background:#0C1524}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
+.res-card{border-top:3px solid #2DD4EE}
+select{padding-right:40px}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+.pill,.chip{border-radius:999px}
+.search input{border-radius:999px;padding-left:18px}
+*{box-sizing:border-box}
+img,svg{max-width:100%}
+</style>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fire Alarm Detector Spacing & Coverage","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://www.ohmzone.space/zh/fire-alarm-detector-spacing-calculator.html","description":"按 NFPA 72 计算火灾报警探测器间距与覆盖：间距、覆盖面积和探测器布置。","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD","inLanguage":"zh-CN"},"isPartOf":{"@type":"WebSite","name":"OhmZone","url":"https://www.ohmzone.space/zh/","inLanguage":"zh-CN"},"dateModified":"2026-12-22"}</script><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style></head>
+<body>
+<a href="/zh/" class="no-print" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
+<div class="lang-switch no-print">
+  <a id="btn-en" class="" href="/fire-alarm-detector-spacing-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
+  <a id="btn-fr" href="/fr/fire-alarm-detector-spacing-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" class="active" href="/zh/fire-alarm-detector-spacing-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" aria-current="true">中文</a><a id="btn-es" href="/es/fire-alarm-detector-spacing-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
+</div>
+
+<div class="titleblock">
+  <div class="brand">
+    <div class="mark">FA</div>
+    <div>
+      <h1 id="titleH1">火灾报警探测器间距 &amp; 覆盖</h1><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">最后更新：<time datetime="2026-12-22">2026-12-22</time></p>
+      <div class="sub" id="titleSub">平整天花板感烟/感温探测器间距 — NFPA 72 Chapter 17</div><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p>常与<a href="/zh/sprinkler-hydraulic-calculator.html">喷淋水力计算</a>、<a href="/zh/shaft-torque-power-calculator.html">轴扭矩 &amp; 功率</a>、<a href="/zh/bearing-life-calculator.html">轴承寿命 L10</a>、<a href="/zh/gear-ratio-calculator.html">齿轮比与中心距</a>配合使用。 相邻校核可看<a href="/zh/beam-deflection-calculator.html">梁 挠度</a>、<a href="/zh/bolt-torque-calculator.html">螺栓拧紧扭矩</a>、<a href="/zh/analog-scaling-calculator.html">模拟量缩放 4–20 mA / 0–10 V</a>。</p></section>
+    </div>
+  </div>
+  <div class="stamp">
+    <div><b id="lblDwg">图号</b><span>FA-001</span></div>
+    <div><b id="lblScale">比例</b><span>NTS</span></div>
+    <div><b id="lblMethod">方法</b><span>NFPA 72</span></div>
+    <div><b id="lblRev">版次</b><span id="revTag">2026-12-24</span></div>
+  </div>
+</div>
+
+<div class="top-disclaimer no-print">
+  <b id="topDiscB">仅为初步筛查辅助。</b> <span id="topDiscTxt">本工具应用标准 NFPA 72 第 17 章平顶间距规则（标称列名间距、点到探测器最大距离的 0.7x 规则、距墙 ≤15 ft），使用简化的矩形网格求解器。它不详细建模有梁/坡顶、高气流回风或附录 A 调整图——具有这些条件的房间，或不采用性能化设计且天花板高于 40 ft 的房间，必须由有资质的火灾报警专业人员按现行 NFPA 72 版本和附录 A 指南布置。</span>
+</div>
+
+<div class="app">
+  <div class="steps">
+    <button class="example-btn" id="loadExample">▸ <span id="loadExampleTxt">加载算例</span></button>
+
+    <!-- STEP 1: DETECTOR TYPE & SPACING -->
+    <div class="step" id="step1">
+      <div class="step-head" data-toggle="step1">
+        <div class="step-num">1</div>
+        <div class="step-title" id="step1Title">探测器类型与间距 <small id="step1Small">位号、探测器类型、认证额定间距</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <label class="field"><b id="lblTag">房间 / 区域标识</b>
+          <input type="text" id="eqTag" placeholder="e.g. RM-101">
+        </label>
+        <label class="field"><b id="lblDetType">探测器类型</b>
+          <div class="seg" id="detTypeSeg">
+            <button data-u="smoke" class="active" id="detSmokeBtn" data-oz-en="烟雾">烟雾</button>
+            <button data-u="heat" id="detHeatBtn" data-oz-en="热">热</button>
+          </div>
+        </label>
+        <label class="field"><b id="lblLenUnit">长度单位</b>
+          <div class="seg" id="lenUnitSeg">
+            <button data-u="ft" class="active" data-oz-en="ft">ft</button>
+            <button data-u="m" data-oz-en="m">m</button>
+          </div>
+        </label>
+        <label class="field"><b id="lblNomSpacing">列出的标称间距 (ft)</b>
+          <input type="number" id="nomSpacing" value="30" min="10" max="70" step="1">
+        </label>
+        <div class="hint" id="hintStep1">平整天花板上的感烟探测器通常采用 30 ft 名义间距 (NFPA 72 §17.7.4.2.3.1)；感温探测器由制造商列名特定间距（通常 50 ft，但务必对照实际列名确认，包括天花板高度降额）。0.7× 规则要求天花板上每一点距最近探测器不超过名义间距的 0.7×（30 ft → 21 ft），且任何探测器距墙不得超过名义间距的一半（30 ft 间距时为 15 ft）。</div>
+      </div>
+    </div>
+
+    <!-- STEP 2: ROOM GEOMETRY -->
+    <div class="step" id="step2">
+      <div class="step-head" data-toggle="step2">
+        <div class="step-num">2</div>
+        <div class="step-title" id="step2Title">房间几何尺寸 <small id="step2Small">尺寸、天花板高度与类型</small></div>
+        <div class="chev">▾</div>
+      </div>
+      <div class="step-body">
+        <div class="row2">
+          <label class="field"><b id="lblRoomL">房间长度 (ft)</b>
+            <input type="number" id="roomL" value="60" min="1" step="1">
+          </label>
+          <label class="field"><b id="lblRoomW">房间宽度 (ft)</b>
+            <input type="number" id="roomW" value="40" min="1" step="1">
+          </label>
+        </div>
+        <label class="field"><b id="lblCeilH">天花板高度 (ft)</b>
+          <input type="number" id="ceilH" value="12" min="1" step="0.5">
+        </label>
+        <label class="field"><b id="lblCeilType">天花板类型</b>
+          <select id="ceilTypeSel">
+            <option value="smooth" selected="" id="ceilOptSmooth">平整、水平</option>
+            <option value="beamed" id="ceilOptBeamed">有梁 / 有遮挡</option>
+            <option value="sloped" id="ceilOptSloped">倾斜 / 尖顶</option>
+          </select>
+        </label>
+        <label class="field" style="flex-direction:row;align-items:center;gap:8px;">
+          <input type="checkbox" id="perfDesignOn" style="width:auto;">
+          <span id="lblPerfDesignOn">正在使用性能化设计（天花板 &gt;40 ft 时要求）</span>
+        </label>
+        <div class="hint" id="hintStep2">天花板平整、水平的房间可直接采用标准列名间距。有梁、受阻或倾斜的天花板需要 Annex A 间距调整（本工具未详细建模）——应由有资质的专业人员核实具体布置。根据现行 NFPA 72 指南，40 ft 以上的天花板通常需要基于性能（工程化）的设计，而非标准列名间距表。</div>
+      </div>
+    </div>
+
+    <!-- STEP 3: CORRIDOR MODE -->
+    <div class="step optional" id="step3">
+      <div class="step-head" data-toggle="step3">
+        <div class="step-num">3</div>
+        <div class="step-title" id="step3Title">走廊模式 <span style="color:var(--ink-faint)" id="optionalTag3">（可选）</span><small id="step3Small">窄走廊单排中心线布置</small></div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" id="corridorOn"><span class="track"></span>
+        </label>
+      </div>
+      <div class="step-body">
+        <div class="hint" id="hintStep3">对于宽度不超过约 30 ft 的走廊，按 NFPA 72 附录指导，探测器通常可沿中心线按不超过额定列名间距布置——此模式沿房间长度布置单排探测器，而非完整的 2D 网格。</div>
+      </div>
+    </div>
+  </div>
+  <div class="canvas-col">
+    <div class="panel">
+      <div class="panel-head"><h2 id="resultTitle">结果 — 探测器布置</h2></div>
+      <div class="result-grid">
+        <div class="gauge-box">
+          <div class="gauge-num" id="gaugeNum">4</div>
+          <div class="gauge-lbl" id="gaugeLbl">所需探测器数量</div>
+        </div>
+        <div class="stat-list">
+          <div class="stat hot"><div class="k" id="lblStatWorstDist">最不利点距离</div><div class="v" id="statWorstDist">18.0 ft</div></div>
+          <div class="stat"><div class="k" id="lblStat07">0.7× 间距限值</div><div class="v" id="stat07">21.0 ft</div></div>
+          <div class="stat"><div class="k" id="lblStatGridSpacing">所用接地网间距</div><div class="v" id="statGridSpacing">30.0 x 20.0 ft</div></div>
+          <div class="stat"><div class="k" id="lblStatWallDist">最大距墙距离</div><div class="v" id="statWallDist">15.0 ft</div></div>
+          <div class="stat"><div class="k" id="lblStatArea">房间面积</div><div class="v" id="statArea">2,400 ft²</div></div>
+          <div class="stat"><div class="k" id="lblStatAreaPer">每个探测器面积</div><div class="v" id="statAreaPer">600 ft²</div></div>
+        </div>
+      </div>
+      <div id="verdictBox"><div class="risk-box risk-ok"><b>已找到布置。</b> 4 个探测器同时满足标称间距和 0.7× 规则——最不利情况下点到探测器的距离为 18.0 ft，在 21.0 ft 限值内。</div></div>
+      <div id="heightBox"></div>
+      <div id="ceilTypeBox"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="diagramTitle">布置图</h2><span class="tag" id="diagramTag">示意接地网，按比例</span></div>
+      <div style="background:#0a0e18;border:1px solid var(--line-soft);border-radius:var(--radius);overflow-x:auto;"><svg id="layoutSvg" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;"><defs><clipPath id="roomClip"><rect x="45" y="30" width="510" height="340"></rect></clipPath></defs><rect x="45" y="30" width="510" height="340" fill="#0d1420" stroke="#3b9eff" stroke-width="1.5"></rect><g clip-path="url(#roomClip)"><circle cx="172.5" cy="115" r="178.5" fill="#3b9eff" fill-opacity="0.06" stroke="#3b9eff" stroke-opacity="0.25" stroke-width="1"></circle><circle cx="172.5" cy="115" r="4" fill="#e8b545" stroke="#0a0e18" stroke-width="1"></circle><circle cx="172.5" cy="285" r="178.5" fill="#3b9eff" fill-opacity="0.06" stroke="#3b9eff" stroke-opacity="0.25" stroke-width="1"></circle><circle cx="172.5" cy="285" r="4" fill="#e8b545" stroke="#0a0e18" stroke-width="1"></circle><circle cx="427.5" cy="115" r="178.5" fill="#3b9eff" fill-opacity="0.06" stroke="#3b9eff" stroke-opacity="0.25" stroke-width="1"></circle><circle cx="427.5" cy="115" r="4" fill="#e8b545" stroke="#0a0e18" stroke-width="1"></circle><circle cx="427.5" cy="285" r="178.5" fill="#3b9eff" fill-opacity="0.06" stroke="#3b9eff" stroke-opacity="0.25" stroke-width="1"></circle><circle cx="427.5" cy="285" r="4" fill="#e8b545" stroke="#0a0e18" stroke-width="1"></circle></g><text x="300" y="388" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#8497b8" stroke="#0a0e18" stroke-width="3" paint-order="stroke">60 ft</text><text x="37" y="200" text-anchor="end" font-family="IBM Plex Mono" font-size="11" fill="#8497b8" stroke="#0a0e18" stroke-width="3" paint-order="stroke" transform="rotate(-90 37 200)">40 ft</text></svg></div>
+    </div>
+
+    <div class="panel no-print" style="border:none;background:transparent;">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;font-size:11.5px;color:var(--ink-dim);">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLedger" checked="" style="width:auto;">
+          <span id="lblIncludeLedger">在报告中包含计算明细账</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="includeLogo" checked="" style="width:auto;">
+          <span id="lblIncludeLogo">在报告中包含 OhmZone 品牌标志</span>
+        </label>
+      </div>
+      <div class="btn-row" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="printBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">打印 / 另存为 PDF</button>
+        <button id="exportWordBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">导出研究（Word）</button>
+        <button id="exportExcelBtn" style="padding:9px 16px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;">导出研究（Excel）</button>
+      </div>
+      <div style="border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;">
+        <div class="field"><b id="lblUploadTemplate">报告模板 (.docx，可选)</b>
+          <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:2px;"><button type="button" id="templateFileBtn" style="padding:8px 14px;border-radius:8px;border:1px solid #2f5678;background:#0f2036;color:#c8d8e8;cursor:pointer;font-family:inherit;font-size:12.5px;">选择文件</button><span id="templateFileName" style="font-size:12px;color:var(--ink-dim,#9fb3c8);word-break:break-all;">未选择文件</span></span>
+          <input type="file" id="templateFile" accept=".docx" style="display:none;" aria-label="选择文件 (.docx)">
+        </div>
+        <div id="templateStatus" style="font-size:11px;color:var(--trace);margin-top:4px;"></div>
+        <div class="hint" id="hintUploadTemplate" style="margin-top:6px;">上传您公司的 Word 模板，用其为导出文件加品牌。模板必须包含与所示完全一致的纯文本占位符：{tag} {date} {detType} {nomSpacing} {roomL} {roomW} {count} {worstDist} {result}。每个标签须一气呵成地输入，不得中断——Word 的自动更正/拼写检查可能把标签拆分到多个内部文本段中。</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2 id="ledgerTitle">计算台账</h2><span class="tag" id="ledgerTag">逐条</span></div>
+      <div class="ledger" id="ledger"><div class="lstep"><div class="ln">01</div><div><h3><span class="clause">NFPA 72 §17.7.4.2.3.1</span>间距依据</h3><div class="formula">标称间距 = 30.0 ft (烟雾)
+0.7× 限值 = 0.7 × 30.0 ft = 21.00 ft
+最大距墙距离 = 30.0 ft/2 = 15.00 ft</div><div class="cite">额定认证间距是针对特定探测器的制造商/UL 认证间距。0.7× 规则和最大墙距（额定间距的一半）均源自 NFPA 72 §17.7.4.2.3.1，适用于光滑天花板安装。</div></div></div><div class="lstep"><div class="ln">02</div><div><h3><span class="clause">—</span>房间面积和布置模式</h3><div class="formula">房间 = 60 ft × 40 ft = 2,400 ft²
+标准模式：2D 网格布局</div><div class="cite">总建筑面积仅供参考（标称覆盖常引用为 30 ft 间距时每个烟雾探测器约 900 ft²，即 30×30 ft 正方形的面积）——下方实际网格解决定真实布置。</div></div></div><div class="lstep"><div class="ln">03</div><div><h3><span class="clause">—</span>接地网求解</h3><div class="formula">nx × ny = 2 × 2 = 4 探测器
+dx = L/nx = 60 ft/2 = 30.00 ft
+dy = W/ny = 40 ft/2 = 20.00 ft</div><div class="cite">满足额定间距约束和 0.7× 最不利点规则的最小网格（探测器最少），通过搜索候选行/列数得到。</div></div></div><div class="lstep"><div class="ln">04</div><div><h3><span class="clause">0.7× rule</span>0.7× 规则校核（最不利点）</h3><div class="formula">half-diagonal = √((dx/2)² + (dy/2)²)
+             = √((15.00 ft)² + (10.00 ft)²)
+             = 18.028 ft
+限值 = 21.00 ft → 通过</div><div class="cite">天花板上的最不利点是每个探测器网格单元的角部——其到最近探测器的距离为单元的半对角线，不得超过标称间距的 0.7×。</div></div></div><div class="lstep"><div class="ln">05</div><div><h3><span class="clause">距墙 ≤15 ft</span>距墙距离校核</h3><div class="formula">最大距墙距离 = max(dx/2, dy/2) = 15.00 ft → 通过</div><div class="cite">任何探测器距最近墙壁不应超过标称间距的一半 — 对于 30 ft 标称间距，这就是常引用的 15 ft 最大值。</div></div></div></div>
+    </div>
+  </div>
+</div>
+
+<footer class="note" id="footerNote"><b>方法与数据说明。</b>本工具采用 <b>NFPA 72 §17.7.4.2.3.1</b> 的平顶棚探测器间距规则：额定列名间距（平顶棚上感烟探测器通常为 30 ft；感温探测器按具体制造商列名，通常约为 50 ft）、0.7× 规则（顶棚上每一点必须位于距最近探测器 0.7× 额定间距以内），以及距墙最大距离为额定间距的一半。<b>网格求解器</b>搜索同时满足这两个约束的最小矩形行/列布置，以每个探测器覆盖单元的半对角线作为最不利的点到探测器距离——这是真实探测器布置的简化筛选级几何模型，实际中还必须考虑房间形状不规则、障碍物、HVAC 散流器和气流模式，以及 <b>NFPA 72 附件 A</b> 中针对梁式顶棚、倾斜/尖顶顶棚和其他非平顶棚条件的详细调整图——本工具均未对这些作详细模拟。<b>走廊模式</b>将探测器沿中心线单排布置，符合附件中对宽度不超过约 30 ft 的走廊的常用指南。高于 <b>40 ft</b> 的顶棚通常需要工程化性能化设计，而非标准列名间距表，这是按现行 NFPA 72 指南——本工具会标记该情形，但本身不进行性能化设计。本工具不包含制造商设备间距/覆盖数据库，不详细模拟感温探测器顶棚高度降容表，也不进行电池、电压降/NAC 负荷或可听度计算——这些是独立模块。仅为初步规划辅助工具；最终探测器布置必须由有资质的火灾报警专业人员按主管当局的要求编制、提交和审查，并完整参照现行 NFPA 72 版本和附件 A 指南。</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+function fmt(n,d=2){ if(n===undefined||n===null||isNaN(n)) return "\u2014"; return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+let currentLang = 'en';
+let state = { detType:"smoke" };
+/* Exact ft dimensions, held in JS state: input fields show rounded display
+   values, and the grid solver sits on exact boundaries (e.g. dx = S = 30 ft
+   for the default room), so the calc must not read the rounded display back.
+   Length unit: the ft/m toggle only changes the displayed/input unit.
+   Shared key 'ohmzone-unit' with the voltage-drop and fire-alarm
+   voltage-drop pages; validated here so a stale value from another page
+   cannot mislead this one. */
+const FT_PER_M = 3.28084;
+const FT2_PER_M2 = 10.7639; /* 1 m^2 = 10.7639 ft^2 */
+let dims = {S:30, L:60, W:40, H:12};
+let lenUnit = 'ft';
+try { const u = localStorage.getItem('ohmzone-unit'); if (u === 'm' || u === 'ft') lenUnit = u; } catch(e) {}
+function lenToFt(v){ return lenUnit === 'm' ? v * FT_PER_M : v; }
+function lenDisplay(ft){ return lenUnit === 'm' ? ft / FT_PER_M : ft; }
+function lenUnitLabel(){ return lenUnit === 'ft' ? (currentLang === 'fr' ? 'pi' : 'ft') : 'm'; }
+function lenStr(ft, d){ const dec = d === undefined ? (lenUnit === 'm' ? 1 : 0) : d; return fmt(lenDisplay(ft), dec) + ' ' + lenUnitLabel(); }
+function areaStr(ft2, d){ return lenUnit === 'm' ? fmt(ft2 / FT2_PER_M2, d === undefined ? 1 : d) + ' m\u00b2' : fmt(ft2, d === undefined ? 0 : d) + ' ft\u00b2'; }
+function areaUnitLabel(){ return lenUnit === 'm' ? 'm\u00b2' : 'ft\u00b2'; }
+function lenLabelOf(key){ return UI[currentLang][key] + ' (' + lenUnitLabel() + ')'; }
+function areaLabelOf(key){ return UI[currentLang][key] + ' (' + areaUnitLabel() + ')'; }
+/* display number for an input field: 1 decimal in m mode, dec decimals in ft */
+function dispLen(ft, dec){ if(lenUnit === 'm') return Math.round(ft / FT_PER_M * 10) / 10; const p = Math.pow(10, dec === undefined ? 0 : dec); return Math.round(ft * p) / p; }
+function setInputSteps(){
+  const st = lenUnit === 'm' ? '0.1' : '1';
+  ["nomSpacing","roomL","roomW"].forEach(id=>{ $(id).step = st; });
+  $("ceilH").step = lenUnit === 'm' ? '0.1' : '0.5';
+}
+function setInputsFromDims(){
+  $("nomSpacing").value = dispLen(dims.S);
+  $("roomL").value = dispLen(dims.L); $("roomW").value = dispLen(dims.W);
+  $("ceilH").value = dispLen(dims.H, 1);
+  setInputSteps();
+}
+function syncDimsFromInputs(){
+  const read = (id, fb)=>{ const v = parseFloat($(id).value); return isNaN(v) ? fb : lenToFt(v); };
+  dims.S = read("nomSpacing", dims.S);
+  dims.L = read("roomL", dims.L);
+  dims.W = read("roomW", dims.W);
+  dims.H = read("ceilH", dims.H);
+}
+
+document.querySelectorAll(".step-head").forEach(h=>{
+  h.addEventListener("click", ()=>{ $(h.dataset.toggle).classList.toggle("closed"); });
+});
+function wireOptionalToggle(stepId, checkboxId){
+  const cb = $(checkboxId), step = $(stepId);
+  const sync = ()=> step.classList.toggle("on", cb.checked);
+  cb.addEventListener("change", ()=>{ sync(); recalc(); });
+  sync();
+}
+wireOptionalToggle("step3","corridorOn");
+
+$("detTypeSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#detTypeSeg button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  state.detType = b.dataset.u;
+  dims.S = state.detType==="smoke" ? 30 : 50;
+  $("nomSpacing").value = dispLen(dims.S);
+  recalc();
+});
+
+$("lenUnitSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const u = b.dataset.u; if(u === lenUnit) return;
+  document.querySelectorAll("#lenUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u===u));
+  lenUnit = u;
+  try { localStorage.setItem('ohmzone-unit', u); } catch(e) {}
+  setInputsFromDims();
+  applyStaticI18n();
+  recalc();
+});
+/* honour a stored unit preference on load (default HTML is ft: 30/60/40/12) */
+(function(){
+  document.querySelectorAll("#lenUnitSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u===lenUnit));
+  if(lenUnit === 'm') setInputsFromDims(); else setInputSteps();
+})();
+
+["eqTag","ceilTypeSel"].forEach(id=>{
+  $(id).addEventListener("input", recalc);
+  $(id).addEventListener("change", recalc);
+});
+["nomSpacing","roomL","roomW","ceilH"].forEach(id=>{
+  $(id).addEventListener("input", ()=>{ syncDimsFromInputs(); recalc(); });
+  $(id).addEventListener("change", ()=>{ syncDimsFromInputs(); recalc(); });
+});
+$("perfDesignOn").addEventListener("change", recalc);
+
+$("loadExample").addEventListener("click", ()=>{
+  $("eqTag").value = "RM-101";
+  state.detType = "smoke";
+  document.querySelectorAll("#detTypeSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u==="smoke"));
+  dims = {S:30, L:60, W:40, H:12};
+  setInputsFromDims();
+  $("ceilTypeSel").value = "smooth";
+  $("perfDesignOn").checked = false;
+  $("corridorOn").checked = false;
+  wireOptionalToggle("step3","corridorOn");
+  recalc();
+});
+
+/* ===== core calc ===== */
+/* Simplified rectangular grid solver: finds the smallest detector count grid
+   (nx columns x ny rows) such that (a) center-to-center spacing along each
+   axis does not exceed the listed nominal spacing, and (b) the farthest point
+   from any detector (the corner of each grid cell) does not exceed 0.7x the
+   nominal spacing -- the standard NFPA 72 smooth-ceiling coverage rule. This
+   is a screening-level simplification of a real detector layout, which in
+   practice also accounts for room shape, obstructions, HVAC diffusers, and
+   the Annex A adjustment figures. */
+function solveGrid(L, W, S, corridorMode){
+  if(corridorMode){
+    // single row along the centerline -- valid per Annex guidance for
+    // corridors not exceeding ~30 ft (9.1 m) in width
+    for(let nx=1; nx<=60; nx++){
+      const dx = L/nx;
+      if(dx>S) continue;
+      const halfDiag = Math.sqrt(Math.pow(dx/2,2) + Math.pow(W/2,2));
+      if(halfDiag <= 0.7*S) return {nx, ny:1, count:nx, dx, dy:W, halfDiag, wallDist:W/2};
+    }
+    return null;
+  }
+  for(let n=1; n<=400; n++){
+    for(let nx=1; nx<=20; nx++){
+      const ny = Math.ceil(n/nx);
+      if(nx*ny !== n) continue;
+      const dx = L/nx, dy = W/ny;
+      if(dx>S || dy>S) continue;
+      const halfDiag = Math.sqrt(Math.pow(dx/2,2) + Math.pow(dy/2,2));
+      if(halfDiag <= 0.7*S){
+        const wallDist = Math.max(dx/2, dy/2);
+        return {nx, ny, count:nx*ny, dx, dy, halfDiag, wallDist};
+      }
+    }
+  }
+  return null;
+}
+
+function calcAll(){
+  const detType = state.detType;
+  /* exact ft values from dims (see note at dims) — never read the rounded
+     display fields back, the solver sits on exact boundaries */
+  const S = dims.S, L = dims.L, W = dims.W, ceilH = dims.H;
+  const ceilType = $("ceilTypeSel").value;
+  const perfDesign = $("perfDesignOn").checked;
+  const corridorMode = $("corridorOn").checked;
+
+  const grid = solveGrid(L, W, S, corridorMode);
+  const area = L*W;
+  const areaPer = grid ? area/grid.count : null;
+
+  const highCeiling = ceilH > 40;
+  const highCeilingOk = !highCeiling || perfDesign;
+
+  return {detType, S, L, W, ceilH, ceilType, perfDesign, corridorMode, grid, area, areaPer,
+    highCeiling, highCeilingOk, tag: $("eqTag").value.trim()};
+}
+
+function recalc(){
+  const L = UI[currentLang];
+  const d = calcAll();
+
+  if(d.grid){
+    $("gaugeNum").textContent = d.grid.count;
+    $("statWorstDist").textContent = lenStr(d.grid.halfDiag,1);
+    $("stat07").textContent = lenStr(0.7*d.S,1);
+    $("statGridSpacing").textContent = fmt(lenDisplay(d.grid.dx),1)+" x "+fmt(lenDisplay(d.grid.dy),1)+" "+lenUnitLabel();
+    $("statWallDist").textContent = lenStr(d.grid.wallDist,1);
+    $("statArea").textContent = areaStr(d.area);
+    $("statAreaPer").textContent = areaStr(d.areaPer);
+  } else {
+    $("gaugeNum").textContent = "\u2014";
+    $("statWorstDist").textContent = "\u2014"; $("stat07").textContent = lenStr(0.7*d.S,1);
+    $("statGridSpacing").textContent = "\u2014"; $("statWallDist").textContent = "\u2014";
+    $("statArea").textContent = areaStr(d.area); $("statAreaPer").textContent = "\u2014";
+  }
+  $("revTag").textContent = new Date().toISOString().slice(0,10);
+
+  const verdictBox = $("verdictBox");
+  if(!d.grid){
+    verdictBox.innerHTML = "<div class=\"risk-box risk-alarm\"><b>"+L.noSolutionTitle+"</b> "+L.noSolutionBody+"</div>";
+  } else {
+    verdictBox.innerHTML = "<div class=\"risk-box risk-ok\"><b>"+L.solutionTitle+"</b> "+L.solutionBody.replace('{count}',d.grid.count).replace('{dist}',fmt(lenDisplay(d.grid.halfDiag),1)).replace('{limit}',fmt(lenDisplay(0.7*d.S),1)).split(currentLang==='fr'?' pi':' ft').join(' '+lenUnitLabel())+"</div>";
+  }
+
+  const heightBox = $("heightBox");
+  if(d.highCeiling && !d.highCeilingOk){
+    heightBox.innerHTML = "<div class=\"risk-box risk-alarm\"><b>"+L.heightFailTitle+"</b> "+L.heightFailBody+"</div>";
+  } else if(d.highCeiling){
+    heightBox.innerHTML = "<div class=\"risk-box risk-warn\"><b>"+L.heightWarnTitle+"</b> "+L.heightWarnBody+"</div>";
+  } else {
+    heightBox.innerHTML = "";
+  }
+
+  const ceilTypeBox = $("ceilTypeBox");
+  if(d.ceilType!=="smooth"){
+    ceilTypeBox.innerHTML = "<div class=\"risk-box risk-warn\"><b>"+L.ceilTypeWarnTitle+"</b> "+(d.ceilType==="beamed"?L.ceilTypeBeamedBody:L.ceilTypeSlopedBody)+"</div>";
+  } else {
+    ceilTypeBox.innerHTML = "";
+  }
+
+  renderDiagram(d);
+  renderLedger(d);
+  window._lastResults = d;
+}
+
+/* ===== layout diagram ===== */
+function renderDiagram(d){
+  const svg = $("layoutSvg");
+  if(!d.grid){ svg.innerHTML=""; return; }
+  const padding = 30;
+  const W_px = 600, H_px = 400;
+  const availW = W_px - padding*2, availH = H_px - padding*2;
+  const scale = Math.min(availW/d.L, availH/d.W);
+  const roomW_px = d.L*scale, roomH_px = d.W*scale;
+  const offX = (W_px-roomW_px)/2, offY = (H_px-roomH_px)/2;
+
+  let s = "";
+  s += "<defs><clipPath id=\"roomClip\"><rect x=\""+offX+"\" y=\""+offY+"\" width=\""+roomW_px+"\" height=\""+roomH_px+"\"/></clipPath></defs>";
+  s += "<rect x=\""+offX+"\" y=\""+offY+"\" width=\""+roomW_px+"\" height=\""+roomH_px+"\" fill=\"#0d1420\" stroke=\"#3b9eff\" stroke-width=\"1.5\"/>";
+  s += "<g clip-path=\"url(#roomClip)\">";
+  const coverageR = 0.7*d.S*scale;
+  for(let i=0;i<d.grid.nx;i++){
+    for(let j=0;j<d.grid.ny;j++){
+      const cx = offX + (i+0.5)*d.grid.dx*scale;
+      const cy = offY + (j+0.5)*d.grid.dy*scale;
+      s += "<circle cx=\""+cx+"\" cy=\""+cy+"\" r=\""+coverageR+"\" fill=\"#3b9eff\" fill-opacity=\"0.06\" stroke=\"#3b9eff\" stroke-opacity=\"0.25\" stroke-width=\"1\"/>";
+      s += "<circle cx=\""+cx+"\" cy=\""+cy+"\" r=\"4\" fill=\"#e8b545\" stroke=\"#0a0e18\" stroke-width=\"1\"/>";
+    }
+  }
+  s += "</g>";
+  s += "<text x=\""+(offX+roomW_px/2)+"\" y=\""+(offY+roomH_px+18)+"\" text-anchor=\"middle\" font-family=\"IBM Plex Mono\" font-size=\"11\" fill=\"#8497b8\" stroke=\"#0a0e18\" stroke-width=\"3\" paint-order=\"stroke\">"+lenStr(d.L)+"</text>";
+  s += "<text x=\""+(offX-8)+"\" y=\""+(offY+roomH_px/2)+"\" text-anchor=\"end\" font-family=\"IBM Plex Mono\" font-size=\"11\" fill=\"#8497b8\" stroke=\"#0a0e18\" stroke-width=\"3\" paint-order=\"stroke\" transform=\"rotate(-90 "+(offX-8)+" "+(offY+roomH_px/2)+")\">"+lenStr(d.W)+"</text>";
+  svg.setAttribute("viewBox","0 0 "+W_px+" "+H_px);
+  svg.innerHTML = s;
+}
+
+/* ===== ledger ===== */
+function buildLedgerSteps(d){
+  const L = UI[currentLang];
+  const steps = [];
+
+  steps.push({num:1, title:L.ls1Title, clause:"NFPA 72 \u00a717.7.4.2.3.1", note:L.ls1Note, formula:
+L.nomSpacingLbl+" = "+lenStr(d.S,1)+" ("+(d.detType==="smoke"?L.detSmoke:L.detHeat)+")\n"+
+L.the07Lbl+" = 0.7 \u00d7 "+lenStr(d.S,1)+" = "+lenStr(0.7*d.S,2)+"\n"+
+L.wallMaxLbl+" = "+lenStr(d.S,1)+"/2 = "+lenStr(d.S/2,2)});
+
+  steps.push({num:2, title:L.ls2Title, clause:"\u2014", note:L.ls2Note, formula:
+L.roomLbl+" = "+lenStr(d.L)+" \u00d7 "+lenStr(d.W)+" = "+areaStr(d.area)+"\n"+
+(d.corridorMode ? L.corridorModeLbl : L.gridModeLbl)});
+
+  if(d.grid){
+    steps.push({num:3, title:L.ls3Title, clause:"\u2014", note:L.ls3Note, formula:
+"nx \u00d7 ny = "+d.grid.nx+" \u00d7 "+d.grid.ny+" = "+d.grid.count+" "+L.detectorsLbl+"\n"+
+"dx = L/nx = "+lenStr(d.L)+"/"+d.grid.nx+" = "+lenStr(d.grid.dx,2)+"\n"+
+"dy = W/ny = "+lenStr(d.W)+"/"+d.grid.ny+" = "+lenStr(d.grid.dy,2)});
+
+    steps.push({num:4, title:L.ls4Title, clause:"0.7\u00d7 rule", note:L.ls4Note, formula:
+"half-diagonal = \u221a((dx/2)\u00b2 + (dy/2)\u00b2)\n"+
+"             = \u221a(("+lenStr(d.grid.dx/2,2)+")\u00b2 + ("+lenStr(d.grid.dy/2,2)+")\u00b2)\n"+
+"             = "+lenStr(d.grid.halfDiag,3)+"\n"+
+L.limitLbl+" = "+lenStr(0.7*d.S,2)+" \u2192 "+(d.grid.halfDiag<=0.7*d.S?L.resultPass:L.resultFail)});
+
+    steps.push({num:5, title:L.ls5Title, clause:({fr:(lenUnit==='m'?"≤4,6 m du mur":"≤15 pi du mur"),zh:(lenUnit==='m'?"距墙 ≤4.6 m":"距墙 ≤15 ft"),es:(lenUnit==='m'?"≤4.6 m de la pared":"≤15 ft de la pared")}[currentLang]||(lenUnit==='m'?"≤4.6 m from wall":"≤15 ft from wall")), note:L.ls5Note, formula:
+L.wallDistLbl+" = max(dx/2, dy/2) = "+lenStr(d.grid.wallDist,2)+" \u2192 "+(d.grid.wallDist<=d.S/2?L.resultPass:L.resultFail)});
+  } else {
+    steps.push({num:3, title:L.ls3FailTitle, clause:"\u2014", note:L.ls3FailNote, formula:L.ls3FailFormula});
+  }
+
+  if(d.highCeiling){
+    steps.push({num:6, title:L.ls6Title, clause:(lenUnit==='m'?">12.2 m":">40 ft"), note:L.ls6Note, formula:
+L.ceilHLbl+" = "+lenStr(d.ceilH,1)+" > "+lenStr(40,1)+"\n"+
+L.perfDesignLbl+": "+(d.perfDesign?L.yes:L.no)+" \u2192 "+(d.highCeilingOk?L.resultPass:L.resultFail)});
+  }
+  return steps;
+}
+function renderLedger(d){
+  const steps = buildLedgerSteps(d);
+  $("ledger").innerHTML = steps.map(function(s){ return "<div class=\"lstep\"><div class=\"ln\">"+String(s.num).padStart(2,'0')+"</div><div>"+
+    "<h3><span class=\"clause\">"+s.clause+"</span>"+s.title+"</h3><div class=\"formula\">"+s.formula+"</div><div class=\"cite\">"+s.note+"</div></div></div>"; }).join("");
+}
+
+/* ===== report ===== */
+function buildReportPageHTML(d, includeLedger, includeLogo){
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  const cell = function(k,v){ return "<td style=\"padding:2.5pt 6pt 2.5pt 0;color:#333;font-size:9.5pt;white-space:nowrap;\">"+k+"</td><td style=\"padding:2.5pt 14pt 2.5pt 0;font-weight:600;font-size:9.5pt;border-bottom:0.5pt solid #ddd;\">"+v+"</td>"; };
+  const gridRows = function(pairs){
+    let html = "";
+    for(let i=0;i<pairs.length;i+=2){
+      const a = pairs[i], b = pairs[i+1];
+      html += "<tr>"+cell(a[0],a[1])+(b?cell(b[0],b[1]):"<td></td><td></td>")+"</tr>";
+    }
+    return html;
+  };
+  const sectionHead = function(t){ return "<div style=\"font-size:9.5pt;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1pt solid #1a1a1a;padding-bottom:2pt;margin:12pt 0 5pt;\">"+t+"</div>"; };
+
+  const inputPairs = [
+    [L.lblDetType, d.detType==="smoke"?L.detSmoke:L.detHeat], [lenLabelOf('lblNomSpacing'), lenStr(d.S,1)],
+    [lenLabelOf('lblRoomL'), lenStr(d.L)], [lenLabelOf('lblRoomW'), lenStr(d.W)],
+    [lenLabelOf('lblCeilH'), lenStr(d.ceilH,1)], [L.lblCeilType, d.ceilType]
+  ];
+  const resultPairs = d.grid ? [
+    [L.gaugeLbl, d.grid.count], [L.lblStatWorstDist, lenStr(d.grid.halfDiag,1)],
+    [L.lblStat07, lenStr(0.7*d.S,1)], [L.lblStatGridSpacing, fmt(lenDisplay(d.grid.dx),1)+" x "+fmt(lenDisplay(d.grid.dy),1)+" "+lenUnitLabel()],
+    [areaLabelOf('lblStatArea'), areaStr(d.area)], [L.xlsResult, L.passWord]
+  ] : [[L.gaugeLbl, "\u2014"]];
+
+  let ledgerHtml = "";
+  if(includeLedger){
+    const steps = buildLedgerSteps(d);
+    ledgerHtml = sectionHead(L.ledgerTitle) + "<table style=\"width:100%;border-collapse:collapse;\">" +
+      steps.map(function(s){ return "<tr>"+
+        "<td style=\"padding:5pt 8pt 5pt 0;border-bottom:0.5pt solid #e5e5e5;font-size:8.5pt;font-weight:700;vertical-align:top;\">"+String(s.num).padStart(2,'0')+"</td>"+
+        "<td style=\"padding:5pt 8pt;border-bottom:0.5pt solid #e5e5e5;vertical-align:top;\">"+
+          "<div style=\"font-size:8.5pt;font-weight:700;margin-bottom:2pt;\"><span style=\"color:#b8860b;font-family:'Courier New',monospace;font-size:7.5pt;margin-right:5pt;\">"+s.clause+"</span>"+s.title+"</div>"+
+          "<div style=\"font-family:'Courier New',monospace;font-size:8pt;color:#333;line-height:1.5;\">"+s.formula.split("\n").map(function(l){ return l===""?"&nbsp;":l; }).join("<br>")+"</div>"+
+          "<div style=\"font-size:7.5pt;color:#888;margin-top:3pt;\">"+s.note+"</div>"+
+        "</td></tr>"; }).join("") + "</table>";
+  }
+
+  return "" +
+  "<div style=\"font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;background:#fff;padding:4pt 2pt;font-size:9.5pt;line-height:1.4;\">" +
+    "<table style=\"width:100%;border-collapse:collapse;border-bottom:1.5pt solid #1a1a1a;padding-bottom:6pt;margin-bottom:4pt;\">" +
+      "<tr><td style=\"font-size:13pt;font-weight:700;padding-bottom:6pt;\">"+$('titleH1').textContent+"</td>"+
+      "<td style=\"text-align:right;font-size:8.5pt;color:#555;padding-bottom:6pt;\">"+(includeLogo?'\u03a9 OHMZONE':'')+"</td></tr>"+
+      "<tr><td style=\"font-size:9pt;color:#333;\"><b>"+L.lblTag+":</b> "+(d.tag || L.untitledTag)+"&nbsp;&nbsp;<b>"+L.lblMethod+":</b> NFPA 72</td>"+
+      "<td style=\"text-align:right;font-size:8.5pt;color:#555;\">"+today+"</td></tr>"+
+    "</table>" +
+    sectionHead(L.repInputData) +
+    "<table style=\"width:100%;border-collapse:collapse;\">"+gridRows(inputPairs)+"</table>" +
+    sectionHead(L.repResults) +
+    "<table style=\"width:100%;border-collapse:collapse;\">"+gridRows(resultPairs)+"</table>" +
+    ledgerHtml +
+    "<p style=\"font-size:7.5pt;color:#888;margin-top:14pt;border-top:0.5pt solid #ddd;padding-top:6pt;\">"+L.disclaimerBody+"</p>" +
+  "</div>";
+}
+
+function downloadBlob(content, mime, filename){
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+}
+
+$("printBtn").addEventListener("click", function(){
+  const d = window._lastResults;
+  if(!d) return;
+  const html = buildReportPageHTML(d, $("includeLedger").checked, $("includeLogo").checked);
+  const w = window.open("", "_blank");
+  w.document.write("<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>"+$('titleH1').textContent+"</title>"+
+  "<style>body{margin:0;padding:18px;} @media print{body{padding:0;}}</style></head>"+
+  '<body>' + html + '<scr' + 'ipt>window.onload=function(){window.print();}</scr' + 'ipt><div class=\'oz-site-nav\' style=\'text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85\'><a href=\'about.html\'>About</a> · <a href=\'contact.html\'>Contact</a> · <a href=\'privacy.html\'>Privacy Policy</a> · <a href=\'terms.html\'>Terms of Use</a></div></body></html>');
+  w.document.close();
+});
+
+/* ===== report template upload ===== */
+let uploadedTemplateBuffer = null, uploadedTemplateName = "";
+$("templateFile").addEventListener("change", function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){ uploadedTemplateBuffer = ev.target.result; uploadedTemplateName = file.name; inspectTemplate(file.name); };
+  reader.readAsArrayBuffer(file);
+});
+function templateTagValues(d){
+  const L = UI[currentLang];
+  const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
+  return {
+    tag: d.tag || L.untitledTag, date: today,
+    detType: d.detType==="smoke"?L.detSmoke:L.detHeat, nomSpacing: lenStr(d.S,1),
+    roomL: lenStr(d.L), roomW: lenStr(d.W),
+    count: d.grid?String(d.grid.count):"\u2014", worstDist: d.grid?lenStr(d.grid.halfDiag,1):"\u2014",
+    result: d.grid?L.passWord:L.failWord
+  };
+}
+function showTemplateStatus(msg, color){ const el=$("templateStatus"); if(el){ el.textContent=msg; el.style.color=color||"var(--trace)"; } }
+function inspectTemplate(fileName){
+  const L = UI[currentLang];
+  const known = Object.keys(templateTagValues(window._lastResults || calcAll()));
+  try{
+    const zip = new PizZip(uploadedTemplateBuffer);
+    let xml = "";
+    Object.keys(zip.files).forEach(function(name){
+      if(/^word\/(document|header\d*|footer\d*)\.xml$/.test(name)) xml += zip.files[name].asText();
+    });
+    const plain = xml.replace(/<[^>]+>/g, "");
+    const found = known.filter(function(k){ return plain.includes("{"+k+"}"); });
+    const missing = known.filter(function(k){ return !found.includes(k); });
+    const allTags = Array.from(plain.matchAll(/\{([a-zA-Z0-9_]+)\}/g)).map(function(m){ return m[1]; });
+    const unknown = Array.from(new Set(allTags.filter(function(t){ return !known.includes(t); })));
+    let msg = L.templateLoadedMsg.replace("{name}", fileName) + " \u2014 ";
+    let color = "var(--trace)";
+    if(found.length === 0){ msg += L.templateNoTagsFound; color = "var(--alarm)"; }
+    else {
+      msg += L.templateTagsFound.replace("{n}", found.length).replace("{total}", known.length);
+      if(missing.length) msg += " " + L.templateTagsMissing.replace("{list}", missing.join(", "));
+      if(unknown.length){ msg += " " + L.templateTagsUnknown.replace("{list}", unknown.join(", ")); color = "var(--warn)"; }
+      if(missing.length && !unknown.length) color = "var(--warn)";
+    }
+    showTemplateStatus(msg, color);
+  } catch(err){
+    console.error(err);
+    showTemplateStatus(L.templateErrorMsg + " " + (err.message||""), "var(--alarm)");
+  }
+}
+function exportWithTemplate(d){
+  const L = UI[currentLang];
+  try{
+    const zip = new PizZip(uploadedTemplateBuffer);
+    const docx = new window.docxtemplater(zip, { paragraphLoop:true, linebreaks:true, nullGetter:function(p){ return "\u00ab"+(p.value||"?")+"\u00bb"; } });
+    docx.render(templateTagValues(d));
+    const out = docx.getZip().generate({ type:"blob", mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+    const url = URL.createObjectURL(out);
+    const a = document.createElement("a"); a.href=url; a.download="fire_alarm_detector_spacing_calc.docx";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    showTemplateStatus(L.templateExportOk, "var(--trace)");
+  } catch(err){
+    console.error(err);
+    let detail = err.message || String(err);
+    if(err.properties && err.properties.errors && err.properties.errors.length){
+      detail = err.properties.errors.map(function(e){ return (e.properties&&e.properties.explanation?e.properties.explanation:e.message); }).join(" \u00b7 ");
+    }
+    showTemplateStatus(L.templateErrorMsg+" "+detail, "var(--alarm)");
+    alert(L.templateErrorMsg+"\n\n"+detail);
+    exportWithBuiltInLayout(d);
+  }
+}
+function exportWithBuiltInLayout(d){
+  const html = buildReportPageHTML(d, $("includeLedger").checked, $("includeLogo").checked);
+  const doc = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>"+
+  "<head><meta charset=\"utf-8\"><title>Fire Alarm Detector Spacing</title>"+
+  "<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--></head><body>"+html+"</body></html>";
+  downloadBlob(doc, "application/msword", "fire_alarm_detector_spacing_calc.doc");
+}
+$("exportWordBtn").addEventListener("click", function(){
+  const d = window._lastResults;
+  if(!d) return;
+  if(uploadedTemplateBuffer) exportWithTemplate(d); else exportWithBuiltInLayout(d);
+});
+
+$("exportExcelBtn").addEventListener("click", function(){
+  const d = window._lastResults;
+  if(!d) return;
+  const L = UI[currentLang];
+  const main = [
+    [L.repInputData,""],
+    [L.lblTag, d.tag || L.untitledTag],
+    [L.lblDetType, d.detType], [lenLabelOf('lblNomSpacing'), fmt(lenDisplay(d.S),1)],
+    [lenLabelOf('lblRoomL'), fmt(lenDisplay(d.L), lenUnit==='m'?1:0)], [lenLabelOf('lblRoomW'), fmt(lenDisplay(d.W), lenUnit==='m'?1:0)],
+    [lenLabelOf('lblCeilH'), fmt(lenDisplay(d.ceilH),1)], [L.lblCeilType, d.ceilType],
+    ["",""], [L.repResults,""]
+  ];
+  if(d.grid){
+    main.push([L.gaugeLbl, d.grid.count]);
+    main.push([L.lblStatWorstDist, fmt(lenDisplay(d.grid.halfDiag),1)]);
+    main.push([L.lblStat07, fmt(lenDisplay(0.7*d.S),1)]);
+    main.push([L.lblStatGridSpacing, fmt(lenDisplay(d.grid.dx),1)+" x "+fmt(lenDisplay(d.grid.dy),1)]);
+    main.push([areaLabelOf('lblStatArea'), lenUnit==='m' ? fmt(d.area/FT2_PER_M2,1) : fmt(d.area,0)]);
+  }
+  main.push(["",""]); main.push([L.disclaimerLbl, L.disclaimerBody]);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(main), "Detector Spacing");
+
+  if($("includeLedger").checked){
+    const led = [["#","Formula","Note"]];
+    buildLedgerSteps(d).forEach(function(s){
+      led.push([String(s.num).padStart(2,'0')+" \u2014 "+s.title,"",""]);
+      s.formula.split("\n").forEach(function(l){ if(l.trim()!=="") led.push(["", l, ""]); });
+      led.push(["","",s.note]); led.push(["","",""]);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(led), "Calculation Ledger");
+  }
+  XLSX.writeFile(wb, "fire_alarm_detector_spacing_calc.xlsx");
+});
+
+/* ===================== i18n ===================== */
+const UI = {
+  en: {
+    titleH1:"Fire Alarm Detector Spacing &amp; Coverage", titleSub:"Smooth-ceiling smoke/heat detector spacing \u2014 NFPA 72 Chapter 17",
+    lblDwg:"Dwg No.", lblScale:"Scale", lblMethod:"Method", lblRev:"Rev",
+    topDiscB:"Preliminary screening aid only.",
+    topDiscTxt:"This tool applies the standard NFPA 72 Chapter 17 smooth-ceiling spacing rule (nominal listed spacing, 0.7x rule for maximum point-to-detector distance, \u226415 ft from a wall) using a simplified rectangular grid solver. It does not model beamed/sloped ceilings, high air-flow returns, or the Annex A adjustment figures in detail \u2014 rooms with those conditions, or ceilings above 40 ft not using a performance-based design, must be laid out by a qualified fire alarm professional per the current NFPA 72 edition and Annex A guidance.",
+    loadExampleTxt:"Load example",
+    step1Title:"Detector Type & Spacing", step1Small:"Tag, detector type, listed nominal spacing",
+    lblTag:"Room / area tag", lblDetType:"Detector type", detSmoke:"Smoke", detHeat:"Heat", ceilOptSmooth:"Smooth, level", ceilOptBeamed:"Beamed / obstructed", ceilOptSloped:"Sloped / peaked", lblLenUnit:"Length unit", lblNomSpacing:"Listed nominal spacing",
+    hintStep1:"Smoke detectors on a smooth ceiling commonly use 30 ft nominal spacing (NFPA 72 \u00a717.7.4.2.3.1); heat detectors are listed for a specific spacing by the manufacturer (commonly 50 ft, but always confirm against the actual listing, including any ceiling-height derating). The 0.7\u00d7 rule requires every point on the ceiling to be within 0.7\u00d7 the nominal spacing of the nearest detector (30 ft \u2192 21 ft), and no detector may be more than half the nominal spacing (15 ft at 30 ft spacing) from a wall.",
+    step2Title:"Room Geometry", step2Small:"Dimensions, ceiling height and type",
+    lblRoomL:"Room length", lblRoomW:"Room width", lblCeilH:"Ceiling height", lblCeilType:"Ceiling type",
+    lblPerfDesignOn:"Performance-based design in use (required if ceiling &gt;40 ft)",
+    hintStep2:"Rooms with a smooth, level ceiling can use the standard listed spacing directly. Beamed, obstructed, or sloped ceilings require the Annex A spacing adjustments (not modeled in detail by this tool) \u2014 a qualified professional should verify the specific layout. Ceilings above 40 ft generally require a performance-based (engineered) design rather than the standard listed spacing table, per current NFPA 72 guidance.",
+    step3Title:"Corridor Mode", optionalTag3:"(optional)", step3Small:"Single-row centerline layout for narrow corridors",
+    hintStep3:"For corridors not exceeding approximately 30 ft in width, detectors may commonly be spaced along the centerline at up to the nominal listed spacing, per NFPA 72 Annex guidance \u2014 this mode places a single row of detectors along the room's length instead of a full 2D grid.",
+    resultTitle:"Result \u2014 Detector Layout", gaugeLbl:"Detectors required",
+    lblStatWorstDist:"Worst-case point distance", lblStat07:"0.7\u00d7 spacing limit", lblStatGridSpacing:"Grid spacing used",
+    lblStatWallDist:"Max wall distance", lblStatArea:"Room area", lblStatAreaPer:"Area per detector",
+    noSolutionTitle:"No valid grid found within the search range.", noSolutionBody:"The room may be unusually large or narrow for the entered spacing \u2014 try a smaller nominal spacing, split the room into smaller sections, or use corridor mode if applicable.",
+    solutionTitle:"Layout found.", solutionBody:"{count} detectors satisfy both the nominal spacing and the 0.7\u00d7 rule \u2014 worst-case point-to-detector distance is {dist} ft, within the {limit} ft limit.",
+    heightFailTitle:"Ceiling height exceeds 40 ft without performance-based design.", heightFailBody:"Per current NFPA 72 guidance, ceilings above 40 ft generally require an engineered performance-based design rather than the standard listed spacing table \u2014 check the performance-based design box in Step 2 if this has been done, or revise the design approach.",
+    heightWarnTitle:"High ceiling \u2014 performance-based design noted.", heightWarnBody:"Ceiling exceeds 40 ft; performance-based design has been indicated. Standard listed spacing does not directly apply \u2014 this calculation is for reference only and must be superseded by the actual engineered design.",
+    ceilTypeWarnTitle:"Non-smooth ceiling \u2014 spacing adjustment required.", ceilTypeBeamedBody:"Beamed or obstructed ceilings require spacing adjustments per NFPA 72 Annex A (detector placement relative to beam depth and spacing) \u2014 not modeled by this simplified grid tool. A qualified professional must verify the specific layout.", ceilTypeSlopedBody:"Sloped or peaked ceilings require adjusted detector placement per NFPA 72 Annex A (typically including a detector near the peak) \u2014 not modeled by this simplified grid tool. A qualified professional must verify the specific layout.",
+    diagramTitle:"Layout Diagram", diagramTag:"schematic grid, to scale",
+    lblIncludeLedger:"Include Calculation Ledger in report", lblIncludeLogo:"Include OhmZone brand mark in report",
+    printBtnLabel:"Print / Save as PDF", exportWordLabel:"Export study (Word)", exportBtnLabel:"Export study (Excel)",
+    lblUploadTemplate:"Report template (.docx, optional)",
+    hintUploadTemplate:"Upload your firm's Word template to brand exports with it. The template must contain plain-text placeholders exactly as shown: {tag} {date} {detType} {nomSpacing} {roomL} {roomW} {count} {worstDist} {result}. Type each tag in one uninterrupted go \u2014 Word's autocorrect/spellcheck can split a tag across internal runs.",
+    templateLoadedMsg:"Template loaded: {name}", templateErrorMsg:"Could not read this file as a Word template \u2014 using the built-in layout instead.",
+    templateNoTagsFound:"no OhmZone placeholders found in this document.", templateTagsFound:"{n} of {total} placeholders found.",
+    templateTagsMissing:"Not present (will be left out): {list}.", templateTagsUnknown:"Unrecognised tags that will render as \u00abname\u00bb: {list}.", templateExportOk:"Template export completed.",
+    ledgerTitle:"Calculation Ledger", ledgerTag:"clause-by-clause",
+    ls1Title:"Spacing basis", ls1Note:"The nominal listed spacing is the manufacturer/UL-listed spacing for the specific detector. The 0.7\u00d7 rule and the maximum wall distance (half the nominal spacing) both follow from NFPA 72 \u00a717.7.4.2.3.1 for smooth-ceiling installations.",
+    nomSpacingLbl:"Nominal spacing", the07Lbl:"0.7\u00d7 limit", wallMaxLbl:"Max wall distance",
+    ls2Title:"Room area and layout mode", ls2Note:"Total floor area is used for reference (nominal coverage is often cited as approximately 900 ft\u00b2 per smoke detector at 30 ft spacing, i.e. the area of a 30\u00d730 ft square) \u2014 the actual grid solution below governs the real layout.",
+    roomLbl:"Room", corridorModeLbl:"Corridor mode: single row along centerline", gridModeLbl:"Standard mode: 2D grid layout",
+    ls3Title:"Grid solution", ls3Note:"The smallest grid (fewest detectors) satisfying both the nominal spacing constraint and the 0.7\u00d7 worst-point rule, found by search over candidate row/column counts.",
+    detectorsLbl:"detectors",
+    ls3FailTitle:"No grid solution found", ls3FailNote:"The search did not find a valid grid within the tested range (up to 400 detectors) \u2014 the room dimensions may be extreme relative to the spacing, or an input value may need review.",
+    ls3FailFormula:"No solution \u2014 review room dimensions and nominal spacing.",
+    ls4Title:"0.7\u00d7 rule check (worst-case point)", ls4Note:"The worst-case point on the ceiling is the corner of each detector's grid cell \u2014 its distance to the nearest detector is the half-diagonal of the cell, which must not exceed 0.7\u00d7 the nominal spacing.",
+    limitLbl:"Limit", resultPass:"PASS", resultFail:"FAIL",
+    ls5Title:"Wall distance check", ls5Note:"No detector should be more than half the nominal spacing from the nearest wall \u2014 for 30 ft nominal spacing, this is the commonly cited 15 ft maximum.",
+    wallDistLbl:"Max wall distance",
+    ls6Title:"Ceiling height / performance-based design check", ls6Note:"Current NFPA 72 guidance requires an engineered performance-based design, rather than the standard listed spacing table, for ceilings above 40 ft.",
+    ceilHLbl:"Ceiling height", perfDesignLbl:"Performance-based design indicated",
+    repInputData:"Input Data", repResults:"Results", untitledTag:"(untitled)", yes:"Yes", no:"No", xlsResult:"Result", passWord:"PASS", failWord:"FAIL",
+    disclaimerLbl:"Disclaimer",
+    disclaimerBody:"Preliminary screening aid only. Applies the standard NFPA 72 Chapter 17 smooth-ceiling spacing rule using a simplified rectangular grid solver. Does not model beamed/sloped ceilings, obstructions, HVAC effects, or the Annex A adjustment figures in detail. Ceilings above 40 ft require a performance-based design. Final detector layout must be documented and submitted per the AHJ's requirements and reviewed by a qualified fire alarm professional.",
+    footerHtml:"<b>Method &amp; data notes.</b> This tool applies the smooth-ceiling detector spacing rule of <b>NFPA 72 \u00a717.7.4.2.3.1</b>: a nominal listed spacing (commonly 30 ft for smoke detectors on a smooth ceiling; heat detectors per the specific manufacturer listing, commonly around 50 ft), the 0.7\u00d7 rule (every point on the ceiling must be within 0.7\u00d7 the nominal spacing of the nearest detector), and a maximum wall distance of half the nominal spacing. The <b>grid solver</b> searches for the smallest rectangular row/column layout satisfying both constraints simultaneously, using the half-diagonal of each detector's coverage cell as the worst-case point-to-detector distance \u2014 this is a simplified, screening-level geometric model of a real detector layout, which in practice must also account for room shape irregularities, obstructions, HVAC diffusers and airflow patterns, and the detailed adjustment figures in <b>NFPA 72 Annex A</b> for beamed ceilings, sloped/peaked ceilings, and other non-smooth conditions \u2014 none of which are modeled in detail by this tool. <b>Corridor mode</b> places detectors in a single row along the centerline, consistent with commonly cited Annex guidance for corridors not exceeding approximately 30 ft in width. Ceilings above <b>40 ft</b> generally require an engineered performance-based design rather than the standard listed spacing table, per current NFPA 72 guidance \u2014 this tool flags that condition but does not perform a performance-based design itself. This tool does not include a manufacturer device spacing/coverage database, does not model heat detector ceiling-height derating tables in detail, and does not perform battery, voltage drop/NAC loading, or audibility calculations \u2014 those are separate modules. Preliminary planning aid only; final detector layout must be documented, submitted, and reviewed per the authority having jurisdiction's requirements by a qualified fire alarm professional, referencing the current NFPA 72 edition and Annex A guidance in full."
+  },
+  fr: {
+    titleH1:"Espacement et couverture des d\u00e9tecteurs d'alarme incendie", titleSub:"Espacement des d\u00e9tecteurs de fum\u00e9e/chaleur \u00e0 plafond lisse \u2014 NFPA 72 chapitre 17",
+    lblDwg:"N\u00b0 dessin", lblScale:"\u00c9chelle", lblMethod:"M\u00e9thode", lblRev:"R\u00e9v.",
+    topDiscB:"Aide \u00e0 l'\u00e9valuation pr\u00e9liminaire seulement.",
+    topDiscTxt:"Cet outil applique la r\u00e8gle standard d'espacement \u00e0 plafond lisse du chapitre 17 de la NFPA 72 (espacement nominal homologu\u00e9, r\u00e8gle de 0,7\u00d7 pour la distance maximale point-d\u00e9tecteur, \u226415 pi d'un mur) en utilisant un solveur de grille rectangulaire simplifi\u00e9. Il ne mod\u00e9lise pas en d\u00e9tail les plafonds \u00e0 poutres/en pente, les retours \u00e0 haut d\u00e9bit d'air, ni les figures d'ajustement de l'annexe A \u2014 les pi\u00e8ces avec ces conditions, ou les plafonds au-dessus de 40 pi sans conception bas\u00e9e sur la performance, doivent \u00eatre am\u00e9nag\u00e9s par un professionnel qualifi\u00e9 en alarme incendie selon l'\u00e9dition en vigueur de la NFPA 72 et les directives de l'annexe A.",
+    loadExampleTxt:"Charger l'exemple",
+    step1Title:"Type de d\u00e9tecteur et espacement", step1Small:"Rep\u00e8re, type de d\u00e9tecteur, espacement nominal homologu\u00e9",
+    lblTag:"Rep\u00e8re de la pi\u00e8ce / zone", lblDetType:"Type de d\u00e9tecteur", detSmoke:"Fum\u00e9e", detHeat:"Chaleur", ceilOptSmooth:"Lisse, horizontal", ceilOptBeamed:"\u00c0 poutres / obstru\u00e9", ceilOptSloped:"En pente / en pointe", lblLenUnit:"Unit\u00e9 de longueur", lblNomSpacing:"Espacement nominal homologu\u00e9",
+    hintStep1:"Les d\u00e9tecteurs de fum\u00e9e sur un plafond lisse utilisent couramment un espacement nominal de 30 pi (NFPA 72 \u00a717.7.4.2.3.1); les d\u00e9tecteurs de chaleur sont homologu\u00e9s pour un espacement sp\u00e9cifique par le fabricant (couramment 50 pi, mais confirmez toujours aupr\u00e8s de l'homologation r\u00e9elle, incluant tout d\u00e9classement selon la hauteur du plafond). La r\u00e8gle de 0,7\u00d7 exige que chaque point du plafond soit \u00e0 moins de 0,7\u00d7 l'espacement nominal du d\u00e9tecteur le plus proche (30 pi \u2192 21 pi), et aucun d\u00e9tecteur ne doit \u00eatre \u00e0 plus de la moiti\u00e9 de l'espacement nominal (15 pi \u00e0 30 pi d'espacement) d'un mur.",
+    step2Title:"G\u00e9om\u00e9trie de la pi\u00e8ce", step2Small:"Dimensions, hauteur et type de plafond",
+    lblRoomL:"Longueur de la pi\u00e8ce", lblRoomW:"Largeur de la pi\u00e8ce", lblCeilH:"Hauteur du plafond", lblCeilType:"Type de plafond",
+    lblPerfDesignOn:"Conception bas\u00e9e sur la performance utilis\u00e9e (requise si plafond &gt;40 pi)",
+    hintStep2:"Les pi\u00e8ces \u00e0 plafond lisse et de niveau peuvent utiliser directement l'espacement nominal homologu\u00e9. Les plafonds \u00e0 poutres, obstru\u00e9s ou en pente exigent les ajustements d'espacement de l'annexe A (non mod\u00e9lis\u00e9s en d\u00e9tail par cet outil) \u2014 un professionnel qualifi\u00e9 devrait v\u00e9rifier l'am\u00e9nagement sp\u00e9cifique. Les plafonds au-dessus de 40 pi exigent g\u00e9n\u00e9ralement une conception bas\u00e9e sur la performance (ing\u00e9nierie) plut\u00f4t que le tableau d'espacement homologu\u00e9 standard, selon les directives actuelles de la NFPA 72.",
+    step3Title:"Mode corridor", optionalTag3:"(facultatif)", step3Small:"Am\u00e9nagement en une rang\u00e9e sur l'axe central pour corridors \u00e9troits",
+    hintStep3:"Pour les corridors ne d\u00e9passant pas environ 30 pi de largeur, les d\u00e9tecteurs peuvent couramment \u00eatre espac\u00e9s le long de l'axe central jusqu'\u00e0 l'espacement nominal homologu\u00e9, selon les directives de l'annexe de la NFPA 72 \u2014 ce mode place une seule rang\u00e9e de d\u00e9tecteurs le long de la longueur de la pi\u00e8ce plut\u00f4t qu'une grille 2D compl\u00e8te.",
+    resultTitle:"R\u00e9sultat \u2014 Am\u00e9nagement des d\u00e9tecteurs", gaugeLbl:"D\u00e9tecteurs requis",
+    lblStatWorstDist:"Distance du point le plus d\u00e9favorable", lblStat07:"Limite d'espacement 0,7\u00d7", lblStatGridSpacing:"Espacement de grille utilis\u00e9",
+    lblStatWallDist:"Distance maximale au mur", lblStatArea:"Superficie de la pi\u00e8ce", lblStatAreaPer:"Superficie par d\u00e9tecteur",
+    noSolutionTitle:"Aucune grille valide trouv\u00e9e dans la plage de recherche.", noSolutionBody:"La pi\u00e8ce peut \u00eatre inhabituellement grande ou \u00e9troite pour l'espacement saisi \u2014 essayez un espacement nominal plus petit, divisez la pi\u00e8ce en sections plus petites, ou utilisez le mode corridor si applicable.",
+    solutionTitle:"Am\u00e9nagement trouv\u00e9.", solutionBody:"{count} d\u00e9tecteurs satisfont \u00e0 la fois l'espacement nominal et la r\u00e8gle de 0,7\u00d7 \u2014 la distance point-d\u00e9tecteur la plus d\u00e9favorable est de {dist} pi, dans la limite de {limit} pi.",
+    heightFailTitle:"La hauteur du plafond d\u00e9passe 40 pi sans conception bas\u00e9e sur la performance.", heightFailBody:"Selon les directives actuelles de la NFPA 72, les plafonds au-dessus de 40 pi exigent g\u00e9n\u00e9ralement une conception d'ing\u00e9nierie bas\u00e9e sur la performance plut\u00f4t que le tableau d'espacement homologu\u00e9 standard \u2014 cochez la case de conception bas\u00e9e sur la performance \u00e0 l'\u00e9tape 2 si cela a \u00e9t\u00e9 fait, ou r\u00e9visez l'approche de conception.",
+    heightWarnTitle:"Plafond \u00e9lev\u00e9 \u2014 conception bas\u00e9e sur la performance not\u00e9e.", heightWarnBody:"Le plafond d\u00e9passe 40 pi; une conception bas\u00e9e sur la performance a \u00e9t\u00e9 indiqu\u00e9e. L'espacement homologu\u00e9 standard ne s'applique pas directement \u2014 ce calcul est \u00e0 titre de r\u00e9f\u00e9rence seulement et doit \u00eatre remplac\u00e9 par la conception d'ing\u00e9nierie r\u00e9elle.",
+    ceilTypeWarnTitle:"Plafond non lisse \u2014 ajustement d'espacement requis.", ceilTypeBeamedBody:"Les plafonds \u00e0 poutres ou obstru\u00e9s exigent des ajustements d'espacement selon l'annexe A de la NFPA 72 (placement des d\u00e9tecteurs par rapport \u00e0 la profondeur et l'espacement des poutres) \u2014 non mod\u00e9lis\u00e9s par cet outil de grille simplifi\u00e9. Un professionnel qualifi\u00e9 doit v\u00e9rifier l'am\u00e9nagement sp\u00e9cifique.", ceilTypeSlopedBody:"Les plafonds en pente ou en pointe exigent un placement ajust\u00e9 des d\u00e9tecteurs selon l'annexe A de la NFPA 72 (incluant g\u00e9n\u00e9ralement un d\u00e9tecteur pr\u00e8s du fa\u00eete) \u2014 non mod\u00e9lis\u00e9s par cet outil de grille simplifi\u00e9. Un professionnel qualifi\u00e9 doit v\u00e9rifier l'am\u00e9nagement sp\u00e9cifique.",
+    diagramTitle:"Sch\u00e9ma d'am\u00e9nagement", diagramTag:"grille sch\u00e9matique, \u00e0 l'\u00e9chelle",
+    lblIncludeLedger:"Inclure le registre de calcul dans le rapport", lblIncludeLogo:"Inclure la marque OhmZone dans le rapport",
+    printBtnLabel:"Imprimer / Enregistrer en PDF", exportWordLabel:"Exporter l'\u00e9tude (Word)", exportBtnLabel:"Exporter l'\u00e9tude (Excel)",
+    lblUploadTemplate:"Mod\u00e8le de rapport (.docx, facultatif)",
+    hintUploadTemplate:"T\u00e9l\u00e9versez le mod\u00e8le Word de votre entreprise pour habiller les exports. Le mod\u00e8le doit contenir des espaces r\u00e9serv\u00e9s en texte brut exactement comme indiqu\u00e9 : {tag} {date} {detType} {nomSpacing} {roomL} {roomW} {count} {worstDist} {result}. Saisissez chaque balise d'un seul coup \u2014 le correcteur/la v\u00e9rification orthographique de Word peut diviser une balise.",
+    templateLoadedMsg:"Mod\u00e8le charg\u00e9 : {name}", templateErrorMsg:"Impossible de lire ce fichier comme mod\u00e8le Word \u2014 utilisation de la mise en page int\u00e9gr\u00e9e \u00e0 la place.",
+    templateNoTagsFound:"aucun espace r\u00e9serv\u00e9 OhmZone trouv\u00e9 dans ce document.", templateTagsFound:"{n} espaces r\u00e9serv\u00e9s sur {total} trouv\u00e9s.",
+    templateTagsMissing:"Absents (seront omis) : {list}.", templateTagsUnknown:"Balises non reconnues qui s'afficheront comme \u00abnom\u00bb : {list}.", templateExportOk:"Export du mod\u00e8le termin\u00e9.",
+    ledgerTitle:"Registre de calcul", ledgerTag:"article par article",
+    ls1Title:"Base d'espacement", ls1Note:"L'espacement nominal homologu\u00e9 est l'espacement homologu\u00e9 par le fabricant/UL pour le d\u00e9tecteur sp\u00e9cifique. La r\u00e8gle de 0,7\u00d7 et la distance maximale au mur (moiti\u00e9 de l'espacement nominal) d\u00e9coulent toutes deux de la NFPA 72 \u00a717.7.4.2.3.1 pour les installations \u00e0 plafond lisse.",
+    nomSpacingLbl:"Espacement nominal", the07Lbl:"Limite 0,7\u00d7", wallMaxLbl:"Distance maximale au mur",
+    ls2Title:"Superficie de la pi\u00e8ce et mode d'am\u00e9nagement", ls2Note:"La superficie totale au sol est utilis\u00e9e \u00e0 titre de r\u00e9f\u00e9rence (la couverture nominale est souvent cit\u00e9e comme environ 900 pi\u00b2 par d\u00e9tecteur de fum\u00e9e \u00e0 30 pi d'espacement, soit la superficie d'un carr\u00e9 de 30\u00d730 pi) \u2014 la solution de grille r\u00e9elle ci-dessous d\u00e9termine l'am\u00e9nagement r\u00e9el.",
+    roomLbl:"Pi\u00e8ce", corridorModeLbl:"Mode corridor : rang\u00e9e unique sur l'axe central", gridModeLbl:"Mode standard : am\u00e9nagement en grille 2D",
+    ls3Title:"Solution de grille", ls3Note:"La plus petite grille (le moins de d\u00e9tecteurs) satisfaisant \u00e0 la fois la contrainte d'espacement nominal et la r\u00e8gle du point le plus d\u00e9favorable de 0,7\u00d7, trouv\u00e9e par recherche sur les combinaisons candidates de rang\u00e9es/colonnes.",
+    detectorsLbl:"d\u00e9tecteurs",
+    ls3FailTitle:"Aucune solution de grille trouv\u00e9e", ls3FailNote:"La recherche n'a pas trouv\u00e9 de grille valide dans la plage test\u00e9e (jusqu'\u00e0 400 d\u00e9tecteurs) \u2014 les dimensions de la pi\u00e8ce peuvent \u00eatre extr\u00eames par rapport \u00e0 l'espacement, ou une valeur saisie peut n\u00e9cessiter une r\u00e9vision.",
+    ls3FailFormula:"Aucune solution \u2014 r\u00e9visez les dimensions de la pi\u00e8ce et l'espacement nominal.",
+    ls4Title:"V\u00e9rification de la r\u00e8gle de 0,7\u00d7 (point le plus d\u00e9favorable)", ls4Note:"Le point le plus d\u00e9favorable du plafond est le coin de la cellule de grille de chaque d\u00e9tecteur \u2014 sa distance au d\u00e9tecteur le plus proche est la demi-diagonale de la cellule, qui ne doit pas d\u00e9passer 0,7\u00d7 l'espacement nominal.",
+    limitLbl:"Limite", resultPass:"CONFORME", resultFail:"NON CONFORME",
+    ls5Title:"V\u00e9rification de la distance au mur", ls5Note:"Aucun d\u00e9tecteur ne devrait \u00eatre \u00e0 plus de la moiti\u00e9 de l'espacement nominal du mur le plus proche \u2014 pour un espacement nominal de 30 pi, c'est le maximum de 15 pi couramment cit\u00e9.",
+    wallDistLbl:"Distance maximale au mur",
+    ls6Title:"V\u00e9rification de la hauteur de plafond / conception bas\u00e9e sur la performance", ls6Note:"Les directives actuelles de la NFPA 72 exigent une conception d'ing\u00e9nierie bas\u00e9e sur la performance, plut\u00f4t que le tableau d'espacement homologu\u00e9 standard, pour les plafonds au-dessus de 40 pi.",
+    ceilHLbl:"Hauteur du plafond", perfDesignLbl:"Conception bas\u00e9e sur la performance indiqu\u00e9e",
+    repInputData:"Donn\u00e9es d'entr\u00e9e", repResults:"R\u00e9sultats", untitledTag:"(sans titre)", yes:"Oui", no:"Non", xlsResult:"R\u00e9sultat", passWord:"CONFORME", failWord:"NON CONFORME",
+    disclaimerLbl:"Avis",
+    disclaimerBody:"Aide \u00e0 l'\u00e9valuation pr\u00e9liminaire seulement. Applique la r\u00e8gle standard d'espacement \u00e0 plafond lisse du chapitre 17 de la NFPA 72 en utilisant un solveur de grille rectangulaire simplifi\u00e9. Ne mod\u00e9lise pas en d\u00e9tail les plafonds \u00e0 poutres/en pente, les obstructions, les effets de CVC, ni les figures d'ajustement de l'annexe A. Les plafonds au-dessus de 40 pi exigent une conception bas\u00e9e sur la performance. L'am\u00e9nagement final des d\u00e9tecteurs doit \u00eatre document\u00e9 et soumis selon les exigences de l'AHJ et r\u00e9vis\u00e9 par un professionnel qualifi\u00e9 en alarme incendie.",
+    footerHtml:"<b>Notes sur la m\u00e9thode et les donn\u00e9es.</b> Cet outil applique la r\u00e8gle d'espacement des d\u00e9tecteurs \u00e0 plafond lisse de la <b>NFPA 72 \u00a717.7.4.2.3.1</b> : un espacement nominal homologu\u00e9 (couramment 30 pi pour les d\u00e9tecteurs de fum\u00e9e sur plafond lisse; les d\u00e9tecteurs de chaleur selon l'homologation sp\u00e9cifique du fabricant, couramment environ 50 pi), la r\u00e8gle de 0,7\u00d7 (chaque point du plafond doit \u00eatre \u00e0 moins de 0,7\u00d7 l'espacement nominal du d\u00e9tecteur le plus proche), et une distance maximale au mur \u00e9gale \u00e0 la moiti\u00e9 de l'espacement nominal. Le <b>solveur de grille</b> recherche le plus petit am\u00e9nagement rectangulaire en rang\u00e9es/colonnes satisfaisant simultan\u00e9ment les deux contraintes, en utilisant la demi-diagonale de la cellule de couverture de chaque d\u00e9tecteur comme distance point-d\u00e9tecteur la plus d\u00e9favorable \u2014 il s'agit d'un mod\u00e8le g\u00e9om\u00e9trique simplifi\u00e9 de niveau \u00e9valuation d'un am\u00e9nagement de d\u00e9tecteurs r\u00e9el, qui en pratique doit aussi tenir compte des irr\u00e9gularit\u00e9s de forme de la pi\u00e8ce, des obstructions, des diffuseurs de CVC et des sch\u00e9mas d'\u00e9coulement d'air, ainsi que des figures d'ajustement d\u00e9taill\u00e9es de l'<b>annexe A de la NFPA 72</b> pour les plafonds \u00e0 poutres, en pente/pointe, et autres conditions non lisses \u2014 aucune n'est mod\u00e9lis\u00e9e en d\u00e9tail par cet outil. Le <b>mode corridor</b> place les d\u00e9tecteurs en une seule rang\u00e9e le long de l'axe central, conform\u00e9ment aux directives de l'annexe couramment cit\u00e9es pour les corridors ne d\u00e9passant pas environ 30 pi de largeur. Les plafonds au-dessus de <b>40 pi</b> exigent g\u00e9n\u00e9ralement une conception d'ing\u00e9nierie bas\u00e9e sur la performance plut\u00f4t que le tableau d'espacement homologu\u00e9 standard, selon les directives actuelles de la NFPA 72 \u2014 cet outil signale cette condition mais n'effectue pas lui-m\u00eame de conception bas\u00e9e sur la performance. Cet outil n'inclut pas de base de donn\u00e9es d'espacement/couverture de dispositifs de fabricant, ne mod\u00e9lise pas en d\u00e9tail les tableaux de d\u00e9classement de hauteur de plafond pour d\u00e9tecteurs de chaleur, et n'effectue pas les calculs de batterie, de chute de tension/charge NAC, ni d'audibilit\u00e9 \u2014 ce sont des modules s\u00e9par\u00e9s. Aide \u00e0 la planification pr\u00e9liminaire seulement; l'am\u00e9nagement final des d\u00e9tecteurs doit \u00eatre document\u00e9, soumis et r\u00e9vis\u00e9 selon les exigences de l'autorit\u00e9 comp\u00e9tente par un professionnel qualifi\u00e9 en alarme incendie, en r\u00e9f\u00e9rence \u00e0 l'\u00e9dition en vigueur de la NFPA 72 et aux directives compl\u00e8tes de l'annexe A."
+  }
+,zh:{"titleH1":"火灾报警探测器间距 &amp; 覆盖","titleSub":"平整天花板感烟/感温探测器间距 — NFPA 72 Chapter 17","lblDwg":"图号","lblScale":"比例","lblMethod":"方法","lblRev":"版次","topDiscB":"仅为初步筛查辅助。","topDiscTxt":"本工具应用标准 NFPA 72 第 17 章平顶间距规则（标称列名间距、点到探测器最大距离的 0.7x 规则、距墙 ≤15 ft），使用简化的矩形网格求解器。它不详细建模有梁/坡顶、高气流回风或附录 A 调整图——具有这些条件的房间，或不采用性能化设计且天花板高于 40 ft 的房间，必须由有资质的火灾报警专业人员按现行 NFPA 72 版本和附录 A 指南布置。","loadExampleTxt":"加载算例","step1Title":"探测器类型与间距","step1Small":"位号、探测器类型、认证额定间距","lblTag":"房间 / 区域标识","lblDetType":"探测器类型","detSmoke":"烟雾","detHeat":"热","ceilOptSmooth":"平整、水平","ceilOptBeamed":"有梁 / 有遮挡","ceilOptSloped":"倾斜 / 尖顶","lblLenUnit":"长度单位","lblNomSpacing":"列出的标称间距","hintStep1":"平整天花板上的感烟探测器通常采用 30 ft 名义间距 (NFPA 72 §17.7.4.2.3.1)；感温探测器由制造商列名特定间距（通常 50 ft，但务必对照实际列名确认，包括天花板高度降额）。0.7× 规则要求天花板上每一点距最近探测器不超过名义间距的 0.7×（30 ft → 21 ft），且任何探测器距墙不得超过名义间距的一半（30 ft 间距时为 15 ft）。","step2Title":"房间几何尺寸","step2Small":"尺寸、天花板高度与类型","lblRoomL":"房间长度","lblRoomW":"房间宽度","lblCeilH":"天花板高度","lblCeilType":"天花板类型","lblPerfDesignOn":"正在使用性能化设计（天花板 &gt;40 ft 时要求）","hintStep2":"天花板平整、水平的房间可直接采用标准列名间距。有梁、受阻或倾斜的天花板需要 Annex A 间距调整（本工具未详细建模）——应由有资质的专业人员核实具体布置。根据现行 NFPA 72 指南，40 ft 以上的天花板通常需要基于性能（工程化）的设计，而非标准列名间距表。","step3Title":"走廊模式","optionalTag3":"（可选）","step3Small":"窄走廊单排中心线布置","hintStep3":"对于宽度不超过约 30 ft 的走廊，按 NFPA 72 附录指导，探测器通常可沿中心线按不超过额定列名间距布置——此模式沿房间长度布置单排探测器，而非完整的 2D 网格。","resultTitle":"结果 — 探测器布置","gaugeLbl":"所需探测器数量","lblStatWorstDist":"最不利点距离","lblStat07":"0.7× 间距限值","lblStatGridSpacing":"所用接地网间距","lblStatWallDist":"最大距墙距离","lblStatArea":"房间面积","lblStatAreaPer":"每个探测器面积","noSolutionTitle":"在搜索范围内未找到有效网格。","noSolutionBody":"房间对于所输入间距可能异常大或窄——请尝试更小的额定间距、将房间分成更小的区域，或在适用时使用走廊模式。","solutionTitle":"已找到布置。","solutionBody":"{count} 个探测器同时满足标称间距和 0.7× 规则——最不利情况下点到探测器的距离为 {dist} ft，在 {limit} ft 限值内。","heightFailTitle":"天花板高度超过 40 ft，且无性能化设计。","heightFailBody":"按现行 NFPA 72 指南，超过 40 ft 的天花板通常需要工程化性能化设计，而不是标准所列间距表 — 如果已完成此设计，请勾选第 2 步中的性能化设计框，或修改设计方法。","heightWarnTitle":"高天花板——已注明基于性能的设计。","heightWarnBody":"天花板超过 40 ft；已表明采用性能化设计。标准认证间距不直接适用——此计算仅供参考，必须由实际工程设计取代。","ceilTypeWarnTitle":"非平滑天花板 — 需要调整间距。","ceilTypeBeamedBody":"有梁或有遮挡的天花板需要按 NFPA 72 附录 A 调整间距（探测器布置与梁深和梁距的关系）——本简化网格工具未对此建模。须由有资质的专业人员核实具体布置。","ceilTypeSlopedBody":"倾斜或尖顶天花板需按 NFPA 72 Annex A 调整探测器布置（通常包括尖顶附近一只探测器）——本简化网格工具未建模。有资质的专业人员必须核实具体布置。","diagramTitle":"布置图","diagramTag":"示意接地网，按比例","lblIncludeLedger":"在报告中包含计算明细账","lblIncludeLogo":"在报告中包含 OhmZone 品牌标志","printBtnLabel":"打印 / 另存为 PDF","exportWordLabel":"导出研究（Word）","exportBtnLabel":"导出研究（Excel）","lblUploadTemplate":"报告模板 (.docx，可选)","hintUploadTemplate":"上传您公司的 Word 模板，用其为导出文件加品牌。模板必须包含与所示完全一致的纯文本占位符：{tag} {date} {detType} {nomSpacing} {roomL} {roomW} {count} {worstDist} {result}。每个标签须一气呵成地输入，不得中断——Word 的自动更正/拼写检查可能把标签拆分到多个内部文本段中。","templateLoadedMsg":"模板已加载：{name}","templateErrorMsg":"无法将此文件读取为 Word 模板——改用内置布局。","templateNoTagsFound":"本文档中未找到 OhmZone 占位符。","templateTagsFound":"找到 {n} / {total} 个占位符。","templateTagsMissing":"不存在（将省略）：{list}。","templateTagsUnknown":"将显示为 «name» 的未识别标签：{list}。","templateExportOk":"模板导出完成。","ledgerTitle":"计算台账","ledgerTag":"逐条","ls1Title":"间距依据","ls1Note":"额定认证间距是针对特定探测器的制造商/UL 认证间距。0.7× 规则和最大墙距（额定间距的一半）均源自 NFPA 72 §17.7.4.2.3.1，适用于光滑天花板安装。","nomSpacingLbl":"标称间距","the07Lbl":"0.7× 限值","wallMaxLbl":"最大距墙距离","ls2Title":"房间面积和布置模式","ls2Note":"总建筑面积仅供参考（标称覆盖常引用为 30 ft 间距时每个烟雾探测器约 900 ft²，即 30×30 ft 正方形的面积）——下方实际网格解决定真实布置。","roomLbl":"房间","corridorModeLbl":"走廊模式：沿中心线单排布置","gridModeLbl":"标准模式：2D 网格布局","ls3Title":"接地网求解","ls3Note":"满足额定间距约束和 0.7× 最不利点规则的最小网格（探测器最少），通过搜索候选行/列数得到。","detectorsLbl":"探测器","ls3FailTitle":"未找到网格解","ls3FailNote":"搜索在测试范围内（最多 400 个探测器）未找到有效网格——房间尺寸相对于间距可能极端，或某个输入值可能需要复核。","ls3FailFormula":"无解 — 请检查房间尺寸和标称间距。","ls4Title":"0.7× 规则校核（最不利点）","ls4Note":"天花板上的最不利点是每个探测器网格单元的角部——其到最近探测器的距离为单元的半对角线，不得超过标称间距的 0.7×。","limitLbl":"限值","resultPass":"通过","resultFail":"不合格","ls5Title":"距墙距离校核","ls5Note":"任何探测器距最近墙壁不应超过标称间距的一半 — 对于 30 ft 标称间距，这就是常引用的 15 ft 最大值。","wallDistLbl":"最大距墙距离","ls6Title":"天花板高度 / 性能化设计检查","ls6Note":"现行 NFPA 72 指南要求，对于高于 40 ft 的天花板，应采用经设计的性能化方案，而非标准列名间距表。","ceilHLbl":"天花板高度","perfDesignLbl":"已表明性能化设计","repInputData":"输入数据","repResults":"结果","untitledTag":"（未命名）","yes":"是","no":"否","xlsResult":"结果","passWord":"通过","failWord":"不合格","disclaimerLbl":"免责声明","disclaimerBody":"仅作初步筛查辅助。采用 NFPA 72 第 17 章标准平顶间距规则，并以简化的矩形网格求解器计算。不详细模拟有梁/坡顶、障碍物、HVAC 影响或附录 A 调整图。层高超过 40 ft 需进行基于性能的设计。最终探测器布置必须按 AHJ 要求记录并提交，并由有资质的火灾报警专业人员审查。","footerHtml":"<b>方法与数据说明。</b>本工具采用 <b>NFPA 72 §17.7.4.2.3.1</b> 的平顶棚探测器间距规则：额定列名间距（平顶棚上感烟探测器通常为 30 ft；感温探测器按具体制造商列名，通常约为 50 ft）、0.7× 规则（顶棚上每一点必须位于距最近探测器 0.7× 额定间距以内），以及距墙最大距离为额定间距的一半。<b>网格求解器</b>搜索同时满足这两个约束的最小矩形行/列布置，以每个探测器覆盖单元的半对角线作为最不利的点到探测器距离——这是真实探测器布置的简化筛选级几何模型，实际中还必须考虑房间形状不规则、障碍物、HVAC 散流器和气流模式，以及 <b>NFPA 72 附件 A</b> 中针对梁式顶棚、倾斜/尖顶顶棚和其他非平顶棚条件的详细调整图——本工具均未对这些作详细模拟。<b>走廊模式</b>将探测器沿中心线单排布置，符合附件中对宽度不超过约 30 ft 的走廊的常用指南。高于 <b>40 ft</b> 的顶棚通常需要工程化性能化设计，而非标准列名间距表，这是按现行 NFPA 72 指南——本工具会标记该情形，但本身不进行性能化设计。本工具不包含制造商设备间距/覆盖数据库，不详细模拟感温探测器顶棚高度降容表，也不进行电池、电压降/NAC 负荷或可听度计算——这些是独立模块。仅为初步规划辅助工具；最终探测器布置必须由有资质的火灾报警专业人员按主管当局的要求编制、提交和审查，并完整参照现行 NFPA 72 版本和附件 A 指南。"},es:{"titleH1":"Espaciamiento &amp; cobertura de detectores de alarma de incendio","titleSub":"Espaciamiento de detectores de humo/calor en techo liso — NFPA 72 Chapter 17","lblDwg":"N.º de plano","lblScale":"Escala","lblMethod":"Método","lblRev":"Rev","topDiscB":"Solo ayuda preliminar de cribado.","topDiscTxt":"Esta herramienta aplica la regla estándar de espaciamiento para techos lisos del Capítulo 17 de NFPA 72 (espaciamiento nominal listado, regla 0.7x para la distancia máxima de un punto al detector, ≤15 ft de una pared) mediante un solucionador simplificado de cuadrícula rectangular. No modela en detalle techos con vigas/inclinados, retornos de alto flujo de aire ni las figuras de ajuste del Anexo A: las salas con esas condiciones, o techos por encima de 40 ft que no utilicen un diseño basado en desempeño, deben ser distribuidas por un profesional calificado en alarma de incendio según la edición vigente de NFPA 72 y la guía del Anexo A.","loadExampleTxt":"Cargar ejemplo","step1Title":"Tipo y espaciamiento de detectores","step1Small":"Etiqueta, tipo de detector, espaciamiento nominal listado","lblTag":"Etiqueta de local / área","lblDetType":"Tipo de detector","detSmoke":"Humo","detHeat":"Calor","ceilOptSmooth":"Liso, nivelado","ceilOptBeamed":"Con vigas / obstruido","ceilOptSloped":"Inclinado / a dos aguas","lblLenUnit":"Unidad de longitud","lblNomSpacing":"Espaciamiento nominal listado","hintStep1":"Los detectores de humo en techo liso suelen usar un espaciamiento nominal de 30 ft (NFPA 72 §17.7.4.2.3.1); los detectores de calor están listados por el fabricante para un espaciamiento específico (normalmente 50 ft, pero confirme siempre contra el listado real, incluida cualquier reducción por altura de techo). La regla 0.7× exige que cada punto del techo esté dentro de 0.7× el espaciamiento nominal del detector más cercano (30 ft → 21 ft), y ningún detector puede estar a más de la mitad del espaciamiento nominal (15 ft con espaciamiento de 30 ft) de una pared.","step2Title":"Geometría del local","step2Small":"Dimensiones, altura y tipo de techo","lblRoomL":"Longitud del local","lblRoomW":"Ancho del local","lblCeilH":"Altura del cielorraso","lblCeilType":"Tipo de cielorraso","lblPerfDesignOn":"Diseño basado en desempeño en uso (requerido si el techo es &gt;40 ft)","hintStep2":"Los locales con techo liso y nivelado pueden usar directamente el espaciamiento listado estándar. Los techos con vigas, obstrucciones o inclinados requieren los ajustes de espaciamiento del Annex A (no modelados en detalle por esta herramienta); un profesional calificado debe verificar la distribución específica. Los techos por encima de 40 ft generalmente requieren un diseño basado en el desempeño (de ingeniería) en lugar de la tabla estándar de espaciamiento listado, según la guía actual de NFPA 72.","step3Title":"Modo pasillo","optionalTag3":"(opcional)","step3Small":"Distribución de una fila en línea central para pasillos estrechos","hintStep3":"Para corredores que no superan aproximadamente 30 ft de ancho, los detectores pueden espaciarse comúnmente a lo largo de la línea central hasta el espaciamiento nominal listado, según la guía del Anexo de NFPA 72: este modo coloca una sola fila de detectores a lo largo de la sala en lugar de una cuadrícula 2D completa.","resultTitle":"Resultado — Disposición de detectores","gaugeLbl":"Detectores requeridos","lblStatWorstDist":"Distancia al punto más desfavorable","lblStat07":"límite de separación de 0.7×","lblStatGridSpacing":"Espaciamiento de malla utilizado","lblStatWallDist":"Distancia máxima a la pared","lblStatArea":"Área del local","lblStatAreaPer":"Área por detector","noSolutionTitle":"No se encontró una rejilla válida dentro del rango de búsqueda.","noSolutionBody":"La sala puede ser inusualmente grande o estrecha para el espaciamiento ingresado: pruebe un espaciamiento nominal menor, divida la sala en secciones más pequeñas o use el modo pasillo si corresponde.","solutionTitle":"Disposición encontrada.","solutionBody":"{count} detectores satisfacen tanto el espaciamiento nominal como la regla 0.7× — la distancia punto-detector en el peor caso es {dist} ft, dentro del límite de {limit} ft.","heightFailTitle":"La altura del cielorraso supera 40 ft sin diseño basado en desempeño.","heightFailBody":"Según la guía vigente de NFPA 72, los techos por encima de 40 ft generalmente requieren un diseño ingenieril basado en desempeño en lugar de la tabla estándar de espaciamientos listados — marque la casilla de diseño basado en desempeño en el Paso 2 si esto se ha hecho, o revise el enfoque de diseño.","heightWarnTitle":"Techo alto: diseño basado en desempeño indicado.","heightWarnBody":"El cielorraso supera 40 ft; se ha indicado un diseño basado en desempeño. La separación estándar certificada no se aplica directamente: este cálculo es solo de referencia y debe ser reemplazado por el diseño de ingeniería real.","ceilTypeWarnTitle":"Techo no liso — se requiere ajuste del espaciamiento.","ceilTypeBeamedBody":"Los cielorrasos con vigas u obstrucciones requieren ajustes de separación según el Anexo A de NFPA 72 (ubicación de detectores en relación con la profundidad y la separación de las vigas); esta herramienta simplificada de cuadrícula no lo modela. Un profesional calificado debe verificar la disposición específica.","ceilTypeSlopedBody":"Los techos inclinados o a dos aguas requieren una colocación ajustada de detectores según NFPA 72 Annex A (normalmente incluyendo un detector cerca de la cumbrera), no modelada por esta herramienta simplificada de malla. Un profesional calificado debe verificar la distribución específica.","diagramTitle":"Diagrama de disposición","diagramTag":"red esquemática, a escala","lblIncludeLedger":"Incluir el registro de cálculo en el informe","lblIncludeLogo":"Incluir la marca OhmZone en el informe","printBtnLabel":"Imprimir / Guardar como PDF","exportWordLabel":"Exportar estudio (Word)","exportBtnLabel":"Exportar estudio (Excel)","lblUploadTemplate":"Plantilla de informe (.docx, opcional)","hintUploadTemplate":"Suba la plantilla de Word de su empresa para aplicar su marca a las exportaciones. La plantilla debe contener marcadores de texto sin formato exactamente como se muestran: {tag} {date} {detType} {nomSpacing} {roomL} {roomW} {count} {worstDist} {result}. Escriba cada etiqueta de una sola vez sin interrupción: la autocorrección y la revisión ortográfica de Word pueden dividir una etiqueta entre fragmentos internos.","templateLoadedMsg":"Plantilla cargada: {name}","templateErrorMsg":"No se pudo leer este archivo como plantilla de Word; se usará el diseño integrado.","templateNoTagsFound":"No se encontraron marcadores de OhmZone en este documento.","templateTagsFound":"Se encontraron {n} de {total} marcadores.","templateTagsMissing":"No presente (se omitirá): {list}.","templateTagsUnknown":"Etiquetas no reconocidas que se mostrarán como «name»: {list}.","templateExportOk":"Exportación de plantilla completada.","ledgerTitle":"Registro de cálculo","ledgerTag":"cláusula por cláusula","ls1Title":"Base del espaciamiento","ls1Note":"El espaciamiento nominal listado es el espaciamiento del fabricante/listado UL para el detector específico. La regla 0.7× y la distancia máxima a la pared (la mitad del espaciamiento nominal) derivan de NFPA 72 §17.7.4.2.3.1 para instalaciones en techo liso.","nomSpacingLbl":"Espaciamiento nominal","the07Lbl":"límite de 0.7×","wallMaxLbl":"Distancia máxima a la pared","ls2Title":"Área del local y modo de distribución","ls2Note":"El área total de piso se utiliza como referencia (la cobertura nominal suele citarse como aproximadamente 900 ft² por detector de humo con espaciamiento de 30 ft, es decir, el área de un cuadrado de 30×30 ft): la solución de cuadrícula real siguiente rige la disposición real.","roomLbl":"Local","corridorModeLbl":"Modo pasillo: una sola fila a lo largo de la línea central","gridModeLbl":"Modo estándar: disposición en cuadrícula 2D","ls3Title":"Solución de la malla","ls3Note":"La cuadrícula más pequeña (menos detectores) que satisface tanto la restricción de espaciamiento nominal como la regla del punto más desfavorable 0.7×, encontrada mediante búsqueda sobre números candidatos de filas/columnas.","detectorsLbl":"detectores","ls3FailTitle":"No se encontró solución de rejilla","ls3FailNote":"La búsqueda no encontró una cuadrícula válida dentro del rango probado (hasta 400 detectores): las dimensiones de la sala pueden ser extremas en relación con el espaciamiento, o un valor de entrada puede necesitar revisión.","ls3FailFormula":"Sin solución — revise las dimensiones del local y el espaciamiento nominal.","ls4Title":"Verificación de la regla de 0.7× (punto más desfavorable)","ls4Note":"El punto más desfavorable del techo es la esquina de la celda de cuadrícula de cada detector: su distancia al detector más cercano es la semidiagonal de la celda, que no debe superar 0.7× el espaciamiento nominal.","limitLbl":"Límite","resultPass":"APROBADO","resultFail":"NO CUMPLE","ls5Title":"Comprobación de distancia a la pared","ls5Note":"Ningún detector debe estar a más de la mitad del espaciamiento nominal de la pared más cercana — para un espaciamiento nominal de 30 ft, este es el máximo de 15 ft citado habitualmente.","wallDistLbl":"Distancia máxima a la pared","ls6Title":"Altura del cielorraso / verificación de diseño basado en desempeño","ls6Note":"La guía actual de NFPA 72 exige un diseño de ingeniería basado en desempeño, en lugar de la tabla estándar de espaciamiento listado, para techos de más de 40 ft.","ceilHLbl":"Altura del cielorraso","perfDesignLbl":"Diseño basado en desempeño indicado","repInputData":"Datos de entrada","repResults":"Resultados","untitledTag":"(sin título)","yes":"Sí","no":"No","xlsResult":"Resultado","passWord":"APROBADO","failWord":"NO CUMPLE","disclaimerLbl":"Aviso legal","disclaimerBody":"Solo como ayuda preliminar de evaluación. Aplica la regla estándar de espaciamiento para techos lisos del Capítulo 17 de NFPA 72 mediante un solucionador simplificado de cuadrícula rectangular. No modela en detalle techos con vigas/inclinados, obstrucciones, efectos de HVAC ni las figuras de ajuste del Anexo A. Los techos de más de 40 ft requieren un diseño basado en el desempeño. La disposición final de los detectores debe documentarse y presentarse según los requisitos de la AHJ y ser revisada por un profesional calificado en alarmas de incendio.","footerHtml":"<b>Notas sobre el método y los datos.</b> Esta herramienta aplica la regla de espaciamiento de detectores en cielorraso liso de <b>NFPA 72 §17.7.4.2.3.1</b>: un espaciamiento nominal listado (comúnmente 30 ft para detectores de humo en un cielorraso liso; detectores de calor según el listado específico del fabricante, comúnmente alrededor de 50 ft), la regla de 0.7× (cada punto del cielorraso debe estar dentro de 0.7× el espaciamiento nominal del detector más cercano) y una distancia máxima a la pared de la mitad del espaciamiento nominal. El <b>solucionador de cuadrícula</b> busca la disposición rectangular de filas/columnas más pequeña que satisfaga ambas restricciones simultáneamente, usando la semidiagonal de la celda de cobertura de cada detector como la distancia punto a detector del caso más desfavorable: este es un modelo geométrico simplificado, de nivel de selección, de una disposición real de detectores, que en la práctica también debe tener en cuenta irregularidades de la forma de la sala, obstrucciones, difusores de HVAC y patrones de flujo de aire, y las figuras detalladas de ajuste del <b>Anexo A de NFPA 72</b> para cielorrasos con vigas, cielorrasos inclinados/a dos aguas y otras condiciones no lisas, ninguna de las cuales modela esta herramienta en detalle. El <b>modo corredor</b> coloca los detectores en una sola fila a lo largo de la línea central, en consonancia con la guía del anexo citada comúnmente para corredores que no superan aproximadamente 30 ft de ancho. Los cielorrasos por encima de <b>40 ft</b> generalmente requieren un diseño de ingeniería basado en el desempeño en lugar de la tabla estándar de espaciamiento listado, según la guía vigente de NFPA 72: esta herramienta marca esa condición, pero no realiza por sí misma un diseño basado en el desempeño. Esta herramienta no incluye una base de datos de espaciamiento/cobertura de dispositivos del fabricante, no modela en detalle las tablas de reducción de capacidad de detectores de calor por altura de cielorraso, y no realiza cálculos de batería, caída de tensión/carga NAC ni audibilidad: esos son módulos separados. Solo es una ayuda preliminar de planificación; la disposición final de detectores debe ser documentada, presentada y revisada según los requisitos de la autoridad competente por un profesional calificado en alarma de incendio, con referencia completa a la edición vigente de NFPA 72 y a la guía del Anexo A."}};
+
+function applyStaticI18n(){
+  const L = UI[currentLang];
+  $('titleH1').innerHTML=L.titleH1; $('titleSub').textContent=L.titleSub;
+  $('lblDwg').textContent=L.lblDwg; $('lblScale').textContent=L.lblScale; $('lblMethod').textContent=L.lblMethod; $('lblRev').textContent=L.lblRev;
+  $('topDiscB').textContent=L.topDiscB; $('topDiscTxt').textContent=L.topDiscTxt;
+  $('loadExampleTxt').textContent=L.loadExampleTxt;
+  $('step1Title').childNodes[0].textContent=L.step1Title+' '; $('step1Small').textContent=L.step1Small;
+  $('lblTag').textContent=L.lblTag; $('lblDetType').textContent=L.lblDetType;
+  $('detSmokeBtn').textContent=L.detSmoke; $('detHeatBtn').textContent=L.detHeat;
+  $('ceilOptSmooth').textContent=L.ceilOptSmooth; $('ceilOptBeamed').textContent=L.ceilOptBeamed; $('ceilOptSloped').textContent=L.ceilOptSloped;
+  $('lblLenUnit').textContent=L.lblLenUnit;
+  $('lblNomSpacing').textContent=lenLabelOf('lblNomSpacing'); $('hintStep1').innerHTML=L.hintStep1;
+  $('step2Title').childNodes[0].textContent=L.step2Title+' '; $('step2Small').textContent=L.step2Small;
+  $('lblRoomL').textContent=lenLabelOf('lblRoomL'); $('lblRoomW').textContent=lenLabelOf('lblRoomW');
+  $('lblCeilH').textContent=lenLabelOf('lblCeilH'); $('lblCeilType').textContent=L.lblCeilType;
+  $('lblPerfDesignOn').innerHTML=L.lblPerfDesignOn; $('hintStep2').innerHTML=L.hintStep2;
+  $('step3Title').childNodes[0].textContent=L.step3Title+' '; $('optionalTag3').textContent=L.optionalTag3; $('step3Small').textContent=L.step3Small;
+  $('hintStep3').textContent=L.hintStep3;
+  $('resultTitle').innerHTML=L.resultTitle; $('gaugeLbl').textContent=L.gaugeLbl;
+  $('lblStatWorstDist').textContent=L.lblStatWorstDist; $('lblStat07').textContent=L.lblStat07;
+  $('lblStatGridSpacing').textContent=L.lblStatGridSpacing; $('lblStatWallDist').textContent=L.lblStatWallDist;
+  $('lblStatArea').textContent=L.lblStatArea; $('lblStatAreaPer').textContent=L.lblStatAreaPer;
+  $('diagramTitle').textContent=L.diagramTitle; $('diagramTag').textContent=L.diagramTag;
+  $('lblIncludeLedger').textContent=L.lblIncludeLedger; $('lblIncludeLogo').textContent=L.lblIncludeLogo;
+  $('printBtn').textContent=L.printBtnLabel; $('exportWordBtn').textContent=L.exportWordLabel; $('exportExcelBtn').textContent=L.exportBtnLabel;
+  $('lblUploadTemplate').textContent=L.lblUploadTemplate; $('hintUploadTemplate').textContent=L.hintUploadTemplate;
+  $('ledgerTitle').textContent=L.ledgerTitle; $('ledgerTag').textContent=L.ledgerTag;
+  $('footerNote').innerHTML=L.footerHtml;
+}
+
+function setLang(lang){
+  currentLang = lang;
+  $('btn-en').classList.toggle('active', lang==='en');
+  $('btn-fr').classList.toggle('active', lang==='fr');$('btn-zh').classList.toggle('active', lang==='zh');$('btn-es').classList.toggle('active', lang==='es');
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('ohmzone-lang', lang); } catch(e) {}
+  applyStaticI18n();
+  // Browser tab title follows the UI language (review 2026-12-03: title stayed English in FR mode).
+  if (!window.__ozTitleEN) window.__ozTitleEN = document.title;
+  if (lang !== 'en') {
+    var _h1 = document.querySelector('h1');
+    if (_h1 && _h1.textContent.trim()) document.title = _h1.textContent.trim() + ' — OhmZone';
+  } else {
+    document.title = window.__ozTitleEN;
+  }
+  recalc();
+}
+(function(){
+  let saved='en';
+  try{ saved=localStorage.getItem('ohmzone-lang')||'en'; }catch(e){}
+  setLang(saved);
+})();
+</script>
+<div style="position:fixed;bottom:6px;right:12px;z-index:9999;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;" data-oz-foot="© 2026 OhmZone. All rights reserved.">© 2026 OhmZone. 版权所有。</div>
+<script>/* oz-seg-i18n 2026-12-18 */(function(){var SEG={"Copper": ["Cuivre", "铜", "Cobre"], "Aluminum": ["Aluminium", "铝", "Aluminio"], "≤3 in raceway/cable": ["≤3 en conduit/câble", "≤3 根在导管/电缆中", "≤3 en canalización/cable"], "Single conductor, free air": ["Conducteur unique, air libre", "单根导体，自由空气", "Conductor único, aire libre"], "Resistance (Ω)": ["Résistance (Ω)", "电阻 (Ω)", "Resistencia (Ω)"], "Target ground-fault current (A)": ["Courant de défaut à la terre cible (A)", "目标接地故障电流 (A)", "Corriente objetivo de falla a tierra (A)"], "10-second": ["10 secondes", "10 秒", "10 segundos"], "Continuous / extended time": ["Continu / temps prolongé", "连续 / 延时", "Continuo / tiempo extendido"], "Yes": ["Oui", "是", "Sí"], "No": ["Non", "否", "No"], "80% rated (standard)": ["80 % nominal (standard)", "80 % 额定（标准）", "80 % nominal (estándar)"], "100% rated": ["100 % nominal", "100 % 额定", "100 % nominal"], "Class B": ["Classe B", "B 类", "Clase B"], "Class A": ["Classe A", "A 类", "Clase A"], "0.5 dB (recommended)": ["0,5 dB (recommandé)", "0.5 dB（推荐）", "0.5 dB (recomendado)"], "1.0 dB (max allowed)": ["1,0 dB (max. permis)", "1.0 dB（最大允许）", "1.0 dB (máx. permitido)"], "Smoke": ["Fumée", "烟感", "Humo"], "Heat": ["Chaleur", "感温", "Calor"], "in": ["po", "英寸", "pulg"]};var FOOT={"fr": "Tous droits réservés.", "zh": "版权所有。", "es": "Todos los derechos reservados."};function apply(){var l=document.documentElement.lang||'en';document.querySelectorAll('.seg button').forEach(function(b){if(!b.dataset.ozEn)b.dataset.ozEn=b.textContent.trim();var t=SEG[b.dataset.ozEn];if(t)b.textContent=(l==='en')?b.dataset.ozEn:t[{fr:0,zh:1,es:2}[l]];});document.querySelectorAll('div,footer,.footer,footer span').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('All rights reserved.')>=0||el.dataset.ozFoot){if(!el.dataset.ozFoot)el.dataset.ozFoot=el.innerHTML;el.innerHTML=el.dataset.ozFoot.replace('All rights reserved.',FOOT[l]||'All rights reserved.');}});document.querySelectorAll('text[data-en],#addBtn[data-en],.oz-lbl[data-en],.seo-related [data-en]').forEach(function(el){el.textContent=el.dataset[l]||el.dataset.en;});}new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();setTimeout(apply,0);})();</script>
+<!-- OhmZone autosave: inputs persist in localStorage, restored on revisit -->
+<script>
+(function(){
+  "use strict";
+  var KEY = "ohmzone:autosave:" + location.pathname;
+  var SKIP_TYPES = {password:1, file:1, button:1, submit:1, reset:1, image:1, hidden:1};
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll("input, select, textarea")).filter(function(el){
+      if(el.tagName === "INPUT" && SKIP_TYPES[(el.type||"text").toLowerCase()]) return false;
+      if(el.disabled || el.readOnly) return false;
+      if(el.closest && el.closest("[data-no-autosave]")) return false;
+      return true;
+    });
+  }
+  function keyOf(el, idx){
+    if(el.id) return "id:" + el.id;
+    if(el.name) return "name:" + el.name + ":" + idx;
+    return "pos:" + idx;
+  }
+  function snapshot(){
+    var data = {}, list = fields();
+    list.forEach(function(el, i){
+      var k = keyOf(el, i);
+      if(el.type === "checkbox" || el.type === "radio") data[k] = {c: !!el.checked};
+      else data[k] = {v: el.value};
+    });
+    return data;
+  }
+  var timer = null, badge = null;
+  function showBadge(){
+    try{
+      if(!badge){
+        badge = document.createElement("div");
+        badge.setAttribute("aria-live","polite");
+        badge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;padding:5px 11px;border-radius:999px;background:rgba(13,27,42,.88);color:#7ee2a8;border:1px solid rgba(126,226,168,.45);font:12px/1.4 system-ui,sans-serif;opacity:0;transition:opacity .35s;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      var lang = (document.documentElement.lang || "en").slice(0,2);
+      badge.textContent = lang === "fr" ? "✓ Enregistré automatiquement" : lang === "zh" ? "✓ 已自动保存" : lang === "es" ? "✓ Guardado automáticamente" : "✓ Autosaved";
+      badge.style.opacity = "1";
+      clearTimeout(badge._t);
+      badge._t = setTimeout(function(){ badge.style.opacity = "0"; }, 1600);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); showBadge(); }catch(e){}
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+  function restore(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw).d || {}; }catch(e){ return; }
+    var changed = [];
+    fields().forEach(function(el, i){
+      var rec = data[keyOf(el, i)];
+      if(!rec) return;
+      if(el.type === "checkbox" || el.type === "radio"){
+        if(!!el.checked !== !!rec.c){ el.checked = !!rec.c; changed.push(el); }
+      } else if(typeof rec.v === "string" && el.value !== rec.v){
+        el.value = rec.v; changed.push(el);
+      }
+    });
+    changed.forEach(function(el){
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+      el.dispatchEvent(new Event("change", {bubbles:true}));
+    });
+  }
+  function init(){
+    restore();
+    document.addEventListener("input", schedule, true);
+    document.addEventListener("change", schedule, true);
+    window.addEventListener("beforeunload", function(){ try{ localStorage.setItem(KEY, JSON.stringify({t: Date.now(), d: snapshot()})); }catch(e){} });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* Localized file picker: native <input type=file> text follows the browser/OS language, not the page language, so hide it behind a custom button. */
+(function(){
+  var T={en:{choose:'Choose file',none:'No file chosen'},fr:{choose:'Choisir un fichier',none:'Aucun fichier choisi'},zh:{choose:'选择文件',none:'未选择文件'},es:{choose:'Elegir archivo',none:'Ning\u00fan archivo elegido'}};
+  function lang(){var l='en';try{l=(document.documentElement.lang||localStorage.getItem('ohmzone-lang')||'en').slice(0,2);}catch(e){}return T[l]?l:'en';}
+  var btn=document.getElementById('templateFileBtn'),name=document.getElementById('templateFileName'),inp=document.getElementById('templateFile');
+  if(!btn||!name||!inp)return;
+  function upd(){var t=T[lang()];btn.textContent=t.choose;inp.setAttribute('aria-label',t.choose+' (.docx)');if(!inp.files||!inp.files.length)name.textContent=t.none;}
+  btn.addEventListener('click',function(){inp.click();});
+  inp.addEventListener('change',function(){name.textContent=(inp.files&&inp.files.length)?inp.files[0].name:T[lang()].none;});
+  new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  upd();
+})();
+</script>
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/fire-alarm-detector-spacing-calculator.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p>选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">火灾报警探测器间距 &amp; 覆盖。OhmZone。依据：NFPA 72。网址：https://www.ohmzone.space/zh/fire-alarm-detector-spacing-calculator.html（访问日期：2026-12-24）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">火灾报警探测器间距 &amp; 覆盖。OhmZone。依据：NFPA 72。网址：https://www.ohmzone.space/zh/fire-alarm-detector-spacing-calculator.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/fire-alarm-detector-spacing-calculator.html"&gt;火灾报警探测器间距 &amp; 覆盖 — OhmZone&lt;/a&gt;。依据：NFPA 72。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-fire-alarm-detector-spacing-calculator,
+  author   = {{OhmZone}},
+  title    = {{火灾报警探测器间距 \&amp; 覆盖}},
+  url      = {https://www.ohmzone.space/zh/fire-alarm-detector-spacing-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__},
+  note     = {依据：NFPA 72}
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="相关计算器"><h2>相关计算器</h2><ul><li><a href="/zh/fire-alarm-battery-calculator.html">火灾报警电池选型计算</a></li><li><a href="/zh/fire-alarm-voltage-drop-calculator.html">火灾报警电压降与 NAC 负荷</a></li><li><a href="/zh/fire-alarm-audibility-calculator.html">火灾报警可听度与线路损耗</a></li><li><a href="/zh/fire-alarm-strobe-candela-calculator.html">火灾报警闪灯 Candela 选型</a></li><li><a href="/zh/fire-alarm-slc-loop-calculator.html">火灾报警SLC 回路校核</a></li><li><a href="/zh/plc-io-planner-calculator.html">PLC I/O 备用量与模块规划</a></li><li><a href="/zh/vfd-sizing-calculator.html">变频器选型、降额与输出滤波器</a></li><li><a href="/zh/encoder-speed-calculator.html">编码器脉冲与线速度</a></li><li><a href="/zh/">全部 OhmZone 计算器 — Canada / CSA / ASHRAE</a></li></ul></nav>
+
+
+<script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script></body></html>

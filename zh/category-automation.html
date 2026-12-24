@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自动化与控制计算器 — OhmZone</title>
+<meta name="description" content="PLC、VFD、伺服、RS-485/Modbus 与控制柜工具，含制造商数据及 CSA/IEC 参考。免费、无需注册，EN/FR/中文/ES。">
+<link rel="canonical" href="https://www.ohmzone.space/zh/category-automation.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/category-automation.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/category-automation.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/category-automation.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/category-automation.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/category-automation.html">
+
+
+
+
+
+<meta property="og:type" content="website"><meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="自动化与控制计算器 — OhmZone"><meta property="og:description" content="PLC、VFD、伺服、RS-485/Modbus 与控制柜工具，含制造商数据及 CSA/IEC 参考。免费、无需注册，EN/FR/中文/ES。">
+<meta property="og:url" content="https://www.ohmzone.space/zh/category-automation.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"自动化与控制计算器 — OhmZone","numberOfItems":12,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.ohmzone.space/zh/plc-power-supply-calculator.html","name":"PLC 24 V 直流电源选型计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":2,"url":"https://www.ohmzone.space/zh/analog-scaling-calculator.html","name":"模拟量换算 4–20 mA / 0–10 V 计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":3,"url":"https://www.ohmzone.space/zh/encoder-speed-calculator.html","name":"编码器脉冲与线速度计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":4,"url":"https://www.ohmzone.space/zh/vfd-sizing-calculator.html","name":"VFD 选型、降额与输出滤波器计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":5,"url":"https://www.ohmzone.space/zh/plc-io-planner-calculator.html","name":"PLC I/O 备用与模块规划计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":6,"url":"https://www.ohmzone.space/zh/panel-cooling-ventilation-calculator.html","name":"控制柜冷却与通风计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":7,"url":"https://www.ohmzone.space/zh/control-transformer-fuse-calculator.html","name":"控制变压器熔断器选型计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":8,"url":"https://www.ohmzone.space/zh/servo-inertia-torque-calculator.html","name":"伺服惯量比与加速转矩计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":9,"url":"https://www.ohmzone.space/zh/rs485-modbus-segment-calculator.html","name":"RS-485 / Modbus RTU 网段容量与距离计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":10,"url":"https://www.ohmzone.space/zh/panel-wireway-fill-calculator.html","name":"控制柜线槽（走线槽）填充率计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":11,"url":"https://www.ohmzone.space/zh/vfd-braking-resistor-calculator.html","name":"变频器制动电阻计算器","inLanguage":"zh-CN"},{"@type":"ListItem","position":12,"url":"https://www.ohmzone.space/zh/pt100-rtd-calculator.html","name":"Pt100 RTD Calculator — Resistance, Lead-Wire Error / Sonde Pt100","inLanguage":"zh-CN"}],"inLanguage":"zh-CN"}</script>
+<style>body{background:#0b1220;color:#e5edf7;font-family:system-ui,sans-serif;margin:0;padding:24px;line-height:1.55}main{max-width:880px;margin:auto}a{color:#38bdf8}h1{font-size:28px}.alt{color:#94a3b8}ul{list-style:none;padding:0}li{background:#111c30;border:1px solid #1e2c47;border-radius:12px;padding:14px 16px;margin:10px 0}li a{font-weight:600;text-decoration:none;font-size:17px}li span{display:block;color:#a8b8cc;font-size:14px;margin-top:4px}nav a{margin-right:14px}</style>
+<meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style></head><body><main>
+<nav><a href="/zh/">OhmZone</a><a href="/zh/about.html">关于</a><a href="/zh/contact.html">联系</a><div class="lang-switch" style="display:inline-block;margin-left:14px"><a id="btn-en" href="/category-automation.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}" style="margin-right:8px">EN</a><a id="btn-fr" href="/fr/category-automation.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}" style="margin-right:8px">FR</a><a id="btn-zh" href="/zh/category-automation.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" style="margin-right:8px;font-weight:700;text-decoration:underline" class="active" aria-current="true">中文</a><a id="btn-es" href="/es/category-automation.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}" style="margin-right:8px">ES</a></div></nav>
+<h1>自动化与控制计算器</h1>
+<p class="alt">Calculateurs d’automatisation et de contrôle · 自动化与控制计算器 · Calculadoras de automatización y control</p>
+<p>PLC、VFD、伺服、RS-485/Modbus 与控制柜工具，含制造商数据及 CSA/IEC 参考。每个工具均引用标准条款与数据来源，公式可核查，并附计算示例。免费、无需注册，提供英文、法文、中文和西班牙文。</p>
+<p>12 个工具：</p>
+<ul><li><a href="/zh/plc-power-supply-calculator.html">PLC 24 V 直流电源选型计算器</a><span>根据控制器、I/O、现场设备与同时运行负载，计算 24 V 直流控制电源容量，并留有余量。</span></li><li><a href="/zh/analog-scaling-calculator.html">模拟量换算 4–20 mA / 0–10 V 计算器</a><span>将回路信号换算为工程单位与 PLC 原始计数，并按 NAMUR NE 43 检查故障区间。</span></li><li><a href="/zh/encoder-speed-calculator.html">编码器脉冲与线速度计算器</a><span>根据 PPR、正交编码、齿轮比与轮径计算每转计数、脉冲频率、分辨率与线速度。</span></li><li><a href="/zh/vfd-sizing-calculator.html">VFD 选型、降额与输出滤波器计算器</a><span>所需变频器输出电流，含温度/海拔降额与 NEC/CEC 导体校核；并计算电机端反射波峰值/dv/dt 与绝缘耐受的对比，按电缆长度推荐电抗器 / dv/dt 滤波器 / 正弦滤波器。</span></li><li><a href="/zh/plc-io-planner-calculator.html">PLC I/O 备用与模块规划计算器</a><span>DI/DO/AI/AO 所需 I/O 点数（含备用裕量）、模块数量与已安装备用容量。</span></li><li><a href="/zh/panel-cooling-ventilation-calculator.html">控制柜冷却与通风计算器</a><span>热负荷、无源表面散热（IEC 60890 有效面积）、所需过滤风机风量（含海拔、太阳得热与过滤器堵塞裕量）——再按安装风量（而非自由空气风量）选型风机 + 排风过滤器。</span></li><li><a href="/zh/control-transformer-fuse-calculator.html">控制变压器熔断器选型计算器</a><span>控制变压器一次侧与二次侧熔断器选型：CEC 规则 26-254、NEC 表 450.3(B)、CSA C22.2 No. 286 控制柜规则与 NEC 430.72(C)——仅一次侧与一次+二次侧两种方案，含 Class CC / midget / Class J 延时系列与励磁涌流校核。</span></li><li><a href="/zh/servo-inertia-torque-calculator.html">伺服惯量比与加速转矩计算器</a><span>伺服选型的折算负载惯量、惯量比、加速转矩与峰值转矩裕量——含齿轮比、加速时间与负载转矩。</span></li><li><a href="/zh/rs485-modbus-segment-calculator.html">RS-485 / Modbus RTU 网段容量与距离计算器</a><span>单个 RS-485 网段的波特率与电缆长度上限、单位负载节点容量、终端匹配与 Modbus RTU 轮询周期时间。</span></li><li><a href="/zh/panel-wireway-fill-calculator.html">控制柜线槽（走线槽）填充率计算器</a><span>根据导线数量与线规计算开槽走线槽填充率——绝缘导线总截面积与线槽截面积对比、剩余容量与下一档标准线槽尺寸。</span></li><li><a href="/zh/vfd-braking-resistor-calculator.html">变频器制动电阻计算器</a><span>负载惯量的再生能量、峰值制动功率、变频器 Rmin 与 Rmax 之间的电阻窗口、占空比及所需连续功率。</span></li><li><a href="/zh/pt100-rtd-calculator.html">Pt100 RTD Calculator — Resistance, Lead-Wire Error / Sonde Pt100</a><span>Pt100 / Pt500 / Pt1000 RTD calculator (RTD·28): IEC 60751 Callendar–Van Dusen conversion, 2/3/4-wire lead-resistance error, tolerance class AA/A/B/C and self-heating. References: IEC 60751, ASTM E1137.</span></li></ul>
+<p class="alt">仅作初步设计辅助——请按现行规范版本和制造商数据核实。</p>
+</main></body></html>

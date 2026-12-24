@@ -1,11 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<html lang="en"><head>
+<meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About — OhmZone</title>
 <meta name="description" content="About OhmZone: a free all-discipline engineering calculation toolboard with Canadian CSA/CEC code basis, auditable formulas and worked examples.">
-<link rel="canonical" href="https://www.ohmzone.space/about.html">
+<link rel="canonical" href="https://www.ohmzone.space/about.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/about.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/about.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/about.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/about.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/about.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OhmZone">
 <meta property="og:title" content="About — OhmZone">
@@ -18,8 +39,8 @@
 <meta name="twitter:title" content="About — OhmZone">
 <meta name="twitter:description" content="About OhmZone: a free all-discipline engineering calculation toolboard with Canadian CSA/CEC code basis, auditable formulas and worked examples.">
 <meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "About — OhmZone", "url": "https://www.ohmzone.space/about.html", "description": "About OhmZone: a free all-discipline engineering calculation toolboard with Canadian CSA/CEC code basis, auditable formulas and worked examples."}</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"About — OhmZone","url":"https://www.ohmzone.space/about.html","description":"About OhmZone: a free all-discipline engineering calculation toolboard with Canadian CSA/CEC code basis, auditable formulas and worked examples.","inLanguage":"en"}</script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3887318872951674" crossorigin="anonymous"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -29,7 +50,7 @@
 <meta name="apple-mobile-web-app-title" content="OhmZone">
 <meta name="theme-color" content="#0a1728">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 :root{ --bg:#0a1120; --panel:#111a2a; --line:#233350; --ink:#e7edf7; --ink-dim:#8497b8; --trace:#3b9eff; --gold:#e8b545; }
 *{box-sizing:border-box;}
@@ -42,7 +63,7 @@ a{color:var(--trace);}
   h2{font-size:15px;margin:26px 0 8px;}
   p,li{font-size:13.5px;}
   .lang-switch{top:10px;right:10px;padding:2px;}
-  .lang-switch button{padding:4px 10px;font-size:10px;}
+  .lang-switch button, .lang-switch a {padding:4px 10px;font-size:10px;}
   .back{font-size:11px;padding:5px 12px;}
 }
 h1{font-size:26px;margin-bottom:6px;}
@@ -53,8 +74,8 @@ ul{padding-left:22px;}
 .back{display:inline-block;margin-bottom:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-dim);text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:6px 14px;}
 .back:hover{color:var(--trace);border-color:var(--trace);}
 .lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:14px;right:14px;}
-.lang-switch button{border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
-.lang-switch button.active{background:var(--trace);color:#04120f;font-weight:700;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button.active, .lang-switch a.active {background:var(--trace);color:#04120f;font-weight:700;}
 a:focus-visible,button:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
 code{background:#0d1420;border:1px solid var(--line);border-radius:3px;padding:1px 6px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gold);}
 
@@ -69,15 +90,15 @@ code{background:#0d1420;border:1px solid var(--line);border-radius:3px;padding:1
 @media(max-width:1100px){.io-row{grid-template-columns:1fr 1fr 1fr}.io-row .io-model{grid-column:1/-1}.io-del{margin-top:0}.io-total{padding-top:12px;text-align:left}}
 @media(max-width:560px){.io-row{grid-template-columns:1fr 1fr}.io-row .io-model,.io-row .io-sub{grid-column:1/-1}}
 </style>
-<script defer src="/_vercel/insights/script.js"></script>
-<!--seo20261220--><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/about.html?lang=en"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/about.html?lang=fr"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/about.html?lang=zh"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/about.html?lang=es"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/about.html"><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script></head>
+<script defer="" src="/_vercel/insights/script.js"></script>
+<!--seo20261220--><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style></head>
 <body>
 <div class="lang-switch">
-  <button type="button" id="btn-en" class="active" onclick="setLang('en')">EN</button>
-  <button type="button" id="btn-fr" onclick="setLang('fr')">FR</button><button type="button" id="btn-zh" onclick="setLang('zh')">中文</button><button type="button" id="btn-es" onclick="setLang('es')">ES</button>
+  <a id="btn-en" class="active" href="/about.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}" aria-current="true">EN</a>
+  <a id="btn-fr" href="/fr/about.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" href="/zh/about.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" href="/es/about.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
 </div>
 <div class="wrap">
-  <a class="back" href="index.html" data-i18n="back">← OhmZone</a>
+  <a class="back" href="/" data-i18n="back">← OhmZone</a>
 
   <h1 data-i18n="title">About OhmZone</h1>
   <p data-i18n="intro"></p>
@@ -102,5 +123,6 @@ function setLang(lang){
 (function(){var s='en';try{s=localStorage.getItem('ohmzone-lang')||'en';}catch(e){} if(!translations[s])s='en'; setLang(s);})();
 </script>
 <div style="position:fixed;bottom:6px;right:12px;font-family:monospace;font-size:10px;color:#5c7592;opacity:0.75;">© 2026 OhmZone. All rights reserved.</div>
-</body>
-</html>
+
+
+</body></html>
