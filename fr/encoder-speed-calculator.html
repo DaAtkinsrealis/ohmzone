@@ -93,7 +93,7 @@ body{font-size:15px;line-height:1.6;letter-spacing:.002em}
 label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
 input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 input{padding-right:14px;font-family:var(--mono)}
-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A8B6C6' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 .chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
 .io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
 .io-row label{min-height:2.7em}
@@ -128,7 +128,7 @@ input,select,textarea{background:#0C1524}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#5ec8c0;box-shadow:0 0 0 3px rgba(94,200,192,.22)}
 .res-card{border-top:3px solid #5ec8c0}
 select{padding-right:40px}
-select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235EC8C0' stroke-width='2'/%3E%3C/svg%3E")}
 .pill,.chip{border-radius:999px}
 .search input{border-radius:999px;padding-left:18px}
 *{box-sizing:border-box}
@@ -163,7 +163,7 @@ img,svg{max-width:100%}
 <section class="res-card"><div class="res-label" id="hero-label">Fréquence d'impulsions au codeur</div><div class="res-hero" id="hero">98.99 kHz</div><div id="rows"><div class="res-row"><span class="k">Comptes par tour de codeur</span><span class="v">NaN</span></div><div class="res-row"><span class="k">Période d'impulsion</span><span class="v">10.1 µs</span></div><div class="res-row"><span class="k">Vitesse de charge</span><span class="v">145 rpm</span></div><div class="res-row"><span class="k">Vitesse linéaire</span><span class="v">91.11 m/min · 1.518 m/s</span></div><div class="res-row"><span class="k">Résolution linéaire</span><span class="v">0.015 mm/count</span></div><div class="res-row"><span class="k">Fréquence compteur utilisée</span><span class="v">99 %</span></div></div><div class="warn" id="warn" role="alert"></div></section></div>
 <div class="formula">counts/rev = PPR × quadrature   ·   f = counts/rev × rpm / 60   ·   v = π·D·n_load</div>
 <section class="sec"><h2 data-en="Worked example" data-fr="Exemple calculé" data-zh="算例" data-es="Ejemplo calculado">Exemple calculé</h2><p data-en="Worked example: 1024 PPR ×4 at 1450 rpm gives 4096 counts/rev and 99.0 kHz — already at a 100 kHz counter limit. Through a 10:1 gear and Ø200 mm roller, line speed is 91.1 m/min." data-fr="Exemple : 1024 PPR ×4 à 1450 tr/min donne 4096 comptes/tour et 99,0 kHz — déjà à la limite d'un compteur 100 kHz. Avec engrenage 10:1 et rouleau Ø200 mm, la vitesse linéaire est 91,1 m/min." data-zh="算例：1024 PPR ×4、1450 rpm 得 4096 计数/转、99.0 kHz——已贴近 100 kHz 计数器上限。经 10:1 齿轮和 Ø200 mm 辊，线速度 91.1 m/min。" data-es="Ejemplo: 1024 PPR ×4 a 1450 rpm da 4096 cuentas/rev y 99,0 kHz, ya en el límite de un contador de 100 kHz. Con engranaje 10:1 y rodillo Ø200 mm, la velocidad lineal es 91,1 m/min." data-oz-read="1">Exemple : 1024 PPR ×4 à 1450 tr/min donne 4096 comptes/tour et 99,0 kHz — déjà à la limite d'un compteur 100 kHz. Avec engrenage 10:1 et rouleau Ø200 mm, la vitesse linéaire est 91,1 m/min.</p></section>
-<section class="sec"><h2 data-en="Standards &amp; references" data-fr="Normes et références" data-zh="标准与参考" data-es="Normas y referencias">Normes et références</h2><p data-oz-read="1">IEC 61800-9 (drive/encoder interfaces) · manufacturer HSC &amp; cable-length limits govern</p>
+<section class="sec"><h2 data-en="Standards &amp; references" data-fr="Normes et références" data-zh="标准与参考" data-es="Normas y referencias">Normes et références</h2><p data-oz-read="1"><span class="oz-ref">IEC 61800-9</span> (drive/encoder interfaces) · manufacturer HSC &amp; cable-length limits govern</p>
 <p data-en="Brand-neutral engineering check in the spirit of Allen-Bradley / Siemens / ABB configurators — not affiliated with or copied from any manufacturer. Canadian CSA requirements govern in Canada; NEC/IEEE references are for comparison." data-fr="Vérification d'ingénierie neutre, dans l'esprit des configurateurs Allen-Bradley / Siemens / ABB — sans affiliation ni copie d'un fabricant. Au Canada, les exigences CSA gouvernent; NEC/IEEE sont des références de comparaison." data-zh="品牌中立的工程核查，思路参考 Allen-Bradley / Siemens / ABB 配置工具——与任何厂家无关、未抄录其内容。加拿大以 CSA 要求为准；NEC/IEEE 为对照参考。" data-es="Chequeo de ingeniería neutral, en el espíritu de los configuradores Allen-Bradley / Siemens / ABB, sin afiliación ni copia de ningún fabricante. En Canadá gobiernan los requisitos CSA; NEC/IEEE son referencia comparativa." data-oz-read="1">Vérification d'ingénierie neutre, dans l'esprit des configurateurs Allen-Bradley / Siemens / ABB — sans affiliation ni copie d'un fabricant. Au Canada, les exigences CSA gouvernent; NEC/IEEE sont des références de comparaison.</p></section>
 <section class="sec"><h2>FAQ</h2><p data-oz-read="1"><strong>×1, ×2 or ×4?</strong><br>Quadrature decoding can count one, two or all four edges of A/B. ×4 gives best resolution and direction, but quadruples frequency — check the counter limit first.</p><p data-oz-read="1"><strong>Cable length?</strong><br>High PPR at high speed over long cable needs differential (RS-422) signals and proper shielding/termination; single-ended HTL runs much shorter.</p></section>
 <p class="disclaimer" data-en="Ideal kinematics only. Slip, roller wear, backlash and encoder mounting eccentricity directly become measurement error." data-fr="Cinématique idéale seulement. Glissement, usure, jeu et excentricité deviennent directement des erreurs de mesure." data-zh="仅理想运动学。打滑、磨损、间隙和安装偏心会直接变成测量误差。" data-es="Solo cinemática ideal. Deslizamiento, desgaste, juego y excentricidad se vuelven error de medición." data-oz-read="1">Cinématique idéale seulement. Glissement, usure, jeu et excentricité deviennent directement des erreurs de mesure.</p>
@@ -385,7 +385,7 @@ try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\d.]+/g)
 if(m){var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2]);if(L>150)document.documentElement.classList.add('oz-light');}}catch(e){}
 var ZH=/^zh/.test(document.documentElement.lang||'');
 var LIM=ZH?170:340, TARGET=ZH?120:260;
-var REF=/(?:(?:CEC|NEC|CSA|CCQ)s+)?(?:Rule|règle|Table|Tableau|Article)s+d+(?:[-.]d+)?(?:([A-Z0-9]+))*(?![A-Za-z0-9])|CSA C22.[12](?: No. d+)?(?![A-Za-z0-9])|(?:NFPA|IEEE|IEC|ASHRAE)s+d+(?:[-.]d+)?(?:-d{4})?(?![A-Za-z0-9])|ULs+d+[A-Z]?(?:s+Tables+d+(?:.d+)?)?(?![A-Za-z0-9])|NEMAs+[A-Z0-9][A-Z0-9-]*(?![A-Za-z0-9])|(?:CEC|NEC)s+d{2,3}[-.]d+(?:([A-Z0-9]+))*(?![A-Za-z0-9])|d{3}.d+([A-Z])(?:(d+))?(?![A-Za-z0-9])|d{2}-d{3}(?:(d+))?(?![A-Za-z0-9])|(?:规则|表)s*d+(?:[-.]d+)?(?![A-Za-z0-9])/gi;
+var REF=/\b(?:(?:CEC|NEC|CSA|CCQ)\s+)?(?:Rule|règle|Table|Tableau|Article)\s+\d+(?:[-.]\d+)?(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\bCSA C22\.[12](?: No\. \d+)?(?![A-Za-z0-9])|\b(?:NFPA|IEEE|IEC|ASHRAE)\s+\d+(?:[-.]\d+)?(?:-\d{4})?(?![A-Za-z0-9])|\bUL\s+\d+[A-Z]?(?:\s+Table\s+\d+(?:\.\d+)?)?(?![A-Za-z0-9])|\bNEMA\s+[A-Z0-9][A-Z0-9-]*(?![A-Za-z0-9])|\b(?:CEC|NEC)\s+\d{2,3}[-.]\d+(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\b\d{3}\.\d+\([A-Z]\)(?:\(\d+\))?(?![A-Za-z0-9])|\b\d{2}-\d{3}(?:\(\d+\))?(?![A-Za-z0-9])|(?:规则|表)\s*\d+(?:[-.]\d+)?(?![A-Za-z0-9])/gi;
 var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,A:1,BUTTON:1,LABEL:1,OPTION:1,TEXTAREA:1,INPUT:1,SELECT:1,SVG:1};
 function highlight(root){
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
@@ -426,12 +426,11 @@ function process(root){
     var t=(el.textContent||'').replace(/\s+/g,' ').trim();
     if(!t)return;
     /* 引用块：出处/依据类段落 */
-    if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
+    if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)\s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
       el.classList.add('oz-cite-block');
-    /* 规范层级标注：(1) Subrule / (a) Item / (i) 次级；Informational Note 斜体 */
-    if(/^(d+)/.test(t))el.classList.add('oz-sub1');
-    else if(/^([a-z])/.test(t))el.classList.add('oz-sub2');
-    else if(/^((?:i{1,3}|iv|v))/.test(t))el.classList.add('oz-sub3');
+    if(/^\(\d+\)/.test(t))el.classList.add('oz-sub1');
+    else if(/^\([a-z]\)/.test(t))el.classList.add('oz-sub2');
+    else if(/^\((?:i{1,3}|iv|v)\)/.test(t))el.classList.add('oz-sub3');
     if(/^(Informational Note|Note informative|Nota informativa|信息性注释)/i.test(t))el.classList.add('oz-infonote');
     var plainOnly=!el.querySelector(':scope > :not(br)');
     if(t.length>LIM&&plainOnly&&!el.classList.contains('callout')){
@@ -460,7 +459,7 @@ function process(root){
   document.querySelectorAll(SEL).forEach(function(el){if(!el.closest('table,nav,header'))highlight(el);});
   document.querySelectorAll('table').forEach(function(tb){
     var cap=tb.querySelector('caption');
-    if(cap&&/^(Table|Tableau|Tabla|表)s*d/i.test(cap.textContent.trim()))tb.classList.add('oz-booktabs');
+    if(cap&&/^(Table|Tableau|Tabla|表)\s*\d/i.test(cap.textContent.trim()))tb.classList.add('oz-booktabs');
   });
 }
 function run(){try{process(document);}catch(e){}}
