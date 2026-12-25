@@ -55,7 +55,7 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
 <style>
   :root{
     --navy-950:#0B1F33;
-    --blue:#3b9eff;
+    --blue:#7fc4e8;
     --blue-soft:#1a3a5c;
     --navy-900:#0F2942;
     --navy-800:#173A5C;
@@ -64,7 +64,7 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
     --paper-card:#111a2a;
     --line:#233350;
     --ink:#e7edf7;
-    --ink-soft:#8fa8c2;
+    --ink-soft:#a8b6c6;
     --copper:#d9853a;
     --copper-soft:#e8b57d;
     --copper-tint:#2e2015;
@@ -105,20 +105,20 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
   .steps{display:flex;flex-direction:column;gap:2px;}
   .step-btn{
     display:flex;align-items:flex-start;gap:12px;padding:11px 10px;border-radius:8px;
-    cursor:pointer;border:none;background:transparent;color:#B7C6D8;text-align:left;
+    cursor:pointer;border:none;background:transparent;color:#d6dee8;text-align:left;
     font-family:'Inter';font-size:13.5px;transition:background .15s ease;
   }
   .step-btn:hover{background:var(--navy-900);}
   .step-btn.active{background:var(--blue);color:#04101c;}
   .step-btn.done .step-num{background:var(--blue);color:#04101c;}
   .step-num{
-    width:22px;height:22px;border-radius:50%;background:var(--navy-800);color:#B7C6D8;
+    width:22px;height:22px;border-radius:50%;background:var(--navy-800);color:#d6dee8;
     display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono';font-size:11px;flex-shrink:0;margin-top:1px;
   }
   .step-btn.active .step-num{background:var(--blue);color:#04101c;}
   .step-label b{display:block;font-weight:600;}
   .step-label small{display:block;color:#7C90A8;font-size:11.5px;margin-top:1px;}
-  .step-btn.active .step-label small{color:#B7C6D8;}
+  .step-btn.active .step-label small{color:#d6dee8;}
 
   .sidebar-foot{margin-top:auto;font-size:11px;color:#5C7189;font-family:'IBM Plex Mono';line-height:1.6;border-top:1px solid var(--navy-800);padding-top:14px;}
 
@@ -231,7 +231,7 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
   }
 
   .lang-switch{display:flex;align-items:center;background:var(--navy-900);border:1px solid var(--navy-800);border-radius:16px;padding:3px;gap:2px;font-family:'IBM Plex Mono';font-size:11px;}
-  .lang-switch button, .lang-switch a {border:none;background:transparent;color:#B7C6D8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+  .lang-switch button, .lang-switch a {border:none;background:transparent;color:#d6dee8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
   .lang-switch button.active, .lang-switch a.active {background:var(--blue);color:#04101c;font-weight:700;}
   .home-link{font-family:'IBM Plex Mono';font-size:11px;color:#7C90A8;text-decoration:none;border-bottom:1px dotted #7C90A8;}
   .home-link:hover{color:var(--copper-soft);}
@@ -240,7 +240,7 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
 .panel-head h2{font-size:2em;line-height:1.15}/* OhmZone aesthetic unification 2026-12-19 */
 .diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
 .diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
-:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#5ec8c0;--text:#EAF0F7;--text-2:#d6dee8;--muted:#a8b6c6}
 body{font-size:15px;line-height:1.6;letter-spacing:.002em}
 .panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
 .sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
@@ -273,14 +273,14 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .grid,.form-grid,.fields{gap:20px 24px}
 label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
 h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
-.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#d6dee8)}
 .res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
 .res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
-.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.note,.info,.callout{background:rgba(94,200,192,.07);border:1px solid rgba(94,200,192,.22);border-radius:12px;padding:14px 16px}
 .warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
 input,select,textarea{background:#0C1524}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
-.res-card{border-top:3px solid #2DD4EE}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#5ec8c0;box-shadow:0 0 0 3px rgba(94,200,192,.22)}
+.res-card{border-top:3px solid #5ec8c0}
 select{padding-right:40px}
 select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
 .pill,.chip{border-radius:999px}
@@ -307,7 +307,7 @@ img,svg{max-width:100%}
 .oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
 .oz-ret-install{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
 @media (max-width:680px){.oz-fav-btn,.oz-ret-chip{font-size:12px;padding:6px 12px}}
-</style></head>
+</style><style data-oz-read-style="">.oz-ref{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:1em;font-weight:700;color:#9fd0ff;white-space:nowrap}html.oz-light .oz-ref{color:#0b4f7a}.oz-cite-block{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:.97em;line-height:1.6;color:#d6dee8;background:#171e29;border:1px solid #2b3a4d;border-left:3px solid #5ea8d3;padding:12px 16px;border-radius:2px;text-align:justify;hyphens:auto}html.oz-light .oz-cite-block{color:#1f2937;background:#fbfaf7;border-color:#d8d2c4;border-left-color:#0b5fa5}.oz-cite-block p,.oz-cite-block li{line-height:1.6}.oz-cite-block .oz-hang{padding-left:1.6em;text-indent:-1.6em}.oz-cite-block .oz-sub1{padding-left:1.6em}.oz-cite-block .oz-sub2{padding-left:3.2em}.oz-cite-block .oz-sub3{padding-left:4.8em}.oz-infonote{font-style:italic;font-size:.92em}.oz-cite-block table,table.oz-booktabs{border-collapse:collapse;border-top:2px solid currentColor;border-bottom:2px solid currentColor;background:transparent}.oz-cite-block th,table.oz-booktabs th{border-bottom:1px solid currentColor;font-weight:700;text-align:left;padding:4px 8px;background:transparent}.oz-cite-block td,table.oz-booktabs td{border:none;padding:3px 8px;background:transparent}.oz-cite-block caption,table.oz-booktabs caption{font-weight:700;text-align:left;padding:4px 0;caption-side:top}@media(max-width:760px){.oz-cite-block{text-align:left;hyphens:none}}.oz-split{line-height:1.68!important}.oz-split{border:none!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}.oz-split+.oz-split{margin-top:max(.6em,10px)!important}main p,main li,article p,article li,section p,section li{line-height:1.68}li>.oz-split-in{display:block;line-height:1.68}li>.oz-split-in+.oz-split-in{margin-top:.5em}@media(max-width:760px){.oz-cite-block{padding:8px 10px}}@media print{.oz-ref{background:none;border:none;padding:0}}</style></head>
 <body class="oz-navpad">
 <div class="app">
 
@@ -334,7 +334,7 @@ img,svg{max-width:100%}
       </div>
     </div>
     <div class="steps" id="stepNav"><button class="step-btn active" onclick="tryGoStep(0)"><span class="step-num">1</span><span class="step-label"><b>Referencia NFPA 13</b><small>Densidad/área · fórmulas</small></span></button><button class="step-btn " onclick="tryGoStep(1)"><span class="step-num">2</span><span class="step-label"><b>Base de diseño</b><small>Riesgo · factor K · espaciamiento</small></span></button><button class="step-btn " onclick="tryGoStep(2)"><span class="step-num">3</span><span class="step-label"><b>Tubería y suministro</b><small>Tramos · elevación · suministro</small></span></button><button class="step-btn " onclick="tryGoStep(3)"><span class="step-num">4</span><span class="step-label"><b>Resultados e informe</b><small>Exportar PDF / Excel</small></span></button></div>
-    <div class="sidebar-foot" id="sidebarFoot">Cálculo preliminar simplificado según NFPA 13 (2022). No es un programa hidráulico completo: diseño final por un ingeniero de protección contra incendios calificado, aprobado por la autoridad competente (AHJ).</div><div class="oz-code-note no-print" data-oz-note="" style="max-width:1480px;margin:10px auto 0;padding:10px 16px;border:1px solid #2A4566;border-radius:12px;font-size:12px;line-height:1.6;color:#B7C6D8;background:rgba(20,34,54,.55)" data-en="Canada: the National Building Code of Canada (e.g. NBC 3.2.5.12) requires automatic sprinkler systems to be designed, constructed, installed and tested in conformance with NFPA 13 (with NFPA 13R/13D for the residential cases it specifies) — confirm the adopted code edition and AHJ." data-fr="Canada : le Code national du bâtiment du Canada (p. ex. CNB 3.2.5.12) exige que les systèmes d'extinction automatique à eau soient conçus, construits, installés et mis à l'essai conformément à la NFPA 13 (avec les NFPA 13R/13D pour les cas résidentiels qu'il précise) — confirmez l'édition du code adoptée et l'autorité compétente." data-zh="加拿大：《加拿大国家建筑规范》（如 NBC 3.2.5.12）要求自动喷淋系统按 NFPA 13 设计、建造、安装和测试（其规定的住宅情形用 NFPA 13R/13D）——请确认采用的规范版本与 AHJ。" data-es="Canadá: el Código Nacional de Edificación de Canadá (p. ej. NBC 3.2.5.12) exige que los sistemas automáticos de rociadores se diseñen, construyan, instalen y prueben conforme a NFPA 13 (con NFPA 13R/13D para los casos residenciales que especifica): confirme la edición adoptada y la AHJ.">Canadá: el Código Nacional de Edificación de Canadá (p. ej. NBC 3.2.5.12) exige que los sistemas automáticos de rociadores se diseñen, construyan, instalen y prueben conforme a NFPA 13 (con NFPA 13R/13D para los casos residenciales que especifica): confirme la edición adoptada y la AHJ.</div>
+    <div class="sidebar-foot" id="sidebarFoot">Cálculo preliminar simplificado según NFPA 13 (2022). No es un programa hidráulico completo: diseño final por un ingeniero de protección contra incendios calificado, aprobado por la autoridad competente (AHJ).</div><div class="oz-code-note no-print oz-cite-block" data-oz-note="" style="max-width:1480px;margin:10px auto 0;padding:10px 16px;border:1px solid #2A4566;border-radius:12px;font-size:12px;line-height:1.6;color:#d6dee8;background:rgba(20,34,54,.55)" data-en="Canada: the National Building Code of Canada (e.g. NBC 3.2.5.12) requires automatic sprinkler systems to be designed, constructed, installed and tested in conformance with NFPA 13 (with NFPA 13R/13D for the residential cases it specifies) — confirm the adopted code edition and AHJ." data-fr="Canada : le Code national du bâtiment du Canada (p. ex. CNB 3.2.5.12) exige que les systèmes d'extinction automatique à eau soient conçus, construits, installés et mis à l'essai conformément à la NFPA 13 (les normes NFPA 13R et 13D s'appliquant aux cas résidentiels qu'il précise) — vérifiez l'édition du code adoptée auprès de l'autorité compétente." data-zh="加拿大：《加拿大国家建筑规范》（如 NBC 3.2.5.12）要求自动喷淋系统按 NFPA 13 设计、建造、安装和测试（其规定的住宅情形用 NFPA 13R/13D）——请确认采用的规范版本与 AHJ。" data-es="Canadá: el Código Nacional de Edificación de Canadá (p. ej. NBC 3.2.5.12) exige que los sistemas automáticos de rociadores se diseñen, construyan, instalen y prueben conforme a NFPA 13 (con NFPA 13R/13D para los casos residenciales que especifica): confirme la edición adoptada y la AHJ." data-oz-read="1">Canadá: el Código Nacional de Edificación de Canadá (p. ej. NBC 3.2.5.12) exige que los sistemas automáticos de rociadores se diseñen, construyan, instalen y prueben conforme a NFPA 13 (con NFPA 13R/13D para los casos residenciales que especifica): confirme la edición adoptada y la AHJ.</div>
 
   </div>
 
@@ -345,8 +345,8 @@ img,svg{max-width:100%}
     <div class="panel active" id="panel-0">
       <div class="panel-head">
         <div class="eyebrow" id="p0-eyebrow">01 · Referencia</div>
-        <h1 id="p0-h1">Hidráulica de rociadores según NFPA 13 (simplificada)</h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="Hidráulica de rociadores según NFPA 13 (simplificada)">☆ Añadir a favoritos</button></div><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">Última actualización: <time datetime="2026-12-22">2026-12-22</time></p><p class="oz-conclusion" data-oz-conclusion="" data-no-autosave="">Hidráulica de rociadores según NFPA 13 (simplificada): caudal según el factor K, pérdida de carga por fricción de Hazen-Williams, presión por elevación y tablas de densidad/área.</p>
-        <p id="p0-intro">Esta página abre cada informe generado. Expone el método de densidad/área, la ecuación de descarga de rociadores y la fórmula de fricción de Hazen-Williams que utiliza esta herramienta.</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Se usan a menudo juntos</h2><p>Combínala con <a href="/es/fire-alarm-audibility-calculator.html">Audibilidad de alarma de incendio y pérdida en línea</a>, <a href="/es/fire-alarm-battery-calculator.html">Dimensionamiento de batería de alarma de incendio</a>, <a href="/es/fire-alarm-detector-spacing-calculator.html">Espaciamiento y cobertura de detectores de alarma de incendio</a> y <a href="/es/fire-alarm-voltage-drop-calculator.html">Caída de tensión de alarma de incendio y carga NAC</a>. Para comprobaciones cercanas, consulta <a href="/es/hvac-load-calculator.html">Carga de refrigeración y calefacción — simplificada</a>, <a href="/es/shaft-torque-power-calculator.html">Par y potencia en el eje</a> y <a href="/es/bearing-life-calculator.html">Vida útil del rodamiento L10</a>.</p></section>
+        <h1 id="p0-h1">Hidráulica de rociadores según NFPA 13 (simplificada)</h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="Hidráulica de rociadores según NFPA 13 (simplificada)">☆ Añadir a favoritos</button></div><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="" data-oz-read="1">Última actualización: <time datetime="2026-12-22">2026-12-22</time></p><p class="oz-conclusion" data-oz-conclusion="" data-no-autosave="" data-oz-read="1">Hidráulica de rociadores según NFPA 13 (simplificada): caudal según el factor K, pérdida de carga por fricción de Hazen-Williams, presión por elevación y tablas de densidad/área.</p>
+        <p id="p0-intro" data-oz-read="1">Esta página abre cada informe generado. Expone el método de densidad/área, la ecuación de descarga de rociadores y la fórmula de fricción de Hazen-Williams que utiliza esta herramienta.</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Se usan a menudo juntos</h2><p data-oz-read="1">Combínala con <a href="/es/fire-alarm-audibility-calculator.html">Audibilidad de alarma de incendio y pérdida en línea</a>, <a href="/es/fire-alarm-battery-calculator.html">Dimensionamiento de batería de alarma de incendio</a>, <a href="/es/fire-alarm-detector-spacing-calculator.html">Espaciamiento y cobertura de detectores de alarma de incendio</a> y <a href="/es/fire-alarm-voltage-drop-calculator.html">Caída de tensión de alarma de incendio y carga NAC</a>. Para comprobaciones cercanas, consulta <a href="/es/hvac-load-calculator.html">Carga de refrigeración y calefacción — simplificada</a>, <a href="/es/shaft-torque-power-calculator.html">Par y potencia en el eje</a> y <a href="/es/bearing-life-calculator.html">Vida útil del rodamiento L10</a>.</p></section>
       </div>
 
       <div class="card">
@@ -360,7 +360,7 @@ img,svg{max-width:100%}
             <tr><td id="p0-r-eh">Riesgo extra (EH)</td><td class="mono">0.30 gpm/ft²</td><td class="mono">2500 ft²</td><td class="mono">500 gpm</td></tr>
           </tbody></table></div>
         </div>
-        <p style="margin-top:12px;" id="p0-pa">El caudal del área remota es Q_remote = densidad × área. El número de rociadores en funcionamiento es N = ceil(área ÷ área de espaciamiento por rociador), y se supone que cada rociador fluye uniformemente a Q_head = densidad × área por rociador. La demanda del sistema en la columna montante es Q_remote + Q_hose.</p>
+        <p style="margin-top:12px;" id="p0-pa" data-oz-read="1">El caudal del área remota es Q_remote = densidad × área. El número de rociadores en funcionamiento es N = ceil(área ÷ área de espaciamiento por rociador), y se supone que cada rociador fluye uniformemente a Q_head = densidad × área por rociador. La demanda del sistema en la columna montante es Q_remote + Q_hose.</p>
       </div>
 
       <div class="card">
@@ -375,12 +375,12 @@ img,svg{max-width:100%}
             <tr><td id="p0-f5">Velocidad</td><td class="mono">V = 0.408·Q/d² ft/s &nbsp;·&nbsp; V = 21.22·Q/d² m/s</td></tr>
           </tbody></table></div>
         </div>
-        <p style="margin-top:12px;" id="p0-pb">Unidades estadounidenses: Q en gpm, P en psi, K en gpm/psi^0.5, d = diámetro interior real de la tubería en pulgadas, L en ft. Unidades SI: Q en L/min, P en bar, K en L/min/bar^0.5, d en mm, L en m. Presión mínima de operación en cualquier rociador: 7 psi (0.5 bar) según NFPA 13.</p>
-        <div class="callout" id="p0-callout"><b id="p0-callout-b">Factores K (US / métrico):</b> <span id="p0-callout-rest">2.8 / 40 (residencial ½ in), 5.6 / 80 (rociador estándar ½ in), 8.0 / 115, 11.2 / 160, 14.0 / 200, 25.2 / 360 (orificio grande).</span></div>
-        <p id="p0-pc">Factores C de Hazen-Williams (NFPA 13): hierro fundido sin revestir 100, acero negro 120, acero galvanizado 120, hierro dúctil con revestimiento de cemento 140, cobre / plástico / CPVC 150. Diámetros internos de acero Schedule 40 (in): 1 → 1.049, 1¼ → 1.380, 1½ → 1.610, 2 → 2.067, 2½ → 2.469, 3 → 3.068, 4 → 4.026, 6 → 6.065, 8 → 7.981 (ASTM A53 Sch 40; métrico = pulgadas × 25.4).</p>
+        <p style="margin-top:12px;" id="p0-pb" data-oz-read="1">Unidades estadounidenses: Q en gpm, P en psi, K en gpm/psi^0.5, d = diámetro interior real de la tubería en pulgadas, L en ft. Unidades SI: Q en L/min, P en bar, K en L/min/bar^0.5, d en mm, L en m. Presión mínima de operación en cualquier rociador: 7 psi (0.5 bar) según NFPA 13.</p>
+        <div class="callout" id="p0-callout" data-oz-read="1"><b id="p0-callout-b">Factores K (US / métrico):</b> <span id="p0-callout-rest">2.8 / 40 (residencial ½ in), 5.6 / 80 (rociador estándar ½ in), 8.0 / 115, 11.2 / 160, 14.0 / 200, 25.2 / 360 (orificio grande).</span></div>
+        <p id="p0-pc" class="oz-split" data-oz-read="split">Factores C de Hazen-Williams (NFPA 13): hierro fundido sin revestir 100, acero negro 120, acero galvanizado 120, hierro dúctil con revestimiento de cemento 140, cobre / plástico / CPVC 150.</p> <p class="oz-split" data-oz-read="split">Diámetros internos de acero Schedule 40 (in): 1 → 1.049, 1¼ → 1.380, 1½ → 1.610, 2 → 2.067, 2½ → 2.469, 3 → 3.068, 4 → 4.026, 6 → 6.065, 8 → 7.981 (ASTM A53 Sch 40; métrico = pulgadas × 25.4).</p>
       </div>
 
-      <div class="callout bad" id="p0-simplify">
+      <div class="callout bad" id="p0-simplify" data-oz-read="1">
         <b id="p0-simplify-b">Cálculo preliminar simplificado: lea antes de usar.</b>
         <span id="p0-simplify-rest"> Esta herramienta modela una sola área remota con caudal uniforme por rociador y UNA tubería principal desde el montante hasta el área remota que transporta todo el caudal del área remota, además de la presión en el rociador más alejado. No realiza balanceo de ramales, ni solución de red nodo por nodo, ni cálculo de longitud equivalente de accesorios (ingrese las pérdidas de accesorios como pérdida de equipo si es necesario). Es una verificación preliminar, no un programa hidráulico completo. El diseño final debe realizarlo un ingeniero calificado en protección contra incendios y debe aprobarlo la AHJ.</span>
       </div>
@@ -395,7 +395,7 @@ img,svg{max-width:100%}
       <div class="panel-head">
         <div class="eyebrow" id="p1-eyebrow">02 · Base de diseño</div>
         <h2 id="p1-h1">Base de diseño: riesgo, rociadores y espaciamiento</h2>
-        <p id="p1-intro">Elija la clase de riesgo para cargar la densidad, el área remota y la asignación para mangueras de NFPA 13, luego ajuste el rociador y su separación. Los valores de densidad, área y manguera pueden editarse después de elegir el riesgo.</p>
+        <p id="p1-intro" data-oz-read="1">Elija la clase de riesgo para cargar la densidad, el área remota y la asignación para mangueras de NFPA 13, luego ajuste el rociador y su separación. Los valores de densidad, área y manguera pueden editarse después de elegir el riesgo.</p>
       </div>
 
       <div class="card">
@@ -422,7 +422,7 @@ img,svg{max-width:100%}
           <label class="field"><span id="p1-k-label">Factor K</span>
             <select id="in_k"><option value="2.8">2.8 gpm/psi^0.5 — residential 1/2 in</option><option value="5.6" selected="">5.6 gpm/psi^0.5 — standard spray 1/2 in</option><option value="8">8 gpm/psi^0.5 — standard spray</option><option value="11.2">11.2 gpm/psi^0.5 — large orifice</option><option value="14">14 gpm/psi^0.5 — large orifice</option><option value="25.2">25.2 gpm/psi^0.5 — large orifice</option></select>
           </label>
-          <p class="hint" id="p1-k-hint">Presión mínima de operación en cualquier rociador: 7 psi (0.5 bar) según NFPA 13.</p>
+          <p class="hint" id="p1-k-hint" data-oz-read="1">Presión mínima de operación en cualquier rociador: 7 psi (0.5 bar) según NFPA 13.</p>
         </div>
         <div class="card">
           <h3 id="p1-h3c">Espaciamiento</h3>
@@ -434,7 +434,7 @@ img,svg{max-width:100%}
               <input type="number" id="in_sperp" min="0.1" step="0.1" placeholder="ft">
             </label>
           </div>
-          <p class="hint" id="p1-spacing-hint">Área por rociador = espaciamiento × espaciamiento. Rociadores en operación N = ceil(área remota ÷ área por rociador).</p>
+          <p class="hint" id="p1-spacing-hint" data-oz-read="1">Área por rociador = espaciamiento × espaciamiento. Rociadores en operación N = ceil(área remota ÷ área por rociador).</p>
         </div>
       </div>
 
@@ -449,7 +449,7 @@ img,svg{max-width:100%}
       <div class="panel-head">
         <div class="eyebrow" id="p2-eyebrow">03 · Recorrido de tubería y suministro de agua</div>
         <h2 id="p2-h1">Tendido de tubería desde la columna montante hasta el área remota</h2>
-        <p id="p2-intro">Cada tramo transporta todo el caudal del área remota en este modelo simplificado. La elevación es positiva hacia arriba (una subida cuesta presión). Agregue las pérdidas en dispositivos, como un preventor de reflujo, como un único valor concentrado.</p>
+        <p id="p2-intro" data-oz-read="1">Cada tramo transporta todo el caudal del área remota en este modelo simplificado. La elevación es positiva hacia arriba (una subida cuesta presión). Agregue las pérdidas en dispositivos, como un preventor de reflujo, como un único valor concentrado.</p>
       </div>
 
       <div class="card">
@@ -460,7 +460,7 @@ img,svg{max-width:100%}
         <div class="btn-row" style="margin-top:14px;">
           <button class="btn secondary" id="addSegBtn" onclick="addSegment()">+ Agregar segmento</button>
         </div>
-        <p class="hint" id="p2-seg-note" style="margin-top:10px;">Simplificación: un recorrido principal que lleva todo el caudal del área remota Q_remote. No se modela el equilibrado de ramales.</p>
+        <p class="hint" id="p2-seg-note" style="margin-top:10px;" data-oz-read="1">Simplificación: un recorrido principal que lleva todo el caudal del área remota Q_remote. No se modela el equilibrado de ramales.</p>
       </div>
 
       <div class="grid2">
@@ -495,7 +495,7 @@ img,svg{max-width:100%}
 
       <div class="card no-print">
         <h3 id="p3-h3a">Exportar informe</h3>
-        <p style="color:var(--ink-soft);font-size:13px;" id="p3-exportnote">El informe comienza con la página de referencia NFPA 13 del Paso 1, seguida de su base de diseño, recorrido de tubería y resultados.</p>
+        <p style="color:var(--ink-soft);font-size:13px;" id="p3-exportnote" data-oz-read="1">El informe comienza con la página de referencia NFPA 13 del Paso 1, seguida de su base de diseño, recorrido de tubería y resultados.</p>
         <div class="export-row">
           <button class="export-btn" onclick="printReport()" id="p3-print-btn">🖨 Imprimir / Guardar como PDF</button>
           <button class="export-btn" onclick="exportExcel()" id="p3-excel-btn">📊 Descargar Excel (.xlsx)</button>
@@ -508,7 +508,7 @@ img,svg{max-width:100%}
         <button class="btn secondary" id="p3-back-btn" onclick="goStep(2)">← Ajustar entradas</button>
       </div>
 
-      <div class="footer-note" id="footerNote">Fuentes: NFPA 13 (2022) §19.2.3 densidad/área (Tables 19.2.3.1.1 / 19.2.3.1.2), §27.2 / §28.2 factor K y Hazen-Williams. Cálculo preliminar simplificado: una sola área remota, caudal uniforme por rociador, sin equilibrado de ramales; no es un programa hidráulico completo. Diseño final por un ingeniero de protección contra incendios calificado, aprobado por la AHJ.</div>
+      <div class="footer-note oz-split" id="footerNote" data-oz-read="split">Fuentes: NFPA 13 (2022) §19.2. 3 densidad/área (Tables 19.2. 3.1. 1 / 19.2. 3.1. 2), §27.2 / §28.2 factor K y Hazen-Williams. Cálculo preliminar simplificado: una sola área remota, caudal uniforme por rociador, sin equilibrado de ramales;</div> <div class="footer-note oz-split" data-oz-read="split">no es un programa hidráulico completo. Diseño final por un ingeniero de protección contra incendios calificado, aprobado por la AHJ.</div>
     </div>
 
   </div>
@@ -1272,7 +1272,7 @@ goStep(0);
 })();
 </script>
 <div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="/es/about.html">Acerca de</a> · <a href="/es/contact.html">Contacto</a> · <a href="/es/privacy.html">Política de privacidad</a> · <a href="/es/terms.html">Condiciones de uso</a></div>
-<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/es/sprinkler-hydraulic-calculator.html" data-oz-cite-copied="Copiado al portapapeles." data-oz-cite-failed="No se pudo copiar: selecciona el texto anterior y cópialo manualmente." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Citar esta calculadora</h2><p>Elige un formato para copiar una cita lista para usar con un enlace a esta página.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Texto sin formato</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Hidráulica de rociadores según NFPA 13 (simplificada). OhmZone. Referencia normativa: NFPA 13. Disponible en: https://www.ohmzone.space/es/sprinkler-hydraulic-calculator.html (consultado el 2026-12-25).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Hidráulica de rociadores según NFPA 13 (simplificada). OhmZone. Referencia normativa: NFPA 13. Disponible en: https://www.ohmzone.space/es/sprinkler-hydraulic-calculator.html (consultado el __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/es/sprinkler-hydraulic-calculator.html"&gt;Hidráulica de rociadores según NFPA 13 (simplificada) — OhmZone&lt;/a&gt;. Referencia normativa: NFPA 13. Consultado el __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-sprinkler-hydraulic-calculator,
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/es/sprinkler-hydraulic-calculator.html" data-oz-cite-copied="Copiado al portapapeles." data-oz-cite-failed="No se pudo copiar: selecciona el texto anterior y cópialo manualmente." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Citar esta calculadora</h2><p data-oz-read="1">Elige un formato para copiar una cita lista para usar con un enlace a esta página.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Texto sin formato</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Hidráulica de rociadores según NFPA 13 (simplificada). OhmZone. Referencia normativa: NFPA 13. Disponible en: https://www.ohmzone.space/es/sprinkler-hydraulic-calculator.html (consultado el 2026-12-25).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Hidráulica de rociadores según NFPA 13 (simplificada). OhmZone. Referencia normativa: NFPA 13. Disponible en: https://www.ohmzone.space/es/sprinkler-hydraulic-calculator.html (consultado el __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/es/sprinkler-hydraulic-calculator.html"&gt;Hidráulica de rociadores según NFPA 13 (simplificada) — OhmZone&lt;/a&gt;. Referencia normativa: NFPA 13. Consultado el __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-sprinkler-hydraulic-calculator,
   author   = {{OhmZone}},
   title    = {{Hidráulica de rociadores según NFPA 13 (simplificada)}},
   url      = {https://www.ohmzone.space/es/sprinkler-hydraulic-calculator.html},
@@ -1398,4 +1398,97 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
     navigator.serviceWorker.register('/sw.js').catch(function(){});
   });
 }
-}catch(e){}})();</script></body></html>
+}catch(e){}})();</script><script data-oz-read="">(function(){
+if(window.__ozRead)return;window.__ozRead=1;
+/* 深浅主题判定：body 背景亮度 */
+try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\d.]+/g);
+if(m){var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2]);if(L>150)document.documentElement.classList.add('oz-light');}}catch(e){}
+var ZH=/^zh/.test(document.documentElement.lang||'');
+var LIM=ZH?170:340, TARGET=ZH?120:260;
+var REF=/(?:(?:CEC|NEC|CSA|CCQ)s+)?(?:Rule|règle|Table|Tableau|Article)s+d+(?:[-.]d+)?(?:([A-Z0-9]+))*(?![A-Za-z0-9])|CSA C22.[12](?: No. d+)?(?![A-Za-z0-9])|(?:NFPA|IEEE|IEC|ASHRAE)s+d+(?:[-.]d+)?(?:-d{4})?(?![A-Za-z0-9])|ULs+d+[A-Z]?(?:s+Tables+d+(?:.d+)?)?(?![A-Za-z0-9])|NEMAs+[A-Z0-9][A-Z0-9-]*(?![A-Za-z0-9])|(?:CEC|NEC)s+d{2,3}[-.]d+(?:([A-Z0-9]+))*(?![A-Za-z0-9])|d{3}.d+([A-Z])(?:(d+))?(?![A-Za-z0-9])|d{2}-d{3}(?:(d+))?(?![A-Za-z0-9])|(?:规则|表)s*d+(?:[-.]d+)?(?![A-Za-z0-9])/gi;
+var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,A:1,BUTTON:1,LABEL:1,OPTION:1,TEXTAREA:1,INPUT:1,SELECT:1,SVG:1};
+function highlight(root){
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentElement;while(p&&p!==root){if(SKIP[p.tagName]||p.classList.contains('oz-ref'))return NodeFilter.FILTER_REJECT;p=p.parentElement;}
+    return /\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    REF.lastIndex=0;if(!REF.test(n.nodeValue))return;REF.lastIndex=0;
+    var frag=document.createDocumentFragment(),last=0,mm;
+    while((mm=REF.exec(n.nodeValue))){
+      if(mm.index>last)frag.appendChild(document.createTextNode(n.nodeValue.slice(last,mm.index)));
+      var s=document.createElement('span');s.className='oz-ref';s.textContent=mm[0];frag.appendChild(s);
+      last=mm.index+mm[0].length;
+    }
+    if(last<n.nodeValue.length)frag.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+    n.parentNode.replaceChild(frag,n);
+  });
+}
+function sentences(t){
+  /* 保护小数点与常见缩写，避免误拆 */
+  var p=t.replace(/(\d)\.(\d)/g,'$1\u0001$2').replace(/\b(e\.g|i\.e|p\. ex|approx|fig|No|UL|vs)\./gi,'$1\u0001');
+  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\]]*\s*|[^.!?。！？;；]+$/g)||[p];
+  return parts.map(function(s){return s.replace(/\u0001/g,'.').trim();}).filter(Boolean);
+}
+function chunks(t){
+  var ss=sentences(t),out=[],cur='';
+  ss.forEach(function(s){
+    if(cur&&(cur.length+s.length+1)>TARGET){out.push(cur);cur=s;}
+    else cur=cur?cur+' '+s:s;
+  });
+  if(cur)out.push(cur);
+  return out;
+}
+var SEL='p,li,div.note,div.expl,div.footnote,div.disclaimer,div.top-disclaimer,div.code-note,div.oz-code-note,div.callout,div.hint,div.footer-note,blockquote';
+function process(root){
+  (root.querySelectorAll?root.querySelectorAll(SEL):[]).forEach(function(el){
+    if(el.dataset.ozRead||el.closest('table,nav,header,.oz-langbar'))return;
+    var t=(el.textContent||'').replace(/\s+/g,' ').trim();
+    if(!t)return;
+    /* 引用块：出处/依据类段落 */
+    if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
+      el.classList.add('oz-cite-block');
+    /* 规范层级标注：(1) Subrule / (a) Item / (i) 次级；Informational Note 斜体 */
+    if(/^(d+)/.test(t))el.classList.add('oz-sub1');
+    else if(/^([a-z])/.test(t))el.classList.add('oz-sub2');
+    else if(/^((?:i{1,3}|iv|v))/.test(t))el.classList.add('oz-sub3');
+    if(/^(Informational Note|Note informative|Nota informativa|信息性注释)/i.test(t))el.classList.add('oz-infonote');
+    var plainOnly=!el.querySelector(':scope > :not(br)');
+    if(t.length>LIM&&plainOnly&&!el.classList.contains('callout')){
+      var cs=chunks(t);
+      if(cs.length>1){
+        el.dataset.ozRead='split';
+        if(el.tagName==='LI'){
+          el.textContent='';
+          cs.forEach(function(c){var s=document.createElement('span');s.className='oz-split-in';s.textContent=c;el.appendChild(s);});
+        }else{
+          var frag=document.createDocumentFragment();
+          cs.forEach(function(c,i){
+            var n=el.cloneNode(false);
+            if(i)n.removeAttribute('id');
+            Array.from(n.attributes).forEach(function(a){if(a.name.indexOf('data-')===0)n.removeAttribute(a.name);});n.classList.remove('oz-cite-block');
+            n.classList.add('oz-split');n.dataset.ozRead='split';
+            n.textContent=c;if(i&&!ZH)frag.appendChild(document.createTextNode(' '));frag.appendChild(n);
+          });
+          if(el.classList.contains('oz-cite-block')){var w=document.createElement('div');w.className='oz-cite-block';w.appendChild(frag);el.replaceWith(w);}else el.replaceWith(frag);
+          return;
+        }
+      }
+    }
+    el.dataset.ozRead='1';
+  });
+  document.querySelectorAll(SEL).forEach(function(el){if(!el.closest('table,nav,header'))highlight(el);});
+  document.querySelectorAll('table').forEach(function(tb){
+    var cap=tb.querySelector('caption');
+    if(cap&&/^(Table|Tableau|Tabla|表)s*d/i.test(cap.textContent.trim()))tb.classList.add('oz-booktabs');
+  });
+}
+function run(){try{process(document);}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+var timer=null;
+new MutationObserver(function(ms){
+  var need=false;
+  ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&!(n.classList&&n.classList.contains('oz-ref')))need=true;});});
+  if(!need)return;clearTimeout(timer);timer=setTimeout(run,120);
+}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script></body></html>
