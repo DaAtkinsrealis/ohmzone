@@ -60,7 +60,7 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
   --bg:#080c14; --bg2:#0d1420; --panel:#111a2a; --panel-soft:#0c1220;
   --line:#233350; --line-soft:#182238; --grid-line: rgba(96,140,196,0.09);
   --ink:#e7edf7; --ink-dim:#8497b8; --ink-faint:#516085;
-  --trace:#3b9eff; --trace-soft:#1a3a5c; --gold:#e8b545;
+  --trace:#7fc4e8; --trace-soft:#1a3a5c; --gold:#e8b545;
   --alarm:#ff5d77; --warn:#e3a83b; --radius:2px;
 }
 *{box-sizing:border-box;}
@@ -70,7 +70,7 @@ body{background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),line
 a{color:var(--trace);}
 input:focus-visible, select:focus-visible, button:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
 .lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
-.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#a8b6c6;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
 .lang-switch button.active, .lang-switch a.active {background:var(--trace);color:#04120f;font-weight:700;}
 
 .titleblock{border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(17,26,42,.9),rgba(13,20,32,.7));padding:18px 22px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between;}
@@ -181,7 +181,7 @@ footer.note b{color:var(--ink-dim);}
 /* OhmZone aesthetic unification 2026-12-19 */
 .diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
 .diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
-:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#5ec8c0;--text:#EAF0F7;--text-2:#d6dee8;--muted:#a8b6c6}
 body{font-size:15px;line-height:1.6;letter-spacing:.002em}
 .panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
 .sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
@@ -214,14 +214,14 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .grid,.form-grid,.fields{gap:20px 24px}
 label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
 h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
-.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#d6dee8)}
 .res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
 .res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
-.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.note,.info,.callout{background:rgba(94,200,192,.07);border:1px solid rgba(94,200,192,.22);border-radius:12px;padding:14px 16px}
 .warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
 input,select,textarea{background:#0C1524}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
-.res-card{border-top:3px solid #2DD4EE}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#5ec8c0;box-shadow:0 0 0 3px rgba(94,200,192,.22)}
+.res-card{border-top:3px solid #5ec8c0}
 select{padding-right:40px}
 select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
 .pill,.chip{border-radius:999px}
@@ -232,25 +232,25 @@ img,svg{max-width:100%}
 <script defer="" src="/_vercel/insights/script.js"></script>
 <!--seo20261220--><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="fr_CA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}body{position:relative}.oz-back{position:absolute!important;top:10px;left:12px;z-index:999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,.92);border:1px solid #234261;border-radius:14px;padding:6px 12px;text-decoration:none;white-space:nowrap}.oz-langbar{position:absolute!important;top:10px;right:12px;z-index:999;background:rgba(15,32,54,.92);border:1px solid #2f5678;border-radius:16px;padding:3px;white-space:nowrap}body.oz-navpad{padding-top:54px!important}svg,img,canvas{max-width:100%}svg{height:auto}@media(max-width:760px){.oz-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}button,input,select{min-height:36px}}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><script type="application/ld+json" data-oz-structured="software">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Étude de coordination des protections / TCC","description":"Coordination de la protection / étude TCC : FLA du transformateur, point d’appel de courant magnétisant et courants de défaut secondaires pour les vérifications de courbes temps-courant.","abstract":"Coordination de la protection / étude TCC : FLA du transformateur, point d’appel de courant magnétisant et courants de défaut secondaires pour les vérifications de courbes temps-courant.","url":"https://www.ohmzone.space/fr/protection-coordination-calculator.html","inLanguage":"fr","applicationCategory":"EngineeringApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"OhmZone","url":"https://www.ohmzone.space/"},"creditText":"OhmZone","dateModified":"2026-12-22"}</script><style data-oz-structured-style="">.oz-conclusion{font-size:1.02em;line-height:1.55;margin:6px 0 14px;opacity:.94;max-width:1100px}</style><style data-oz-retention-style="">
 .oz-favbar{margin:10px 0 4px}
-.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
-.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
-.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
-.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#2DD4EE));outline-offset:2px}
+.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
+.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
+.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#5ec8c0));outline-offset:2px}
 .oz-retention{margin:36px 0 0;border-top:1px solid var(--panel-border,var(--line,#22344E));padding-top:20px;font-family:'Inter',sans-serif}
 .oz-retention h2{font-size:17px;margin:0 0 4px;color:var(--text-primary,var(--text,#EAF0F7))}
 .oz-ret-group{margin:14px 0 0}
-.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#8CA3BB));margin:0 0 8px}
+.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#a8b6c6));margin:0 0 8px}
 .oz-ret-chips{display:flex;flex-wrap:wrap;gap:8px}
-.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
-.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
-.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#B7C6D8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
+.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
+.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#d6dee8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
 .oz-ret-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
-.oz-ret-install{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
+.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-install{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
 @media (max-width:680px){.oz-fav-btn,.oz-ret-chip{font-size:12px;padding:6px 12px}}
-</style></head>
+</style><style data-oz-read-style="">.oz-ref{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:1em;font-weight:700;color:#9fd0ff;white-space:nowrap}html.oz-light .oz-ref{color:#0b4f7a}.oz-cite-block{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:.97em;line-height:1.6;color:#d6dee8;background:#171e29;border:1px solid #2b3a4d;border-left:3px solid #5ea8d3;padding:12px 16px;border-radius:2px;text-align:justify;hyphens:auto}html.oz-light .oz-cite-block{color:#1f2937;background:#fbfaf7;border-color:#d8d2c4;border-left-color:#0b5fa5}.oz-cite-block p,.oz-cite-block li{line-height:1.6}.oz-cite-block .oz-hang{padding-left:1.6em;text-indent:-1.6em}.oz-cite-block .oz-sub1{padding-left:1.6em}.oz-cite-block .oz-sub2{padding-left:3.2em}.oz-cite-block .oz-sub3{padding-left:4.8em}.oz-infonote{font-style:italic;font-size:.92em}.oz-cite-block table,table.oz-booktabs{border-collapse:collapse;border-top:2px solid currentColor;border-bottom:2px solid currentColor;background:transparent}.oz-cite-block th,table.oz-booktabs th{border-bottom:1px solid currentColor;font-weight:700;text-align:left;padding:4px 8px;background:transparent}.oz-cite-block td,table.oz-booktabs td{border:none;padding:3px 8px;background:transparent}.oz-cite-block caption,table.oz-booktabs caption{font-weight:700;text-align:left;padding:4px 0;caption-side:top}@media(max-width:760px){.oz-cite-block{text-align:left;hyphens:none}}.oz-split{line-height:1.68!important}.oz-split{border:none!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}.oz-split+.oz-split{margin-top:max(.6em,10px)!important}main p,main li,article p,article li,section p,section li{line-height:1.68}li>.oz-split-in{display:block;line-height:1.68}li>.oz-split-in+.oz-split-in{margin-top:.5em}@media(max-width:760px){.oz-cite-block{padding:8px 10px}}@media print{.oz-ref{background:none;border:none;padding:0}}</style></head>
 <body class="oz-navpad">
-<a href="/fr/" class="no-print oz-back" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
+<a href="/fr/" class="no-print oz-back" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#a8b6c6;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
 <div class="lang-switch no-print oz-langbar">
   <a id="btn-en" class="" href="/protection-coordination-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
   <a id="btn-fr" class="active" href="/fr/protection-coordination-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}" aria-current="true">FR</a><a id="btn-zh" href="/zh/protection-coordination-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" href="/es/protection-coordination-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
@@ -260,8 +260,8 @@ img,svg{max-width:100%}
   <div class="brand">
     <div class="mark">TCC</div>
     <div>
-      <h1 id="titleH1">Étude de coordination des protections / TCC</h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="Étude de coordination des protections / TCC">☆ Ajouter aux favoris</button></div><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">Dernière mise à jour : <time datetime="2026-12-22">2026-12-22</time></p><p class="oz-conclusion" data-oz-conclusion="" data-no-autosave="">Coordination de la protection / étude TCC : FLA du transformateur, point d’appel de courant magnétisant et courants de défaut secondaires pour les vérifications de courbes temps-courant.</p>
-      <div class="sub" id="titleSub">Coordination des courbes courant-temps — appel de courant du transformateur, tenue au défaut traversant, et courbes des dispositifs de protection</div><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Outils souvent utilisés ensemble</h2><p>À utiliser avec <a href="/fr/current-transformer-burden-calculator.html">Fardeau du transformateur de courant</a>, <a href="/fr/transformer_sizing_tool.html">Petit transformateur — Câbles et protection</a>, <a href="/fr/battery-sizing-calculator.html">Dimensionnement de batterie d'accumulateurs</a> et <a href="/fr/cable-ampacity-calculator.html">Ampacité des câbles — Recherche et correction</a>. Pour les vérifications voisines, voir <a href="/fr/cable-tray-calculator.html">Remplissage des chemins de câbles</a>, <a href="/fr/conduit-fill-calculator.html">Calculateur de remplissage de conduit</a> et <a href="/fr/generator-motor-starting-calculator.html">Génératrice et transformateur — HP max démarrage direct</a>.</p></section>
+      <h1 id="titleH1">Étude de coordination des protections / TCC</h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="Étude de coordination des protections / TCC">☆ Ajouter aux favoris</button></div><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="" data-oz-read="1">Dernière mise à jour : <time datetime="2026-12-22">2026-12-22</time></p><p class="oz-conclusion" data-oz-conclusion="" data-no-autosave="" data-oz-read="1">Coordination de la protection / étude TCC : FLA du transformateur, point d’appel de courant magnétisant et courants de défaut secondaires pour les vérifications de courbes temps-courant.</p>
+      <div class="sub" id="titleSub">Coordination des courbes courant-temps — appel de courant du transformateur, tenue au défaut traversant, et courbes des dispositifs de protection</div><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Outils souvent utilisés ensemble</h2><p data-oz-read="1">À utiliser avec <a href="/fr/current-transformer-burden-calculator.html">Fardeau du transformateur de courant</a>, <a href="/fr/transformer_sizing_tool.html">Petit transformateur — Câbles et protection</a>, <a href="/fr/battery-sizing-calculator.html">Dimensionnement de batterie d'accumulateurs</a> et <a href="/fr/cable-ampacity-calculator.html">Ampacité des câbles — Recherche et correction</a>. Pour les vérifications voisines, voir <a href="/fr/cable-tray-calculator.html">Remplissage des chemins de câbles</a>, <a href="/fr/conduit-fill-calculator.html">Calculateur de remplissage de conduit</a> et <a href="/fr/generator-motor-starting-calculator.html">Génératrice et transformateur — HP max démarrage direct</a>.</p></section>
     </div>
   </div>
   <div class="stamp">
@@ -272,7 +272,7 @@ img,svg{max-width:100%}
   </div>
 </div>
 
-<div class="top-disclaimer no-print">
+<div class="top-disclaimer no-print" data-oz-read="1">
   <b id="topDiscB">Évaluation de coordination préliminaire seulement.</b> <span id="topDiscTxt">Cet outil n'utilise pas de bibliothèque de courbes de fabricant sous licence comme ETAP ou EasyPower. Les courbes de classe de fusible et de disjoncteur standard sont maintenant calibrées à travers des points de test de calibration réels et cités de l'UL 248 / UL 489 (voir le texte d'indice sous chaque option de dispositif pour la clause exacte) — ce sont des minimums/maximums réglementaires que tout dispositif de fabricant homologué dans cette classe doit respecter, non la courbe exacte publiée d'un fabricant précis, qui dégage généralement plus rapidement que le simple point UL utilisé ici. Le point d'appel de courant du transformateur et la courbe de tenue au défaut traversant utilisent encore des approximations de planification couramment publiées (appel 12×FLA/0,1s; tenue I²t simplifiée ancrée à 25×FLA/2s) — non la courbe exacte de catégorie IEEE C57.109. Utilisez l'option de dispositif « Points personnalisés » pour tracer votre courbe réelle de fiche technique du fabricant pour une vérification de coordination entièrement précise. La coordination finale doit être vérifiée par un ingénieur en protection qualifié auprès des données TCC du fabricant et des normes IEEE/CSA/UL en vigueur.</span>
 </div>
 
@@ -307,7 +307,7 @@ img,svg{max-width:100%}
             <input type="number" id="secV" value="600" min="1">
           </label>
         </div>
-        <div class="hint" id="hintStep1">L'impédance et un X/R de transformateur supposé (selon la plage de kVA) sont utilisés pour rapporter le courant de défaut du PCC au jeu de barres secondaire — la même méthode d'impédance série que le calculateur de court-circuit.</div>
+        <div class="hint" id="hintStep1" data-oz-read="1">L'impédance et un X/R de transformateur supposé (selon la plage de kVA) sont utilisés pour rapporter le courant de défaut du PCC au jeu de barres secondaire — la même méthode d'impédance série que le calculateur de court-circuit.</div>
       </div>
     </div>
 
@@ -334,7 +334,7 @@ img,svg{max-width:100%}
         <label class="field"><b id="lblSrcXR">Rapport X/R au PCC</b>
           <input type="number" id="srcXR" value="15" min="0.1" step="0.1">
         </label>
-        <div class="hint" id="hintStep2">Entrez la contribution maximale et minimale du distributeur, comme vous le feriez dans ETAP ou EasyPower — le maximum détermine les exigences de pouvoir de coupure des dispositifs, le minimum est utilisé pour les vérifications de sensibilité/coordination à l'extrémité éloignée du système.</div>
+        <div class="hint" id="hintStep2" data-oz-read="1">Entrez la contribution maximale et minimale du distributeur, comme vous le feriez dans ETAP ou EasyPower — le maximum détermine les exigences de pouvoir de coupure des dispositifs, le minimum est utilisé pour les vérifications de sensibilité/coordination à l'extrémité éloignée du système.</div>
       </div>
     </div>
 
@@ -358,7 +358,7 @@ img,svg{max-width:100%}
           <input type="checkbox" id="inrush2On" style="width:auto;">
           <span id="lblInrush2On">Inclure le point de crête initiale (25×FLA @ 0,01s)</span>
         </label>
-        <div class="hint" id="hintStep3">12×FLA pendant 0,1 s est la convention de planification à point unique la plus couramment citée pour l'appel de courant à l'énergisation du transformateur dans les guides de coordination des protections. La courbe du dispositif de protection primaire devrait se situer à droite de (c.-à-d. ne pas déclencher plus vite que) ce point.</div>
+        <div class="hint" id="hintStep3" data-oz-read="1">12×FLA pendant 0,1 s est la convention de planification à point unique la plus couramment citée pour l'appel de courant à l'énergisation du transformateur dans les guides de coordination des protections. La courbe du dispositif de protection primaire devrait se situer à droite de (c.-à-d. ne pas déclencher plus vite que) ce point.</div>
       </div>
     </div>
 
@@ -380,7 +380,7 @@ img,svg{max-width:100%}
             <input type="number" id="withstandT" value="2" min="0.1" step="0.1">
           </label>
         </div>
-        <div class="hint" id="hintStep4">Ceci trace une ligne I²t = constante simplifiée ancrée au point saisi (25×FLA/2s est une approximation de planification couramment citée) — ce n'est pas la courbe réelle de défaut traversant de catégorie I-IV de l'IEEE C57.109, qui comporte plusieurs segments et dépend de la fréquence du défaut (fréquent vs peu fréquent). Utilisez ceci comme référence d'évaluation préliminaire seulement.</div>
+        <div class="hint oz-split" id="hintStep4" data-oz-read="split">Ceci trace une ligne I²t = constante simplifiée ancrée au point saisi (25×FLA/2s est une approximation de planification couramment citée) — ce n'est pas la courbe réelle de défaut traversant de catégorie I-IV de l'IEEE C57.109, qui comporte plusieurs segments et dépend de la fréquence du défaut (fréquent vs peu fréquent).</div> <div class="hint oz-split" data-oz-read="split">Utilisez ceci comme référence d'évaluation préliminaire seulement.</div>
       </div>
     </div>
 
@@ -407,7 +407,7 @@ img,svg{max-width:100%}
           <label class="field"><b id="lblFuseClass">Classe de fusible (UL 248)</b>
             <select id="fuseClass"><option value="rk5">Classe RK5, temporisé double élément (p. ex. Bussmann Fusetron FRN-R/FRS-R)</option><option value="rk1">Classe RK1, temporisé (p. ex. Bussmann Low-Peak LPN-RK/LPS-RK)</option><option value="j">Classe J, temporisé double élément (p. ex. Bussmann Low-Peak LPJ)</option><option value="cc">Classe CC, option temporisée</option><option value="t">Classe T, rapide limiteur de courant</option><option value="l">Classe L, temporisé (UL ne vérifie pas indépendamment le marquage temporisé)</option></select>
           </label>
-          <div class="hint" id="fuseClassHint">250/600 V, 200 kA interrupting — <em>Option temporisée UL 248-12 : ne doit pas ouvrir avant 10 s à 500 % du courant nominal</em></div>
+          <div class="hint" id="fuseClassHint" data-oz-read="1">250/600 V, 200 kA interrupting — <em>Option temporisée UL 248-12 : ne doit pas ouvrir avant 10 s à 500 % du courant nominal</em></div>
           <label class="field"><b id="lblFuseRating">Calibre du fusible (A)</b>
             <input type="number" id="fuseRating" value="80" min="1" step="1">
           </label>
@@ -420,7 +420,7 @@ img,svg{max-width:100%}
           <label class="field"><b id="lblUl489Inst">Seuil instantané (magnétique) (× calibre)</b>
             <input type="number" id="ul489Inst" value="10" min="3" max="20" step="0.5">
           </label>
-          <div class="hint" id="hintUl489">Les points de calibration à 135 % et 200 % sont des exigences réelles de temps de déclenchement maximal de l'UL 489 que tout disjoncteur thermomagnétique homologué UL 489 doit respecter — la courbe est calculée pour passer exactement par ces deux points. Le multiplicateur du seuil instantané (magnétique) est une valeur typique que vous définissez vous-même, non une exigence numérique de l'UL 489, car elle varie selon le châssis/l'unité de déclenchement.</div>
+          <div class="hint oz-split" id="hintUl489" data-oz-read="split">Les points de calibration à 135 % et 200 % sont des exigences réelles de temps de déclenchement maximal de l'UL 489 que tout disjoncteur thermomagnétique homologué UL 489 doit respecter — la courbe est calculée pour passer exactement par ces deux points.</div> <div class="hint oz-split" data-oz-read="split">Le multiplicateur du seuil instantané (magnétique) est une valeur typique que vous définissez vous-même, non une exigence numérique de l'UL 489, car elle varie selon le châssis/l'unité de déclenchement.</div>
         </div>
 
         <div id="breakerFields" style="display:none;">
@@ -453,7 +453,7 @@ img,svg{max-width:100%}
           </div>
           <button class="add-btn" id="addCustomPoint">+ <span id="addPointTxt">Ajouter un point</span></button>
         </div>
-        <div class="hint" id="hintStep5">Les courbes génériques de fusible/disjoncteur sont des formes illustratives seulement, construites à partir de formules caractéristiques standard — non la courbe publiée d'un fabricant précis. Pour une vérification de coordination réelle, utilisez « Points personnalisés » et entrez des valeurs lues directement sur le TCC du fabricant.</div>
+        <div class="hint" id="hintStep5" data-oz-read="1">Les courbes génériques de fusible/disjoncteur sont des formes illustratives seulement, construites à partir de formules caractéristiques standard — non la courbe publiée d'un fabricant précis. Pour une vérification de coordination réelle, utilisez « Points personnalisés » et entrez des valeurs lues directement sur le TCC du fabricant.</div>
       </div>
     </div>
 
@@ -486,7 +486,7 @@ img,svg{max-width:100%}
             <input type="number" id="cableT2" value="250" min="150" max="350" step="5">
           </label>
         </div>
-        <div class="hint" id="hintStep6">Même formule d'échauffement de conducteur ICEA P-32-382 utilisée dans l'outil de dimensionnement du câble primaire de transformateur MT — confirmez T1/T2 auprès de la nominale d'isolation réelle.</div>
+        <div class="hint" id="hintStep6" data-oz-read="1">Même formule d'échauffement de conducteur ICEA P-32-382 utilisée dans l'outil de dimensionnement du câble primaire de transformateur MT — confirmez T1/T2 auprès de la nominale d'isolation réelle.</div>
       </div>
     </div>
   </div>
@@ -530,7 +530,7 @@ img,svg{max-width:100%}
           <input type="file" id="templateFile" accept=".docx" style="display:none;" aria-label="Choisir un fichier (.docx)">
         </div>
         <div id="templateStatus" style="font-size:11px;color:var(--trace);margin-top:4px;"></div>
-        <div class="hint" id="hintUploadTemplate" style="margin-top:6px;">Téléversez le modèle Word de votre entreprise pour habiller les exports. Le modèle doit contenir des espaces réservés en texte brut exactement comme indiqué : {tag} {date} {kva} {priV} {secV} {flaP} {flaS} {iscSecMax} {iscSecMin} {inrushI} {inrushT}. Saisissez chaque balise d'un seul coup — le correcteur/la vérification orthographique de Word peut diviser une balise.</div>
+        <div class="hint oz-split" id="hintUploadTemplate" style="margin-top:6px;" data-oz-read="split">Téléversez le modèle Word de votre entreprise pour habiller les exports. Le modèle doit contenir des espaces réservés en texte brut exactement comme indiqué : {tag} {date} {kva} {priV} {secV} {flaP} {flaS} {iscSecMax} {iscSecMin} {inrushI} {inrushT}.</div> <div class="hint oz-split" style="margin-top:6px;" data-oz-read="split">Saisissez chaque balise d'un seul coup — le correcteur/la vérification orthographique de Word peut diviser une balise.</div>
       </div>
     </div>
 
@@ -550,7 +550,7 @@ t(I) = K / I²</div><div class="cite">Une seule ligne I²t=constante ancrée au 
   </div>
 </div>
 
-<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/fr/protection-coordination-calculator.html" data-oz-cite-copied="Copié dans le presse-papier." data-oz-cite-failed="Échec de la copie — sélectionnez le texte ci-dessus et copiez-le manuellement." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Citer ce calculateur</h2><p>Choisissez un format pour copier une citation prête à l'emploi avec un lien vers cette page.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Texte brut</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Étude de coordination des protections / TCC. OhmZone. Disponible à l'adresse : https://www.ohmzone.space/fr/protection-coordination-calculator.html (consulté le 2026-12-25).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Étude de coordination des protections / TCC. OhmZone. Disponible à l'adresse : https://www.ohmzone.space/fr/protection-coordination-calculator.html (consulté le __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/fr/protection-coordination-calculator.html"&gt;Étude de coordination des protections / TCC — OhmZone&lt;/a&gt;. Consulté le __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-protection-coordination-calculator,
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/fr/protection-coordination-calculator.html" data-oz-cite-copied="Copié dans le presse-papier." data-oz-cite-failed="Échec de la copie — sélectionnez le texte ci-dessus et copiez-le manuellement." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Citer ce calculateur</h2><p data-oz-read="1">Choisissez un format pour copier une citation prête à l'emploi avec un lien vers cette page.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Texte brut</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Étude de coordination des protections / TCC. OhmZone. Disponible à l'adresse : https://www.ohmzone.space/fr/protection-coordination-calculator.html (consulté le 2026-12-25).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Étude de coordination des protections / TCC. OhmZone. Disponible à l'adresse : https://www.ohmzone.space/fr/protection-coordination-calculator.html (consulté le __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/fr/protection-coordination-calculator.html"&gt;Étude de coordination des protections / TCC — OhmZone&lt;/a&gt;. Consulté le __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-protection-coordination-calculator,
   author   = {{OhmZone}},
   title    = {{Étude de coordination des protections / TCC}},
   url      = {https://www.ohmzone.space/fr/protection-coordination-calculator.html},
@@ -961,8 +961,8 @@ function renderChart(d){
   // cable curve
   if(d.cableOn){
     const pts = cableCurve(d.cableMat, d.cableCm, d.cableT1, d.cableT2, iMin, iMax);
-    s += `<path d="${pointsToPath(pts,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#c792ea" stroke-width="2" stroke-dasharray="2 2"/>`;
-    legendItems.push({color:"#c792ea", label:L.legendCable, dash:true});
+    s += `<path d="${pointsToPath(pts,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#7fc4e8" stroke-width="2" stroke-dasharray="2 2"/>`;
+    legendItems.push({color:"#7fc4e8", label:L.legendCable, dash:true});
   }
 
   // device curve
@@ -971,16 +971,16 @@ function renderChart(d){
       const rating = parseFloat($("fuseRating").value)||80;
       const classKey = $("fuseClass").value || "rk5";
       const {melt,clear} = genericFuseCurve(rating, iMin, iMax, classKey);
-      s += `<path d="${pointsToPath(melt,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#3b9eff" stroke-width="2"/>`;
-      s += `<path d="${pointsToPath(clear,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#3b9eff" stroke-width="1.4" stroke-dasharray="3 2"/>`;
-      legendItems.push({color:"#3b9eff", label:L.legendFuseMelt});
-      legendItems.push({color:"#3b9eff", label:L.legendFuseClear, dash:true});
+      s += `<path d="${pointsToPath(melt,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#7fc4e8" stroke-width="2"/>`;
+      s += `<path d="${pointsToPath(clear,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#7fc4e8" stroke-width="1.4" stroke-dasharray="3 2"/>`;
+      legendItems.push({color:"#7fc4e8", label:L.legendFuseMelt});
+      legendItems.push({color:"#7fc4e8", label:L.legendFuseClear, dash:true});
     } else if(d.deviceType==="ul489"){
       const rating = parseFloat($("ul489Rating").value)||80;
       const instMult = parseFloat($("ul489Inst").value)||10;
       const pts = ul489BreakerCurve(rating, instMult, iMin, iMax);
-      s += `<path d="${pointsToPath(pts,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#3b9eff" stroke-width="2"/>`;
-      legendItems.push({color:"#3b9eff", label:L.legendUl489});
+      s += `<path d="${pointsToPath(pts,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#7fc4e8" stroke-width="2"/>`;
+      legendItems.push({color:"#7fc4e8", label:L.legendUl489});
     } else if(d.deviceType==="breaker"){
       const ltPickup = parseFloat($("ltPickup").value)||80;
       const ltBand = parseFloat($("ltBand").value)||8;
@@ -988,18 +988,18 @@ function renderChart(d){
       const stDelay = parseFloat($("stDelay").value)||0.2;
       const instMult = parseFloat($("instPickup").value)||10;
       const pts = genericBreakerCurve(ltPickup, ltBand, stMult, stDelay, instMult);
-      s += `<path d="${pointsToPath(pts,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#3b9eff" stroke-width="2"/>`;
-      legendItems.push({color:"#3b9eff", label:L.legendBreaker});
+      s += `<path d="${pointsToPath(pts,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#7fc4e8" stroke-width="2"/>`;
+      legendItems.push({color:"#7fc4e8", label:L.legendBreaker});
     } else {
       if(state.customPoints.length>=2){
-        s += `<path d="${pointsToPath(state.customPoints,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#3b9eff" stroke-width="2"/>`;
+        s += `<path d="${pointsToPath(state.customPoints,iMin,iMax,tMin,tMax,padL,padT,plotW,plotH)}" fill="none" stroke="#7fc4e8" stroke-width="2"/>`;
       }
       state.customPoints.forEach(p=>{
         const x = xPix(Math.min(Math.max(p.I,iMin),iMax),iMin,iMax,padL,plotW);
         const y = yPix(Math.min(Math.max(p.t,tMin),tMax),tMin,tMax,padT,plotH);
-        s += `<circle cx="${x}" cy="${y}" r="3" fill="#3b9eff"/>`;
+        s += `<circle cx="${x}" cy="${y}" r="3" fill="#7fc4e8"/>`;
       });
-      legendItems.push({color:"#3b9eff", label:L.legendCustom});
+      legendItems.push({color:"#7fc4e8", label:L.legendCustom});
     }
   }
 
@@ -1746,4 +1746,97 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
     navigator.serviceWorker.register('/sw.js').catch(function(){});
   });
 }
-}catch(e){}})();</script></body></html>
+}catch(e){}})();</script><script data-oz-read="">(function(){
+if(window.__ozRead)return;window.__ozRead=1;
+/* 深浅主题判定：body 背景亮度 */
+try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\d.]+/g);
+if(m){var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2]);if(L>150)document.documentElement.classList.add('oz-light');}}catch(e){}
+var ZH=/^zh/.test(document.documentElement.lang||'');
+var LIM=ZH?170:340, TARGET=ZH?120:260;
+var REF=/(?:(?:CEC|NEC|CSA|CCQ)s+)?(?:Rule|règle|Table|Tableau|Article)s+d+(?:[-.]d+)?(?:([A-Z0-9]+))*(?![A-Za-z0-9])|CSA C22.[12](?: No. d+)?(?![A-Za-z0-9])|(?:NFPA|IEEE|IEC|ASHRAE)s+d+(?:[-.]d+)?(?:-d{4})?(?![A-Za-z0-9])|ULs+d+[A-Z]?(?:s+Tables+d+(?:.d+)?)?(?![A-Za-z0-9])|NEMAs+[A-Z0-9][A-Z0-9-]*(?![A-Za-z0-9])|(?:CEC|NEC)s+d{2,3}[-.]d+(?:([A-Z0-9]+))*(?![A-Za-z0-9])|d{3}.d+([A-Z])(?:(d+))?(?![A-Za-z0-9])|d{2}-d{3}(?:(d+))?(?![A-Za-z0-9])|(?:规则|表)s*d+(?:[-.]d+)?(?![A-Za-z0-9])/gi;
+var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,A:1,BUTTON:1,LABEL:1,OPTION:1,TEXTAREA:1,INPUT:1,SELECT:1,SVG:1};
+function highlight(root){
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentElement;while(p&&p!==root){if(SKIP[p.tagName]||p.classList.contains('oz-ref'))return NodeFilter.FILTER_REJECT;p=p.parentElement;}
+    return /\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    REF.lastIndex=0;if(!REF.test(n.nodeValue))return;REF.lastIndex=0;
+    var frag=document.createDocumentFragment(),last=0,mm;
+    while((mm=REF.exec(n.nodeValue))){
+      if(mm.index>last)frag.appendChild(document.createTextNode(n.nodeValue.slice(last,mm.index)));
+      var s=document.createElement('span');s.className='oz-ref';s.textContent=mm[0];frag.appendChild(s);
+      last=mm.index+mm[0].length;
+    }
+    if(last<n.nodeValue.length)frag.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+    n.parentNode.replaceChild(frag,n);
+  });
+}
+function sentences(t){
+  /* 保护小数点与常见缩写，避免误拆 */
+  var p=t.replace(/(\d)\.(\d)/g,'$1\u0001$2').replace(/\b(e\.g|i\.e|p\. ex|approx|fig|No|UL|vs)\./gi,'$1\u0001');
+  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\]]*\s*|[^.!?。！？;；]+$/g)||[p];
+  return parts.map(function(s){return s.replace(/\u0001/g,'.').trim();}).filter(Boolean);
+}
+function chunks(t){
+  var ss=sentences(t),out=[],cur='';
+  ss.forEach(function(s){
+    if(cur&&(cur.length+s.length+1)>TARGET){out.push(cur);cur=s;}
+    else cur=cur?cur+' '+s:s;
+  });
+  if(cur)out.push(cur);
+  return out;
+}
+var SEL='p,li,div.note,div.expl,div.footnote,div.disclaimer,div.top-disclaimer,div.code-note,div.oz-code-note,div.callout,div.hint,div.footer-note,blockquote';
+function process(root){
+  (root.querySelectorAll?root.querySelectorAll(SEL):[]).forEach(function(el){
+    if(el.dataset.ozRead||el.closest('table,nav,header,.oz-langbar'))return;
+    var t=(el.textContent||'').replace(/\s+/g,' ').trim();
+    if(!t)return;
+    /* 引用块：出处/依据类段落 */
+    if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
+      el.classList.add('oz-cite-block');
+    /* 规范层级标注：(1) Subrule / (a) Item / (i) 次级；Informational Note 斜体 */
+    if(/^(d+)/.test(t))el.classList.add('oz-sub1');
+    else if(/^([a-z])/.test(t))el.classList.add('oz-sub2');
+    else if(/^((?:i{1,3}|iv|v))/.test(t))el.classList.add('oz-sub3');
+    if(/^(Informational Note|Note informative|Nota informativa|信息性注释)/i.test(t))el.classList.add('oz-infonote');
+    var plainOnly=!el.querySelector(':scope > :not(br)');
+    if(t.length>LIM&&plainOnly&&!el.classList.contains('callout')){
+      var cs=chunks(t);
+      if(cs.length>1){
+        el.dataset.ozRead='split';
+        if(el.tagName==='LI'){
+          el.textContent='';
+          cs.forEach(function(c){var s=document.createElement('span');s.className='oz-split-in';s.textContent=c;el.appendChild(s);});
+        }else{
+          var frag=document.createDocumentFragment();
+          cs.forEach(function(c,i){
+            var n=el.cloneNode(false);
+            if(i)n.removeAttribute('id');
+            Array.from(n.attributes).forEach(function(a){if(a.name.indexOf('data-')===0)n.removeAttribute(a.name);});n.classList.remove('oz-cite-block');
+            n.classList.add('oz-split');n.dataset.ozRead='split';
+            n.textContent=c;if(i&&!ZH)frag.appendChild(document.createTextNode(' '));frag.appendChild(n);
+          });
+          if(el.classList.contains('oz-cite-block')){var w=document.createElement('div');w.className='oz-cite-block';w.appendChild(frag);el.replaceWith(w);}else el.replaceWith(frag);
+          return;
+        }
+      }
+    }
+    el.dataset.ozRead='1';
+  });
+  document.querySelectorAll(SEL).forEach(function(el){if(!el.closest('table,nav,header'))highlight(el);});
+  document.querySelectorAll('table').forEach(function(tb){
+    var cap=tb.querySelector('caption');
+    if(cap&&/^(Table|Tableau|Tabla|表)s*d/i.test(cap.textContent.trim()))tb.classList.add('oz-booktabs');
+  });
+}
+function run(){try{process(document);}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+var timer=null;
+new MutationObserver(function(ms){
+  var need=false;
+  ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&!(n.classList&&n.classList.contains('oz-ref')))need=true;});});
+  if(!need)return;clearTimeout(timer);timer=setTimeout(run,120);
+}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script></body></html>
