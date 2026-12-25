@@ -135,7 +135,7 @@ body{font-size:15px;line-height:1.6;letter-spacing:.002em}
 label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
 input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 input{padding-right:14px;font-family:var(--mono)}
-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A8B6C6' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 .chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
 .io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
 .io-row label{min-height:2.7em}
@@ -170,7 +170,7 @@ input,select,textarea{background:#0C1524}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#5ec8c0;box-shadow:0 0 0 3px rgba(94,200,192,.22)}
 .res-card{border-top:3px solid #5ec8c0}
 select{padding-right:40px}
-select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235EC8C0' stroke-width='2'/%3E%3C/svg%3E")}
 .pill,.chip{border-radius:999px}
 .search input{border-radius:999px;padding-left:18px}
 *{box-sizing:border-box}
@@ -251,7 +251,7 @@ img,svg{max-width:100%}
 <div><label for="J2" data-en="Driven inertia J2 (kg·m²)" data-fr="Inertie entraînée J2 (kg·m²)" data-zh="被驱动惯量 J2 (kg·m²)" data-es="Inercia accionada J2 (kg·m²)">被驱动惯量 J2 (kg·m²)</label><input id="J2" type="number" step="any" value="2.4" oninput="calc()" inputmode="decimal"></div>
 </div>
 <p class="temp-note" data-en="Service factors here are typical screening estimates. Manufacturers define their own application factors, temperature derating and maximum-torque rules — the catalogue for the chosen coupling governs." data-fr="Les coefficients de service ici sont des estimations typiques de présélection. Chaque fabricant définit ses facteurs d'application, la réduction en température et les règles de couple maximal — le catalogue de l'accouplement choisi gouverne." data-zh="此处工况系数为典型筛查估计。各制造商有自己的应用系数、温度降额与最大扭矩规则——以所选联轴器目录为准。" data-es="Los factores de servicio aquí son estimaciones típicas de evaluación. Cada fabricante define sus factores, reducción por temperatura y reglas de par máximo: gobierna el catálogo del acoplamiento elegido." data-oz-read="1">此处工况系数为典型筛查估计。各制造商有自己的应用系数、温度降额与最大扭矩规则——以所选联轴器目录为准。</p>
-<p class="note" data-en="Worked example (verified): 37 kW at 1780 rpm → T = 198.5 N·m; SF 1.5 → design torque 297.7 N·m, 74.4% of a 400 N·m rating; peak factor 2.5 → 496.2 N·m, 62.0% of the 800 N·m maximum; twist at design torque 0.38° (kt = 45000 N·m/rad); torsional natural frequency 43.6 Hz with J1 = 0.8 and J2 = 2.4 kg·m², 1.47× shaft frequency." data-fr="Exemple vérifié : 37 kW à 1780 tr/min → T = 198,5 N·m; SF 1,5 → couple de calcul 297,7 N·m, 74,4 % d'un nominal de 400 N·m; facteur de pointe 2,5 → 496,2 N·m, 62,0 % du maximum de 800 N·m; torsion au couple de calcul 0,38° (kt = 45000 N·m/rad); fréquence propre de torsion 43,6 Hz avec J1 = 0,8 et J2 = 2,4 kg·m², 1,47× la fréquence d'arbre." data-zh="算例（已验证）：37 kW、1780 rpm → T = 198.5 N·m；SF 1.5 → 设计扭矩 297.7 N·m，为 400 N·m 额定值的 74.4%；峰值系数 2.5 → 496.2 N·m，为 800 N·m 最大值的 62.0%；设计扭矩下扭转角 0.38°（kt = 45000 N·m/rad）；J1 = 0.8、J2 = 2.4 kg·m² 时扭振固有频率 43.6 Hz，为轴频 1.47 倍。" data-es="Ejemplo resuelto (verificado): 37 kW a 1780 rpm → T = 198.5 N·m; SF 1.5 → par de diseño 297.7 N·m, 74.4 % de un nominal de 400 N·m; factor pico 2.5 → 496.2 N·m, 62.0 % del máximo de 800 N·m; torsión al par de diseño 0.38° (kt = 45000 N·m/rad); frecuencia natural torsional 43.6 Hz con J1 = 0.8 y J2 = 2.4 kg·m², 1.47× la frecuencia del eje." data-oz-read="1">算例（已验证）：37 kW、1780 rpm → T = 198.5 N·m；SF 1.5 → 设计扭矩 297.7 N·m，为 400 N·m 额定值的 74.4%；峰值系数 2.5 → 496.2 N·m，为 800 N·m 最大值的 62.0%；设计扭矩下扭转角 0.38°（kt = 45000 N·m/rad）；J1 = 0.8、J2 = 2.4 kg·m² 时扭振固有频率 43.6 Hz，为轴频 1.47 倍。</p></div>
+<p class="note oz-split" data-oz-read="split">算例（已验证）：37 kW、1780 rpm → T = 198.5 N·m； SF 1.5 → 设计扭矩 297.7 N·m，为 400 N·m 额定值的 74.4%；</p><p class="note oz-split" data-oz-read="split">峰值系数 2.5 → 496.2 N·m，为 800 N·m 最大值的 62.0%； 设计扭矩下扭转角 0.38°（kt = 45000 N·m/rad）；</p><p class="note oz-split" data-oz-read="split">J1 = 0.8、J2 = 2.4 kg·m² 时扭振固有频率 43.6 Hz，为轴频 1.47 倍。</p></div>
 <div class="res-card"><h2 data-en="Results" data-fr="Résultats" data-zh="结果" data-es="Resultados">结果</h2>
 <div class="res-hero" id="hero">297.7 <small>N·m design torque</small></div><div id="rows"><div class="res-row"><span class="k">名义扭矩 T</span><span class="v">198.5 N·m</span></div><div class="res-row"><span class="k">设计扭矩 Td = SF·T</span><span class="v">297.7 N·m</span></div><div class="res-row"><span class="k">所需目录额定扭矩</span><span class="v">≥ 297.7 N·m</span></div><div class="res-row"><span class="k">额定扭矩利用率</span><span class="v">74.4 %</span></div><div class="res-row"><span class="k">峰值扭矩</span><span class="v">496.2 N·m</span></div><div class="res-row"><span class="k">最大扭矩利用率</span><span class="v">62.0 %</span></div><div class="res-row"><span class="k">轴孔余量（最大轴孔 − 较大轴径）</span><span class="v">5.0 mm</span></div><div class="res-row"><span class="k">转速利用率</span><span class="v">49.4 %</span></div><div class="res-row"><span class="k">设计扭矩下扭转角</span><span class="v">0.38 °</span></div><div class="res-row"><span class="k">扭振固有频率 fn</span><span class="v">43.6 Hz</span></div><div class="res-row"><span class="k">fn / 轴频</span><span class="v">1.47 ×</span></div></div><div class="warn" id="cplWarn" role="alert"></div><div class="warn" id="keyWarn" role="alert"></div>
 <div class="actions"><button type="button" class="act-btn" id="shareBtn" onclick="shareLink()" data-en="🔗 Share link" data-fr="🔗 Partager le lien" data-zh="🔗 分享链接" data-es="🔗 Compartir enlace">🔗 分享链接</button><button type="button" class="act-btn" id="copyBtn" onclick="copyResult()" data-en="📋 Copy result" data-fr="📋 Copier le résultat" data-zh="📋 复制结果" data-es="📋 Copiar resultado">📋 复制结果</button></div>
@@ -542,7 +542,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }catch(e){}})();</script><script data-oz-read="">(function(){
 if(window.__ozRead)return;window.__ozRead=1;
 /* 深浅主题判定：body 背景亮度 */
-try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\\d.]+/g);
+try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\d.]+/g);
 if(m){var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2]);if(L>150)document.documentElement.classList.add('oz-light');}}catch(e){}
 var ZH=/^zh/.test(document.documentElement.lang||'');
 var LIM=ZH?170:340, TARGET=ZH?120:260;
@@ -551,7 +551,7 @@ var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,A:1,BUTTON:1,LABEL:1,OPTION:1,TEXTAREA:1
 function highlight(root){
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
     var p=n.parentElement;while(p&&p!==root){if(SKIP[p.tagName]||p.classList.contains('oz-ref'))return NodeFilter.FILTER_REJECT;p=p.parentElement;}
-    return /\\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+    return /\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
   var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   nodes.forEach(function(n){
     REF.lastIndex=0;if(!REF.test(n.nodeValue))return;REF.lastIndex=0;
@@ -567,9 +567,9 @@ function highlight(root){
 }
 function sentences(t){
   /* 保护小数点与常见缩写，避免误拆 */
-  var p=t.replace(/(\\d)\\.(\\d)/g,'$1\\u0001$2').replace(/\\b(e\\.g|i\\.e|p\\. ex|approx|fig|No|UL|vs)\\./gi,'$1\\u0001');
-  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\\]]*\\s*|[^.!?。！？;；]+$/g)||[p];
-  return parts.map(function(s){return s.replace(/\\u0001/g,'.').trim();}).filter(Boolean);
+  var p=t.replace(/(\d)\.(\d)/g,'$1\u0001$2').replace(/\b(e\.g|i\.e|p\. ex|approx|fig|No|UL|vs)\./gi,'$1\u0001');
+  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\]]*\s*|[^.!?。！？;；]+$/g)||[p];
+  return parts.map(function(s){return s.replace(/\u0001/g,'.').trim();}).filter(Boolean);
 }
 function chunks(t){
   var ss=sentences(t),out=[],cur='';
@@ -584,12 +584,11 @@ var SEL='p,li,div.note,div.expl,div.footnote,div.disclaimer,div.top-disclaimer,d
 function process(root){
   (root.querySelectorAll?root.querySelectorAll(SEL):[]).forEach(function(el){
     if(el.dataset.ozRead||el.closest('table,nav,header,.oz-langbar'))return;
-    var t=(el.textContent||'').replace(/\\s+/g,' ').trim();
+    var t=(el.textContent||'').replace(/\s+/g,' ').trim();
     if(!t)return;
     /* 引用块：出处/依据类段落 */
     if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)\s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
       el.classList.add('oz-cite-block');
-    /* 规范层级标注：(1) Subrule / (a) Item / (i) 次级；Informational Note 斜体 */
     if(/^\(\d+\)/.test(t))el.classList.add('oz-sub1');
     else if(/^\([a-z]\)/.test(t))el.classList.add('oz-sub2');
     else if(/^\((?:i{1,3}|iv|v)\)/.test(t))el.classList.add('oz-sub3');
