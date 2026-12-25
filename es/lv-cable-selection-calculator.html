@@ -965,7 +965,7 @@ function exportWithBuiltInLayout(d){
   const html = buildReportPageHTML(d, $("includeLedger").checked, $("includeSizesTable").checked, $("includeLogo").checked);
   const doc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
   <head><meta charset="utf-8"><title>LV Equipment Cable Selection</title>
-  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--></head><body>${html}</body></html>`;
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--></head><body>${html}<\/body><\/html>`;
   downloadBlob(doc, "application/msword", "lv_cable_selection.doc");
 }
 $("exportWordBtn").addEventListener("click", ()=>{
@@ -1491,3 +1491,4 @@ new MutationObserver(function(ms){
   if(!need)return;clearTimeout(timer);timer=setTimeout(run,120);
 }).observe(document.documentElement,{childList:true,subtree:true});
 })();</script></body></html>
+<!-- oz-recovery-20261224 cache refresh -->
