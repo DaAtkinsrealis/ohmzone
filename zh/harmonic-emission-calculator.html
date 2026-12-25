@@ -60,7 +60,7 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
   --bg:#080c14; --bg2:#0d1420; --panel:#111a2a; --panel-soft:#0c1220;
   --line:#233350; --line-soft:#182238; --grid-line: rgba(96,140,196,0.09);
   --ink:#e7edf7; --ink-dim:#8497b8; --ink-faint:#516085;
-  --trace:#3b9eff; --trace-soft:#1a3a5c; --gold:#e8b545;
+  --trace:#7fc4e8; --trace-soft:#1a3a5c; --gold:#e8b545;
   --alarm:#ff5d77; --warn:#e3a83b; --radius:2px;
 }
 *{box-sizing:border-box;}
@@ -70,7 +70,7 @@ body{background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),line
 a{color:var(--trace);}
 input:focus-visible, select:focus-visible, button:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
 .lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:10px;right:12px;z-index:9999;}
-.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#a8b6c6;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
 .lang-switch button.active, .lang-switch a.active {background:var(--trace);color:#04120f;font-weight:700;}
 
 .titleblock{border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(17,26,42,.9),rgba(13,20,32,.7));padding:18px 22px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between;}
@@ -184,7 +184,7 @@ footer.note b{color:var(--ink-dim);}
 /* OhmZone aesthetic unification 2026-12-19 */
 .diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
 .diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
-:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#5ec8c0;--text:#EAF0F7;--text-2:#d6dee8;--muted:#a8b6c6}
 body{font-size:15px;line-height:1.6;letter-spacing:.002em}
 .panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
 .sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
@@ -217,14 +217,14 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .grid,.form-grid,.fields{gap:20px 24px}
 label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
 h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
-.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#d6dee8)}
 .res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
 .res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
-.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.note,.info,.callout{background:rgba(94,200,192,.07);border:1px solid rgba(94,200,192,.22);border-radius:12px;padding:14px 16px}
 .warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
 input,select,textarea{background:#0C1524}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
-.res-card{border-top:3px solid #2DD4EE}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#5ec8c0;box-shadow:0 0 0 3px rgba(94,200,192,.22)}
+.res-card{border-top:3px solid #5ec8c0}
 select{padding-right:40px}
 select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
 .pill,.chip{border-radius:999px}
@@ -235,25 +235,25 @@ img,svg{max-width:100%}
 <script defer="" src="/_vercel/insights/script.js"></script>
 <!--seo20261220--><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}body{position:relative}.oz-back{position:absolute!important;top:10px;left:12px;z-index:999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,.92);border:1px solid #234261;border-radius:14px;padding:6px 12px;text-decoration:none;white-space:nowrap}.oz-langbar{position:absolute!important;top:10px;right:12px;z-index:999;background:rgba(15,32,54,.92);border:1px solid #2f5678;border-radius:16px;padding:3px;white-space:nowrap}body.oz-navpad{padding-top:54px!important}svg,img,canvas{max-width:100%}svg{height:auto}@media(max-width:760px){.oz-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}button,input,select{min-height:36px}}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><style data-oz-top6-style="">.oz-top6{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.65}.oz-top6 h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-top6 h3{margin:16px 0 4px;font-size:.98rem;line-height:1.35}.oz-top6 p{margin:0 0 10px;overflow-wrap:break-word}</style><script type="application/ld+json" data-oz-structured="software">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"谐波发射评估","description":"按 CSA C61000-3-6 / Hydro-Québec C.25-01 的谐波发射评估：公共连接点的 THD_I 与 THD_U。","abstract":"按 CSA C61000-3-6 / Hydro-Québec C.25-01 的谐波发射评估：公共连接点的 THD_I 与 THD_U。","url":"https://www.ohmzone.space/zh/harmonic-emission-calculator.html","inLanguage":"zh-CN","applicationCategory":"EngineeringApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"OhmZone","url":"https://www.ohmzone.space/"},"creditText":"OhmZone","dateModified":"2026-12-22"}</script><script type="application/ld+json" data-oz-structured="faq">{"@context":"https://schema.org","@type":"FAQPage","url":"https://www.ohmzone.space/zh/harmonic-emission-calculator.html","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"THD_I 与 TDD 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"THD_I 是谐波电流占设备基波电流 I₁ 的百分比，TDD 是同一谐波电流占装置额定电流 Ir 的百分比。两者只在 I₁ = Ir 时相等，如算例所示。发射限值通常按 Ir 给出，所以大容量供电上的小变频器可以 THD_I 很高而 TDD 很低。"}},{"@type":"Question","name":"为什么 Scc/Sr 比值重要？","acceptedAnswer":{"@type":"Answer","text":"它表示电网相对于装置的刚度。Scc/Sr 越高，同一谐波电流在 PCC 造成的电压畸变越小，CSA C61000-3-6 与 Hydro-Québec C.25-01 口径允许的发射百分比也越高。务必用最小短路容量校核最不利工况，不能只看一般水平。"}},{"@type":"Question","name":"本页能用于向 Hydro-Québec 提交合规文件吗？","acceptedAnswer":{"@type":"Answer","text":"不能。本页只是用 CSA C61000-3-6 叠加律与线性阻抗模型 X = hX₁ 的筛选估算。合规提交需要电网谐波阻抗数据、背景畸变实测值，以及 Hydro-Québec 为项目下发的限值表。"}}]}</script><style data-oz-structured-style="">.oz-conclusion{font-size:1.02em;line-height:1.55;margin:6px 0 14px;opacity:.94;max-width:1100px}</style><style data-oz-retention-style="">
 .oz-favbar{margin:10px 0 4px}
-.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
-.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
-.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
-.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#2DD4EE));outline-offset:2px}
+.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
+.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
+.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#5ec8c0));outline-offset:2px}
 .oz-retention{margin:36px 0 0;border-top:1px solid var(--panel-border,var(--line,#22344E));padding-top:20px;font-family:'Inter',sans-serif}
 .oz-retention h2{font-size:17px;margin:0 0 4px;color:var(--text-primary,var(--text,#EAF0F7))}
 .oz-ret-group{margin:14px 0 0}
-.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#8CA3BB));margin:0 0 8px}
+.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#a8b6c6));margin:0 0 8px}
 .oz-ret-chips{display:flex;flex-wrap:wrap;gap:8px}
-.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
-.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
-.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#B7C6D8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
+.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
+.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#d6dee8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
 .oz-ret-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
-.oz-ret-install{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
+.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-install{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
 @media (max-width:680px){.oz-fav-btn,.oz-ret-chip{font-size:12px;padding:6px 12px}}
-</style></head>
+</style><style data-oz-read-style="">.oz-ref{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:1em;font-weight:700;color:#9fd0ff;white-space:nowrap}html.oz-light .oz-ref{color:#0b4f7a}.oz-cite-block{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:.97em;line-height:1.6;color:#d6dee8;background:#171e29;border:1px solid #2b3a4d;border-left:3px solid #5ea8d3;padding:12px 16px;border-radius:2px;text-align:justify;hyphens:auto}html.oz-light .oz-cite-block{color:#1f2937;background:#fbfaf7;border-color:#d8d2c4;border-left-color:#0b5fa5}.oz-cite-block p,.oz-cite-block li{line-height:1.6}.oz-cite-block .oz-hang{padding-left:1.6em;text-indent:-1.6em}.oz-cite-block .oz-sub1{padding-left:1.6em}.oz-cite-block .oz-sub2{padding-left:3.2em}.oz-cite-block .oz-sub3{padding-left:4.8em}.oz-infonote{font-style:italic;font-size:.92em}.oz-cite-block table,table.oz-booktabs{border-collapse:collapse;border-top:2px solid currentColor;border-bottom:2px solid currentColor;background:transparent}.oz-cite-block th,table.oz-booktabs th{border-bottom:1px solid currentColor;font-weight:700;text-align:left;padding:4px 8px;background:transparent}.oz-cite-block td,table.oz-booktabs td{border:none;padding:3px 8px;background:transparent}.oz-cite-block caption,table.oz-booktabs caption{font-weight:700;text-align:left;padding:4px 0;caption-side:top}@media(max-width:760px){.oz-cite-block{text-align:left;hyphens:none}}.oz-split{line-height:1.68!important}.oz-split{border:none!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}.oz-split+.oz-split{margin-top:max(.6em,10px)!important}main p,main li,article p,article li,section p,section li{line-height:1.68}li>.oz-split-in{display:block;line-height:1.68}li>.oz-split-in+.oz-split-in{margin-top:.5em}@media(max-width:760px){.oz-cite-block{padding:8px 10px}}@media print{.oz-ref{background:none;border:none;padding:0}}</style></head>
 <body class="oz-navpad">
-<a href="/zh/" class="no-print oz-back" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
+<a href="/zh/" class="no-print oz-back" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#a8b6c6;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
 <div class="lang-switch no-print oz-langbar">
   <a id="btn-en" class="" href="/harmonic-emission-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
   <a id="btn-fr" href="/fr/harmonic-emission-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" class="active" href="/zh/harmonic-emission-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" aria-current="true">中文</a><a id="btn-es" href="/es/harmonic-emission-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
@@ -263,8 +263,8 @@ img,svg{max-width:100%}
   <div class="brand">
     <div class="mark">THD</div>
     <div>
-      <h1 id="titleH1">谐波发射评估</h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="谐波发射评估">☆ 加入收藏</button></div><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">最后更新：<time datetime="2026-12-22">2026-12-22</time></p><p class="oz-conclusion" data-oz-conclusion="" data-no-autosave="">按 CSA C61000-3-6 / Hydro-Québec C.25-01 的谐波发射评估：公共连接点的 THD_I 与 THD_U。</p>
-      <div class="sub" id="titleSub">初步谐波电流发射 &amp; PCC 电压畸变 — CSA C61000-3-6 / Hydro-Québec C.25-01</div><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p>常与<a href="/zh/battery-sizing-calculator.html">电池组选型计算</a>、<a href="/zh/cable-ampacity-calculator.html">电缆载流量 — 查询与修正</a>、<a href="/zh/cable-tray-calculator.html">电缆桥架填充</a>、<a href="/zh/conduit-fill-calculator.html">导管填充率计算器</a>配合使用。 相邻校核可看<a href="/zh/generator-motor-starting-calculator.html">发电机与变压器最大直接启动电机 HP</a>、<a href="/zh/grounding-calculator.html">接地系统设计——IEEE 80-2013</a>、<a href="/zh/load-diagram.html">工厂负荷单线图</a>。</p></section>
+      <h1 id="titleH1">谐波发射评估</h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="谐波发射评估">☆ 加入收藏</button></div><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="" data-oz-read="1">最后更新：<time datetime="2026-12-22">2026-12-22</time></p><p class="oz-conclusion" data-oz-conclusion="" data-no-autosave="" data-oz-read="1">按 CSA C61000-3-6 / Hydro-Québec C.25-01 的谐波发射评估：公共连接点的 THD_I 与 THD_U。</p>
+      <div class="sub" id="titleSub">初步谐波电流发射 &amp; PCC 电压畸变 — CSA C61000-3-6 / Hydro-Québec C.25-01</div><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p data-oz-read="1">常与<a href="/zh/battery-sizing-calculator.html">电池组选型计算</a>、<a href="/zh/cable-ampacity-calculator.html">电缆载流量 — 查询与修正</a>、<a href="/zh/cable-tray-calculator.html">电缆桥架填充</a>、<a href="/zh/conduit-fill-calculator.html">导管填充率计算器</a>配合使用。 相邻校核可看<a href="/zh/generator-motor-starting-calculator.html">发电机与变压器最大直接启动电机 HP</a>、<a href="/zh/grounding-calculator.html">接地系统设计——IEEE 80-2013</a>、<a href="/zh/load-diagram.html">工厂负荷单线图</a>。</p></section>
     </div>
   </div>
   <div class="stamp">
@@ -275,7 +275,7 @@ img,svg{max-width:100%}
   </div>
 </div>
 
-<div class="top-disclaimer no-print">
+<div class="top-disclaimer no-print" data-oz-read="1">
   <b id="topDiscB">仅为初步评估。</b> <span id="topDiscTxt">本工具使用 CSA C61000-3-6 谐波求和定律和线性（X = hX₁）系统阻抗模型，进行简化的、每次数单一频率的发射和电压畸变估算。它不能替代 Hydro-Québec 为实际合规提交所要求的电网谐波阻抗数据、背景畸变测量和详细频率扫描研究——也不能替代 HQ 或适用 CSA 标准为您的连接点提供的具体逐次谐波限值表。所示默认限值为常用的代表性公布数值，在用于合规目的之前，必须替换为您项目实际发布的数值。</span>
 </div>
 
@@ -298,7 +298,7 @@ img,svg{max-width:100%}
         <label class="field"><b id="lblStandard">控制标准</b>
           <select id="stdSel"><option value="hq_dist">Hydro-Québec 配电（C.25-01）</option><option value="hq_trans">Hydro-Québec 输电（排放限值）</option><option value="csa">CSA C61000-3-6（通用方法）</option><option value="ieee519">IEEE 519（参考，非 HQ 辖区）</option></select>
         </label>
-        <div class="hint" id="hintStandard">CSA C61000-3-6 和 Hydro-Québec 自身文件（配电用 C.25-01，高压用输电发射限值文件）是密切相关的方法——HQ 通常发布项目特定的限值和阻抗数据，其优先于本工具中的通用表格。</div>
+        <div class="hint" id="hintStandard" data-oz-read="1">CSA C61000-3-6 和 Hydro-Québec 自身文件（配电用 C.25-01，高压用输电发射限值文件）是密切相关的方法——HQ 通常发布项目特定的限值和阻抗数据，其优先于本工具中的通用表格。</div>
         <div class="row2">
           <label class="field"><b id="lblPccV">PCC 电压 (V，线间)</b>
             <div class="seg" id="pccVUnitSeg">
@@ -326,7 +326,7 @@ img,svg{max-width:100%}
         <label class="field"><b id="lblSr">安装额定功率，S<sub>r</sub> (kVA)</b>
           <input type="number" id="sr" value="2000" min="1">
         </label>
-        <div class="hint" id="hintStep1">Scc/Sr 是按 CSA C61000-3-6 决定允许发射水平的关键比值——系统越强（相对于装置的 Scc 越高），允许负荷发射的百分比越高。主要评估请用一般（典型运行）短路水平，并用最小水平校核最不利情况。</div>
+        <div class="hint" id="hintStep1" data-oz-read="1">Scc/Sr 是按 CSA C61000-3-6 决定允许发射水平的关键比值——系统越强（相对于装置的 Scc 越高），允许负荷发射的百分比越高。主要评估请用一般（典型运行）短路水平，并用最小水平校核最不利情况。</div>
       </div>
     </div>
 
@@ -355,7 +355,7 @@ img,svg{max-width:100%}
         <button class="add-btn" id="addDeviceBtn">+ <span id="addDeviceTxt">添加装置</span></button>
         <div id="devWarn" class="hint" role="alert" style="color:var(--alarm,#ff5d77);"></div>
         <div id="deviceList" style="display:flex;flex-direction:column;gap:6px;"><div class="empty-note">尚未添加设备 — 选择预设，输入 I₁，然后点击添加设备。 <button type="button" class="example-btn" style="margin-left:8px;vertical-align:middle" onclick="document.getElementById('loadExample').click()">▸ 加载算例</button></div></div>
-        <div class="hint" id="hintStep2">预设值为常见变流器拓扑的代表性/典型频谱——正式合规提交时务必替换为制造商数据表的实际频谱。多个设备按谐波次数采用 CSA C61000-3-6 求和定律合并（h&lt;5 时算术求和，5–10 时指数 1.4，h&gt;10 时 RMS）。</div>
+        <div class="hint" id="hintStep2" data-oz-read="1">预设值为常见变流器拓扑的代表性/典型频谱——正式合规提交时务必替换为制造商数据表的实际频谱。多个设备按谐波次数采用 CSA C61000-3-6 求和定律合并（h&lt;5 时算术求和，5–10 时指数 1.4，h&gt;10 时 RMS）。</div>
       </div>
     </div>
 
@@ -373,11 +373,11 @@ img,svg{max-width:100%}
             <button data-v="occasional" data-oz-en="偶发（≤1% 时间）">偶发（≤1% 时间）</button>
           </div>
         </label>
-        <div class="hint" id="hintCondition">“一般”条件适用于大部分运行时间。“偶发”条件（按典型的 HQ/CSA 做法，出现时间 ≤1%）允许较高的发射水平 — 通常为一般限值的 ×1.5。</div>
+        <div class="hint" id="hintCondition" data-oz-read="1">“一般”条件适用于大部分运行时间。“偶发”条件（按典型的 HQ/CSA 做法，出现时间 ≤1%）允许较高的发射水平 — 通常为一般限值的 ×1.5。</div>
         <label class="field"><b id="lblBackgroundThdu">PCC 处背景电压 THD，如已知 (%)</b>
           <input type="number" id="backgroundThdu" value="0" min="0" max="20" step="0.1">
         </label>
-        <div class="hint" id="hintStep3">背景畸变（来自系统中已有的其他用户/源）会叠加到您的装置在 PCC 处的贡献上——HQ 测量数据是权威来源；未知时留 0，但请注意这会低估真实 THDU。</div>
+        <div class="hint" id="hintStep3" data-oz-read="1">背景畸变（来自系统中已有的其他用户/源）会叠加到您的装置在 PCC 处的贡献上——HQ 测量数据是权威来源；未知时留 0，但请注意这会低估真实 THDU。</div>
       </div>
     </div>
 
@@ -394,7 +394,7 @@ img,svg{max-width:100%}
         <label class="field"><b id="lblQc">电容器组额定容量 (kVAR)</b>
           <input type="number" id="qc" value="500" min="0" step="10">
         </label>
-        <div class="hint" id="hintStep4">电容器组与系统感抗在 hr ≈ √(Scc/Qc) 处形成并联谐振电路。若该次数附近存在显著谐波电流，产生的电压放大可能很严重——这仅是初步筛选检查。</div>
+        <div class="hint" id="hintStep4" data-oz-read="1">电容器组与系统感抗在 hr ≈ √(Scc/Qc) 处形成并联谐振电路。若该次数附近存在显著谐波电流，产生的电压放大可能很严重——这仅是初步筛选检查。</div>
       </div>
     </div>
 
@@ -426,7 +426,7 @@ img,svg{max-width:100%}
 
     <div class="panel">
       <div class="panel-head"><h2 id="spectrumTitle">谐波频谱与限值</h2><span class="tag" id="spectrumTag">在 PCC 处计算的 I<sub>h</sub> 与限值表比较</span></div>
-      <div class="spectrum-wrap"><svg id="spectrumChart" viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg"><line x1="44" y1="220" x2="708" y2="220" stroke="#1d2a42" stroke-width="1"></line><text x="38" y="223.5" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">0</text><line x1="44" y1="121" x2="708" y2="121" stroke="#1d2a42" stroke-width="1"></line><text x="38" y="124.5" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">3</text><line x1="44" y1="22" x2="708" y2="22" stroke="#1d2a42" stroke-width="1"></line><text x="38" y="25.5" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">6</text><line x1="44" y1="22" x2="44" y2="220" stroke="#516085" stroke-width="1"></line><line x1="44" y1="220" x2="708" y2="220" stroke="#516085" stroke-width="1"></line><rect x="58.8123076923077" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="55.8123076923077" y1="154" x2="83.2646153846154" y2="154" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="69.53846153846155" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h2</text><rect x="109.88923076923076" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="106.88923076923076" y1="121" x2="134.34153846153845" y2="121" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="120.61538461538461" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h3</text><rect x="160.96615384615384" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="157.96615384615384" y1="22" x2="185.41846153846151" y2="22" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="171.69230769230768" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h5</text><rect x="212.04307692307694" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="209.04307692307694" y1="55" x2="236.4953846153846" y2="55" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="222.76923076923077" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h7</text><rect x="263.11999999999995" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="260.11999999999995" y1="170.5" x2="287.5723076923077" y2="170.5" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="273.8461538461538" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h9</text><rect x="314.19692307692304" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="311.19692307692304" y1="121" x2="338.64923076923077" y2="121" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="324.9230769230769" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h11</text><rect x="365.27384615384614" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="362.27384615384614" y1="137.5" x2="389.72615384615386" y2="137.5" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="376" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h13</text><rect x="416.35076923076923" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="413.35076923076923" y1="203.5" x2="440.80307692307696" y2="203.5" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="427.0769230769231" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h15</text><rect x="467.42769230769227" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="464.42769230769227" y1="170.5" x2="491.88" y2="170.5" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="478.15384615384613" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h17</text><rect x="518.5046153846155" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="515.5046153846155" y1="187" x2="542.9569230769231" y2="187" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="529.2307692307693" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h19</text><rect x="569.5815384615385" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="566.5815384615385" y1="210.1" x2="594.0338461538461" y2="210.1" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="580.3076923076923" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h21</text><rect x="620.6584615384616" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="617.6584615384616" y1="196.9" x2="645.1107692307692" y2="196.9" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="631.3846153846154" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h23</text><rect x="671.7353846153846" y="220" width="21.45230769230769" height="0" fill="#3b9eff" fill-opacity="0.85"></rect><line x1="668.7353846153846" y1="203.5" x2="696.1876923076923" y2="203.5" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="682.4615384615385" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h25</text><text x="44" y="14" font-family="IBM Plex Mono" font-size="10" fill="#516085">% of Ir</text></svg></div>
+      <div class="spectrum-wrap"><svg id="spectrumChart" viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg"><line x1="44" y1="220" x2="708" y2="220" stroke="#1d2a42" stroke-width="1"></line><text x="38" y="223.5" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">0</text><line x1="44" y1="121" x2="708" y2="121" stroke="#1d2a42" stroke-width="1"></line><text x="38" y="124.5" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">3</text><line x1="44" y1="22" x2="708" y2="22" stroke="#1d2a42" stroke-width="1"></line><text x="38" y="25.5" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">6</text><line x1="44" y1="22" x2="44" y2="220" stroke="#516085" stroke-width="1"></line><line x1="44" y1="220" x2="708" y2="220" stroke="#516085" stroke-width="1"></line><rect x="58.8123076923077" y="220" width="21.45230769230769" height="0" fill="#7fc4e8" fill-opacity="0.85"></rect><line x1="55.8123076923077" y1="154" x2="83.2646153846154" y2="154" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="69.53846153846155" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h2</text><rect x="109.88923076923076" y="220" width="21.45230769230769" height="0" fill="#7fc4e8" fill-opacity="0.85"></rect><line x1="106.88923076923076" y1="121" x2="134.34153846153845" y2="121" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="120.61538461538461" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h3</text><rect x="160.96615384615384" y="220" width="21.45230769230769" height="0" fill="#7fc4e8" fill-opacity="0.85"></rect><line x1="157.96615384615384" y1="22" x2="185.41846153846151" y2="22" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="171.69230769230768" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h5</text><rect x="212.04307692307694" y="220" width="21.45230769230769" height="0" fill="#7fc4e8" fill-opacity="0.85"></rect><line x1="209.04307692307694" y1="55" x2="236.4953846153846" y2="55" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="222.76923076923077" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h7</text><rect x="263.11999999999995" y="220" width="21.45230769230769" height="0" fill="#7fc4e8" fill-opacity="0.85"></rect><line x1="260.11999999999995" y1="170.5" x2="287.5723076923077" y2="170.5" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="273.8461538461538" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h9</text><rect x="314.19692307692304" y="220" width="21.45230769230769" height="0" fill="#7fc4e8" fill-opacity="0.85"></rect><line x1="311.19692307692304" y1="121" x2="338.64923076923077" y2="121" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="324.9230769230769" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h11</text><rect x="365.27384615384614" y="220" width="21.45230769230769" height="0" fill="#7fc4e8" fill-opacity="0.85"></rect><line x1="362.27384615384614" y1="137.5" x2="389.72615384615386" y2="137.5" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="376" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h13</text><rect x="416.35076923076923" y="220" width="21.45230769230769" height="0" fill="#7fc4e8" fill-opacity="0.85"></rect><line x1="413.35076923076923" y1="203.5" x2="440.80307692307696" y2="203.5" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="427.0769230769231" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h15</text><rect x="467.42769230769227" y="220" width="21.45230769230769" height="0" fill="#7fc4e8" fill-opacity="0.85"></rect><line x1="464.42769230769227" y1="170.5" x2="491.88" y2="170.5" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="478.15384615384613" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h17</text><rect x="518.5046153846155" y="220" width="21.45230769230769" height="0" fill="#7fc4e8" fill-opacity="0.85"></rect><line x1="515.5046153846155" y1="187" x2="542.9569230769231" y2="187" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="529.2307692307693" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h19</text><rect x="569.5815384615385" y="220" width="21.45230769230769" height="0" fill="#7fc4e8" fill-opacity="0.85"></rect><line x1="566.5815384615385" y1="210.1" x2="594.0338461538461" y2="210.1" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="580.3076923076923" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h21</text><rect x="620.6584615384616" y="220" width="21.45230769230769" height="0" fill="#7fc4e8" fill-opacity="0.85"></rect><line x1="617.6584615384616" y1="196.9" x2="645.1107692307692" y2="196.9" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="631.3846153846154" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h23</text><rect x="671.7353846153846" y="220" width="21.45230769230769" height="0" fill="#7fc4e8" fill-opacity="0.85"></rect><line x1="668.7353846153846" y1="203.5" x2="696.1876923076923" y2="203.5" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"></line><text x="682.4615384615385" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h25</text><text x="44" y="14" font-family="IBM Plex Mono" font-size="10" fill="#516085">% of Ir</text></svg></div>
     </div>
 
     <div class="panel no-print" style="border:none;background:transparent;">
@@ -455,7 +455,7 @@ img,svg{max-width:100%}
           <input type="file" id="templateFile" accept=".docx" style="display:none;" aria-label="选择文件 (.docx)">
         </div>
         <div id="templateStatus" style="font-size:11px;color:var(--trace);margin-top:4px;"></div>
-        <div class="hint" id="hintUploadTemplate" style="margin-top:6px;">上传您公司的 Word 模板，用其为导出文件加品牌。模板必须包含与所示完全一致的纯文本占位符：{tag} {standard} {date} {pccV} {voltClass} {sccGen} {sr} {condition} {thdi} {tdd} {thdiLimit} {thdu} {thduLimit} {sccRatio} {worstOrder} {resonanceOrder} {result}。每个标签须一气呵成地输入，不得中断——Word 的自动更正/拼写检查可能把标签拆分到多个内部文本段中。</div>
+        <div class="hint" id="hintUploadTemplate" style="margin-top:6px;" data-oz-read="1">上传您公司的 Word 模板，用其为导出文件加品牌。模板必须包含与所示完全一致的纯文本占位符：{tag} {standard} {date} {pccV} {voltClass} {sccGen} {sr} {condition} {thdi} {tdd} {thdiLimit} {thdu} {thduLimit} {sccRatio} {worstOrder} {resonanceOrder} {result}。每个标签须一气呵成地输入，不得中断——Word 的自动更正/拼写检查可能把标签拆分到多个内部文本段中。</div>
       </div>
     </div>
 
@@ -571,7 +571,7 @@ Scc 最小时的最不利 THDU (110.0 MVA) = 0.00%</div><div class="cite">这使
   </div>
 </div>
 
-<section data-oz-top6="" class="oz-top6"><h2>数字算例</h2><p>一台无线路电抗器的 6 脉冲变频器，基波电流 I₁ = 100 A，预设频谱 h5 = 38%、h7 = 15%、h11 = 9%、h13 = 6%、h17 = 4%、h19 = 3%、h23 = 2%、h25 = 1.5%（占 I₁）。THD_I = √(38² + 15² + 9² + 6² + 4² + 3² + 2² + 1.5²) = 42.6%。PCC 为 25 kV、装置额定功率 Sr = 4 330 kVA 时，Ir = 4 330 / (√3 × 25) = 100 A，故 TDD 同为 Ir 的 42.6%。短路容量 Scc = 150 MVA 时 Scc/Sr = 34.6、Isc = 3 464 A；由 U_h ≈ h·I_h/Isc 得 h5 = 5.48%、h7 = 3.03%、h11 = 2.86%，方和根 THD_U = 7.87%。Scc 最小值 110 MVA 时同一发射量 THD_U = 7.87% × 150/110 = 10.74%。在上方输入这些数值即可复现；页面限值表为代表值，须换成项目实际下发的 Hydro-Québec / CSA 表格。</p><h2>常见问题</h2><h3>THD_I 与 TDD 有什么区别？</h3><p>THD_I 是谐波电流占设备基波电流 I₁ 的百分比，TDD 是同一谐波电流占装置额定电流 Ir 的百分比。两者只在 I₁ = Ir 时相等，如算例所示。发射限值通常按 Ir 给出，所以大容量供电上的小变频器可以 THD_I 很高而 TDD 很低。</p><h3>为什么 Scc/Sr 比值重要？</h3><p>它表示电网相对于装置的刚度。Scc/Sr 越高，同一谐波电流在 PCC 造成的电压畸变越小，CSA C61000-3-6 与 Hydro-Québec C.25-01 口径允许的发射百分比也越高。务必用最小短路容量校核最不利工况，不能只看一般水平。</p><h3>本页能用于向 Hydro-Québec 提交合规文件吗？</h3><p>不能。本页只是用 CSA C61000-3-6 叠加律与线性阻抗模型 X = hX₁ 的筛选估算。合规提交需要电网谐波阻抗数据、背景畸变实测值，以及 Hydro-Québec 为项目下发的限值表。</p></section><section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/harmonic-emission-calculator.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p>选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">谐波发射评估。OhmZone。依据：CSA C61000-3-6, Hydro-Québec C.25-01。网址：https://www.ohmzone.space/zh/harmonic-emission-calculator.html（访问日期：2026-12-25）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">谐波发射评估。OhmZone。依据：CSA C61000-3-6, Hydro-Québec C.25-01。网址：https://www.ohmzone.space/zh/harmonic-emission-calculator.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/harmonic-emission-calculator.html"&gt;谐波发射评估 — OhmZone&lt;/a&gt;。依据：CSA C61000-3-6, Hydro-Québec C.25-01。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-harmonic-emission-calculator,
+<section data-oz-top6="" class="oz-top6"><h2>数字算例</h2><p data-oz-read="1">一台无线路电抗器的 6 脉冲变频器，基波电流 I₁ = 100 A，预设频谱 h5 = 38%、h7 = 15%、h11 = 9%、h13 = 6%、h17 = 4%、h19 = 3%、h23 = 2%、h25 = 1.5%（占 I₁）。THD_I = √(38² + 15² + 9² + 6² + 4² + 3² + 2² + 1.5²) = 42.6%。PCC 为 25 kV、装置额定功率 Sr = 4 330 kVA 时，Ir = 4 330 / (√3 × 25) = 100 A，故 TDD 同为 Ir 的 42.6%。短路容量 Scc = 150 MVA 时 Scc/Sr = 34.6、Isc = 3 464 A；由 U_h ≈ h·I_h/Isc 得 h5 = 5.48%、h7 = 3.03%、h11 = 2.86%，方和根 THD_U = 7.87%。Scc 最小值 110 MVA 时同一发射量 THD_U = 7.87% × 150/110 = 10.74%。在上方输入这些数值即可复现；页面限值表为代表值，须换成项目实际下发的 Hydro-Québec / CSA 表格。</p><h2>常见问题</h2><h3>THD_I 与 TDD 有什么区别？</h3><p data-oz-read="1">THD_I 是谐波电流占设备基波电流 I₁ 的百分比，TDD 是同一谐波电流占装置额定电流 Ir 的百分比。两者只在 I₁ = Ir 时相等，如算例所示。发射限值通常按 Ir 给出，所以大容量供电上的小变频器可以 THD_I 很高而 TDD 很低。</p><h3>为什么 Scc/Sr 比值重要？</h3><p data-oz-read="1">它表示电网相对于装置的刚度。Scc/Sr 越高，同一谐波电流在 PCC 造成的电压畸变越小，CSA C61000-3-6 与 Hydro-Québec C.25-01 口径允许的发射百分比也越高。务必用最小短路容量校核最不利工况，不能只看一般水平。</p><h3>本页能用于向 Hydro-Québec 提交合规文件吗？</h3><p data-oz-read="1">不能。本页只是用 CSA C61000-3-6 叠加律与线性阻抗模型 X = hX₁ 的筛选估算。合规提交需要电网谐波阻抗数据、背景畸变实测值，以及 Hydro-Québec 为项目下发的限值表。</p></section><section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/harmonic-emission-calculator.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p data-oz-read="1">选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">谐波发射评估。OhmZone。依据：CSA C61000-3-6, Hydro-Québec C.25-01。网址：https://www.ohmzone.space/zh/harmonic-emission-calculator.html（访问日期：2026-12-25）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">谐波发射评估。OhmZone。依据：CSA C61000-3-6, Hydro-Québec C.25-01。网址：https://www.ohmzone.space/zh/harmonic-emission-calculator.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/harmonic-emission-calculator.html"&gt;谐波发射评估 — OhmZone&lt;/a&gt;。依据：CSA C61000-3-6, Hydro-Québec C.25-01。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-harmonic-emission-calculator,
   author   = {{OhmZone}},
   title    = {{谐波发射评估}},
   url      = {https://www.ohmzone.space/zh/harmonic-emission-calculator.html},
@@ -1000,7 +1000,7 @@ function renderSpectrumChart(d){
   d.rows.forEach((r,i)=>{
     const cx = padL + plotW*(i+0.5)/n;
     const barIh = y(r.pctOfIr), barLim = y(r.limitApplied);
-    const color = r.ok ? "#3b9eff" : "#ff5d77";
+    const color = r.ok ? "#7fc4e8" : "#ff5d77";
     s += `<rect x="${cx-bw/2}" y="${barIh}" width="${bw}" height="${(padT+plotH)-barIh}" fill="${color}" fill-opacity="0.85"/>`;
     s += `<line x1="${cx-bw/2-3}" y1="${barLim}" x2="${cx+bw/2+3}" y2="${barLim}" stroke="#e8b545" stroke-width="1.6" stroke-dasharray="3 2"/>`;
     s += `<text x="${cx}" y="${padT+plotH+17}" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8497b8">h${r.h}</text>`;
@@ -1711,4 +1711,97 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
     navigator.serviceWorker.register('/sw.js').catch(function(){});
   });
 }
-}catch(e){}})();</script></body></html>
+}catch(e){}})();</script><script data-oz-read="">(function(){
+if(window.__ozRead)return;window.__ozRead=1;
+/* 深浅主题判定：body 背景亮度 */
+try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\\d.]+/g);
+if(m){var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2]);if(L>150)document.documentElement.classList.add('oz-light');}}catch(e){}
+var ZH=/^zh/.test(document.documentElement.lang||'');
+var LIM=ZH?170:340, TARGET=ZH?120:260;
+var REF=/\b(?:(?:CEC|NEC|CSA|CCQ)\s+)?(?:Rule|règle|Table|Tableau|Article)\s+\d+(?:[-.]\d+)?(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\bCSA C22\.[12](?: No\. \d+)?(?![A-Za-z0-9])|\b(?:NFPA|IEEE|IEC|ASHRAE)\s+\d+(?:[-.]\d+)?(?:-\d{4})?(?![A-Za-z0-9])|\bUL\s+\d+[A-Z]?(?:\s+Table\s+\d+(?:\.\d+)?)?(?![A-Za-z0-9])|\bNEMA\s+[A-Z0-9][A-Z0-9-]*(?![A-Za-z0-9])|\b(?:CEC|NEC)\s+\d{2,3}[-.]\d+(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\b\d{3}\.\d+\([A-Z]\)(?:\(\d+\))?(?![A-Za-z0-9])|\b\d{2}-\d{3}(?:\(\d+\))?(?![A-Za-z0-9])|(?:规则|表)\s*\d+(?:[-.]\d+)?(?![A-Za-z0-9])/gi;
+var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,A:1,BUTTON:1,LABEL:1,OPTION:1,TEXTAREA:1,INPUT:1,SELECT:1,SVG:1};
+function highlight(root){
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentElement;while(p&&p!==root){if(SKIP[p.tagName]||p.classList.contains('oz-ref'))return NodeFilter.FILTER_REJECT;p=p.parentElement;}
+    return /\\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    REF.lastIndex=0;if(!REF.test(n.nodeValue))return;REF.lastIndex=0;
+    var frag=document.createDocumentFragment(),last=0,mm;
+    while((mm=REF.exec(n.nodeValue))){
+      if(mm.index>last)frag.appendChild(document.createTextNode(n.nodeValue.slice(last,mm.index)));
+      var s=document.createElement('span');s.className='oz-ref';s.textContent=mm[0];frag.appendChild(s);
+      last=mm.index+mm[0].length;
+    }
+    if(last<n.nodeValue.length)frag.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+    n.parentNode.replaceChild(frag,n);
+  });
+}
+function sentences(t){
+  /* 保护小数点与常见缩写，避免误拆 */
+  var p=t.replace(/(\\d)\\.(\\d)/g,'$1\\u0001$2').replace(/\\b(e\\.g|i\\.e|p\\. ex|approx|fig|No|UL|vs)\\./gi,'$1\\u0001');
+  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\\]]*\\s*|[^.!?。！？;；]+$/g)||[p];
+  return parts.map(function(s){return s.replace(/\\u0001/g,'.').trim();}).filter(Boolean);
+}
+function chunks(t){
+  var ss=sentences(t),out=[],cur='';
+  ss.forEach(function(s){
+    if(cur&&(cur.length+s.length+1)>TARGET){out.push(cur);cur=s;}
+    else cur=cur?cur+' '+s:s;
+  });
+  if(cur)out.push(cur);
+  return out;
+}
+var SEL='p,li,div.note,div.expl,div.footnote,div.disclaimer,div.top-disclaimer,div.code-note,div.oz-code-note,div.callout,div.hint,div.footer-note,blockquote';
+function process(root){
+  (root.querySelectorAll?root.querySelectorAll(SEL):[]).forEach(function(el){
+    if(el.dataset.ozRead||el.closest('table,nav,header,.oz-langbar'))return;
+    var t=(el.textContent||'').replace(/\\s+/g,' ').trim();
+    if(!t)return;
+    /* 引用块：出处/依据类段落 */
+    if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)\s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
+      el.classList.add('oz-cite-block');
+    /* 规范层级标注：(1) Subrule / (a) Item / (i) 次级；Informational Note 斜体 */
+    if(/^\(\d+\)/.test(t))el.classList.add('oz-sub1');
+    else if(/^\([a-z]\)/.test(t))el.classList.add('oz-sub2');
+    else if(/^\((?:i{1,3}|iv|v)\)/.test(t))el.classList.add('oz-sub3');
+    if(/^(Informational Note|Note informative|Nota informativa|信息性注释)/i.test(t))el.classList.add('oz-infonote');
+    var plainOnly=!el.querySelector(':scope > :not(br)');
+    if(t.length>LIM&&plainOnly&&!el.classList.contains('callout')){
+      var cs=chunks(t);
+      if(cs.length>1){
+        el.dataset.ozRead='split';
+        if(el.tagName==='LI'){
+          el.textContent='';
+          cs.forEach(function(c){var s=document.createElement('span');s.className='oz-split-in';s.textContent=c;el.appendChild(s);});
+        }else{
+          var frag=document.createDocumentFragment();
+          cs.forEach(function(c,i){
+            var n=el.cloneNode(false);
+            if(i)n.removeAttribute('id');
+            Array.from(n.attributes).forEach(function(a){if(a.name.indexOf('data-')===0)n.removeAttribute(a.name);});n.classList.remove('oz-cite-block');
+            n.classList.add('oz-split');n.dataset.ozRead='split';
+            n.textContent=c;if(i&&!ZH)frag.appendChild(document.createTextNode(' '));frag.appendChild(n);
+          });
+          if(el.classList.contains('oz-cite-block')){var w=document.createElement('div');w.className='oz-cite-block';w.appendChild(frag);el.replaceWith(w);}else el.replaceWith(frag);
+          return;
+        }
+      }
+    }
+    el.dataset.ozRead='1';
+  });
+  document.querySelectorAll(SEL).forEach(function(el){if(!el.closest('table,nav,header'))highlight(el);});
+  document.querySelectorAll('table').forEach(function(tb){
+    var cap=tb.querySelector('caption');
+    if(cap&&/^(Table|Tableau|Tabla|表)\s*\d/i.test(cap.textContent.trim()))tb.classList.add('oz-booktabs');
+  });
+}
+function run(){try{process(document);}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+var timer=null;
+new MutationObserver(function(ms){
+  var need=false;
+  ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&!(n.classList&&n.classList.contains('oz-ref')))need=true;});});
+  if(!need)return;clearTimeout(timer);timer=setTimeout(run,120);
+}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script></body></html>
