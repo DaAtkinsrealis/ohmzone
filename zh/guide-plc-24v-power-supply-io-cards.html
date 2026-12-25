@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><script data-oz-i18n-lang="">(function(){try{
+<html lang="zh-CN" class="oz-light"><head><meta charset="utf-8"><script data-oz-i18n-lang="">(function(){try{
 var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
 var q=new URLSearchParams(location.search).get('lang');
 var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
@@ -66,9 +66,9 @@ details{border-top:1px solid #e3eaf1;padding:10px 0}summary{font-weight:700;curs
 <nav class="lang oz-langbar"><a id="btn-en" href="/guide-plc-24v-power-supply-io-cards.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a><a id="btn-fr" href="/fr/guide-plc-24v-power-supply-io-cards.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" class="active" href="/zh/guide-plc-24v-power-supply-io-cards.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" aria-current="true">中文</a><a id="btn-es" href="/es/guide-plc-24v-power-supply-io-cards.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a></nav></header>
 <main><h1 data-k="h1">从 IO 卡往上算 PLC 24 V 电源</h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="从 IO 卡往上算 PLC 24 V 电源">☆ 加入收藏</button></div><p class="oz-updated" data-oz-updated="2026-12-23" data-no-autosave="" data-oz-read="1">最后更新：<time datetime="2026-12-23">2026-12-23</time></p><p data-k="intro" data-oz-read="1">PLC 24 V 电源死于上千个小负载：CPU、背板、每张 IO 卡的电子电路、现场设备、HMI 与网络设备。按实际卡件清单选型——不只按 CPU、不按经验瓦数——才能满载时把母线稳在 24 V。</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p data-oz-read="1">常与<a href="/zh/data-plc-io-card-24v-current.html">PLC 模块 24 V 电流——136 个 CPU 与 I/O 模块</a>、<a href="/zh/cec-wire-size-calculator.html">CEC 线径选择计算器（加拿大）</a>配合使用。 相邻校核可看<a href="/zh/copper-aluminum-wire-size-calculator.html">铜铝线径等效换算计算器</a>。</p></section>
 <div class="card"><div id="result" aria-live="polite">要点：列出每张卡与每个现场负载，分三桶求和，加余量与降额，再核到最远设备的配电压降。逐卡求和就是选型，其余都是猜。</div></div>
-<div class="card"><h2 data-k="ui_formula">公式与方法</h2><p class="mono" data-k="formula" data-oz-read="1">所需电源电流 =（CPU + Σ 卡件电子电路 + Σ 现场设备 + 辅助）× 余量（典型 1.25），再核电源温度降额与 24 V 配电压降：去回双线 VD = 2·I·L·R。OhmZone PLC 电源计算器收录七大家族 136 个 IO 卡/CPU 型号做逐卡求和。</p><p data-k="angle" data-oz-read="1">分三个桶。逻辑/背板电源：CPU 与卡件电子电路，常以每模块瓦数给出——换算为 24 V 等效电流（W ÷ 24），并记得机架电源自身损耗与限值。现场电源：传感器、编码器、电磁阀、继电器线圈，逐台按实际电流计，含模拟量回路供电（4–20 mA 回路每通道最高 20 mA 加卡件开销）。辅助：HMI、交换机、网关、警示灯。输出卡是经典陷阱——卡本身电子电路电流小，经其输出切换的负载却可能大得多；两者都计、放对桶，并给现场支路加熔断，一个传感器短路不拖垮 CPU 母线。再留电源温度降额、涌流与备用 IO 槽位的余量。</p></div>
+<div class="card"><h2 data-k="ui_formula">公式与方法</h2><p class="mono" data-k="formula" data-oz-read="1">所需电源电流 =（CPU + Σ 卡件电子电路 + Σ 现场设备 + 辅助）× 余量（典型 1.25），再核电源温度降额与 24 V 配电压降：去回双线 VD = 2·I·L·R。OhmZone PLC 电源计算器收录七大家族 136 个 IO 卡/CPU 型号做逐卡求和。</p><p class="oz-split" data-oz-read="split">分三个桶。 逻辑/背板电源：CPU 与卡件电子电路，常以每模块瓦数给出——换算为 24 V 等效电流（W ÷ 24），并记得机架电源自身损耗与限值。</p><p class="oz-split" data-oz-read="split">现场电源：传感器、编码器、电磁阀、继电器线圈，逐台按实际电流计，含模拟量回路供电（4–20 mA 回路每通道最高 20 mA 加卡件开销）。 辅助：HMI、交换机、网关、警示灯。</p><p class="oz-split" data-oz-read="split">输出卡是经典陷阱——卡本身电子电路电流小，经其输出切换的负载却可能大得多； 两者都计、放对桶，并给现场支路加熔断，一个传感器短路不拖垮 CPU 母线。 再留电源温度降额、涌流与备用 IO 槽位的余量。</p></div>
 <div class="card"><h2 data-k="ui_compare">对照表</h2><div class="oz-tablewrap"><table><tbody><tr><th data-k="th0">桶（类别）</th><th data-k="th1">怎么计</th><th data-k="th2">算例</th></tr><tr><td data-k="td0_0">CPU + 卡件电子电路</td><td data-k="td0_1">每模块数据表 W 或 A；W ÷ 24</td><td data-k="td0_2">0.80 + 0.60 + 0.75 + 0.40 = 2.55 A</td></tr><tr><td data-k="td1_0">现场设备</td><td data-k="td1_1">逐台实际电流；回路 ≤20 mA + 开销</td><td data-k="td1_2">2.00 A</td></tr><tr><td data-k="td2_0">辅助（HMI、网络）</td><td data-k="td2_1">铭牌电流</td><td data-k="td2_2">1.20 A</td></tr><tr><td data-k="td3_0">余量+降额</td><td data-k="td3_1">典型 ×1.25，再温度降额</td><td data-k="td3_2">5.75 A → 7.19 A → 10 A 级</td></tr><tr><td data-k="td4_0">配电压降</td><td data-k="td4_1">VD = 2·I·L·R 到最远支路</td><td data-k="td4_2">2 A、30 m、14 AWG → ≈1.26 V</td></tr></tbody></table></div></div>
-<div class="card"><h2 data-k="ui_example">数字算例</h2><p data-k="example" data-oz-read="1">求和算例（卡件电流为示意——以你的数据表为准）：CPU 0.80 A；4 张数字输入卡电子电路各 0.15 A = 0.60 A；3 张数字输出卡各 0.25 A = 0.75 A；2 张模拟输入卡各 0.20 A = 0.40 A；HMI 加网络交换机 1.20 A；现场传感器与小电磁阀 2.00 A。合计 5.75 A；加 25% 余量 7.19 A——温度降额后选 10 A 级电源，不是只够 CPU 与卡件的 5 A。配电校核：远程 IO 支路 2 A、30 m 14 AWG（R 10.50 Ω/km）压降 VD = 2×2×0.030×10.50 ≈ 1.26 V，末端约 22.7 V——怪电源之前先核远程模块最低工作电压。</p></div>
+<div class="card"><h2 data-k="ui_example">数字算例</h2><p class="oz-split" data-oz-read="split">求和算例（卡件电流为示意——以你的数据表为准）：CPU 0.80 A； 4 张数字输入卡电子电路各 0.15 A = 0.60 A； 3 张数字输出卡各 0.25 A = 0.75 A； 2 张模拟输入卡各 0.20 A = 0.40 A；</p><p class="oz-split" data-oz-read="split">HMI 加网络交换机 1.20 A； 现场传感器与小电磁阀 2.00 A。 合计 5.75 A； 加 25% 余量 7.19 A——温度降额后选 10 A 级电源，不是只够 CPU 与卡件的 5 A。</p><p class="oz-split" data-oz-read="split">配电校核：远程 IO 支路 2 A、30 m 14 AWG（R 10.50 Ω/km）压降 VD = 2×2×0.030×10.50 ≈ 1.26 V，末端约 22.7 V——怪电源之前先核远程模块最低工作电压。</p></div>
 <div class="card"><h2 data-k="ui_faq">常见问题</h2><details><summary data-k="faq0q">为什么所有输出打开时 24 V 母线下陷？</summary><p data-k="faq0a" data-oz-read="1">电源按卡件电子电路选、没算经输出切换的现场负载，或共用未熔断的现场支路过载。逐卡求和输出负载，现场支路与逻辑电源分开熔断。</p></details><details><summary data-k="faq1q">一台大电源还是逻辑/现场分开？</summary><p data-k="faq1a" data-oz-read="1">逻辑（CPU/卡件）与现场电源分开，或至少支路分别熔断，现场短路不会复位 CPU，排障也简单。关键柜可用二极管 OR 冗余电源。</p></details><details><summary data-k="faq2q">余量留多少够？</summary><p data-k="faq2a" data-oz-read="1">温度降额前在求和负载上加约 25% 是常见起点，另明确预留备用槽位与未来现场设备。按柜内环境温度核电源降额曲线。</p></details></div>
 <div class="card"><h2 data-k="ui_related">相关计算器</h2><p class="rel" data-oz-read="1"><a href="/zh/plc-power-supply-calculator.html" data-k="rel0">PLC 24 V 电源选型</a><a href="/zh/plc-io-planner-calculator.html" data-k="rel1">PLC IO 规划</a><a href="/zh/24v-dc-voltage-drop-calculator.html" data-k="rel2">24 V 直流电压降</a><a href="/zh/control-transformer-fuse-calculator.html" data-k="rel3">控制变压器熔断器</a></p></div>
 <div class="card"><h2 data-k="ui_sources">依据与限制</h2><p data-k="sources" data-oz-read="1">方法指南；算例卡件电流为示意——以确切模块厂家数据表为准。所链 PLC 电源计算器按其注明依据求和 136 个 CPU/IO 卡型号（七大家族），背板模块按 24 V 等效（W ÷ 24）计、未含机架电源损耗。</p><p class="small" data-k="ui_disclaimer" data-oz-read="1">筛查工具。正式设计前请按当地主管部门执行的规范版本与厂家数据核实。</p></div>
@@ -286,7 +286,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }catch(e){}})();</script><script data-oz-read="">(function(){
 if(window.__ozRead)return;window.__ozRead=1;
 /* 深浅主题判定：body 背景亮度 */
-try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\\d.]+/g);
+try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\d.]+/g);
 if(m){var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2]);if(L>150)document.documentElement.classList.add('oz-light');}}catch(e){}
 var ZH=/^zh/.test(document.documentElement.lang||'');
 var LIM=ZH?170:340, TARGET=ZH?120:260;
@@ -295,7 +295,7 @@ var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,A:1,BUTTON:1,LABEL:1,OPTION:1,TEXTAREA:1
 function highlight(root){
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
     var p=n.parentElement;while(p&&p!==root){if(SKIP[p.tagName]||p.classList.contains('oz-ref'))return NodeFilter.FILTER_REJECT;p=p.parentElement;}
-    return /\\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+    return /\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
   var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   nodes.forEach(function(n){
     REF.lastIndex=0;if(!REF.test(n.nodeValue))return;REF.lastIndex=0;
@@ -311,9 +311,9 @@ function highlight(root){
 }
 function sentences(t){
   /* 保护小数点与常见缩写，避免误拆 */
-  var p=t.replace(/(\\d)\\.(\\d)/g,'$1\\u0001$2').replace(/\\b(e\\.g|i\\.e|p\\. ex|approx|fig|No|UL|vs)\\./gi,'$1\\u0001');
-  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\\]]*\\s*|[^.!?。！？;；]+$/g)||[p];
-  return parts.map(function(s){return s.replace(/\\u0001/g,'.').trim();}).filter(Boolean);
+  var p=t.replace(/(\d)\.(\d)/g,'$1\u0001$2').replace(/\b(e\.g|i\.e|p\. ex|approx|fig|No|UL|vs)\./gi,'$1\u0001');
+  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\]]*\s*|[^.!?。！？;；]+$/g)||[p];
+  return parts.map(function(s){return s.replace(/\u0001/g,'.').trim();}).filter(Boolean);
 }
 function chunks(t){
   var ss=sentences(t),out=[],cur='';
@@ -328,12 +328,11 @@ var SEL='p,li,div.note,div.expl,div.footnote,div.disclaimer,div.top-disclaimer,d
 function process(root){
   (root.querySelectorAll?root.querySelectorAll(SEL):[]).forEach(function(el){
     if(el.dataset.ozRead||el.closest('table,nav,header,.oz-langbar'))return;
-    var t=(el.textContent||'').replace(/\\s+/g,' ').trim();
+    var t=(el.textContent||'').replace(/\s+/g,' ').trim();
     if(!t)return;
     /* 引用块：出处/依据类段落 */
     if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)\s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
       el.classList.add('oz-cite-block');
-    /* 规范层级标注：(1) Subrule / (a) Item / (i) 次级；Informational Note 斜体 */
     if(/^\(\d+\)/.test(t))el.classList.add('oz-sub1');
     else if(/^\([a-z]\)/.test(t))el.classList.add('oz-sub2');
     else if(/^\((?:i{1,3}|iv|v)\)/.test(t))el.classList.add('oz-sub3');

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><script data-oz-i18n-lang="">(function(){try{
+<html lang="zh-CN" class="oz-light"><head><meta charset="utf-8"><script data-oz-i18n-lang="">(function(){try{
 var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
 var q=new URLSearchParams(location.search).get('lang');
 var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
@@ -66,9 +66,9 @@ details{border-top:1px solid #e3eaf1;padding:10px 0}summary{font-weight:700;curs
 <nav class="lang oz-langbar"><a id="btn-en" href="/guide-600v-vs-480v.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a><a id="btn-fr" href="/fr/guide-600v-vs-480v.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" class="active" href="/zh/guide-600v-vs-480v.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" aria-current="true">中文</a><a id="btn-es" href="/es/guide-600v-vs-480v.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a></nav></header>
 <main><h1 data-k="h1">600 V vs 480 V——设备跨境时要改什么</h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="600 V vs 480 V——设备跨境时要改什么">☆ 加入收藏</button></div><p class="oz-updated" data-oz-updated="2026-12-23" data-no-autosave="" data-oz-read="1">最后更新：<time datetime="2026-12-23">2026-12-23</time></p><p data-k="intro" data-oz-read="1">加拿大工业配电标准化为 600 V（575 V 电机），美国为 480 V（460 V 电机）。25% 的电压比牵动电流、线径、绝缘、加热器、控制变压器与认证——绝不是只改铭牌的事。</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p data-oz-read="1">常与<a href="/zh/three-phase-voltage-drop-calculator.html">三相电压降计算器</a>、<a href="/zh/600v-teck90-ampacity-calculator.html">600 V TECK90 电缆载流量计算器</a>配合使用。 相邻校核可看<a href="/zh/600v-to-208v-transformer-calculator.html">600 V 转 208 V 变压器计算器</a>。</p></section>
 <div class="card"><div id="result" aria-live="polite">要点：把 600 V ↔ 480 V 当重新设计——电流、导线、绝缘等级、加热器、控制电源、电机额定与认证——变压器或双电压设备通常是干净的解法。</div></div>
-<div class="card"><h2 data-k="ui_formula">公式与方法</h2><p class="mono" data-k="formula" data-oz-read="1">同功率：I ∝ 1/V，480 V 电流 = 600 V 的 1.25 倍；同线径导线损耗按 I² 放大（1.56 倍）。电阻负载与电机转矩按 V²。变频器直流母线 ≈ 1.35 × 线电压。</p><p data-k="angle" data-oz-read="1">方向很重要。美国 480 V 设备装到加拿大 600 V 系统承受 25% 过电压：480 V 电阻加热器输出额定功率的 156%（P ∝ V²），480 V 变频器直流母线从约 648 V 升到约 810 V，600 V 等级绝缘与间隙不能由 480 V 额定推定。加拿大 600 V 设备用在 480 V 上电气较温和，但电机转矩下降（同样 V²：80% 电压时约 64% 转矩），启动器、线圈与控制变压器可能吸合不了。无论哪个方向，安装国认证与电机额定电压（575 对 460）都要在采购前定，不要等调试。</p></div>
+<div class="card"><h2 data-k="ui_formula">公式与方法</h2><p class="mono" data-k="formula" data-oz-read="1">同功率：I ∝ 1/V，480 V 电流 = 600 V 的 1.25 倍；同线径导线损耗按 I² 放大（1.56 倍）。电阻负载与电机转矩按 V²。变频器直流母线 ≈ 1.35 × 线电压。</p><p class="oz-split" data-oz-read="split">方向很重要。</p><p class="oz-split" data-oz-read="split">美国 480 V 设备装到加拿大 600 V 系统承受 25% 过电压：480 V 电阻加热器输出额定功率的 156%（P ∝ V²），480 V 变频器直流母线从约 648 V 升到约 810 V，600 V 等级绝缘与间隙不能由 480 V 额定推定。</p><p class="oz-split" data-oz-read="split">加拿大 600 V 设备用在 480 V 上电气较温和，但电机转矩下降（同样 V²：80% 电压时约 64% 转矩），启动器、线圈与控制变压器可能吸合不了。</p><p class="oz-split" data-oz-read="split">无论哪个方向，安装国认证与电机额定电压（575 对 460）都要在采购前定，不要等调试。</p></div>
 <div class="card"><h2 data-k="ui_compare">对照表</h2><div class="oz-tablewrap"><table><tbody><tr><th data-k="th0">项目</th><th data-k="th1">600 V（加拿大）</th><th data-k="th2">480 V（美国）</th></tr><tr><td data-k="td0_0">电机额定电压</td><td data-k="td0_1">575 V</td><td data-k="td0_2">460 V</td></tr><tr><td data-k="td1_0">150 kVA 电流</td><td data-k="td1_1">≈144 A</td><td data-k="td1_2">≈180 A</td></tr><tr><td data-k="td2_0">变频器直流母线（约）</td><td data-k="td2_1">≈810 V</td><td data-k="td2_2">≈648 V</td></tr><tr><td data-k="td3_0">480 V 加热器在此系统</td><td data-k="td3_1">156% 功率——不可</td><td data-k="td3_2">100% 功率</td></tr><tr><td data-k="td4_0">典型干净解法</td><td data-k="td4_1">双电压设备或降压变压器</td><td data-k="td4_2">双电压设备或升压变压器</td></tr></tbody></table></div></div>
-<div class="card"><h2 data-k="ui_example">数字算例</h2><p data-k="example" data-oz-read="1">对照算例：150 kVA 三相负载在 600 V 系统电流 150 000/(√3×600) ≈ 144 A，在 480 V 为 150 000/(√3×480) ≈ 180 A。保留加拿大导线把负载南移，同线径损耗升约 56%——这还没按另一规范复核载流量与压降。保留美国加热器北移，每支 480 V 加热管以 156% 功率运行，直到损坏或保护动作。</p></div>
+<div class="card"><h2 data-k="ui_example">数字算例</h2><p class="oz-split" data-oz-read="split">对照算例：150 kVA 三相负载在 600 V 系统电流 150 000/(√3×600) ≈ 144 A，在 480 V 为 150 000/(√3×480) ≈ 180 A。</p><p class="oz-split" data-oz-read="split">保留加拿大导线把负载南移，同线径损耗升约 56%——这还没按另一规范复核载流量与压降。 保留美国加热器北移，每支 480 V 加热管以 156% 功率运行，直到损坏或保护动作。</p></div>
 <div class="card"><h2 data-k="ui_faq">常见问题</h2><details><summary data-k="faq0q">460 V 电机能经变频器设 460 V 输出用在 600 V 上吗？</summary><p data-k="faq0a" data-oz-read="1">须电机与变频器厂家批准：输出电压可限制，但绝缘仍承受 600 V 等级 PWM 峰值，且变频器输入/直流母线须 600 V 额定。</p></details><details><summary data-k="faq1q">变压器总是答案吗？</summary><p data-k="faq1a" data-oz-read="1">对整机或整排 MCC 常最干净，代价是损耗、占地与阻抗（启动压降、短路水平）。单负载用双电压电机与 600 V 额定元件可能更便宜。</p></details><details><summary data-k="faq2q">控制回路与线圈呢？</summary><p data-k="faq2a" data-oz-read="1">逐个核控制变压器原边抽头、接触器线圈、加热器、电源与浪涌保护额定——跨境改造通常先死在这些 480 V 小件上。</p></details></div>
 <div class="card"><h2 data-k="ui_related">相关计算器</h2><p class="rel" data-oz-read="1"><a href="/zh/guide-575v-industrial-voltage.html" data-k="rel0">指南：575 V / 600 V</a><a href="/zh/600v-voltage-drop-calculator.html" data-k="rel1">600 V 电压降</a><a href="/zh/600v-vfd-sizing-calculator.html" data-k="rel2">600 V 变频器选型</a><a href="/zh/guide-cec-vs-nec.html" data-k="rel3">指南：CEC 与 NEC</a></p></div>
 <div class="card"><h2 data-k="ui_sources">依据与限制</h2><p data-k="sources" data-oz-read="1">指南级对比，使用标准利用/电机电压配对（加拿大 600/575 V、美国 480/460 V）。设备电压额定、绝缘等级与认证以确切设备的铭牌与认证文件为准。</p><p class="small" data-k="ui_disclaimer" data-oz-read="1">筛查工具。正式设计前请按当地主管部门执行的规范版本与厂家数据核实。</p></div>
@@ -286,7 +286,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }catch(e){}})();</script><script data-oz-read="">(function(){
 if(window.__ozRead)return;window.__ozRead=1;
 /* 深浅主题判定：body 背景亮度 */
-try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\\d.]+/g);
+try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\d.]+/g);
 if(m){var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2]);if(L>150)document.documentElement.classList.add('oz-light');}}catch(e){}
 var ZH=/^zh/.test(document.documentElement.lang||'');
 var LIM=ZH?170:340, TARGET=ZH?120:260;
@@ -295,7 +295,7 @@ var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,A:1,BUTTON:1,LABEL:1,OPTION:1,TEXTAREA:1
 function highlight(root){
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
     var p=n.parentElement;while(p&&p!==root){if(SKIP[p.tagName]||p.classList.contains('oz-ref'))return NodeFilter.FILTER_REJECT;p=p.parentElement;}
-    return /\\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+    return /\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
   var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   nodes.forEach(function(n){
     REF.lastIndex=0;if(!REF.test(n.nodeValue))return;REF.lastIndex=0;
@@ -311,9 +311,9 @@ function highlight(root){
 }
 function sentences(t){
   /* 保护小数点与常见缩写，避免误拆 */
-  var p=t.replace(/(\\d)\\.(\\d)/g,'$1\\u0001$2').replace(/\\b(e\\.g|i\\.e|p\\. ex|approx|fig|No|UL|vs)\\./gi,'$1\\u0001');
-  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\\]]*\\s*|[^.!?。！？;；]+$/g)||[p];
-  return parts.map(function(s){return s.replace(/\\u0001/g,'.').trim();}).filter(Boolean);
+  var p=t.replace(/(\d)\.(\d)/g,'$1\u0001$2').replace(/\b(e\.g|i\.e|p\. ex|approx|fig|No|UL|vs)\./gi,'$1\u0001');
+  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\]]*\s*|[^.!?。！？;；]+$/g)||[p];
+  return parts.map(function(s){return s.replace(/\u0001/g,'.').trim();}).filter(Boolean);
 }
 function chunks(t){
   var ss=sentences(t),out=[],cur='';
@@ -328,12 +328,11 @@ var SEL='p,li,div.note,div.expl,div.footnote,div.disclaimer,div.top-disclaimer,d
 function process(root){
   (root.querySelectorAll?root.querySelectorAll(SEL):[]).forEach(function(el){
     if(el.dataset.ozRead||el.closest('table,nav,header,.oz-langbar'))return;
-    var t=(el.textContent||'').replace(/\\s+/g,' ').trim();
+    var t=(el.textContent||'').replace(/\s+/g,' ').trim();
     if(!t)return;
     /* 引用块：出处/依据类段落 */
     if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)\s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
       el.classList.add('oz-cite-block');
-    /* 规范层级标注：(1) Subrule / (a) Item / (i) 次级；Informational Note 斜体 */
     if(/^\(\d+\)/.test(t))el.classList.add('oz-sub1');
     else if(/^\([a-z]\)/.test(t))el.classList.add('oz-sub2');
     else if(/^\((?:i{1,3}|iv|v)\)/.test(t))el.classList.add('oz-sub3');
