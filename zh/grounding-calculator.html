@@ -55,7 +55,7 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
 <style>
   :root{
     --navy-950:#0B1F33;
-    --blue:#3b9eff;
+    --blue:#7fc4e8;
     --blue-soft:#1a3a5c;
     --navy-900:#0F2942;
     --navy-800:#173A5C;
@@ -64,7 +64,7 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
     --paper-card:#111a2a;
     --line:#233350;
     --ink:#e7edf7;
-    --ink-soft:#8fa8c2;
+    --ink-soft:#a8b6c6;
     --copper:#d9853a;
     --copper-soft:#e8b57d;
     --copper-tint:#2e2015;
@@ -105,20 +105,20 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
   .steps{display:flex;flex-direction:column;gap:2px;}
   .step-btn{
     display:flex;align-items:flex-start;gap:12px;padding:11px 10px;border-radius:8px;
-    cursor:pointer;border:none;background:transparent;color:#B7C6D8;text-align:left;
+    cursor:pointer;border:none;background:transparent;color:#d6dee8;text-align:left;
     font-family:'Inter';font-size:13.5px;transition:background .15s ease;
   }
   .step-btn:hover{background:var(--navy-900);}
   .step-btn.active{background:var(--blue);color:#04101c;}
   .step-btn.done .step-num{background:var(--blue);color:#04101c;}
   .step-num{
-    width:22px;height:22px;border-radius:50%;background:var(--navy-800);color:#B7C6D8;
+    width:22px;height:22px;border-radius:50%;background:var(--navy-800);color:#d6dee8;
     display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono';font-size:11px;flex-shrink:0;margin-top:1px;
   }
   .step-btn.active .step-num{background:var(--blue);color:#04101c;}
   .step-label b{display:block;font-weight:600;}
   .step-label small{display:block;color:#7C90A8;font-size:11.5px;margin-top:1px;}
-  .step-btn.active .step-label small{color:#B7C6D8;}
+  .step-btn.active .step-label small{color:#d6dee8;}
 
   .sidebar-foot{margin-top:auto;font-size:11px;color:#5C7189;font-family:'IBM Plex Mono';line-height:1.6;border-top:1px solid var(--navy-800);padding-top:14px;}
 
@@ -237,10 +237,10 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
   }
 
   .lang-switch{display:flex;align-items:center;background:var(--navy-900);border:1px solid var(--navy-800);border-radius:16px;padding:3px;gap:2px;font-family:'IBM Plex Mono';font-size:11px;}
-  .lang-switch button, .lang-switch a {border:none;background:transparent;color:#B7C6D8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+  .lang-switch button, .lang-switch a {border:none;background:transparent;color:#d6dee8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
   .lang-switch button.active, .lang-switch a.active {background:var(--blue);color:#04101c;font-weight:700;}
   .unit-switch{display:flex;align-items:center;background:var(--navy-900);border:1px solid var(--navy-800);border-radius:16px;padding:3px;gap:2px;font-family:'IBM Plex Mono';font-size:11px;}
-  .unit-switch button{border:none;background:transparent;color:#B7C6D8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+  .unit-switch button{border:none;background:transparent;color:#d6dee8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
   .unit-switch button.active{background:var(--blue);color:#04101c;font-weight:700;}
   .home-link{font-family:'IBM Plex Mono';font-size:11px;color:#7C90A8;text-decoration:none;border-bottom:1px dotted #7C90A8;}
   .home-link:hover{color:var(--copper-soft);}
@@ -249,7 +249,7 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
 .panel-head h2{font-size:2em;line-height:1.15}/* OhmZone aesthetic unification 2026-12-19 */
 .diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
 .diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
-:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#5ec8c0;--text:#EAF0F7;--text-2:#d6dee8;--muted:#a8b6c6}
 body{font-size:15px;line-height:1.6;letter-spacing:.002em}
 .panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
 .sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
@@ -282,14 +282,14 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .grid,.form-grid,.fields{gap:20px 24px}
 label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
 h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
-.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#d6dee8)}
 .res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
 .res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
-.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.note,.info,.callout{background:rgba(94,200,192,.07);border:1px solid rgba(94,200,192,.22);border-radius:12px;padding:14px 16px}
 .warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
 input,select,textarea{background:#0C1524}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
-.res-card{border-top:3px solid #2DD4EE}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#5ec8c0;box-shadow:0 0 0 3px rgba(94,200,192,.22)}
+.res-card{border-top:3px solid #5ec8c0}
 select{padding-right:40px}
 select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
 .pill,.chip{border-radius:999px}
@@ -300,23 +300,23 @@ img,svg{max-width:100%}
 <script defer="" src="/_vercel/insights/script.js"></script>
 <!--seo20261220--><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}body{position:relative}.oz-back{position:absolute!important;top:10px;left:12px;z-index:999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,.92);border:1px solid #234261;border-radius:14px;padding:6px 12px;text-decoration:none;white-space:nowrap}.oz-langbar{position:absolute!important;top:10px;right:12px;z-index:999;background:rgba(15,32,54,.92);border:1px solid #2f5678;border-radius:16px;padding:3px;white-space:nowrap}body.oz-navpad{padding-top:54px!important}svg,img,canvas{max-width:100%}svg{height:auto}@media(max-width:760px){.oz-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}button,input,select{min-height:36px}}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><script type="application/ld+json" data-oz-structured="software">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"接地系统设计——IEEE 80-2013","description":"按 IEEE 80 的接地系统设计：变电站接地网的网电阻、接触电压与跨步电压及其与允许限值的对比。","abstract":"按 IEEE 80 的接地系统设计：变电站接地网的网电阻、接触电压与跨步电压及其与允许限值的对比。","url":"https://www.ohmzone.space/zh/grounding-calculator.html","inLanguage":"zh-CN","applicationCategory":"EngineeringApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"OhmZone","url":"https://www.ohmzone.space/"},"creditText":"OhmZone","dateModified":"2026-12-22"}</script><style data-oz-structured-style="">.oz-conclusion{font-size:1.02em;line-height:1.55;margin:6px 0 14px;opacity:.94;max-width:1100px}</style><style data-oz-retention-style="">
 .oz-favbar{margin:10px 0 4px}
-.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
-.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
-.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
-.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#2DD4EE));outline-offset:2px}
+.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
+.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
+.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#5ec8c0));outline-offset:2px}
 .oz-retention{margin:36px 0 0;border-top:1px solid var(--panel-border,var(--line,#22344E));padding-top:20px;font-family:'Inter',sans-serif}
 .oz-retention h2{font-size:17px;margin:0 0 4px;color:var(--text-primary,var(--text,#EAF0F7))}
 .oz-ret-group{margin:14px 0 0}
-.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#8CA3BB));margin:0 0 8px}
+.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#a8b6c6));margin:0 0 8px}
 .oz-ret-chips{display:flex;flex-wrap:wrap;gap:8px}
-.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
-.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
-.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#B7C6D8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
+.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
+.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#d6dee8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
 .oz-ret-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
-.oz-ret-install{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
+.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-install{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
 @media (max-width:680px){.oz-fav-btn,.oz-ret-chip{font-size:12px;padding:6px 12px}}
-</style></head>
+</style><style data-oz-read-style="">.oz-ref{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:1em;font-weight:700;color:#9fd0ff;white-space:nowrap}html.oz-light .oz-ref{color:#0b4f7a}.oz-cite-block{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:.97em;line-height:1.6;color:#d6dee8;background:#171e29;border:1px solid #2b3a4d;border-left:3px solid #5ea8d3;padding:12px 16px;border-radius:2px;text-align:justify;hyphens:auto}html.oz-light .oz-cite-block{color:#1f2937;background:#fbfaf7;border-color:#d8d2c4;border-left-color:#0b5fa5}.oz-cite-block p,.oz-cite-block li{line-height:1.6}.oz-cite-block .oz-hang{padding-left:1.6em;text-indent:-1.6em}.oz-cite-block .oz-sub1{padding-left:1.6em}.oz-cite-block .oz-sub2{padding-left:3.2em}.oz-cite-block .oz-sub3{padding-left:4.8em}.oz-infonote{font-style:italic;font-size:.92em}.oz-cite-block table,table.oz-booktabs{border-collapse:collapse;border-top:2px solid currentColor;border-bottom:2px solid currentColor;background:transparent}.oz-cite-block th,table.oz-booktabs th{border-bottom:1px solid currentColor;font-weight:700;text-align:left;padding:4px 8px;background:transparent}.oz-cite-block td,table.oz-booktabs td{border:none;padding:3px 8px;background:transparent}.oz-cite-block caption,table.oz-booktabs caption{font-weight:700;text-align:left;padding:4px 0;caption-side:top}@media(max-width:760px){.oz-cite-block{text-align:left;hyphens:none}}.oz-split{line-height:1.68!important}.oz-split{border:none!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}.oz-split+.oz-split{margin-top:max(.6em,10px)!important}main p,main li,article p,article li,section p,section li{line-height:1.68}li>.oz-split-in{display:block;line-height:1.68}li>.oz-split-in+.oz-split-in{margin-top:.5em}@media(max-width:760px){.oz-cite-block{padding:8px 10px}}@media print{.oz-ref{background:none;border:none;padding:0}}</style></head>
 <body class="oz-navpad">
 <div class="app">
 
@@ -365,16 +365,16 @@ img,svg{max-width:100%}
     <div class="panel active" id="panel-0">
       <div class="panel-head">
         <div class="eyebrow" id="p0-eyebrow">01 · 参考</div>
-        <h1 id="p0-h1">接地系统设计——IEEE 80-2013</h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="接地系统设计——IEEE 80-2013">☆ 加入收藏</button></div><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">最后更新：<time datetime="2026-12-22">2026-12-22</time></p><p class="oz-conclusion" data-oz-conclusion="" data-no-autosave="">按 IEEE 80 的接地系统设计：变电站接地网的网电阻、接触电压与跨步电压及其与允许限值的对比。</p>
-        <p id="p0-intro">本页是每份生成报告的开篇。它阐述了为何要校核接地网，以及本工具使用的公式。</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p>常与<a href="/zh/battery-sizing-calculator.html">电池组选型计算</a>、<a href="/zh/cable-ampacity-calculator.html">电缆载流量 — 查询与修正</a>、<a href="/zh/conduit-fill-calculator.html">导管填充率计算器</a>、<a href="/zh/harmonic-emission-calculator.html">谐波发射评估</a>配合使用。 相邻校核可看<a href="/zh/lv-cable-selection-calculator.html">低压设备电缆选型</a>、<a href="/zh/motor-circuit-calculator.html">⚡ 电动机回路（电气）</a>、<a href="/zh/mv-transformer-cable-calculator.html">中压变压器 — 一次侧电缆选型</a>。</p></section>
+        <h1 id="p0-h1">接地系统设计——IEEE 80-2013</h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="接地系统设计——IEEE 80-2013">☆ 加入收藏</button></div><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="" data-oz-read="1">最后更新：<time datetime="2026-12-22">2026-12-22</time></p><p class="oz-conclusion" data-oz-conclusion="" data-no-autosave="" data-oz-read="1">按 IEEE 80 的接地系统设计：变电站接地网的网电阻、接触电压与跨步电压及其与允许限值的对比。</p>
+        <p id="p0-intro" data-oz-read="1">本页是每份生成报告的开篇。它阐述了为何要校核接地网，以及本工具使用的公式。</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p data-oz-read="1">常与<a href="/zh/battery-sizing-calculator.html">电池组选型计算</a>、<a href="/zh/cable-ampacity-calculator.html">电缆载流量 — 查询与修正</a>、<a href="/zh/conduit-fill-calculator.html">导管填充率计算器</a>、<a href="/zh/harmonic-emission-calculator.html">谐波发射评估</a>配合使用。 相邻校核可看<a href="/zh/lv-cable-selection-calculator.html">低压设备电缆选型</a>、<a href="/zh/motor-circuit-calculator.html">⚡ 电动机回路（电气）</a>、<a href="/zh/mv-transformer-cable-calculator.html">中压变压器 — 一次侧电缆选型</a>。</p></section>
       </div>
 
       <div class="card">
         <h3 id="p0-h3a">为什么要校核它</h3>
-        <p id="p0-pa">发生接地故障时，流经接地网的故障电流会抬高整个变电站场地的电位（地电位升，GPR）。站在场地内的人可能承受接触电压——接地构筑物与其双脚之间——或跨步电压——其双脚之间。IEEE Std 80-2013 根据人体在故障切除时间内可耐受的电流，给出了两者的允许限值。仅通过电阻校核的接地网，仍可能不通过接触电压校核。</p>
-        <div class="callout info" id="p0-callout"><b id="p0-callout-b">此工具校核什么：</b> <span id="p0-callout-rest">电网电阻（Sverak）、网孔（接触）电压和跨步电压与耐受限值的比较、地电位升，以及供参考的单根接地棒 Dwight 校核。</span>
+        <p id="p0-pa" data-oz-read="1">发生接地故障时，流经接地网的故障电流会抬高整个变电站场地的电位（地电位升，GPR）。站在场地内的人可能承受接触电压——接地构筑物与其双脚之间——或跨步电压——其双脚之间。IEEE Std 80-2013 根据人体在故障切除时间内可耐受的电流，给出了两者的允许限值。仅通过电阻校核的接地网，仍可能不通过接触电压校核。</p>
+        <div class="callout info" id="p0-callout" data-oz-read="1"><b id="p0-callout-b">此工具校核什么：</b> <span id="p0-callout-rest">电网电阻（Sverak）、网孔（接触）电压和跨步电压与耐受限值的比较、地电位升，以及供参考的单根接地棒 Dwight 校核。</span>
         </div>
-        <p id="p0-pb">土壤电阻率是最敏感的单一输入——现场实测 Wenner 四极法勘测始终优先于本工具的代表性预设。</p>
+        <p id="p0-pb" data-oz-read="1">土壤电阻率是最敏感的单一输入——现场实测 Wenner 四极法勘测始终优先于本工具的代表性预设。</p>
       </div>
 
       <div class="card">
@@ -392,7 +392,7 @@ img,svg{max-width:100%}
             <tr><td id="p0-r8">地电位升</td><td class="mono">GPR = Ig · Rg</td></tr>
           </tbody></table></div>
         </div>
-        <p style="margin-top:12px;" id="p0-pd">其中 ρ 为土壤电阻率 (Ω·m)，ρs 为表层电阻率 (Ω·m)，hs 为表层厚度 (m)，LT 为包括接地棒在内的埋地导线总长度 (m)，A 为接地网面积 (m²)，h 为埋深 (m)，Ig 为故障电流 (A)，ts 为切除时间 (s)，Km / Ks / Ki 为根据接地网布置计算的 IEEE 80 几何系数。</p>
+        <p style="margin-top:12px;" id="p0-pd" data-oz-read="1">其中 ρ 为土壤电阻率 (Ω·m)，ρs 为表层电阻率 (Ω·m)，hs 为表层厚度 (m)，LT 为包括接地棒在内的埋地导线总长度 (m)，A 为接地网面积 (m²)，h 为埋深 (m)，Ig 为故障电流 (A)，ts 为切除时间 (s)，Km / Ks / Ki 为根据接地网布置计算的 IEEE 80 几何系数。</p>
       </div>
 
       <div class="card">
@@ -408,7 +408,7 @@ img,svg{max-width:100%}
             <tr><td id="p0-s6">水洗花岗岩（表层）</td><td>4000</td><td>3000–5000</td></tr>
           </tbody></table></div>
         </div>
-        <p style="margin-top:12px;" id="p0-pe">预设值为按 IEEE 80 指南的代表值。务必通过现场测量（Wenner 法）确认——实际电阻率可能相差一个数量级。</p>
+        <p style="margin-top:12px;" id="p0-pe" data-oz-read="1">预设值为按 IEEE 80 指南的代表值。务必通过现场测量（Wenner 法）确认——实际电阻率可能相差一个数量级。</p>
       </div>
 
       <div class="btn-row">
@@ -421,7 +421,7 @@ img,svg{max-width:100%}
       <div class="panel-head">
         <div class="eyebrow" id="p1-eyebrow">02 · 土壤与接地网几何</div>
         <h2 id="p1-h1">土壤、表面层和接地网布置</h2>
-        <p id="p1-intro">长度按侧边栏所选单位输入（m 或 ft）。电阻率始终保持 Ω·m。</p>
+        <p id="p1-intro" data-oz-read="1">长度按侧边栏所选单位输入（m 或 ft）。电阻率始终保持 Ω·m。</p>
       </div>
 
       <div class="card">
@@ -432,7 +432,7 @@ img,svg{max-width:100%}
       <div class="card">
         <h3 id="p1-h3b">接地网几何</h3>
         <div class="grid3" id="gridInputs"></div>
-        <p style="color:var(--ink-soft);font-size:12.5px;margin:0;" id="p1-geonote">假定导线按标称间距 D 呈矩形网格布置。本工具根据导线数量计算两个方向的实际间距，并在 Km 和 Ks 中采用控制性的（较大的）间距。</p>
+        <p style="color:var(--ink-soft);font-size:12.5px;margin:0;" id="p1-geonote" data-oz-read="1">假定导线按标称间距 D 呈矩形网格布置。本工具根据导线数量计算两个方向的实际间距，并在 Km 和 Ks 中采用控制性的（较大的）间距。</p>
       </div>
 
       <div class="card">
@@ -455,7 +455,7 @@ img,svg{max-width:100%}
       <div class="panel-head">
         <div class="eyebrow" id="p2-eyebrow">03 · 故障与人体</div>
         <h2 id="p2-h1">故障电流、切除时间与体重</h2>
-        <p id="p2-intro">这些设定了接地网校核所依据的可耐受接触电压和跨步电压。</p>
+        <p id="p2-intro" data-oz-read="1">这些设定了接地网校核所依据的可耐受接触电压和跨步电压。</p>
       </div>
 
       <div class="card">
@@ -466,7 +466,7 @@ img,svg{max-width:100%}
       <div class="card">
         <h3 id="p2-h3b">体重 (IEEE 80 §8)</h3>
         <div class="choice-row" id="bodyRow"></div>
-        <p style="color:var(--ink-soft);font-size:12.5px;margin:12px 0 0;" id="p2-bodynote">70 kg 人体是变电站工作人员的常用设计基础；50 kg 是有时用于公众的更保守基础。</p>
+        <p style="color:var(--ink-soft);font-size:12.5px;margin:12px 0 0;" id="p2-bodynote" data-oz-read="1">70 kg 人体是变电站工作人员的常用设计基础；50 kg 是有时用于公众的更保守基础。</p>
       </div>
 
       <div class="card">
@@ -520,7 +520,7 @@ img,svg{max-width:100%}
 
       <div class="card no-print">
         <h3 id="p3-h3b">导出报告</h3>
-        <p style="color:var(--ink-soft);font-size:13px;" id="p3-exportnote">报告以步骤 1 的 IEEE 80 参考页开头，随后是您的输入、中间值和 PASS/FAIL 检查。</p>
+        <p style="color:var(--ink-soft);font-size:13px;" id="p3-exportnote" data-oz-read="1">报告以步骤 1 的 IEEE 80 参考页开头，随后是您的输入、中间值和 PASS/FAIL 检查。</p>
         <div class="export-row">
           <button class="export-btn" onclick="window.print()" id="p3-print-btn">🖨 打印 / 保存为 PDF</button>
           <button class="export-btn" onclick="exportExcel()" id="p3-excel-btn">📊 下载 Excel (.xlsx)</button>
@@ -1368,7 +1368,7 @@ goStep(0);
 })();
 </script>
 <div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="/zh/about.html" data-en="About" data-fr="À propos" data-zh="关于" data-es="Acerca de">关于</a> · <a href="/zh/contact.html" data-en="Contact" data-fr="Contact" data-zh="联系" data-es="Contacto">联系</a> · <a href="/zh/privacy.html" data-en="Privacy Policy" data-fr="Politique de confidentialité" data-zh="隐私政策" data-es="Política de privacidad">隐私政策</a> · <a href="/zh/terms.html" data-en="Terms of Use" data-fr="Conditions d'utilisation" data-zh="使用条款" data-es="Términos de uso">使用条款</a></div>
-<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/grounding-calculator.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p>选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">接地系统设计——IEEE 80-2013。OhmZone。依据：IEEE 80。网址：https://www.ohmzone.space/zh/grounding-calculator.html（访问日期：2026-12-25）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">接地系统设计——IEEE 80-2013。OhmZone。依据：IEEE 80。网址：https://www.ohmzone.space/zh/grounding-calculator.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/grounding-calculator.html"&gt;接地系统设计——IEEE 80-2013 — OhmZone&lt;/a&gt;。依据：IEEE 80。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-grounding-calculator,
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/grounding-calculator.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p data-oz-read="1">选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">接地系统设计——IEEE 80-2013。OhmZone。依据：IEEE 80。网址：https://www.ohmzone.space/zh/grounding-calculator.html（访问日期：2026-12-25）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">接地系统设计——IEEE 80-2013。OhmZone。依据：IEEE 80。网址：https://www.ohmzone.space/zh/grounding-calculator.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/grounding-calculator.html"&gt;接地系统设计——IEEE 80-2013 — OhmZone&lt;/a&gt;。依据：IEEE 80。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-grounding-calculator,
   author   = {{OhmZone}},
   title    = {{接地系统设计——IEEE 80-2013}},
   url      = {https://www.ohmzone.space/zh/grounding-calculator.html},
@@ -1489,4 +1489,97 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
     navigator.serviceWorker.register('/sw.js').catch(function(){});
   });
 }
-}catch(e){}})();</script></body></html>
+}catch(e){}})();</script><script data-oz-read="">(function(){
+if(window.__ozRead)return;window.__ozRead=1;
+/* 深浅主题判定：body 背景亮度 */
+try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\\d.]+/g);
+if(m){var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2]);if(L>150)document.documentElement.classList.add('oz-light');}}catch(e){}
+var ZH=/^zh/.test(document.documentElement.lang||'');
+var LIM=ZH?170:340, TARGET=ZH?120:260;
+var REF=/\b(?:(?:CEC|NEC|CSA|CCQ)\s+)?(?:Rule|règle|Table|Tableau|Article)\s+\d+(?:[-.]\d+)?(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\bCSA C22\.[12](?: No\. \d+)?(?![A-Za-z0-9])|\b(?:NFPA|IEEE|IEC|ASHRAE)\s+\d+(?:[-.]\d+)?(?:-\d{4})?(?![A-Za-z0-9])|\bUL\s+\d+[A-Z]?(?:\s+Table\s+\d+(?:\.\d+)?)?(?![A-Za-z0-9])|\bNEMA\s+[A-Z0-9][A-Z0-9-]*(?![A-Za-z0-9])|\b(?:CEC|NEC)\s+\d{2,3}[-.]\d+(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\b\d{3}\.\d+\([A-Z]\)(?:\(\d+\))?(?![A-Za-z0-9])|\b\d{2}-\d{3}(?:\(\d+\))?(?![A-Za-z0-9])|(?:规则|表)\s*\d+(?:[-.]\d+)?(?![A-Za-z0-9])/gi;
+var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,A:1,BUTTON:1,LABEL:1,OPTION:1,TEXTAREA:1,INPUT:1,SELECT:1,SVG:1};
+function highlight(root){
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentElement;while(p&&p!==root){if(SKIP[p.tagName]||p.classList.contains('oz-ref'))return NodeFilter.FILTER_REJECT;p=p.parentElement;}
+    return /\\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    REF.lastIndex=0;if(!REF.test(n.nodeValue))return;REF.lastIndex=0;
+    var frag=document.createDocumentFragment(),last=0,mm;
+    while((mm=REF.exec(n.nodeValue))){
+      if(mm.index>last)frag.appendChild(document.createTextNode(n.nodeValue.slice(last,mm.index)));
+      var s=document.createElement('span');s.className='oz-ref';s.textContent=mm[0];frag.appendChild(s);
+      last=mm.index+mm[0].length;
+    }
+    if(last<n.nodeValue.length)frag.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+    n.parentNode.replaceChild(frag,n);
+  });
+}
+function sentences(t){
+  /* 保护小数点与常见缩写，避免误拆 */
+  var p=t.replace(/(\\d)\\.(\\d)/g,'$1\\u0001$2').replace(/\\b(e\\.g|i\\.e|p\\. ex|approx|fig|No|UL|vs)\\./gi,'$1\\u0001');
+  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\\]]*\\s*|[^.!?。！？;；]+$/g)||[p];
+  return parts.map(function(s){return s.replace(/\\u0001/g,'.').trim();}).filter(Boolean);
+}
+function chunks(t){
+  var ss=sentences(t),out=[],cur='';
+  ss.forEach(function(s){
+    if(cur&&(cur.length+s.length+1)>TARGET){out.push(cur);cur=s;}
+    else cur=cur?cur+' '+s:s;
+  });
+  if(cur)out.push(cur);
+  return out;
+}
+var SEL='p,li,div.note,div.expl,div.footnote,div.disclaimer,div.top-disclaimer,div.code-note,div.oz-code-note,div.callout,div.hint,div.footer-note,blockquote';
+function process(root){
+  (root.querySelectorAll?root.querySelectorAll(SEL):[]).forEach(function(el){
+    if(el.dataset.ozRead||el.closest('table,nav,header,.oz-langbar'))return;
+    var t=(el.textContent||'').replace(/\\s+/g,' ').trim();
+    if(!t)return;
+    /* 引用块：出处/依据类段落 */
+    if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)\s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
+      el.classList.add('oz-cite-block');
+    /* 规范层级标注：(1) Subrule / (a) Item / (i) 次级；Informational Note 斜体 */
+    if(/^\(\d+\)/.test(t))el.classList.add('oz-sub1');
+    else if(/^\([a-z]\)/.test(t))el.classList.add('oz-sub2');
+    else if(/^\((?:i{1,3}|iv|v)\)/.test(t))el.classList.add('oz-sub3');
+    if(/^(Informational Note|Note informative|Nota informativa|信息性注释)/i.test(t))el.classList.add('oz-infonote');
+    var plainOnly=!el.querySelector(':scope > :not(br)');
+    if(t.length>LIM&&plainOnly&&!el.classList.contains('callout')){
+      var cs=chunks(t);
+      if(cs.length>1){
+        el.dataset.ozRead='split';
+        if(el.tagName==='LI'){
+          el.textContent='';
+          cs.forEach(function(c){var s=document.createElement('span');s.className='oz-split-in';s.textContent=c;el.appendChild(s);});
+        }else{
+          var frag=document.createDocumentFragment();
+          cs.forEach(function(c,i){
+            var n=el.cloneNode(false);
+            if(i)n.removeAttribute('id');
+            Array.from(n.attributes).forEach(function(a){if(a.name.indexOf('data-')===0)n.removeAttribute(a.name);});n.classList.remove('oz-cite-block');
+            n.classList.add('oz-split');n.dataset.ozRead='split';
+            n.textContent=c;if(i&&!ZH)frag.appendChild(document.createTextNode(' '));frag.appendChild(n);
+          });
+          if(el.classList.contains('oz-cite-block')){var w=document.createElement('div');w.className='oz-cite-block';w.appendChild(frag);el.replaceWith(w);}else el.replaceWith(frag);
+          return;
+        }
+      }
+    }
+    el.dataset.ozRead='1';
+  });
+  document.querySelectorAll(SEL).forEach(function(el){if(!el.closest('table,nav,header'))highlight(el);});
+  document.querySelectorAll('table').forEach(function(tb){
+    var cap=tb.querySelector('caption');
+    if(cap&&/^(Table|Tableau|Tabla|表)\s*\d/i.test(cap.textContent.trim()))tb.classList.add('oz-booktabs');
+  });
+}
+function run(){try{process(document);}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+var timer=null;
+new MutationObserver(function(ms){
+  var need=false;
+  ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&!(n.classList&&n.classList.contains('oz-ref')))need=true;});});
+  if(!need)return;clearTimeout(timer);timer=setTimeout(run,120);
+}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script></body></html>
