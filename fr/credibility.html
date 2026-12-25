@@ -52,7 +52,7 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-:root{ --bg:#0a1120; --panel:#111a2a; --line:#233350; --ink:#e7edf7; --ink-dim:#8497b8; --trace:#3b9eff; --gold:#e8b545; }
+:root{ --bg:#0a1120; --panel:#111a2a; --line:#233350; --ink:#e7edf7; --ink-dim:#8497b8; --trace:#7fc4e8; --gold:#e8b545; }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.7;}
 a{color:var(--trace);}
@@ -74,7 +74,7 @@ ul{padding-left:22px;}
 .back{display:inline-block;margin-bottom:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-dim);text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:6px 14px;}
 .back:hover{color:var(--trace);border-color:var(--trace);}
 .lang-switch{display:flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;position:fixed;top:14px;right:14px;}
-.lang-switch button, .lang-switch a {border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#a8b6c6;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
 .lang-switch button.active, .lang-switch a.active {background:var(--trace);color:#04120f;font-weight:700;}
 a:focus-visible,button:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
 code{background:#0d1420;border:1px solid var(--line);border-radius:3px;padding:1px 6px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gold);}
@@ -84,23 +84,23 @@ code{background:#0d1420;border:1px solid var(--line);border-radius:3px;padding:1
 <script defer="" src="/_vercel/insights/script.js"></script>
 <!--seo20261220--><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="fr_CA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}body{position:relative}.oz-back{position:absolute!important;top:10px;left:12px;z-index:999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,.92);border:1px solid #234261;border-radius:14px;padding:6px 12px;text-decoration:none;white-space:nowrap}.oz-langbar{position:absolute!important;top:10px;right:12px;z-index:999;background:rgba(15,32,54,.92);border:1px solid #2f5678;border-radius:16px;padding:3px;white-space:nowrap}body.oz-navpad{padding-top:54px!important}svg,img,canvas{max-width:100%}svg{height:auto}@media(max-width:760px){.oz-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}button,input,select{min-height:36px}}</style><style data-oz-retention-style="">
 .oz-favbar{margin:10px 0 4px}
-.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
-.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
-.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
-.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#2DD4EE));outline-offset:2px}
+.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
+.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
+.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#5ec8c0));outline-offset:2px}
 .oz-retention{margin:36px 0 0;border-top:1px solid var(--panel-border,var(--line,#22344E));padding-top:20px;font-family:'Inter',sans-serif}
 .oz-retention h2{font-size:17px;margin:0 0 4px;color:var(--text-primary,var(--text,#EAF0F7))}
 .oz-ret-group{margin:14px 0 0}
-.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#8CA3BB));margin:0 0 8px}
+.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#a8b6c6));margin:0 0 8px}
 .oz-ret-chips{display:flex;flex-wrap:wrap;gap:8px}
-.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
-.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
-.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#B7C6D8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
+.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
+.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#d6dee8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
 .oz-ret-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
-.oz-ret-install{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
+.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-install{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
 @media (max-width:680px){.oz-fav-btn,.oz-ret-chip{font-size:12px;padding:6px 12px}}
-</style></head>
+</style><style data-oz-read-style="">.oz-ref{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:1em;font-weight:700;color:#9fd0ff;white-space:nowrap}html.oz-light .oz-ref{color:#0b4f7a}.oz-cite-block{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:.97em;line-height:1.6;color:#d6dee8;background:#171e29;border:1px solid #2b3a4d;border-left:3px solid #5ea8d3;padding:12px 16px;border-radius:2px;text-align:justify;hyphens:auto}html.oz-light .oz-cite-block{color:#1f2937;background:#fbfaf7;border-color:#d8d2c4;border-left-color:#0b5fa5}.oz-cite-block p,.oz-cite-block li{line-height:1.6}.oz-cite-block .oz-hang{padding-left:1.6em;text-indent:-1.6em}.oz-cite-block .oz-sub1{padding-left:1.6em}.oz-cite-block .oz-sub2{padding-left:3.2em}.oz-cite-block .oz-sub3{padding-left:4.8em}.oz-infonote{font-style:italic;font-size:.92em}.oz-cite-block table,table.oz-booktabs{border-collapse:collapse;border-top:2px solid currentColor;border-bottom:2px solid currentColor;background:transparent}.oz-cite-block th,table.oz-booktabs th{border-bottom:1px solid currentColor;font-weight:700;text-align:left;padding:4px 8px;background:transparent}.oz-cite-block td,table.oz-booktabs td{border:none;padding:3px 8px;background:transparent}.oz-cite-block caption,table.oz-booktabs caption{font-weight:700;text-align:left;padding:4px 0;caption-side:top}@media(max-width:760px){.oz-cite-block{text-align:left;hyphens:none}}.oz-split{line-height:1.68!important}.oz-split{border:none!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}.oz-split+.oz-split{margin-top:max(.6em,10px)!important}main p,main li,article p,article li,section p,section li{line-height:1.68}li>.oz-split-in{display:block;line-height:1.68}li>.oz-split-in+.oz-split-in{margin-top:.5em}@media(max-width:760px){.oz-cite-block{padding:8px 10px}}@media print{.oz-ref{background:none;border:none;padding:0}}</style></head>
 <body class="oz-navpad">
 <div class="lang-switch oz-langbar">
   <a id="btn-en" class="" href="/credibility.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
@@ -110,20 +110,20 @@ code{background:#0d1420;border:1px solid var(--line);border-radius:3px;padding:1
   <a class="back oz-back" href="/fr/" data-i18n="back">← OhmZone</a>
 
   <h1 data-i18n="title">Crédibilité et méthodologie</h1>
-  <p class="updated" data-i18n="updated">Dernière révision : décembre 2026</p>
-  <p data-i18n="intro">OhmZone est un tableau d’outils de calcul d’ingénierie gratuit. Cette page explique comment ses calculatrices sont construites, sur quoi elles reposent, comment elles sont vérifiées, et comment les citer ou signaler une erreur — pour que vous puissiez juger vous-même du poids à accorder à un résultat.</p>
+  <p class="updated" data-i18n="updated" data-oz-read="1">Dernière révision : décembre 2026</p>
+  <p data-i18n="intro" data-oz-read="1">OhmZone est un tableau d’outils de calcul d’ingénierie gratuit. Cette page explique comment ses calculatrices sont construites, sur quoi elles reposent, comment elles sont vérifiées, et comment les citer ou signaler une erreur — pour que vous puissiez juger vous-même du poids à accorder à un résultat.</p>
 
-  <h2 data-i18n="h1t">Méthodologie : aucune boite noire</h2><div data-i18n="h1b"><p>Chaque calculatrice est conçue pour être vérifiée, pas crue aveuglément :</p><ul><li>La formule directrice est affichée sur la page, avec chaque variable définie.</li><li>Les hypothèses, valeurs par défaut et limites d’applicabilité sont indiquées à côté des entrées concernées.</li><li>Un exemple calculé avec des nombres ronds permet de reproduire le calcul à la main.</li><li>Lorsqu’un résultat dépend d’un tableau (courant admissible, remplissage, espacement), la source du tableau est nommée par numéro de norme, pour que vous puissiez retrouver la valeur vous-même.</li></ul></div>
-  <h2 data-i18n="h2t">Base normative</h2><div data-i18n="h2b"><p>Lorsque la base normative compte, OhmZone privilégie la pratique canadienne et montre les autres bases en comparaison. Les normes sont citées <strong>par numéro seulement</strong> — le texte d’une norme n’est jamais reproduit; travaillez toujours à partir de l’édition courante du document lui-même. Les bases utilisées dans l’ensemble des outils comprennent :</p><ul><li><code>CSA C22.1</code> — Code canadien de l’électricité (CCE), base principale pour le dimensionnement des conducteurs, des canalisations et des protections.</li><li><code>NFPA 70</code> — National Electrical Code (NEC), montré lorsqu’il diffère du CCE.</li><li><code>IEEE 519</code> — limites d’harmoniques; <code>IEEE 485</code> — dimensionnement des batteries.</li><li><code>NFPA 72</code> — audibilité d’alarme incendie, espacement des détecteurs et calculs de batterie.</li><li><code>ASHRAE 62.1</code> — débits de ventilation.</li><li><code>CSA A23.3</code> et <code>ACI 318</code> — conception du béton armé.</li></ul><p>Chaque page d’outil nomme sa propre base; si une page n’en nomme aucune, considérez le résultat comme une estimation de principes de base, pas comme une vérification normative.</p></div>
-  <h2 data-i18n="h3t">Processus de révision</h2><div data-i18n="h3b"><p>Avant la publication d’une calculatrice, et de nouveau lorsqu’elle change :</p><ul><li>Les entrées sont remplies avec des valeurs d’essai et le résultat est recalculé indépendamment à partir de la formule énoncée.</li><li>Les cas limites sont vérifiés : entrées nulles et extrêmes, conversions d’unités et limites où la formule cesse de s’appliquer.</li><li>La page est essayée dans les quatre langues (anglais, français, chinois, espagnol), y compris les listes déroulantes et les valeurs par défaut.</li><li>Les limites connues sont écrites sur la page plutôt que laissées à découvrir par l’utilisateur.</li></ul><p>La révision réduit les erreurs; elle ne les élimine pas. C’est pourquoi la formule est toujours visible.</p></div>
-  <h2 data-i18n="h4t">Mécanisme de mise à jour</h2><div data-i18n="h4b"><p>Chaque page d’outil porte une date de dernière mise à jour, et les pages sont révisées périodiquement — plus tôt lorsqu’une norme référencée est révisée ou qu’une erreur est signalée. Lorsqu’un calcul change, la date de la page change avec lui; un résultat enregistré plus tôt peut ne plus correspondre à une version ultérieure. Si un chiffre compte, notez la date de la page d’où il provient.</p></div>
-  <h2 data-i18n="h5t">Comment citer OhmZone</h2><div data-i18n="h5b"><p>Chaque page de calculatrice comporte un bloc <strong>Citer</strong> qui génère une citation prête à l’emploi en texte brut, HTML et BibTeX, avec l’URL de la page et votre date d’accès. La citation est bienvenue pour les travaux de cours, rapports, listes de ressources et documentation. Veuillez lier la calculatrice précise que vous avez utilisée plutôt que seulement la page d’accueil, et ne présentez pas les résultats d’OhmZone comme un substitut à la norme citée elle-même.</p></div>
+  <h2 data-i18n="h1t">Méthodologie : aucune boite noire</h2><div data-i18n="h1b"><p data-oz-read="1">Chaque calculatrice est conçue pour être vérifiée, pas crue aveuglément :</p><ul><li data-oz-read="1">La formule directrice est affichée sur la page, avec chaque variable définie.</li><li data-oz-read="1">Les hypothèses, valeurs par défaut et limites d’applicabilité sont indiquées à côté des entrées concernées.</li><li data-oz-read="1">Un exemple calculé avec des nombres ronds permet de reproduire le calcul à la main.</li><li data-oz-read="1">Lorsqu’un résultat dépend d’un tableau (courant admissible, remplissage, espacement), la source du tableau est nommée par numéro de norme, pour que vous puissiez retrouver la valeur vous-même.</li></ul></div>
+  <h2 data-i18n="h2t">Base normative</h2><div data-i18n="h2b"><p data-oz-read="1">Lorsque la base normative compte, OhmZone privilégie la pratique canadienne et montre les autres bases en comparaison. Les normes sont citées <strong>par numéro seulement</strong> — le texte d’une norme n’est jamais reproduit; travaillez toujours à partir de l’édition courante du document lui-même. Les bases utilisées dans l’ensemble des outils comprennent :</p><ul><li data-oz-read="1"><code>CSA C22.1</code> — Code canadien de l’électricité (CCE), base principale pour le dimensionnement des conducteurs, des canalisations et des protections.</li><li data-oz-read="1"><code>NFPA 70</code> — National Electrical Code (NEC), montré lorsqu’il diffère du CCE.</li><li data-oz-read="1"><code>IEEE 519</code> — limites d’harmoniques; <code>IEEE 485</code> — dimensionnement des batteries.</li><li data-oz-read="1"><code>NFPA 72</code> — audibilité d’alarme incendie, espacement des détecteurs et calculs de batterie.</li><li data-oz-read="1"><code>ASHRAE 62.1</code> — débits de ventilation.</li><li data-oz-read="1"><code>CSA A23.3</code> et <code>ACI 318</code> — conception du béton armé.</li></ul><p data-oz-read="1">Chaque page d’outil nomme sa propre base; si une page n’en nomme aucune, considérez le résultat comme une estimation de principes de base, pas comme une vérification normative.</p></div>
+  <h2 data-i18n="h3t">Processus de révision</h2><div data-i18n="h3b"><p data-oz-read="1">Avant la publication d’une calculatrice, et de nouveau lorsqu’elle change :</p><ul><li data-oz-read="1">Les entrées sont remplies avec des valeurs d’essai et le résultat est recalculé indépendamment à partir de la formule énoncée.</li><li data-oz-read="1">Les cas limites sont vérifiés : entrées nulles et extrêmes, conversions d’unités et limites où la formule cesse de s’appliquer.</li><li data-oz-read="1">La page est essayée dans les quatre langues (anglais, français, chinois, espagnol), y compris les listes déroulantes et les valeurs par défaut.</li><li data-oz-read="1">Les limites connues sont écrites sur la page plutôt que laissées à découvrir par l’utilisateur.</li></ul><p data-oz-read="1">La révision réduit les erreurs; elle ne les élimine pas. C’est pourquoi la formule est toujours visible.</p></div>
+  <h2 data-i18n="h4t">Mécanisme de mise à jour</h2><div data-i18n="h4b"><p class="oz-split" data-oz-read="split">Chaque page d’outil porte une date de dernière mise à jour, et les pages sont révisées périodiquement — plus tôt lorsqu’une norme référencée est révisée ou qu’une erreur est signalée. Lorsqu’un calcul change, la date de la page change avec lui;</p> <p class="oz-split" data-oz-read="split">un résultat enregistré plus tôt peut ne plus correspondre à une version ultérieure. Si un chiffre compte, notez la date de la page d’où il provient.</p></div>
+  <h2 data-i18n="h5t">Comment citer OhmZone</h2><div data-i18n="h5b"><p data-oz-read="1">Chaque page de calculatrice comporte un bloc <strong>Citer</strong> qui génère une citation prête à l’emploi en texte brut, HTML et BibTeX, avec l’URL de la page et votre date d’accès. La citation est bienvenue pour les travaux de cours, rapports, listes de ressources et documentation. Veuillez lier la calculatrice précise que vous avez utilisée plutôt que seulement la page d’accueil, et ne présentez pas les résultats d’OhmZone comme un substitut à la norme citée elle-même.</p></div>
   <h2 data-i18n="h6t">Mentions et citations</h2>
-  <div class="empty"><p data-i18n="h6b">Aucune citation externe n’est encore répertoriée. Cette section s’ouvrira avec la première référence vérifiée — une page de cours, une liste de ressources ou une publication qui lie une calculatrice OhmZone — et ne répertoriera que des références vérifiables à la source. Rien n’est revendiqué ici avant d’exister.</p></div>
-  <h2 data-i18n="h7t">Signaler une erreur ou demander une correction</h2><div data-i18n="h7b"><p>Si une formule, une valeur de tableau, une valeur par défaut ou une traduction semble erronée, dites-le-nous — les corrections font partie de la méthode. Utilisez la <a href="/fr/contact.html">page de contact</a> ou écrivez à <a href="mailto:contact@ohmzone.space">contact@ohmzone.space</a> avec l’URL de la page, vos entrées, le résultat obtenu et le résultat attendu. Les signalements qui incluent un numéro de norme et un article sont traités en premier.</p></div>
-  <h2 data-i18n="h8t">Avertissement</h2><p data-i18n="h8b">OhmZone fournit des estimations de conception préliminaire seulement. Les résultats doivent être révisés par un ingénieur professionnel licencié dans la juridiction du projet avant construction ou approvisionnement. Confirmez toujours avec l’édition courante du code applicable et l’autorité compétente.</p>
+  <div class="empty"><p data-i18n="h6b" data-oz-read="1">Aucune citation externe n’est encore répertoriée. Cette section s’ouvrira avec la première référence vérifiée — une page de cours, une liste de ressources ou une publication qui lie une calculatrice OhmZone — et ne répertoriera que des références vérifiables à la source. Rien n’est revendiqué ici avant d’exister.</p></div>
+  <h2 data-i18n="h7t">Signaler une erreur ou demander une correction</h2><div data-i18n="h7b"><p data-oz-read="1">Si une formule, une valeur de tableau, une valeur par défaut ou une traduction semble erronée, dites-le-nous — les corrections font partie de la méthode. Utilisez la <a href="/fr/contact.html">page de contact</a> ou écrivez à <a href="mailto:contact@ohmzone.space">contact@ohmzone.space</a> avec l’URL de la page, vos entrées, le résultat obtenu et le résultat attendu. Les signalements qui incluent un numéro de norme et un article sont traités en premier.</p></div>
+  <h2 data-i18n="h8t">Avertissement</h2><p data-i18n="h8b" data-oz-read="1">OhmZone fournit des estimations de conception préliminaire seulement. Les résultats doivent être révisés par un ingénieur professionnel licencié dans la juridiction du projet avant construction ou approvisionnement. Confirmez toujours avec l’édition courante du code applicable et l’autorité compétente.</p>
 
-  <p style="margin-top:40px"><a href="/fr/about.html" data-i18n="nav-about">À propos</a> · <a href="/fr/credibility.html" data-i18n="nav-credibility">Crédibilité</a> · <a href="/fr/contact.html" data-i18n="nav-contact">Contact</a> · <a href="/fr/privacy.html" data-i18n="nav-privacy">Politique de confidentialité</a> · <a href="/fr/terms.html">Conditions d'utilisation</a></p>
+  <p style="margin-top:40px" data-oz-read="1"><a href="/fr/about.html" data-i18n="nav-about">À propos</a> · <a href="/fr/credibility.html" data-i18n="nav-credibility">Crédibilité</a> · <a href="/fr/contact.html" data-i18n="nav-contact">Contact</a> · <a href="/fr/privacy.html" data-i18n="nav-privacy">Politique de confidentialité</a> · <a href="/fr/terms.html">Conditions d'utilisation</a></p>
 </div>
 <script>
 const translations = {
@@ -325,4 +325,97 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
     navigator.serviceWorker.register('/sw.js').catch(function(){});
   });
 }
-}catch(e){}})();</script></body></html>
+}catch(e){}})();</script><script data-oz-read="">(function(){
+if(window.__ozRead)return;window.__ozRead=1;
+/* 深浅主题判定：body 背景亮度 */
+try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\d.]+/g);
+if(m){var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2]);if(L>150)document.documentElement.classList.add('oz-light');}}catch(e){}
+var ZH=/^zh/.test(document.documentElement.lang||'');
+var LIM=ZH?170:340, TARGET=ZH?120:260;
+var REF=/(?:(?:CEC|NEC|CSA|CCQ)s+)?(?:Rule|règle|Table|Tableau|Article)s+d+(?:[-.]d+)?(?:([A-Z0-9]+))*(?![A-Za-z0-9])|CSA C22.[12](?: No. d+)?(?![A-Za-z0-9])|(?:NFPA|IEEE|IEC|ASHRAE)s+d+(?:[-.]d+)?(?:-d{4})?(?![A-Za-z0-9])|ULs+d+[A-Z]?(?:s+Tables+d+(?:.d+)?)?(?![A-Za-z0-9])|NEMAs+[A-Z0-9][A-Z0-9-]*(?![A-Za-z0-9])|(?:CEC|NEC)s+d{2,3}[-.]d+(?:([A-Z0-9]+))*(?![A-Za-z0-9])|d{3}.d+([A-Z])(?:(d+))?(?![A-Za-z0-9])|d{2}-d{3}(?:(d+))?(?![A-Za-z0-9])|(?:规则|表)s*d+(?:[-.]d+)?(?![A-Za-z0-9])/gi;
+var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,A:1,BUTTON:1,LABEL:1,OPTION:1,TEXTAREA:1,INPUT:1,SELECT:1,SVG:1};
+function highlight(root){
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentElement;while(p&&p!==root){if(SKIP[p.tagName]||p.classList.contains('oz-ref'))return NodeFilter.FILTER_REJECT;p=p.parentElement;}
+    return /\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    REF.lastIndex=0;if(!REF.test(n.nodeValue))return;REF.lastIndex=0;
+    var frag=document.createDocumentFragment(),last=0,mm;
+    while((mm=REF.exec(n.nodeValue))){
+      if(mm.index>last)frag.appendChild(document.createTextNode(n.nodeValue.slice(last,mm.index)));
+      var s=document.createElement('span');s.className='oz-ref';s.textContent=mm[0];frag.appendChild(s);
+      last=mm.index+mm[0].length;
+    }
+    if(last<n.nodeValue.length)frag.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+    n.parentNode.replaceChild(frag,n);
+  });
+}
+function sentences(t){
+  /* 保护小数点与常见缩写，避免误拆 */
+  var p=t.replace(/(\d)\.(\d)/g,'$1\u0001$2').replace(/\b(e\.g|i\.e|p\. ex|approx|fig|No|UL|vs)\./gi,'$1\u0001');
+  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\]]*\s*|[^.!?。！？;；]+$/g)||[p];
+  return parts.map(function(s){return s.replace(/\u0001/g,'.').trim();}).filter(Boolean);
+}
+function chunks(t){
+  var ss=sentences(t),out=[],cur='';
+  ss.forEach(function(s){
+    if(cur&&(cur.length+s.length+1)>TARGET){out.push(cur);cur=s;}
+    else cur=cur?cur+' '+s:s;
+  });
+  if(cur)out.push(cur);
+  return out;
+}
+var SEL='p,li,div.note,div.expl,div.footnote,div.disclaimer,div.top-disclaimer,div.code-note,div.oz-code-note,div.callout,div.hint,div.footer-note,blockquote';
+function process(root){
+  (root.querySelectorAll?root.querySelectorAll(SEL):[]).forEach(function(el){
+    if(el.dataset.ozRead||el.closest('table,nav,header,.oz-langbar'))return;
+    var t=(el.textContent||'').replace(/\s+/g,' ').trim();
+    if(!t)return;
+    /* 引用块：出处/依据类段落 */
+    if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
+      el.classList.add('oz-cite-block');
+    /* 规范层级标注：(1) Subrule / (a) Item / (i) 次级；Informational Note 斜体 */
+    if(/^(d+)/.test(t))el.classList.add('oz-sub1');
+    else if(/^([a-z])/.test(t))el.classList.add('oz-sub2');
+    else if(/^((?:i{1,3}|iv|v))/.test(t))el.classList.add('oz-sub3');
+    if(/^(Informational Note|Note informative|Nota informativa|信息性注释)/i.test(t))el.classList.add('oz-infonote');
+    var plainOnly=!el.querySelector(':scope > :not(br)');
+    if(t.length>LIM&&plainOnly&&!el.classList.contains('callout')){
+      var cs=chunks(t);
+      if(cs.length>1){
+        el.dataset.ozRead='split';
+        if(el.tagName==='LI'){
+          el.textContent='';
+          cs.forEach(function(c){var s=document.createElement('span');s.className='oz-split-in';s.textContent=c;el.appendChild(s);});
+        }else{
+          var frag=document.createDocumentFragment();
+          cs.forEach(function(c,i){
+            var n=el.cloneNode(false);
+            if(i)n.removeAttribute('id');
+            Array.from(n.attributes).forEach(function(a){if(a.name.indexOf('data-')===0)n.removeAttribute(a.name);});n.classList.remove('oz-cite-block');
+            n.classList.add('oz-split');n.dataset.ozRead='split';
+            n.textContent=c;if(i&&!ZH)frag.appendChild(document.createTextNode(' '));frag.appendChild(n);
+          });
+          if(el.classList.contains('oz-cite-block')){var w=document.createElement('div');w.className='oz-cite-block';w.appendChild(frag);el.replaceWith(w);}else el.replaceWith(frag);
+          return;
+        }
+      }
+    }
+    el.dataset.ozRead='1';
+  });
+  document.querySelectorAll(SEL).forEach(function(el){if(!el.closest('table,nav,header'))highlight(el);});
+  document.querySelectorAll('table').forEach(function(tb){
+    var cap=tb.querySelector('caption');
+    if(cap&&/^(Table|Tableau|Tabla|表)s*d/i.test(cap.textContent.trim()))tb.classList.add('oz-booktabs');
+  });
+}
+function run(){try{process(document);}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+var timer=null;
+new MutationObserver(function(ms){
+  var need=false;
+  ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&!(n.classList&&n.classList.contains('oz-ref')))need=true;});});
+  if(!need)return;clearTimeout(timer);timer=setTimeout(run,120);
+}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script></body></html>
