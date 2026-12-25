@@ -239,6 +239,12 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
   .lang-switch{display:flex;align-items:center;background:var(--navy-900);border:1px solid var(--navy-800);border-radius:16px;padding:3px;gap:2px;font-family:'IBM Plex Mono';font-size:11px;}
   .lang-switch button, .lang-switch a {border:none;background:transparent;color:#B7C6D8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit;}
   .lang-switch button.active, .lang-switch a.active {background:var(--blue);color:#04101c;font-weight:700;}
+  /* CEC/NEC code selector (2026-12-24): segmented pill, same style as language switch */
+  .oz-code-seg{display:inline-flex;align-items:center;background:var(--navy-900);border:1px solid var(--navy-800);border-radius:16px;padding:3px;gap:2px;font-family:'IBM Plex Mono';font-size:11px;flex-wrap:wrap}
+  .oz-code-seg button{border:none;background:transparent;color:#B7C6D8;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit}
+  .oz-code-seg button.active{background:var(--blue);color:#04101c;font-weight:700}
+  .oz-code-note{font-size:12.5px;color:var(--ink-soft);line-height:1.55;margin-top:8px}
+  .oz-code-basis{font-family:'IBM Plex Mono';font-size:12px;margin:0 0 10px}
   .home-link{font-family:'IBM Plex Mono';font-size:11px;color:#7C90A8;text-decoration:none;border-bottom:1px dotted #7C90A8;}
   .home-link:hover{color:var(--copper-soft);}
   .brand-row{display:flex;align-items:center;justify-content:space-between;}
@@ -344,7 +350,6 @@ img,svg{max-width:100%}
 
   <!-- MAIN -->
   <div class="main">
-
     <!-- STEP 1: REFERENCE -->
     <div class="panel" id="panel-0">
       <div class="panel-head">
@@ -365,7 +370,7 @@ img,svg{max-width:100%}
         <h3 id="p0-h3b">Correction factors</h3>
         <p id="p0-pd">Corrected ampacity = base ampacity × Table 5A factor × Table 5C factor. With parallel sets, the total ampacity is the per-set corrected ampacity × the number of sets.</p>
         <div class="table-wrap" style="max-height:none;">
-          <table>
+          <table id="ambFactorTable">
             <tbody><tr><th id="p0-th1">Table 5A — ambient °C</th><th>60 °C</th><th>75 °C</th><th>90 °C</th></tr>
             <tr><td>21–25</td><td>1.08</td><td>1.05</td><td>1.04</td></tr>
             <tr><td>26–30</td><td>1.00</td><td>1.00</td><td>1.00</td></tr>
@@ -380,7 +385,7 @@ img,svg{max-width:100%}
         </div>
         <p style="margin-top:12px;" id="p0-pe">The factor is taken from the band containing the ambient temperature, using the band's upper temperature (e.g. 47 °C uses the 46–50 °C row). “—” means the conductor cannot be used at that ambient temperature with that insulation rating.</p>
         <div class="table-wrap" style="max-height:none;margin-top:14px;">
-          <table>
+          <table id="bundleFactorTable">
             <tbody><tr><th id="p0-th2">Table 5C — current-carrying conductors</th><th id="p0-th3">Factor</th></tr>
             <tr><td>1–3</td><td>1.00</td></tr>
             <tr><td>4–6</td><td>0.80</td></tr>
@@ -396,11 +401,11 @@ img,svg{max-width:100%}
         <div class="table-wrap" style="max-height:none;">
           <table>
             <tbody><tr><th id="p0-th4">Rule</th><th id="p0-th5">What it does here</th></tr>
-            <tr><td class="mono">4-004</td><td id="p0-r4004">Base ampacity tables are for 30 °C ambient and not more than 3 current-carrying conductors.</td></tr>
-            <tr><td class="mono">4-006</td><td id="p0-r4006">Governing column = min(insulation rating, termination rating); corrected ampacity is capped at the termination-column ampacity.</td></tr>
-            <tr><td class="mono">4-028(2)</td><td id="p0-r4028">On a 3-phase 4-wire system with non-linear loads, the neutral counts as a current-carrying conductor (triplen harmonics) — the tool adds 1 to the Table 5C conductor count.</td></tr>
-            <tr><td class="mono">8-104</td><td id="p0-r8104">Continuous loads are assessed at 125% of the load current: required ampacity = load × 1.25.</td></tr>
-            <tr><td class="mono">14-104</td><td id="p0-r14104">Overcurrent protection for small copper conductors is capped at 15 A (14 AWG), 20 A (12 AWG) and 30 A (10 AWG).</td></tr>
+            <tr><td class="mono" id="p0-c4004">4-004</td><td id="p0-r4004">Base ampacity tables are for 30 °C ambient and not more than 3 current-carrying conductors.</td></tr>
+            <tr><td class="mono" id="p0-c4006">4-006</td><td id="p0-r4006">Governing column = min(insulation rating, termination rating); corrected ampacity is capped at the termination-column ampacity.</td></tr>
+            <tr><td class="mono" id="p0-c4028">4-028(2)</td><td id="p0-r4028">On a 3-phase 4-wire system with non-linear loads, the neutral counts as a current-carrying conductor (triplen harmonics) — the tool adds 1 to the Table 5C conductor count.</td></tr>
+            <tr><td class="mono" id="p0-c8104">8-104</td><td id="p0-r8104">Continuous loads are assessed at 125% of the load current: required ampacity = load × 1.25.</td></tr>
+            <tr><td class="mono" id="p0-c14104">14-104</td><td id="p0-r14104">Overcurrent protection for small copper conductors is capped at 15 A (14 AWG), 20 A (12 AWG) and 30 A (10 AWG).</td></tr>
           </tbody></table>
         </div>
       </div>
@@ -416,6 +421,16 @@ img,svg{max-width:100%}
         <div class="eyebrow" id="p1-eyebrow">02 · Conductor &amp; installation</div>
         <h2 id="p1-h1">Choose the conductor</h2>
         <p id="p1-intro">Material, installation method, size and temperature ratings set the base ampacity from Tables 1, 2 or 4.</p>
+      </div>
+
+      <div class="card no-print" style="margin-bottom:16px;">
+        <h3 id="lblCode">Electrical code</h3>
+        <div class="oz-code-seg" id="codeSeg" role="group" aria-labelledby="lblCode">
+          <button type="button" data-code="cec" class="active">CEC (CSA C22.1)</button>
+          <button type="button" data-code="nec">NEC (NFPA 70)</button>
+        </div>
+        <div class="oz-code-note" id="codeNote"></div>
+        <div class="oz-code-basis" id="codeBasisLine" style="margin-top:10px;">Code applied: CEC (CSA C22.1) Tables 2/4 · 5A · 5C · Rules 4-006 / 14-104</div>
       </div>
 
       <div class="grid2">
@@ -570,9 +585,9 @@ img,svg{max-width:100%}
    Table 2 (copper) and Table 4 (aluminum): raceway/cable, <=3 CCC, 30 C
    ambient. Copied exactly from the verified T2_CU / T4_AL tables in
    lv-cable-selection-calculator.html.
-   Table 1 (copper, single conductor in free air): 90 C column ONLY
-   (source: OpenExamPrep CEC ampacity guide 2026, whose Table 2/4 columns
-   were verified to match the tables above exactly). The 60 C / 75 C
+   Table 1 (copper, single conductor in free air): 90 C column ONLY,
+   re-verified 2026-12-24 against published CSA C22.1:24 Table 1 values
+   (identical to NEC Table 310.17 copper 90 C for these sizes). The 60 C / 75 C
    columns of Table 1 and ALL of Table 3 (aluminum, free air) are NOT
    included — no verified source was found. Missing cells are null and
    are displayed as "—", never guessed.
@@ -582,14 +597,14 @@ const SIZES = ["14","12","10","8","6","4","3","2","1","1/0","2/0","3/0","4/0","2
 const T2_CU = { // CEC Table 2 — copper, raceway/cable (60 / 75 / 90 C)
   "14":{60:15,75:20,90:25}, "12":{60:20,75:25,90:30}, "10":{60:30,75:35,90:40},
   "8":{60:40,75:50,90:55}, "6":{60:55,75:65,90:75}, "4":{60:70,75:85,90:95},
-  "3":{60:85,75:100,90:110}, "2":{60:95,75:115,90:130}, "1":{60:110,75:130,90:145},
+  "3":{60:85,75:100,90:115}, "2":{60:95,75:115,90:130}, "1":{60:110,75:130,90:145},
   "1/0":{60:125,75:150,90:170}, "2/0":{60:145,75:175,90:195}, "3/0":{60:165,75:200,90:225},
   "4/0":{60:195,75:230,90:260}, "250":{60:215,75:255,90:290}, "300":{60:240,75:285,90:320},
   "350":{60:260,75:310,90:350}, "400":{60:280,75:335,90:380}, "500":{60:320,75:380,90:430},
   "600":{60:350,75:420,90:475}, "700":{60:385,75:460,90:520}, "750":{60:400,75:475,90:535}
 };
 const T4_AL = { // CEC Table 4 — aluminum, raceway/cable (60 / 75 / 90 C)
-  "12":{60:15,75:20,90:25}, "10":{60:25,75:30,90:35}, "8":{60:30,75:40,90:45},
+  "12":{60:15,75:20,90:25}, "10":{60:25,75:30,90:35}, "8":{60:35,75:40,90:45},
   "6":{60:40,75:50,90:55}, "4":{60:55,75:65,90:75}, "3":{60:65,75:75,90:85},
   "2":{60:75,75:90,90:100}, "1":{60:85,75:100,90:115}, "1/0":{60:100,75:120,90:135},
   "2/0":{60:115,75:135,90:150}, "3/0":{60:130,75:155,90:175}, "4/0":{60:150,75:180,90:205},
@@ -599,8 +614,8 @@ const T4_AL = { // CEC Table 4 — aluminum, raceway/cable (60 / 75 / 90 C)
 };
 // CEC Table 1 — copper, single conductor in free air, 90 C column ONLY.
 const T1_CU_90 = {
-  "14":35, "12":45, "10":60, "8":85, "6":120, "4":160, "2":215,
-  "1/0":280, "2/0":325, "4/0":435, "250":490, "500":740
+  "14":35, "12":40, "10":55, "8":80, "6":105, "4":140, "2":190,
+  "1/0":260, "2/0":300, "4/0":405, "250":455, "500":700
 };
 // CEC Table 5A — ambient-temperature correction factors.
 // Bands by ambient C; the factor is taken from the band containing the
@@ -617,14 +632,25 @@ const T5A_BANDS = [
   {max:70, f:{60:null,75:0.33,90:0.58}}
 ];
 const T5A_BAND_LABELS = ["21–25","26–30","31–35","36–40","41–45","46–50","51–55","56–60","61–70"];
-// CEC Table 5C — number-of-conductors factors.
-function factor5C(n){
+// Bundling / grouping factors.
+// CEC Table 5C: 4-6:0.80, 7-24:0.70, 25-42:0.60, 43+:0.50.
+// NEC Table 310.15(C)(1): 4-6:80%, 7-9:70%, 10-20:50%, 21-30:45%, 31-40:40%, 41+:35%.
+function factorBundle(n, code){
   if(n<=3) return 1.00;
+  if(code==="nec"){
+    if(n<=6) return 0.80;
+    if(n<=9) return 0.70;
+    if(n<=20) return 0.50;
+    if(n<=30) return 0.45;
+    if(n<=40) return 0.40;
+    return 0.35;
+  }
   if(n<=6) return 0.80;
   if(n<=24) return 0.70;
   if(n<=42) return 0.60;
   return 0.50;
 }
+function factor5C(n){ return factorBundle(n, "cec"); }
 // Rule 14-104 — overcurrent cap for small copper conductors (A).
 const CAP_14_104 = {"14":15, "12":20, "10":30};
 
@@ -634,8 +660,12 @@ function sizeLabel(size){
 
 /* Base ampacity lookup. Returns amps, or null when no verified value
    exists for that material / installation / size / column. */
-function baseAmpacity(mat, install, size, col){
+function baseAmpacity(mat, install, size, col, code){
   if(install==="freeair"){
+    /* NEC free-air ampacities are Table 310.17, not CEC Table 1/3; no verified
+       310.17 values are included, so NEC free-air is shown as unavailable
+       rather than relabelling CEC values. */
+    if(code==="nec") return null;
     if(mat!=="Cu") return null;              // Table 3 — not included
     if(col!==90) return null;                // Table 1 60/75 C — not included
     const v = T1_CU_90[size];
@@ -645,12 +675,21 @@ function baseAmpacity(mat, install, size, col){
   const row = table[size];
   if(!row) return null;
   const v = row[col];
-  return (v===undefined) ? null : v;
+  if(v===undefined) return null;
+  /* NEC Table 310.16: 3 AWG Cu 90 C = 115 A (true value; the shared base
+     array correction is handled separately and this override then agrees). */
+  if(code==="nec" && mat==="Cu" && size==="3" && col===90) return 115;
+  return v;
 }
 
 /* Table 5A lookup. Returns the factor, or null when the conductor cannot
    be used at that ambient temperature with that insulation rating ("—"). */
-function factor5A(insulCol, ambientC){
+function factorAmbient(insulCol, ambientC, code){
+  /* CEC Table 5A gives correction factors for ambient temperatures above
+     30 C only: at or below 30 C there is no correction (factor capped at
+     1.00, no low-ambient increase). NEC Table 310.15(B)(1) includes
+     factors above 1.00 below 30 C (e.g. 21-25 C: 1.08/1.05/1.04). */
+  if(code!=="nec" && ambientC<=30) return 1.00;
   if(ambientC>70) return null;
   for(let i=0;i<T5A_BANDS.length;i++){
     if(ambientC<=T5A_BANDS[i].max){
@@ -660,6 +699,7 @@ function factor5A(insulCol, ambientC){
   }
   return null;
 }
+function factor5A(insulCol, ambientC){ return factorAmbient(insulCol, ambientC, "cec"); }
 function bandLabelFor(ambientC){
   if(ambientC>70) return null;
   for(let i=0;i<T5A_BANDS.length;i++){
@@ -678,12 +718,13 @@ function bandLabelFor(ambientC){
    small copper conductors. Required = load x 1.25 when continuous
    (Rule 8-104). */
 function computeAmpacity(o){
+  const code = (o.code==="nec") ? "nec" : "cec";
   const effCol = Math.min(o.insul, o.term);
-  const base = baseAmpacity(o.mat, o.install, o.size, effCol);
-  const termCap = baseAmpacity(o.mat, o.install, o.size, o.term);
-  const f5a = factor5A(effCol, o.ambientC);
+  const base = baseAmpacity(o.mat, o.install, o.size, effCol, code);
+  const termCap = baseAmpacity(o.mat, o.install, o.size, o.term, code);
+  const f5a = factorAmbient(effCol, o.ambientC, code);
   const effCcc = o.ccc + ((o.nonlinear && o.system3p4w) ? 1 : 0);
-  const f5c = factor5C(effCcc);
+  const f5c = factorBundle(effCcc, code);
   const required = o.load * (o.continuous ? 1.25 : 1);
   const sets = Math.max(1, o.sets || 1);
   const cap104 = (o.mat==="Cu") ? (CAP_14_104[o.size] || null) : null;
@@ -703,7 +744,7 @@ function computeAmpacity(o){
     correctedRaw: correctedRaw, corrected: corrected, capApplies: capApplies,
     cap104: cap104, cap104Limits: (cap104!==null && corrected!==null && corrected > cap104),
     usablePerSet: usablePerSet, total: total, required: required, pass: pass,
-    sets: sets
+    sets: sets, code: code
   };
 }
 
@@ -712,7 +753,19 @@ function computeAmpacity(o){
 let _savedLoadUnit = 'A';
 try { _savedLoadUnit = localStorage.getItem('ohmzone-amp-load-unit') || 'A'; } catch(e) {}
 if(_savedLoadUnit !== 'A' && _savedLoadUnit !== 'kA') _savedLoadUnit = 'A';
+/* CEC/NEC selector: ?code= wins over localStorage ohmzone-code; default CEC.
+   The URL parameter is read-only here (canonical unchanged). */
+function ozInitialCode(){
+  try{
+    var q = new URLSearchParams(location.search).get('code');
+    if(q === 'cec' || q === 'nec') return q;
+    var saved = localStorage.getItem('ohmzone-code');
+    if(saved === 'cec' || saved === 'nec') return saved;
+  }catch(e){}
+  return 'cec';
+}
 const state = {
+  code: ozInitialCode(),
   step:0,
   material:"Cu",
   install:"raceway",
@@ -733,6 +786,24 @@ const state = {
 };
 
 let currentLang = "en";
+function syncCodeSeg(){
+  document.querySelectorAll('#codeSeg button').forEach(b=>b.classList.toggle('active', b.dataset.code===state.code));
+}
+syncCodeSeg();
+document.getElementById('codeSeg').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.code === state.code) return;
+  state.code = b.dataset.code;
+  try{ localStorage.setItem('ohmzone-code', state.code); }catch(err){}
+  syncCodeSeg();
+  applyStaticI18n();
+  renderStepNav(); renderStep1(); renderStep2();
+  if(state.inputs && state.result){
+    state.inputs.code = state.code;
+    state.result = computeAmpacity(state.inputs);
+    if(state.step===3) renderResults();
+  }
+});
 
 const STEPS_I18N = {
   en: [
@@ -750,7 +821,11 @@ const STEPS_I18N = {
   zh:[{label:"参考",sub:"表 1–5 与规则"},{label:"导线与安装",sub:"材料 · 规格 · 额定温度"},{label:"修正系数",sub:"表 5A · 表 5C"},{label:"结果与报告",sub:"导出 PDF / Excel"}],
   es:[{label:"Referencia",sub:"Tablas 1–5 y reglas"},{label:"Conductor e instalación",sub:"Material · calibre · temperaturas nominales"},{label:"Factores de corrección",sub:"Tabla 5A · Tabla 5C"},{label:"Resultados e informe",sub:"Exportar PDF / Excel"}]
 };
-function STEPS(){ return STEPS_I18N[currentLang]; }
+function STEPS(){
+  const base = STEPS_I18N[currentLang].map(x=>({label:x.label, sub:x.sub}));
+  if(state.code==="nec"){ base[0].sub = CL("step0SubNec"); base[2].sub = CL("step2SubNec"); }
+  return base;
+}
 
 const MATERIALS_I18N = {
   en: [{k:"Cu",l:"Copper"},{k:"Al",l:"Aluminum"}],
@@ -765,7 +840,10 @@ const INSTALLS_I18N = {
   zh:[{k:"raceway",l:"线槽 / 电缆（表 2 和 4）"},{k:"freeair",l:"单根导线，自由空气（表 1 和 3）"}],
   es:[{k:"raceway",l:"Canalización / cable (tablas 2 y 4)"},{k:"freeair",l:"Conductor único, al aire libre (tablas 1 y 3)"}]
 };
-function INSTALLS(){ return INSTALLS_I18N[currentLang]; }
+function INSTALLS(){
+  if(state.code==="nec") return [{k:"raceway",l:CL("installRacewayNec")},{k:"freeair",l:CL("installFreeairNec")}];
+  return INSTALLS_I18N[currentLang];
+}
 const TEMPS = [{k:60,l:"60 °C"},{k:75,l:"75 °C"},{k:90,l:"90 °C"}];
 const YESNO_I18N = {
   en: [{k:true,l:"Yes — continuous"},{k:false,l:"No — non-continuous"}],
@@ -922,17 +1000,17 @@ function renderFactorPreview(){
   readInputs();
   const aC = ambientC();
   const effCol = Math.min(state.insul, state.term);
-  const f5a = isNaN(aC) ? null : factor5A(effCol, aC);
+  const f5a = isNaN(aC) ? null : factorAmbient(effCol, aC, state.code);
   const effCcc = state.ccc + ((state.nonlinear && state.system3p4w) ? 1 : 0);
-  const f5c = factor5C(effCcc);
-  const base = baseAmpacity(state.material, state.install, state.size, effCol);
+  const f5c = factorBundle(effCcc, state.code);
+  const base = baseAmpacity(state.material, state.install, state.size, effCol, state.code);
   document.getElementById("factorPreview").innerHTML =
     '<div><span>'+L.pvGovCol+'</span><span>'+effCol+' °C</span></div>'
     + '<div><span>'+L.pvBase+'</span><span>'+(base===null ? "—" : base+" A")+'</span></div>'
     + '<div><span>'+L.pvAmbC+'</span><span>'+(isNaN(aC) ? "—" : aC.toFixed(1)+" °C")+'</span></div>'
-    + '<div><span>'+L.pvF5a+'</span><span>'+(f5a===null ? "—" : f5a.toFixed(2))+'</span></div>'
+    + '<div><span>'+codeLabel('pvF5a')+'</span><span>'+(f5a===null ? "—" : f5a.toFixed(2))+'</span></div>'
     + '<div><span>'+L.pvEffCcc+'</span><span>'+effCcc+'</span></div>'
-    + '<div><span>'+L.pvF5c+'</span><span>'+f5c.toFixed(2)+'</span></div>';
+    + '<div><span>'+codeLabel('pvF5c')+'</span><span>'+f5c.toFixed(2)+'</span></div>';
 }
 
 /* ===================== CALCULATION ===================== */
@@ -946,7 +1024,7 @@ function runCalculation(){
     insul: state.insul, term: state.term, load: state.load, loadUnit: state.loadUnit,
     continuous: state.continuous, sets: state.sets,
     ambientC: ambientC(), ambientDisplay: state.ambient, ambientUnit: state.ambientUnit,
-    ccc: state.ccc, system3p4w: state.system3p4w, nonlinear: state.nonlinear
+    ccc: state.ccc, system3p4w: state.system3p4w, nonlinear: state.nonlinear, code: state.code
   };
   state.result = computeAmpacity(state.inputs);
   goStep(3);
@@ -965,6 +1043,7 @@ function renderResults(){
   let html = "";
   const verdictClass = r.pass ? "pass" : "fail";
   const verdictText = r.pass ? L.verdictPass : L.verdictFail;
+  html += '<div class="oz-code-basis">'+CL(state.code==="nec" ? "basisNec" : "basisCec")+'</div>';
   html += '<div class="verdict '+verdictClass+'">'+verdictText+'</div>';
 
   html += '<div class="result-summary">'
@@ -976,40 +1055,40 @@ function renderResults(){
 
   html += '<div class="card"><h3>'+L.factorsTitle+'</h3><div class="table-wrap" style="max-height:none;"><table>'
     + '<tr><th>'+L.thStep+'</th><th>'+L.thValue+'</th><th>'+L.thNote+'</th></tr>'
-    + '<tr><td>'+L.fBase+'</td><td>'+fmtA(r.base)+'</td><td>'+L.fBaseNote.replace("{col}", r.effCol).replace("{table}", inp.install==="freeair" ? L.tblFreeAir : (inp.mat==="Cu" ? L.tbl2 : L.tbl4))+'</td></tr>'
-    + '<tr><td>'+L.f5a+'</td><td>'+(r.f5a===null ? "—" : r.f5a.toFixed(2))+'</td><td>'+L.f5aNote.replace("{band}", r.band===null ? "—" : r.band+" °C").replace("{col}", r.effCol)+'</td></tr>'
-    + '<tr><td>'+L.f5c+'</td><td>'+r.f5c.toFixed(2)+'</td><td>'+L.f5cNote.replace("{n}", r.effCcc)+'</td></tr>'
+    + '<tr><td>'+L.fBase+'</td><td>'+fmtA(r.base)+'</td><td>'+L.fBaseNote.replace("{col}", r.effCol).replace("{table}", inp.install==="freeair" ? codeLabel("tblFreeAir") : (inp.mat==="Cu" ? codeLabel("tbl2") : codeLabel("tbl4")))+'</td></tr>'
+    + '<tr><td>'+codeLabel('f5a')+'</td><td>'+(r.f5a===null ? "—" : r.f5a.toFixed(2))+'</td><td>'+L.f5aNote.replace("{band}", r.band===null ? "—" : r.band+" °C").replace("{col}", r.effCol)+'</td></tr>'
+    + '<tr><td>'+codeLabel('f5c')+'</td><td>'+r.f5c.toFixed(2)+'</td><td>'+L.f5cNote.replace("{n}", r.effCcc)+'</td></tr>'
     + '<tr><td>'+L.fSets+'</td><td>× '+r.sets+'</td><td>'+L.fSetsNote+'</td></tr>'
-    + '<tr><td>'+L.fCorrected+'</td><td>'+fmtA(r.corrected)+'</td><td>'+L.fCorrectedNote+'</td></tr>'
-    + '<tr><td>'+L.fRequired+'</td><td>'+fmtA(r.required)+'</td><td>'+(inp.continuous ? L.fRequiredNoteCont : L.fRequiredNoteNonCont)+'</td></tr>'
+    + '<tr><td>'+L.fCorrected+'</td><td>'+fmtA(r.corrected)+'</td><td>'+codeLabel('fCorrectedNote')+'</td></tr>'
+    + '<tr><td>'+L.fRequired+'</td><td>'+fmtA(r.required)+'</td><td>'+(inp.continuous ? codeLabel('fRequiredNoteCont') : L.fRequiredNoteNonCont)+'</td></tr>'
     + '</table></div></div>';
 
   const warnings = [];
   if(r.base===null){
     warnings.push({cls:"bad", text: (inp.install==="freeair")
-      ? L.warnFreeAir.replace("{size}", sizeLabel(inp.size)).replace("{mat}", inp.mat==="Cu" ? L.copper : L.aluminum)
+      ? codeLabel('warnFreeAir').replace("{size}", sizeLabel(inp.size)).replace("{mat}", inp.mat==="Cu" ? L.copper : L.aluminum)
       : L.warnNoBase.replace("{size}", sizeLabel(inp.size))});
   }
   if(r.base!==null && r.f5a===null){
-    warnings.push({cls:"bad", text: L.warnNotPermitted.replace("{col}", r.effCol).replace("{amb}", fmtN(inp.ambientC,1))});
+    warnings.push({cls:"bad", text: codeLabel('warnNotPermitted').replace("{col}", r.effCol).replace("{amb}", fmtN(inp.ambientC,1))});
   }
   if(r.capApplies){
-    warnings.push({cls:"bad", text: L.warnTermCap.replace("{raw}", fmtA(r.correctedRaw)).replace("{cap}", fmtA(r.termCap))});
+    warnings.push({cls:"bad", text: codeLabel('warnTermCap').replace("{raw}", fmtA(r.correctedRaw)).replace("{cap}", fmtA(r.termCap))});
   }
   if(r.cap104Limits){
-    warnings.push({cls:"bad", text: L.warnCap104.replace("{cap}", r.cap104).replace("{size}", sizeLabel(inp.size))});
+    warnings.push({cls:"bad", text: codeLabel('warnCap104').replace("{cap}", r.cap104).replace("{size}", sizeLabel(inp.size))});
   }
   if(r.base!==null && r.f5a!==null && !r.pass){
-    warnings.push({cls:"bad", text: L.warnFail8104.replace("{total}", fmtA(r.total)).replace("{req}", fmtA(r.required))});
+    warnings.push({cls:"bad", text: codeLabel('warnFail8104').replace("{total}", fmtA(r.total)).replace("{req}", fmtA(r.required))});
   }
   if(r.cccAdded>0){
-    warnings.push({cls:"info", text: L.noteNeutral});
+    warnings.push({cls:"info", text: codeLabel('noteNeutral')});
   }
   if(warnings.length){
     html += '<div class="card"><h3>'+L.warningsTitle+'</h3>'
       + warnings.map(w=>'<div class="callout '+w.cls+'">'+w.text+'</div>').join("") + '</div>';
   } else if(r.pass){
-    html += '<div class="callout good">'+L.calloutPass+'</div>';
+    html += '<div class="callout good">'+codeLabel('calloutPass')+'</div>';
   }
 
   document.getElementById("resultsArea").innerHTML = html;
@@ -1022,13 +1101,13 @@ function renderLookupTable(){
   const inp = state.inputs || {mat: state.material, install: state.install, size: state.size};
   const L = UI[currentLang];
   const title = (inp.mat==="Cu" ? L.copper : L.aluminum) + " — "
-    + (inp.install==="freeair" ? L.tblFreeAir : (inp.mat==="Cu" ? L.tbl2 : L.tbl4));
+    + (inp.install==="freeair" ? codeLabel("tblFreeAir") : (inp.mat==="Cu" ? codeLabel("tbl2") : codeLabel("tbl4")));
   document.getElementById("lookupTitle").textContent = title;
   const sizes = (inp.mat==="Al" && inp.install==="raceway") ? SIZES.filter(s=>s!=="14") : SIZES;
   const rows = sizes.map(s=>{
-    const v60 = baseAmpacity(inp.mat, inp.install, s, 60);
-    const v75 = baseAmpacity(inp.mat, inp.install, s, 75);
-    const v90 = baseAmpacity(inp.mat, inp.install, s, 90);
+    const v60 = baseAmpacity(inp.mat, inp.install, s, 60, state.code);
+    const v75 = baseAmpacity(inp.mat, inp.install, s, 75, state.code);
+    const v90 = baseAmpacity(inp.mat, inp.install, s, 90, state.code);
     const cell = v => (v===null ? "—" : v+" A");
     const hl = (s===inp.size) ? ' class="hl"' : "";
     return '<tr'+hl+'><td>'+sizeLabel(s)+'</td><td>'+cell(v60)+'</td><td>'+cell(v75)+'</td><td>'+cell(v90)+'</td></tr>';
@@ -1043,24 +1122,25 @@ function buildReportHTML(){
   const L = UI[currentLang];
   const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
   const warnItems = [];
-  if(r.base===null) warnItems.push(L.warnFreeAirShort);
-  if(r.base!==null && r.f5a===null) warnItems.push(L.warnNotPermittedShort);
-  if(r.capApplies) warnItems.push(L.warnTermCapShort);
-  if(r.cap104Limits) warnItems.push(L.warnCap104Short);
-  if(r.base!==null && r.f5a!==null && !r.pass) warnItems.push(L.warnFail8104Short);
+  if(r.base===null) warnItems.push(codeLabel('warnFreeAirShort'));
+  if(r.base!==null && r.f5a===null) warnItems.push(codeLabel('warnNotPermittedShort'));
+  if(r.capApplies) warnItems.push(codeLabel('warnTermCapShort'));
+  if(r.cap104Limits) warnItems.push(codeLabel('warnCap104Short'));
+  if(r.base!==null && r.f5a!==null && !r.pass) warnItems.push(codeLabel('warnFail8104Short'));
   return '<div class="report-page">'
-    + '<h2>'+L.repTitle1+'</h2>'
+    + '<h2>'+codeLabel('repTitle1')+'</h2>'
     + '<div class="sub">'+L.repGenerated+' '+today+'</div>'
     + '<div class="report-section"><h4>'+L.repRules+'</h4>'
-    + '<p style="font-size:13.5px;">'+L.repRulesBody+'</p></div>'
+    + '<p style="font-size:13.5px;">'+codeLabel('repRulesBody')+'</p></div>'
     + '<div class="report-section"><h4>'+L.repFormula+'</h4>'
-    + '<p style="font-size:13.5px;" class="mono">'+L.repFormulaLine+'</p></div>'
+    + '<p style="font-size:13.5px;" class="mono">'+codeLabel('repFormulaLine')+'</p></div>'
     + '</div>'
     + '<div class="report-page">'
     + '<h2>'+L.repTitle2+'</h2>'
     + '<div class="report-section"><div class="kv">'
+    + '<div><span>'+CL('repCode')+'</span><span>'+(state.code==="nec" ? "NEC (NFPA 70)" : "CEC (CSA C22.1)")+'</span></div>'
     + '<div><span>'+L.repMaterial+'</span><span>'+(inp.mat==="Cu" ? L.copper : L.aluminum)+'</span></div>'
-    + '<div><span>'+L.repInstall+'</span><span>'+(inp.install==="freeair" ? L.tblFreeAir : (inp.mat==="Cu" ? L.tbl2 : L.tbl4))+'</span></div>'
+    + '<div><span>'+L.repInstall+'</span><span>'+(inp.install==="freeair" ? codeLabel("tblFreeAir") : (inp.mat==="Cu" ? codeLabel("tbl2") : codeLabel("tbl4")))+'</span></div>'
     + '<div><span>'+L.repSize+'</span><span>'+sizeLabel(inp.size)+'</span></div>'
     + '<div><span>'+L.repInsul+'</span><span>'+inp.insul+' °C</span></div>'
     + '<div><span>'+L.repTerm+'</span><span>'+inp.term+' °C</span></div>'
@@ -1076,8 +1156,8 @@ function buildReportHTML(){
     + '<h2>'+L.repTitle3+'</h2>'
     + '<div class="report-section"><div class="kv">'
     + '<div><span>'+L.stBase+'</span><span>'+fmtA(r.base)+'</span></div>'
-    + '<div><span>'+L.f5a+'</span><span>'+(r.f5a===null ? "—" : r.f5a.toFixed(2))+'</span></div>'
-    + '<div><span>'+L.f5c+'</span><span>'+r.f5c.toFixed(2)+'</span></div>'
+    + '<div><span>'+codeLabel('f5a')+'</span><span>'+(r.f5a===null ? "—" : r.f5a.toFixed(2))+'</span></div>'
+    + '<div><span>'+codeLabel('f5c')+'</span><span>'+r.f5c.toFixed(2)+'</span></div>'
     + '<div><span>'+L.stCorrected+'</span><span>'+fmtA(r.corrected)+'</span></div>'
     + '<div><span>'+L.stTotal+'</span><span>'+fmtA(r.total)+'</span></div>'
     + '<div><span>'+L.stRequired+'</span><span>'+fmtA(r.required)+'</span></div>'
@@ -1085,7 +1165,7 @@ function buildReportHTML(){
     + '</div></div>'
     + (warnItems.length ? '<div class="report-section"><h4>'+L.warningsTitle+'</h4><p style="font-size:13px;">'+warnItems.join("<br>")+'</p></div>' : "")
     + '<div class="report-section"><h4>'+L.repDisclaimer+'</h4>'
-    + '<p style="font-size:12px;color:var(--ink-soft);">'+L.repDisclaimerBody+'</p></div>'
+    + '<p style="font-size:12px;color:var(--ink-soft);">'+codeLabel('repDisclaimerBody')+'</p></div>'
     + '</div>';
 }
 
@@ -1098,8 +1178,9 @@ function exportExcel(){
   const wb = XLSX.utils.book_new();
 
   const calcRows = [[L.xlsParam, L.xlsValue],
+    [CL('repCode'), state.code==="nec" ? "NEC (NFPA 70)" : "CEC (CSA C22.1)"],
     [L.repMaterial, inp.mat==="Cu" ? L.copper : L.aluminum],
-    [L.repInstall, inp.install==="freeair" ? L.tblFreeAir : (inp.mat==="Cu" ? L.tbl2 : L.tbl4)],
+    [L.repInstall, inp.install==="freeair" ? codeLabel("tblFreeAir") : (inp.mat==="Cu" ? codeLabel("tbl2") : codeLabel("tbl4"))],
     [L.repSize, sizeLabel(inp.size)],
     [L.repInsul+" (°C)", inp.insul],
     [L.repTerm+" (°C)", inp.term],
@@ -1110,8 +1191,8 @@ function exportExcel(){
     [L.repAmbient+" (°C)", Math.round(inp.ambientC*10)/10],
     [L.repCcc, r.effCcc],
     [L.stBase+" (A)", r.base===null ? "—" : r.base],
-    [L.f5a, r.f5a===null ? "—" : r.f5a],
-    [L.f5c, r.f5c],
+    [codeLabel('f5a'), r.f5a===null ? "—" : r.f5a],
+    [codeLabel('f5c'), r.f5c],
     [L.stCorrected+" (A)", r.corrected===null ? "—" : Math.round(r.corrected*100)/100],
     [L.stTotal+" (A)", r.total===null ? "—" : Math.round(r.total*100)/100],
     [L.stRequired+" (A)", Math.round(r.required*100)/100],
@@ -1123,20 +1204,307 @@ function exportExcel(){
   const lkRows = [[L.thSize, "60 °C (A)", "75 °C (A)", "90 °C (A)"]];
   sizes.forEach(s=>{
     const c = v => (v===null ? "—" : v);
-    lkRows.push([sizeLabel(s), c(baseAmpacity(inp.mat, inp.install, s, 60)), c(baseAmpacity(inp.mat, inp.install, s, 75)), c(baseAmpacity(inp.mat, inp.install, s, 90))]);
+    lkRows.push([sizeLabel(s), c(baseAmpacity(inp.mat, inp.install, s, 60, state.code)), c(baseAmpacity(inp.mat, inp.install, s, 75, state.code)), c(baseAmpacity(inp.mat, inp.install, s, 90, state.code))]);
   });
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(lkRows), L.xlsLookup);
 
-  const fRows = [[L.xlsFactorTable, "60 °C", "75 °C", "90 °C"]];
-  T5A_BANDS.forEach((b,i)=>fRows.push([L.xlsBand+" "+T5A_BAND_LABELS[i]+" °C", b.f[60]===null?"—":b.f[60], b.f[75]===null?"—":b.f[75], b.f[90]===null?"—":b.f[90]]));
+  const fRows = [[codeLabel('xlsFactorTable'), "60 °C", "75 °C", "90 °C"]];
+  T5A_BANDS.forEach((b,i)=>{
+    const cap = v => (v===null ? "—" : (state.code==="nec" ? v : Math.min(v, 1.00)));
+    fRows.push([L.xlsBand+" "+T5A_BAND_LABELS[i]+" °C", cap(b.f[60]), cap(b.f[75]), cap(b.f[90])]);
+  });
   fRows.push([]);
-  fRows.push([L.xlsCccBand, L.xlsFactor]);
-  fRows.push(["1–3", 1.00]); fRows.push(["4–6", 0.80]); fRows.push(["7–24", 0.70]); fRows.push(["25–42", 0.60]); fRows.push(["43+", 0.50]);
+  fRows.push([codeLabel('xlsCccBand'), L.xlsFactor]);
+  (state.code==="nec"
+    ? [["1–3",1.00],["4–6",0.80],["7–9",0.70],["10–20",0.50],["21–30",0.45],["31–40",0.40],["41+",0.35]]
+    : [["1–3",1.00],["4–6",0.80],["7–24",0.70],["25–42",0.60],["43+",0.50]]
+  ).forEach(r=>fRows.push(r));
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(fRows), L.xlsFactors);
 
   XLSX.writeFile(wb, "cable_ampacity_report.xlsx");
 }
 
+/* CEC/NEC strings (2026-12-24) */
+const CODE_UI = {
+ "en": {
+  "lblCode": "Electrical code",
+  "repCode": "Electrical code",
+  "noteCec": "CEC (CSA C22.1): base ampacity Tables 2/4, ambient correction Table 5A (above 30 °C only — at or below 30 °C the factor is capped at 1.00, no low-ambient increase), grouping Table 5C (7–24 conductors: 0.70).",
+  "noteNec": "NEC (NFPA 70): base ampacity Table 310.16, ambient correction Table 310.15(B)(1) (factors above 1.00 below 30 °C), grouping Table 310.15(C)(1) (10–20 conductors: 50%). Free-air values (NEC Table 310.17) are not included, so free-air is unavailable in NEC mode rather than relabelling CEC Table 1/3 values.",
+  "basisCec": "Code applied: CEC (CSA C22.1) Tables 2/4 · 5A · 5C · Rules 4-006 / 14-104",
+  "basisNec": "Code applied: NEC (NFPA 70) Table 310.16 · 310.15(B)(1) · 310.15(C)(1) · 110.14(C) · 240.4(D)",
+  "installRacewayNec": "Raceway / cable (Table 310.16)",
+  "installFreeairNec": "Single conductor, free air (Table 310.17 — not included)",
+  "step0SubNec": "Table 310.16 & rules",
+  "step2SubNec": "310.15(B)(1) · 310.15(C)(1)",
+  "nec": {
+   "brandLine2": "NEC (NFPA 70) · TABLE 310.16",
+   "sidebarFoot": "Screening tool — verify against the NEC edition adopted in your jurisdiction before final design.",
+   "p0intro": "Look up the base ampacity of a conductor from NEC Table 310.16, then correct it for ambient temperature (Table 310.15(B)(1)) and the number of current-carrying conductors (Table 310.15(C)(1)).",
+   "p0h3a": "Base ampacity table (30 °C ambient, Table 310.16 / 110.14(C))",
+   "p0pa": "Table 310.16 gives the ampacity of insulated conductors rated up to 2000 V in a raceway or cable, with not more than three current-carrying conductors, at 30 °C ambient. Free-air ampacities are in Table 310.17 and are not included in this tool.",
+   "p0pb": "This tool includes the Table 310.16 copper and aluminum values (60 / 75 / 90 °C columns). In NEC mode the single-conductor free-air option returns no value — CEC Table 1/3 values are not relabelled as NEC.",
+   "p0calloutb": "110.14(C) — termination temperature:",
+   "p0calloutrest": "the ampacity must be coordinated with the lowest temperature rating of any connected termination, conductor or device. Higher-rated conductors may be used for ampacity adjustment/correction, but the final ampacity must not exceed the termination-column ampacity.",
+   "p0pc": "This tool applies 110.14(C) conservatively: base ampacity and ambient factor are taken from the governing (lower) temperature column, and the corrected result is capped at the termination-column ampacity.",
+   "p0pd": "Corrected ampacity = base ampacity × Table 310.15(B)(1) factor × Table 310.15(C)(1) factor. With parallel sets, the total ampacity is the per-set corrected ampacity × the number of sets.",
+   "p0th1": "Table 310.15(B)(1) — ambient °C",
+   "p0th2": "Table 310.15(C)(1) — current-carrying conductors",
+   "p0r4004": "Base ampacity table is for 30 °C ambient and not more than 3 current-carrying conductors.",
+   "p0r4006": "Governing column = min(insulation rating, termination rating); corrected ampacity is capped at the termination-column ampacity.",
+   "p0r4028": "With non-linear loads on a 3-phase 4-wire system the neutral can count as a current-carrying conductor — the tool adds 1 to the conductor count.",
+   "p0r8104": "Continuous loads are assessed at 125% of the load current: required ampacity = load × 1.25.",
+   "p0r14104": "Overcurrent protection for small copper conductors is capped at 15 A (14 AWG), 20 A (12 AWG) and 30 A (10 AWG).",
+   "p1intro": "Material, installation method, size and temperature ratings set the base ampacity from Table 310.16.",
+   "p1contLabel": "Continuous load? (× 1.25)",
+   "p1termHint": "110.14(C): the governing column is the lower of these two ratings.",
+   "p2intro": "Table 310.15(B)(1) (ambient temperature) and Table 310.15(C)(1) (number of current-carrying conductors) derate the base ampacity.",
+   "p2h3a": "Ambient temperature (Table 310.15(B)(1))",
+   "p2h3b": "Current-carrying conductors (Table 310.15(C)(1))",
+   "p2loadtypeLabel": "Load type",
+   "p2loadtypeHint": "Non-linear loads on a 3-phase 4-wire system: the neutral counts as a current-carrying conductor, so 1 is added to the conductor count. This assumes a 3-phase 4-wire system with a neutral carrying triplen harmonics.",
+   "pvF5a": "Table 310.15(B)(1) factor",
+   "pvF5c": "Table 310.15(C)(1) factor",
+   "tbl2": "Table 310.16 — Cu, raceway/cable",
+   "tbl4": "Table 310.16 — Al, raceway/cable",
+   "tblFreeAir": "Free air — Table 310.17 (not included)",
+   "f5a": "Table 310.15(B)(1) factor",
+   "f5c": "Table 310.15(C)(1) factor",
+   "fCorrectedNote": "Base × 310.15(B)(1) × 310.15(C)(1), capped at the termination-column ampacity (110.14(C))",
+   "fRequiredNoteCont": "Load × 1.25 (continuous)",
+   "warnNotPermitted": "This conductor cannot be used at {amb} °C ambient with a {col} °C insulation rating — Table 310.15(B)(1) has no factor for that combination (“—”).",
+   "warnNotPermittedShort": "Table 310.15(B)(1): conductor not permitted at this ambient temperature.",
+   "warnTermCap": "110.14(C) — terminal-temperature cap applies: the derated ampacity ({raw}) exceeds the termination-column ampacity, so the corrected ampacity is capped at {cap}.",
+   "warnTermCapShort": "110.14(C) terminal-temperature cap applies.",
+   "warnCap104": "240.4(D) — small-conductor overcurrent cap: {size} copper is limited to {cap} A of overcurrent protection, so the usable ampacity is capped at {cap} A per set.",
+   "warnCap104Short": "240.4(D) small-conductor overcurrent cap applies.",
+   "warnFail8104": "The total corrected ampacity ({total}) is below the required ampacity ({req}). Increase the conductor size, add parallel sets, or reduce the load.",
+   "warnFail8104Short": "Corrected ampacity is below the required ampacity.",
+   "noteNeutral": "1 was added to the conductor count because the load is non-linear on a 3-phase 4-wire system (neutral counts as current-carrying).",
+   "calloutPass": "The corrected ampacity meets the required ampacity. This is a screening check — verify the selected conductor against the adopted NEC edition and manufacturer data before final design.",
+   "repTitle1": "Reference — Cable ampacity, NEC Table 310.16",
+   "repRulesBody": "Table 310.16: base table for 30 °C ambient and ≤ 3 current-carrying conductors. 110.14(C): governing column = min(insulation, termination); corrected ampacity capped at the termination-column ampacity. Table 310.15(B)(1): ambient correction, including factors above 1.00 below 30 °C. Table 310.15(C)(1): grouping adjustment. Continuous load × 1.25. 240.4(D): small-conductor overcurrent caps.",
+   "repFormulaLine": "Corrected = base × 310.15(B)(1) × 310.15(C)(1) (per set) · Total = corrected × sets · Required = load × 1.25 (continuous) or load (non-continuous)",
+   "repDisclaimerBody": "Base ampacities are NEC Table 310.16 values. Free-air Table 310.17 values are not included and return no result in NEC mode. This is a screening tool; verify against the NEC edition adopted in your jurisdiction and the AHJ before final design.",
+   "xlsFactorTable": "Table 310.15(B)(1) — ambient band",
+   "xlsCccBand": "Table 310.15(C)(1) — CCC band",
+   "footerText": "Sources: NEC (NFPA 70) Table 310.16 (copper and aluminum, raceway/cable, ≤ 3 current-carrying conductors, 30 °C ambient); Table 310.15(B)(1) ambient-temperature correction factors; Table 310.15(C)(1) grouping adjustment factors; 110.14(C) termination limits; 240.4(D) small-conductor caps. Free-air Table 310.17 is not included. This is a screening tool; verify against the adopted NEC edition before final design.",
+   "p3exportnote": "The report opens with the NEC reference page from Step 1, followed by your inputs, correction factors and results.",
+   "warnFreeAir": "No NEC free-air ampacity is included for {size} {mat} — Table 310.17 values are not in this tool, so this conductor cannot be assessed in free air in NEC mode. CEC Table 1/3 values are not relabelled as NEC.",
+   "warnFreeAirShort": "No NEC Table 310.17 free-air ampacity included for the selected size/material."
+  }
+ },
+ "fr": {
+  "lblCode": "Code électrique",
+  "repCode": "Code électrique",
+  "noteCec": "CCE (CSA C22.1) : ampacité de base tableaux 2/4, correction d'ambiante tableau 5A (au-dessus de 30 °C seulement — à 30 °C ou moins, le facteur est plafonné à 1,00, sans majoration à basse ambiante), regroupement tableau 5C (7–24 conducteurs : 0,70).",
+  "noteNec": "NEC (NFPA 70) : ampacité de base tableau 310.16, correction d'ambiante tableau 310.15(B)(1) (facteurs supérieurs à 1,00 sous 30 °C), regroupement tableau 310.15(C)(1) (10–20 conducteurs : 50 %). Les valeurs à l'air libre (tableau 310.17 du NEC) ne sont pas incluses : l'option air libre est donc indisponible en mode NEC plutôt que de réétiqueter les valeurs des tableaux 1/3 du CCE.",
+  "basisCec": "Code appliqué : CCE (CSA C22.1), tableaux 2/4 · 5A · 5C · règles 4-006 / 14-104",
+  "basisNec": "Code appliqué : NEC (NFPA 70), tableau 310.16 · 310.15(B)(1) · 310.15(C)(1) · 110.14(C) · 240.4(D)",
+  "installRacewayNec": "Canalisation / câble (tableau 310.16)",
+  "installFreeairNec": "Conducteur unique, à l'air libre (tableau 310.17 — non inclus)",
+  "step0SubNec": "Tableau 310.16 et règles",
+  "step2SubNec": "310.15(B)(1) · 310.15(C)(1)",
+  "nec": {
+   "brandLine2": "NEC (NFPA 70) · TABLEAU 310.16",
+   "sidebarFoot": "Outil de présélection — vérifiez selon l'édition du NEC adoptée dans votre juridiction avant la conception finale.",
+   "p0intro": "Recherchez l'ampacité de base d'un conducteur dans le tableau 310.16 du NEC, puis corrigez-la selon la température ambiante (tableau 310.15(B)(1)) et le nombre de conducteurs porteurs de courant (tableau 310.15(C)(1)).",
+   "p0h3a": "Tableau d'ampacité de base (ambiante 30 °C, tableau 310.16 / 110.14(C))",
+   "p0pa": "Le tableau 310.16 donne l'ampacité des conducteurs isolés jusqu'à 2000 V en canalisation ou câble, avec au plus trois conducteurs porteurs de courant, à 30 °C d'ambiante. Les ampacités à l'air libre sont au tableau 310.17 et ne sont pas incluses dans cet outil.",
+   "p0pb": "Cet outil inclut les valeurs cuivre et aluminium du tableau 310.16 (colonnes 60 / 75 / 90 °C). En mode NEC, l'option conducteur unique à l'air libre ne retourne aucune valeur — les valeurs des tableaux 1/3 du CCE ne sont pas réétiquetées comme NEC.",
+   "p0calloutb": "110.14(C) — température des bornes :",
+   "p0calloutrest": "l'ampacité doit être coordonnée avec la plus basse température nominale de toute borne, conducteur ou appareil raccordé. Les conducteurs de température nominale supérieure peuvent servir à l'ajustement/correction d'ampacité, mais l'ampacité finale ne doit pas dépasser celle de la colonne des bornes.",
+   "p0pc": "Cet outil applique 110.14(C) de façon prudente : l'ampacité de base et le facteur d'ambiante sont tirés de la colonne de température applicable (la plus basse), et le résultat corrigé est plafonné à l'ampacité de la colonne des bornes.",
+   "p0pd": "Ampacité corrigée = ampacité de base × facteur du tableau 310.15(B)(1) × facteur du tableau 310.15(C)(1). Avec des ensembles en parallèle, l'ampacité totale = ampacité corrigée par ensemble × nombre d'ensembles.",
+   "p0th1": "Tableau 310.15(B)(1) — ambiante °C",
+   "p0th2": "Tableau 310.15(C)(1) — conducteurs porteurs de courant",
+   "p0r4004": "Le tableau d'ampacité de base s'applique à 30 °C d'ambiante et à au plus 3 conducteurs porteurs de courant.",
+   "p0r4006": "Colonne applicable = min(isolation, bornes); ampacité corrigée plafonnée à l'ampacité de la colonne des bornes.",
+   "p0r4028": "Avec des charges non linéaires sur un réseau triphasé à 4 fils, le neutre peut compter comme conducteur porteur de courant — l'outil ajoute 1 au nombre de conducteurs.",
+   "p0r8104": "Les charges continues sont évaluées à 125 % du courant de charge : ampacité requise = charge × 1,25.",
+   "p0r14104": "La protection contre les surintensités des petits conducteurs en cuivre est plafonnée à 15 A (14 AWG), 20 A (12 AWG) et 30 A (10 AWG).",
+   "p1intro": "Le matériau, la méthode d'installation, la section et les températures nominales fixent l'ampacité de base du tableau 310.16.",
+   "p1contLabel": "Charge continue? (× 1,25)",
+   "p1termHint": "110.14(C) : la colonne applicable est la plus basse de ces deux températures nominales.",
+   "p2intro": "Le tableau 310.15(B)(1) (température ambiante) et le tableau 310.15(C)(1) (nombre de conducteurs porteurs de courant) déclassent l'ampacité de base.",
+   "p2h3a": "Température ambiante (tableau 310.15(B)(1))",
+   "p2h3b": "Conducteurs porteurs de courant (tableau 310.15(C)(1))",
+   "p2loadtypeLabel": "Type de charge",
+   "p2loadtypeHint": "Charges non linéaires sur un réseau triphasé à 4 fils : le neutre compte comme conducteur porteur de courant, donc 1 est ajouté au nombre de conducteurs. Ceci suppose un réseau triphasé à 4 fils avec neutre portant des harmoniques triples.",
+   "pvF5a": "Facteur du tableau 310.15(B)(1)",
+   "pvF5c": "Facteur du tableau 310.15(C)(1)",
+   "tbl2": "Tableau 310.16 — Cu, canalisation/câble",
+   "tbl4": "Tableau 310.16 — Al, canalisation/câble",
+   "tblFreeAir": "À l'air libre — tableau 310.17 (non inclus)",
+   "f5a": "Facteur du tableau 310.15(B)(1)",
+   "f5c": "Facteur du tableau 310.15(C)(1)",
+   "fCorrectedNote": "Base × 310.15(B)(1) × 310.15(C)(1), plafonnée à l'ampacité de la colonne des bornes (110.14(C))",
+   "fRequiredNoteCont": "Charge × 1,25 (continue)",
+   "warnNotPermitted": "Ce conducteur ne peut pas être utilisé à une température ambiante de {amb} °C avec une isolation de {col} °C — le tableau 310.15(B)(1) ne prévoit aucun facteur pour cette combinaison (« — »).",
+   "warnNotPermittedShort": "Tableau 310.15(B)(1) : conducteur non permis à cette température ambiante.",
+   "warnTermCap": "110.14(C) — le plafond de température des bornes s'applique : l'ampacité déclassée ({raw}) dépasse l'ampacité de la colonne des bornes, donc l'ampacité corrigée est plafonnée à {cap}.",
+   "warnTermCapShort": "Le plafond de température des bornes de 110.14(C) s'applique.",
+   "warnCap104": "240.4(D) — plafond de surintensité pour petits conducteurs : le cuivre {size} est limité à {cap} A de protection contre les surintensités, donc l'ampacité utilisable est plafonnée à {cap} A par ensemble.",
+   "warnCap104Short": "Le plafond de surintensité de 240.4(D) pour petits conducteurs s'applique.",
+   "warnFail8104": "L'ampacité totale corrigée ({total}) est inférieure à l'ampacité requise ({req}). Augmentez la section du conducteur, ajoutez des ensembles en parallèle ou réduisez la charge.",
+   "warnFail8104Short": "Ampacité corrigée inférieure à l'ampacité requise.",
+   "noteNeutral": "1 a été ajouté au nombre de conducteurs parce que la charge est non linéaire sur un réseau triphasé à 4 fils (le neutre compte comme conducteur porteur de courant).",
+   "calloutPass": "L'ampacité corrigée atteint l'ampacité requise. Il s'agit d'une vérification de présélection — vérifiez le conducteur sélectionné selon l'édition du NEC adoptée et les données du fabricant avant la conception finale.",
+   "repTitle1": "Référence — Ampacité des câbles, tableau 310.16 du NEC",
+   "repRulesBody": "Tableau 310.16 : tableau de base à 30 °C d'ambiante et ≤ 3 conducteurs porteurs de courant. 110.14(C) : colonne applicable = min(isolation, bornes); ampacité corrigée plafonnée à l'ampacité de la colonne des bornes. Tableau 310.15(B)(1) : correction d'ambiante, y compris les facteurs supérieurs à 1,00 sous 30 °C. Tableau 310.15(C)(1) : ajustement de regroupement. Charge continue × 1,25. 240.4(D) : plafonds de surintensité des petits conducteurs.",
+   "repFormulaLine": "Corrigée = base × 310.15(B)(1) × 310.15(C)(1) (par ensemble) · Total = corrigée × ensembles · Requise = charge × 1,25 (continue) ou charge (non continue)",
+   "repDisclaimerBody": "Les ampacités de base sont les valeurs du tableau 310.16 du NEC. Les valeurs à l'air libre du tableau 310.17 ne sont pas incluses et ne donnent aucun résultat en mode NEC. Outil de présélection; vérifiez selon l'édition du NEC adoptée dans votre juridiction et l'autorité compétente avant la conception finale.",
+   "xlsFactorTable": "Tableau 310.15(B)(1) — plage ambiante",
+   "xlsCccBand": "Tableau 310.15(C)(1) — plage de conducteurs",
+   "footerText": "Sources : tableau 310.16 du NEC (NFPA 70) (cuivre et aluminium, canalisation/câble, ≤ 3 conducteurs porteurs de courant, ambiante 30 °C); facteurs de correction d'ambiante du tableau 310.15(B)(1); facteurs d'ajustement de regroupement du tableau 310.15(C)(1); limites des bornes 110.14(C); plafonds des petits conducteurs 240.4(D). Le tableau 310.17 (air libre) n'est pas inclus. Outil de présélection; vérifiez selon l'édition du NEC adoptée avant la conception finale.",
+   "p3exportnote": "Le rapport s'ouvre avec la page de référence NEC de l'étape 1, suivie de vos données, des facteurs de correction et des résultats.",
+   "warnFreeAir": "Aucune ampacité NEC à l'air libre n'est incluse pour {size} en {mat} — les valeurs du tableau 310.17 ne sont pas dans cet outil, donc ce conducteur ne peut pas être évalué à l'air libre en mode NEC. Les valeurs des tableaux 1/3 du CCE ne sont pas réétiquetées comme NEC.",
+   "warnFreeAirShort": "Aucune ampacité à l'air libre du tableau 310.17 du NEC incluse pour la section/le matériau sélectionné."
+  }
+ },
+ "zh": {
+  "lblCode": "电气规范",
+  "repCode": "电气规范",
+  "noteCec": "CEC (CSA C22.1)：基础载流量表 2/4，环境修正表 5A（仅 >30 °C——≤30 °C 系数封顶 1.00，低温不升容），成束表 5C（7–24 根：0.70）。",
+  "noteNec": "NEC (NFPA 70)：基础载流量表 310.16，环境修正表 310.15(B)(1)（<30 °C 系数 >1.00 升容），成束表 310.15(C)(1)（10–20 根：50%）。自由空气值（NEC 表 310.17）未收录，故 NEC 模式下自由空气不可用，不把 CEC 表 1/3 值改标为 NEC。",
+  "basisCec": "所用规范：CEC (CSA C22.1) 表 2/4 · 5A · 5C · 规则 4-006 / 14-104",
+  "basisNec": "所用规范：NEC (NFPA 70) 表 310.16 · 310.15(B)(1) · 310.15(C)(1) · 110.14(C) · 240.4(D)",
+  "installRacewayNec": "线槽 / 电缆（表 310.16）",
+  "installFreeairNec": "单根导线，自由空气（表 310.17 — 未收录）",
+  "step0SubNec": "表 310.16 与规则",
+  "step2SubNec": "310.15(B)(1) · 310.15(C)(1)",
+  "nec": {
+   "brandLine2": "NEC (NFPA 70) · 表 310.16",
+   "sidebarFoot": "初步筛查工具——最终设计前请对照当地采用的 NEC 版次核实。",
+   "p0intro": "从 NEC 表 310.16 查出导线基本载流量，然后按环境温度（表 310.15(B)(1)）和载流导线数量（表 310.15(C)(1)）修正。",
+   "p0h3a": "基本载流量表（30 °C 环境，表 310.16 / 110.14(C)）",
+   "p0pa": "表 310.16 给出额定 2000 V 及以下绝缘导线在导管或电缆中、载流导线不超过三根、环境 30 °C 时的载流量。自由空气载流量在表 310.17，本工具未收录。",
+   "p0pb": "本工具包含表 310.16 铜与铝数值（60 / 75 / 90 °C 列）。NEC 模式下单根自由空气选项不返回数值——不把 CEC 表 1/3 值改标为 NEC。",
+   "p0calloutb": "110.14(C) — 端子温度：",
+   "p0calloutrest": "载流量须与所连端子、导线或器件的最低温度额定值协调。较高温度额定值的导线可用于载流量调整/修正，但最终载流量不得超过端子温度列的载流量。",
+   "p0pc": "本工具保守地应用 110.14(C)：基础载流量与环境系数取自起控制作用的较低温度列，修正结果封顶于端子列载流量。",
+   "p0pd": "修正载流量 = 基础载流量 × 表 310.15(B)(1) 系数 × 表 310.15(C)(1) 系数。并联时总载流量 = 每组修正载流量 × 组数。",
+   "p0th1": "表 310.15(B)(1) — 环境 °C",
+   "p0th2": "表 310.15(C)(1) — 载流导线",
+   "p0r4004": "基础载流量表适用于 30 °C 环境、载流导线不超过 3 根。",
+   "p0r4006": "控制列 = min(绝缘额定， 端子额定）；修正载流量封顶于端子列载流量。",
+   "p0r4028": "三相四线非线性负荷时中性线可计为载流导线——工具在导线数上加 1。",
+   "p0r8104": "连续负荷按负荷电流的 125% 评估：所需载流量 = 负荷 × 1.25。",
+   "p0r14104": "小规格铜导线过流保护封顶：15 A (14 AWG)、20 A (12 AWG)、30 A (10 AWG)。",
+   "p1intro": "材料、安装方式、规格与温度额定值决定表 310.16 的基础载流量。",
+   "p1contLabel": "连续负荷？（× 1.25）",
+   "p1termHint": "110.14(C)：控制列为这两个额定值中较低者。",
+   "p2intro": "表 310.15(B)(1)（环境温度）与表 310.15(C)(1)（载流导线数量）对基础载流量降额。",
+   "p2h3a": "环境温度（表 310.15(B)(1)）",
+   "p2h3b": "载流导线（表 310.15(C)(1)）",
+   "p2loadtypeLabel": "负荷类型",
+   "p2loadtypeHint": "三相四线非线性负荷：中性线计为载流导线，导线数加 1。此假设为带三次谐波中性电流的三相四线系统。",
+   "pvF5a": "表 310.15(B)(1) 系数",
+   "pvF5c": "表 310.15(C)(1) 系数",
+   "tbl2": "表 310.16 — 铜，线槽/电缆",
+   "tbl4": "表 310.16 — 铝，线槽/电缆",
+   "tblFreeAir": "自由空气 — 表 310.17（未收录）",
+   "f5a": "表 310.15(B)(1) 系数",
+   "f5c": "表 310.15(C)(1) 系数",
+   "fCorrectedNote": "基础 × 310.15(B)(1) × 310.15(C)(1)，封顶于端子列载流量 (110.14(C))",
+   "fRequiredNoteCont": "负荷 × 1.25（连续）",
+   "warnNotPermitted": "此导线不能在 {amb} °C 环境、{col} °C 绝缘额定下使用——表 310.15(B)(1) 对该组合无系数（“—”）。",
+   "warnNotPermittedShort": "表 310.15(B)(1)：此环境温度下导线不允许使用。",
+   "warnTermCap": "110.14(C) — 端子温度封顶生效：降额载流量 ({raw}) 超过端子列载流量，修正载流量封顶为 {cap}。",
+   "warnTermCapShort": "110.14(C) 端子温度封顶生效。",
+   "warnCap104": "240.4(D) — 小导线过流封顶：{size} 铜限于 {cap} A 过流保护，可用载流量每组封顶 {cap} A。",
+   "warnCap104Short": "240.4(D) 小导线过流封顶生效。",
+   "warnFail8104": "总修正载流量 ({total}) 低于所需载流量 ({req})。请加大导线规格、增加并联组数或降低负荷。",
+   "warnFail8104Short": "修正载流量低于所需载流量。",
+   "noteNeutral": "因三相四线非线性负荷，导线数已加 1（中性线计为载流）。",
+   "calloutPass": "修正载流量满足所需载流量。此为初步筛查——最终设计前请对照采用的 NEC 版次与制造商数据核实所选导线。",
+   "repTitle1": "参考 — 电缆载流量，NEC 表 310.16",
+   "repRulesBody": "表 310.16：30 °C 环境、≤3 根载流导线的基础表。110.14(C)：控制列 = min(绝缘， 端子）；修正载流量封顶于端子列载流量。表 310.15(B)(1)：环境修正，含 <30 °C 时 >1.00 系数。表 310.15(C)(1)：成束调整。连续负荷 × 1.25。240.4(D)：小导线过流封顶。",
+   "repFormulaLine": "修正 = 基础 × 310.15(B)(1) × 310.15(C)(1)（每组）· 总计 = 修正 × 组数 · 所需 = 负荷 × 1.25（连续）或负荷（非连续）",
+   "repDisclaimerBody": "基础载流量为 NEC 表 310.16 值。自由空气表 310.17 未收录，NEC 模式下不返回结果。此为初步筛查工具；最终设计前请对照当地采用的 NEC 版次与主管机构核实。",
+   "xlsFactorTable": "表 310.15(B)(1) — 环境档",
+   "xlsCccBand": "表 310.15(C)(1) — 导线数档",
+   "footerText": "来源：NEC (NFPA 70) 表 310.16（铜与铝，线槽/电缆，≤3 根载流导线，30 °C 环境）；表 310.15(B)(1) 环境修正系数；表 310.15(C)(1) 成束调整系数；110.14(C) 端子限值；240.4(D) 小导线封顶。自由空气表 310.17 未收录。此为初步筛查工具；最终设计前请对照采用的 NEC 版次核实。",
+   "p3exportnote": "报告先给出第 1 步的 NEC 参考页，随后是您的输入、修正系数与结果。",
+   "warnFreeAir": "未收录 {size} {mat} 的 NEC 自由空气载流量——表 310.17 值不在本工具内，故 NEC 模式下此导线无法按自由空气评估。不把 CEC 表 1/3 值改标为 NEC。",
+   "warnFreeAirShort": "未收录所选规格/材料的 NEC 表 310.17 自由空气载流量。"
+  }
+ },
+ "es": {
+  "lblCode": "Código eléctrico",
+  "repCode": "Código eléctrico",
+  "noteCec": "CEC (CSA C22.1): ampacidad base tablas 2/4, corrección por ambiente tabla 5A (solo por encima de 30 °C: a 30 °C o menos el factor se limita a 1,00, sin aumento por ambiente frío), agrupamiento tabla 5C (7–24 conductores: 0,70).",
+  "noteNec": "NEC (NFPA 70): ampacidad base tabla 310.16, corrección por ambiente tabla 310.15(B)(1) (factores superiores a 1,00 por debajo de 30 °C), agrupamiento tabla 310.15(C)(1) (10–20 conductores: 50 %). Los valores al aire libre (tabla 310.17 del NEC) no están incluidos, por lo que el aire libre no está disponible en modo NEC en lugar de reetiquetar valores de las tablas 1/3 del CEC.",
+  "basisCec": "Código aplicado: CEC (CSA C22.1), tablas 2/4 · 5A · 5C · reglas 4-006 / 14-104",
+  "basisNec": "Código aplicado: NEC (NFPA 70), tabla 310.16 · 310.15(B)(1) · 310.15(C)(1) · 110.14(C) · 240.4(D)",
+  "installRacewayNec": "Canalización / cable (tabla 310.16)",
+  "installFreeairNec": "Conductor único, al aire libre (tabla 310.17 — no incluido)",
+  "step0SubNec": "Tabla 310.16 y reglas",
+  "step2SubNec": "310.15(B)(1) · 310.15(C)(1)",
+  "nec": {
+   "brandLine2": "NEC (NFPA 70) · TABLA 310.16",
+   "sidebarFoot": "Herramienta de preselección: verifique según la edición del NEC adoptada en su jurisdicción antes del diseño final.",
+   "p0intro": "Busque la ampacidad base de un conductor en la tabla 310.16 del NEC y corríjala por temperatura ambiente (tabla 310.15(B)(1)) y número de conductores portadores de corriente (tabla 310.15(C)(1)).",
+   "p0h3a": "Tabla de ampacidad base (ambiente 30 °C, tabla 310.16 / 110.14(C))",
+   "p0pa": "La tabla 310.16 da la ampacidad de conductores aislados hasta 2000 V en canalización o cable, con no más de tres conductores portadores de corriente, a 30 °C de ambiente. Las ampacidades al aire libre están en la tabla 310.17 y no se incluyen en esta herramienta.",
+   "p0pb": "Esta herramienta incluye los valores de cobre y aluminio de la tabla 310.16 (columnas 60 / 75 / 90 °C). En modo NEC, la opción de conductor único al aire libre no devuelve ningún valor: los valores de las tablas 1/3 del CEC no se reetiquetan como NEC.",
+   "p0calloutb": "110.14(C) — temperatura de terminales:",
+   "p0calloutrest": "la ampacidad debe coordinarse con la menor temperatura nominal de cualquier terminal, conductor o dispositivo conectado. Los conductores de mayor temperatura nominal pueden usarse para ajuste/corrección de ampacidad, pero la ampacidad final no debe superar la de la columna de terminales.",
+   "p0pc": "Esta herramienta aplica 110.14(C) de forma conservadora: la ampacidad base y el factor de ambiente se toman de la columna de temperatura gobernante (la menor), y el resultado corregido se limita a la ampacidad de la columna de terminales.",
+   "p0pd": "Ampacidad corregida = ampacidad base × factor de la tabla 310.15(B)(1) × factor de la tabla 310.15(C)(1). Con conjuntos en paralelo, la ampacidad total = ampacidad corregida por conjunto × número de conjuntos.",
+   "p0th1": "Tabla 310.15(B)(1) — ambiente °C",
+   "p0th2": "Tabla 310.15(C)(1) — conductores portadores de corriente",
+   "p0r4004": "La tabla de ampacidad base es para 30 °C de ambiente y no más de 3 conductores portadores de corriente.",
+   "p0r4006": "Columna gobernante = mín(aislamiento, terminales); ampacidad corregida limitada a la ampacidad de la columna de terminales.",
+   "p0r4028": "Con cargas no lineales en un sistema trifásico de 4 hilos, el neutro puede contar como conductor portador de corriente: la herramienta suma 1 al conteo de conductores.",
+   "p0r8104": "Las cargas continuas se evalúan al 125 % de la corriente de carga: ampacidad requerida = carga × 1,25.",
+   "p0r14104": "La protección contra sobrecorriente de conductores pequeños de cobre se limita a 15 A (14 AWG), 20 A (12 AWG) y 30 A (10 AWG).",
+   "p1intro": "El material, el método de instalación, el calibre y las temperaturas nominales fijan la ampacidad base de la tabla 310.16.",
+   "p1contLabel": "¿Carga continua? (× 1,25)",
+   "p1termHint": "110.14(C): la columna gobernante es la menor de estas dos temperaturas nominales.",
+   "p2intro": "La tabla 310.15(B)(1) (temperatura ambiente) y la tabla 310.15(C)(1) (número de conductores portadores de corriente) reducen la ampacidad base.",
+   "p2h3a": "Temperatura ambiente (tabla 310.15(B)(1))",
+   "p2h3b": "Conductores portadores de corriente (tabla 310.15(C)(1))",
+   "p2loadtypeLabel": "Tipo de carga",
+   "p2loadtypeHint": "Cargas no lineales en un sistema trifásico de 4 hilos: el neutro cuenta como conductor portador de corriente, por lo que se suma 1 al conteo de conductores. Esto supone un sistema trifásico de 4 hilos con neutro que lleva armónicos triples.",
+   "pvF5a": "Factor de la tabla 310.15(B)(1)",
+   "pvF5c": "Factor de la tabla 310.15(C)(1)",
+   "tbl2": "Tabla 310.16 — Cu, canalización/cable",
+   "tbl4": "Tabla 310.16 — Al, canalización/cable",
+   "tblFreeAir": "Al aire libre — tabla 310.17 (no incluido)",
+   "f5a": "Factor de la tabla 310.15(B)(1)",
+   "f5c": "Factor de la tabla 310.15(C)(1)",
+   "fCorrectedNote": "Base × 310.15(B)(1) × 310.15(C)(1), limitada a la ampacidad de la columna de terminales (110.14(C))",
+   "fRequiredNoteCont": "Carga × 1,25 (continua)",
+   "warnNotPermitted": "Este conductor no puede usarse a {amb} °C de ambiente con aislamiento de {col} °C: la tabla 310.15(B)(1) no tiene factor para esa combinación («—»).",
+   "warnNotPermittedShort": "Tabla 310.15(B)(1): conductor no permitido a esta temperatura ambiente.",
+   "warnTermCap": "110.14(C): se aplica el límite de temperatura de terminales: la ampacidad reducida ({raw}) supera la ampacidad de la columna de terminales, por lo que la ampacidad corregida se limita a {cap}.",
+   "warnTermCapShort": "Se aplica el límite de temperatura de terminales de 110.14(C).",
+   "warnCap104": "240.4(D): límite de sobrecorriente para conductores pequeños: el cobre {size} está limitado a {cap} A de protección contra sobrecorriente, por lo que la ampacidad utilizable se limita a {cap} A por conjunto.",
+   "warnCap104Short": "Se aplica el límite de sobrecorriente de 240.4(D) para conductores pequeños.",
+   "warnFail8104": "La ampacidad total corregida ({total}) está por debajo de la ampacidad requerida ({req}). Aumente el calibre del conductor, añada conjuntos en paralelo o reduzca la carga.",
+   "warnFail8104Short": "La ampacidad corregida está por debajo de la requerida.",
+   "noteNeutral": "Se sumó 1 al conteo de conductores porque la carga es no lineal en un sistema trifásico de 4 hilos (el neutro cuenta como portador de corriente).",
+   "calloutPass": "La ampacidad corregida alcanza la ampacidad requerida. Es una verificación de preselección: verifique el conductor seleccionado según la edición del NEC adoptada y los datos del fabricante antes del diseño final.",
+   "repTitle1": "Referencia — Ampacidad de cables, tabla 310.16 del NEC",
+   "repRulesBody": "Tabla 310.16: tabla base a 30 °C de ambiente y ≤ 3 conductores portadores de corriente. 110.14(C): columna gobernante = mín(aislamiento, terminales); ampacidad corregida limitada a la ampacidad de la columna de terminales. Tabla 310.15(B)(1): corrección por ambiente, incluidos factores superiores a 1,00 por debajo de 30 °C. Tabla 310.15(C)(1): ajuste por agrupamiento. Carga continua × 1,25. 240.4(D): límites de sobrecorriente de conductores pequeños.",
+   "repFormulaLine": "Corregida = base × 310.15(B)(1) × 310.15(C)(1) (por conjunto) · Total = corregida × conjuntos · Requerida = carga × 1,25 (continua) o carga (no continua)",
+   "repDisclaimerBody": "Las ampacidades base son valores de la tabla 310.16 del NEC. Los valores al aire libre de la tabla 310.17 no están incluidos y no dan resultado en modo NEC. Herramienta de preselección; verifique según la edición del NEC adoptada en su jurisdicción y la autoridad competente antes del diseño final.",
+   "xlsFactorTable": "Tabla 310.15(B)(1) — banda ambiente",
+   "xlsCccBand": "Tabla 310.15(C)(1) — banda de conductores",
+   "footerText": "Fuentes: tabla 310.16 del NEC (NFPA 70) (cobre y aluminio, canalización/cable, ≤ 3 conductores portadores de corriente, ambiente 30 °C); factores de corrección por ambiente de la tabla 310.15(B)(1); factores de ajuste por agrupamiento de la tabla 310.15(C)(1); límites de terminales 110.14(C); límites de conductores pequeños 240.4(D). La tabla 310.17 (aire libre) no está incluida. Herramienta de preselección; verifique según la edición del NEC adoptada antes del diseño final.",
+   "p3exportnote": "El informe se abre con la página de referencia NEC del paso 1, seguida de sus datos, factores de corrección y resultados.",
+   "warnFreeAir": "No se incluye ampacidad NEC al aire libre para {size} en {mat}: los valores de la tabla 310.17 no están en esta herramienta, por lo que este conductor no puede evaluarse al aire libre en modo NEC. Los valores de las tablas 1/3 del CEC no se reetiquetan como NEC.",
+   "warnFreeAirShort": "No se incluye ampacidad al aire libre de la tabla 310.17 del NEC para el calibre/material seleccionado."
+  }
+ }
+};
+function CL(key){ return (CODE_UI[currentLang]||CODE_UI.en)[key] || CODE_UI.en[key] || key; }
+function codeLabel(key){
+  const dict = CODE_UI[currentLang] || CODE_UI.en;
+  if(state.code==='nec' && dict.nec && dict.nec[key] !== undefined) return dict.nec[key];
+  return UI[currentLang][key];
+}
 /* ===================== I18N ===================== */
 const UI = {
   en: {
@@ -1364,6 +1732,55 @@ function applyStaticI18n(){
   lab("p2-loadtype-label","p2loadtypeLabel");
   const sh = document.getElementById("p1-sets-hint"); if(sh) sh.textContent = L.p1setsHint;
   document.getElementById("p3-h3a").childNodes[0].textContent = L.p3h3a;
+  applyCodeStatic();
+}
+function applyCodeStatic(){
+  const nec = state.code==="nec";
+  document.getElementById("lblCode").textContent = CL("lblCode");
+  document.getElementById("codeNote").textContent = CL(nec ? "noteNec" : "noteCec");
+  document.getElementById("codeBasisLine").textContent = CL(nec ? "basisNec" : "basisCec");
+  syncCodeSeg();
+  const set = (id,key)=>{ const el=document.getElementById(id); if(el) el.textContent = codeLabel(key); };
+  const setHtml = (id,key)=>{ const el=document.getElementById(id); if(el) el.innerHTML = codeLabel(key); };
+  document.getElementById("brandText").innerHTML = UI[currentLang].brandLine1 + "<span>" + codeLabel("brandLine2") + "</span>";
+  set("sidebarFoot","sidebarFoot"); set("footerText","footerText");
+  set("p0-intro","p0intro"); set("p0-h3a","p0h3a"); set("p0-pa","p0pa"); set("p0-pb","p0pb");
+  set("p0-callout-b","p0calloutb"); setHtml("p0-callout-rest","p0calloutrest"); set("p0-pc","p0pc");
+  set("p0-pd","p0pd"); set("p0-th1","p0th1"); set("p0-th2","p0th2");
+  set("p0-r4004","p0r4004"); set("p0-r4006","p0r4006"); set("p0-r4028","p0r4028");
+  set("p0-r8104","p0r8104"); set("p0-r14104","p0r14104");
+  const clauses = nec ? ["310.16","110.14(C)","310.15","—","240.4(D)"] : ["4-004","4-006","4-028(2)","8-104","14-104"];
+  ["p0-c4004","p0-c4006","p0-c4028","p0-c8104","p0-c14104"].forEach((id,i)=>{
+    const el=document.getElementById(id); if(el) el.textContent = clauses[i];
+  });
+  set("p1-intro","p1intro"); set("p1-term-hint","p1termHint");
+  set("p2-intro","p2intro"); set("p2-h3a","p2h3a"); set("p2-h3b","p2h3b"); set("p2-loadtype-hint","p2loadtypeHint");
+  set("p3-exportnote","p3exportnote");
+  const lab = (id,key)=>{ const el=document.getElementById(id); if(el && el.childNodes[0]) el.childNodes[0].textContent = codeLabel(key) + " "; };
+  lab("p1-cont-label","p1contLabel"); lab("p2-loadtype-label","p2loadtypeLabel");
+  renderFactorTables();
+}
+function renderFactorTables(){
+  const nec = state.code==="nec";
+  const amb = document.getElementById("ambFactorTable");
+  if(amb){
+    const rows = nec
+      ? [["21–25","1.08","1.05","1.04"],["26–30","1.00","1.00","1.00"]]
+      : [["≤30","1.00","1.00","1.00"]];
+    [["31–35","0.91","0.94","0.96"],["36–40","0.82","0.88","0.91"],["41–45","0.71","0.82","0.87"],
+     ["46–50","0.58","0.75","0.82"],["51–55","0.41","0.67","0.76"],["56–60","—","0.58","0.71"],
+     ["61–70","—","0.33","0.58"]].forEach(r=>rows.push(r));
+    amb.innerHTML = '<tr><th>'+codeLabel("p0th1")+'</th><th>60 °C</th><th>75 °C</th><th>90 °C</th></tr>'
+      + rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join("");
+  }
+  const bun = document.getElementById("bundleFactorTable");
+  if(bun){
+    const rows = nec
+      ? [["1–3","1.00"],["4–6","0.80"],["7–9","0.70"],["10–20","0.50"],["21–30","0.45"],["31–40","0.40"],["41+","0.35"]]
+      : [["1–3","1.00"],["4–6","0.80"],["7–24","0.70"],["25–42","0.60"],["43+","0.50"]];
+    bun.innerHTML = '<tr><th>'+codeLabel("p0th2")+'</th><th>'+UI[currentLang].p0th3+'</th></tr>'
+      + rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join("");
+  }
 }
 
 function setLang(lang){
