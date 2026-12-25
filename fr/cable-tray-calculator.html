@@ -55,7 +55,7 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
 <style>
   :root{
     --bg:#12161C; --panel:#1B212B; --panel-alt:#222A36; --line:#303B4A;
-    --txt:#EDEFF2; --muted:#8B96A8; --amber:#3b9eff; --danger:#E2584F; --success:#4FAE7A;
+    --txt:#EDEFF2; --muted:#8B96A8; --amber:#7fc4e8; --danger:#E2584F; --success:#4FAE7A;
   }
   *{box-sizing:border-box;}
   body{margin:0; background:var(--bg); color:var(--txt); font-family:'Inter',sans-serif;}
@@ -80,7 +80,7 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
   .type-row{display:flex; gap:6px;}
   .type-btn{flex:1; font-size:11px; padding:7px 4px; border-radius:4px; border:1px solid var(--line);
     background:var(--panel); color:var(--muted); cursor:pointer; font-family:'JetBrains Mono',monospace;}
-  .type-btn.active{border-color:var(--amber); background:#3b9eff22; color:var(--amber);}
+  .type-btn.active{border-color:var(--amber); background:#7fc4e822; color:var(--amber);}
   .unit-toggle{display:flex; gap:4px; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:2px;}
   .unit-toggle button{border:none; background:none; color:var(--muted); font-size:10.5px; font-family:'JetBrains Mono',monospace;
     padding:3px 8px; border-radius:3px; cursor:pointer;}
@@ -88,11 +88,11 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
   .mode-row{display:flex; gap:6px; margin-bottom:12px;}
   .mode-btn{flex:1; font-size:11px; padding:7px 4px; border-radius:4px; border:1px solid var(--line);
     background:var(--panel); color:var(--muted); cursor:pointer; font-family:'Inter',sans-serif; font-weight:600;}
-  .mode-btn.active{border-color:var(--amber); background:#3b9eff22; color:var(--amber);}
+  .mode-btn.active{border-color:var(--amber); background:#7fc4e822; color:var(--amber);}
   .spec-box{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--muted); background:var(--panel);
     border:1px solid var(--line); border-radius:4px; padding:8px 10px; line-height:1.7; margin-bottom:10px;}
   .insul-chip{display:inline-block; font-size:9.5px; font-family:'JetBrains Mono',monospace; color:var(--amber);
-    border:1px solid #3b9eff55; background:#3b9eff15; padding:1px 6px; border-radius:3px; margin-left:4px;}
+    border:1px solid #7fc4e855; background:#7fc4e815; padding:1px 6px; border-radius:3px; margin-left:4px;}
   .btn-primary{display:flex; align-items:center; justify-content:center; gap:6px; background:var(--amber); color:#1B1508;
     border:none; border-radius:5px; padding:9px 12px; font-weight:600; font-size:13px; cursor:pointer; width:100%; font-family:'Inter',sans-serif;}
   .btn-outline{display:flex; align-items:center; justify-content:center; gap:6px; background:var(--panel-alt); color:var(--txt);
@@ -153,7 +153,7 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
 /* OhmZone aesthetic unification 2026-12-19 */
 .diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
 .diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
-:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#2DD4EE;--text:#EAF0F7;--text-2:#B7C6D8;--muted:#8CA3BB}
+:root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#5ec8c0;--text:#EAF0F7;--text-2:#d6dee8;--muted:#a8b6c6}
 body{font-size:15px;line-height:1.6;letter-spacing:.002em}
 .panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
 .sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
@@ -186,14 +186,14 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .grid,.form-grid,.fields{gap:20px 24px}
 label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
 h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
-.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#d6dee8)}
 .res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
 .res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
-.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.note,.info,.callout{background:rgba(94,200,192,.07);border:1px solid rgba(94,200,192,.22);border-radius:12px;padding:14px 16px}
 .warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
 input,select,textarea{background:#0C1524}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
-.res-card{border-top:3px solid #2DD4EE}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#5ec8c0;box-shadow:0 0 0 3px rgba(94,200,192,.22)}
+.res-card{border-top:3px solid #5ec8c0}
 select{padding-right:40px}
 select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
 .pill,.chip{border-radius:999px}
@@ -204,25 +204,25 @@ img,svg{max-width:100%}
 <script defer="" src="/_vercel/insights/script.js"></script>
 <!--seo20261220--><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="fr_CA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}body{position:relative}.oz-back{position:absolute!important;top:10px;left:12px;z-index:999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,.92);border:1px solid #234261;border-radius:14px;padding:6px 12px;text-decoration:none;white-space:nowrap}.oz-langbar{position:absolute!important;top:10px;right:12px;z-index:999;background:rgba(15,32,54,.92);border:1px solid #2f5678;border-radius:16px;padding:3px;white-space:nowrap}body.oz-navpad{padding-top:54px!important}svg,img,canvas{max-width:100%}svg{height:auto}@media(max-width:760px){.oz-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}button,input,select{min-height:36px}}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><style data-oz-top6-style="">.oz-top6{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.65}.oz-top6 h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-top6 h3{margin:16px 0 4px;font-size:.98rem;line-height:1.35}.oz-top6 p{margin:0 0 10px;overflow-wrap:break-word}</style><script type="application/ld+json" data-oz-structured="software">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Calculateur de remplissage de chemin de câbles","description":"Calculateur de remplissage de chemin de câbles : remplissage en section, poids des câbles et vérifications NEC 392.22 / CSA pour chemin de câbles à échelle avec câbles TECK90.","abstract":"Calculateur de remplissage de chemin de câbles : remplissage en section, poids des câbles et vérifications NEC 392.22 / CSA pour chemin de câbles à échelle avec câbles TECK90.","url":"https://www.ohmzone.space/fr/cable-tray-calculator.html","inLanguage":"fr","applicationCategory":"EngineeringApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"OhmZone","url":"https://www.ohmzone.space/"},"creditText":"OhmZone","dateModified":"2026-12-22"}</script><script type="application/ld+json" data-oz-structured="faq">{"@context":"https://schema.org","@type":"FAQPage","url":"https://www.ohmzone.space/fr/cable-tray-calculator.html","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Le remplissage de 40 % est-il une règle du NEC pour les chemins en échelle ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le NEC 392.22 fixe les sections de remplissage selon la largeur au tableau 392.22(A) pour les chemins en échelle et ventilés ; le 40 % uniforme s'applique aux chemins à fond plein. Cette page vérifie les deux : 40 % comme guide de conception prudent, et le tableau 392.22(A) directement, avec la règle du diamètre en couche unique pour les câbles 4/0 AWG et plus. Au Canada, la CSA C22.1 gouverne l'installation."}},{"@type":"Question","name":"Que changent les options d’espacement de 25 % et 100 % ?","acceptedAnswer":{"@type":"Answer","text":"Les câbles exigeant un espacement maintenu sont posés en une seule couche au fond du chemin et jamais empilés, car l'empilage bloquerait le dégagement à l'air libre que l'espacement vise à assurer. Les câbles en faisceau (0 %) occupent leur propre zone à côté des câbles espacés et peuvent s'empiler entre eux ; le dégagement requis est quand même maintenu à la frontière."}},{"@type":"Question","name":"D’où viennent les diamètres et poids TECK90 ?","acceptedAnswer":{"@type":"Answer","text":"Des données de câbles de cette page pour les constructions TECK90 3C cotées 575 V / 1 kV selon la puissance du moteur et le conducteur, affichées dans la liste (par exemple 12 AWG cuivre à Ø20,3 mm). Le TECK90 est un type de câble canadien, absent des tableaux américains ; confirmez diamètre et poids sur la fiche du fabricant réel avant la conception finale."}}]}</script><style data-oz-structured-style="">.oz-conclusion{font-size:1.02em;line-height:1.55;margin:6px 0 14px;opacity:.94;max-width:1100px}</style><style data-oz-retention-style="">
 .oz-favbar{margin:10px 0 4px}
-.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
-.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
-.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
-.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#2DD4EE));outline-offset:2px}
+.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
+.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
+.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#5ec8c0));outline-offset:2px}
 .oz-retention{margin:36px 0 0;border-top:1px solid var(--panel-border,var(--line,#22344E));padding-top:20px;font-family:'Inter',sans-serif}
 .oz-retention h2{font-size:17px;margin:0 0 4px;color:var(--text-primary,var(--text,#EAF0F7))}
 .oz-ret-group{margin:14px 0 0}
-.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#8CA3BB));margin:0 0 8px}
+.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#a8b6c6));margin:0 0 8px}
 .oz-ret-chips{display:flex;flex-wrap:wrap;gap:8px}
-.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
-.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
-.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#B7C6D8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
+.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
+.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#d6dee8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
 .oz-ret-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
-.oz-ret-install{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
+.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-install{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
 @media (max-width:680px){.oz-fav-btn,.oz-ret-chip{font-size:12px;padding:6px 12px}}
-</style></head>
+</style><style data-oz-read-style="">.oz-ref{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:1em;font-weight:700;color:#9fd0ff;white-space:nowrap}html.oz-light .oz-ref{color:#0b4f7a}.oz-cite-block{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:.97em;line-height:1.6;color:#d6dee8;background:#171e29;border:1px solid #2b3a4d;border-left:3px solid #5ea8d3;padding:12px 16px;border-radius:2px;text-align:justify;hyphens:auto}html.oz-light .oz-cite-block{color:#1f2937;background:#fbfaf7;border-color:#d8d2c4;border-left-color:#0b5fa5}.oz-cite-block p,.oz-cite-block li{line-height:1.6}.oz-cite-block .oz-hang{padding-left:1.6em;text-indent:-1.6em}.oz-cite-block .oz-sub1{padding-left:1.6em}.oz-cite-block .oz-sub2{padding-left:3.2em}.oz-cite-block .oz-sub3{padding-left:4.8em}.oz-infonote{font-style:italic;font-size:.92em}.oz-cite-block table,table.oz-booktabs{border-collapse:collapse;border-top:2px solid currentColor;border-bottom:2px solid currentColor;background:transparent}.oz-cite-block th,table.oz-booktabs th{border-bottom:1px solid currentColor;font-weight:700;text-align:left;padding:4px 8px;background:transparent}.oz-cite-block td,table.oz-booktabs td{border:none;padding:3px 8px;background:transparent}.oz-cite-block caption,table.oz-booktabs caption{font-weight:700;text-align:left;padding:4px 0;caption-side:top}@media(max-width:760px){.oz-cite-block{text-align:left;hyphens:none}}.oz-split{line-height:1.68!important}.oz-split{border:none!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}.oz-split+.oz-split{margin-top:max(.6em,10px)!important}main p,main li,article p,article li,section p,section li{line-height:1.68}li>.oz-split-in{display:block;line-height:1.68}li>.oz-split-in+.oz-split-in{margin-top:.5em}@media(max-width:760px){.oz-cite-block{padding:8px 10px}}@media print{.oz-ref{background:none;border:none;padding:0}}</style></head>
 <body class="oz-navpad">
-<a href="/fr/" class="no-print oz-back" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
+<a href="/fr/" class="no-print oz-back" style="position:fixed;top:10px;left:12px;z-index:9999;font-family:monospace;font-size:11px;color:#a8b6c6;background:rgba(10,23,40,0.85);border:1px solid #234261;border-radius:14px;padding:5px 12px;text-decoration:none;">← OhmZone</a>
 <div class="lang-switch no-print oz-langbar" style="position:fixed;top:10px;right:12px;z-index:9999;">
   <a id="btn-en" class="" href="/cable-tray-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a>
   <a id="btn-fr" class="active" href="/fr/cable-tray-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}" aria-current="true">FR</a><a id="btn-zh" href="/zh/cable-tray-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" href="/es/cable-tray-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a>
@@ -231,12 +231,12 @@ img,svg{max-width:100%}
 <div class="no-print" id="app">
   <header>
     <div class="headline">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b9eff" stroke-width="2.5"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7fc4e8" stroke-width="2.5"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
       <h1 id="h1Title">Calculateur de remplissage <span>de chemin de câbles</span></h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="Calculateur de remplissage de chemin de câbles">☆ Ajouter aux favoris</button></div><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="">Dernière mise à jour : <time datetime="2026-12-22">2026-12-22</time></p><p class="oz-conclusion" data-oz-conclusion="" data-no-autosave="">Calculateur de remplissage de chemin de câbles : remplissage en section, poids des câbles et vérifications NEC 392.22 / CSA pour chemin de câbles à échelle avec câbles TECK90.</p>
       <span class="tag">CSA C22.1 · NEMA VE1 · NEC 392.22 (engineering reference)</span>
     </div>
     <p class="sub" id="subTitle">Vérification du remplissage et de l'espacement — liste de câbles moteur 575 V / 1800 tr/min / triphasé · TECK90 3C, câbles 1 kV</p>
-  </header><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Outils souvent utilisés ensemble</h2><p>À utiliser avec <a href="/fr/cable-ampacity-calculator.html">Ampacité des câbles — Recherche et correction</a>, <a href="/fr/generator-motor-starting-calculator.html">Génératrice et transformateur — HP max démarrage direct</a>, <a href="/fr/grounding-calculator.html">Conception d'un réseau de mise à la terre — IEEE 80-2013</a> et <a href="/fr/conduit-fill-calculator.html">Calculateur de remplissage de conduit</a>. Pour les vérifications voisines, voir <a href="/fr/lv-cable-selection-calculator.html">Sélection de câble pour équipement BT</a>, <a href="/fr/mv-transformer-cable-calculator.html">Transformateur MT — Dimensionnement du câble primaire</a> et <a href="/fr/transformer_sizing_tool.html">Petit transformateur — Câbles et protection</a>.</p></section>
+  </header><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Outils souvent utilisés ensemble</h2><p data-oz-read="1">À utiliser avec <a href="/fr/cable-ampacity-calculator.html">Ampacité des câbles — Recherche et correction</a>, <a href="/fr/generator-motor-starting-calculator.html">Génératrice et transformateur — HP max démarrage direct</a>, <a href="/fr/grounding-calculator.html">Conception d'un réseau de mise à la terre — IEEE 80-2013</a> et <a href="/fr/conduit-fill-calculator.html">Calculateur de remplissage de conduit</a>. Pour les vérifications voisines, voir <a href="/fr/lv-cable-selection-calculator.html">Sélection de câble pour équipement BT</a>, <a href="/fr/mv-transformer-cable-calculator.html">Transformateur MT — Dimensionnement du câble primaire</a> et <a href="/fr/transformer_sizing_tool.html">Petit transformateur — Câbles et protection</a>.</p></section>
 
   <div class="layout">
     <div class="side">
@@ -282,12 +282,12 @@ img,svg{max-width:100%}
         <button class="btn-primary" id="addBtn" data-en="+ Add to tray" data-fr="+ Ajouter au chemin de câbles" data-zh="+ 添加到桥架" data-es="+ Añadir a la bandeja">+ Ajouter au chemin de câbles</button>
         <button class="btn-outline" id="importBtn" style="margin-top:6px;">⭱ Importer les circuits (Excel/CSV)</button>
         <input type="file" id="importFile" accept=".xlsx,.xls,.csv" style="display:none;" aria-label="Importer un fichier (.xlsx, .xls, .csv)">
-        <p class="hint" id="importHint">Colonnes : HP (ou AWG + Matériau), Espacement%, Count, Qty. La première rangée = en-têtes.</p>
+        <p class="hint" id="importHint" data-oz-read="1">Colonnes : HP (ou AWG + Matériau), Espacement%, Count, Qty. La première rangée = en-têtes.</p>
       </section>
 
       <section>
         <h3><span id="circuitCountLabel">Circuits ajoutés (0)</span> <button class="btn-outline" id="loadExampleBtn" style="width:auto;padding:5px 10px;font-size:11px;">↻ Charger l'exemple</button></h3>
-        <div class="circuit-list" id="circuitList"><p class="empty-note">Aucun câble pour l'instant — ajoutez-en un ci-dessus.</p></div>
+        <div class="circuit-list" id="circuitList"><p class="empty-note" data-oz-read="1">Aucun câble pour l'instant — ajoutez-en un ci-dessus.</p></div>
       </section>
 
       <section>
@@ -314,7 +314,7 @@ img,svg{max-width:100%}
         <button class="btn-outline" id="exportBtn">⭳ Exporter le rapport (PDF)</button>
         <button class="btn-outline" id="exportWordBtn">⭳ Exporter le rapport (Word .doc)</button>
         <button class="btn-outline" id="exportExcelBtn">⭳ Exporter le bordereau (Excel .xls)</button>
-        <p class="hint" id="hintExport">Le PDF ouvre la boîte de dialogue d'impression du navigateur. Word/Excel se téléchargent directement et s'ouvrent dans Microsoft Office. Les trois partagent le même cartouche, la même méthodologie et les mêmes résultats.</p>
+        <p class="hint" id="hintExport" data-oz-read="1">Le PDF ouvre la boîte de dialogue d'impression du navigateur. Word/Excel se téléchargent directement et s'ouvrent dans Microsoft Office. Les trois partagent le même cartouche, la même méthodologie et les mêmes résultats.</p>
       </section>
     </div>
 
@@ -334,7 +334,7 @@ img,svg{max-width:100%}
       <div id="necCheck" style="background: rgba(79, 174, 122, 0.07); border: 1px solid rgba(79, 174, 122, 0.333); border-radius: 6px; padding: 10px 12px; margin-bottom: 16px; font-size: 12.5px; line-height: 1.7;"><div style="font-weight:700;color:#4FAE7A">✓ Vérification NEC tableau 392.22(A) — CONFORME</div><div>Aucun câble inférieur à 4/0 AWG — vérification de section sans objet.</div><div>Aucun câble de 4/0 AWG ou plus — vérification de diamètre sans objet.</div><div style="font-size:11px;color:var(--muted)">Échelle / auge ventilée : tableau 392.22(A) col. 1 (7,0 po² par 6 po de largeur); fond plein : col. 3 (5,5 po² par 6 po). Chemins mixtes : l'allocation des petits câbles est réduite de 1,2 po² (échelle) / 1,0 po² (fond plein) par pouce de diamètre total des gros câbles. Gros câbles en une seule couche : ΣØ ≤ largeur du chemin (90 % pour fond plein).</div></div>
       <div class="drawing-wrap" id="drawingWrap"><svg width="550" height="192.22222222222223" style="display: block; margin: 0px auto; max-width: 100%; height: auto;" viewBox="0 0 550 192.22222222222223"><defs><symbol id="teck90-screen" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#17171A"></circle><circle cx="50" cy="50" r="42" fill="none" stroke="#9AA1AA" stroke-width="6" stroke-dasharray="3.2 2.4"></circle><circle cx="50" cy="50" r="36" fill="#2B2B2E"></circle><circle cx="50" cy="31" r="15" fill="#A6372E"></circle><circle cx="50" cy="31" r="7" fill="#C9884E"></circle><circle cx="67" cy="60" r="15" fill="#2F5E9C"></circle><circle cx="67" cy="60" r="7" fill="#C9884E"></circle><circle cx="33" cy="60" r="15" fill="#3A3A3D"></circle><circle cx="33" cy="60" r="7" fill="#C9884E"></circle><circle cx="50" cy="50" r="5" fill="#C9884E"></circle></symbol><pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#303B4A" stroke-width="1.3"></line></pattern></defs><path d="M 55 36 L 55 138.22222222222223 L 515 138.22222222222223 L 515 36" fill="none" stroke="#8B96A8" stroke-width="2.5"></path><line x1="101" x2="101" y1="135.22222222222223" y2="141.22222222222223" stroke="#8B96A8" stroke-width="2.5"></line><line x1="147" x2="147" y1="135.22222222222223" y2="141.22222222222223" stroke="#8B96A8" stroke-width="2.5"></line><line x1="193" x2="193" y1="135.22222222222223" y2="141.22222222222223" stroke="#8B96A8" stroke-width="2.5"></line><line x1="239" x2="239" y1="135.22222222222223" y2="141.22222222222223" stroke="#8B96A8" stroke-width="2.5"></line><line x1="285" x2="285" y1="135.22222222222223" y2="141.22222222222223" stroke="#8B96A8" stroke-width="2.5"></line><line x1="331" x2="331" y1="135.22222222222223" y2="141.22222222222223" stroke="#8B96A8" stroke-width="2.5"></line><line x1="377" x2="377" y1="135.22222222222223" y2="141.22222222222223" stroke="#8B96A8" stroke-width="2.5"></line><line x1="423" x2="423" y1="135.22222222222223" y2="141.22222222222223" stroke="#8B96A8" stroke-width="2.5"></line><line x1="469" x2="469" y1="135.22222222222223" y2="141.22222222222223" stroke="#8B96A8" stroke-width="2.5"></line><line x1="55" y1="20" x2="515" y2="20" stroke="#8B96A8" stroke-width="1"></line><text x="285" y="12" text-anchor="middle" font-family="monospace" font-size="11" fill="#8B96A8">450 mm</text><line x1="39" y1="36" x2="39" y2="138.22222222222223" stroke="#8B96A8" stroke-width="1"></line><text x="31" y="87.11111111111111" text-anchor="middle" font-family="monospace" font-size="11" fill="#8B96A8" transform="rotate(-90 31 87.11111111111111)">100 mm</text><path d="M 55 36 l -8 -10 M 55 36 l -10 -4" stroke="#8B96A8" stroke-width="1.4" fill="none"></path><path d="M 515 36 l 8 -10 M 515 36 l 10 -4" stroke="#8B96A8" stroke-width="1.4" fill="none"></path></svg></div>
       <div class="legend" id="legend"></div>
-      <p class="footnote" id="footnoteText">Les câbles nécessitant un espacement maintenu (25 % / 100 % de Ø) sont disposés en une seule couche reposant sur le fond du chemin de câbles — ils ne sont jamais empilés, car l'empilement bloquerait le dégagement d'air libre que l'espacement vise à assurer. Les câbles sans exigence d'espacement (0 %, groupés) sont regroupés dans leur propre zone à côté — et non au-dessus — des câbles espacés, et peuvent s'empiler entre eux. Lorsqu'un câble espacé se trouve en bordure du groupe de câbles groupés, le dégagement requis est tout de même maintenu de ce côté. Le taux de remplissage de la section est vérifié par rapport à un repère de conception prudent de 40 %. Le panneau NEC 392.22(A) ci-dessous applique directement le tableau 392.22(A) — section de remplissage selon la largeur, avec la règle de diamètre en couche unique pour les câbles de 4/0 AWG et plus. Note : la norme NEC 392.22 ne fixe pas un pourcentage unique pour les chemins en échelle ou ventilés — elle fixe des sections de remplissage selon la largeur dans le tableau 392.22(A) (le 40 % de 392.22(A)(4) s'applique seulement aux chemins à fond plein ne contenant que des câbles de commande/signal). Les règles 12-2200 à 12-2210 du CEC utilisent une méthode différente — le courant admissible selon l'espacement (tableaux 5C/5D), et non un tableau de sections de remplissage — aucun pourcentage de remplissage CEC n'est donc affiché ici. Les taux par pouce linéarisent le tableau 392.22(A) et sont approximatifs entre les largeurs listées (p. ex. fond plein 9 po : 8,25 po² ici contre 8,0 po² au tableau). Cet outil est une aide à la conception — le dimensionnement final du chemin de câbles doit être vérifié par un ingénieur électricien agréé selon l'édition du code applicable et les exigences de l'autorité compétente.</p>
+      <p class="footnote oz-cite-block" id="footnoteText" data-oz-read="1">Les câbles nécessitant un espacement maintenu (25 % / 100 % de Ø) sont disposés en une seule couche reposant sur le fond du chemin de câbles — ils ne sont jamais empilés, car l'empilement bloquerait le dégagement d'air libre que l'espacement vise à assurer. Les câbles sans exigence d'espacement (0 %, groupés) sont regroupés dans leur propre zone à côté — et non au-dessus — des câbles espacés, et peuvent s'empiler entre eux. Lorsqu'un câble espacé se trouve en bordure du groupe de câbles groupés, le dégagement requis est tout de même maintenu de ce côté. Le taux de remplissage de la section est vérifié par rapport à un repère de conception prudent de 40 %. Le panneau NEC 392.22(A) ci-dessous applique directement le tableau 392.22(A) — section de remplissage selon la largeur, avec la règle de diamètre en couche unique pour les câbles de 4/0 AWG et plus. Note : la norme NEC 392.22 ne fixe pas un pourcentage unique pour les chemins en échelle ou ventilés — elle fixe des sections de remplissage selon la largeur dans le tableau 392.22(A) (le 40 % de 392.22(A)(4) s'applique seulement aux chemins de câbles à fond plein ne contenant que des câbles de commande et de signalisation). Les règles 12-2200 à 12-2210 du CEC utilisent une méthode différente — le courant admissible selon l'espacement (tableaux 5C/5D), et non un tableau de surfaces de remplissage — aucun pourcentage de remplissage CEC n'est donc affiché ici. Les taux par pouce linéarisent le tableau 392.22(A) et sont approximatifs entre les largeurs listées (p. ex. fond plein 9 po : 8,25 po² ici contre 8,0 po² au tableau). Cet outil est une aide à la conception — le dimensionnement final du chemin de câbles doit être vérifié par un ingénieur électricien agréé selon l'édition du code applicable et les exigences de l'autorité compétente.</p>
     </div>
   </div>
 </div>
@@ -412,7 +412,7 @@ const TRAY_TYPES_I18N = {
   es:[{id:"ladder",label:"Tipo escalera"},{id:"perf",label:"Perforada"},{id:"solid",label:"Fondo sólido"}]
 };
 function TRAY_TYPES(){ return TRAY_TYPES_I18N[currentLang]; }
-const CIRCUIT_COLORS = ["#3b9eff","#5B8DEF","#4FAE7A","#C15FBE","#E2584F","#54C1C7","#B98B4E","#8B96A8"];
+const CIRCUIT_COLORS = ["#7fc4e8","#5B8DEF","#4FAE7A","#e8a87c","#E2584F","#54C1C7","#B98B4E","#8B96A8"];
 
 let state = { trayWidth:450, trayDepth:100, trayType:"ladder", unit:(function(){ try{ const u=localStorage.getItem('ohmzone-unit'); return (u==='mm'||u==='in')?u:'mm'; }catch(e){ return 'mm'; } })(), addMode:"motor", circuits:[] };
 
@@ -819,7 +819,7 @@ function render(){
 
   const bad = fillLevel==="bad" || !layout.fitsDepth || !layout.widthOk;
   const ok = fillLevel==="ok";
-  const color = bad ? "#E2584F" : ok ? "#4FAE7A" : "#3b9eff";
+  const color = bad ? "#E2584F" : ok ? "#4FAE7A" : "#7fc4e8";
   let msg = layout.spacedOverflow
     ? L.msgSpacedOverflow
     : layout.bundleWidthOverflow
@@ -1470,7 +1470,7 @@ const UI = {
     lblCablesPerCircuit: "Câbles par circuit", optCt1: "1 (câble 3C simple)", optCt2: "2 (2× en parallèle)", optCt3: "3 (3× en parallèle)",
     lblQty: "Qté (nombre de circuits)", lblTitleBlock: "Fiche de calcul / cartouche", lblCompany: "Nom de l'entreprise / logo",
     lblDate: "Date", hintExport: "Le PDF ouvre la boîte de dialogue d'impression du navigateur. Word/Excel se téléchargent directement et s'ouvrent dans Microsoft Office. Les trois partagent le même cartouche, la même méthodologie et les mêmes résultats.",
-    footnoteText: "Les câbles nécessitant un espacement maintenu (25 % / 100 % de Ø) sont disposés en une seule couche reposant sur le fond du chemin de câbles — ils ne sont jamais empilés, car l'empilement bloquerait le dégagement d'air libre que l'espacement vise à assurer. Les câbles sans exigence d'espacement (0 %, groupés) sont regroupés dans leur propre zone à côté — et non au-dessus — des câbles espacés, et peuvent s'empiler entre eux. Lorsqu'un câble espacé se trouve en bordure du groupe de câbles groupés, le dégagement requis est tout de même maintenu de ce côté. Le taux de remplissage de la section est vérifié par rapport à un repère de conception prudent de 40 %. Le panneau NEC 392.22(A) ci-dessous applique directement le tableau 392.22(A) — section de remplissage selon la largeur, avec la règle de diamètre en couche unique pour les câbles de 4/0 AWG et plus. Note : la norme NEC 392.22 ne fixe pas un pourcentage unique pour les chemins en échelle ou ventilés — elle fixe des sections de remplissage selon la largeur dans le tableau 392.22(A) (le 40 % de 392.22(A)(4) s'applique seulement aux chemins à fond plein ne contenant que des câbles de commande/signal). Les règles 12-2200 à 12-2210 du CEC utilisent une méthode différente — le courant admissible selon l'espacement (tableaux 5C/5D), et non un tableau de sections de remplissage — aucun pourcentage de remplissage CEC n'est donc affiché ici. Les taux par pouce linéarisent le tableau 392.22(A) et sont approximatifs entre les largeurs listées (p. ex. fond plein 9 po : 8,25 po² ici contre 8,0 po² au tableau). Cet outil est une aide à la conception — le dimensionnement final du chemin de câbles doit être vérifié par un ingénieur électricien agréé selon l'édition du code applicable et les exigences de l'autorité compétente.",
+    footnoteText: "Les câbles nécessitant un espacement maintenu (25 % / 100 % de Ø) sont disposés en une seule couche reposant sur le fond du chemin de câbles — ils ne sont jamais empilés, car l'empilement bloquerait le dégagement d'air libre que l'espacement vise à assurer. Les câbles sans exigence d'espacement (0 %, groupés) sont regroupés dans leur propre zone à côté — et non au-dessus — des câbles espacés, et peuvent s'empiler entre eux. Lorsqu'un câble espacé se trouve en bordure du groupe de câbles groupés, le dégagement requis est tout de même maintenu de ce côté. Le taux de remplissage de la section est vérifié par rapport à un repère de conception prudent de 40 %. Le panneau NEC 392.22(A) ci-dessous applique directement le tableau 392.22(A) — section de remplissage selon la largeur, avec la règle de diamètre en couche unique pour les câbles de 4/0 AWG et plus. Note : la norme NEC 392.22 ne fixe pas un pourcentage unique pour les chemins en échelle ou ventilés — elle fixe des sections de remplissage selon la largeur dans le tableau 392.22(A) (le 40 % de 392.22(A)(4) s'applique seulement aux chemins de câbles à fond plein ne contenant que des câbles de commande et de signalisation). Les règles 12-2200 à 12-2210 du CEC utilisent une méthode différente — le courant admissible selon l'espacement (tableaux 5C/5D), et non un tableau de surfaces de remplissage — aucun pourcentage de remplissage CEC n'est donc affiché ici. Les taux par pouce linéarisent le tableau 392.22(A) et sont approximatifs entre les largeurs listées (p. ex. fond plein 9 po : 8,25 po² ici contre 8,0 po² au tableau). Cet outil est une aide à la conception — le dimensionnement final du chemin de câbles doit être vérifié par un ingénieur électricien agréé selon l'édition du code applicable et les exigences de l'autorité compétente.",
     statAreaFill: "Remplissage", statCables: "Câbles", statHeightUsed: "Hauteur utilisée", statSpacedLayer: "Couche espacée", oneRowFixed: "1 rangée (fixe)",
     msgSpacedOverflow: "Les câbles espacés seuls dépassent la largeur du chemin de câbles — comme ils doivent rester en une seule couche, choisissez un chemin plus large ou réduisez le nombre de circuits espacés.",
     msgBundleOverflow: "Le groupe de câbles groupés (0 %) ne tient pas à côté de la couche espacée — choisissez un chemin plus large.",
@@ -1508,7 +1508,7 @@ const UI = {
     repAssump2: "La disposition présentée est une approximation géométrique d'empaquetage, et non un calcul de remplissage certifié par le fabricant.",
     repAssump3: "La taille finale du chemin, la disposition des câbles et le déclassement de l'ampacité doivent être vérifiés par un ingénieur électricien agréé selon l'édition du code applicable et l'autorité compétente (AHJ).",
     rep4Standards: "4. Normes de référence",
-    repStd1: "CSA C22.1, Code canadien de l'électricité, Partie I — méthodes de câblage en chemin de câbles; règles 12-2200 à 12-2210, courant admissible selon l'espacement (aucun tableau de sections de remplissage)",
+    repStd1: "CSA C22.1, Code canadien de l'électricité, Partie I — méthodes de câblage en chemin de câbles; règles 12-2200 à 12-2210, courant admissible selon l'espacement (aucun tableau de surfaces de remplissage)",
     repStd2: "NFPA 70 (NEC), Article 392 — chemins de câbles, incluant la section 392.22 sur le remplissage des câbles multiconducteurs",
     repStd3: "NEMA VE 1 — systèmes de chemins de câbles métalliques, construction et classification",
     repStd4: "Données de soumission du fabricant de câbles — diamètre extérieur réel, poids et rayon de courbure minimal",
@@ -1699,7 +1699,7 @@ function setLang(lang){
 </script>
 
 
-<script data-oz-mobile-fix="">(function(){function fixSvg(svg){try{var vb=svg.viewBox&&svg.viewBox.baseVal;var w=parseFloat(svg.getAttribute('width')),h=parseFloat(svg.getAttribute('height'));if((!vb||!vb.width)&&w>0&&h>0){svg.setAttribute('viewBox','0 0 '+w+' '+h);}else if(vb&&vb.width>0){var bb=svg.getBBox();if(bb.width>0&&(bb.x<vb.x-1||bb.y<vb.y-1||bb.x+bb.width>vb.x+vb.width+1||bb.y+bb.height>vb.y+vb.height+1)){var x=Math.min(vb.x,bb.x),y=Math.min(vb.y,bb.y);svg.setAttribute('viewBox',x+' '+y+' '+(Math.max(vb.x+vb.width,bb.x+bb.width)-x)+' '+(Math.max(vb.y+vb.height,bb.y+bb.height)-y));}}svg.style.maxWidth='100%';svg.style.height='auto';}catch(e){}}function run(){document.querySelectorAll('svg').forEach(fixSvg);document.querySelectorAll('table').forEach(function(t){if(t.parentElement&&!t.parentElement.classList.contains('oz-tablewrap')){var d=document.createElement('div');d.className='oz-tablewrap';t.parentNode.insertBefore(d,t);d.appendChild(t);}});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='svg')fixSvg(n);else if(n.querySelectorAll)n.querySelectorAll('svg').forEach(fixSvg);}});});}).observe(document.documentElement,{childList:true,subtree:true});})();</script><section data-oz-top6="" class="oz-top6"><h2>Exemple chiffré</h2><p>Liste de l'exemple intégré dans un chemin de câbles de 450 mm × 100 mm : 15 câbles TECK90 3C — 5 HP (Ø20,3 mm) ×2, 10 HP (Ø22,4 mm) ×3, 25 HP (Ø31,8 mm) ×1, 50 HP (Ø31,8 mm, espacé) ×1, 100 HP (Ø42,8 mm, espacé) ×1, 200 HP (Ø60,8 mm, espacé) ×1 et 1 HP (Ø20,3 mm) ×6. Section des câbles ΣπØ²/4 = 9 702 mm² pour une section de chemin de 450 × 100 = 45 000 mm², soit un remplissage de 21,6 %, sous le guide de conception de 40 % (18 000 mm², reste 8 298 mm²). Le poids installé totalise 13,1 kg/m (8,8 lb/pi). La vérification NEC 392.22(A) passe aussi : câbles sous 4/0 AWG, 10,54 po² sur 17,8 po² permis ; câbles 4/0 AWG et plus, ΣØ 2,39 po contre une limite de couche unique de 17,72 po. Chargez l'exemple ci-dessus pour voir la disposition.</p><h2>Questions fréquentes</h2><h3>Le remplissage de 40 % est-il une règle du NEC pour les chemins en échelle ?</h3><p>Non. Le NEC 392.22 fixe les sections de remplissage selon la largeur au tableau 392.22(A) pour les chemins en échelle et ventilés ; le 40 % uniforme s'applique aux chemins à fond plein. Cette page vérifie les deux : 40 % comme guide de conception prudent, et le tableau 392.22(A) directement, avec la règle du diamètre en couche unique pour les câbles 4/0 AWG et plus. Au Canada, la CSA C22.1 gouverne l'installation.</p><h3>Que changent les options d’espacement de 25 % et 100 % ?</h3><p>Les câbles exigeant un espacement maintenu sont posés en une seule couche au fond du chemin et jamais empilés, car l'empilage bloquerait le dégagement à l'air libre que l'espacement vise à assurer. Les câbles en faisceau (0 %) occupent leur propre zone à côté des câbles espacés et peuvent s'empiler entre eux ; le dégagement requis est quand même maintenu à la frontière.</p><h3>D’où viennent les diamètres et poids TECK90 ?</h3><p>Des données de câbles de cette page pour les constructions TECK90 3C cotées 575 V / 1 kV selon la puissance du moteur et le conducteur, affichées dans la liste (par exemple 12 AWG cuivre à Ø20,3 mm). Le TECK90 est un type de câble canadien, absent des tableaux américains ; confirmez diamètre et poids sur la fiche du fabricant réel avant la conception finale.</p></section><section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/fr/cable-tray-calculator.html" data-oz-cite-copied="Copié dans le presse-papier." data-oz-cite-failed="Échec de la copie — sélectionnez le texte ci-dessus et copiez-le manuellement." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Citer ce calculateur</h2><p>Choisissez un format pour copier une citation prête à l'emploi avec un lien vers cette page.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Texte brut</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Calculateur de remplissage de chemin de câbles. OhmZone. Référence normative : CSA C22.1, NEMA VE 1, NEC 392.22. Disponible à l'adresse : https://www.ohmzone.space/fr/cable-tray-calculator.html (consulté le 2026-12-25).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Calculateur de remplissage de chemin de câbles. OhmZone. Référence normative : CSA C22.1, NEMA VE 1, NEC 392.22. Disponible à l'adresse : https://www.ohmzone.space/fr/cable-tray-calculator.html (consulté le __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/fr/cable-tray-calculator.html"&gt;Calculateur de remplissage de chemin de câbles — OhmZone&lt;/a&gt;. Référence normative : CSA C22.1, NEMA VE 1, NEC 392.22. Consulté le __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-cable-tray-calculator,
+<script data-oz-mobile-fix="">(function(){function fixSvg(svg){try{var vb=svg.viewBox&&svg.viewBox.baseVal;var w=parseFloat(svg.getAttribute('width')),h=parseFloat(svg.getAttribute('height'));if((!vb||!vb.width)&&w>0&&h>0){svg.setAttribute('viewBox','0 0 '+w+' '+h);}else if(vb&&vb.width>0){var bb=svg.getBBox();if(bb.width>0&&(bb.x<vb.x-1||bb.y<vb.y-1||bb.x+bb.width>vb.x+vb.width+1||bb.y+bb.height>vb.y+vb.height+1)){var x=Math.min(vb.x,bb.x),y=Math.min(vb.y,bb.y);svg.setAttribute('viewBox',x+' '+y+' '+(Math.max(vb.x+vb.width,bb.x+bb.width)-x)+' '+(Math.max(vb.y+vb.height,bb.y+bb.height)-y));}}svg.style.maxWidth='100%';svg.style.height='auto';}catch(e){}}function run(){document.querySelectorAll('svg').forEach(fixSvg);document.querySelectorAll('table').forEach(function(t){if(t.parentElement&&!t.parentElement.classList.contains('oz-tablewrap')){var d=document.createElement('div');d.className='oz-tablewrap';t.parentNode.insertBefore(d,t);d.appendChild(t);}});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='svg')fixSvg(n);else if(n.querySelectorAll)n.querySelectorAll('svg').forEach(fixSvg);}});});}).observe(document.documentElement,{childList:true,subtree:true});})();</script><section data-oz-top6="" class="oz-top6"><h2>Exemple chiffré</h2><p data-oz-read="1">Liste de l'exemple intégré dans un chemin de câbles de 450 mm × 100 mm : 15 câbles TECK90 3C — 5 HP (Ø20,3 mm) ×2, 10 HP (Ø22,4 mm) ×3, 25 HP (Ø31,8 mm) ×1, 50 HP (Ø31,8 mm, espacé) ×1, 100 HP (Ø42,8 mm, espacé) ×1, 200 HP (Ø60,8 mm, espacé) ×1 et 1 HP (Ø20,3 mm) ×6. Section des câbles ΣπØ²/4 = 9 702 mm² pour une section de chemin de 450 × 100 = 45 000 mm², soit un remplissage de 21,6 %, sous le guide de conception de 40 % (18 000 mm², reste 8 298 mm²). Le poids installé totalise 13,1 kg/m (8,8 lb/pi). La vérification NEC 392.22(A) passe aussi : câbles sous 4/0 AWG, 10,54 po² sur 17,8 po² permis ; câbles 4/0 AWG et plus, ΣØ 2,39 po contre une limite de couche unique de 17,72 po. Chargez l'exemple ci-dessus pour voir la disposition.</p><h2>Questions fréquentes</h2><h3>Le remplissage de 40 % est-il une règle du NEC pour les chemins en échelle ?</h3><p data-oz-read="1">Non. Le NEC 392.22 fixe les sections de remplissage selon la largeur au tableau 392.22(A) pour les chemins en échelle et ventilés ; le 40 % uniforme s'applique aux chemins à fond plein. Cette page vérifie les deux : 40 % comme guide de conception prudent, et le tableau 392.22(A) directement, avec la règle du diamètre en couche unique pour les câbles 4/0 AWG et plus. Au Canada, la CSA C22.1 gouverne l'installation.</p><h3>Que changent les options d’espacement de 25 % et 100 % ?</h3><p data-oz-read="1">Les câbles exigeant un espacement maintenu sont posés en une seule couche au fond du chemin et jamais empilés, car l'empilage bloquerait le dégagement à l'air libre que l'espacement vise à assurer. Les câbles en faisceau (0 %) occupent leur propre zone à côté des câbles espacés et peuvent s'empiler entre eux ; le dégagement requis est quand même maintenu à la frontière.</p><h3>D’où viennent les diamètres et poids TECK90 ?</h3><p data-oz-read="1">Des données de câbles de cette page pour les constructions TECK90 3C cotées 575 V / 1 kV selon la puissance du moteur et le conducteur, affichées dans la liste (par exemple 12 AWG cuivre à Ø20,3 mm). Le TECK90 est un type de câble canadien, absent des tableaux américains ; confirmez diamètre et poids sur la fiche du fabricant réel avant la conception finale.</p></section><section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/fr/cable-tray-calculator.html" data-oz-cite-copied="Copié dans le presse-papier." data-oz-cite-failed="Échec de la copie — sélectionnez le texte ci-dessus et copiez-le manuellement." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Citer ce calculateur</h2><p data-oz-read="1">Choisissez un format pour copier une citation prête à l'emploi avec un lien vers cette page.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Texte brut</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Calculateur de remplissage de chemin de câbles. OhmZone. Référence normative : CSA C22.1, NEMA VE 1, NEC 392.22. Disponible à l'adresse : https://www.ohmzone.space/fr/cable-tray-calculator.html (consulté le 2026-12-25).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Calculateur de remplissage de chemin de câbles. OhmZone. Référence normative : CSA C22.1, NEMA VE 1, NEC 392.22. Disponible à l'adresse : https://www.ohmzone.space/fr/cable-tray-calculator.html (consulté le __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/fr/cable-tray-calculator.html"&gt;Calculateur de remplissage de chemin de câbles — OhmZone&lt;/a&gt;. Référence normative : CSA C22.1, NEMA VE 1, NEC 392.22. Consulté le __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-cable-tray-calculator,
   author   = {{OhmZone}},
   title    = {{Calculateur de remplissage de chemin de câbles}},
   url      = {https://www.ohmzone.space/fr/cable-tray-calculator.html},
@@ -1818,4 +1818,97 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
     navigator.serviceWorker.register('/sw.js').catch(function(){});
   });
 }
-}catch(e){}})();</script></body></html>
+}catch(e){}})();</script><script data-oz-read="">(function(){
+if(window.__ozRead)return;window.__ozRead=1;
+/* 深浅主题判定：body 背景亮度 */
+try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\\d.]+/g);
+if(m){var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2]);if(L>150)document.documentElement.classList.add('oz-light');}}catch(e){}
+var ZH=/^zh/.test(document.documentElement.lang||'');
+var LIM=ZH?170:340, TARGET=ZH?120:260;
+var REF=/\b(?:(?:CEC|NEC|CSA|CCQ)\s+)?(?:Rule|règle|Table|Tableau|Article)\s+\d+(?:[-.]\d+)?(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\bCSA C22\.[12](?: No\. \d+)?(?![A-Za-z0-9])|\b(?:NFPA|IEEE|IEC|ASHRAE)\s+\d+(?:[-.]\d+)?(?:-\d{4})?(?![A-Za-z0-9])|\bUL\s+\d+[A-Z]?(?:\s+Table\s+\d+(?:\.\d+)?)?(?![A-Za-z0-9])|\bNEMA\s+[A-Z0-9][A-Z0-9-]*(?![A-Za-z0-9])|\b(?:CEC|NEC)\s+\d{2,3}[-.]\d+(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\b\d{3}\.\d+\([A-Z]\)(?:\(\d+\))?(?![A-Za-z0-9])|\b\d{2}-\d{3}(?:\(\d+\))?(?![A-Za-z0-9])|(?:规则|表)\s*\d+(?:[-.]\d+)?(?![A-Za-z0-9])/gi;
+var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,A:1,BUTTON:1,LABEL:1,OPTION:1,TEXTAREA:1,INPUT:1,SELECT:1,SVG:1};
+function highlight(root){
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentElement;while(p&&p!==root){if(SKIP[p.tagName]||p.classList.contains('oz-ref'))return NodeFilter.FILTER_REJECT;p=p.parentElement;}
+    return /\\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    REF.lastIndex=0;if(!REF.test(n.nodeValue))return;REF.lastIndex=0;
+    var frag=document.createDocumentFragment(),last=0,mm;
+    while((mm=REF.exec(n.nodeValue))){
+      if(mm.index>last)frag.appendChild(document.createTextNode(n.nodeValue.slice(last,mm.index)));
+      var s=document.createElement('span');s.className='oz-ref';s.textContent=mm[0];frag.appendChild(s);
+      last=mm.index+mm[0].length;
+    }
+    if(last<n.nodeValue.length)frag.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+    n.parentNode.replaceChild(frag,n);
+  });
+}
+function sentences(t){
+  /* 保护小数点与常见缩写，避免误拆 */
+  var p=t.replace(/(\\d)\\.(\\d)/g,'$1\\u0001$2').replace(/\\b(e\\.g|i\\.e|p\\. ex|approx|fig|No|UL|vs)\\./gi,'$1\\u0001');
+  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\\]]*\\s*|[^.!?。！？;；]+$/g)||[p];
+  return parts.map(function(s){return s.replace(/\\u0001/g,'.').trim();}).filter(Boolean);
+}
+function chunks(t){
+  var ss=sentences(t),out=[],cur='';
+  ss.forEach(function(s){
+    if(cur&&(cur.length+s.length+1)>TARGET){out.push(cur);cur=s;}
+    else cur=cur?cur+' '+s:s;
+  });
+  if(cur)out.push(cur);
+  return out;
+}
+var SEL='p,li,div.note,div.expl,div.footnote,div.disclaimer,div.top-disclaimer,div.code-note,div.oz-code-note,div.callout,div.hint,div.footer-note,blockquote';
+function process(root){
+  (root.querySelectorAll?root.querySelectorAll(SEL):[]).forEach(function(el){
+    if(el.dataset.ozRead||el.closest('table,nav,header,.oz-langbar'))return;
+    var t=(el.textContent||'').replace(/\\s+/g,' ').trim();
+    if(!t)return;
+    /* 引用块：出处/依据类段落 */
+    if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)\s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
+      el.classList.add('oz-cite-block');
+    /* 规范层级标注：(1) Subrule / (a) Item / (i) 次级；Informational Note 斜体 */
+    if(/^\(\d+\)/.test(t))el.classList.add('oz-sub1');
+    else if(/^\([a-z]\)/.test(t))el.classList.add('oz-sub2');
+    else if(/^\((?:i{1,3}|iv|v)\)/.test(t))el.classList.add('oz-sub3');
+    if(/^(Informational Note|Note informative|Nota informativa|信息性注释)/i.test(t))el.classList.add('oz-infonote');
+    var plainOnly=!el.querySelector(':scope > :not(br)');
+    if(t.length>LIM&&plainOnly&&!el.classList.contains('callout')){
+      var cs=chunks(t);
+      if(cs.length>1){
+        el.dataset.ozRead='split';
+        if(el.tagName==='LI'){
+          el.textContent='';
+          cs.forEach(function(c){var s=document.createElement('span');s.className='oz-split-in';s.textContent=c;el.appendChild(s);});
+        }else{
+          var frag=document.createDocumentFragment();
+          cs.forEach(function(c,i){
+            var n=el.cloneNode(false);
+            if(i)n.removeAttribute('id');
+            Array.from(n.attributes).forEach(function(a){if(a.name.indexOf('data-')===0)n.removeAttribute(a.name);});n.classList.remove('oz-cite-block');
+            n.classList.add('oz-split');n.dataset.ozRead='split';
+            n.textContent=c;if(i&&!ZH)frag.appendChild(document.createTextNode(' '));frag.appendChild(n);
+          });
+          if(el.classList.contains('oz-cite-block')){var w=document.createElement('div');w.className='oz-cite-block';w.appendChild(frag);el.replaceWith(w);}else el.replaceWith(frag);
+          return;
+        }
+      }
+    }
+    el.dataset.ozRead='1';
+  });
+  document.querySelectorAll(SEL).forEach(function(el){if(!el.closest('table,nav,header'))highlight(el);});
+  document.querySelectorAll('table').forEach(function(tb){
+    var cap=tb.querySelector('caption');
+    if(cap&&/^(Table|Tableau|Tabla|表)\s*\d/i.test(cap.textContent.trim()))tb.classList.add('oz-booktabs');
+  });
+}
+function run(){try{process(document);}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+var timer=null;
+new MutationObserver(function(ms){
+  var need=false;
+  ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&!(n.classList&&n.classList.contains('oz-ref')))need=true;});});
+  if(!need)return;clearTimeout(timer);timer=setTimeout(run,120);
+}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script></body></html>
