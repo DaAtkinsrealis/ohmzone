@@ -1272,7 +1272,7 @@ function exportWithBuiltInLayout(d){
   const html = buildReportPageHTML(d, $("includeLedger").checked, $("includeSizesTable").checked, $("includeLogo").checked);
   const doc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
   <head><meta charset="utf-8"><title>Harmonic Emission Assessment</title>
-  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--></head><body>${html}</body></html>`;
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--></head><body>${html}<\/body><\/html>`;
   downloadBlob(doc, "application/msword", "harmonic_emission_assessment.doc");
 }
 $("exportWordBtn").addEventListener("click", ()=>{
@@ -1871,3 +1871,4 @@ Promise.all([call('/get/'+NS+'/'+SLUG+'--likes'),call('/get/'+NS+'/'+SLUG+'--unl
    else{viewWrap.style.display='none';var sep=root.querySelector('.oz-lv-sep');if(sep)sep.style.display='none';}
  });
 }catch(e){}})();</script></body></html>
+<!-- oz-recovery-20261224 cache refresh -->
