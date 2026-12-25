@@ -270,7 +270,7 @@ body{font-size:15px;line-height:1.6;letter-spacing:.002em}
 label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
 input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 input{padding-right:14px;font-family:var(--mono)}
-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A8B6C6' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 .chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
 .io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
 .io-row label{min-height:2.7em}
@@ -305,7 +305,7 @@ input,select,textarea{background:#0C1524}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#5ec8c0;box-shadow:0 0 0 3px rgba(94,200,192,.22)}
 .res-card{border-top:3px solid #5ec8c0}
 select{padding-right:40px}
-select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235EC8C0' stroke-width='2'/%3E%3C/svg%3E")}
 .pill,.chip{border-radius:999px}
 .search input{border-radius:999px;padding-left:18px}
 *{box-sizing:border-box}
@@ -391,14 +391,14 @@ img,svg{max-width:100%}
   <section>
     <div class="sec-head"><span class="sec-num">§2</span><span class="sec-title" id="s2Title">Protection contre les courts-circuits — fusible et disjoncteur</span><span class="sec-note">— CEC Rule 28‑200 / Table 29</span></div>
     <div class="panel">
-      <p class="expl" id="s2Expl" data-oz-read="1">Le tableau 29 limite le dispositif de protection contre les courts-circuits du circuit de dérivation à un multiple du courant à pleine charge (FLC), selon le type de dispositif. <b>Fusible temporisé (bi-élément) : 175 % FLA.</b> <b>Fusible non temporisé : 300 % FLA.</b> <b>Disjoncteur à temps inverse : 250 % FLA.</b> <b>Disjoncteur à déclenchement instantané : jusqu'à 1300 % FLA</b> (CCE) — utilisé principalement en amont des VFD/démarreurs progressifs, dimensionné selon les données du fabricant du variateur. Plafond du déclenchement instantané (MCP) : la règle 28-210 du CEC permet jusqu'à 1300 % FLC (ou 215 % du courant à rotor bloqué); le NEC (tableau 430.52) le plafonne généralement à 800 % FLC, la limite étant portée à 1100 % pour les moteurs écoénergétiques Design B.</p>
+      <p class="expl" id="s2Expl" data-oz-read="1">Le <span class="oz-ref">tableau 29</span> limite le dispositif de protection contre les courts-circuits du circuit de dérivation à un multiple du courant à pleine charge (FLC), selon le type de dispositif. <b>Fusible temporisé (bi-élément) : 175 % FLA.</b> <b>Fusible non temporisé : 300 % FLA.</b> <b>Disjoncteur à temps inverse : 250 % FLA.</b> <b>Disjoncteur à déclenchement instantané : jusqu'à 1300 % FLA</b> (CCE) — utilisé principalement en amont des VFD/démarreurs progressifs, dimensionné selon les données du fabricant du variateur. Plafond du déclenchement instantané (MCP) : la <span class="oz-ref">règle 28-210</span> du CEC permet jusqu'à 1300 % FLC (ou 215 % du courant à rotor bloqué); le NEC (<span class="oz-ref">tableau 430.52</span>) le plafonne généralement à 800 % FLC, la limite étant portée à 1100 % pour les moteurs écoénergétiques Design B.</p>
       <div class="readouts" id="scReadouts">
     <div class="ro"><div class="rk">1,75 × FLA (fusible temporisé)</div><div class="rv">1.6<small> A</small></div></div>
     <div class="ro hot"><div class="rk">Fusible temporisé max. (calibre normalisé)</div><div class="rv">1.25<small> A</small></div></div>
     <div class="ro"><div class="rk">2,5 × FLA (disjoncteur à temps inverse)</div><div class="rv">2.3<small> A</small></div></div>
     <div class="ro hot"><div class="rk">Disjoncteur à temps inverse max. (calibre normalisé)</div><div class="rv">15<small> A</small></div></div>
   </div>
-      <div class="code-note oz-cite-block" id="s2Note" data-oz-read="1"><span class="tag">CCE 28‑200 / Tabl. 29</span>Le calibre est calculé à partir du courant à pleine charge du moteur; les pourcentages du tableau 29 du CEC sont des <b>maximums</b>, donc le calibre normalisé du dispositif doit être égal ou inférieur à la valeur calculée (tableau 13 / règle 14‑104 du CEC) — contrairement au NEC 430.52, qui permet le calibre normalisé supérieur. Si le dispositif ne permet pas au moteur de démarrer, la règle 28‑200(d) permet un fusible temporisé jusqu'à 225 % FLA. Les disjoncteurs à déclenchement instantané alimentant un VFD ou un démarreur progressif sont normalement dimensionnés à partir des données de courant d'entrée du variateur plutôt que directement du tableau 29.</div><div class="oz-code-note no-print oz-cite-block" data-oz-note="" style="max-width:1480px;margin:10px auto 0;padding:10px 16px;border:1px solid #2A4566;border-radius:12px;font-size:12px;line-height:1.6;color:#d6dee8;background:rgba(20,34,54,.55)" data-en="FLC table note: the 460 V small-horsepower rows (0.5–1.5 HP: 1.0 / 1.4 / 1.8 / 2.6 A) differ from NEC Table 430.250 (1.1 / 1.6 / 2.1 / 3.0 A); their source against CEC Table 44 is unverified — confirm against the current CSA C22.1 Table 44 before relying on those rows." data-fr="Note sur le tableau des FLC : les rangées de faible puissance à 460 V (0,5–1,5 HP : 1,0 / 1,4 / 1,8 / 2,6 A) diffèrent du tableau 430.250 du NEC (1,1 / 1,6 / 2,1 / 3,0 A); leur source par rapport au tableau 44 du CEC n'a pas été vérifiée — vérifiez dans le tableau 44 en vigueur de la CSA C22.1 avant de vous fier à ces rangées." data-zh="FLC 表注：460 V 小功率行（0.5–1.5 HP：1.0 / 1.4 / 1.8 / 2.6 A）与 NEC 表 430.250（1.1 / 1.6 / 2.1 / 3.0 A）不同；其与 CEC 表 44 的来源关系未核实——使用这些行前请对照现行 CSA C22.1 表 44 确认。" data-es="Nota de la tabla FLC: las filas de baja potencia a 460 V (0,5–1,5 HP: 1,0 / 1,4 / 1,8 / 2,6 A) difieren de la Tabla 430.250 del NEC (1,1 / 1,6 / 2,1 / 3,0 A); su fuente frente a la Tabla 44 del CEC no está verificada: confirme con la Tabla 44 vigente de CSA C22.1 antes de usar esas filas." data-oz-read="1">Note sur le tableau des FLC : les rangées de faible puissance à 460 V (0,5–1,5 HP : 1,0 / 1,4 / 1,8 / 2,6 A) diffèrent du tableau 430.250 du NEC (1,1 / 1,6 / 2,1 / 3,0 A); leur source par rapport au tableau 44 du CEC n'a pas été vérifiée — vérifiez dans le tableau 44 en vigueur de la CSA C22.1 avant de vous fier à ces rangées.</div>
+      <div class="code-note oz-cite-block" id="s2Note" data-oz-read="1"><span class="tag">CCE 28‑200 / Tabl. 29</span>Le calibre est calculé à partir du courant à pleine charge du moteur; les pourcentages du <span class="oz-ref">tableau 29</span> du CEC sont des <b>maximums</b>, donc le calibre normalisé du dispositif doit être égal ou inférieur à la valeur calculée (<span class="oz-ref">tableau 13</span> / <span class="oz-ref">règle 14</span>‑104 du CEC) — contrairement au <span class="oz-ref">NEC 430.52</span>, qui permet le calibre normalisé supérieur. Si le dispositif ne permet pas au moteur de démarrer, la <span class="oz-ref">règle 28</span>‑200(d) permet un fusible temporisé jusqu'à 225 % FLA. Les disjoncteurs à déclenchement instantané alimentant un VFD ou un démarreur progressif sont normalement dimensionnés à partir des données de courant d'entrée du variateur plutôt que directement du <span class="oz-ref">tableau 29</span>.</div><div class="oz-code-note no-print oz-cite-block" data-oz-note="" style="max-width:1480px;margin:10px auto 0;padding:10px 16px;border:1px solid #2A4566;border-radius:12px;font-size:12px;line-height:1.6;color:#d6dee8;background:rgba(20,34,54,.55)" data-en="FLC table note: the 460 V small-horsepower rows (0.5–1.5 HP: 1.0 / 1.4 / 1.8 / 2.6 A) differ from NEC Table 430.250 (1.1 / 1.6 / 2.1 / 3.0 A); their source against CEC Table 44 is unverified — confirm against the current CSA C22.1 Table 44 before relying on those rows." data-fr="Note sur le tableau des FLC : les rangées de faible puissance à 460 V (0,5–1,5 HP : 1,0 / 1,4 / 1,8 / 2,6 A) diffèrent du tableau 430.250 du NEC (1,1 / 1,6 / 2,1 / 3,0 A); leur source par rapport au tableau 44 du CEC n'a pas été vérifiée — vérifiez dans le tableau 44 en vigueur de la CSA C22.1 avant de vous fier à ces rangées." data-zh="FLC 表注：460 V 小功率行（0.5–1.5 HP：1.0 / 1.4 / 1.8 / 2.6 A）与 NEC 表 430.250（1.1 / 1.6 / 2.1 / 3.0 A）不同；其与 CEC 表 44 的来源关系未核实——使用这些行前请对照现行 CSA C22.1 表 44 确认。" data-es="Nota de la tabla FLC: las filas de baja potencia a 460 V (0,5–1,5 HP: 1,0 / 1,4 / 1,8 / 2,6 A) difieren de la Tabla 430.250 del NEC (1,1 / 1,6 / 2,1 / 3,0 A); su fuente frente a la Tabla 44 del CEC no está verificada: confirme con la Tabla 44 vigente de CSA C22.1 antes de usar esas filas." data-oz-read="1">Note sur le tableau des FLC : les rangées de faible puissance à 460 V (0,5–1,5 HP : 1,0 / 1,4 / 1,8 / 2,6 A) diffèrent du <span class="oz-ref">tableau 430.250</span> du NEC (1,1 / 1,6 / 2,1 / 3,0 A); leur source par rapport au <span class="oz-ref">tableau 44</span> du CEC n'a pas été vérifiée — vérifiez dans le <span class="oz-ref">tableau 44</span> en vigueur de la <span class="oz-ref">CSA C22.1</span> avant de vous fier à ces rangées.</div>
 
     </div>
   </section>
@@ -444,7 +444,7 @@ img,svg{max-width:100%}
 
       <!-- DOL -->
       <div class="method-body active" id="m-dol">
-        <p class="expl" id="dolExpl" data-oz-read="1">Le démarrage direct connecte le moteur directement à la pleine tension de ligne. Le courant de démarrage (rotor bloqué) est estimé à partir de la <b>lettre-code</b> de la plaque signalétique du moteur, qui indique le kVA à rotor bloqué par HP (tableau des lettres-codes NEMA MG‑1 / NEC, tableau 430.7(B); le tableau 45 du CEC est le tableau des FLC monophasés, et non un tableau de lettres-codes).</p>
+        <p class="expl" id="dolExpl" data-oz-read="1">Le démarrage direct connecte le moteur directement à la pleine tension de ligne. Le courant de démarrage (rotor bloqué) est estimé à partir de la <b>lettre-code</b> de la plaque signalétique du moteur, qui indique le kVA à rotor bloqué par HP (tableau des lettres-codes <span class="oz-ref">NEMA MG</span>‑1 / NEC, <span class="oz-ref">tableau 430.7(B)</span>; le <span class="oz-ref">tableau 45</span> du CEC est le tableau des FLC monophasés, et non un tableau de lettres-codes).</p>
         <div class="grid grid-3">
           <div>
             <label id="lblCodeLetter" for="codeLetter">Lettre-code de la plaque signalétique</label>
@@ -583,7 +583,7 @@ img,svg{max-width:100%}
 
       <!-- VFD -->
       <div class="method-body" id="m-vfd">
-        <p class="expl" id="vfdExpl" data-oz-read="1">Un variateur de fréquence démarre le moteur à basse fréquence/tension avec un contrôle de courant en boucle fermée complet, de sorte que l'appel de courant côté ligne reste proche du courant nominal (typiquement <b>100–150 %</b>) — aucune pointe à rotor bloqué n'est présentée au réseau. La protection en amont du VFD est choisie à partir des données de courant d'entrée/let-through propres au variateur, et non du tableau 29.</p>
+        <p class="expl" id="vfdExpl" data-oz-read="1">Un variateur de fréquence démarre le moteur à basse fréquence/tension avec un contrôle de courant en boucle fermée complet, de sorte que l'appel de courant côté ligne reste proche du courant nominal (typiquement <b>100–150 %</b>) — aucune pointe à rotor bloqué n'est présentée au réseau. La protection en amont du VFD est choisie à partir des données de courant d'entrée/let-through propres au variateur, et non du <span class="oz-ref">tableau 29</span>.</p>
         <div class="grid grid-2">
           <div>
             <label id="lblVfdLimit" for="vfdLimit">Réglage de limite de courant</label>
@@ -1584,7 +1584,7 @@ try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\d.]+/g)
 if(m){var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2]);if(L>150)document.documentElement.classList.add('oz-light');}}catch(e){}
 var ZH=/^zh/.test(document.documentElement.lang||'');
 var LIM=ZH?170:340, TARGET=ZH?120:260;
-var REF=/(?:(?:CEC|NEC|CSA|CCQ)s+)?(?:Rule|règle|Table|Tableau|Article)s+d+(?:[-.]d+)?(?:([A-Z0-9]+))*(?![A-Za-z0-9])|CSA C22.[12](?: No. d+)?(?![A-Za-z0-9])|(?:NFPA|IEEE|IEC|ASHRAE)s+d+(?:[-.]d+)?(?:-d{4})?(?![A-Za-z0-9])|ULs+d+[A-Z]?(?:s+Tables+d+(?:.d+)?)?(?![A-Za-z0-9])|NEMAs+[A-Z0-9][A-Z0-9-]*(?![A-Za-z0-9])|(?:CEC|NEC)s+d{2,3}[-.]d+(?:([A-Z0-9]+))*(?![A-Za-z0-9])|d{3}.d+([A-Z])(?:(d+))?(?![A-Za-z0-9])|d{2}-d{3}(?:(d+))?(?![A-Za-z0-9])|(?:规则|表)s*d+(?:[-.]d+)?(?![A-Za-z0-9])/gi;
+var REF=/\b(?:(?:CEC|NEC|CSA|CCQ)\s+)?(?:Rule|règle|Table|Tableau|Article)\s+\d+(?:[-.]\d+)?(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\bCSA C22\.[12](?: No\. \d+)?(?![A-Za-z0-9])|\b(?:NFPA|IEEE|IEC|ASHRAE)\s+\d+(?:[-.]\d+)?(?:-\d{4})?(?![A-Za-z0-9])|\bUL\s+\d+[A-Z]?(?:\s+Table\s+\d+(?:\.\d+)?)?(?![A-Za-z0-9])|\bNEMA\s+[A-Z0-9][A-Z0-9-]*(?![A-Za-z0-9])|\b(?:CEC|NEC)\s+\d{2,3}[-.]\d+(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\b\d{3}\.\d+\([A-Z]\)(?:\(\d+\))?(?![A-Za-z0-9])|\b\d{2}-\d{3}(?:\(\d+\))?(?![A-Za-z0-9])|(?:规则|表)\s*\d+(?:[-.]\d+)?(?![A-Za-z0-9])/gi;
 var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,A:1,BUTTON:1,LABEL:1,OPTION:1,TEXTAREA:1,INPUT:1,SELECT:1,SVG:1};
 function highlight(root){
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
@@ -1625,12 +1625,11 @@ function process(root){
     var t=(el.textContent||'').replace(/\s+/g,' ').trim();
     if(!t)return;
     /* 引用块：出处/依据类段落 */
-    if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
+    if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)\s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
       el.classList.add('oz-cite-block');
-    /* 规范层级标注：(1) Subrule / (a) Item / (i) 次级；Informational Note 斜体 */
-    if(/^(d+)/.test(t))el.classList.add('oz-sub1');
-    else if(/^([a-z])/.test(t))el.classList.add('oz-sub2');
-    else if(/^((?:i{1,3}|iv|v))/.test(t))el.classList.add('oz-sub3');
+    if(/^\(\d+\)/.test(t))el.classList.add('oz-sub1');
+    else if(/^\([a-z]\)/.test(t))el.classList.add('oz-sub2');
+    else if(/^\((?:i{1,3}|iv|v)\)/.test(t))el.classList.add('oz-sub3');
     if(/^(Informational Note|Note informative|Nota informativa|信息性注释)/i.test(t))el.classList.add('oz-infonote');
     var plainOnly=!el.querySelector(':scope > :not(br)');
     if(t.length>LIM&&plainOnly&&!el.classList.contains('callout')){
@@ -1659,7 +1658,7 @@ function process(root){
   document.querySelectorAll(SEL).forEach(function(el){if(!el.closest('table,nav,header'))highlight(el);});
   document.querySelectorAll('table').forEach(function(tb){
     var cap=tb.querySelector('caption');
-    if(cap&&/^(Table|Tableau|Tabla|表)s*d/i.test(cap.textContent.trim()))tb.classList.add('oz-booktabs');
+    if(cap&&/^(Table|Tableau|Tabla|表)\s*\d/i.test(cap.textContent.trim()))tb.classList.add('oz-booktabs');
   });
 }
 function run(){try{process(document);}catch(e){}}
