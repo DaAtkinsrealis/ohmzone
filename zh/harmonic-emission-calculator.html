@@ -191,7 +191,7 @@ body{font-size:15px;line-height:1.6;letter-spacing:.002em}
 label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
 input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 input{padding-right:14px;font-family:var(--mono)}
-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A8B6C6' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 .chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
 .io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
 .io-row label{min-height:2.7em}
@@ -226,7 +226,7 @@ input,select,textarea{background:#0C1524}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#5ec8c0;box-shadow:0 0 0 3px rgba(94,200,192,.22)}
 .res-card{border-top:3px solid #5ec8c0}
 select{padding-right:40px}
-select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235EC8C0' stroke-width='2'/%3E%3C/svg%3E")}
 .pill,.chip{border-radius:999px}
 .search input{border-radius:999px;padding-left:18px}
 *{box-sizing:border-box}
@@ -455,7 +455,7 @@ img,svg{max-width:100%}
           <input type="file" id="templateFile" accept=".docx" style="display:none;" aria-label="选择文件 (.docx)">
         </div>
         <div id="templateStatus" style="font-size:11px;color:var(--trace);margin-top:4px;"></div>
-        <div class="hint" id="hintUploadTemplate" style="margin-top:6px;" data-oz-read="1">上传您公司的 Word 模板，用其为导出文件加品牌。模板必须包含与所示完全一致的纯文本占位符：{tag} {standard} {date} {pccV} {voltClass} {sccGen} {sr} {condition} {thdi} {tdd} {thdiLimit} {thdu} {thduLimit} {sccRatio} {worstOrder} {resonanceOrder} {result}。每个标签须一气呵成地输入，不得中断——Word 的自动更正/拼写检查可能把标签拆分到多个内部文本段中。</div>
+        <div class="hint oz-split" id="hintUploadTemplate" style="margin-top:6px;" data-oz-read="split">上传您公司的 Word 模板，用其为导出文件加品牌。</div><div class="hint oz-split" style="margin-top:6px;" data-oz-read="split">模板必须包含与所示完全一致的纯文本占位符：{tag} {standard} {date} {pccV} {voltClass} {sccGen} {sr} {condition} {thdi} {tdd} {thdiLimit} {thdu} {thduLimit} {sccRatio} {worstOrder} {resonanceOrder} {result}。</div><div class="hint oz-split" style="margin-top:6px;" data-oz-read="split">每个标签须一气呵成地输入，不得中断——Word 的自动更正/拼写检查可能把标签拆分到多个内部文本段中。</div>
       </div>
     </div>
 
@@ -571,7 +571,7 @@ Scc 最小时的最不利 THDU (110.0 MVA) = 0.00%</div><div class="cite">这使
   </div>
 </div>
 
-<section data-oz-top6="" class="oz-top6"><h2>数字算例</h2><p data-oz-read="1">一台无线路电抗器的 6 脉冲变频器，基波电流 I₁ = 100 A，预设频谱 h5 = 38%、h7 = 15%、h11 = 9%、h13 = 6%、h17 = 4%、h19 = 3%、h23 = 2%、h25 = 1.5%（占 I₁）。THD_I = √(38² + 15² + 9² + 6² + 4² + 3² + 2² + 1.5²) = 42.6%。PCC 为 25 kV、装置额定功率 Sr = 4 330 kVA 时，Ir = 4 330 / (√3 × 25) = 100 A，故 TDD 同为 Ir 的 42.6%。短路容量 Scc = 150 MVA 时 Scc/Sr = 34.6、Isc = 3 464 A；由 U_h ≈ h·I_h/Isc 得 h5 = 5.48%、h7 = 3.03%、h11 = 2.86%，方和根 THD_U = 7.87%。Scc 最小值 110 MVA 时同一发射量 THD_U = 7.87% × 150/110 = 10.74%。在上方输入这些数值即可复现；页面限值表为代表值，须换成项目实际下发的 Hydro-Québec / CSA 表格。</p><h2>常见问题</h2><h3>THD_I 与 TDD 有什么区别？</h3><p data-oz-read="1">THD_I 是谐波电流占设备基波电流 I₁ 的百分比，TDD 是同一谐波电流占装置额定电流 Ir 的百分比。两者只在 I₁ = Ir 时相等，如算例所示。发射限值通常按 Ir 给出，所以大容量供电上的小变频器可以 THD_I 很高而 TDD 很低。</p><h3>为什么 Scc/Sr 比值重要？</h3><p data-oz-read="1">它表示电网相对于装置的刚度。Scc/Sr 越高，同一谐波电流在 PCC 造成的电压畸变越小，CSA C61000-3-6 与 Hydro-Québec C.25-01 口径允许的发射百分比也越高。务必用最小短路容量校核最不利工况，不能只看一般水平。</p><h3>本页能用于向 Hydro-Québec 提交合规文件吗？</h3><p data-oz-read="1">不能。本页只是用 CSA C61000-3-6 叠加律与线性阻抗模型 X = hX₁ 的筛选估算。合规提交需要电网谐波阻抗数据、背景畸变实测值，以及 Hydro-Québec 为项目下发的限值表。</p></section><section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/harmonic-emission-calculator.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p data-oz-read="1">选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">谐波发射评估。OhmZone。依据：CSA C61000-3-6, Hydro-Québec C.25-01。网址：https://www.ohmzone.space/zh/harmonic-emission-calculator.html（访问日期：2026-12-25）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">谐波发射评估。OhmZone。依据：CSA C61000-3-6, Hydro-Québec C.25-01。网址：https://www.ohmzone.space/zh/harmonic-emission-calculator.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/harmonic-emission-calculator.html"&gt;谐波发射评估 — OhmZone&lt;/a&gt;。依据：CSA C61000-3-6, Hydro-Québec C.25-01。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-harmonic-emission-calculator,
+<section data-oz-top6="" class="oz-top6"><h2>数字算例</h2><p class="oz-split" data-oz-read="split">一台无线路电抗器的 6 脉冲变频器，基波电流 I₁ = 100 A，预设频谱 h5 = 38%、h7 = 15%、h11 = 9%、h13 = 6%、h17 = 4%、h19 = 3%、h23 = 2%、h25 = 1.5%（占 I₁）。</p><p class="oz-split" data-oz-read="split">THD_I = √(38² + 15² + 9² + 6² + 4² + 3² + 2² + 1.5²) = 42.6%。</p><p class="oz-split" data-oz-read="split">PCC 为 25 kV、装置额定功率 Sr = 4 330 kVA 时，Ir = 4 330 / (√3 × 25) = 100 A，故 TDD 同为 Ir 的 42.6%。</p><p class="oz-split" data-oz-read="split">短路容量 Scc = 150 MVA 时 Scc/Sr = 34.6、Isc = 3 464 A；</p><p class="oz-split" data-oz-read="split">由 U_h ≈ h·I_h/Isc 得 h5 = 5.48%、h7 = 3.03%、h11 = 2.86%，方和根 THD_U = 7.87%。</p><p class="oz-split" data-oz-read="split">Scc 最小值 110 MVA 时同一发射量 THD_U = 7.87% × 150/110 = 10.74%。 在上方输入这些数值即可复现； 页面限值表为代表值，须换成项目实际下发的 Hydro-Québec / CSA 表格。</p><h2>常见问题</h2><h3>THD_I 与 TDD 有什么区别？</h3><p data-oz-read="1">THD_I 是谐波电流占设备基波电流 I₁ 的百分比，TDD 是同一谐波电流占装置额定电流 Ir 的百分比。两者只在 I₁ = Ir 时相等，如算例所示。发射限值通常按 Ir 给出，所以大容量供电上的小变频器可以 THD_I 很高而 TDD 很低。</p><h3>为什么 Scc/Sr 比值重要？</h3><p data-oz-read="1">它表示电网相对于装置的刚度。Scc/Sr 越高，同一谐波电流在 PCC 造成的电压畸变越小，CSA C61000-3-6 与 Hydro-Québec C.25-01 口径允许的发射百分比也越高。务必用最小短路容量校核最不利工况，不能只看一般水平。</p><h3>本页能用于向 Hydro-Québec 提交合规文件吗？</h3><p data-oz-read="1">不能。本页只是用 CSA C61000-3-6 叠加律与线性阻抗模型 X = hX₁ 的筛选估算。合规提交需要电网谐波阻抗数据、背景畸变实测值，以及 Hydro-Québec 为项目下发的限值表。</p></section><section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/harmonic-emission-calculator.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p data-oz-read="1">选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">谐波发射评估。OhmZone。依据：CSA C61000-3-6, Hydro-Québec C.25-01。网址：https://www.ohmzone.space/zh/harmonic-emission-calculator.html（访问日期：2026-12-25）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">谐波发射评估。OhmZone。依据：CSA C61000-3-6, Hydro-Québec C.25-01。网址：https://www.ohmzone.space/zh/harmonic-emission-calculator.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/harmonic-emission-calculator.html"&gt;谐波发射评估 — OhmZone&lt;/a&gt;。依据：CSA C61000-3-6, Hydro-Québec C.25-01。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-harmonic-emission-calculator,
   author   = {{OhmZone}},
   title    = {{谐波发射评估}},
   url      = {https://www.ohmzone.space/zh/harmonic-emission-calculator.html},
@@ -1714,7 +1714,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }catch(e){}})();</script><script data-oz-read="">(function(){
 if(window.__ozRead)return;window.__ozRead=1;
 /* 深浅主题判定：body 背景亮度 */
-try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\\d.]+/g);
+try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\d.]+/g);
 if(m){var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2]);if(L>150)document.documentElement.classList.add('oz-light');}}catch(e){}
 var ZH=/^zh/.test(document.documentElement.lang||'');
 var LIM=ZH?170:340, TARGET=ZH?120:260;
@@ -1723,7 +1723,7 @@ var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,A:1,BUTTON:1,LABEL:1,OPTION:1,TEXTAREA:1
 function highlight(root){
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
     var p=n.parentElement;while(p&&p!==root){if(SKIP[p.tagName]||p.classList.contains('oz-ref'))return NodeFilter.FILTER_REJECT;p=p.parentElement;}
-    return /\\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+    return /\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
   var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   nodes.forEach(function(n){
     REF.lastIndex=0;if(!REF.test(n.nodeValue))return;REF.lastIndex=0;
@@ -1739,9 +1739,9 @@ function highlight(root){
 }
 function sentences(t){
   /* 保护小数点与常见缩写，避免误拆 */
-  var p=t.replace(/(\\d)\\.(\\d)/g,'$1\\u0001$2').replace(/\\b(e\\.g|i\\.e|p\\. ex|approx|fig|No|UL|vs)\\./gi,'$1\\u0001');
-  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\\]]*\\s*|[^.!?。！？;；]+$/g)||[p];
-  return parts.map(function(s){return s.replace(/\\u0001/g,'.').trim();}).filter(Boolean);
+  var p=t.replace(/(\d)\.(\d)/g,'$1\u0001$2').replace(/\b(e\.g|i\.e|p\. ex|approx|fig|No|UL|vs)\./gi,'$1\u0001');
+  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\]]*\s*|[^.!?。！？;；]+$/g)||[p];
+  return parts.map(function(s){return s.replace(/\u0001/g,'.').trim();}).filter(Boolean);
 }
 function chunks(t){
   var ss=sentences(t),out=[],cur='';
@@ -1756,12 +1756,11 @@ var SEL='p,li,div.note,div.expl,div.footnote,div.disclaimer,div.top-disclaimer,d
 function process(root){
   (root.querySelectorAll?root.querySelectorAll(SEL):[]).forEach(function(el){
     if(el.dataset.ozRead||el.closest('table,nav,header,.oz-langbar'))return;
-    var t=(el.textContent||'').replace(/\\s+/g,' ').trim();
+    var t=(el.textContent||'').replace(/\s+/g,' ').trim();
     if(!t)return;
     /* 引用块：出处/依据类段落 */
     if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)\s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
       el.classList.add('oz-cite-block');
-    /* 规范层级标注：(1) Subrule / (a) Item / (i) 次级；Informational Note 斜体 */
     if(/^\(\d+\)/.test(t))el.classList.add('oz-sub1');
     else if(/^\([a-z]\)/.test(t))el.classList.add('oz-sub2');
     else if(/^\((?:i{1,3}|iv|v)\)/.test(t))el.classList.add('oz-sub3');
