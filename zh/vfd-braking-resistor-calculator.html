@@ -264,7 +264,7 @@ img,svg{max-width:100%}
 </ul></div>
 <div class="refs"><h2 data-en="References &amp; basis" data-fr="Références et fondements" data-zh="参考与依据" data-es="Referencias y base">参考与依据</h2><ul>
 <li data-oz-read="1"><span data-en="Drive manufacturer braking-resistor selection practice — Rmin, chopper threshold and duty limits from the manual of the actual drive (cited by name only, no tables reproduced): " data-fr="Pratique de choix de résistance de freinage des fabricants de variateurs — Rmin, seuil du hacheur et limites de service selon le manuel du variateur réel (citée par nom seulement, aucun tableau reproduit) : " data-zh="变频器制造商制动电阻选型实践——Rmin、斩波阈值与占空比限值取自实际变频器手册（仅按名称引用，不复制表格）：" data-es="Práctica de selección de resistencia de frenado de fabricantes de variadores: Rmin, umbral del chopper y límites de servicio según el manual del variador real (citada solo por nombre, sin tablas): ">变频器制造商制动电阻选型实践——Rmin、斩波阈值与占空比限值取自实际变频器手册（仅按名称引用，不复制表格）：</span><span class="src">ABB ACS880, Siemens SINAMICS, Rockwell PowerFlex and Yaskawa drive manuals — braking resistor / dynamic braking sections.</span></li>
-<li data-oz-read="1"><span data-en="Adjustable-speed drive system requirements — " data-fr="Exigences des systèmes d'entraînement à vitesse variable — " data-zh="调速传动系统要求——" data-es="Requisitos de sistemas de accionamiento de velocidad variable: ">调速传动系统要求——</span><span class="src">IEC 61800 series (adjustable speed electrical power drive systems), cited by number only.</span></li>
+<li data-oz-read="1"><span data-en="Adjustable-speed drive system requirements — " data-fr="Exigences des systèmes d'entraînement à vitesse variable — " data-zh="调速传动系统要求——" data-es="Requisitos de sistemas de accionamiento de velocidad variable: ">调速传动系统要求——</span><span class="src"><span class="oz-ref">IEC 61800</span> series (adjustable speed electrical power drive systems), cited by number only.</span></li>
 <li data-oz-read="1"><span data-en="Typical chopper thresholds (≈380 V DC at 240 V class, ≈760 V DC at 400–480 V class) are manufacturer-typical estimates for screening; the 575–600 V class ≈950 V value is an estimate — always replace with the manual value. " data-fr="Les seuils typiques du hacheur (≈380 V CC en classe 240 V, ≈760 V CC en classe 400–480 V) sont des estimations typiques de fabricants pour présélection; la valeur ≈950 V en classe 575–600 V est une estimation — remplacez toujours par la valeur du manuel. " data-zh="典型斩波阈值（240 V 级 ≈380 V DC、400–480 V 级 ≈760 V DC）为制造商典型筛查估计；575–600 V 级 ≈950 V 为估计值——务必换成手册值。" data-es="Los umbrales típicos del chopper (≈380 V CC en clase 240 V, ≈760 V CC en clase 400–480 V) son estimaciones típicas de fabricantes para preselección; el valor ≈950 V en clase 575–600 V es una estimación: reemplácelo siempre por el valor del manual. ">典型斩波阈值（240 V 级 ≈380 V DC、400–480 V 级 ≈760 V DC）为制造商典型筛查估计；575–600 V 级 ≈950 V 为估计值——务必换成手册值。</span></li>
 </ul></div>
 <p class="note" data-en="Related tools:" data-fr="Outils connexes :" data-zh="相关工具：" data-es="Herramientas relacionadas:" data-oz-read="1">相关工具：</p><div class="related"><a href="/zh/vfd-sizing-calculator.html" data-en="VFD Sizing (VFD·20)" data-fr="Dimensionnement de variateur (VFD·20)" data-zh="变频器选型 (VFD·20)" data-es="Dimensionamiento de variador (VFD·20)">变频器选型 (VFD·20)</a><a href="/zh/servo-inertia-torque-calculator.html" data-en="Servo Inertia &amp; Torque (SRV·24)" data-fr="Inertie et couple servo (SRV·24)" data-zh="伺服惯量与扭矩 (SRV·24)" data-es="Inercia y par servo (SRV·24)">伺服惯量与扭矩 (SRV·24)</a><a href="/zh/flywheel-inertia-calculator.html" data-en="Flywheel Inertia (FW·47)" data-fr="Inertie de volant (FW·47)" data-zh="飞轮转动惯量 (FW·47)" data-es="Inercia de volante (FW·47)">飞轮转动惯量 (FW·47)</a><a href="/zh/motor-circuit-calculator.html" data-en="Motor Circuit (MC·06)" data-fr="Circuit de moteur (MC·06)" data-zh="电机回路 (MC·06)" data-es="Circuito de motor (MC·06)">电机回路 (MC·06)</a></div>
@@ -525,7 +525,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }catch(e){}})();</script><script data-oz-read="">(function(){
 if(window.__ozRead)return;window.__ozRead=1;
 /* 深浅主题判定：body 背景亮度 */
-try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\\d.]+/g);
+try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\d.]+/g);
 if(m){var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2]);if(L>150)document.documentElement.classList.add('oz-light');}}catch(e){}
 var ZH=/^zh/.test(document.documentElement.lang||'');
 var LIM=ZH?170:340, TARGET=ZH?120:260;
@@ -534,7 +534,7 @@ var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,A:1,BUTTON:1,LABEL:1,OPTION:1,TEXTAREA:1
 function highlight(root){
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
     var p=n.parentElement;while(p&&p!==root){if(SKIP[p.tagName]||p.classList.contains('oz-ref'))return NodeFilter.FILTER_REJECT;p=p.parentElement;}
-    return /\\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+    return /\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
   var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   nodes.forEach(function(n){
     REF.lastIndex=0;if(!REF.test(n.nodeValue))return;REF.lastIndex=0;
@@ -550,9 +550,9 @@ function highlight(root){
 }
 function sentences(t){
   /* 保护小数点与常见缩写，避免误拆 */
-  var p=t.replace(/(\\d)\\.(\\d)/g,'$1\\u0001$2').replace(/\\b(e\\.g|i\\.e|p\\. ex|approx|fig|No|UL|vs)\\./gi,'$1\\u0001');
-  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\\]]*\\s*|[^.!?。！？;；]+$/g)||[p];
-  return parts.map(function(s){return s.replace(/\\u0001/g,'.').trim();}).filter(Boolean);
+  var p=t.replace(/(\d)\.(\d)/g,'$1\u0001$2').replace(/\b(e\.g|i\.e|p\. ex|approx|fig|No|UL|vs)\./gi,'$1\u0001');
+  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\]]*\s*|[^.!?。！？;；]+$/g)||[p];
+  return parts.map(function(s){return s.replace(/\u0001/g,'.').trim();}).filter(Boolean);
 }
 function chunks(t){
   var ss=sentences(t),out=[],cur='';
@@ -567,12 +567,11 @@ var SEL='p,li,div.note,div.expl,div.footnote,div.disclaimer,div.top-disclaimer,d
 function process(root){
   (root.querySelectorAll?root.querySelectorAll(SEL):[]).forEach(function(el){
     if(el.dataset.ozRead||el.closest('table,nav,header,.oz-langbar'))return;
-    var t=(el.textContent||'').replace(/\\s+/g,' ').trim();
+    var t=(el.textContent||'').replace(/\s+/g,' ').trim();
     if(!t)return;
     /* 引用块：出处/依据类段落 */
     if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)\s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
       el.classList.add('oz-cite-block');
-    /* 规范层级标注：(1) Subrule / (a) Item / (i) 次级；Informational Note 斜体 */
     if(/^\(\d+\)/.test(t))el.classList.add('oz-sub1');
     else if(/^\([a-z]\)/.test(t))el.classList.add('oz-sub2');
     else if(/^\((?:i{1,3}|iv|v)\)/.test(t))el.classList.add('oz-sub3');
