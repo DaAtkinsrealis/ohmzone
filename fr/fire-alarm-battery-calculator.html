@@ -114,6 +114,12 @@ input:focus,select:focus{border-color:var(--trace);}
 .seg{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;width:max-content;max-width:100%;flex-wrap:wrap;}
 .seg button{background:transparent;border:none;color:var(--ink-dim);font-family:'IBM Plex Mono';font-size:10.5px;padding:5px 12px;cursor:pointer;}
 .seg button.active{background:var(--trace);color:#04120f;font-weight:600;}
+/* NFPA 72 / CAN-ULC-S524 preset selector (2026-12-24): segmented pill, same style as language switch */
+.oz-code-seg{display:inline-flex;align-items:center;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px;gap:2px;font-family:monospace;font-size:11px;flex-wrap:wrap}
+.oz-code-seg button{border:none;background:transparent;color:#8fa8c2;padding:5px 12px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:inherit}
+.oz-code-seg button.active{background:var(--trace);color:#04120f;font-weight:700}
+.oz-code-note{font-size:12px;line-height:1.55;margin-top:8px;opacity:.85}
+.oz-code-basis{font-family:monospace;font-size:12px;margin:0 0 10px}
 
 .switch{position:relative;width:34px;height:19px;flex:none;}
 .switch input{opacity:0;width:0;height:0;position:absolute;}
@@ -226,6 +232,25 @@ select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 .search input{border-radius:999px;padding-left:18px}
 *{box-sizing:border-box}
 img,svg{max-width:100%}
+
+/* P1 mobile overflow fix 2026-12-24: .app/.lstep grid 1fr tracks sized to
+   min-content (long select/label/formula) and stretched the page past 390px;
+   minmax(0,1fr) + min-width:0 lets tracks shrink, labels wrap left-aligned. */
+.app{grid-template-columns:400px minmax(0,1fr)}
+.steps,.canvas-col{min-width:0;max-width:100%}
+.lstep{grid-template-columns:26px minmax(0,1fr)}
+.lstep>*{min-width:0}
+.lstep .formula{max-width:100%}
+.step-body select,.step-body input,.step-body textarea{max-width:100%;box-sizing:border-box}
+.step-body select{font-size:13.5px}
+.oz-code-seg,.seg{max-width:100%;flex-wrap:wrap}
+.oz-code-note{box-sizing:border-box;overflow-wrap:break-word}
+@media(max-width:1000px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .step,.step-body,.panel{max-width:100%;min-width:0}
+  label.field{align-items:stretch;text-align:left}
+  label.field,.hint,.step-title{overflow-wrap:break-word}
+}
 </style>
 <script defer="" src="/_vercel/insights/script.js"></script>
 <!--seo20261220--><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="fr_CA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}body{position:relative}.oz-back{position:absolute!important;top:10px;left:12px;z-index:999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,.92);border:1px solid #234261;border-radius:14px;padding:6px 12px;text-decoration:none;white-space:nowrap}.oz-langbar{position:absolute!important;top:10px;right:12px;z-index:999;background:rgba(15,32,54,.92);border:1px solid #2f5678;border-radius:16px;padding:3px;white-space:nowrap}body.oz-navpad{padding-top:54px!important}svg,img,canvas{max-width:100%}svg{height:auto}@media(max-width:760px){.oz-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}button,input,select{min-height:36px}}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><script type="application/ld+json" data-oz-structured="software">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dimensionnement de batterie d'alarme incendie","description":"Dimensionnement des batteries d’alarme incendie selon NFPA 72 : capacité en veille et en alarme avec le facteur de sécurité de 1,25 et taille de batterie recommandée.","abstract":"Dimensionnement des batteries d’alarme incendie selon NFPA 72 : capacité en veille et en alarme avec le facteur de sécurité de 1,25 et taille de batterie recommandée.","url":"https://www.ohmzone.space/fr/fire-alarm-battery-calculator.html","inLanguage":"fr","applicationCategory":"EngineeringApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"OhmZone","url":"https://www.ohmzone.space/"},"creditText":"OhmZone","dateModified":"2026-12-22"}</script><style data-oz-structured-style="">.oz-conclusion{font-size:1.02em;line-height:1.55;margin:6px 0 14px;opacity:.94;max-width:1100px}</style><style data-oz-retention-style="">
@@ -265,7 +290,7 @@ img,svg{max-width:100%}
   <div class="stamp">
     <div><b id="lblDwg">N° dessin</b><span>FA-001</span></div>
     <div><b id="lblScale">Échelle</b><span>NTS</span></div>
-    <div><b id="lblMethod">Méthode</b><span>NFPA 72</span></div>
+    <div><b id="lblMethod">Méthode</b><span id="methodVal">NFPA 72</span></div>
     <div><b id="lblRev">Rév.</b><span id="revTag">2026-12-25</span></div>
   </div>
 </div>
@@ -286,6 +311,23 @@ img,svg{max-width:100%}
         <div class="chev">▾</div>
       </div>
       <div class="step-body">
+        <label class="field"><b id="lblPreset">Préréglage de code</b>
+          <div class="oz-code-seg" id="presetSeg" role="group" aria-labelledby="lblPreset">
+            <button type="button" data-preset="nfpa" class="active">NFPA 72</button>
+            <button type="button" data-preset="ca">CAN/ULC-S524</button>
+          </div>
+          <div class="oz-code-note" id="presetNote">NFPA 72 §10.6.7.2 : veille 24 h, puis alarme 5 min (standard) ou 15 min à la charge maximale raccordée (voix/EVACS, notification de masse). Les minutes d'alarme restent modifiables (préréglages 5/15/30/60/120).</div>
+        </label>
+        <label class="field"><b id="lblAlarmMin">Durée d'alarme (min)</b>
+          <div class="seg" id="alarmMinSeg">
+            <button type="button" data-min="5" class="active" data-oz-en="5">5</button>
+            <button type="button" data-min="15" data-oz-en="15">15</button>
+            <button type="button" data-min="30" data-oz-en="30">30</button>
+            <button type="button" data-min="60" data-oz-en="60">60</button>
+            <button type="button" data-min="120" data-oz-en="120">120</button>
+          </div>
+          <input type="number" id="alarmMin" value="5" min="1" step="1">
+        </label>
         <label class="field"><b id="lblTag">Repère du projet / panneau</b>
           <input type="text" id="eqTag" placeholder="e.g. FACP-1">
         </label>
@@ -367,6 +409,7 @@ img,svg{max-width:100%}
   <div class="canvas-col">
     <div class="panel">
       <div class="panel-head"><h2 id="resultTitle">Résultat — Batterie requise</h2></div>
+      <div class="oz-code-basis" id="codeBasisLine" style="padding:0 16px;">Code appliqué : NFPA 72 §10.6.7.2</div>
       <div class="result-grid">
         <div class="gauge-box">
           <div class="gauge-num" id="gaugeNum">0.00</div>
@@ -463,7 +506,22 @@ let currentLang = 'en';
 let _savedDevCurUnit = 'mA';
 try { _savedDevCurUnit = localStorage.getItem('ohmzone-fa-batt-devcur-unit') || 'mA'; } catch(e) {}
 if(_savedDevCurUnit !== 'mA' && _savedDevCurUnit !== 'A') _savedDevCurUnit = 'mA';
-let state = { codeEd:"post2022", devices:[], devCurUnit:_savedDevCurUnit };
+/* Code preset: ?code= wins over localStorage ohmzone-code (cec -> Canadian
+   CAN/ULC-S524 preset, nec -> NFPA 72). With no record the default stays
+   NFPA 72 so existing users' results do not change. The URL parameter is
+   read-only here (canonical unchanged, preference not overwritten). */
+function ozInitialPreset(){
+  try{
+    var q = new URLSearchParams(location.search).get('code');
+    if(q === 'cec') return 'ca';
+    if(q === 'nec') return 'nfpa';
+    var saved = localStorage.getItem('ohmzone-code');
+    if(saved === 'cec') return 'ca';
+    if(saved === 'nec') return 'nfpa';
+  }catch(e){}
+  return 'nfpa';
+}
+let state = { codeEd:"post2022", devices:[], devCurUnit:_savedDevCurUnit, preset: ozInitialPreset() };
 let devSeq = 1;
 
 document.querySelectorAll(".step-head").forEach(h=>{
@@ -487,6 +545,42 @@ function wireSeg(segId, stateKey){
   });
 }
 wireSeg("codeEdSeg","codeEd");
+function defaultAlarmMin(){
+  if(state.preset === 'ca') return 30;
+  return ($("sysType").value === "standard") ? 5 : 15;
+}
+function syncPresetSeg(){
+  document.querySelectorAll('#presetSeg button').forEach(b=>b.classList.toggle('active', b.dataset.preset===state.preset));
+  syncAlarmMinSeg();
+}
+function syncAlarmMinSeg(){
+  const v = parseFloat($("alarmMin").value);
+  document.querySelectorAll('#alarmMinSeg button').forEach(b=>b.classList.toggle('active', parseFloat(b.dataset.min)===v));
+}
+function setAlarmMin(min){ $("alarmMin").value = min; syncAlarmMinSeg(); }
+$("presetSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.preset === state.preset) return;
+  state.preset = b.dataset.preset;
+  try{ localStorage.setItem('ohmzone-code', state.preset==='ca' ? 'cec' : 'nec'); }catch(err){}
+  setAlarmMin(defaultAlarmMin());
+  syncPresetSeg();
+  applyStaticI18n();
+  recalc();
+});
+$("alarmMinSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  setAlarmMin(parseFloat(b.dataset.min));
+  recalc();
+});
+$("alarmMin").addEventListener("input", ()=>{ syncAlarmMinSeg(); recalc(); });
+$("sysType").addEventListener("change", ()=>{
+  /* NFPA preset: alarm minutes follow system type (5 standard / 15 voice-MNS).
+     Canadian preset keeps its building-code duration (30 min default, editable). */
+  if(state.preset === 'nfpa') setAlarmMin(defaultAlarmMin());
+});
+setAlarmMin(defaultAlarmMin());
+syncPresetSeg();
 
 /* ===== device-current unit segmented control (mA / A) ===== */
 /* Device currents are stored in mA; the calc always works in mA. */
@@ -581,6 +675,7 @@ $("genOn").addEventListener("change", recalc);
 $("loadExample").addEventListener("click", ()=>{
   $("eqTag").value = "FACP-1";
   $("sysType").value = "standard";
+  setAlarmMin(defaultAlarmMin());
   state.codeEd = "post2022";
   document.querySelectorAll("#codeEdSeg button").forEach(x=>x.classList.toggle("active", x.dataset.u==="post2022"));
   $("genOn").checked = false;
@@ -606,7 +701,8 @@ function calcAll(){
   const marginPct = parseFloat($("marginPct").value)||0;
 
   const Tsb = genOn ? 4 : 24;
-  const Tal = (sysType==="standard") ? (5/60) : (15/60);
+  const alarmMin = Math.max(0, parseFloat($("alarmMin").value)||0);
+  const Tal = alarmMin/60;
 
   let totalSbMa = 0, totalAlMa = 0;
   const rows = state.devices.map(d=>{
@@ -630,7 +726,7 @@ function calcAll(){
     rechargeHrs = recAh / (chargerA*0.8);
   }
 
-  return {sysType, factor, codeEd:state.codeEd, genOn, Tsb, Tal, marginPct,
+  return {sysType, factor, codeEd:state.codeEd, preset:state.preset, alarmMin, genOn, Tsb, Tal, marginPct,
     totalSbA, totalAlA, rawAh, withMargin, reqAh, recAh, rows,
     chargerOn, chargerA, rechargeHrs, tag: $("eqTag").value.trim()};
 }
@@ -647,6 +743,7 @@ function recalc(){
   $("statSbTime").textContent = d.Tsb+" h";
   $("statAlTime").textContent = fmt(d.Tal*60,0)+" min";
   $("revTag").textContent = new Date().toISOString().slice(0,10);
+  $("codeBasisLine").textContent = CL(d.preset==='ca' ? 'basisCa' : 'basisNfpa');
 
   const verdictBox = $("verdictBox");
   if(state.devices.length===0 || d.reqAh<=0){
@@ -679,6 +776,11 @@ function recalc(){
   window._lastResults = d;
 }
 
+function sysTypeLabel(d){
+  const L = UI[currentLang];
+  if(d.preset==='ca') return d.sysType==='standard' ? CL('sysStandardCa') : (d.sysType==='voice' ? CL('sysVoiceCa') : CL('sysMnsCa'));
+  return d.sysType==='standard' ? L.sysStandard : (d.sysType==='voice' ? L.sysVoice : L.sysMns);
+}
 /* ===== ledger ===== */
 function buildLedgerSteps(d){
   const L = UI[currentLang];
@@ -691,8 +793,10 @@ function buildLedgerSteps(d){
 ${L.totalSbLbl} = ${fmt(d.totalSbA*1000,1)} mA = ${fmt(d.totalSbA,4)} A
 ${L.totalAlLbl} = ${fmt(d.totalAlA*1000,1)} mA = ${fmt(d.totalAlA,4)} A`});
 
-  steps.push({num:2, title:L.ls2Title, clause:"NFPA 72 §10.6.7.2.1 / §10.6.7.2.3–2.4", note:L.ls2Note, formula:
-`${L.sysTypeLbl}: ${d.sysType==='standard'?L.sysStandard:(d.sysType==='voice'?L.sysVoice:L.sysMns)}
+  steps.push({num:2, title:L.ls2Title,
+    clause: d.preset==='ca' ? CL('ls2ClauseCa') : "NFPA 72 §10.6.7.2.1 / §10.6.7.2.3–2.4",
+    note: d.preset==='ca' ? CL('ls2NoteCa') : L.ls2Note, formula:
+`${L.sysTypeLbl}: ${sysTypeLabel(d)}
 T_standby = ${d.Tsb} h  ${d.genOn ? '('+L.genNote+')' : ''}
 T_alarm = ${fmt(d.Tal*60,0)} min = ${fmt(d.Tal,4)} h`});
 
@@ -702,7 +806,9 @@ T_alarm = ${fmt(d.Tal*60,0)} min = ${fmt(d.Tal,4)} h`});
        = ${fmt(d.rawAh,3)} Ah
 ${d.marginPct>0 ? `+ ${d.marginPct}% margin → ${fmt(d.withMargin,3)} Ah` : L.noMargin}`});
 
-  steps.push({num:4, title:L.ls4Title, clause: d.codeEd==="post2022" ? "NFPA 72 §10.6.7.2.14 (2022+)" : "NFPA 72 ("+L.codeEdPre+")", note:L.ls4Note, formula:
+  steps.push({num:4, title:L.ls4Title,
+    clause: d.preset==='ca' ? CL('ls4ClauseCa') : (d.codeEd==="post2022" ? "NFPA 72 §10.6.7.2.14 (2022+)" : "NFPA 72 ("+L.codeEdPre+")"),
+    note: d.preset==='ca' ? CL('ls4NoteCa') : L.ls4Note, formula:
 `Ah(required) = Ah(with margin) × ${fmt(d.factor,2)}
             = ${fmt(d.withMargin,3)} × ${fmt(d.factor,2)}
             = ${fmt(d.reqAh,3)} Ah`});
@@ -741,7 +847,8 @@ function buildReportPageHTML(d, includeLedger, includeLogo){
   const sectionHead = (t)=>`<div style="font-size:9.5pt;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1pt solid #1a1a1a;padding-bottom:2pt;margin:12pt 0 5pt;">${t}</div>`;
 
   const inputPairs = [
-    [L.lblSysType, d.sysType==='standard'?L.sysStandard:(d.sysType==='voice'?L.sysVoice:L.sysMns)],
+    [CL('lblPreset'), d.preset==='ca' ? "CAN/ULC-S524 (Canada)" : "NFPA 72"],
+    [L.lblSysType, sysTypeLabel(d)],
     [L.lblCodeEd, d.codeEd==="post2022"?"2022+":L.codeEdPre],
     [L.lblGenOnShort, d.genOn?L.yes:L.no], [L.lblStatSbTime, d.Tsb+" h"],
     [L.lblStatAlTime, fmt(d.Tal*60,0)+" min"], [L.lblMarginShort, d.marginPct+"%"]
@@ -787,7 +894,7 @@ function buildReportPageHTML(d, includeLedger, includeLogo){
     <table style="width:100%;border-collapse:collapse;border-bottom:1.5pt solid #1a1a1a;padding-bottom:6pt;margin-bottom:4pt;">
       <tr><td style="font-size:13pt;font-weight:700;padding-bottom:6pt;">${$('titleH1').textContent}</td>
       <td style="text-align:right;font-size:8.5pt;color:#555;padding-bottom:6pt;">${includeLogo?'Ω OHMZONE':''}</td></tr>
-      <tr><td style="font-size:9pt;color:#333;"><b>${L.lblTag}:</b> ${d.tag || L.untitledTag} &nbsp;&nbsp; <b>${L.lblMethod}:</b> NFPA 72</td>
+      <tr><td style="font-size:9pt;color:#333;"><b>${L.lblTag}:</b> ${d.tag || L.untitledTag} &nbsp;&nbsp; <b>${L.lblMethod}:</b> ${d.preset==='ca' ? 'CAN/ULC-S524' : 'NFPA 72'}</td>
       <td style="text-align:right;font-size:8.5pt;color:#555;">${today}</td></tr>
     </table>
     ${sectionHead(L.repInputData)}
@@ -796,7 +903,7 @@ function buildReportPageHTML(d, includeLedger, includeLogo){
     <table style="width:100%;border-collapse:collapse;">${gridRows(resultPairs)}</table>
     ${devHtml}
     ${ledgerHtml}
-    <p style="font-size:7.5pt;color:#888;margin-top:14pt;border-top:0.5pt solid #ddd;padding-top:6pt;">${L.disclaimerBody}</p>
+    <p style="font-size:7.5pt;color:#888;margin-top:14pt;border-top:0.5pt solid #ddd;padding-top:6pt;">${d.preset==='ca' ? CL('disclaimerCa') : L.disclaimerBody}</p>
   </div>`;
 }
 
@@ -835,7 +942,8 @@ function templateTagValues(d){
   const today = new Date().toLocaleDateString(({fr:'fr-CA',zh:'zh-CN',es:'es-CA'}[currentLang]||'en-CA'));
   return {
     tag: d.tag || L.untitledTag, date: today,
-    sysType: d.sysType==='standard'?L.sysStandard:(d.sysType==='voice'?L.sysVoice:L.sysMns),
+    codePreset: d.preset==='ca' ? 'CAN/ULC-S524' : 'NFPA 72',
+    sysType: sysTypeLabel(d),
     codeEd: d.codeEd==="post2022"?"2022+":L.codeEdPre, factor: "×"+fmt(d.factor,2),
     sbTime: d.Tsb+" h", alTime: fmt(d.Tal*60,0)+" min",
     sbTotal: devCurStrMa(d.totalSbA*1000,0), alTotal: devCurStrMa(d.totalAlA*1000,0),
@@ -916,7 +1024,8 @@ $("exportExcelBtn").addEventListener("click", ()=>{
   const main = [
     [L.repInputData,""],
     [L.lblTag, d.tag || L.untitledTag],
-    [L.lblSysType, d.sysType==='standard'?L.sysStandard:(d.sysType==='voice'?L.sysVoice:L.sysMns)],
+    [CL('lblPreset'), d.preset==='ca' ? "CAN/ULC-S524 (Canada)" : "NFPA 72"],
+    [L.lblSysType, sysTypeLabel(d)],
     [L.lblCodeEd, d.codeEd==="post2022"?"2022+":L.codeEdPre],
     [L.lblGenOnShort, d.genOn?L.yes:L.no], [L.lblStatSbTime, d.Tsb],
     [L.lblStatAlTime, fmt(d.Tal*60,0)], [L.lblMarginShort, d.marginPct],
@@ -924,7 +1033,7 @@ $("exportExcelBtn").addEventListener("click", ()=>{
     [L.gaugeLbl, fmt(d.reqAh,2)], [L.lblStatRecAh, d.recAh],
     [L.lblStatFactor, fmt(d.factor,2)], [L.lblStatSbTotal, fmt(d.totalSbA*1000,0)],
     [L.lblStatAlTotal, fmt(d.totalAlA*1000,0)],
-    ["",""], [L.disclaimerLbl, L.disclaimerBody]
+    ["",""], [L.disclaimerLbl, d.preset==='ca' ? CL('disclaimerCa') : L.disclaimerBody]
   ];
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(main), "Battery Sizing");
 
@@ -944,6 +1053,86 @@ $("exportExcelBtn").addEventListener("click", ()=>{
   XLSX.writeFile(wb, "fire_alarm_battery_calc.xlsx");
 });
 
+/* NFPA 72 / CAN-ULC-S524 preset strings (2026-12-24) */
+const CODE_UI = {
+ "en": {
+  "lblPreset": "Code preset",
+  "lblAlarmMin": "Alarm duration (min)",
+  "noteNfpa": "NFPA 72 §10.6.7.2: 24 h standby, then 5 min alarm (standard) or 15 min at maximum connected load (voice/EVACS, mass notification). Alarm minutes stay editable (presets 5/15/30/60/120).",
+  "noteCa": "Canada: the durations come from the building code (NBC/provincial, e.g. Art. 3.2.7.8: 24 h supervisory, then full load 5 min / 30 min / 1 h / 2 h depending on the building — 30 min is the common default preset here); CAN/ULC-S524 sets the calculation method. Confirm the duration for your building and edit the alarm minutes (5/15/30/60/120). The correction factor below is kept as selected — verify it against the S524 edition and manufacturer instructions (not verified here against the S524 text).",
+  "basisNfpa": "Code applied: NFPA 72 §10.6.7.2",
+  "basisCa": "Code applied: CAN/ULC-S524 calculation method; duration per building code (NBC/provincial)",
+  "titleSubCa": "Secondary (standby) power calculation — CAN/ULC-S524 / building-code duration",
+  "hintCa": "Canadian preset: 24 h supervisory + alarm duration from the building code (common default 30 min full load; 5 min, 1 h and 2 h tiers also exist by building type). CAN/ULC-S524 sets the calculation method. Edit the alarm minutes to the duration your building requires.",
+  "lblFactorCa": "Correction factor",
+  "sysStandardCa": "Standard",
+  "sysVoiceCa": "Voice/EVACS",
+  "sysMnsCa": "Mass Notification (MNS)",
+  "ls2ClauseCa": "Building code duration / CAN/ULC-S524 method",
+  "ls2NoteCa": "Standby is 24 h supervisory; the alarm (full-load) duration is set by the building code for the building type (5 min / 30 min / 1 h / 2 h tiers; 30 min preset here). CAN/ULC-S524 sets the calculation method — confirm both against the adopted editions.",
+  "ls4ClauseCa": "Correction factor (verify per CAN/ULC-S524 / manufacturer)",
+  "ls4NoteCa": "The factor applied is the one selected above (×1.20 / ×1.25). It was not verified here against the CAN/ULC-S524 text — confirm the required factor in the adopted S524 edition and the panel manufacturer's instructions.",
+  "disclaimerCa": "Preliminary sizing aid only. Canadian preset: durations per the building code (confirm the tier for your building), calculation method per CAN/ULC-S524. The correction factor is as selected and was not verified here against the S524 text. Final battery calculations must be documented per the AHJ and reviewed by a qualified fire alarm professional against the manufacturer's worksheet."
+ },
+ "fr": {
+  "lblPreset": "Préréglage de code",
+  "lblAlarmMin": "Durée d'alarme (min)",
+  "noteNfpa": "NFPA 72 §10.6.7.2 : veille 24 h, puis alarme 5 min (standard) ou 15 min à la charge maximale raccordée (voix/EVACS, notification de masse). Les minutes d'alarme restent modifiables (préréglages 5/15/30/60/120).",
+  "noteCa": "Canada : les durées viennent du code du bâtiment (CNB/provincial, p. ex. art. 3.2.7.8 : surveillance 24 h, puis pleine charge 5 min / 30 min / 1 h / 2 h selon le bâtiment — 30 min est le préréglage courant ici); CAN/ULC-S524 fixe la méthode de calcul. Confirmez la durée pour votre bâtiment et modifiez les minutes d'alarme (5/15/30/60/120). Le facteur de correction ci-dessous reste celui sélectionné — vérifiez-le selon l'édition de S524 et les instructions du fabricant (non vérifié ici dans le texte de S524).",
+  "basisNfpa": "Code appliqué : NFPA 72 §10.6.7.2",
+  "basisCa": "Code appliqué : méthode de calcul CAN/ULC-S524; durée selon le code du bâtiment (CNB/provincial)",
+  "titleSubCa": "Calcul d'alimentation secondaire (de secours) — CAN/ULC-S524 / durée du code du bâtiment",
+  "hintCa": "Préréglage canadien : surveillance 24 h + durée d'alarme du code du bâtiment (défaut courant 30 min à pleine charge; des paliers de 5 min, 1 h et 2 h existent aussi selon le type de bâtiment). CAN/ULC-S524 fixe la méthode de calcul. Modifiez les minutes d'alarme selon la durée requise pour votre bâtiment.",
+  "lblFactorCa": "Facteur de correction",
+  "sysStandardCa": "Standard",
+  "sysVoiceCa": "Voix/EVACS",
+  "sysMnsCa": "Notification de masse (MNS)",
+  "ls2ClauseCa": "Durée du code du bâtiment / méthode CAN/ULC-S524",
+  "ls2NoteCa": "La veille est de 24 h en surveillance; la durée d'alarme (pleine charge) est fixée par le code du bâtiment selon le type de bâtiment (paliers 5 min / 30 min / 1 h / 2 h; préréglage 30 min ici). CAN/ULC-S524 fixe la méthode de calcul — confirmez les deux selon les éditions adoptées.",
+  "ls4ClauseCa": "Facteur de correction (vérifier selon CAN/ULC-S524 / fabricant)",
+  "ls4NoteCa": "Le facteur appliqué est celui sélectionné ci-dessus (×1,20 / ×1,25). Il n'a pas été vérifié ici dans le texte de CAN/ULC-S524 — confirmez le facteur requis dans l'édition adoptée de S524 et les instructions du fabricant du panneau.",
+  "disclaimerCa": "Aide au dimensionnement préliminaire seulement. Préréglage canadien : durées selon le code du bâtiment (confirmez le palier pour votre bâtiment), méthode de calcul selon CAN/ULC-S524. Le facteur de correction est celui sélectionné et n'a pas été vérifié ici dans le texte de S524. Les calculs finaux de batterie doivent être documentés selon l'autorité compétente et revus par un professionnel qualifié en alarme incendie selon la feuille de calcul du fabricant."
+ },
+ "zh": {
+  "lblPreset": "规范预设",
+  "lblAlarmMin": "报警时长 (min)",
+  "noteNfpa": "NFPA 72 §10.6.7.2：24 h 待机，然后报警 5 min（标准）或最大连接负荷 15 min（语音/EVACS、大规模通知）。报警分钟可编辑（预设 5/15/30/60/120）。",
+  "noteCa": "加拿大：时长由建筑规范决定（NBC/省规，如第 3.2.7.8 条：24 h 监视，然后按建筑类型满负荷 5 min / 30 min / 1 h / 2 h——此处常用默认预设 30 min）；CAN/ULC-S524 定计算方法。请确认您的建筑所需时长并编辑报警分钟（5/15/30/60/120）。下方修正系数保持所选值——请按 S524 版次与厂家说明核实（此处未对 S524 原文核实）。",
+  "basisNfpa": "所用规范：NFPA 72 §10.6.7.2",
+  "basisCa": "所用规范：CAN/ULC-S524 计算方法；时长按建筑规范（NBC/省规）",
+  "titleSubCa": "二次（备用）电源计算 — CAN/ULC-S524 / 建筑规范时长",
+  "hintCa": "加拿大预设：24 h 监视 + 建筑规范报警时长（常用默认满负荷 30 min；按建筑类型另有 5 min、1 h、2 h 档）。CAN/ULC-S524 定计算方法。请把报警分钟改成您的建筑所需时长。",
+  "lblFactorCa": "修正系数",
+  "sysStandardCa": "标准",
+  "sysVoiceCa": "语音/EVACS",
+  "sysMnsCa": "大规模通知 (MNS)",
+  "ls2ClauseCa": "建筑规范时长 / CAN/ULC-S524 方法",
+  "ls2NoteCa": "待机为 24 h 监视；报警（满负荷）时长由建筑规范按建筑类型决定（5 min / 30 min / 1 h / 2 h 档；此处预设 30 min）。CAN/ULC-S524 定计算方法——两者都请按采用的版次确认。",
+  "ls4ClauseCa": "修正系数（按 CAN/ULC-S524 / 厂家核实）",
+  "ls4NoteCa": "所用系数为上方所选值（×1.20 / ×1.25）。此处未对 CAN/ULC-S524 原文核实——请在采用的 S524 版次与控制盘厂家说明中确认所需系数。",
+  "disclaimerCa": "仅作初步选型辅助。加拿大预设：时长按建筑规范（请确认您的建筑档位），计算方法按 CAN/ULC-S524。修正系数为所选值，此处未对 S524 原文核实。最终电池计算须按 AHJ 要求记录，并由有资质的火灾报警专业人员对照厂家工作表审查。"
+ },
+ "es": {
+  "lblPreset": "Preajuste de código",
+  "lblAlarmMin": "Duración de alarma (min)",
+  "noteNfpa": "NFPA 72 §10.6.7.2: 24 h en espera, luego 5 min de alarma (estándar) o 15 min a la carga máxima conectada (voz/EVACS, notificación masiva). Los minutos de alarma siguen siendo editables (preajustes 5/15/30/60/120).",
+  "noteCa": "Canadá: las duraciones vienen del código de edificación (NBC/provincial, p. ej. art. 3.2.7.8: supervisión 24 h, luego plena carga 5 min / 30 min / 1 h / 2 h según el edificio; 30 min es el preajuste común aquí); CAN/ULC-S524 fija el método de cálculo. Confirme la duración para su edificio y edite los minutos de alarma (5/15/30/60/120). El factor de corrección siguiente se mantiene como se seleccionó: verifíquelo según la edición de S524 y las instrucciones del fabricante (no verificado aquí contra el texto de S524).",
+  "basisNfpa": "Código aplicado: NFPA 72 §10.6.7.2",
+  "basisCa": "Código aplicado: método de cálculo CAN/ULC-S524; duración según el código de edificación (NBC/provincial)",
+  "titleSubCa": "Cálculo de alimentación secundaria (de reserva) — CAN/ULC-S524 / duración del código de edificación",
+  "hintCa": "Preajuste canadiense: supervisión 24 h + duración de alarma del código de edificación (valor común 30 min a plena carga; también existen niveles de 5 min, 1 h y 2 h según el tipo de edificio). CAN/ULC-S524 fija el método de cálculo. Edite los minutos de alarma a la duración que requiere su edificio.",
+  "lblFactorCa": "Factor de corrección",
+  "sysStandardCa": "Estándar",
+  "sysVoiceCa": "Voz/EVACS",
+  "sysMnsCa": "Notificación masiva (MNS)",
+  "ls2ClauseCa": "Duración del código de edificación / método CAN/ULC-S524",
+  "ls2NoteCa": "La espera es de 24 h en supervisión; la duración de alarma (plena carga) la fija el código de edificación según el tipo de edificio (niveles 5 min / 30 min / 1 h / 2 h; preajuste 30 min aquí). CAN/ULC-S524 fija el método de cálculo: confirme ambos según las ediciones adoptadas.",
+  "ls4ClauseCa": "Factor de corrección (verificar según CAN/ULC-S524 / fabricante)",
+  "ls4NoteCa": "El factor aplicado es el seleccionado arriba (×1,20 / ×1,25). No se verificó aquí contra el texto de CAN/ULC-S524: confirme el factor requerido en la edición adoptada de S524 y en las instrucciones del fabricante del panel.",
+  "disclaimerCa": "Solo ayuda preliminar de dimensionamiento. Preajuste canadiense: duraciones según el código de edificación (confirme el nivel para su edificio), método de cálculo según CAN/ULC-S524. El factor de corrección es el seleccionado y no se verificó aquí contra el texto de S524. Los cálculos finales de batería deben documentarse según la autoridad competente y revisarse por un profesional calificado de alarma de incendio contra la hoja del fabricante."
+ }
+};
+function CL(key){ return (CODE_UI[currentLang]||CODE_UI.en)[key] || CODE_UI.en[key] || key; }
 /* ===================== i18n ===================== */
 const UI = {
   en: {
@@ -1078,7 +1267,27 @@ function applyStaticI18n(){
   $('devTableTitle').textContent=L.devTableTitle; $('thDevLabel').textContent=L.thDevLabel; $('thDevQty').textContent=L.thDevQty;
   $('thDevSbTotal').textContent=L.thDevSbTotal; $('thDevAlTotal').textContent=L.thDevAlTotal;
   $('footerNote').innerHTML=L.footerHtml;
+  applyPresetStatic();
   renderDeviceList();
+}
+function applyPresetStatic(){
+  const L = UI[currentLang];
+  const ca = state.preset==='ca';
+  $('lblPreset').textContent = CL('lblPreset');
+  $('lblAlarmMin').textContent = CL('lblAlarmMin');
+  $('presetNote').textContent = CL(ca ? 'noteCa' : 'noteNfpa');
+  $('methodVal').textContent = ca ? 'CAN/ULC-S524' : 'NFPA 72';
+  if(ca){
+    $('titleSub').textContent = CL('titleSubCa');
+    $('hintStep1').innerHTML = CL('hintCa');
+    $('lblCodeEd').textContent = CL('lblFactorCa');
+    document.querySelectorAll("#codeEdSeg button").forEach(b=>{ b.textContent = b.dataset.u==="pre2022" ? "×1.20" : "×1.25"; });
+    $('sysType').options[0].textContent = CL('sysStandardCa');
+    $('sysType').options[1].textContent = CL('sysVoiceCa');
+    $('sysType').options[2].textContent = CL('sysMnsCa');
+    $('footerNote').innerHTML = L.footerHtml + '<p>' + CL('noteCa') + '</p>';
+  }
+  syncPresetSeg();
 }
 
 function setLang(lang){
