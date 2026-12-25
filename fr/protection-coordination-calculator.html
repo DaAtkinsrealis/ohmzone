@@ -188,7 +188,7 @@ body{font-size:15px;line-height:1.6;letter-spacing:.002em}
 label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
 input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 input{padding-right:14px;font-family:var(--mono)}
-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238CA3BB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A8B6C6' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 .chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
 .io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
 .io-row label{min-height:2.7em}
@@ -223,7 +223,7 @@ input,select,textarea{background:#0C1524}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#5ec8c0;box-shadow:0 0 0 3px rgba(94,200,192,.22)}
 .res-card{border-top:3px solid #5ec8c0}
 select{padding-right:40px}
-select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
+select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235EC8C0' stroke-width='2'/%3E%3C/svg%3E")}
 .pill,.chip{border-radius:999px}
 .search input{border-radius:999px;padding-left:18px}
 *{box-sizing:border-box}
@@ -273,7 +273,7 @@ img,svg{max-width:100%}
 </div>
 
 <div class="top-disclaimer no-print" data-oz-read="1">
-  <b id="topDiscB">Évaluation de coordination préliminaire seulement.</b> <span id="topDiscTxt">Cet outil n'utilise pas de bibliothèque de courbes de fabricant sous licence comme ETAP ou EasyPower. Les courbes de classe de fusible et de disjoncteur standard sont maintenant calibrées à travers des points de test de calibration réels et cités de l'UL 248 / UL 489 (voir le texte d'indice sous chaque option de dispositif pour la clause exacte) — ce sont des minimums/maximums réglementaires que tout dispositif de fabricant homologué dans cette classe doit respecter, non la courbe exacte publiée d'un fabricant précis, qui dégage généralement plus rapidement que le simple point UL utilisé ici. Le point d'appel de courant du transformateur et la courbe de tenue au défaut traversant utilisent encore des approximations de planification couramment publiées (appel 12×FLA/0,1s; tenue I²t simplifiée ancrée à 25×FLA/2s) — non la courbe exacte de catégorie IEEE C57.109. Utilisez l'option de dispositif « Points personnalisés » pour tracer votre courbe réelle de fiche technique du fabricant pour une vérification de coordination entièrement précise. La coordination finale doit être vérifiée par un ingénieur en protection qualifié auprès des données TCC du fabricant et des normes IEEE/CSA/UL en vigueur.</span>
+  <b id="topDiscB">Évaluation de coordination préliminaire seulement.</b> <span id="topDiscTxt">Cet outil n'utilise pas de bibliothèque de courbes de fabricant sous licence comme ETAP ou EasyPower. Les courbes de classe de fusible et de disjoncteur standard sont maintenant calibrées à travers des points de test de calibration réels et cités de l'<span class="oz-ref">UL 248</span> / <span class="oz-ref">UL 489</span> (voir le texte d'indice sous chaque option de dispositif pour la clause exacte) — ce sont des minimums/maximums réglementaires que tout dispositif de fabricant homologué dans cette classe doit respecter, non la courbe exacte publiée d'un fabricant précis, qui dégage généralement plus rapidement que le simple point UL utilisé ici. Le point d'appel de courant du transformateur et la courbe de tenue au défaut traversant utilisent encore des approximations de planification couramment publiées (appel 12×FLA/0,1s; tenue I²t simplifiée ancrée à 25×FLA/2s) — non la courbe exacte de catégorie IEEE C57.109. Utilisez l'option de dispositif « Points personnalisés » pour tracer votre courbe réelle de fiche technique du fabricant pour une vérification de coordination entièrement précise. La coordination finale doit être vérifiée par un ingénieur en protection qualifié auprès des données TCC du fabricant et des normes IEEE/CSA/UL en vigueur.</span>
 </div>
 
 <div class="app">
@@ -407,7 +407,7 @@ img,svg{max-width:100%}
           <label class="field"><b id="lblFuseClass">Classe de fusible (UL 248)</b>
             <select id="fuseClass"><option value="rk5">Classe RK5, temporisé double élément (p. ex. Bussmann Fusetron FRN-R/FRS-R)</option><option value="rk1">Classe RK1, temporisé (p. ex. Bussmann Low-Peak LPN-RK/LPS-RK)</option><option value="j">Classe J, temporisé double élément (p. ex. Bussmann Low-Peak LPJ)</option><option value="cc">Classe CC, option temporisée</option><option value="t">Classe T, rapide limiteur de courant</option><option value="l">Classe L, temporisé (UL ne vérifie pas indépendamment le marquage temporisé)</option></select>
           </label>
-          <div class="hint" id="fuseClassHint" data-oz-read="1">250/600 V, 200 kA interrupting — <em>Option temporisée UL 248-12 : ne doit pas ouvrir avant 10 s à 500 % du courant nominal</em></div>
+          <div class="hint" id="fuseClassHint" data-oz-read="1">250/600 V, 200 kA interrupting — <em>Option temporisée <span class="oz-ref">UL 248</span>-12 : ne doit pas ouvrir avant 10 s à 500 % du courant nominal</em></div>
           <label class="field"><b id="lblFuseRating">Calibre du fusible (A)</b>
             <input type="number" id="fuseRating" value="80" min="1" step="1">
           </label>
@@ -420,7 +420,7 @@ img,svg{max-width:100%}
           <label class="field"><b id="lblUl489Inst">Seuil instantané (magnétique) (× calibre)</b>
             <input type="number" id="ul489Inst" value="10" min="3" max="20" step="0.5">
           </label>
-          <div class="hint oz-split" id="hintUl489" data-oz-read="split">Les points de calibration à 135 % et 200 % sont des exigences réelles de temps de déclenchement maximal de l'UL 489 que tout disjoncteur thermomagnétique homologué UL 489 doit respecter — la courbe est calculée pour passer exactement par ces deux points.</div> <div class="hint oz-split" data-oz-read="split">Le multiplicateur du seuil instantané (magnétique) est une valeur typique que vous définissez vous-même, non une exigence numérique de l'UL 489, car elle varie selon le châssis/l'unité de déclenchement.</div>
+          <div class="hint oz-split" id="hintUl489" data-oz-read="split">Les points de calibration à 135 % et 200 % sont des exigences réelles de temps de déclenchement maximal de l'<span class="oz-ref">UL 489</span> que tout disjoncteur thermomagnétique homologué <span class="oz-ref">UL 489</span> doit respecter — la courbe est calculée pour passer exactement par ces deux points.</div> <div class="hint oz-split" data-oz-read="split">Le multiplicateur du seuil instantané (magnétique) est une valeur typique que vous définissez vous-même, non une exigence numérique de l'<span class="oz-ref">UL 489</span>, car elle varie selon le châssis/l'unité de déclenchement.</div>
         </div>
 
         <div id="breakerFields" style="display:none;">
@@ -486,7 +486,7 @@ img,svg{max-width:100%}
             <input type="number" id="cableT2" value="250" min="150" max="350" step="5">
           </label>
         </div>
-        <div class="hint" id="hintStep6" data-oz-read="1">Même formule d'échauffement de conducteur ICEA P-32-382 utilisée dans l'outil de dimensionnement du câble primaire de transformateur MT — confirmez T1/T2 auprès de la nominale d'isolation réelle.</div>
+        <div class="hint" id="hintStep6" data-oz-read="1">Même formule d'échauffement de conducteur ICEA P-<span class="oz-ref">32-382</span> utilisée dans l'outil de dimensionnement du câble primaire de transformateur MT — confirmez T1/T2 auprès de la nominale d'isolation réelle.</div>
       </div>
     </div>
   </div>
@@ -1753,7 +1753,7 @@ try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\d.]+/g)
 if(m){var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2]);if(L>150)document.documentElement.classList.add('oz-light');}}catch(e){}
 var ZH=/^zh/.test(document.documentElement.lang||'');
 var LIM=ZH?170:340, TARGET=ZH?120:260;
-var REF=/(?:(?:CEC|NEC|CSA|CCQ)s+)?(?:Rule|règle|Table|Tableau|Article)s+d+(?:[-.]d+)?(?:([A-Z0-9]+))*(?![A-Za-z0-9])|CSA C22.[12](?: No. d+)?(?![A-Za-z0-9])|(?:NFPA|IEEE|IEC|ASHRAE)s+d+(?:[-.]d+)?(?:-d{4})?(?![A-Za-z0-9])|ULs+d+[A-Z]?(?:s+Tables+d+(?:.d+)?)?(?![A-Za-z0-9])|NEMAs+[A-Z0-9][A-Z0-9-]*(?![A-Za-z0-9])|(?:CEC|NEC)s+d{2,3}[-.]d+(?:([A-Z0-9]+))*(?![A-Za-z0-9])|d{3}.d+([A-Z])(?:(d+))?(?![A-Za-z0-9])|d{2}-d{3}(?:(d+))?(?![A-Za-z0-9])|(?:规则|表)s*d+(?:[-.]d+)?(?![A-Za-z0-9])/gi;
+var REF=/\b(?:(?:CEC|NEC|CSA|CCQ)\s+)?(?:Rule|règle|Table|Tableau|Article)\s+\d+(?:[-.]\d+)?(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\bCSA C22\.[12](?: No\. \d+)?(?![A-Za-z0-9])|\b(?:NFPA|IEEE|IEC|ASHRAE)\s+\d+(?:[-.]\d+)?(?:-\d{4})?(?![A-Za-z0-9])|\bUL\s+\d+[A-Z]?(?:\s+Table\s+\d+(?:\.\d+)?)?(?![A-Za-z0-9])|\bNEMA\s+[A-Z0-9][A-Z0-9-]*(?![A-Za-z0-9])|\b(?:CEC|NEC)\s+\d{2,3}[-.]\d+(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\b\d{3}\.\d+\([A-Z]\)(?:\(\d+\))?(?![A-Za-z0-9])|\b\d{2}-\d{3}(?:\(\d+\))?(?![A-Za-z0-9])|(?:规则|表)\s*\d+(?:[-.]\d+)?(?![A-Za-z0-9])/gi;
 var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,A:1,BUTTON:1,LABEL:1,OPTION:1,TEXTAREA:1,INPUT:1,SELECT:1,SVG:1};
 function highlight(root){
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
@@ -1794,12 +1794,11 @@ function process(root){
     var t=(el.textContent||'').replace(/\s+/g,' ').trim();
     if(!t)return;
     /* 引用块：出处/依据类段落 */
-    if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
+    if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)\s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
       el.classList.add('oz-cite-block');
-    /* 规范层级标注：(1) Subrule / (a) Item / (i) 次级；Informational Note 斜体 */
-    if(/^(d+)/.test(t))el.classList.add('oz-sub1');
-    else if(/^([a-z])/.test(t))el.classList.add('oz-sub2');
-    else if(/^((?:i{1,3}|iv|v))/.test(t))el.classList.add('oz-sub3');
+    if(/^\(\d+\)/.test(t))el.classList.add('oz-sub1');
+    else if(/^\([a-z]\)/.test(t))el.classList.add('oz-sub2');
+    else if(/^\((?:i{1,3}|iv|v)\)/.test(t))el.classList.add('oz-sub3');
     if(/^(Informational Note|Note informative|Nota informativa|信息性注释)/i.test(t))el.classList.add('oz-infonote');
     var plainOnly=!el.querySelector(':scope > :not(br)');
     if(t.length>LIM&&plainOnly&&!el.classList.contains('callout')){
@@ -1828,7 +1827,7 @@ function process(root){
   document.querySelectorAll(SEL).forEach(function(el){if(!el.closest('table,nav,header'))highlight(el);});
   document.querySelectorAll('table').forEach(function(tb){
     var cap=tb.querySelector('caption');
-    if(cap&&/^(Table|Tableau|Tabla|表)s*d/i.test(cap.textContent.trim()))tb.classList.add('oz-booktabs');
+    if(cap&&/^(Table|Tableau|Tabla|表)\s*\d/i.test(cap.textContent.trim()))tb.classList.add('oz-booktabs');
   });
 }
 function run(){try{process(document);}catch(e){}}
