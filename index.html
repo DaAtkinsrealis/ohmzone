@@ -62,12 +62,12 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
     --panel-2:#0c1a2c;
     --panel-border:#1e3a56;
     --panel-border-hover:#2f5678;
-    --bus:#3b9eff;
+    --bus:#7fc4e8;
     --bus-glow: rgba(59, 158, 255,0.35);
     --live:#43c17e;
     --dim:#4d6b8a;
     --text-primary:#eef4fa;
-    --text-secondary:#8fa8c2;
+    --text-secondary:#a8b6c6;
     --text-tertiary:#5c7592;
     --danger-hairline: rgba(59, 158, 255,0.15);
     --radius: 3px;
@@ -197,9 +197,9 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
   .cat-head.cat-hidden{display:none}
   .cat-btn{border-left:3px solid var(--cat,transparent)}
   .cat-btn.active{background:var(--cat,var(--bus));border-color:var(--cat,var(--bus))}
-  .breaker[data-cat="power"]{--cat:#38bdf8}.breaker[data-cat="automation"]{--cat:#22d3ee}.breaker[data-cat="fire-alarm"]{--cat:#fb7185}
+  .breaker[data-cat="power"]{--cat:#7fc4e8}.breaker[data-cat="automation"]{--cat:#5ec8c0}.breaker[data-cat="fire-alarm"]{--cat:#fb7185}
   .breaker[data-cat="fire-protection"]{--cat:#f97316}.breaker[data-cat="mechanical"]{--cat:#f2a93b}
-  .breaker[data-cat="fluids"]{--cat:#2dd4bf}.breaker[data-cat="thermal"]{--cat:#a78bfa}
+  .breaker[data-cat="fluids"]{--cat:#2dd4bf}.breaker[data-cat="thermal"]{--cat:#d9b380}
   .breaker[data-cat="hvac"]{--cat:#4ade80}.breaker[data-cat="civil"]{--cat:#eab308}
   .breaker .card{border-left:3px solid var(--cat,var(--panel-border))}
   .breaker .code{color:var(--cat)}
@@ -363,14 +363,14 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
 .grid,.form-grid,.fields{gap:20px 24px}
 label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
 h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
-.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#B7C6D8)}
+.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#d6dee8)}
 .res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
 .res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
-.note,.info,.callout{background:rgba(45,212,238,.07);border:1px solid rgba(45,212,238,.22);border-radius:12px;padding:14px 16px}
+.note,.info,.callout{background:rgba(94,200,192,.07);border:1px solid rgba(94,200,192,.22);border-radius:12px;padding:14px 16px}
 .warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
 input,select,textarea{background:#0C1524}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 3px rgba(45,212,238,.22)}
-.res-card{border-top:3px solid #2DD4EE}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#5ec8c0;box-shadow:0 0 0 3px rgba(94,200,192,.22)}
+.res-card{border-top:3px solid #5ec8c0}
 select{padding-right:40px}
 select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232DD4EE' stroke-width='2'/%3E%3C/svg%3E")}
 .pill,.chip{border-radius:999px}
@@ -413,23 +413,23 @@ img,svg{max-width:100%}
 @media (max-width:680px){.oz-home-grid{grid-template-columns:minmax(0,1fr)}.oz-home-positioning{font-size:14.5px}.oz-cat-sub{padding-left:0}}
 </style><script type="application/ld+json" data-oz-home-faq="">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is OhmZone free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every calculator runs free in your browser, with no account and no installation. Your inputs stay on your device; the site is supported by advertising."}},{"@type":"Question","name":"Which standards are the calculations based on?","acceptedAnswer":{"@type":"Answer","text":"Electrical tools follow the Canadian Electrical Code (CSA C22.1) and CSA standards, with NEC comparisons where noted. Other disciplines cite their own references — ASHRAE for ventilation, NFPA 13 for sprinklers, CSA A23.3 and ACI 318 for concrete, ISO for bearings — and each page names the clause or table behind its result."}},{"@type":"Question","name":"Can I use these results for formal design?","acceptedAnswer":{"@type":"Answer","text":"OhmZone is a checking and preliminary-sizing aid. Before issuing a design, verify the result against the code edition adopted in your jurisdiction and have it reviewed by the engineer responsible for the work; final design decisions remain with the licensed professional."}}]}</script><style data-oz-retention-style="">
 .oz-favbar{margin:10px 0 4px}
-.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
-.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
-.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
-.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#2DD4EE));outline-offset:2px}
+.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
+.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
+.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#5ec8c0));outline-offset:2px}
 .oz-retention{margin:36px 0 0;border-top:1px solid var(--panel-border,var(--line,#22344E));padding-top:20px;font-family:'Inter',sans-serif}
 .oz-retention h2{font-size:17px;margin:0 0 4px;color:var(--text-primary,var(--text,#EAF0F7))}
 .oz-ret-group{margin:14px 0 0}
-.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#8CA3BB));margin:0 0 8px}
+.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#a8b6c6));margin:0 0 8px}
 .oz-ret-chips{display:flex;flex-wrap:wrap;gap:8px}
-.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
-.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#2DD4EE))}
-.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#B7C6D8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
+.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
+.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#d6dee8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
 .oz-ret-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#B7C6D8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
-.oz-ret-install{color:var(--bus,var(--accent,#2DD4EE));border-color:var(--bus,var(--accent,#2DD4EE))}
+.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-install{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
 @media (max-width:680px){.oz-fav-btn,.oz-ret-chip{font-size:12px;padding:6px 12px}}
-</style></head>
+</style><style data-oz-read-style="">.oz-ref{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:1em;font-weight:700;color:#9fd0ff;white-space:nowrap}html.oz-light .oz-ref{color:#0b4f7a}.oz-cite-block{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:.97em;line-height:1.6;color:#d6dee8;background:#171e29;border:1px solid #2b3a4d;border-left:3px solid #5ea8d3;padding:12px 16px;border-radius:2px;text-align:justify;hyphens:auto}html.oz-light .oz-cite-block{color:#1f2937;background:#fbfaf7;border-color:#d8d2c4;border-left-color:#0b5fa5}.oz-cite-block p,.oz-cite-block li{line-height:1.6}.oz-cite-block .oz-hang{padding-left:1.6em;text-indent:-1.6em}.oz-cite-block .oz-sub1{padding-left:1.6em}.oz-cite-block .oz-sub2{padding-left:3.2em}.oz-cite-block .oz-sub3{padding-left:4.8em}.oz-infonote{font-style:italic;font-size:.92em}.oz-cite-block table,table.oz-booktabs{border-collapse:collapse;border-top:2px solid currentColor;border-bottom:2px solid currentColor;background:transparent}.oz-cite-block th,table.oz-booktabs th{border-bottom:1px solid currentColor;font-weight:700;text-align:left;padding:4px 8px;background:transparent}.oz-cite-block td,table.oz-booktabs td{border:none;padding:3px 8px;background:transparent}.oz-cite-block caption,table.oz-booktabs caption{font-weight:700;text-align:left;padding:4px 0;caption-side:top}@media(max-width:760px){.oz-cite-block{text-align:left;hyphens:none}}.oz-split{line-height:1.68!important}.oz-split{border:none!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}.oz-split+.oz-split{margin-top:max(.6em,10px)!important}main p,main li,article p,article li,section p,section li{line-height:1.68}li>.oz-split-in{display:block;line-height:1.68}li>.oz-split-in+.oz-split-in{margin-top:.5em}@media(max-width:760px){.oz-cite-block{padding:8px 10px}}@media print{.oz-ref{background:none;border:none;padding:0}}</style></head>
 <body class="oz-navpad">
 <div class="wrap">
 
@@ -467,13 +467,13 @@ img,svg{max-width:100%}
 
   <div class="cat-filter no-print" role="group" aria-label="Category filter">
     <button type="button" class="cat-btn active" data-cat="all" data-i18n="cat-all">All</button>
-    <button type="button" class="cat-btn" data-cat="power" data-i18n="cat-power" style="--cat:#38bdf8">⚡ Power</button>
-    <button type="button" class="cat-btn" data-cat="automation" data-i18n="cat-automation" style="--cat:#22d3ee">🤖 Automation</button>
+    <button type="button" class="cat-btn" data-cat="power" data-i18n="cat-power" style="--cat:#7fc4e8">⚡ Power</button>
+    <button type="button" class="cat-btn" data-cat="automation" data-i18n="cat-automation" style="--cat:#5ec8c0">🤖 Automation</button>
     <button type="button" class="cat-btn" data-cat="fire-alarm" data-i18n="cat-fire-alarm" style="--cat:#fb7185">🔥 Fire Alarm</button>
     <button type="button" class="cat-btn" data-cat="fire-protection" data-i18n="cat-fire-protection" style="--cat:#f97316">💧 Fire Protection</button>
     <button type="button" class="cat-btn" data-cat="mechanical" data-i18n="cat-mechanical" style="--cat:#f2a93b">⚙ Mechanical</button>
     <button type="button" class="cat-btn" data-cat="fluids" data-i18n="cat-fluids" style="--cat:#2dd4bf">🌊 Fluids &amp; Hydraulics</button>
-    <button type="button" class="cat-btn" data-cat="thermal" data-i18n="cat-thermal" style="--cat:#a78bfa">🌡 Thermal &amp; Pressure</button>
+    <button type="button" class="cat-btn" data-cat="thermal" data-i18n="cat-thermal" style="--cat:#d9b380">🌡 Thermal &amp; Pressure</button>
     <button type="button" class="cat-btn" data-cat="hvac" data-i18n="cat-hvac" style="--cat:#4ade80">❄ HVAC</button>
     <button type="button" class="cat-btn" data-cat="civil" data-i18n="cat-civil" style="--cat:#eab308">🏗 Civil &amp; Structural</button>
   </div>
@@ -487,7 +487,7 @@ img,svg{max-width:100%}
 
     <div class="feeders">
 
-      <div class="cat-head" data-cat-head="power" style="--cat:#38bdf8"><span class="cat-dot"></span><span data-i18n="cat-power">⚡ Power</span><span class="cat-count">16</span><span class="oz-cat-sub">Generator &amp; Transformer — Max DOL Motor HP · Cable Tray Fill · Voltage Drop — industrial electrical calculator · 575 V voltage drop</span></div>
+      <div class="cat-head" data-cat-head="power" style="--cat:#7fc4e8"><span class="cat-dot"></span><span data-i18n="cat-power">⚡ Power</span><span class="cat-count">16</span><span class="oz-cat-sub">Generator &amp; Transformer — Max DOL Motor HP · Cable Tray Fill · Voltage Drop — industrial electrical calculator · 575 V voltage drop</span></div>
 <div class="breaker" data-href="generator-motor-starting-calculator.html" data-cat="power"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="15" r="6"></circle><path d="M13 10 9 16h4l-2 5 6-7h-4z" class="fill"></path><path d="M17 15h8M22 11v8"></path></svg><span class="code">GEN·#01</span></div><div class="card-main"><h2 class="card-title" data-i18n="genstart-title">Generator &amp; Transformer — Max DOL Motor HP</h2><p class="card-desc" data-i18n="genstart-desc">Largest direct-on-line motor within allowed voltage dip — brand starting kVA, Xd, transformer %Z, code letter.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="generator-motor-starting-calculator.html">Open →</a></div></div></div>
 
 <div class="breaker" data-href="cable-tray-calculator.html" data-cat="power" data-search="TECK90 TECK tray chemin de câbles 电缆桥架 bandeja">
@@ -745,7 +745,7 @@ img,svg{max-width:100%}
           </div>
         </div>
       </div>
-<div class="cat-head" data-cat-head="automation" style="--cat:#22d3ee"><span class="cat-dot"></span><span data-i18n="cat-automation">🤖 Automation</span><span class="cat-count">13</span><span class="oz-cat-sub">PLC 24 V DC Power Supply Sizing · Analog Scaling 4–20 mA / 0–10 V · Encoder Pulse &amp; Line Speed — industrial automation · VFD sizing</span></div>
+<div class="cat-head" data-cat-head="automation" style="--cat:#5ec8c0"><span class="cat-dot"></span><span data-i18n="cat-automation">🤖 Automation</span><span class="cat-count">13</span><span class="oz-cat-sub">PLC 24 V DC Power Supply Sizing · Analog Scaling 4–20 mA / 0–10 V · Encoder Pulse &amp; Line Speed — industrial automation · VFD sizing</span></div>
 <div class="breaker" data-href="plc-power-supply-calculator.html" data-cat="automation" data-search="PLC API 24V IO card carte 电源 fuente"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="20" height="16" rx="2"></rect><path d="M15.8 10 12 16h3l-1 4 4.2-6.5h-3z"></path><path d="M9 7V4M21 7V4"></path></svg><span class="code">PLC·#17</span></div><div class="card-main"><h2 class="card-title" data-i18n="plcpsu-title">PLC 24 V DC Power Supply Sizing</h2><p class="card-desc" data-i18n="plcpsu-desc">Size a 24 V DC control supply from controller, I/O, field devices and simultaneous loads, with spare margin.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="plc-power-supply-calculator.html">Open →</a></div></div></div>
 <div class="breaker" data-href="analog-scaling-calculator.html" data-cat="automation"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v20h20"></path><path d="M8 21 23 8"></path><circle cx="11" cy="18.4" r="1.5" class="fill"></circle><circle cx="20" cy="10.6" r="1.5" class="fill"></circle><path d="M8 8h5M8 8v5"></path></svg><span class="code">AI·#18</span></div><div class="card-main"><h2 class="card-title" data-i18n="analog-title">Analog Scaling 4–20 mA / 0–10 V</h2><p class="card-desc" data-i18n="analog-desc">Convert loop signal to engineering units and PLC raw counts, with NAMUR NE 43 fault-band check.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="analog-scaling-calculator.html">Open →</a></div></div></div>
 <div class="breaker" data-href="encoder-speed-calculator.html" data-cat="automation"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="15" r="10"></circle><circle cx="15" cy="15" r="3"></circle><path d="M15 5v4M15 21v4M5 15h4M21 15h4M8 8l2.8 2.8M19.2 19.2 22 22M22 8l-2.8 2.8M10.8 19.2 8 22"></path></svg><span class="code">ENC·#19</span></div><div class="card-main"><h2 class="card-title" data-i18n="encoder-title">Encoder Pulse &amp; Line Speed</h2><p class="card-desc" data-i18n="encoder-desc">Counts per revolution, pulse frequency, resolution and line speed from PPR, quadrature, gear ratio and wheel diameter.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="encoder-speed-calculator.html">Open →</a></div></div></div>
@@ -906,7 +906,7 @@ img,svg{max-width:100%}
 <div class="breaker" data-href="pump-head-power-calculator.html" data-cat="fluids"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="18" r="7"></circle><circle cx="12" cy="18" r="2.2"></circle><path d="M17 13V5h6M20 2.5 23 5l-3 2.5"></path><path d="M5 25h14"></path></svg><span class="code">PH·#58</span></div><div class="card-main"><h2 class="card-title" data-i18n="ph-title">Pump Head &amp; Power</h2><p class="card-desc" data-i18n="ph-desc">Total head, hydraulic and shaft power from flow, lift, losses and efficiency.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="pump-head-power-calculator.html">Open →</a></div></div></div>
 <div class="breaker" data-href="valve-cv-calculator.html" data-cat="fluids"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15h6l5-6v12l-5-6zM26 15h-6l-5-6v12l5-6z"></path><path d="M15 9V4M11 4h8"></path></svg><span class="code">CV·#59</span></div><div class="card-main"><h2 class="card-title" data-i18n="valvecv-title">Valve Cv / Kv Sizing</h2><p class="card-desc" data-i18n="valvecv-desc">Liquid and gas control-valve Kv/Cv, rated Kv with margin, DN and opening estimate.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="valve-cv-calculator.html">Open →</a></div></div></div>
 <div class="breaker" data-href="npsh-calculator.html" data-cat="fluids"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24h22M7 24V12h6v12"></path><path d="M13 16h6a4 4 0 1 1 4 4"></path><path d="M7 8h6"></path></svg><span class="code">NPS·#60</span></div><div class="card-main"><h2 class="card-title" data-i18n="npsh-title">NPSH Available vs Required</h2><p class="card-desc" data-i18n="npsh-desc">NPSHa from pressure, vapour pressure, static head and suction losses; margin check.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="npsh-calculator.html">Open →</a></div></div></div>
-<div class="cat-head" data-cat-head="thermal" style="--cat:#a78bfa"><span class="cat-dot"></span><span data-i18n="cat-thermal">🌡 Thermal &amp; Pressure</span><span class="cat-count">4</span><span class="oz-cat-sub">Thermal Expansion · Thin-Wall Pressure Vessel · Heat Conduction (Fourier) — thermal calculation · expansion and insulation</span></div>
+<div class="cat-head" data-cat-head="thermal" style="--cat:#d9b380"><span class="cat-dot"></span><span data-i18n="cat-thermal">🌡 Thermal &amp; Pressure</span><span class="cat-count">4</span><span class="oz-cat-sub">Thermal Expansion · Thin-Wall Pressure Vessel · Heat Conduction (Fourier) — thermal calculation · expansion and insulation</span></div>
 <div class="breaker" data-href="thermal-expansion-calculator.html" data-cat="thermal"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="13" width="16" height="5" rx="1"></rect><path d="M4 9h22M4 9l3-2.5M4 9l3 2.5M26 9l-3-2.5M26 9l-3 2.5"></path><path d="M11 24c-1-2 1-2.5 0-4M16 24c-1-2 1-2.5 0-4M21 24c-1-2 1-2.5 0-4"></path></svg><span class="code">TE·#61</span></div><div class="card-main"><h2 class="card-title" data-i18n="te-title">Thermal Expansion</h2><p class="card-desc" data-i18n="te-desc">Free length change ΔL = α·L·ΔT and fully-restrained thermal stress and force.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="thermal-expansion-calculator.html">Open →</a></div></div></div>
 <div class="breaker" data-href="pressure-vessel-calculator.html" data-cat="thermal"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="22" height="12" rx="6"></rect><path d="M10 9v12M20 9v12"></path><path d="M13 21v3M9 24h8"></path></svg><span class="code">PV·#62</span></div><div class="card-main"><h2 class="card-title" data-i18n="pv-title">Thin-Wall Pressure Vessel</h2><p class="card-desc" data-i18n="pv-desc">Hoop and longitudinal membrane stress, von Mises and screening wall thickness.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="pressure-vessel-calculator.html">Open →</a></div></div></div>
 <div class="breaker" data-href="heat-conduction-calculator.html" data-cat="thermal"><div class="drop"></div><div class="card"><div class="card-icon-col"><svg class="breaker-icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4v22M18 4v22"></path><path d="M4 15h17M17.5 11 21 15l-3.5 4"></path><path d="M7 8c-1-2 1-2.5 0-4M7 25c-1-2 1-2.5 0-4"></path></svg><span class="code">HT·#63</span></div><div class="card-main"><h2 class="card-title" data-i18n="ht-title">Heat Conduction (Fourier)</h2><p class="card-desc" data-i18n="ht-desc">Steady conduction through a flat wall: heat rate, flux and thermal resistance.</p></div><div class="card-foot"><span class="status" data-i18n="status-new">New</span><a class="go" data-i18n="open" href="heat-conduction-calculator.html">Open →</a></div></div></div>
@@ -1335,4 +1335,97 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
     navigator.serviceWorker.register('/sw.js').catch(function(){});
   });
 }
-}catch(e){}})();</script></body></html>
+}catch(e){}})();</script><script data-oz-read="">(function(){
+if(window.__ozRead)return;window.__ozRead=1;
+/* 深浅主题判定：body 背景亮度 */
+try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\\d.]+/g);
+if(m){var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2]);if(L>150)document.documentElement.classList.add('oz-light');}}catch(e){}
+var ZH=/^zh/.test(document.documentElement.lang||'');
+var LIM=ZH?170:340, TARGET=ZH?120:260;
+var REF=/\b(?:(?:CEC|NEC|CSA|CCQ)\s+)?(?:Rule|règle|Table|Tableau|Article)\s+\d+(?:[-.]\d+)?(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\bCSA C22\.[12](?: No\. \d+)?(?![A-Za-z0-9])|\b(?:NFPA|IEEE|IEC|ASHRAE)\s+\d+(?:[-.]\d+)?(?:-\d{4})?(?![A-Za-z0-9])|\bUL\s+\d+[A-Z]?(?:\s+Table\s+\d+(?:\.\d+)?)?(?![A-Za-z0-9])|\bNEMA\s+[A-Z0-9][A-Z0-9-]*(?![A-Za-z0-9])|\b(?:CEC|NEC)\s+\d{2,3}[-.]\d+(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\b\d{3}\.\d+\([A-Z]\)(?:\(\d+\))?(?![A-Za-z0-9])|\b\d{2}-\d{3}(?:\(\d+\))?(?![A-Za-z0-9])|(?:规则|表)\s*\d+(?:[-.]\d+)?(?![A-Za-z0-9])/gi;
+var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,A:1,BUTTON:1,LABEL:1,OPTION:1,TEXTAREA:1,INPUT:1,SELECT:1,SVG:1};
+function highlight(root){
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentElement;while(p&&p!==root){if(SKIP[p.tagName]||p.classList.contains('oz-ref'))return NodeFilter.FILTER_REJECT;p=p.parentElement;}
+    return /\\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    REF.lastIndex=0;if(!REF.test(n.nodeValue))return;REF.lastIndex=0;
+    var frag=document.createDocumentFragment(),last=0,mm;
+    while((mm=REF.exec(n.nodeValue))){
+      if(mm.index>last)frag.appendChild(document.createTextNode(n.nodeValue.slice(last,mm.index)));
+      var s=document.createElement('span');s.className='oz-ref';s.textContent=mm[0];frag.appendChild(s);
+      last=mm.index+mm[0].length;
+    }
+    if(last<n.nodeValue.length)frag.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+    n.parentNode.replaceChild(frag,n);
+  });
+}
+function sentences(t){
+  /* 保护小数点与常见缩写，避免误拆 */
+  var p=t.replace(/(\\d)\\.(\\d)/g,'$1\\u0001$2').replace(/\\b(e\\.g|i\\.e|p\\. ex|approx|fig|No|UL|vs)\\./gi,'$1\\u0001');
+  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\\]]*\\s*|[^.!?。！？;；]+$/g)||[p];
+  return parts.map(function(s){return s.replace(/\\u0001/g,'.').trim();}).filter(Boolean);
+}
+function chunks(t){
+  var ss=sentences(t),out=[],cur='';
+  ss.forEach(function(s){
+    if(cur&&(cur.length+s.length+1)>TARGET){out.push(cur);cur=s;}
+    else cur=cur?cur+' '+s:s;
+  });
+  if(cur)out.push(cur);
+  return out;
+}
+var SEL='p,li,div.note,div.expl,div.footnote,div.disclaimer,div.top-disclaimer,div.code-note,div.oz-code-note,div.callout,div.hint,div.footer-note,blockquote';
+function process(root){
+  (root.querySelectorAll?root.querySelectorAll(SEL):[]).forEach(function(el){
+    if(el.dataset.ozRead||el.closest('table,nav,header,.oz-langbar'))return;
+    var t=(el.textContent||'').replace(/\\s+/g,' ').trim();
+    if(!t)return;
+    /* 引用块：出处/依据类段落 */
+    if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)\s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
+      el.classList.add('oz-cite-block');
+    /* 规范层级标注：(1) Subrule / (a) Item / (i) 次级；Informational Note 斜体 */
+    if(/^\(\d+\)/.test(t))el.classList.add('oz-sub1');
+    else if(/^\([a-z]\)/.test(t))el.classList.add('oz-sub2');
+    else if(/^\((?:i{1,3}|iv|v)\)/.test(t))el.classList.add('oz-sub3');
+    if(/^(Informational Note|Note informative|Nota informativa|信息性注释)/i.test(t))el.classList.add('oz-infonote');
+    var plainOnly=!el.querySelector(':scope > :not(br)');
+    if(t.length>LIM&&plainOnly&&!el.classList.contains('callout')){
+      var cs=chunks(t);
+      if(cs.length>1){
+        el.dataset.ozRead='split';
+        if(el.tagName==='LI'){
+          el.textContent='';
+          cs.forEach(function(c){var s=document.createElement('span');s.className='oz-split-in';s.textContent=c;el.appendChild(s);});
+        }else{
+          var frag=document.createDocumentFragment();
+          cs.forEach(function(c,i){
+            var n=el.cloneNode(false);
+            if(i)n.removeAttribute('id');
+            Array.from(n.attributes).forEach(function(a){if(a.name.indexOf('data-')===0)n.removeAttribute(a.name);});n.classList.remove('oz-cite-block');
+            n.classList.add('oz-split');n.dataset.ozRead='split';
+            n.textContent=c;if(i&&!ZH)frag.appendChild(document.createTextNode(' '));frag.appendChild(n);
+          });
+          if(el.classList.contains('oz-cite-block')){var w=document.createElement('div');w.className='oz-cite-block';w.appendChild(frag);el.replaceWith(w);}else el.replaceWith(frag);
+          return;
+        }
+      }
+    }
+    el.dataset.ozRead='1';
+  });
+  document.querySelectorAll(SEL).forEach(function(el){if(!el.closest('table,nav,header'))highlight(el);});
+  document.querySelectorAll('table').forEach(function(tb){
+    var cap=tb.querySelector('caption');
+    if(cap&&/^(Table|Tableau|Tabla|表)\s*\d/i.test(cap.textContent.trim()))tb.classList.add('oz-booktabs');
+  });
+}
+function run(){try{process(document);}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+var timer=null;
+new MutationObserver(function(ms){
+  var need=false;
+  ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&!(n.classList&&n.classList.contains('oz-ref')))need=true;});});
+  if(!need)return;clearTimeout(timer);timer=setTimeout(run,120);
+}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script></body></html>
