@@ -21,6 +21,10 @@ a.setAttribute('href',p+u.search+u.hash);};
 var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script><script data-oz-embed-guard="">(function(){try{if(!new URLSearchParams(location.search).has('embed'))return;document.documentElement.classList.add('oz-embed');window.__ozEmbedMode=1;
+/* sandbox 不给同源权限时 storage 访问抛 SecurityError：装内存 shim，
+   autosave/收藏等降级为会话内有效，页面不白屏、未守卫写入不抛错（Sam 门禁B-1） */
+['localStorage','sessionStorage'].forEach(function(k){try{window[k].getItem('__oz_probe__');}catch(e){var m={};var shim={getItem:function(x){return Object.prototype.hasOwnProperty.call(m,x)?m[x]:null;},setItem:function(x,v){m[x]=String(v);},removeItem:function(x){delete m[x];},clear:function(){m={};},key:function(i){return Object.keys(m)[i]||null;}};Object.defineProperty(shim,'length',{get:function(){return Object.keys(m).length;}});try{Object.defineProperty(window,k,{value:shim,configurable:true});}catch(e2){}}});
 }catch(e){}})();</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ATS vs transferencia manual Kirk key: ¿cuál para alimentadores de emergencia? | OhmZone</title><meta name="description" content="Un interruptor de transferencia automática mueve la carga sin personal; un esquema manual con llaves Kirk solo la mueve cuando un operador lo hace deliberadamente.">
 <link rel="canonical" href="https://www.ohmzone.space/es/guide-ats-vs-kirk-key.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/guide-ats-vs-kirk-key.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/guide-ats-vs-kirk-key.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/guide-ats-vs-kirk-key.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/guide-ats-vs-kirk-key.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/guide-ats-vs-kirk-key.html">
@@ -31,18 +35,18 @@ if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(functio
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:#102a43;color:#fff;flex-wrap:wrap}
 header a{color:#fff;text-decoration:none;font-weight:700}.lang button{background:transparent;color:#dbe7f3;border:1px solid #486581;border-radius:6px;padding:4px 10px;cursor:pointer;margin-left:4px}
 .lang button.active{background:#f0b429;color:#102a43;border-color:#f0b429;font-weight:700}
-main{max-width:920px;margin:0 auto;padding:20px 16px 48px}h1{font-size:1.7rem;line-height:1.25;margin:.4em 0}
+main{max-width:920px;margin:0 auto;padding:20px 16px 48px}h1{font-size:1.875rem;line-height:1.25;margin:.4em 0}
 .card{background:#fff;border:1px solid #d9e2ec;border-radius:12px;padding:18px;margin:16px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-label{display:block;font-size:.88rem;font-weight:600}input,select{width:100%;padding:9px;margin-top:4px;border:1px solid #bcccdc;border-radius:8px;font-size:1rem}
+label{display:block;font-size:0.875rem;font-weight:600}input,select{width:100%;padding:9px;margin-top:4px;border:1px solid #bcccdc;border-radius:8px;font-size:1rem}
 button.calc{background:#b7791f;color:#fff;border:0;border-radius:8px;padding:11px 22px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:14px}
 #result{margin-top:14px;background:#eef4ea;border:1px solid #b7d3a8;border-radius:8px;padding:12px 14px;white-space:pre-line;font-variant-numeric:tabular-nums}
-#result.warn{background:#fdf0ec;border-color:#e5a58f}table{width:100%;border-collapse:collapse;font-size:.92rem}
+#result.warn{background:#fdf0ec;border-color:#e5a58f}table{width:100%;border-collapse:collapse;font-size:1rem}
 th,td{border:1px solid #d9e2ec;padding:7px 9px;text-align:left}th{background:#eaf0f6}
 details{border-top:1px solid #e3eaf1;padding:10px 0}summary{font-weight:700;cursor:pointer}
 .rel a{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid #bcccdc;border-radius:999px;color:#0b4f71;text-decoration:none;background:#fff}
-.mono{font-family:ui-monospace,Consolas,monospace}.small{font-size:.88rem;color:#486581}
-@media(max-width:560px){h1{font-size:1.35rem}}</style><meta property="og:description" content="Un interruptor de transferencia automática mueve la carga sin personal; un esquema manual con llaves Kirk solo la mueve cuando un operador lo hace deliberadamente."><meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}body{position:relative}.oz-back{position:absolute!important;top:10px;left:12px;z-index:999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,.92);border:1px solid #234261;border-radius:14px;padding:6px 12px;text-decoration:none;white-space:nowrap}.oz-langbar{position:absolute!important;top:10px;right:12px;z-index:999;background:rgba(15,32,54,.92);border:1px solid #2f5678;border-radius:16px;padding:3px;white-space:nowrap}body.oz-navpad{padding-top:54px!important}svg,img,canvas{max-width:100%}svg{height:auto}@media(max-width:760px){.oz-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}button,input,select{min-height:36px}}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><script type="application/ld+json" data-oz-structured="faq">{"@context":"https://schema.org","@type":"FAQPage","url":"https://www.ohmzone.space/es/guide-ats-vs-kirk-key.html","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Cumple Kirk key los requisitos de sistemas de emergencia?","acceptedAnswer":{"@type":"Answer","text":"Solo donde el código y la autoridad aceptan transferencia manual para esa clase de carga."}},{"@type":"Question","name":"¿Qué previene la secuencia de llaves?","acceptedAnswer":{"@type":"Answer","text":"Cerrar ambos interruptores fuente a la vez: una llave queda atrapada hasta que su interruptor abre."}},{"@type":"Question","name":"¿Se pueden combinar?","acceptedAnswer":{"@type":"Answer","text":"Sí: ATS para seguridad de personas y derivaciones Kirk key en CCM es un diseño en capas común."}}]}</script><link rel="manifest" href="/manifest-es.json"><meta name="theme-color" content="#0a1728"><link rel="apple-touch-icon" href="/icon-180.png"><style data-oz-retention-style="">
+.mono{font-family:ui-monospace,Consolas,monospace}.small{font-size:0.875rem;color:#486581}
+@media(max-width:560px){h1{font-size:1.375rem}}</style><meta property="og:description" content="Un interruptor de transferencia automática mueve la carga sin personal; un esquema manual con llaves Kirk solo la mueve cuando un operador lo hace deliberadamente."><meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}body{position:relative}.oz-back{position:absolute!important;top:10px;left:12px;z-index:999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,.92);border:1px solid #234261;border-radius:14px;padding:6px 12px;text-decoration:none;white-space:nowrap}.oz-langbar{position:absolute!important;top:10px;right:12px;z-index:999;background:rgba(15,32,54,.92);border:1px solid #2f5678;border-radius:16px;padding:3px;white-space:nowrap}body.oz-navpad{padding-top:54px!important}svg,img,canvas{max-width:100%}svg{height:auto}@media(max-width:760px){.oz-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}button,input,select{min-height:36px}}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;min-height:44px;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite .oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><script type="application/ld+json" data-oz-structured="faq">{"@context":"https://schema.org","@type":"FAQPage","url":"https://www.ohmzone.space/es/guide-ats-vs-kirk-key.html","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Cumple Kirk key los requisitos de sistemas de emergencia?","acceptedAnswer":{"@type":"Answer","text":"Solo donde el código y la autoridad aceptan transferencia manual para esa clase de carga."}},{"@type":"Question","name":"¿Qué previene la secuencia de llaves?","acceptedAnswer":{"@type":"Answer","text":"Cerrar ambos interruptores fuente a la vez: una llave queda atrapada hasta que su interruptor abre."}},{"@type":"Question","name":"¿Se pueden combinar?","acceptedAnswer":{"@type":"Answer","text":"Sí: ATS para seguridad de personas y derivaciones Kirk key en CCM es un diseño en capas común."}}]}</script><link rel="manifest" href="/manifest-es.json"><meta name="theme-color" content="#0a1728"><link rel="apple-touch-icon" href="/icon-180.png"><style data-oz-retention-style="">
 .oz-favbar{margin:10px 0 4px}
 .oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
 .oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
@@ -60,37 +64,337 @@ details{border-top:1px solid #e3eaf1;padding:10px 0}summary{font-weight:700;curs
 .oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
 .oz-ret-install{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
 @media (max-width:680px){.oz-fav-btn,.oz-ret-chip{font-size:12px;padding:6px 12px}}
-</style><style data-oz-read-style="">a:where(:link){color:#0b5fa5}a:where(:visited){color:#0b4f7a}a:where(:hover){color:#084a7d;text-decoration:underline;text-underline-offset:2px}a:where(:active){color:#0e6b6b}a:where(:focus-visible){outline:2px solid #0b5fa5;outline-offset:2px;border-radius:2px}.oz-links a:link,nav.seo-related a:link,.oz-cite a:link{color:#0b5fa5}.oz-links a:visited,nav.seo-related a:visited,.oz-cite a:visited{color:#0b4f7a}.oz-links a:hover,nav.seo-related a:hover,.oz-cite a:hover{color:#084a7d;text-decoration:underline;text-underline-offset:2px}::selection{background:#cfe6f5;color:#102a43}input::placeholder,textarea::placeholder{color:#5a6b7c;opacity:1}html{scrollbar-color:#9db8cc #eef3f7}:where(button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #0b5fa5;outline-offset:2px}@media print{a:link,a:visited{color:#0b4f7a}}.oz-ref{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:1em;font-weight:700;color:#9fd0ff;white-space:nowrap}html.oz-light .oz-ref{color:#0b4f7a}.oz-cite-block{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:.97em;line-height:1.6;color:#d6dee8;background:#171e29;border:1px solid #2b3a4d;border-left:3px solid #5ea8d3;padding:12px 16px;border-radius:2px;text-align:justify;hyphens:auto}html.oz-light .oz-cite-block{color:#1f2937;background:#fbfaf7;border-color:#d8d2c4;border-left-color:#0b5fa5}.oz-cite-block p,.oz-cite-block li{line-height:1.6}.oz-cite-block .oz-hang{padding-left:1.6em;text-indent:-1.6em}.oz-cite-block .oz-sub1{padding-left:1.6em}.oz-cite-block .oz-sub2{padding-left:3.2em}.oz-cite-block .oz-sub3{padding-left:4.8em}.oz-infonote{font-style:italic;font-size:.92em}.oz-cite-block table,table.oz-booktabs{border-collapse:collapse;border-top:2px solid currentColor;border-bottom:2px solid currentColor;background:transparent}.oz-cite-block th,table.oz-booktabs th{border-bottom:1px solid currentColor;font-weight:700;text-align:left;padding:4px 8px;background:transparent}.oz-cite-block td,table.oz-booktabs td{border:none;padding:3px 8px;background:transparent}.oz-cite-block caption,table.oz-booktabs caption{font-weight:700;text-align:left;padding:4px 0;caption-side:top}@media(max-width:760px){.oz-cite-block{text-align:left;hyphens:none}}.oz-split{line-height:1.68!important}.oz-split{border:none!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}.oz-split+.oz-split{margin-top:max(.6em,10px)!important}main p,main li,article p,article li,section p,section li{line-height:1.68}li>.oz-split-in{display:block;line-height:1.68}li>.oz-split-in+.oz-split-in{margin-top:.5em}@media(max-width:760px){.oz-cite-block{padding:8px 10px}}@media print{.oz-ref{background:none;border:none;padding:0}}</style><style data-oz-lv-style="">
-.oz-favbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.oz-lv{display:inline-flex;align-items:center;gap:10px;height:32px;padding:0 12px;border-radius:999px;
- background:rgba(255,255,255,.045);border:1px solid rgba(168,182,198,.22);
- box-shadow:0 1px 6px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.06);
- backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
- font-family:'Inter',system-ui,sans-serif;font-size:12.5px;line-height:1;color:#a8b6c6}
-.oz-lv-like{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:4px 2px;margin:-4px -2px;
- cursor:pointer;color:inherit;font:inherit;border-radius:999px}
-.oz-lv-like:focus-visible{outline:2px solid #5ec8c0;outline-offset:2px}
-.oz-lv-heart{width:16px;height:16px;flex:none;fill:none;stroke:#a8b6c6;stroke-width:1.6;stroke-linejoin:round;
- transition:stroke .25s ease,filter .25s ease,transform .25s ease}
-.oz-lv-like:hover .oz-lv-heart{stroke:#fb9aab;transform:scale(1.12)}
-.oz-lv-like[aria-pressed="true"] .oz-lv-heart{fill:url(#oz-lv-grad);stroke:#fb7185;
- filter:drop-shadow(0 0 5px rgba(244,63,94,.45))}
-.oz-lv-like.oz-lv-pop .oz-lv-heart{animation:oz-lv-pop .45s cubic-bezier(.2,2.2,.4,1)}
-@keyframes oz-lv-pop{0%{transform:scale(.7)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.oz-lv-like.oz-lv-pop .oz-lv-heart{animation:none}.oz-lv-heart{transition:none}}
-.oz-lv-num{font-variant-numeric:tabular-nums;letter-spacing:.01em;min-width:1ch;opacity:0;transition:opacity .4s ease}
-.oz-lv-num.oz-lv-on{opacity:1}
-.oz-lv-sep{width:1px;height:14px;background:rgba(168,182,198,.25)}
-.oz-lv-views{display:inline-flex;align-items:center;gap:6px}
-.oz-lv-eye{width:16px;height:16px;flex:none;fill:none;stroke:#8fa3bb;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-@media (prefers-color-scheme:light){
- .oz-lv{background:rgba(15,40,70,.04);border-color:rgba(15,40,70,.14);color:#4b5b6e;box-shadow:0 1px 5px rgba(15,40,70,.08),inset 0 1px 0 rgba(255,255,255,.7)}
- .oz-lv-heart{stroke:#64798f}.oz-lv-eye{stroke:#64798f}.oz-lv-sep{background:rgba(15,40,70,.16)}}
-</style></head>
-<body data-engine="guide" data-slug="guide-ats-vs-kirk-key" class="oz-navpad">
+</style><style data-oz-read-style="">a:where(:link){color:#0b5fa5}a:where(:visited){color:#0b4f7a}a:where(:hover){color:#084a7d;text-decoration:underline;text-underline-offset:2px}a:where(:active){color:#0e6b6b}a:where(:focus-visible){outline:2px solid #0b5fa5;outline-offset:2px;border-radius:2px}.oz-links a:link,nav.seo-related a:link,.oz-cite a:link{color:#0b5fa5}.oz-links a:visited,nav.seo-related a:visited,.oz-cite a:visited{color:#0b4f7a}.oz-links a:hover,nav.seo-related a:hover,.oz-cite a:hover{color:#084a7d;text-decoration:underline;text-underline-offset:2px}::selection{background:#cfe6f5;color:#102a43}input::placeholder,textarea::placeholder{color:#5a6b7c;opacity:1}html{scrollbar-color:#9db8cc #eef3f7}:where(button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #0b5fa5;outline-offset:2px}@media print{a:link,a:visited{color:#0b4f7a}}.oz-ref{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:1em;font-weight:700;color:#9fd0ff;white-space:nowrap}html.oz-light .oz-ref{color:#0b4f7a}.oz-cite-block{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:.97em;line-height:1.6;color:#d6dee8;background:#171e29;border:1px solid #2b3a4d;border-left:3px solid #5ea8d3;padding:12px 16px;border-radius:2px;text-align:left;hyphens:none}html.oz-light .oz-cite-block{color:#1f2937;background:#fbfaf7;border-color:#d8d2c4;border-left-color:#0b5fa5}.oz-cite-block p,.oz-cite-block li{line-height:1.6;text-align:left}.oz-split,li>.oz-split-in{text-align:left}.oz-cite-block .oz-hang{padding-left:1.6em;text-indent:-1.6em}.oz-cite-block .oz-sub1{padding-left:1.6em}.oz-cite-block .oz-sub2{padding-left:3.2em}.oz-cite-block .oz-sub3{padding-left:4.8em}.oz-infonote{font-style:italic;font-size:.92em}.oz-cite-block table,table.oz-booktabs{border-collapse:collapse;border-top:2px solid currentColor;border-bottom:2px solid currentColor;background:transparent}.oz-cite-block th,table.oz-booktabs th{border-bottom:1px solid currentColor;font-weight:700;text-align:left;padding:4px 8px;background:transparent}.oz-cite-block td,table.oz-booktabs td{border:none;padding:3px 8px;background:transparent}.oz-cite-block caption,table.oz-booktabs caption{font-weight:700;text-align:left;padding:4px 0;caption-side:top}@media(max-width:760px){.oz-cite-block{text-align:left;hyphens:none}}.oz-split{line-height:1.68!important}.oz-split{border:none!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}.oz-split+.oz-split{margin-top:max(.6em,10px)!important}main p,main li,article p,article li,section p,section li{line-height:1.68}li>.oz-split-in{display:block;line-height:1.68}li>.oz-split-in+.oz-split-in{margin-top:.5em}@media(max-width:760px){.oz-cite-block{padding:8px 10px}}@media print{.oz-ref{background:none;border:none;padding:0}}</style><style data-oz-type-style="">
+/* OhmZone type+color tokens 2026-12-24 — 30/22/18/16/14/12, one ladder only */
+:root{
+ --oz-fs-display:30px;--oz-fs-section:22px;--oz-fs-card:18px;
+ --oz-fs-body:16px;--oz-fs-label:14px;--oz-fs-small:12px;
+ --oz-font-sans:'Inter','IBM Plex Sans',system-ui,-apple-system,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+ --oz-font-display:'Space Grotesk','Inter','IBM Plex Sans',system-ui,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+ --oz-font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Noto Sans SC','Microsoft YaHei',monospace;
+ --oz-c-bg:#10151d;--oz-c-panel:#161e29;--oz-c-panel2:#1b2534;--oz-c-border:#2c3a4d;
+ --oz-c-title:#f2f5fa;--oz-c-body:#d6dee8;--oz-c-secondary:#a8b6c6;--oz-c-weak:#8fa3b8;
+ --oz-c-link:#7fc4e8;--oz-c-visited:#9db8cc;--oz-c-accent:#5ec8c0;--oz-c-warm:#d9b380;
+ --oz-c-ok:#7fd8a4;--oz-c-warn:#f2c94c;--oz-c-danger:#f08a80;--oz-c-value:#f2f5fa;
+ --oz-c-input-bg:#0d131c;--oz-c-chip-bg:#1b2534;--oz-c-chip-on:#5ec8c0;--oz-c-on-accent:#0b2b28;
+ --oz-svg-line:#7fc4e8;--oz-svg-fill:#1b2534;--oz-svg-label:#a8b6c6;--oz-svg-value:#f2f5fa;--oz-svg-tag:#f2f5fa;
+}
+body{font-size:var(--oz-fs-body);line-height:1.6;text-align:left;font-variant-numeric:tabular-nums}
+h1{font-size:var(--oz-fs-display);line-height:1.15}
+h2{font-size:var(--oz-fs-section);line-height:1.25}
+h3{font-size:var(--oz-fs-card);line-height:1.35}
+input,select,textarea{font-size:var(--oz-fs-body)}
+small,.field-hint,footer{font-size:var(--oz-fs-small)}
+.sld-tag{font-size:17px}.sld-value{font-size:14px}.sld-label{font-size:12px}
+.diagram-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.diagram-wrap svg{min-width:600px}}
+@media(max-width:560px){:root{--oz-fs-display:26px;--oz-fs-section:20px}input,select,textarea{font-size:16px}}
+</style><style data-oz-design="">/* OhmZone color tokens — definition fragment, 2026-12-24 (小影)
+   Status: local definition only, NOT pushed, not yet wired into the site.
+   Pair with type scale 30/22/18/16/14/12. No purple, no neon, no pure #000/#fff text.
+   Contrast verified by contrast-check.py in this folder (111 pairs, 0 FAIL).
+   Usage: dark is default (:root). Light pages add data-theme="light" on <html>.
+   Print forces the light/print palette. Inline SVG should use these vars
+   (fill="var(--oz-c-svg-line)" etc.) so diagrams follow the theme. */
+
+:root {
+  color-scheme: dark;
+
+  /* surfaces */
+  --oz-c-bg: #10151d;               /* page background */
+  --oz-c-panel: #171e29;            /* card / panel */
+  --oz-c-panel-hover: #1c2533;      /* card hover, raised row */
+  --oz-c-inset: #131a24;            /* inset well, code block, table stripe */
+  --oz-c-input-bg: #0d1219;         /* input / select / textarea */
+  --oz-c-border: #2a3545;           /* decorative divider / card outline */
+  --oz-c-border-strong: #3a4a5f;    /* emphasised outline, scrollbar thumb */
+  --oz-c-control-border: #5a6f87;   /* input/button/chip boundary (>=3:1) */
+
+  /* text */
+  --oz-c-text: #d6dee8;             /* body 16px — 13.49:1 on bg (AAA) */
+  --oz-c-text-secondary: #a8b6c6;   /* captions, table cells — 8.87:1 */
+  --oz-c-text-muted: #93a5ba;       /* footnotes, meta — 7.26:1, never body */
+  --oz-c-heading: #f2f5fa;          /* 30/22/18 titles — 16.75:1 */
+  --oz-c-accent: #5ec8c0;           /* soft teal: key result, active, brand mark */
+  --oz-c-category-heat: #d9b380;    /* thermal category eyebrow only */
+
+  /* links — visited is grey-blue, NEVER browser-default purple */
+  --oz-c-link: #7fc4e8;
+  --oz-c-link-visited: #9db8cc;
+  --oz-c-link-hover: #a5dcf5;
+  --oz-c-link-active: #5ec8c0;
+  --oz-c-focus: #7fc4e8;
+
+  /* quote / standards citation */
+  --oz-c-quote-text: #9fd0ff;
+  --oz-c-quote-label: #7fc4e8;
+  --oz-c-quote-bg: #16222e;
+
+  /* status — text + tinted bg pairs, always with icon/word, never color alone */
+  --oz-c-success: #7ed3a0;  --oz-c-success-bg: #14291e;
+  --oz-c-warning: #f5c97b;  --oz-c-warning-bg: #2b2210;
+  --oz-c-danger: #f2a0a0;   --oz-c-danger-bg: #2e1a1a;
+  --oz-c-info: #7fc4e8;     --oz-c-info-bg: #16222e;
+
+  /* numeric */
+  --oz-c-value: #f2f5fa;            /* result / input value (tabular-nums) */
+  --oz-c-value-accent: #5ec8c0;     /* the one key result per card */
+  --oz-c-unit: #a8b6c6;             /* unit, one type step smaller than value */
+
+  /* form states */
+  --oz-c-placeholder: #8fa3b8;      /* 7.25:1 on input-bg */
+  --oz-c-disabled-text: #7a8ba0;
+  --oz-c-disabled-bg: #1a232f;
+
+  /* buttons */
+  --oz-c-btn-primary-bg: #5ec8c0;
+  --oz-c-btn-primary-bg-hover: #7ad6cf;
+  --oz-c-btn-primary-bg-active: #4ab5ac;
+  --oz-c-btn-primary-text: #0a2226;
+  --oz-c-btn-secondary-bg: #1a232f;
+  --oz-c-btn-secondary-bg-hover: #222e3e;
+  --oz-c-btn-secondary-text: #d6dee8;
+
+  /* chips / segmented */
+  --oz-c-chip-bg: #1a232f;
+  --oz-c-chip-text: #a8b6c6;
+  --oz-c-chip-selected-bg: #173a3d;
+  --oz-c-chip-selected-text: #a5e8e2;
+  --oz-c-chip-selected-border: #5ec8c0;
+
+  /* selection */
+  --oz-c-selection-bg: #1d4e6b;
+  --oz-c-selection-text: #f2f5fa;
+
+  /* SVG diagrams */
+  --oz-c-svg-bg: #121922;
+  --oz-c-svg-line: #c7d3e0;         /* main stroke / conductor / axis */
+  --oz-c-svg-line-secondary: #8fa3b8;
+  --oz-c-svg-grid: #2a3545;         /* decorative gridlines only */
+  --oz-c-svg-fill: #1c2735;         /* equipment / box fill */
+  --oz-c-svg-fill-accent: #173a3d;  /* highlighted equipment */
+  --oz-c-svg-fill-warm: #2b2210;    /* heat / warning zone */
+  --oz-c-svg-label: #a8b6c6;
+  --oz-c-svg-tag: #d6dee8;
+  --oz-c-svg-value: #f2f5fa;
+  --oz-c-svg-series-1: #5ec8c0;     /* teal  — solid */
+  --oz-c-svg-series-2: #7fc4e8;     /* blue  — dashed */
+  --oz-c-svg-series-3: #d9b380;     /* sand  — dotted */
+  --oz-c-svg-series-4: #e8a87c;     /* apricot — dash-dot */
+  --oz-c-svg-series-5: #7ed3a0;     /* green — solid + marker */
+  --oz-c-svg-series-6: #c7d3e0;     /* grey  — dashed + marker */
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --oz-c-bg: #f7f8fa;
+  --oz-c-panel: #ffffff;
+  --oz-c-panel-hover: #f1f5f9;
+  --oz-c-inset: #eef2f6;
+  --oz-c-input-bg: #ffffff;
+  --oz-c-border: #cbd5e1;
+  --oz-c-border-strong: #94a3b8;
+  --oz-c-control-border: #64748b;
+
+  --oz-c-text: #1f2937;             /* 13.81:1 on bg (AAA) */
+  --oz-c-text-secondary: #4b5563;   /* 7.11:1 */
+  --oz-c-text-muted: #5a6b7c;       /* 5.16:1 */
+  --oz-c-heading: #111827;
+  --oz-c-accent: #0f766e;
+  --oz-c-category-heat: #b45309;
+
+  --oz-c-link: #0b5fa5;
+  --oz-c-link-visited: #0b4f7a;
+  --oz-c-link-hover: #084a7d;
+  --oz-c-link-active: #0e7490;
+  --oz-c-focus: #0b5fa5;
+
+  --oz-c-quote-text: #0b4f7a;
+  --oz-c-quote-label: #0b4f7a;
+  --oz-c-quote-bg: #eef4f8;
+
+  --oz-c-success: #166534;  --oz-c-success-bg: #dcfce7;
+  --oz-c-warning: #92400e;  --oz-c-warning-bg: #fef3c7;
+  --oz-c-danger: #991b1b;   --oz-c-danger-bg: #fee2e2;
+  --oz-c-info: #0b5fa5;     --oz-c-info-bg: #e0f2fe;
+
+  --oz-c-value: #111827;
+  --oz-c-value-accent: #0f766e;
+  --oz-c-unit: #4b5563;
+
+  --oz-c-placeholder: #5a6b7c;
+  --oz-c-disabled-text: #7a8ba0;
+  --oz-c-disabled-bg: #eef2f6;
+
+  --oz-c-btn-primary-bg: #0f766e;
+  --oz-c-btn-primary-bg-hover: #115e59;
+  --oz-c-btn-primary-bg-active: #115e59;
+  --oz-c-btn-primary-text: #ffffff;
+  --oz-c-btn-secondary-bg: #eef2f6;
+  --oz-c-btn-secondary-bg-hover: #e2e8f0;
+  --oz-c-btn-secondary-text: #1f2937;
+
+  --oz-c-chip-bg: #eef2f6;
+  --oz-c-chip-text: #4b5563;
+  --oz-c-chip-selected-bg: #d7f0ec;
+  --oz-c-chip-selected-text: #0f4c4c;
+  --oz-c-chip-selected-border: #0f766e;
+
+  --oz-c-selection-bg: #cfe6f5;
+  --oz-c-selection-text: #102a43;
+
+  --oz-c-svg-bg: #ffffff;
+  --oz-c-svg-line: #334155;
+  --oz-c-svg-line-secondary: #64748b;
+  --oz-c-svg-grid: #e2e8f0;
+  --oz-c-svg-fill: #eef2f6;
+  --oz-c-svg-fill-accent: #d7f0ec;
+  --oz-c-svg-fill-warm: #fef3c7;
+  --oz-c-svg-label: #4b5563;
+  --oz-c-svg-tag: #1f2937;
+  --oz-c-svg-value: #111827;
+  --oz-c-svg-series-1: #0f766e;
+  --oz-c-svg-series-2: #0b5fa5;
+  --oz-c-svg-series-3: #b45309;
+  --oz-c-svg-series-4: #c2410c;
+  --oz-c-svg-series-5: #166534;
+  --oz-c-svg-series-6: #475569;
+}
+
+/* Base rules that must ship with the tokens (browser-default purple lesson,
+   2026-12-24): every link state, selection, placeholder, focus ring. */
+a:where(:link) { color: var(--oz-c-link); }
+a:where(:visited) { color: var(--oz-c-link-visited); }
+a:where(:hover) { color: var(--oz-c-link-hover); text-decoration: underline; }
+a:where(:active) { color: var(--oz-c-link-active); }
+::selection { background: var(--oz-c-selection-bg); color: var(--oz-c-selection-text); }
+::placeholder { color: var(--oz-c-placeholder); opacity: 1; }
+:focus-visible { outline: 2px solid var(--oz-c-focus); outline-offset: 2px; }
+:disabled { color: var(--oz-c-disabled-text); background: var(--oz-c-disabled-bg); }
+
+/* Print: force light palette, white paper, no dark fills. */
+@media print {
+  :root {
+    --oz-c-bg: #ffffff;
+    --oz-c-panel: #ffffff;
+    --oz-c-panel-hover: #ffffff;
+    --oz-c-inset: #ffffff;
+    --oz-c-input-bg: #ffffff;
+    --oz-c-border: #64748b;
+    --oz-c-border-strong: #64748b;
+    --oz-c-control-border: #64748b;
+    --oz-c-text: #111827;
+    --oz-c-text-secondary: #374151;
+    --oz-c-text-muted: #374151;
+    --oz-c-heading: #111827;
+    --oz-c-accent: #0f766e;
+    --oz-c-link: #0b4f7a;
+    --oz-c-link-visited: #0b4f7a;
+    --oz-c-quote-text: #0b4f7a;
+    --oz-c-quote-bg: #ffffff;
+    --oz-c-success-bg: #ffffff;
+    --oz-c-warning-bg: #ffffff;
+    --oz-c-danger-bg: #ffffff;
+    --oz-c-info-bg: #ffffff;
+    --oz-c-value: #111827;
+    --oz-c-value-accent: #0f766e;
+    --oz-c-unit: #374151;
+    --oz-c-svg-bg: #ffffff;
+    --oz-c-svg-line: #334155;
+    --oz-c-svg-line-secondary: #64748b;
+    --oz-c-svg-grid: #cbd5e1;
+    --oz-c-svg-fill: #ffffff;
+    --oz-c-svg-fill-accent: #ffffff;
+    --oz-c-svg-fill-warm: #ffffff;
+    --oz-c-svg-label: #374151;
+    --oz-c-svg-tag: #111827;
+    --oz-c-svg-value: #111827;
+    --oz-c-svg-series-1: #0f766e;
+    --oz-c-svg-series-2: #0b5fa5;
+    --oz-c-svg-series-3: #b45309;
+    --oz-c-svg-series-4: #c2410c;
+    --oz-c-svg-series-5: #166534;
+    --oz-c-svg-series-6: #475569;
+  }
+  a { text-decoration: underline; }
+}
+
+/* OhmZone 双端阅读模板 token（2026-12-24 定稿，本地未推送）
+   断点只许 1024/768/480；字号 30/22/18/16/14/12，手机 26/20/18/16/14/12 */
+:root{
+  --oz-max:1120px; --oz-read:720px; --oz-lede:680px; --oz-list-max:960px;
+  --oz-pad-x:32px; --oz-pad-top:40px; --oz-pad-bottom:80px;
+  --oz-gap-section:48px; --oz-gap-col:32px; --oz-card-pad:24px; --oz-row-gap:16px;
+  --oz-fs-display:30px; --oz-fs-section:22px; --oz-fs-card:18px;
+  --oz-fs-body:16px; --oz-fs-label:14px; --oz-fs-small:12px;
+  --oz-lh-body:1.65; --oz-lh-title:1.25; --oz-lh-table:1.45;
+  --oz-r-card:16px; --oz-r-control:12px; --oz-r-chip:10px; --oz-r-pill:999px;
+  --oz-nav-h:64px; --oz-input-h:48px; --oz-btn-h:48px; --oz-touch:44px;
+  --oz-rail:64px; --oz-scroll-margin:80px;
+}
+.oz-wrap{max-width:var(--oz-max);margin:0 auto;padding:var(--oz-pad-top) var(--oz-pad-x) var(--oz-pad-bottom)}
+.oz-read{max-width:var(--oz-read)} .oz-lede{max-width:var(--oz-lede)}
+.oz-cols{display:grid;grid-template-columns:minmax(360px,5fr) minmax(400px,6fr);gap:var(--oz-gap-col);align-items:start}
+.oz-result-col{position:sticky;top:88px}
+.oz-field{display:grid;grid-template-columns:180px 1fr 72px;gap:12px;align-items:center;margin-bottom:var(--oz-row-gap)}
+.oz-field .oz-unit{white-space:nowrap}
+.oz-btn-primary{height:var(--oz-btn-h);min-width:var(--oz-touch)}
+.oz-table-scroll{overflow-x:auto} .oz-table-scroll table{min-width:640px;font-size:14px;line-height:var(--oz-lh-table)}
+.oz-svg-scroll{overflow-x:auto;padding:20px}
+.oz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.oz-rowcard{display:flex;gap:14px;max-width:var(--oz-list-max)}
+.oz-rail{flex:none;width:var(--oz-rail)} .oz-rail button{width:var(--oz-rail);height:44px}
+
+@media (max-width:1024px){
+  :root{--oz-pad-x:24px;--oz-gap-section:40px;--oz-card-pad:20px;--oz-scroll-margin:76px}
+  .oz-cols{grid-template-columns:1fr} .oz-result-col{position:static}
+  .oz-nav-links{display:none} /* 汉堡抽屉 min(320px,85vw)，条目 52px */
+}
+@media (max-width:768px){
+  :root{--oz-pad-x:20px;--oz-gap-section:32px;--oz-card-pad:16px;--oz-rail:56px;
+        --oz-fs-display:26px;--oz-fs-section:20px;--oz-nav-h:56px;--oz-scroll-margin:72px}
+  .oz-field{grid-template-columns:1fr} /* 标签上置 */
+  .oz-grid{grid-template-columns:1fr}
+  .oz-svg-scroll{padding:12px} .oz-svg-scroll svg{width:max(600px,100%)}
+  .oz-btn-primary{width:100%;height:52px}
+}
+@media (max-width:480px){
+  :root{--oz-pad-x:16px;--oz-pad-top:20px;--oz-pad-bottom:56px}
+}
+/* safe global guards */
+img,svg{max-width:100%}table{border-collapse:collapse}
+
+/* mobile overflow guard 2026-12-25: single-column grids shrink via
+   minmax(0,1fr); children may go below min-content; controls stay in panel.
+   Fixes 12 pages stretched 404-521px at 390px (.app/.cols/.grid). */
+@media (max-width:768px){
+  .app,.cols,.grid,.layout{grid-template-columns:minmax(0,1fr)!important}
+  .app>*,.cols>*,.grid>*,.layout>*,.wrap>*,.oz-cols>*{min-width:0}
+  input,select,textarea,button{max-width:100%;box-sizing:border-box}
+  img,svg,canvas,video,iframe{max-width:100%}
+  pre{max-width:100%;overflow-x:auto}
+  .oz-tablewrap{max-width:100%}
+  /* inner panels/ledgers: shrink + wrap long formula lines */
+  .panel,.canvas-col,.building,.building-head,.l-right,.ledger,.lstep{min-width:0;max-width:100%}
+  .lstep{grid-template-columns:26px minmax(0,1fr)!important}
+  .lstep>*,.ledger>*{min-width:0;overflow-wrap:anywhere}
+  .building-head{flex-wrap:wrap}
+  .building-head>*,.l-right>*{min-width:0;overflow-wrap:anywhere}
+  .l-right{flex-wrap:wrap}
+  .card,.res-card,#rows{min-width:0;max-width:100%}
+  .res-row{flex-wrap:wrap}
+  .res-row>*{min-width:0;overflow-wrap:anywhere}
+  .res-row .v{white-space:normal!important;overflow-wrap:anywhere}
+  .l-right{white-space:normal!important}
+  .res-row .v{flex:0 1 auto!important;max-width:100%}
+  .trf-actions{flex:0 1 auto!important;max-width:100%;flex-wrap:wrap}
+  .trf-actions>*{max-width:100%}
+}</style><style data-oz-embed-style="">.oz-embed-panel{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-embed-panel h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-embed-panel p{margin:0 0 12px;opacity:.85}.oz-embed-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}.oz-embed-panel button{font:inherit;cursor:pointer;min-height:44px;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-embed-panel button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-embed-panel button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-embed-panel [data-oz-embed-setheight="520"]{margin-left:12px}.oz-embed-panel [data-oz-embed-copy]{margin-left:auto;font-weight:600;border-color:currentColor}.oz-embed-panel pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:220px;overflow:auto}.oz-embed-panel .oz-embed-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}.oz-embed-panel .oz-embed-license{font-size:.9em;margin:10px 0 0}.oz-embed-brand a,.oz-embed-license a{color:inherit}@media print{.oz-embed-panel{display:none}}.oz-embed-brand{display:none}html.oz-embed .oz-embed-brand{display:block;padding:8px 16px;font-size:13px;opacity:.85}html.oz-embed header,html.oz-embed .sidebar,html.oz-embed .topnav,html.oz-embed .oz-site-nav,html.oz-embed .oz-back,html.oz-embed .oz-langbar,html.oz-embed .lang-switch,html.oz-embed footer,html.oz-embed .footer,html.oz-embed nav.seo-related,html.oz-embed [data-oz-cite],html.oz-embed [data-oz-embed],html.oz-embed [data-oz-links],html.oz-embed [data-oz-retention],html.oz-embed .oz-top6,html.oz-embed ins.adsbygoogle,html.oz-embed .adsbygoogle{display:none!important}html.oz-embed body{padding-top:0!important}</style></head>
+<body data-engine="guide" data-slug="guide-ats-vs-kirk-key" class="oz-navpad"><div class="oz-embed-brand"><a href="https://www.ohmzone.space/es/" target="_blank" rel="noopener">OhmZone</a></div>
 <header><a href="/es/" data-k="ui_home" class="oz-back">← OhmZone</a>
 <nav class="lang oz-langbar"><a id="btn-en" href="/guide-ats-vs-kirk-key.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a><a id="btn-fr" href="/fr/guide-ats-vs-kirk-key.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" href="/zh/guide-ats-vs-kirk-key.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}">中文</a><a id="btn-es" class="active" href="/es/guide-ats-vs-kirk-key.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}" aria-current="true">ES</a></nav></header>
-<main><h1 data-k="h1">ATS vs transferencia manual Kirk key</h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="ATS vs transferencia manual Kirk key">☆ Añadir a favoritos</button><span class="oz-lv" data-oz-lv=""><button type="button" class="oz-lv-like" aria-pressed="false" aria-label="Me gusta esta calculadora" title="Me gusta esta calculadora"><svg class="oz-lv-heart" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="oz-lv-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb9aab"></stop><stop offset=".55" stop-color="#f43f5e"></stop><stop offset="1" stop-color="#e11d48"></stop></linearGradient></defs><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"></path></svg><span class="oz-lv-num oz-lv-likes"></span></button><span class="oz-lv-sep" aria-hidden="true"></span><span class="oz-lv-views" role="img" aria-label="vistas" title="vistas"><svg class="oz-lv-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg><span class="oz-lv-num oz-lv-viewnum"></span></span></span></div><p class="oz-updated" data-oz-updated="2026-12-23" data-no-autosave="" data-oz-read="1">Última actualización: <time datetime="2026-12-23">2026-12-23</time></p><p data-k="intro" data-oz-read="1">Un interruptor de transferencia automática mueve la carga sin personal; un esquema manual con llaves Kirk solo la mueve cuando un operador lo hace deliberadamente.</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Se usan a menudo juntos</h2><p data-oz-read="1">Combínala con <a href="/es/guide-vfd-vs-soft-starter.html">Variador vs arrancador suave: arrancar no es controlar velocidad</a>, <a href="/es/parallel-key-calculator.html">Chaveta paralela</a> y <a href="/es/shaft-torque-power-calculator.html">Par y potencia en el eje</a>. Para comprobaciones cercanas, consulta <a href="/es/bearing-life-calculator.html">Vida útil del rodamiento L10</a> y <a href="/es/gear-ratio-calculator.html">Relación de engranajes y distancia entre centros</a>.</p></section>
+<main><h1 data-k="h1">ATS vs transferencia manual Kirk key</h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="ATS vs transferencia manual Kirk key">☆ Añadir a favoritos</button></div><p class="oz-updated" data-oz-updated="2026-12-23" data-no-autosave="" data-oz-read="1">Última actualización: <time datetime="2026-12-23">2026-12-23</time></p><p data-k="intro" data-oz-read="1">Un interruptor de transferencia automática mueve la carga sin personal; un esquema manual con llaves Kirk solo la mueve cuando un operador lo hace deliberadamente.</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Se usan a menudo juntos</h2><p data-oz-read="1">Combínala con <a href="/es/cable-tray-calculator.html">Llenado de bandeja portacables</a>, <a href="/es/load-diagram.html">Unifilar de carga de la planta</a> y <a href="/es/transformer_sizing_tool.html">Transformador pequeño — dimensionamiento de cables &amp; protección</a>. Para comprobaciones cercanas, consulta <a href="/es/voltage_drop_calculator.html">Caída de tensión</a> y <a href="/es/generator-motor-starting-calculator.html">Generador y transformador — HP máx arranque directo</a>.</p></section>
 <div class="card"><div id="result" aria-live="polite">En resumen: automático donde el código o la seguridad exige transferencia sin personal; manual Kirk key donde la segunda fuente es para mantenimiento.</div></div>
 <div class="card"><h2 data-k="ui_formula">Fórmula y método</h2><p class="mono" data-k="formula" data-oz-read="1">Ninguna fórmula dimensiona esta elección: clasifica cada carga y aplica los requisitos de tiempo de transferencia del código gobernante.</p><p data-k="angle" data-oz-read="1">Las preguntas decisivas son regulatorias y operativas: ¿deben las cargas de seguridad transferir automáticamente en un tiempo de código, o la segunda fuente es conveniencia de mantenimiento?</p></div>
 <div class="card"><h2 data-k="ui_compare">Comparación</h2><div class="oz-tablewrap"><table><tbody><tr><th data-k="th0">Aspecto</th><th data-k="th1">ATS (automático)</th><th data-k="th2">Kirk key manual</th></tr><tr><td data-k="td0_0">Disparo de transferencia</td><td data-k="td0_1">Detección de tensión, automática</td><td data-k="td0_2">Operador con secuencia de llaves</td></tr><tr><td data-k="td1_0">Riesgo de paralelismo</td><td data-k="td1_1">Controlado por lógica ATS</td><td data-k="td1_2">Impedido mecánicamente por llaves</td></tr><tr><td data-k="td2_0">Mantenimiento/pruebas</td><td data-k="td2_1">El ATS requiere pruebas periódicas</td><td data-k="td2_2">Interruptores + llaves, más simple</td></tr><tr><td data-k="td3_0">Aplicación típica</td><td data-k="td3_1">Seguridad de personas, sitios sin personal</td><td data-k="td3_2">Derivación de mantenimiento, plantas con personal</td></tr><tr><td data-k="td4_0">Interrupción</td><td data-k="td4_1">Segundos (transición abierta)</td><td data-k="td4_2">Planificada, al ritmo del operador</td></tr></tbody></table></div></div>
@@ -191,13 +495,13 @@ document.addEventListener('DOMContentLoaded',()=>{restore();
   l=q||localStorage.getItem('ohmzone-lang')||'en'}catch(e){}
  if(!['en','fr','zh','es'].includes(l))l='en';setLang(l);});
 </script>
-<script data-oz-mobile-fix="">(function(){function fixSvg(svg){try{var vb=svg.viewBox&&svg.viewBox.baseVal;var w=parseFloat(svg.getAttribute('width')),h=parseFloat(svg.getAttribute('height'));if((!vb||!vb.width)&&w>0&&h>0){svg.setAttribute('viewBox','0 0 '+w+' '+h);}else if(vb&&vb.width>0){var bb=svg.getBBox();if(bb.width>0&&(bb.x<vb.x-1||bb.y<vb.y-1||bb.x+bb.width>vb.x+vb.width+1||bb.y+bb.height>vb.y+vb.height+1)){var x=Math.min(vb.x,bb.x),y=Math.min(vb.y,bb.y);svg.setAttribute('viewBox',x+' '+y+' '+(Math.max(vb.x+vb.width,bb.x+bb.width)-x)+' '+(Math.max(vb.y+vb.height,bb.y+bb.height)-y));}}svg.style.maxWidth='100%';svg.style.height='auto';}catch(e){}}function run(){document.querySelectorAll('svg').forEach(fixSvg);document.querySelectorAll('table').forEach(function(t){if(t.parentElement&&!t.parentElement.classList.contains('oz-tablewrap')){var d=document.createElement('div');d.className='oz-tablewrap';t.parentNode.insertBefore(d,t);d.appendChild(t);}});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='svg')fixSvg(n);else if(n.querySelectorAll)n.querySelectorAll('svg').forEach(fixSvg);}});});}).observe(document.documentElement,{childList:true,subtree:true});})();</script><section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/es/guide-ats-vs-kirk-key.html" data-oz-cite-copied="Copiado al portapapeles." data-oz-cite-failed="No se pudo copiar: selecciona el texto anterior y cópialo manualmente." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Citar esta calculadora</h2><p data-oz-read="1">Elige un formato para copiar una cita lista para usar con un enlace a esta página.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Texto sin formato</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">ATS vs transferencia manual Kirk key. OhmZone. Disponible en: https://www.ohmzone.space/es/guide-ats-vs-kirk-key.html (consultado el 2026-12-25).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">ATS vs transferencia manual Kirk key. OhmZone. Disponible en: https://www.ohmzone.space/es/guide-ats-vs-kirk-key.html (consultado el __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/es/guide-ats-vs-kirk-key.html"&gt;ATS vs transferencia manual Kirk key — OhmZone&lt;/a&gt;. Consultado el __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-guide-ats-vs-kirk-key,
+<script data-oz-mobile-fix="">(function(){function fixSvg(svg){try{var vb=svg.viewBox&&svg.viewBox.baseVal;var w=parseFloat(svg.getAttribute('width')),h=parseFloat(svg.getAttribute('height'));if((!vb||!vb.width)&&w>0&&h>0){svg.setAttribute('viewBox','0 0 '+w+' '+h);}else if(vb&&vb.width>0){var bb=svg.getBBox();if(bb.width>0&&(bb.x<vb.x-1||bb.y<vb.y-1||bb.x+bb.width>vb.x+vb.width+1||bb.y+bb.height>vb.y+vb.height+1)){var x=Math.min(vb.x,bb.x),y=Math.min(vb.y,bb.y);svg.setAttribute('viewBox',x+' '+y+' '+(Math.max(vb.x+vb.width,bb.x+bb.width)-x)+' '+(Math.max(vb.y+vb.height,bb.y+bb.height)-y));}}svg.style.maxWidth='100%';svg.style.height='auto';}catch(e){}}function run(){document.querySelectorAll('svg').forEach(fixSvg);document.querySelectorAll('table').forEach(function(t){if(t.parentElement&&!t.parentElement.classList.contains('oz-tablewrap')){var d=document.createElement('div');d.className='oz-tablewrap';t.parentNode.insertBefore(d,t);d.appendChild(t);}});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='svg')fixSvg(n);else if(n.querySelectorAll)n.querySelectorAll('svg').forEach(fixSvg);}});});}).observe(document.documentElement,{childList:true,subtree:true});})();</script><section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/es/guide-ats-vs-kirk-key.html" data-oz-cite-copied="Copiado al portapapeles." data-oz-cite-failed="No se pudo copiar: selecciona el texto anterior y cópialo manualmente." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Citar esta calculadora</h2><p data-oz-read="1">Elige un formato para copiar una cita lista para usar con un enlace a esta página.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Texto sin formato</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">ATS vs transferencia manual Kirk key. OhmZone. Disponible en: https://www.ohmzone.space/es/guide-ats-vs-kirk-key.html (consultado el 2026-12-26).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">ATS vs transferencia manual Kirk key. OhmZone. Disponible en: https://www.ohmzone.space/es/guide-ats-vs-kirk-key.html (consultado el __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/es/guide-ats-vs-kirk-key.html"&gt;ATS vs transferencia manual Kirk key — OhmZone&lt;/a&gt;. Consultado el __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-guide-ats-vs-kirk-key,
   author   = {{OhmZone}},
   title    = {{ATS vs transferencia manual Kirk key}},
   url      = {https://www.ohmzone.space/es/guide-ats-vs-kirk-key.html},
   urldate  = {__OZ_CITE_DATE__},
   year     = {__OZ_CITE_YEAR__}
-}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="Calculadoras relacionadas"><h2>Calculadoras relacionadas</h2><ul><li><a href="/es/guide-cec-vs-nec.html">CEC vs NEC: lo que realmente difiere</a></li><li><a href="/es/short-circuit-calculator.html">Estudio de corriente máxima de cortocircuito</a></li><li><a href="/es/beam-deflection-calculator.html">Deflexión de viga</a></li><li><a href="/es/bolt-torque-calculator.html">Par de apriete de pernos</a></li><li><a href="/es/analog-scaling-calculator.html">Escalado analógico 4–20 mA / 0–10 V</a></li><li><a href="/es/plc-io-planner-calculator.html">Planificador de E/S PLC y reserva</a></li><li><a href="/es/vfd-sizing-calculator.html">Dimensionamiento, reducción y filtro de salida del variador</a></li><li><a href="/es/encoder-speed-calculator.html">Pulsos de encoder y velocidad lineal</a></li><li><a href="/es/">Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE</a></li></ul></nav><script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="Calculadoras relacionadas"><h2>Calculadoras relacionadas</h2><ul><li><a href="/es/guide-cec-vs-nec.html">CEC vs NEC: lo que realmente difiere</a></li><li><a href="/es/short-circuit-calculator.html">Estudio de corriente máxima de cortocircuito</a></li><li><a href="/es/motor-circuit-calculator.html">⚡ Circuito del motor (eléctrico)</a></li><li><a href="/es/protection-coordination-calculator.html">Coordinación de protección / Estudio TCC</a></li><li><a href="/es/12v-dc-voltage-drop-calculator.html">Calculadora de caída de tensión 12 V CC</a></li><li><a href="/es/24v-dc-voltage-drop-calculator.html">Calculadora de caída de tensión 24 V CC</a></li><li><a href="/es/600v-teck90-ampacity-calculator.html">Capacidad de corriente cable TECK90 600 V</a></li><li><a href="/es/600v-to-208v-transformer-calculator.html">Transformador 600 V a 208 V</a></li><li><a href="/es/">Todas las calculadoras de OhmZone — Canada / CSA / ASHRAE</a></li></ul></nav><script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
 function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
 function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
 function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
@@ -231,7 +535,7 @@ function pageTitle(){
   return t||PAGE;
 }
 function recordRecent(){
-  if(!IS_TOOL)return;
+  if(!IS_TOOL||window.__ozEmbedMode)return; // embed 不记最近使用（Sam 门禁B-5）
   var list=load('ohmzone-recent').filter(function(x){return x&&x.p!==PAGE;});
   list.unshift({p:PAGE,t:pageTitle(),ts:Date.now()});
   save('ohmzone-recent',list.slice(0,8));
@@ -304,7 +608,7 @@ function wireHome(){
 }
 function init(){recordRecent();wireFav();wireHome();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-if('serviceWorker' in navigator&&location.protocol==='https:'){
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.__ozEmbedMode){ // embed 不注册 SW
   window.addEventListener('load',function(){
     navigator.serviceWorker.register('/sw.js').catch(function(){});
   });
@@ -336,15 +640,21 @@ function highlight(root){
   });
 }
 function sentences(t){
-  /* 保护小数点与常见缩写，避免误拆 */
-  var p=t.replace(/(\d)\.(\d)/g,'$1\u0001$2').replace(/\b(e\.g|i\.e|p\. ex|approx|fig|No|UL|vs)\./gi,'$1\u0001');
+  /* 保护小数/节号/缩写，避免误拆。缩写须护住内部每个点：
+     旧版只护末点，e.g. 的 e. 被拆成段尾「(e.」+新段「g. ...」（2026-12-24 汪达截图）。 */
+  var p=t.replace(/(\d)\.(\d)/g,'$1\u0001$2')
+    .replace(/\b(?:e\.g|i\.e|p\.\s?ex|p\.\s?ej|c\.-à-d|etc|vs|No|Fig|approx|Dr|Mr|Mrs|Ms|Mme|Mlle|et al|U\.S|a\.m|p\.m|min|max|ref|Sec|Art|Eq|Vol|pp|ed|Inc|Ltd|Co|St|Ave|dept|est|ca|cf|viz|resp|env|ex|ej|in|ft|lb|oz|gal|UL)\./gi,function(m){return m.replace(/\./g,'\u0001');})
+    .replace(/\b[A-ZÀ-Þ]\.\s+(?=[A-ZÀ-Þ])/g,function(m){return m.replace('.','\u0001');})
+    .replace(/\.\.\./g,'\u0001\u0001\u0001');
   var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\]]*\s*|[^.!?。！？;；]+$/g)||[p];
   return parts.map(function(s){return s.replace(/\u0001/g,'.').trim();}).filter(Boolean);
 }
 function chunks(t){
   var ss=sentences(t),out=[],cur='';
   ss.forEach(function(s){
-    if(cur&&(cur.length+s.length+1)>TARGET){out.push(cur);cur=s;}
+    /* 续句守卫：小写开头或上句以缩写收尾时不另起段 */
+    var cont=cur&&(/^[a-zà-ÿ]/.test(s)||/(?:\b[A-Za-z]\.|\b(?:etc|vs|No|Fig|approx|ex|ej)\.)$/.test(cur));
+    if(cur&&!cont&&(cur.length+s.length+1)>TARGET){out.push(cur);cur=s;}
     else cur=cur?cur+' '+s:s;
   });
   if(cur)out.push(cur);
@@ -401,45 +711,28 @@ new MutationObserver(function(ms){
   ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&!(n.classList&&n.classList.contains('oz-ref')))need=true;});});
   if(!need)return;clearTimeout(timer);timer=setTimeout(run,120);
 }).observe(document.documentElement,{childList:true,subtree:true});
-})();</script><script data-oz-lv-script="">(function(){try{
-var SLUG="guide-ats-vs-kirk-key",S={"like":"Me gusta esta calculadora","unlike":"Quitar tu me gusta","views":"vistas"};
-var NS='ohmzone-space',API='https://abacus.jasoncameron.dev';
-var root=document.querySelector('.oz-lv');if(!root)return;
-var btn=root.querySelector('.oz-lv-like'),likeNum=root.querySelector('.oz-lv-likes'),
-    viewNum=root.querySelector('.oz-lv-viewnum'),viewWrap=root.querySelector('.oz-lv-views');
-function fmt(n){try{return new Intl.NumberFormat(document.documentElement.lang||undefined).format(n);}catch(e){return String(n);}}
-function load(){try{var v=JSON.parse(localStorage.getItem('ohmzone-likes')||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
-function liked(){return load().indexOf(SLUG)>=0;}
-function paint(){var on=liked();btn.setAttribute('aria-pressed',on?'true':'false');
-  btn.setAttribute('aria-label',on?S.unlike:S.like);btn.title=on?S.unlike:S.like;}
-function call(path){var c=('AbortController' in window)?new AbortController():null;
-  var t=c?setTimeout(function(){c.abort();},4000):null;
-  return fetch(API+path,{mode:'cors',cache:'no-store',signal:c?c.signal:undefined})
-   .then(function(r){if(t)clearTimeout(t);if(r.status===404)return{value:0};if(!r.ok)throw 0;return r.json();})
-   .then(function(j){return (j&&typeof j.value==='number')?j.value:null;})
-   .catch(function(){if(t)clearTimeout(t);return null;});}
-var net=null,busy=false;
-function showLikes(){if(net===null)return;likeNum.textContent=fmt(Math.max(0,net));likeNum.classList.add('oz-lv-on');}
-paint();
-btn.addEventListener('click',function(){
-  if(busy)return;busy=true;
-  var on=liked(),list=load();
-  if(on){list=list.filter(function(x){return x!==SLUG;});}else{list.push(SLUG);}
-  try{localStorage.setItem('ohmzone-likes',JSON.stringify(list));}catch(e){}
-  paint();
-  if(!on){btn.classList.remove('oz-lv-pop');void btn.offsetWidth;btn.classList.add('oz-lv-pop');}
-  if(net!==null){net+=on?-1:1;showLikes();}
-  call('/hit/'+NS+'/'+SLUG+(on?'--unlikes':'--likes')).then(function(){busy=false;});
-});
-var bot=/bot|crawl|spider|slurp|headless/i.test(navigator.userAgent||'')||navigator.webdriver;
-var counted=false;try{counted=!!sessionStorage.getItem('oz-viewed-'+SLUG);}catch(e){}
-var viewCall=(!counted&&!bot)?call('/hit/'+NS+'/'+SLUG+'--views'):call('/get/'+NS+'/'+SLUG+'--views');
-if(!counted&&!bot){try{sessionStorage.setItem('oz-viewed-'+SLUG,'1');}catch(e){}}
-Promise.all([call('/get/'+NS+'/'+SLUG+'--likes'),call('/get/'+NS+'/'+SLUG+'--unlikes'),viewCall])
- .then(function(r){
-   if(r[0]!==null&&r[1]!==null){net=r[0]-r[1];showLikes();}
-   if(r[2]!==null){viewNum.textContent=fmt(r[2]);viewNum.classList.add('oz-lv-on');
-     viewWrap.setAttribute('aria-label',fmt(r[2])+' '+S.views);viewWrap.title=fmt(r[2])+' '+S.views;}
-   else{viewWrap.style.display='none';var sep=root.querySelector('.oz-lv-sep');if(sep)sep.style.display='none';}
- });
-}catch(e){}})();</script></body></html>
+})();</script><script data-oz-embed-script="">(function(){if(window.__ozEmbedBound)return;window.__ozEmbedBound=1;
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+function init(){document.querySelectorAll('[data-oz-embed]').forEach(function(s){try{if(window.matchMedia&&window.matchMedia('(max-width:640px)').matches&&s.getAttribute('data-oz-embed-height')==='680'){s.setAttribute('data-oz-embed-height','520');s.querySelectorAll('[data-oz-embed-setheight]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-oz-embed-setheight')==='520'?'true':'false');});render(s);}}catch(e){}});}
+function render(s){var lang=s.getAttribute('data-oz-embed-lang')||'en';
+var h=s.getAttribute('data-oz-embed-height')||'680';
+var t=s.querySelector('[data-oz-embed-template="'+lang+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var pre=s.querySelector('[data-oz-embed-preview]');
+if(pre)pre.textContent=raw.split('__OZ_EMBED_HEIGHT__').join(h);}
+document.addEventListener('click',function(ev){
+var lb=ev.target&&ev.target.closest?ev.target.closest('[data-oz-embed-setlang]'):null;
+var hb=ev.target&&ev.target.closest?ev.target.closest('[data-oz-embed-setheight]'):null;
+var cb=ev.target&&ev.target.closest?ev.target.closest('[data-oz-embed-copy]'):null;
+var b=lb||hb||cb;if(!b)return;var s=b.closest('[data-oz-embed]');if(!s)return;
+if(lb){s.setAttribute('data-oz-embed-lang',lb.getAttribute('data-oz-embed-setlang'));
+s.querySelectorAll('[data-oz-embed-setlang]').forEach(function(x){x.setAttribute('aria-pressed',x===lb?'true':'false');});render(s);}
+if(hb){s.setAttribute('data-oz-embed-height',hb.getAttribute('data-oz-embed-setheight'));
+s.querySelectorAll('[data-oz-embed-setheight]').forEach(function(x){x.setAttribute('aria-pressed',x===hb?'true':'false');});render(s);}
+if(cb){var pre=s.querySelector('[data-oz-embed-preview]');var text=pre?pre.textContent:'';
+var st=s.querySelector('[data-oz-embed-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-embed-copied'):s.getAttribute('data-oz-embed-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));}});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();</script></body></html>
