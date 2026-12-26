@@ -21,59 +21,63 @@ a.setAttribute('href',p+u.search+u.hash);};
 var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script><script data-oz-embed-guard="">(function(){try{if(!new URLSearchParams(location.search).has('embed'))return;document.documentElement.classList.add('oz-embed');window.__ozEmbedMode=1;
+/* sandbox 不给同源权限时 storage 访问抛 SecurityError：装内存 shim，
+   autosave/收藏等降级为会话内有效，页面不白屏、未守卫写入不抛错（Sam 门禁B-1） */
+['localStorage','sessionStorage'].forEach(function(k){try{window[k].getItem('__oz_probe__');}catch(e){var m={};var shim={getItem:function(x){return Object.prototype.hasOwnProperty.call(m,x)?m[x]:null;},setItem:function(x,v){m[x]=String(v);},removeItem:function(x){delete m[x];},clear:function(){m={};},key:function(i){return Object.keys(m)[i]||null;}};Object.defineProperty(shim,'length',{get:function(){return Object.keys(m).length;}});try{Object.defineProperty(window,k,{value:shim,configurable:true});}catch(e2){}}});
 }catch(e){}})();</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>火灾报警闪灯 Candela 选型 — OhmZone</title><meta name="description" content="按 NFPA 72，根据房间大小、天花板高度、走廊间距和卧室规则选择频闪灯光强（candela）。">
 <link rel="canonical" href="https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/fire-alarm-strobe-candela-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/fire-alarm-strobe-candela-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/fire-alarm-strobe-candela-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/fire-alarm-strobe-candela-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="OhmZone"><meta property="og:title" content="火灾报警闪灯 Candela 选型 — OhmZone"><meta property="og:description" content="按 NFPA 72，根据房间大小、天花板高度、走廊间距和卧室规则选择频闪灯光强（candela）。"><meta property="og:url" content="https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html"><meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png"><link rel="manifest" href="/manifest-zh.json"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"><meta name="theme-color" content="#0a1728">
-<script defer="" src="/_vercel/insights/script.js"></script><style>:root{--bg:#0D1420;--panel:#121C2B;--panel-2:#0F1826;--inset:#0A1119;--line:#233248;--line-soft:#1A2536;--line-hover:#2F5678;--text:#E7EDF3;--text-2:#B9C7D6;--muted:#a8b6c6;--muted-2:#a8b6c6;--accent:#FB7185;--pass:#4ADE80;--fail:#FB7185;--warn:#F59E0B;--sans:'Inter',system-ui,sans-serif;--disp:'Space Grotesk','Inter',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--radius:12px}
-*{box-sizing:border-box}body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.55;margin:0;-webkit-font-smoothing:antialiased}
+<script data-oz-insights-conditional="">(function(){if(window.__ozEmbedMode)return;var s=document.createElement('script');s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);})();</script><style>:root{--bg:#0D1420;--panel:#121C2B;--panel-2:#0F1826;--inset:#0A1119;--line:#233248;--line-soft:#1A2536;--line-hover:#2F5678;--text:#E7EDF3;--text-2:#B9C7D6;--muted:#a8b6c6;--muted-2:#a8b6c6;--accent:#FB7185;--pass:#4ADE80;--fail:#FB7185;--warn:#F59E0B;--sans:'Inter',system-ui,sans-serif;--disp:'Space Grotesk','Inter',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--radius:12px}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.55;margin:0;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
 .topnav{position:sticky;top:0;z-index:20;background:rgba(13,20,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-soft)}
 .topnav-in{max-width:1040px;margin:auto;padding:10px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.01em;color:var(--text)}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--text)}
 .brand img{width:26px;height:26px;border-radius:6px;display:block}.brand span{color:var(--accent)}
 .lang-switch{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
 .lang-switch button, .lang-switch a {border:none;background:transparent;color:var(--text-2);font:500 13px var(--sans);padding:6px 12px;min-height:32px;border-radius:999px;cursor:pointer}
 .lang-switch button.active, .lang-switch a.active {background:var(--accent);color:#0A1119;font-weight:700}
 .wrap{max-width:1040px;margin:auto;padding:34px 22px 90px}
-.crumb{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin:0}
-h1{font-family:var(--disp);font-weight:600;font-size:clamp(27px,3.6vw,36px);line-height:1.15;letter-spacing:-.015em;margin:10px 0 8px}
-h1 span{color:var(--accent)}.sub{color:var(--text-2);font-size:15px;max-width:760px;margin:0}
+.crumb{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin:0}
+h1{font-family:var(--disp);font-weight:600;font-size:clamp(30px,3.6vw,30px);line-height:1.15;letter-spacing:-.015em;margin:10px 0 8px}
+h1 span{color:var(--accent)}.sub{color:var(--text-2);font-size:16px;max-width:760px;margin:0}
 .cols{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin:24px 0}
 .panel,.res-card,.sec{background:linear-gradient(180deg,#131E2E,var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .res-card{border-top:3px solid var(--accent)}.sec{margin:20px 0}
 .sec h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.01em;margin:0 0 10px}
 .sec p,.sec li{color:var(--text-2)}.sec ul{padding-left:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
-label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+label{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
 input,select{width:100%;background:var(--inset);border:1px solid var(--line);color:var(--text);font:400 15px var(--sans);padding:11px 12px;border-radius:8px;min-height:46px;transition:border-color .15s}
 input:hover,select:hover{border-color:var(--line-hover)}
 input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
 input.invalid{border-color:#F87171;outline:2px solid rgba(248,113,113,.33)}
-.res-label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.res-hero{font-family:var(--mono);font-weight:600;font-size:34px;letter-spacing:-.02em;color:var(--accent);margin:4px 0 6px}
-.res-row{display:flex;justify-content:space-between;gap:16px;font-size:14.5px;padding:10px 0;border-bottom:1px dashed var(--line-soft)}
+.res-label{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.res-hero{font-family:var(--mono);font-weight:600;font-size:30px;letter-spacing:-.02em;color:var(--accent);margin:4px 0 6px}
+.res-row{display:flex;justify-content:space-between;gap:16px;font-size:14px;padding:10px 0;border-bottom:1px dashed var(--line-soft)}
 .res-row .k{color:var(--text-2)}.res-row .v{font-family:var(--mono);font-weight:600;text-align:right}
 .res-row:first-child .v{color:var(--accent);font-size:16px}
-.formula{background:var(--inset);border:1px solid var(--line-soft);border-left:3px solid var(--accent);border-radius:10px;padding:16px 18px;font-family:var(--mono);font-size:13.5px;line-height:1.65;margin:20px 0;overflow-x:auto}
+.formula{background:var(--inset);border:1px solid var(--line-soft);border-left:3px solid var(--accent);border-radius:10px;padding:16px 18px;font-family:var(--mono);font-size:14px;line-height:1.65;margin:20px 0;overflow-x:auto}
 .diagram{background:linear-gradient(180deg,#12202F,var(--panel-2));border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius);padding:18px 20px 14px;margin:24px auto;max-width:600px}
 .diagram svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
-.diagram figcaption{color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:center;margin-top:10px}
-.disclaimer{font-size:12.5px;color:var(--muted);border-left:2px solid var(--accent);padding:10px 14px;background:var(--panel-2);border-radius:0 8px 8px 0}
-.note{font-size:13px;color:var(--text-2);border-left:3px solid var(--accent);padding:8px 12px;background:var(--panel-2);border-radius:0 8px 8px 0;margin:14px 0}
+.diagram figcaption{color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-align:center;margin-top:10px}
+.disclaimer{font-size:14px;color:var(--muted);border-left:2px solid var(--accent);padding:10px 14px;background:var(--panel-2);border-radius:0 8px 8px 0}
+.note{font-size:14px;color:var(--text-2);border-left:3px solid var(--accent);padding:8px 12px;background:var(--panel-2);border-radius:0 8px 8px 0;margin:14px 0}
 .warn{display:none;margin-top:12px;padding:10px 12px;border-radius:8px;background:#3A2410;border:1px solid #B45309;color:#FCD9A8;font-size:14px}
 .warn.show{display:block}
 .interp{margin-top:12px;color:var(--text-2);font-size:14px;border-left:3px solid var(--accent);padding:6px 12px;background:var(--panel-2);border-radius:0 8px 8px 0}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .tools button{background:var(--inset);border:1px solid var(--accent);color:var(--accent);font:600 13.5px var(--sans);padding:10px 16px;border-radius:8px;cursor:pointer;min-height:44px}
 .tools button:hover{background:var(--accent);color:#0A1119}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:9px 10px;border-bottom:1px solid var(--line-soft);text-align:left}
-th{color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+th{color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 td{color:var(--text-2)}td.v{font-family:var(--mono);font-weight:600;color:var(--text)}
 tr.hl td{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .pass{color:var(--pass);font-weight:700}.fail{color:var(--fail);font-weight:700}
 .io-sec{margin:20px 0}.io-row{display:grid;grid-template-columns:2.2fr .55fr .7fr 1.5fr .9fr .8fr auto;gap:8px;align-items:end;margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)}
-.io-row label{margin-bottom:4px}.io-row .io-sub{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:4px;line-height:1.4}
+.io-row label{margin-bottom:4px}.io-row .io-sub{font-size:12px;color:var(--muted);font-family:var(--mono);margin-top:4px;line-height:1.4}
 .io-total{font-family:var(--mono);color:var(--accent);font-weight:700;white-space:nowrap;padding-bottom:12px}
 .io-del{background:var(--inset);border:1px solid #7F1D1D;color:#FCA5A5;border-radius:8px;min-height:44px;padding:8px 12px;cursor:pointer}
 .io-filter{max-width:420px;margin:10px 0}
@@ -87,17 +91,17 @@ tr.hl td{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .diagram{background:linear-gradient(160deg,#132238,#0D1728 60%,#0B1424);border:1px solid #2A4566;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
 .diagram svg text{paint-order:stroke;stroke:#0D1728;stroke-width:3px;stroke-linejoin:round}
 :root{--bg:#0B1220;--panel:#111B2C;--panel-2:#0E1726;--inset:#0A111D;--line:#22344E;--line-soft:#1A2940;--accent:#5ec8c0;--text:#EAF0F7;--text-2:#d6dee8;--muted:#a8b6c6}
-body{font-size:15px;line-height:1.6;letter-spacing:.002em}
+body{font-size:16px;line-height:1.6;letter-spacing:.002em}
 .panel,.res-card,.sec{border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.03)}
 .sec p{max-width:72ch;line-height:1.65;margin:.55em 0}
 label{font:600 11px/1.35 var(--sans);letter-spacing:.07em;color:var(--muted);min-height:2.7em;display:flex;align-items:flex-end}
-input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:15px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+input,select{height:48px;min-height:48px;padding:0 38px 0 14px;font-size:16px;border-radius:10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 input{padding-right:14px;font-family:var(--mono)}
 select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A8B6C6' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
-.chk span{font-size:14.5px;line-height:1.5;text-transform:none;letter-spacing:0}
+.chk span{font-size:14px;line-height:1.5;text-transform:none;letter-spacing:0}
 .io-row{grid-template-columns:minmax(300px,2.4fr) 72px 92px minmax(210px,1.5fr) 118px 84px auto;gap:12px;align-items:start;padding:16px;border-radius:14px}
 .io-row label{min-height:2.7em}
-.io-total{padding-top:34px;text-align:right;font-size:17px}
+.io-total{padding-top:34px;text-align:right;font-size:18px}
 .io-del{margin-top:30px;height:48px;border-color:rgba(248,113,113,.45);color:#FCA5A5;background:rgba(127,29,29,.14)}
 .io-del:hover{background:rgba(127,29,29,.3)}
 .io-sub{font-size:12px!important}
@@ -118,9 +122,9 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 /* OhmZone Grok aesthetic pass 2026-12-19 */
 .grid,.form-grid,.fields{gap:20px 24px}
 label{min-height:28px;font:500 11px/1.35 var(--sans);letter-spacing:.07em;display:flex;align-items:flex-end}
-h1{font-size:32px;line-height:1.15;letter-spacing:-.01em}
-.sub,.subtitle,.lede{font-size:15px;line-height:1.6;color:var(--text-2,#d6dee8)}
-.res-card .big,.result-big,.res-big{font-size:42px;line-height:1.05;font-weight:700}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.01em}
+.sub,.subtitle,.lede{font-size:16px;line-height:1.6;color:var(--text-2,#d6dee8)}
+.res-card .big,.result-big,.res-big{font-size:30px;line-height:1.05;font-weight:700}
 .res-card td,.res-card li,.detail{font-size:14px;line-height:1.55}
 .note,.info,.callout{background:rgba(94,200,192,.07);border:1px solid rgba(94,200,192,.22);border-radius:12px;padding:14px 16px}
 .warn,.warning,.alert{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.32);color:#FED7AA;border-radius:12px;padding:14px 16px}
@@ -133,7 +137,7 @@ select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 .search input{border-radius:999px;padding-left:18px}
 *{box-sizing:border-box}
 img,svg{max-width:100%}
-</style><!--seo20261220--><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}body{position:relative}.oz-back{position:absolute!important;top:10px;left:12px;z-index:999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,.92);border:1px solid #234261;border-radius:14px;padding:6px 12px;text-decoration:none;white-space:nowrap}.oz-langbar{position:absolute!important;top:10px;right:12px;z-index:999;background:rgba(15,32,54,.92);border:1px solid #2f5678;border-radius:16px;padding:3px;white-space:nowrap}body.oz-navpad{padding-top:54px!important}svg,img,canvas{max-width:100%}svg{height:auto}@media(max-width:760px){.oz-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}button,input,select{min-height:36px}}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><script type="application/ld+json" data-oz-structured="software">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"火灾报警闪灯 Candela 选型","description":"按 NFPA 72，根据房间大小、天花板高度、走廊间距和卧室规则选择频闪灯光强（candela）。","abstract":"按 NFPA 72，根据房间大小、天花板高度、走廊间距和卧室规则选择频闪灯光强（candela）。","url":"https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html","inLanguage":"zh-CN","applicationCategory":"EngineeringApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"OhmZone","url":"https://www.ohmzone.space/"},"creditText":"OhmZone","dateModified":"2026-12-22"}</script><script type="application/ld+json" data-oz-structured="faq">{"@context":"https://schema.org","@type":"FAQPage","url":"https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"为什么不直接选最大档？","acceptedAnswer":{"@type":"Answer","text":"电流随 candela 陡增——档位过大正是 NAC 末端压降不合格的常见原因。按表选型，再校核回路。"}}]}</script><style data-oz-structured-style="">.oz-conclusion{font-size:1.02em;line-height:1.55;margin:6px 0 14px;opacity:.94;max-width:1100px}</style><style data-oz-retention-style="">
+</style><!--seo20261220--><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}body{position:relative}.oz-back{position:absolute!important;top:10px;left:12px;z-index:999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,.92);border:1px solid #234261;border-radius:14px;padding:6px 12px;text-decoration:none;white-space:nowrap}.oz-langbar{position:absolute!important;top:10px;right:12px;z-index:999;background:rgba(15,32,54,.92);border:1px solid #2f5678;border-radius:16px;padding:3px;white-space:nowrap}body.oz-navpad{padding-top:54px!important}svg,img,canvas{max-width:100%}svg{height:auto}@media(max-width:760px){.oz-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}button,input,select{min-height:36px}}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;min-height:44px;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite .oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><script type="application/ld+json" data-oz-structured="software">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"火灾报警 闪灯 Candela 选型","description":"按 NFPA 72，根据房间大小、天花板高度、走廊间距和卧室规则选择频闪灯光强（candela）。","abstract":"按 NFPA 72，根据房间大小、天花板高度、走廊间距和卧室规则选择频闪灯光强（candela）。","url":"https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html","inLanguage":"zh-CN","applicationCategory":"EngineeringApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"OhmZone","url":"https://www.ohmzone.space/"},"creditText":"OhmZone","dateModified":"2026-12-22"}</script><script type="application/ld+json" data-oz-structured="faq">{"@context":"https://schema.org","@type":"FAQPage","url":"https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"为什么不直接选最大档？","acceptedAnswer":{"@type":"Answer","text":"电流随 candela 陡增——档位过大正是 NAC 末端压降不合格的常见原因。按表选型，再校核回路。"}}]}</script><style data-oz-structured-style="">.oz-conclusion{font-size:1.02em;line-height:1.55;margin:6px 0 14px;opacity:.94;max-width:1100px}</style><style data-oz-retention-style="">
 .oz-favbar{margin:10px 0 4px}
 .oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
 .oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
@@ -151,39 +155,339 @@ img,svg{max-width:100%}
 .oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
 .oz-ret-install{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
 @media (max-width:680px){.oz-fav-btn,.oz-ret-chip{font-size:12px;padding:6px 12px}}
-</style><style data-oz-read-style="">a:where(:link){color:#7fc4e8}a:where(:visited){color:#9db8cc}a:where(:hover){color:#a5dcf5;text-decoration:underline;text-underline-offset:2px}a:where(:active){color:#5ec8c0}a:where(:focus-visible){outline:2px solid #7fc4e8;outline-offset:2px;border-radius:2px}.oz-links a:link,nav.seo-related a:link,.oz-cite a:link{color:#7fc4e8}.oz-links a:visited,nav.seo-related a:visited,.oz-cite a:visited{color:#9db8cc}.oz-links a:hover,nav.seo-related a:hover,.oz-cite a:hover{color:#a5dcf5;text-decoration:underline;text-underline-offset:2px}::selection{background:#1d4e6b;color:#f2f5fa}input::placeholder,textarea::placeholder{color:#8fa3b8;opacity:1}html{scrollbar-color:#3a4d63 #10151d}:where(button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #7fc4e8;outline-offset:2px}@media print{a:link,a:visited{color:#0b4f7a}}.oz-ref{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:1em;font-weight:700;color:#9fd0ff;white-space:nowrap}html.oz-light .oz-ref{color:#0b4f7a}.oz-cite-block{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:.97em;line-height:1.6;color:#d6dee8;background:#171e29;border:1px solid #2b3a4d;border-left:3px solid #5ea8d3;padding:12px 16px;border-radius:2px;text-align:justify;hyphens:auto}html.oz-light .oz-cite-block{color:#1f2937;background:#fbfaf7;border-color:#d8d2c4;border-left-color:#0b5fa5}.oz-cite-block p,.oz-cite-block li{line-height:1.6}.oz-cite-block .oz-hang{padding-left:1.6em;text-indent:-1.6em}.oz-cite-block .oz-sub1{padding-left:1.6em}.oz-cite-block .oz-sub2{padding-left:3.2em}.oz-cite-block .oz-sub3{padding-left:4.8em}.oz-infonote{font-style:italic;font-size:.92em}.oz-cite-block table,table.oz-booktabs{border-collapse:collapse;border-top:2px solid currentColor;border-bottom:2px solid currentColor;background:transparent}.oz-cite-block th,table.oz-booktabs th{border-bottom:1px solid currentColor;font-weight:700;text-align:left;padding:4px 8px;background:transparent}.oz-cite-block td,table.oz-booktabs td{border:none;padding:3px 8px;background:transparent}.oz-cite-block caption,table.oz-booktabs caption{font-weight:700;text-align:left;padding:4px 0;caption-side:top}@media(max-width:760px){.oz-cite-block{text-align:left;hyphens:none}}.oz-split{line-height:1.68!important}.oz-split{border:none!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}.oz-split+.oz-split{margin-top:max(.6em,10px)!important}main p,main li,article p,article li,section p,section li{line-height:1.68}li>.oz-split-in{display:block;line-height:1.68}li>.oz-split-in+.oz-split-in{margin-top:.5em}@media(max-width:760px){.oz-cite-block{padding:8px 10px}}@media print{.oz-ref{background:none;border:none;padding:0}}</style><style data-oz-lv-style="">
-.oz-favbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.oz-lv{display:inline-flex;align-items:center;gap:10px;height:32px;padding:0 12px;border-radius:999px;
- background:rgba(255,255,255,.045);border:1px solid rgba(168,182,198,.22);
- box-shadow:0 1px 6px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.06);
- backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
- font-family:'Inter',system-ui,sans-serif;font-size:12.5px;line-height:1;color:#a8b6c6}
-.oz-lv-like{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:4px 2px;margin:-4px -2px;
- cursor:pointer;color:inherit;font:inherit;border-radius:999px}
-.oz-lv-like:focus-visible{outline:2px solid #5ec8c0;outline-offset:2px}
-.oz-lv-heart{width:16px;height:16px;flex:none;fill:none;stroke:#a8b6c6;stroke-width:1.6;stroke-linejoin:round;
- transition:stroke .25s ease,filter .25s ease,transform .25s ease}
-.oz-lv-like:hover .oz-lv-heart{stroke:#fb9aab;transform:scale(1.12)}
-.oz-lv-like[aria-pressed="true"] .oz-lv-heart{fill:url(#oz-lv-grad);stroke:#fb7185;
- filter:drop-shadow(0 0 5px rgba(244,63,94,.45))}
-.oz-lv-like.oz-lv-pop .oz-lv-heart{animation:oz-lv-pop .45s cubic-bezier(.2,2.2,.4,1)}
-@keyframes oz-lv-pop{0%{transform:scale(.7)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.oz-lv-like.oz-lv-pop .oz-lv-heart{animation:none}.oz-lv-heart{transition:none}}
-.oz-lv-num{font-variant-numeric:tabular-nums;letter-spacing:.01em;min-width:1ch;opacity:0;transition:opacity .4s ease}
-.oz-lv-num.oz-lv-on{opacity:1}
-.oz-lv-sep{width:1px;height:14px;background:rgba(168,182,198,.25)}
-.oz-lv-views{display:inline-flex;align-items:center;gap:6px}
-.oz-lv-eye{width:16px;height:16px;flex:none;fill:none;stroke:#8fa3bb;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-@media (prefers-color-scheme:light){
- .oz-lv{background:rgba(15,40,70,.04);border-color:rgba(15,40,70,.14);color:#4b5b6e;box-shadow:0 1px 5px rgba(15,40,70,.08),inset 0 1px 0 rgba(255,255,255,.7)}
- .oz-lv-heart{stroke:#64798f}.oz-lv-eye{stroke:#64798f}.oz-lv-sep{background:rgba(15,40,70,.16)}}
-</style></head><body class="oz-navpad">
+</style><style data-oz-read-style="">a:where(:link){color:#7fc4e8}a:where(:visited){color:#9db8cc}a:where(:hover){color:#a5dcf5;text-decoration:underline;text-underline-offset:2px}a:where(:active){color:#5ec8c0}a:where(:focus-visible){outline:2px solid #7fc4e8;outline-offset:2px;border-radius:2px}.oz-links a:link,nav.seo-related a:link,.oz-cite a:link{color:#7fc4e8}.oz-links a:visited,nav.seo-related a:visited,.oz-cite a:visited{color:#9db8cc}.oz-links a:hover,nav.seo-related a:hover,.oz-cite a:hover{color:#a5dcf5;text-decoration:underline;text-underline-offset:2px}::selection{background:#1d4e6b;color:#f2f5fa}input::placeholder,textarea::placeholder{color:#8fa3b8;opacity:1}html{scrollbar-color:#3a4d63 #10151d}:where(button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #7fc4e8;outline-offset:2px}@media print{a:link,a:visited{color:#0b4f7a}}.oz-ref{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:1em;font-weight:700;color:#9fd0ff;white-space:nowrap}html.oz-light .oz-ref{color:#0b4f7a}.oz-cite-block{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:.97em;line-height:1.6;color:#d6dee8;background:#171e29;border:1px solid #2b3a4d;border-left:3px solid #5ea8d3;padding:12px 16px;border-radius:2px;text-align:left;hyphens:none}html.oz-light .oz-cite-block{color:#1f2937;background:#fbfaf7;border-color:#d8d2c4;border-left-color:#0b5fa5}.oz-cite-block p,.oz-cite-block li{line-height:1.6;text-align:left}.oz-split,li>.oz-split-in{text-align:left}.oz-cite-block .oz-hang{padding-left:1.6em;text-indent:-1.6em}.oz-cite-block .oz-sub1{padding-left:1.6em}.oz-cite-block .oz-sub2{padding-left:3.2em}.oz-cite-block .oz-sub3{padding-left:4.8em}.oz-infonote{font-style:italic;font-size:.92em}.oz-cite-block table,table.oz-booktabs{border-collapse:collapse;border-top:2px solid currentColor;border-bottom:2px solid currentColor;background:transparent}.oz-cite-block th,table.oz-booktabs th{border-bottom:1px solid currentColor;font-weight:700;text-align:left;padding:4px 8px;background:transparent}.oz-cite-block td,table.oz-booktabs td{border:none;padding:3px 8px;background:transparent}.oz-cite-block caption,table.oz-booktabs caption{font-weight:700;text-align:left;padding:4px 0;caption-side:top}@media(max-width:760px){.oz-cite-block{text-align:left;hyphens:none}}.oz-split{line-height:1.68!important}.oz-split{border:none!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}.oz-split+.oz-split{margin-top:max(.6em,10px)!important}main p,main li,article p,article li,section p,section li{line-height:1.68}li>.oz-split-in{display:block;line-height:1.68}li>.oz-split-in+.oz-split-in{margin-top:.5em}@media(max-width:760px){.oz-cite-block{padding:8px 10px}}@media print{.oz-ref{background:none;border:none;padding:0}}</style><style data-oz-type-style="">
+/* OhmZone type+color tokens 2026-12-24 — 30/22/18/16/14/12, one ladder only */
+:root{
+ --oz-fs-display:30px;--oz-fs-section:22px;--oz-fs-card:18px;
+ --oz-fs-body:16px;--oz-fs-label:14px;--oz-fs-small:12px;
+ --oz-font-sans:'Inter','IBM Plex Sans',system-ui,-apple-system,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+ --oz-font-display:'Space Grotesk','Inter','IBM Plex Sans',system-ui,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+ --oz-font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Noto Sans SC','Microsoft YaHei',monospace;
+ --oz-c-bg:#10151d;--oz-c-panel:#161e29;--oz-c-panel2:#1b2534;--oz-c-border:#2c3a4d;
+ --oz-c-title:#f2f5fa;--oz-c-body:#d6dee8;--oz-c-secondary:#a8b6c6;--oz-c-weak:#8fa3b8;
+ --oz-c-link:#7fc4e8;--oz-c-visited:#9db8cc;--oz-c-accent:#5ec8c0;--oz-c-warm:#d9b380;
+ --oz-c-ok:#7fd8a4;--oz-c-warn:#f2c94c;--oz-c-danger:#f08a80;--oz-c-value:#f2f5fa;
+ --oz-c-input-bg:#0d131c;--oz-c-chip-bg:#1b2534;--oz-c-chip-on:#5ec8c0;--oz-c-on-accent:#0b2b28;
+ --oz-svg-line:#7fc4e8;--oz-svg-fill:#1b2534;--oz-svg-label:#a8b6c6;--oz-svg-value:#f2f5fa;--oz-svg-tag:#f2f5fa;
+}
+body{font-size:var(--oz-fs-body);line-height:1.6;text-align:left;font-variant-numeric:tabular-nums}
+h1{font-size:var(--oz-fs-display);line-height:1.15}
+h2{font-size:var(--oz-fs-section);line-height:1.25}
+h3{font-size:var(--oz-fs-card);line-height:1.35}
+input,select,textarea{font-size:var(--oz-fs-body)}
+small,.field-hint,footer{font-size:var(--oz-fs-small)}
+.sld-tag{font-size:17px}.sld-value{font-size:14px}.sld-label{font-size:12px}
+.diagram-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.diagram-wrap svg{min-width:600px}}
+@media(max-width:560px){:root{--oz-fs-display:26px;--oz-fs-section:20px}input,select,textarea{font-size:16px}}
+</style><style data-oz-design="">/* OhmZone color tokens — definition fragment, 2026-12-24 (小影)
+   Status: local definition only, NOT pushed, not yet wired into the site.
+   Pair with type scale 30/22/18/16/14/12. No purple, no neon, no pure #000/#fff text.
+   Contrast verified by contrast-check.py in this folder (111 pairs, 0 FAIL).
+   Usage: dark is default (:root). Light pages add data-theme="light" on <html>.
+   Print forces the light/print palette. Inline SVG should use these vars
+   (fill="var(--oz-c-svg-line)" etc.) so diagrams follow the theme. */
+
+:root {
+  color-scheme: dark;
+
+  /* surfaces */
+  --oz-c-bg: #10151d;               /* page background */
+  --oz-c-panel: #171e29;            /* card / panel */
+  --oz-c-panel-hover: #1c2533;      /* card hover, raised row */
+  --oz-c-inset: #131a24;            /* inset well, code block, table stripe */
+  --oz-c-input-bg: #0d1219;         /* input / select / textarea */
+  --oz-c-border: #2a3545;           /* decorative divider / card outline */
+  --oz-c-border-strong: #3a4a5f;    /* emphasised outline, scrollbar thumb */
+  --oz-c-control-border: #5a6f87;   /* input/button/chip boundary (>=3:1) */
+
+  /* text */
+  --oz-c-text: #d6dee8;             /* body 16px — 13.49:1 on bg (AAA) */
+  --oz-c-text-secondary: #a8b6c6;   /* captions, table cells — 8.87:1 */
+  --oz-c-text-muted: #93a5ba;       /* footnotes, meta — 7.26:1, never body */
+  --oz-c-heading: #f2f5fa;          /* 30/22/18 titles — 16.75:1 */
+  --oz-c-accent: #5ec8c0;           /* soft teal: key result, active, brand mark */
+  --oz-c-category-heat: #d9b380;    /* thermal category eyebrow only */
+
+  /* links — visited is grey-blue, NEVER browser-default purple */
+  --oz-c-link: #7fc4e8;
+  --oz-c-link-visited: #9db8cc;
+  --oz-c-link-hover: #a5dcf5;
+  --oz-c-link-active: #5ec8c0;
+  --oz-c-focus: #7fc4e8;
+
+  /* quote / standards citation */
+  --oz-c-quote-text: #9fd0ff;
+  --oz-c-quote-label: #7fc4e8;
+  --oz-c-quote-bg: #16222e;
+
+  /* status — text + tinted bg pairs, always with icon/word, never color alone */
+  --oz-c-success: #7ed3a0;  --oz-c-success-bg: #14291e;
+  --oz-c-warning: #f5c97b;  --oz-c-warning-bg: #2b2210;
+  --oz-c-danger: #f2a0a0;   --oz-c-danger-bg: #2e1a1a;
+  --oz-c-info: #7fc4e8;     --oz-c-info-bg: #16222e;
+
+  /* numeric */
+  --oz-c-value: #f2f5fa;            /* result / input value (tabular-nums) */
+  --oz-c-value-accent: #5ec8c0;     /* the one key result per card */
+  --oz-c-unit: #a8b6c6;             /* unit, one type step smaller than value */
+
+  /* form states */
+  --oz-c-placeholder: #8fa3b8;      /* 7.25:1 on input-bg */
+  --oz-c-disabled-text: #7a8ba0;
+  --oz-c-disabled-bg: #1a232f;
+
+  /* buttons */
+  --oz-c-btn-primary-bg: #5ec8c0;
+  --oz-c-btn-primary-bg-hover: #7ad6cf;
+  --oz-c-btn-primary-bg-active: #4ab5ac;
+  --oz-c-btn-primary-text: #0a2226;
+  --oz-c-btn-secondary-bg: #1a232f;
+  --oz-c-btn-secondary-bg-hover: #222e3e;
+  --oz-c-btn-secondary-text: #d6dee8;
+
+  /* chips / segmented */
+  --oz-c-chip-bg: #1a232f;
+  --oz-c-chip-text: #a8b6c6;
+  --oz-c-chip-selected-bg: #173a3d;
+  --oz-c-chip-selected-text: #a5e8e2;
+  --oz-c-chip-selected-border: #5ec8c0;
+
+  /* selection */
+  --oz-c-selection-bg: #1d4e6b;
+  --oz-c-selection-text: #f2f5fa;
+
+  /* SVG diagrams */
+  --oz-c-svg-bg: #121922;
+  --oz-c-svg-line: #c7d3e0;         /* main stroke / conductor / axis */
+  --oz-c-svg-line-secondary: #8fa3b8;
+  --oz-c-svg-grid: #2a3545;         /* decorative gridlines only */
+  --oz-c-svg-fill: #1c2735;         /* equipment / box fill */
+  --oz-c-svg-fill-accent: #173a3d;  /* highlighted equipment */
+  --oz-c-svg-fill-warm: #2b2210;    /* heat / warning zone */
+  --oz-c-svg-label: #a8b6c6;
+  --oz-c-svg-tag: #d6dee8;
+  --oz-c-svg-value: #f2f5fa;
+  --oz-c-svg-series-1: #5ec8c0;     /* teal  — solid */
+  --oz-c-svg-series-2: #7fc4e8;     /* blue  — dashed */
+  --oz-c-svg-series-3: #d9b380;     /* sand  — dotted */
+  --oz-c-svg-series-4: #e8a87c;     /* apricot — dash-dot */
+  --oz-c-svg-series-5: #7ed3a0;     /* green — solid + marker */
+  --oz-c-svg-series-6: #c7d3e0;     /* grey  — dashed + marker */
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --oz-c-bg: #f7f8fa;
+  --oz-c-panel: #ffffff;
+  --oz-c-panel-hover: #f1f5f9;
+  --oz-c-inset: #eef2f6;
+  --oz-c-input-bg: #ffffff;
+  --oz-c-border: #cbd5e1;
+  --oz-c-border-strong: #94a3b8;
+  --oz-c-control-border: #64748b;
+
+  --oz-c-text: #1f2937;             /* 13.81:1 on bg (AAA) */
+  --oz-c-text-secondary: #4b5563;   /* 7.11:1 */
+  --oz-c-text-muted: #5a6b7c;       /* 5.16:1 */
+  --oz-c-heading: #111827;
+  --oz-c-accent: #0f766e;
+  --oz-c-category-heat: #b45309;
+
+  --oz-c-link: #0b5fa5;
+  --oz-c-link-visited: #0b4f7a;
+  --oz-c-link-hover: #084a7d;
+  --oz-c-link-active: #0e7490;
+  --oz-c-focus: #0b5fa5;
+
+  --oz-c-quote-text: #0b4f7a;
+  --oz-c-quote-label: #0b4f7a;
+  --oz-c-quote-bg: #eef4f8;
+
+  --oz-c-success: #166534;  --oz-c-success-bg: #dcfce7;
+  --oz-c-warning: #92400e;  --oz-c-warning-bg: #fef3c7;
+  --oz-c-danger: #991b1b;   --oz-c-danger-bg: #fee2e2;
+  --oz-c-info: #0b5fa5;     --oz-c-info-bg: #e0f2fe;
+
+  --oz-c-value: #111827;
+  --oz-c-value-accent: #0f766e;
+  --oz-c-unit: #4b5563;
+
+  --oz-c-placeholder: #5a6b7c;
+  --oz-c-disabled-text: #7a8ba0;
+  --oz-c-disabled-bg: #eef2f6;
+
+  --oz-c-btn-primary-bg: #0f766e;
+  --oz-c-btn-primary-bg-hover: #115e59;
+  --oz-c-btn-primary-bg-active: #115e59;
+  --oz-c-btn-primary-text: #ffffff;
+  --oz-c-btn-secondary-bg: #eef2f6;
+  --oz-c-btn-secondary-bg-hover: #e2e8f0;
+  --oz-c-btn-secondary-text: #1f2937;
+
+  --oz-c-chip-bg: #eef2f6;
+  --oz-c-chip-text: #4b5563;
+  --oz-c-chip-selected-bg: #d7f0ec;
+  --oz-c-chip-selected-text: #0f4c4c;
+  --oz-c-chip-selected-border: #0f766e;
+
+  --oz-c-selection-bg: #cfe6f5;
+  --oz-c-selection-text: #102a43;
+
+  --oz-c-svg-bg: #ffffff;
+  --oz-c-svg-line: #334155;
+  --oz-c-svg-line-secondary: #64748b;
+  --oz-c-svg-grid: #e2e8f0;
+  --oz-c-svg-fill: #eef2f6;
+  --oz-c-svg-fill-accent: #d7f0ec;
+  --oz-c-svg-fill-warm: #fef3c7;
+  --oz-c-svg-label: #4b5563;
+  --oz-c-svg-tag: #1f2937;
+  --oz-c-svg-value: #111827;
+  --oz-c-svg-series-1: #0f766e;
+  --oz-c-svg-series-2: #0b5fa5;
+  --oz-c-svg-series-3: #b45309;
+  --oz-c-svg-series-4: #c2410c;
+  --oz-c-svg-series-5: #166534;
+  --oz-c-svg-series-6: #475569;
+}
+
+/* Base rules that must ship with the tokens (browser-default purple lesson,
+   2026-12-24): every link state, selection, placeholder, focus ring. */
+a:where(:link) { color: var(--oz-c-link); }
+a:where(:visited) { color: var(--oz-c-link-visited); }
+a:where(:hover) { color: var(--oz-c-link-hover); text-decoration: underline; }
+a:where(:active) { color: var(--oz-c-link-active); }
+::selection { background: var(--oz-c-selection-bg); color: var(--oz-c-selection-text); }
+::placeholder { color: var(--oz-c-placeholder); opacity: 1; }
+:focus-visible { outline: 2px solid var(--oz-c-focus); outline-offset: 2px; }
+:disabled { color: var(--oz-c-disabled-text); background: var(--oz-c-disabled-bg); }
+
+/* Print: force light palette, white paper, no dark fills. */
+@media print {
+  :root {
+    --oz-c-bg: #ffffff;
+    --oz-c-panel: #ffffff;
+    --oz-c-panel-hover: #ffffff;
+    --oz-c-inset: #ffffff;
+    --oz-c-input-bg: #ffffff;
+    --oz-c-border: #64748b;
+    --oz-c-border-strong: #64748b;
+    --oz-c-control-border: #64748b;
+    --oz-c-text: #111827;
+    --oz-c-text-secondary: #374151;
+    --oz-c-text-muted: #374151;
+    --oz-c-heading: #111827;
+    --oz-c-accent: #0f766e;
+    --oz-c-link: #0b4f7a;
+    --oz-c-link-visited: #0b4f7a;
+    --oz-c-quote-text: #0b4f7a;
+    --oz-c-quote-bg: #ffffff;
+    --oz-c-success-bg: #ffffff;
+    --oz-c-warning-bg: #ffffff;
+    --oz-c-danger-bg: #ffffff;
+    --oz-c-info-bg: #ffffff;
+    --oz-c-value: #111827;
+    --oz-c-value-accent: #0f766e;
+    --oz-c-unit: #374151;
+    --oz-c-svg-bg: #ffffff;
+    --oz-c-svg-line: #334155;
+    --oz-c-svg-line-secondary: #64748b;
+    --oz-c-svg-grid: #cbd5e1;
+    --oz-c-svg-fill: #ffffff;
+    --oz-c-svg-fill-accent: #ffffff;
+    --oz-c-svg-fill-warm: #ffffff;
+    --oz-c-svg-label: #374151;
+    --oz-c-svg-tag: #111827;
+    --oz-c-svg-value: #111827;
+    --oz-c-svg-series-1: #0f766e;
+    --oz-c-svg-series-2: #0b5fa5;
+    --oz-c-svg-series-3: #b45309;
+    --oz-c-svg-series-4: #c2410c;
+    --oz-c-svg-series-5: #166534;
+    --oz-c-svg-series-6: #475569;
+  }
+  a { text-decoration: underline; }
+}
+
+/* OhmZone 双端阅读模板 token（2026-12-24 定稿，本地未推送）
+   断点只许 1024/768/480；字号 30/22/18/16/14/12，手机 26/20/18/16/14/12 */
+:root{
+  --oz-max:1120px; --oz-read:720px; --oz-lede:680px; --oz-list-max:960px;
+  --oz-pad-x:32px; --oz-pad-top:40px; --oz-pad-bottom:80px;
+  --oz-gap-section:48px; --oz-gap-col:32px; --oz-card-pad:24px; --oz-row-gap:16px;
+  --oz-fs-display:30px; --oz-fs-section:22px; --oz-fs-card:18px;
+  --oz-fs-body:16px; --oz-fs-label:14px; --oz-fs-small:12px;
+  --oz-lh-body:1.65; --oz-lh-title:1.25; --oz-lh-table:1.45;
+  --oz-r-card:16px; --oz-r-control:12px; --oz-r-chip:10px; --oz-r-pill:999px;
+  --oz-nav-h:64px; --oz-input-h:48px; --oz-btn-h:48px; --oz-touch:44px;
+  --oz-rail:64px; --oz-scroll-margin:80px;
+}
+.oz-wrap{max-width:var(--oz-max);margin:0 auto;padding:var(--oz-pad-top) var(--oz-pad-x) var(--oz-pad-bottom)}
+.oz-read{max-width:var(--oz-read)} .oz-lede{max-width:var(--oz-lede)}
+.oz-cols{display:grid;grid-template-columns:minmax(360px,5fr) minmax(400px,6fr);gap:var(--oz-gap-col);align-items:start}
+.oz-result-col{position:sticky;top:88px}
+.oz-field{display:grid;grid-template-columns:180px 1fr 72px;gap:12px;align-items:center;margin-bottom:var(--oz-row-gap)}
+.oz-field .oz-unit{white-space:nowrap}
+.oz-btn-primary{height:var(--oz-btn-h);min-width:var(--oz-touch)}
+.oz-table-scroll{overflow-x:auto} .oz-table-scroll table{min-width:640px;font-size:14px;line-height:var(--oz-lh-table)}
+.oz-svg-scroll{overflow-x:auto;padding:20px}
+.oz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.oz-rowcard{display:flex;gap:14px;max-width:var(--oz-list-max)}
+.oz-rail{flex:none;width:var(--oz-rail)} .oz-rail button{width:var(--oz-rail);height:44px}
+
+@media (max-width:1024px){
+  :root{--oz-pad-x:24px;--oz-gap-section:40px;--oz-card-pad:20px;--oz-scroll-margin:76px}
+  .oz-cols{grid-template-columns:1fr} .oz-result-col{position:static}
+  .oz-nav-links{display:none} /* 汉堡抽屉 min(320px,85vw)，条目 52px */
+}
+@media (max-width:768px){
+  :root{--oz-pad-x:20px;--oz-gap-section:32px;--oz-card-pad:16px;--oz-rail:56px;
+        --oz-fs-display:26px;--oz-fs-section:20px;--oz-nav-h:56px;--oz-scroll-margin:72px}
+  .oz-field{grid-template-columns:1fr} /* 标签上置 */
+  .oz-grid{grid-template-columns:1fr}
+  .oz-svg-scroll{padding:12px} .oz-svg-scroll svg{width:max(600px,100%)}
+  .oz-btn-primary{width:100%;height:52px}
+}
+@media (max-width:480px){
+  :root{--oz-pad-x:16px;--oz-pad-top:20px;--oz-pad-bottom:56px}
+}
+/* safe global guards */
+img,svg{max-width:100%}table{border-collapse:collapse}
+
+/* mobile overflow guard 2026-12-25: single-column grids shrink via
+   minmax(0,1fr); children may go below min-content; controls stay in panel.
+   Fixes 12 pages stretched 404-521px at 390px (.app/.cols/.grid). */
+@media (max-width:768px){
+  .app,.cols,.grid,.layout{grid-template-columns:minmax(0,1fr)!important}
+  .app>*,.cols>*,.grid>*,.layout>*,.wrap>*,.oz-cols>*{min-width:0}
+  input,select,textarea,button{max-width:100%;box-sizing:border-box}
+  img,svg,canvas,video,iframe{max-width:100%}
+  pre{max-width:100%;overflow-x:auto}
+  .oz-tablewrap{max-width:100%}
+  /* inner panels/ledgers: shrink + wrap long formula lines */
+  .panel,.canvas-col,.building,.building-head,.l-right,.ledger,.lstep{min-width:0;max-width:100%}
+  .lstep{grid-template-columns:26px minmax(0,1fr)!important}
+  .lstep>*,.ledger>*{min-width:0;overflow-wrap:anywhere}
+  .building-head{flex-wrap:wrap}
+  .building-head>*,.l-right>*{min-width:0;overflow-wrap:anywhere}
+  .l-right{flex-wrap:wrap}
+  .card,.res-card,#rows{min-width:0;max-width:100%}
+  .res-row{flex-wrap:wrap}
+  .res-row>*{min-width:0;overflow-wrap:anywhere}
+  .res-row .v{white-space:normal!important;overflow-wrap:anywhere}
+  .l-right{white-space:normal!important}
+  .res-row .v{flex:0 1 auto!important;max-width:100%}
+  .trf-actions{flex:0 1 auto!important;max-width:100%;flex-wrap:wrap}
+  .trf-actions>*{max-width:100%}
+}</style><style data-oz-embed-style="">.oz-embed-panel{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-embed-panel h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-embed-panel p{margin:0 0 12px;opacity:.85}.oz-embed-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}.oz-embed-panel button{font:inherit;cursor:pointer;min-height:44px;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-embed-panel button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-embed-panel button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-embed-panel [data-oz-embed-setheight="520"]{margin-left:12px}.oz-embed-panel [data-oz-embed-copy]{margin-left:auto;font-weight:600;border-color:currentColor}.oz-embed-panel pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:220px;overflow:auto}.oz-embed-panel .oz-embed-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}.oz-embed-panel .oz-embed-license{font-size:.9em;margin:10px 0 0}.oz-embed-brand a,.oz-embed-license a{color:inherit}@media print{.oz-embed-panel{display:none}}.oz-embed-brand{display:none}html.oz-embed .oz-embed-brand{display:block;padding:8px 16px;font-size:13px;opacity:.85}html.oz-embed header,html.oz-embed .sidebar,html.oz-embed .topnav,html.oz-embed .oz-site-nav,html.oz-embed .oz-back,html.oz-embed .oz-langbar,html.oz-embed .lang-switch,html.oz-embed footer,html.oz-embed .footer,html.oz-embed nav.seo-related,html.oz-embed [data-oz-cite],html.oz-embed [data-oz-embed],html.oz-embed [data-oz-links],html.oz-embed [data-oz-retention],html.oz-embed .oz-top6,html.oz-embed ins.adsbygoogle,html.oz-embed .adsbygoogle{display:none!important}html.oz-embed body{padding-top:0!important}</style></head><body class="oz-navpad"><div class="oz-embed-brand"><a href="https://www.ohmzone.space/zh/" target="_blank" rel="noopener">OhmZone</a></div>
 <nav class="topnav"><div class="topnav-in"><a class="brand" href="/zh/"><img src="/icon-32.png" alt="" width="26" height="26">Ohm<span>Zone</span></a>
 <a href="/zh/?cat=fire-alarm"><span data-en="🔥 Fire Alarm" data-fr="🔥 Alarme incendie" data-zh="🔥 火灾报警" data-es="🔥 Alarma de incendio">🔥 火灾报警</span></a>
 <div class="lang-switch"><a id="btn-en" class="" href="/fire-alarm-strobe-candela-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en')}catch(e){}">EN</a><a id="btn-fr" href="/fr/fire-alarm-strobe-candela-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr')}catch(e){}">FR</a><a id="btn-zh" class="active" href="/zh/fire-alarm-strobe-candela-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh')}catch(e){}" aria-current="true">中文</a><a id="btn-es" href="/es/fire-alarm-strobe-candela-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es')}catch(e){}">ES</a></div></div></nav>
-<div class="wrap"><p class="crumb" data-oz-read="1"><a href="/zh/">OhmZone</a> / FA · 34 / <span data-en="Strobe Candela Calculator" data-fr="Calculateur de candelas" data-zh="闪灯 Candela 选型计算器" data-es="Calculadora de candelas">闪灯 Candela 选型计算器</span></p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p data-oz-read="1">常与<a href="/zh/shaft-torque-power-calculator.html">轴扭矩 &amp; 功率</a>、<a href="/zh/bearing-life-calculator.html">轴承寿命 L10</a>、<a href="/zh/gear-ratio-calculator.html">齿轮比与中心距</a>、<a href="/zh/beam-deflection-calculator.html">梁 挠度</a>配合使用。 相邻校核可看<a href="/zh/bolt-torque-calculator.html">螺栓拧紧扭矩</a>、<a href="/zh/analog-scaling-calculator.html">模拟量缩放 4–20 mA / 0–10 V</a>、<a href="/zh/plc-io-planner-calculator.html">PLC I/O 备用量与模块规划</a>。</p></section>
-<h1 data-en-html="Fire Alarm &lt;span&gt;Strobe Candela&lt;/span&gt;" data-fr-html="Candelas &lt;span&gt;d'alarme incendie&lt;/span&gt;" data-zh-html="火灾报警&lt;span&gt;闪灯 Candela 选型&lt;/span&gt;" data-es-html="Candelas &lt;span&gt;de alarma de incendio&lt;/span&gt;">火灾报警<span>闪灯 Candela 选型</span></h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="火灾报警闪灯 Candela 选型">☆ 加入收藏</button><span class="oz-lv" data-oz-lv=""><button type="button" class="oz-lv-like" aria-pressed="false" aria-label="喜欢这个计算器" title="喜欢这个计算器"><svg class="oz-lv-heart" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="oz-lv-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb9aab"></stop><stop offset=".55" stop-color="#f43f5e"></stop><stop offset="1" stop-color="#e11d48"></stop></linearGradient></defs><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"></path></svg><span class="oz-lv-num oz-lv-likes"></span></button><span class="oz-lv-sep" aria-hidden="true"></span><span class="oz-lv-views" role="img" aria-label="浏览量" title="浏览量"><svg class="oz-lv-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg><span class="oz-lv-num oz-lv-viewnum"></span></span></span></div><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="" data-oz-read="1">最后更新：<time datetime="2026-12-22">2026-12-22</time></p><p class="oz-conclusion" data-oz-conclusion="" data-no-autosave="" data-oz-read="1">按 <span class="oz-ref">NFPA 72</span>，根据房间大小、天花板高度、走廊间距和卧室规则选择频闪灯光强（candela）。</p>
-<p class="sub" data-en="Minimum strobe candela from room size (wall/ceiling), corridor appliance count, and sleeping-room rating — NFPA 72 Ch. 18 table method." data-fr="Candelas minimales selon la pièce (mur/plafond), corridor et chambre — NFPA 72 chap. 18." data-zh="按房间尺寸（墙装/吸顶）、走廊数量、睡眠房间定闪灯最小 candela——NFPA 72 第18章表法。" data-es="Candelas mínimas según sala (pared/techo), pasillo y dormitorio — NFPA 72 cap. 18." data-oz-read="1">按房间尺寸（墙装/吸顶）、走廊数量、睡眠房间定闪灯最小 candela——<span class="oz-ref">NFPA 72</span> 第18章表法。</p>
+<div class="wrap"><p class="crumb" data-oz-read="1"><a href="/zh/">OhmZone</a> / FA · 34 / <span data-en="Strobe Candela Calculator" data-fr="Calculateur de candelas" data-zh="闪灯 Candela 选型计算器" data-es="Calculadora de candelas">闪灯 Candela 选型计算器</span></p>
+<h1 data-en-html="Fire Alarm &lt;span&gt;Strobe Candela&lt;/span&gt;" data-fr-html="Candelas &lt;span&gt;d'alarme incendie&lt;/span&gt;" data-zh-html="火灾报警&lt;span&gt;闪灯 Candela 选型&lt;/span&gt;" data-es-html="Candelas &lt;span&gt;de alarma de incendio&lt;/span&gt;">火灾报警<span>闪灯 Candela 选型</span></h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="火灾报警 闪灯 Candela 选型">☆ 加入收藏</button></div><p class="oz-updated" data-oz-updated="2026-12-22" data-no-autosave="" data-oz-read="1">最后更新：<time datetime="2026-12-22">2026-12-22</time></p><p class="oz-conclusion" data-oz-conclusion="" data-no-autosave="" data-oz-read="1">按 <span class="oz-ref">NFPA 72</span>，根据房间大小、天花板高度、走廊间距和卧室规则选择频闪灯光强（candela）。</p>
+<p class="sub" data-en="Minimum strobe candela from room size (wall/ceiling), corridor appliance count, and sleeping-room rating — NFPA 72 Ch. 18 table method." data-fr="Candelas minimales selon la pièce (mur/plafond), corridor et chambre — NFPA 72 chap. 18." data-zh="按房间尺寸（墙装/吸顶）、走廊数量、睡眠房间定闪灯最小 candela——NFPA 72 第18章表法。" data-es="Candelas mínimas según sala (pared/techo), pasillo y dormitorio — NFPA 72 cap. 18." data-oz-read="1">按房间尺寸（墙装/吸顶）、走廊数量、睡眠房间定闪灯最小 candela——<span class="oz-ref">NFPA 72</span> 第18章表法。</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">常一起使用</h2><p data-oz-read="1">常与<a href="/zh/sprinkler-hydraulic-calculator.html">喷淋水力计算</a>、<a href="/zh/fire-alarm-detector-spacing-calculator.html">火灾报警探测器间距与覆盖</a>、<a href="/zh/fire-alarm-audibility-calculator.html">火灾报警可听度与线路损耗</a>、<a href="/zh/fire-alarm-slc-loop-calculator.html">火灾报警SLC 回路校核</a>配合使用。 相邻校核可看<a href="/zh/fire-alarm-battery-calculator.html">火灾报警电池选型计算</a>、<a href="/zh/fire-alarm-voltage-drop-calculator.html">火灾报警电压降与 NAC 负荷</a>、<a href="/zh/npsh-calculator.html">NPSH 校核 — NPSHa vs NPSHr</a>。</p></section>
 <figure class="diagram"><svg viewBox="0 0 560 240" role="img" aria-label="Room plan with wall strobe coverage" preserveAspectRatio="xMidYMid meet">
 <defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fb7185"></path></marker></defs>
 <rect x="150" y="35" width="260" height="150" rx="3" fill="#fb7185" fill-opacity=".05" stroke="#8A97A8" stroke-width="1.6"></rect>
@@ -191,9 +495,9 @@ img,svg{max-width:100%}
 <rect x="268" y="27" width="24" height="14" rx="2" fill="#151A22" stroke="#fb7185" stroke-width="2"></rect>
 <circle cx="280" cy="34" r="3.5" fill="#fb7185"></circle>
 <line x1="150" y1="190" x2="150" y2="211" stroke="#a8b6c6" stroke-width="1"></line><line x1="410" y1="190" x2="410" y2="211" stroke="#a8b6c6" stroke-width="1"></line><line x1="150" y1="205" x2="410" y2="205" stroke="#a8b6c6" stroke-width="1" marker-start="url(#arw)" marker-end="url(#arw)"></line>
-<text x="280" y="224" fill="#B9C7D6" font-size="12" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" letter-spacing=".04em" text-anchor="middle">L (longest wall governs)</text>
-<text x="280" y="118" fill="#E7EDF3" font-size="14" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-weight="600" letter-spacing=".04em" text-anchor="middle">cd</text>
-<text x="280" y="138" fill="#a8b6c6" font-size="12" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" letter-spacing=".08em" text-anchor="middle">WALL STROBE · 80–96 in AFF</text>
+<text x="280" y="224" fill="#B9C7D6" font-size="12.5" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" letter-spacing=".04em" text-anchor="middle">L (longest wall governs)</text>
+<text x="280" y="118" fill="#E7EDF3" font-size="12.5" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" font-weight="600" letter-spacing=".04em" text-anchor="middle">cd</text>
+<text x="280" y="138" fill="#a8b6c6" font-size="12.5" font-family="IBM Plex Mono,ui-monospace,Menlo,Consolas,monospace" letter-spacing=".08em" text-anchor="middle">WALL STROBE · 80–96 in AFF</text>
 </svg><figcaption data-en="Schematic — not to scale" data-fr="Schéma — sans échelle" data-zh="示意图 — 不按比例" data-es="Esquema — no a escala">示意图 — 不按比例</figcaption></figure>
 <div class="cols"><div class="panel"><div class="grid"><div><label for="mode" data-en="Space type" data-fr="Type d'espace" data-zh="空间类型" data-es="Tipo de espacio">空间类型</label><select id="mode"><option value="room" data-en="Room" data-fr="Pièce" data-zh="房间" data-es="Sala">房间</option><option value="corridor" data-en="Corridor" data-fr="Corridor" data-zh="走廊" data-es="Pasillo">走廊</option><option value="sleeping" data-en="Sleeping room" data-fr="Chambre (sommeil)" data-zh="睡眠房间" data-es="Dormitorio">睡眠房间</option></select></div><div><label for="unit" data-en="Length unit" data-fr="Unité de longueur" data-zh="长度单位" data-es="Unidad">长度单位</label><select id="unit"><option value="ft">ft</option><option value="m">m</option></select></div><div><label for="L" data-en="Room length / corridor length" data-fr="Longueur" data-zh="房间长 / 走廊长" data-es="Longitud">房间长 / 走廊长</label><input id="L" type="number" step="any" value="40"></div><div><label for="W" data-en="Room width / corridor width" data-fr="Largeur" data-zh="房间宽 / 走廊宽" data-es="Ancho">房间宽 / 走廊宽</label><input id="W" type="number" step="any" value="30"></div><div><label for="mount" data-en="Mounting" data-fr="Montage" data-zh="安装方式" data-es="Montaje">安装方式</label><select id="mount"><option value="wall" data-en="Wall" data-fr="Mur" data-zh="墙装" data-es="Pared">墙装</option><option value="ceiling" data-en="Ceiling" data-fr="Plafond" data-zh="吸顶" data-es="Techo">吸顶</option></select></div><div><label for="ceil" data-en="Ceiling height (ft)" data-fr="Hauteur de plafond (pi)" data-zh="天花高度 (ft)" data-es="Altura de techo (ft)">天花高度 (ft)</label><input id="ceil" type="number" step="any" value="10"></div><div><label for="napp" data-en="Wall appliances in room" data-fr="Appareils muraux" data-zh="墙装闪灯数量" data-es="Aparatos de pared">墙装闪灯数量</label><select id="napp"><option value="1">1</option><option value="4" data-en="4 (one per wall)" data-fr="4 (un par mur)" data-zh="4（每面墙一个）" data-es="4 (uno por pared)">4（每面墙一个）</option></select></div><div><label for="below" data-en="Sleeping: lens top below ceiling (in)" data-fr="Sommeil : sous plafond (po)" data-zh="睡眠：镜面距天花 (in)" data-es="Dormitorio: bajo techo (pulg)">睡眠：镜面距天花 (in)</label><input id="below" type="number" step="any" value="30"></div></div></div>
 <div class="res-card"><div class="res-label" data-en="Primary result" data-fr="Résultat principal" data-zh="主要结果" data-es="Resultado principal">主要结果</div><div class="res-hero" id="hero">60 cd</div><div id="rows"><div class="res-row"><span class="k">控制尺寸</span><span class="v">40 ft (12.2 m)</span></div><div class="res-row"><span class="k">表中房间尺寸</span><span class="v">≤ 40 × 40 ft</span></div><div class="res-row"><span class="k">闪灯数量</span><span class="v">1（墙面居中）</span></div><div class="res-row"><span class="k">最小要求</span><span class="v">60 cd 每只</span></div><div class="res-row"><span class="k">下一可调档位</span><span class="v">60 cd</span></div><div class="res-row"><span class="k">安装</span><span class="v">镜面距地 80–96 in</span></div><div class="res-row"><span class="k">下一步校核</span><span class="v">闪灯电流 → NAC 压降工具</span></div></div><div id="warn" class="warn" role="alert"></div><div id="interp" class="interp">仅为表内最小值——隔断、遮挡、偏心布置需加闪灯。确认采用版本/AHJ。</div>
@@ -332,14 +636,29 @@ try{var _l=localStorage.getItem('ohmzone-lang');if(_l&&_l!=='en')setLang(_l);els
   else init();
 })();
 </script>
-<div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:13px;opacity:.85"><a href="/zh/about.html">关于</a> · <a href="/zh/contact.html">联系</a> · <a href="/zh/privacy.html">隐私政策</a> · <a href="/zh/terms.html">使用条款</a></div>
-<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p data-oz-read="1">选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">火灾报警闪灯 Candela 选型。OhmZone。网址：https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html（访问日期：2026-12-25）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">火灾报警闪灯 Candela 选型。OhmZone。网址：https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html"&gt;火灾报警闪灯 Candela 选型 — OhmZone&lt;/a&gt;。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-fire-alarm-strobe-candela-calculator,
+<div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:14px;opacity:.85"><a href="/zh/about.html">关于</a> · <a href="/zh/contact.html">联系</a> · <a href="/zh/privacy.html">隐私政策</a> · <a href="/zh/terms.html">使用条款</a></div>
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p data-oz-read="1">选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">火灾报警 闪灯 Candela 选型。OhmZone。网址：https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html（访问日期：2026-12-26）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">火灾报警 闪灯 Candela 选型。OhmZone。网址：https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html"&gt;火灾报警 闪灯 Candela 选型 — OhmZone&lt;/a&gt;。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-fire-alarm-strobe-candela-calculator,
   author   = {{OhmZone}},
-  title    = {{火灾报警闪灯 Candela 选型}},
+  title    = {{火灾报警 闪灯 Candela 选型}},
   url      = {https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html},
   urldate  = {__OZ_CITE_DATE__},
   year     = {__OZ_CITE_YEAR__}
-}</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="相关计算器"><h2>相关计算器</h2><ul><li><a href="/zh/fire-alarm-battery-calculator.html">火灾报警电池选型计算</a></li><li><a href="/zh/fire-alarm-voltage-drop-calculator.html">火灾报警电压降与 NAC 负荷</a></li><li><a href="/zh/fire-alarm-audibility-calculator.html">火灾报警可听度与线路损耗</a></li><li><a href="/zh/fire-alarm-detector-spacing-calculator.html">火灾报警探测器间距与覆盖</a></li><li><a href="/zh/fire-alarm-slc-loop-calculator.html">火灾报警SLC 回路校核</a></li><li><a href="/zh/vfd-sizing-calculator.html">变频器选型、降额与输出滤波器</a></li><li><a href="/zh/encoder-speed-calculator.html">编码器脉冲与线速度</a></li><li><a href="/zh/plc-power-supply-calculator.html">PLC 24 V DC 电源选型</a></li><li><a href="/zh/">全部 OhmZone 计算器 — Canada / CSA / ASHRAE</a></li></ul></nav><a href="/zh/" class="oz-back">← OhmZone</a><script data-oz-mobile-fix="">(function(){function fixSvg(svg){try{var vb=svg.viewBox&&svg.viewBox.baseVal;var w=parseFloat(svg.getAttribute('width')),h=parseFloat(svg.getAttribute('height'));if((!vb||!vb.width)&&w>0&&h>0){svg.setAttribute('viewBox','0 0 '+w+' '+h);}else if(vb&&vb.width>0){var bb=svg.getBBox();if(bb.width>0&&(bb.x<vb.x-1||bb.y<vb.y-1||bb.x+bb.width>vb.x+vb.width+1||bb.y+bb.height>vb.y+vb.height+1)){var x=Math.min(vb.x,bb.x),y=Math.min(vb.y,bb.y);svg.setAttribute('viewBox',x+' '+y+' '+(Math.max(vb.x+vb.width,bb.x+bb.width)-x)+' '+(Math.max(vb.y+vb.height,bb.y+bb.height)-y));}}svg.style.maxWidth='100%';svg.style.height='auto';}catch(e){}}function run(){document.querySelectorAll('svg').forEach(fixSvg);document.querySelectorAll('table').forEach(function(t){if(t.parentElement&&!t.parentElement.classList.contains('oz-tablewrap')){var d=document.createElement('div');d.className='oz-tablewrap';t.parentNode.insertBefore(d,t);d.appendChild(t);}});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='svg')fixSvg(n);else if(n.querySelectorAll)n.querySelectorAll('svg').forEach(fixSvg);}});});}).observe(document.documentElement,{childList:true,subtree:true});})();</script><script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+}</template></section><section class="oz-embed-panel" data-oz-embed="" data-no-autosave="" data-oz-embed-lang="zh" data-oz-embed-height="680" data-oz-embed-copied="已复制到剪贴板。" data-oz-embed-failed="复制失败——请选中上方文本手动复制。" aria-labelledby="oz-embed-heading"><h2 id="oz-embed-heading">嵌入此计算器</h2><p>把这段代码粘贴到你的网页即可嵌入计算器。保留署名链接不变，这是唯一条件。高度在代码中固定：窄屏或移动端会预选「紧凑」高度，粘贴后也可直接修改高度数值。</p><div class="oz-embed-btns"><button type="button" data-oz-embed-setlang="en" aria-pressed="false" lang="en">English</button><button type="button" data-oz-embed-setlang="fr" aria-pressed="false" lang="fr">Français</button><button type="button" data-oz-embed-setlang="zh" aria-pressed="true" lang="zh-CN">中文</button><button type="button" data-oz-embed-setlang="es" aria-pressed="false" lang="es">Español</button><button type="button" data-oz-embed-setheight="520" aria-pressed="false">紧凑 520</button><button type="button" data-oz-embed-setheight="680" aria-pressed="true">标准 680</button><button type="button" data-oz-embed-setheight="860" aria-pressed="false">完整 860</button><button type="button" data-oz-embed-copy="">复制嵌入代码</button></div><pre data-oz-embed-preview="">&lt;div class="ohmzone-embed" style="box-sizing:border-box;max-width:760px;margin:0 auto"&gt;
+  &lt;iframe src="https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html?embed=1" title="火灾报警 闪灯 Candela 选型 — OhmZone" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" referrerpolicy="strict-origin-when-cross-origin" style="box-sizing:border-box;display:block;width:100%;height:680px;border:1px solid #d8dee6;border-radius:12px;background:#fff"&gt;&lt;/iframe&gt;
+  &lt;p style="margin:6px 2px 0;font:13px/1.5 system-ui,sans-serif;color:inherit;opacity:.8;overflow-wrap:break-word"&gt;&lt;img src="https://www.ohmzone.space/ohmzone-logo.png" alt="OhmZone" width="18" height="16" style="vertical-align:-3px;margin-right:4px"&gt;由 &lt;a href="https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html"&gt;火灾报警 闪灯 Candela 选型&lt;/a&gt; 提供 — &lt;a href="https://www.ohmzone.space/zh/"&gt;OhmZone&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</pre><p class="oz-embed-status" data-oz-embed-status="" role="status" aria-live="polite"></p><p class="oz-embed-license">嵌入即表示同意保留署名链接可见且不变。 <a href="/zh/terms.html#embed">见使用条款。</a></p><template data-oz-embed-template="en">&lt;div class="ohmzone-embed" style="box-sizing:border-box;max-width:760px;margin:0 auto"&gt;
+  &lt;iframe src="https://www.ohmzone.space/fire-alarm-strobe-candela-calculator.html?embed=1" title="Fire Alarm Strobe Candela — OhmZone" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" referrerpolicy="strict-origin-when-cross-origin" style="box-sizing:border-box;display:block;width:100%;height:__OZ_EMBED_HEIGHT__px;border:1px solid #d8dee6;border-radius:12px;background:#fff"&gt;&lt;/iframe&gt;
+  &lt;p style="margin:6px 2px 0;font:13px/1.5 system-ui,sans-serif;color:inherit;opacity:.8;overflow-wrap:break-word"&gt;&lt;img src="https://www.ohmzone.space/ohmzone-logo.png" alt="OhmZone" width="18" height="16" style="vertical-align:-3px;margin-right:4px"&gt;Calculator powered by &lt;a href="https://www.ohmzone.space/fire-alarm-strobe-candela-calculator.html"&gt;Fire Alarm Strobe Candela&lt;/a&gt; — &lt;a href="https://www.ohmzone.space/"&gt;OhmZone&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</template><template data-oz-embed-template="fr">&lt;div class="ohmzone-embed" style="box-sizing:border-box;max-width:760px;margin:0 auto"&gt;
+  &lt;iframe src="https://www.ohmzone.space/fr/fire-alarm-strobe-candela-calculator.html?embed=1" title="Candelas d'alarme incendie — OhmZone" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" referrerpolicy="strict-origin-when-cross-origin" style="box-sizing:border-box;display:block;width:100%;height:__OZ_EMBED_HEIGHT__px;border:1px solid #d8dee6;border-radius:12px;background:#fff"&gt;&lt;/iframe&gt;
+  &lt;p style="margin:6px 2px 0;font:13px/1.5 system-ui,sans-serif;color:inherit;opacity:.8;overflow-wrap:break-word"&gt;&lt;img src="https://www.ohmzone.space/ohmzone-logo.png" alt="OhmZone" width="18" height="16" style="vertical-align:-3px;margin-right:4px"&gt;&lt;a href="https://www.ohmzone.space/fr/fire-alarm-strobe-candela-calculator.html"&gt;Candelas d'alarme incendie&lt;/a&gt;, un calculateur fourni par &lt;a href="https://www.ohmzone.space/fr/"&gt;OhmZone&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</template><template data-oz-embed-template="zh">&lt;div class="ohmzone-embed" style="box-sizing:border-box;max-width:760px;margin:0 auto"&gt;
+  &lt;iframe src="https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html?embed=1" title="火灾报警 闪灯 Candela 选型 — OhmZone" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" referrerpolicy="strict-origin-when-cross-origin" style="box-sizing:border-box;display:block;width:100%;height:__OZ_EMBED_HEIGHT__px;border:1px solid #d8dee6;border-radius:12px;background:#fff"&gt;&lt;/iframe&gt;
+  &lt;p style="margin:6px 2px 0;font:13px/1.5 system-ui,sans-serif;color:inherit;opacity:.8;overflow-wrap:break-word"&gt;&lt;img src="https://www.ohmzone.space/ohmzone-logo.png" alt="OhmZone" width="18" height="16" style="vertical-align:-3px;margin-right:4px"&gt;由 &lt;a href="https://www.ohmzone.space/zh/fire-alarm-strobe-candela-calculator.html"&gt;火灾报警 闪灯 Candela 选型&lt;/a&gt; 提供 — &lt;a href="https://www.ohmzone.space/zh/"&gt;OhmZone&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</template><template data-oz-embed-template="es">&lt;div class="ohmzone-embed" style="box-sizing:border-box;max-width:760px;margin:0 auto"&gt;
+  &lt;iframe src="https://www.ohmzone.space/es/fire-alarm-strobe-candela-calculator.html?embed=1" title="Candelas de alarma de incendio — OhmZone" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" referrerpolicy="strict-origin-when-cross-origin" style="box-sizing:border-box;display:block;width:100%;height:__OZ_EMBED_HEIGHT__px;border:1px solid #d8dee6;border-radius:12px;background:#fff"&gt;&lt;/iframe&gt;
+  &lt;p style="margin:6px 2px 0;font:13px/1.5 system-ui,sans-serif;color:inherit;opacity:.8;overflow-wrap:break-word"&gt;&lt;img src="https://www.ohmzone.space/ohmzone-logo.png" alt="OhmZone" width="18" height="16" style="vertical-align:-3px;margin-right:4px"&gt;Calculadora proporcionada por &lt;a href="https://www.ohmzone.space/es/fire-alarm-strobe-candela-calculator.html"&gt;Candelas de alarma de incendio&lt;/a&gt; — &lt;a href="https://www.ohmzone.space/es/"&gt;OhmZone&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="相关计算器"><h2>相关计算器</h2><ul><li><a href="/zh/pipe-pressure-drop-calculator.html">管道 压力降</a></li><li><a href="/zh/pump-head-power-calculator.html">水泵扬程与功率</a></li><li><a href="/zh/fire-alarm-battery-calculator.html">火灾报警电池选型计算</a></li><li><a href="/zh/fire-alarm-voltage-drop-calculator.html">火灾报警电压降与 NAC 负荷</a></li><li><a href="/zh/fire-alarm-audibility-calculator.html">火灾报警可听度与线路损耗</a></li><li><a href="/zh/fire-alarm-detector-spacing-calculator.html">火灾报警探测器间距与覆盖</a></li><li><a href="/zh/fire-alarm-slc-loop-calculator.html">火灾报警SLC 回路校核</a></li><li><a href="/zh/sprinkler-hydraulic-calculator.html">喷淋水力计算</a></li><li><a href="/zh/">全部 OhmZone 计算器 — Canada / CSA / ASHRAE</a></li></ul></nav><a href="/zh/" class="oz-back">← OhmZone</a><script data-oz-mobile-fix="">(function(){function fixSvg(svg){try{var vb=svg.viewBox&&svg.viewBox.baseVal;var w=parseFloat(svg.getAttribute('width')),h=parseFloat(svg.getAttribute('height'));if((!vb||!vb.width)&&w>0&&h>0){svg.setAttribute('viewBox','0 0 '+w+' '+h);}else if(vb&&vb.width>0){var bb=svg.getBBox();if(bb.width>0&&(bb.x<vb.x-1||bb.y<vb.y-1||bb.x+bb.width>vb.x+vb.width+1||bb.y+bb.height>vb.y+vb.height+1)){var x=Math.min(vb.x,bb.x),y=Math.min(vb.y,bb.y);svg.setAttribute('viewBox',x+' '+y+' '+(Math.max(vb.x+vb.width,bb.x+bb.width)-x)+' '+(Math.max(vb.y+vb.height,bb.y+bb.height)-y));}}svg.style.maxWidth='100%';svg.style.height='auto';}catch(e){}}function run(){document.querySelectorAll('svg').forEach(fixSvg);document.querySelectorAll('table').forEach(function(t){if(t.parentElement&&!t.parentElement.classList.contains('oz-tablewrap')){var d=document.createElement('div');d.className='oz-tablewrap';t.parentNode.insertBefore(d,t);d.appendChild(t);}});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='svg')fixSvg(n);else if(n.querySelectorAll)n.querySelectorAll('svg').forEach(fixSvg);}});});}).observe(document.documentElement,{childList:true,subtree:true});})();</script><script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
 function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
 function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
 function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
@@ -373,7 +692,7 @@ function pageTitle(){
   return t||PAGE;
 }
 function recordRecent(){
-  if(!IS_TOOL)return;
+  if(!IS_TOOL||window.__ozEmbedMode)return; // embed 不记最近使用（Sam 门禁B-5）
   var list=load('ohmzone-recent').filter(function(x){return x&&x.p!==PAGE;});
   list.unshift({p:PAGE,t:pageTitle(),ts:Date.now()});
   save('ohmzone-recent',list.slice(0,8));
@@ -446,7 +765,7 @@ function wireHome(){
 }
 function init(){recordRecent();wireFav();wireHome();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-if('serviceWorker' in navigator&&location.protocol==='https:'){
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.__ozEmbedMode){ // embed 不注册 SW
   window.addEventListener('load',function(){
     navigator.serviceWorker.register('/sw.js').catch(function(){});
   });
@@ -478,15 +797,21 @@ function highlight(root){
   });
 }
 function sentences(t){
-  /* 保护小数点与常见缩写，避免误拆 */
-  var p=t.replace(/(\d)\.(\d)/g,'$1\u0001$2').replace(/\b(e\.g|i\.e|p\. ex|approx|fig|No|UL|vs)\./gi,'$1\u0001');
+  /* 保护小数/节号/缩写，避免误拆。缩写须护住内部每个点：
+     旧版只护末点，e.g. 的 e. 被拆成段尾「(e.」+新段「g. ...」（2026-12-24 汪达截图）。 */
+  var p=t.replace(/(\d)\.(\d)/g,'$1\u0001$2')
+    .replace(/\b(?:e\.g|i\.e|p\.\s?ex|p\.\s?ej|c\.-à-d|etc|vs|No|Fig|approx|Dr|Mr|Mrs|Ms|Mme|Mlle|et al|U\.S|a\.m|p\.m|min|max|ref|Sec|Art|Eq|Vol|pp|ed|Inc|Ltd|Co|St|Ave|dept|est|ca|cf|viz|resp|env|ex|ej|in|ft|lb|oz|gal|UL)\./gi,function(m){return m.replace(/\./g,'\u0001');})
+    .replace(/\b[A-ZÀ-Þ]\.\s+(?=[A-ZÀ-Þ])/g,function(m){return m.replace('.','\u0001');})
+    .replace(/\.\.\./g,'\u0001\u0001\u0001');
   var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\]]*\s*|[^.!?。！？;；]+$/g)||[p];
   return parts.map(function(s){return s.replace(/\u0001/g,'.').trim();}).filter(Boolean);
 }
 function chunks(t){
   var ss=sentences(t),out=[],cur='';
   ss.forEach(function(s){
-    if(cur&&(cur.length+s.length+1)>TARGET){out.push(cur);cur=s;}
+    /* 续句守卫：小写开头或上句以缩写收尾时不另起段 */
+    var cont=cur&&(/^[a-zà-ÿ]/.test(s)||/(?:\b[A-Za-z]\.|\b(?:etc|vs|No|Fig|approx|ex|ej)\.)$/.test(cur));
+    if(cur&&!cont&&(cur.length+s.length+1)>TARGET){out.push(cur);cur=s;}
     else cur=cur?cur+' '+s:s;
   });
   if(cur)out.push(cur);
@@ -543,45 +868,28 @@ new MutationObserver(function(ms){
   ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&!(n.classList&&n.classList.contains('oz-ref')))need=true;});});
   if(!need)return;clearTimeout(timer);timer=setTimeout(run,120);
 }).observe(document.documentElement,{childList:true,subtree:true});
-})();</script><script data-oz-lv-script="">(function(){try{
-var SLUG="fire-alarm-strobe-candela-calculator",S={"like":"喜欢这个计算器","unlike":"取消喜欢","views":"浏览量"};
-var NS='ohmzone-space',API='https://abacus.jasoncameron.dev';
-var root=document.querySelector('.oz-lv');if(!root)return;
-var btn=root.querySelector('.oz-lv-like'),likeNum=root.querySelector('.oz-lv-likes'),
-    viewNum=root.querySelector('.oz-lv-viewnum'),viewWrap=root.querySelector('.oz-lv-views');
-function fmt(n){try{return new Intl.NumberFormat(document.documentElement.lang||undefined).format(n);}catch(e){return String(n);}}
-function load(){try{var v=JSON.parse(localStorage.getItem('ohmzone-likes')||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
-function liked(){return load().indexOf(SLUG)>=0;}
-function paint(){var on=liked();btn.setAttribute('aria-pressed',on?'true':'false');
-  btn.setAttribute('aria-label',on?S.unlike:S.like);btn.title=on?S.unlike:S.like;}
-function call(path){var c=('AbortController' in window)?new AbortController():null;
-  var t=c?setTimeout(function(){c.abort();},4000):null;
-  return fetch(API+path,{mode:'cors',cache:'no-store',signal:c?c.signal:undefined})
-   .then(function(r){if(t)clearTimeout(t);if(r.status===404)return{value:0};if(!r.ok)throw 0;return r.json();})
-   .then(function(j){return (j&&typeof j.value==='number')?j.value:null;})
-   .catch(function(){if(t)clearTimeout(t);return null;});}
-var net=null,busy=false;
-function showLikes(){if(net===null)return;likeNum.textContent=fmt(Math.max(0,net));likeNum.classList.add('oz-lv-on');}
-paint();
-btn.addEventListener('click',function(){
-  if(busy)return;busy=true;
-  var on=liked(),list=load();
-  if(on){list=list.filter(function(x){return x!==SLUG;});}else{list.push(SLUG);}
-  try{localStorage.setItem('ohmzone-likes',JSON.stringify(list));}catch(e){}
-  paint();
-  if(!on){btn.classList.remove('oz-lv-pop');void btn.offsetWidth;btn.classList.add('oz-lv-pop');}
-  if(net!==null){net+=on?-1:1;showLikes();}
-  call('/hit/'+NS+'/'+SLUG+(on?'--unlikes':'--likes')).then(function(){busy=false;});
-});
-var bot=/bot|crawl|spider|slurp|headless/i.test(navigator.userAgent||'')||navigator.webdriver;
-var counted=false;try{counted=!!sessionStorage.getItem('oz-viewed-'+SLUG);}catch(e){}
-var viewCall=(!counted&&!bot)?call('/hit/'+NS+'/'+SLUG+'--views'):call('/get/'+NS+'/'+SLUG+'--views');
-if(!counted&&!bot){try{sessionStorage.setItem('oz-viewed-'+SLUG,'1');}catch(e){}}
-Promise.all([call('/get/'+NS+'/'+SLUG+'--likes'),call('/get/'+NS+'/'+SLUG+'--unlikes'),viewCall])
- .then(function(r){
-   if(r[0]!==null&&r[1]!==null){net=r[0]-r[1];showLikes();}
-   if(r[2]!==null){viewNum.textContent=fmt(r[2]);viewNum.classList.add('oz-lv-on');
-     viewWrap.setAttribute('aria-label',fmt(r[2])+' '+S.views);viewWrap.title=fmt(r[2])+' '+S.views;}
-   else{viewWrap.style.display='none';var sep=root.querySelector('.oz-lv-sep');if(sep)sep.style.display='none';}
- });
-}catch(e){}})();</script></body></html>
+})();</script><script data-oz-views-hit="fire-alarm-strobe-candela-calculator">(function(){try{if(new URLSearchParams(location.search).has('embed'))return;if(window.__ozEmbedMode)return;try{if(window.self!==window.top)return;}catch(e){return;}var k='oz-viewed:'+"fire-alarm-strobe-candela-calculator";try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}fetch('https://abacus.jasoncameron.dev/hit/ohmzone-space/'+"fire-alarm-strobe-candela-calculator"+'--views',{mode:'cors',cache:'no-store',keepalive:true}).catch(function(){});}catch(e){}})();</script><script data-oz-embed-script="">(function(){if(window.__ozEmbedBound)return;window.__ozEmbedBound=1;
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+function init(){document.querySelectorAll('[data-oz-embed]').forEach(function(s){try{if(window.matchMedia&&window.matchMedia('(max-width:640px)').matches&&s.getAttribute('data-oz-embed-height')==='680'){s.setAttribute('data-oz-embed-height','520');s.querySelectorAll('[data-oz-embed-setheight]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-oz-embed-setheight')==='520'?'true':'false');});render(s);}}catch(e){}});}
+function render(s){var lang=s.getAttribute('data-oz-embed-lang')||'en';
+var h=s.getAttribute('data-oz-embed-height')||'680';
+var t=s.querySelector('[data-oz-embed-template="'+lang+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var pre=s.querySelector('[data-oz-embed-preview]');
+if(pre)pre.textContent=raw.split('__OZ_EMBED_HEIGHT__').join(h);}
+document.addEventListener('click',function(ev){
+var lb=ev.target&&ev.target.closest?ev.target.closest('[data-oz-embed-setlang]'):null;
+var hb=ev.target&&ev.target.closest?ev.target.closest('[data-oz-embed-setheight]'):null;
+var cb=ev.target&&ev.target.closest?ev.target.closest('[data-oz-embed-copy]'):null;
+var b=lb||hb||cb;if(!b)return;var s=b.closest('[data-oz-embed]');if(!s)return;
+if(lb){s.setAttribute('data-oz-embed-lang',lb.getAttribute('data-oz-embed-setlang'));
+s.querySelectorAll('[data-oz-embed-setlang]').forEach(function(x){x.setAttribute('aria-pressed',x===lb?'true':'false');});render(s);}
+if(hb){s.setAttribute('data-oz-embed-height',hb.getAttribute('data-oz-embed-setheight'));
+s.querySelectorAll('[data-oz-embed-setheight]').forEach(function(x){x.setAttribute('aria-pressed',x===hb?'true':'false');});render(s);}
+if(cb){var pre=s.querySelector('[data-oz-embed-preview]');var text=pre?pre.textContent:'';
+var st=s.querySelector('[data-oz-embed-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-embed-copied'):s.getAttribute('data-oz-embed-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));}});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();</script></body></html>
