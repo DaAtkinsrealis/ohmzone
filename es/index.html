@@ -1904,7 +1904,9 @@ function fetchCounts(){
   // 2026-12-27: 73 slug 一次请求=219 上游 get 触发 Abacus 限流整批 null
   // (views 全 0 根因)。改 6 slug/批顺序请求、逐批 apply,边缘缓存命中
   // 后续访客;单批失败只丢该批,不拖垮整页。
-  var slugs=Object.keys(rails),all={},idx=0;
+  var slugs=Object.keys(rails).sort(function(a,b){
+    function vis(s){var r=rails[s].getBoundingClientRect();return (r.bottom>0&&r.top<innerHeight)?0:1;}
+    return vis(a)-vis(b);}),all={},idx=0;
   var bust=Object.keys(pending()).length?'&_='+Date.now():'';
   function step(){
     if(idx>=slugs.length){
@@ -1925,8 +1927,8 @@ function fetchCounts(){
            if(liked(s)&&typeof d.likes==='number'&&d.likes<1)d.likes=1;
          });}catch(e){}
        chunk.forEach(function(s){if(data[s])all[s]=data[s];});
-       apply(data);step();})
-     .catch(function(){if(t)clearTimeout(t);step();});
+       apply(data);setTimeout(step,1200);})
+     .catch(function(){if(t)clearTimeout(t);setTimeout(step,2000);});
   }
   step();
 }
