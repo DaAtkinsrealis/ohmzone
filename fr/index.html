@@ -1834,6 +1834,10 @@ new MutationObserver(function(ms){
 var S={"like":"Aimer","unlike":"Retirer votre mention j’aime","views":"vues"};
 function load(){try{var v=JSON.parse(localStorage.getItem('ohmzone-likes')||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
 function fmt(n){try{return new Intl.NumberFormat(document.documentElement.lang||undefined,{notation:'compact'}).format(n);}catch(e){return String(n);}}
+function cacheCount(slug,field,val){try{var c=JSON.parse(localStorage.getItem('oz-card-counts')||'null');
+  if(!c||typeof c!=='object'||!c.data||typeof c.data!=='object')c={ts:Date.now(),data:{}};
+  var d=c.data[slug]||(c.data[slug]={});d[field]=val;c.ts=Date.now();
+  localStorage.setItem('oz-card-counts',JSON.stringify(c));}catch(e){}}
 var rails={};
 document.querySelectorAll('[data-oz-card-stats]').forEach(function(r){
   var slug=r.getAttribute('data-oz-card-stats');rails[slug]=r;
@@ -1853,8 +1857,15 @@ document.querySelectorAll('[data-oz-card-stats]').forEach(function(r){
       if(net>0){num.textContent=fmt(net);num.classList.add('oz-on');}else{num.textContent='';num.classList.remove('oz-on');}}
     // 同源代理写入（直连 Abacus 会被桌面跟踪防护挡）；失败不回滚 UI，
     // 本地状态保留，服务端计数至多少记一次（2026-12-26 汪达电脑不变红修复）
+    // 回传 net（净赞）则校准显示+本地缓存，防多设备漂移；无 net/失败
+    // 保留乐观值不回滚（2026-12-26 浏览延迟 A；value 是单边原始计数不用）
     fetch('/api/hit?slug='+encodeURIComponent(slug)+'&kind='+(on?'unlikes':'likes'),
       {method:'POST',cache:'no-store',keepalive:true})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(j){if(j&&typeof j.net==='number'&&num){num.dataset.net=j.net;
+        if(j.net>0){num.textContent=fmt(j.net);num.classList.add('oz-on');num.title=String(j.net);}
+        else{num.textContent='';num.classList.remove('oz-on');}
+        cacheCount(slug,'likes',j.net);}})
       .catch(function(){})
       .then(function(){btn.disabled=false;});
   });
@@ -1870,7 +1881,7 @@ function apply(data){
   });
 }
 try{var cached=JSON.parse(localStorage.getItem('oz-card-counts')||'null');
-  if(cached&&Date.now()-cached.ts<300000)apply(cached.data);}catch(e){}
+  if(cached&&Date.now()-cached.ts<120000)apply(cached.data);}catch(e){}
 function fetchCounts(){
   var c=('AbortController' in window)?new AbortController():null;
   var t=c?setTimeout(function(){c.abort();},4000):null;
@@ -1879,7 +1890,7 @@ function fetchCounts(){
    .then(function(data){apply(data);try{localStorage.setItem('oz-card-counts',JSON.stringify({ts:Date.now(),data:data}));}catch(e){}})
    .catch(function(){if(t)clearTimeout(t);});
 }
-if('requestIdleCallback' in window)requestIdleCallback(fetchCounts,{timeout:2000});else setTimeout(fetchCounts,300);
+if('requestIdleCallback' in window)requestIdleCallback(fetchCounts,{timeout:800});else setTimeout(fetchCounts,300);
 }catch(e){}})();</script><script data-oz-pinned="">(function(){try{
 var S={"pin":"Épingler en haut","unpin":"Désépingler","pinned":"Outils épinglés","open":"Ouvrir →"};
 var KEY='ohmzone-pinned';
