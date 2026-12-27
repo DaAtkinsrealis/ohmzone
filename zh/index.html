@@ -1831,15 +1831,15 @@ new MutationObserver(function(ms){
   if(!need)return;clearTimeout(timer);timer=setTimeout(run,120);
 }).observe(document.documentElement,{childList:true,subtree:true});
 })();</script><div data-oz-lv="" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><svg width="0" height="0"><defs><linearGradient id="oz-lv-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb9aab"></stop><stop offset=".55" stop-color="#f43f5e"></stop><stop offset="1" stop-color="#e11d48"></stop></linearGradient></defs></svg></div><script data-oz-lv-script="">(function(){try{if(window.__ozEmbedMode)return; // embed 零统计请求（Sam 门禁B-5）
-var S={"like":"喜欢","unlike":"取消喜欢","views":"浏览量"};
+var S={"like":"喜欢","unlike":"取消喜欢","views":"浏览量"};try{localStorage.removeItem('oz-card-counts');}catch(e){} // 2026-12-27 旧缓存键污染(旧0值)清除,新键 v2
 function load(){try{var v=JSON.parse(localStorage.getItem('ohmzone-likes')||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
 function fmt(n){try{return new Intl.NumberFormat(document.documentElement.lang||undefined,{notation:'compact'}).format(n);}catch(e){return String(n);}}
 function liked(slug){return load().indexOf(slug)>=0;}
 function showLikes(num,slug,net){var v=Math.max(0,net,liked(slug)?1:0);num.dataset.net=net;num.textContent=fmt(v);num.classList.add('oz-on');num.title=String(v);return v;}
-function cacheCount(slug,field,val){try{var c=JSON.parse(localStorage.getItem('oz-card-counts')||'null');
+function cacheCount(slug,field,val){try{var c=JSON.parse(localStorage.getItem('oz-card-counts-v2')||'null');
   if(!c||typeof c!=='object'||!c.data||typeof c.data!=='object')c={ts:Date.now(),data:{}};
   var d=c.data[slug]||(c.data[slug]={});d[field]=val;c.ts=Date.now();
-  localStorage.setItem('oz-card-counts',JSON.stringify(c));}catch(e){}}
+  localStorage.setItem('oz-card-counts-v2',JSON.stringify(c));}catch(e){}}
 var rails={};
 document.querySelectorAll('[data-oz-card-stats]').forEach(function(r){
   var slug=r.getAttribute('data-oz-card-stats');rails[slug]=r;
@@ -1876,12 +1876,15 @@ function apply(data){
     var d=data[slug];if(!d)return;var r=rails[slug];
     var ln=r.querySelector('.oz-card-likes'),vn=r.querySelector('.oz-card-viewnum'),vw=r.querySelector('.oz-card-views');
     if(typeof d.likes==='number'){showLikes(ln,slug,d.likes);}else{showLikes(ln,slug,+(ln.dataset.net||0));}
-    {var vv=Math.max(+(vn.dataset.v||0),(typeof d.views==='number'?d.views:0));vn.dataset.v=vv;if(vw)vw.style.visibility='';vn.textContent=fmt(vv);vn.classList.add('oz-on');if(vw){vw.title=vv+' '+S.views;vw.setAttribute('aria-label',vv+' '+S.views);}}
+    {var vv=(typeof d.views==='number'?d.views:+(vn.dataset.v||0));vn.dataset.v=vv;if(vw)vw.style.visibility='';vn.textContent=fmt(vv);vn.classList.add('oz-on');if(vw){vw.title=vv+' '+S.views;vw.setAttribute('aria-label',vv+' '+S.views);}}
     // 汪达 2026-12-26：四语所有计算书常显爱心+浏览数，0 也显示，不隐藏
   });
 }
-try{var cached=JSON.parse(localStorage.getItem('oz-card-counts')||'null');
-  if(cached&&Date.now()-cached.ts<120000)apply(cached.data);}catch(e){}
+// GPT三审(2026-12-27):上次有效值不限龄作占位/兜底,拉取成功后被权威值覆盖;
+// 旧版 120s TTL 过期即不显示,拉取再失败就永久停占位 1/0。
+try{var cached=JSON.parse(localStorage.getItem('oz-card-counts-v2')||'null');
+  if(cached&&cached.data)apply(cached.data);
+  apply(mergePending({}));}catch(e){}
 function pending(){try{var p=JSON.parse(localStorage.getItem('oz-views-pending')||'{}');
   var now=Date.now(),dirty=false;
   Object.keys(p).forEach(function(s){if(!p[s]||now-p[s].ts>180000){delete p[s];dirty=true;}});
@@ -1901,38 +1904,29 @@ function mergePending(data){
   return data;
 }
 function fetchCounts(){
-  // 2026-12-27: 73 slug 一次请求=219 上游 get 触发 Abacus 限流整批 null
-  // (views 全 0 根因)。改 6 slug/批顺序请求、逐批 apply,边缘缓存命中
-  // 后续访客;单批失败只丢该批,不拖垮整页。
-  var slugs=Object.keys(rails).sort(function(a,b){
-    function vis(s){var r=rails[s].getBoundingClientRect();return (r.bottom>0&&r.top<innerHeight)?0:1;}
-    return vis(a)-vis(b);}),all={},idx=0;
-  var bust=Object.keys(pending()).length?'&_='+Date.now():'';
-  function step(){
-    if(idx>=slugs.length){
-      try{localStorage.setItem('oz-card-counts',JSON.stringify({ts:Date.now(),data:all}));}catch(e){}
-      return;
-    }
-    var chunk=slugs.slice(idx,idx+6);idx+=6;
+  // 2026-12-27 紧急修复:Supabase 一次查询全量(旧 Abacus 分批理由已消失);
+  // 旧版 6 slug/批+1.2s 间隔=13 批约 15s,且单批失败 idx 已推进整批丢失,
+  // 用户手机/电脑停在占位值 1/0。改一次全量+时间戳防边缘缓存+失败重试3次。
+  var slugs=Object.keys(rails);
+  var attempt=0;
+  function go(){
+    attempt++;
     var c=('AbortController' in window)?new AbortController():null;
-    var t=c?setTimeout(function(){c.abort();},8000):null;
-    fetch('/api/card-counts?slugs='+encodeURIComponent(chunk.join(','))+bust,{cache:'no-store',signal:c?c.signal:undefined})
+    var t=c?setTimeout(function(){c.abort();},10000):null;
+    fetch('/api/card-counts?slugs='+encodeURIComponent(slugs.join(','))+'&_='+Date.now(),
+      {cache:'no-store',signal:c?c.signal:undefined})
      .then(function(r){if(t)clearTimeout(t);if(!r.ok)throw 0;return r.json();})
      .then(function(data){data=mergePending(data);
-       try{var old=JSON.parse(localStorage.getItem('oz-card-counts')||'null');
-         if(old&&old.data)chunk.forEach(function(s){
-           var o=old.data[s];if(!o)return;var d=data[s]||(data[s]={likes:null,views:null});
-           if(typeof o.views==='number'&&(typeof d.views!=='number'||d.views<o.views))d.views=o.views;
-           if(typeof d.likes!=='number'&&typeof o.likes==='number')d.likes=o.likes;
-           if(liked(s)&&typeof d.likes==='number'&&d.likes<1)d.likes=1;
-         });}catch(e){}
-       chunk.forEach(function(s){if(data[s])all[s]=data[s];});
-       apply(data);setTimeout(step,1200);})
-     .catch(function(){if(t)clearTimeout(t);setTimeout(step,2000);});
+       apply(data);
+       try{localStorage.setItem('oz-card-counts-v2',JSON.stringify({ts:Date.now(),data:data}));}catch(e){}})
+     .catch(function(){if(t)clearTimeout(t);
+       if(attempt<3)setTimeout(go,attempt*1500);
+       else{try{var c2=JSON.parse(localStorage.getItem('oz-card-counts-v2')||'null');
+         if(c2&&c2.data)apply(c2.data);apply(mergePending({}));}catch(e){}}});
   }
-  step();
+  go();
 }
-if('requestIdleCallback' in window)requestIdleCallback(fetchCounts,{timeout:800});else setTimeout(fetchCounts,300);
+fetchCounts(); // 立即拉取,不等 idle(2026-12-27)
 }catch(e){}})();</script><script data-oz-pinned="">(function(){try{
 var S={"pin":"置顶","unpin":"取消置顶","pinned":"置顶","open":"打开 →"};
 var KEY='ohmzone-pinned';
