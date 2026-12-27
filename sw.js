@@ -7,7 +7,7 @@
  * API/admin/ad traffic is never cached. */
 'use strict';
 
-var VERSION = 'oz-v1-20261224';
+var VERSION = 'oz-v3-20261227';
 var PRECACHE = [
   '/',
   '/fr/',
@@ -57,6 +57,11 @@ self.addEventListener('fetch', function (event) {
       url.pathname === '/admin-stats.html' ||
       url.pathname === '/ads.txt' ||
       url.pathname === '/sw.js') return;
+  // Embed（?embed=任意值）永不进/出壳缓存：文档缓存键是裸 pathname（去 query），
+  // embed 响应带 frame-ancestors */noindex 头，串给普通访客会弱化点击劫持
+  // 防护；反之普通版缓存（frame-ancestors 'self'）串给 iframe 会挡住嵌入。
+  // 故 embed 导航一律走网络（Sam 门禁B-4 缓存键区分）。
+  if (url.searchParams.has('embed')) return;
 
   var isDocument = req.mode === 'navigate' || req.destination === 'document' ||
     /\.html$/i.test(url.pathname) || url.pathname.endsWith('/');

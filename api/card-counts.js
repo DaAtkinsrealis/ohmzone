@@ -51,6 +51,6 @@ export default async function handler(req, res) {
     await Promise.all(Array.from({ length: Math.min(2, slugs.length || 1) }, worker));
   }
   const anyKnown = Object.values(out).some((d) => d.views !== null || d.likes !== null);
-  res.setHeader('Cache-Control', anyKnown ? 'public, s-maxage=60, stale-while-revalidate=300' : 'no-store');
+  res.setHeader('Cache-Control', 'no-store'); // 2026-12-27 边缘缓存旧响应致占位值,Supabase 查询便宜不缓存
   res.status(200).json(out);
 }
