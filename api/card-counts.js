@@ -8,7 +8,7 @@ const NS = 'ohmzone-space';
 const API = 'https://abacus.jasoncameron.dev';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function get(key) {
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const r = await fetch(`${API}/get/${NS}/${key}`);
       if (r.status === 404) return 0;
@@ -18,7 +18,7 @@ async function get(key) {
       }
       if (r.status !== 429 && r.status < 500) return null;
     } catch { /* 网络错误重试 */ }
-    if (attempt < 3) await sleep(250 * (attempt + 1) + Math.random() * 150);
+    if (attempt < 1) await sleep(400 + Math.random() * 300);
   }
   return null;
 }
@@ -37,10 +37,10 @@ export default async function handler(req, res) {
       };
     }
   }
-  await Promise.all(Array.from({ length: Math.min(4, slugs.length || 1) }, worker));
+  await Promise.all(Array.from({ length: Math.min(2, slugs.length || 1) }, worker));
   // 整批未知时不进边缘缓存，避免把 null 钉住 60s
   const anyKnown = Object.values(out).some((d) => d.views !== null || d.likes !== null);
   res.setHeader('Cache-Control', anyKnown
-    ? 'public, s-maxage=60, stale-while-revalidate=120' : 'no-store');
+    ? 'public, s-maxage=180, stale-while-revalidate=600' : 'no-store');
   res.status(200).json(out);
 }

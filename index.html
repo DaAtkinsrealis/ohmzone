@@ -1900,27 +1900,35 @@ function mergePending(data){
   if(dirty)try{localStorage.setItem('oz-views-pending',JSON.stringify(p));}catch(e){}
   return data;
 }
-function fetchCounts(retry){
-  var c=('AbortController' in window)?new AbortController():null;
-  var t=c?setTimeout(function(){c.abort();},15000):null; // 2026-12-27: 73卡批量回源需数秒,4s abort会整批丢弃显示0
-  // 自己刚浏览过（pending 未清）时绕边缘缓存读新鲜值，否则旧值退回
+function fetchCounts(){
+  // 2026-12-27: 73 slug 一次请求=219 上游 get 触发 Abacus 限流整批 null
+  // (views 全 0 根因)。改 6 slug/批顺序请求、逐批 apply,边缘缓存命中
+  // 后续访客;单批失败只丢该批,不拖垮整页。
+  var slugs=Object.keys(rails),all={},idx=0;
   var bust=Object.keys(pending()).length?'&_='+Date.now():'';
-  fetch('/api/card-counts?slugs='+encodeURIComponent(Object.keys(rails).join(','))+bust,{cache:'no-store',signal:c?c.signal:undefined})
-   .then(function(r){if(t)clearTimeout(t);if(!r.ok)throw 0;return r.json();})
-   .then(function(data){var known=Object.keys(data).some(function(k){return data[k]&&(typeof data[k].views==='number'||typeof data[k].likes==='number');});
-     if(!known&&!retry){setTimeout(function(){fetchCounts(1);},1500);return;}
-     data=mergePending(data);
-     // 与本地缓存合并再覆写：fetch 的 null（未知）不许抹掉已知值，
-     // views 单调取 max（浏览量不会真减少，变小必是旧缓存/失败）
-     try{var old=JSON.parse(localStorage.getItem('oz-card-counts')||'null');
-       if(old&&old.data)Object.keys(old.data).forEach(function(s){
-         var o=old.data[s],d=data[s]||(data[s]={likes:null,views:null});
-         if(typeof o.views==='number'&&(typeof d.views!=='number'||d.views<o.views))d.views=o.views;
-         if(typeof d.likes!=='number'&&typeof o.likes==='number')d.likes=o.likes;
-         if(liked(s)&&typeof d.likes==='number'&&d.likes<1)d.likes=1;
-       });}catch(e){}
-     apply(data);try{localStorage.setItem('oz-card-counts',JSON.stringify({ts:Date.now(),data:data}));}catch(e){}})
-   .catch(function(){if(t)clearTimeout(t);if(!retry)setTimeout(function(){fetchCounts(1);},1500);});
+  function step(){
+    if(idx>=slugs.length){
+      try{localStorage.setItem('oz-card-counts',JSON.stringify({ts:Date.now(),data:all}));}catch(e){}
+      return;
+    }
+    var chunk=slugs.slice(idx,idx+6);idx+=6;
+    var c=('AbortController' in window)?new AbortController():null;
+    var t=c?setTimeout(function(){c.abort();},8000):null;
+    fetch('/api/card-counts?slugs='+encodeURIComponent(chunk.join(','))+bust,{cache:'no-store',signal:c?c.signal:undefined})
+     .then(function(r){if(t)clearTimeout(t);if(!r.ok)throw 0;return r.json();})
+     .then(function(data){data=mergePending(data);
+       try{var old=JSON.parse(localStorage.getItem('oz-card-counts')||'null');
+         if(old&&old.data)chunk.forEach(function(s){
+           var o=old.data[s];if(!o)return;var d=data[s]||(data[s]={likes:null,views:null});
+           if(typeof o.views==='number'&&(typeof d.views!=='number'||d.views<o.views))d.views=o.views;
+           if(typeof d.likes!=='number'&&typeof o.likes==='number')d.likes=o.likes;
+           if(liked(s)&&typeof d.likes==='number'&&d.likes<1)d.likes=1;
+         });}catch(e){}
+       chunk.forEach(function(s){if(data[s])all[s]=data[s];});
+       apply(data);step();})
+     .catch(function(){if(t)clearTimeout(t);step();});
+  }
+  step();
 }
 if('requestIdleCallback' in window)requestIdleCallback(fetchCounts,{timeout:800});else setTimeout(fetchCounts,300);
 }catch(e){}})();</script><script data-oz-pinned="">(function(){try{
