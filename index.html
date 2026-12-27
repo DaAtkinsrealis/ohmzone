@@ -1834,6 +1834,8 @@ new MutationObserver(function(ms){
 var S={"like":"Like","unlike":"Remove your like","views":"views"};
 function load(){try{var v=JSON.parse(localStorage.getItem('ohmzone-likes')||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
 function fmt(n){try{return new Intl.NumberFormat(document.documentElement.lang||undefined,{notation:'compact'}).format(n);}catch(e){return String(n);}}
+function liked(slug){return load().indexOf(slug)>=0;}
+function showLikes(num,slug,net){var v=Math.max(0,net,liked(slug)?1:0);num.dataset.net=net;num.textContent=fmt(v);num.classList.add('oz-on');num.title=String(v);return v;}
 function cacheCount(slug,field,val){try{var c=JSON.parse(localStorage.getItem('oz-card-counts')||'null');
   if(!c||typeof c!=='object'||!c.data||typeof c.data!=='object')c={ts:Date.now(),data:{}};
   var d=c.data[slug]||(c.data[slug]={});d[field]=val;c.ts=Date.now();
@@ -1843,7 +1845,8 @@ document.querySelectorAll('[data-oz-card-stats]').forEach(function(r){
   var slug=r.getAttribute('data-oz-card-stats');rails[slug]=r;
   var btn=r.querySelector('.oz-card-like');
   function paint(){var on=load().indexOf(slug)>=0;btn.setAttribute('aria-pressed',on?'true':'false');
-    var t=r.getAttribute('data-title')||slug;btn.setAttribute('aria-label',(on?S.unlike:S.like)+' — '+t);btn.title=on?S.unlike:S.like;}
+    var t=r.getAttribute('data-title')||slug;btn.setAttribute('aria-label',(on?S.unlike:S.like)+' — '+t);btn.title=on?S.unlike:S.like;
+    var num=r.querySelector('.oz-card-likes');if(num)showLikes(num,slug,+(num.dataset.net||0));}
   r._paint=paint;paint();
   btn.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();
     if(btn.disabled)return;btn.disabled=true;
@@ -1853,8 +1856,7 @@ document.querySelectorAll('[data-oz-card-stats]').forEach(function(r){
     paint();if(!on){btn.classList.remove('oz-lv-pop');void btn.offsetWidth;btn.classList.add('oz-lv-pop');}
     var num=r.querySelector('.oz-card-likes');
     var prevNet=(num&&num.dataset.net!==undefined&&num.dataset.net!=='')?+num.dataset.net:null;
-    if(prevNet!==null){var net=prevNet+(on?-1:1);num.dataset.net=net;
-       num.textContent=fmt(Math.max(0,net));num.classList.add('oz-on');}
+    if(prevNet!==null){showLikes(num,slug,prevNet+(on?-1:1));}
     // 同源代理写入（直连 Abacus 会被桌面跟踪防护挡）；失败不回滚 UI，
     // 本地状态保留，服务端计数至多少记一次（2026-12-26 汪达电脑不变红修复）
     // 回传 net（净赞）则校准显示+本地缓存，防多设备漂移；无 net/失败
@@ -1862,9 +1864,8 @@ document.querySelectorAll('[data-oz-card-stats]').forEach(function(r){
     fetch('/api/hit?slug='+encodeURIComponent(slug)+'&kind='+(on?'unlikes':'likes'),
       {method:'POST',cache:'no-store',keepalive:true})
       .then(function(r){return r.ok?r.json():null;})
-      .then(function(j){if(j&&typeof j.net==='number'&&num){num.dataset.net=j.net;
-        num.textContent=fmt(Math.max(0,j.net));num.classList.add('oz-on');num.title=String(Math.max(0,j.net));
-        cacheCount(slug,'likes',j.net);}})
+      .then(function(j){if(j&&typeof j.net==='number'&&num){showLikes(num,slug,j.net);
+        cacheCount(slug,'likes',Math.max(j.net,liked(slug)?1:0));}})
       .catch(function(){})
       .then(function(){btn.disabled=false;});
   });
@@ -1874,7 +1875,7 @@ function apply(data){
   Object.keys(rails).forEach(function(slug){
     var d=data[slug];if(!d)return;var r=rails[slug];
     var ln=r.querySelector('.oz-card-likes'),vn=r.querySelector('.oz-card-viewnum'),vw=r.querySelector('.oz-card-views');
-    if(typeof d.likes==='number'){ln.dataset.net=d.likes;ln.textContent=fmt(Math.max(0,d.likes));ln.classList.add('oz-on');ln.title=String(Math.max(0,d.likes));}
+    if(typeof d.likes==='number'){showLikes(ln,slug,d.likes);}else{showLikes(ln,slug,+(ln.dataset.net||0));}
     {var vv=Math.max(+(vn.dataset.v||0),(typeof d.views==='number'?d.views:0));vn.dataset.v=vv;if(vw)vw.style.visibility='';vn.textContent=fmt(vv);vn.classList.add('oz-on');if(vw){vw.title=vv+' '+S.views;vw.setAttribute('aria-label',vv+' '+S.views);}}
     // 汪达 2026-12-26：四语所有计算书常显爱心+浏览数，0 也显示，不隐藏
   });
@@ -1914,6 +1915,7 @@ function fetchCounts(){
          var o=old.data[s],d=data[s]||(data[s]={likes:null,views:null});
          if(typeof o.views==='number'&&(typeof d.views!=='number'||d.views<o.views))d.views=o.views;
          if(typeof d.likes!=='number'&&typeof o.likes==='number')d.likes=o.likes;
+         if(liked(s)&&typeof d.likes==='number'&&d.likes<1)d.likes=1;
        });}catch(e){}
      apply(data);try{localStorage.setItem('oz-card-counts',JSON.stringify({ts:Date.now(),data:data}));}catch(e){}})
    .catch(function(){if(t)clearTimeout(t);});
