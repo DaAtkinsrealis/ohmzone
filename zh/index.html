@@ -1876,18 +1876,38 @@ function apply(data){
     var d=data[slug];if(!d)return;var r=rails[slug];
     var ln=r.querySelector('.oz-card-likes'),vn=r.querySelector('.oz-card-viewnum'),vw=r.querySelector('.oz-card-views');
     if(typeof d.likes==='number'){ln.dataset.net=d.likes;if(d.likes>0){ln.textContent=fmt(d.likes);ln.classList.add('oz-on');ln.title=String(d.likes);}}
-    if(typeof d.views==='number'&&d.views>0){if(vw)vw.style.visibility='';vn.textContent=fmt(d.views);vn.classList.add('oz-on');vw.title=d.views+' '+S.views;vw.setAttribute('aria-label',d.views+' '+S.views);}
+    if(typeof d.views==='number'&&d.views>0){var vv=Math.max(+(vn.dataset.v||0),d.views);vn.dataset.v=vv;if(vw)vw.style.visibility='';vn.textContent=fmt(vv);vn.classList.add('oz-on');vw.title=vv+' '+S.views;vw.setAttribute('aria-label',vv+' '+S.views);}
     else if(vw){vw.style.visibility='hidden';}
   });
 }
 try{var cached=JSON.parse(localStorage.getItem('oz-card-counts')||'null');
   if(cached&&Date.now()-cached.ts<120000)apply(cached.data);}catch(e){}
+function pending(){try{var p=JSON.parse(localStorage.getItem('oz-views-pending')||'{}');
+  var now=Date.now(),dirty=false;
+  Object.keys(p).forEach(function(s){if(!p[s]||now-p[s].ts>180000){delete p[s];dirty=true;}});
+  if(dirty)localStorage.setItem('oz-views-pending',JSON.stringify(p));
+  return p;}catch(e){return {};}}
+function mergePending(data){
+  // 防退回（2026-12-26）：card-counts 边缘缓存（60s+SWR120）可能回
+  // hit 之前的旧值，无条件 apply+覆写缓存会把乐观 +1 减回去。
+  // pending 未过期时 views 取 max；服务端追上后清 pending 自愈。
+  var p=pending(),dirty=false;
+  Object.keys(p).forEach(function(slug){
+    var d=data[slug]||(data[slug]={likes:null,views:null});
+    if(typeof d.views==='number'&&d.views>=p[slug].v){delete p[slug];dirty=true;}
+    else d.views=p[slug].v;
+  });
+  if(dirty)try{localStorage.setItem('oz-views-pending',JSON.stringify(p));}catch(e){}
+  return data;
+}
 function fetchCounts(){
   var c=('AbortController' in window)?new AbortController():null;
   var t=c?setTimeout(function(){c.abort();},4000):null;
-  fetch('/api/card-counts?slugs='+encodeURIComponent(Object.keys(rails).join(',')),{cache:'no-store',signal:c?c.signal:undefined})
+  // 自己刚浏览过（pending 未清）时绕边缘缓存读新鲜值，否则旧值退回
+  var bust=Object.keys(pending()).length?'&_='+Date.now():'';
+  fetch('/api/card-counts?slugs='+encodeURIComponent(Object.keys(rails).join(','))+bust,{cache:'no-store',signal:c?c.signal:undefined})
    .then(function(r){if(t)clearTimeout(t);if(!r.ok)throw 0;return r.json();})
-   .then(function(data){apply(data);try{localStorage.setItem('oz-card-counts',JSON.stringify({ts:Date.now(),data:data}));}catch(e){}})
+   .then(function(data){data=mergePending(data);apply(data);try{localStorage.setItem('oz-card-counts',JSON.stringify({ts:Date.now(),data:data}));}catch(e){}})
    .catch(function(){if(t)clearTimeout(t);});
 }
 if('requestIdleCallback' in window)requestIdleCallback(fetchCounts,{timeout:800});else setTimeout(fetchCounts,300);
