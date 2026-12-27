@@ -3,6 +3,12 @@
 // env 缺失/查询失败时回退 Abacus 低并发分批，保证不断站。
 const NS = 'ohmzone-space';
 const API = 'https://abacus.jasoncameron.dev';
+// sb_secret_/sb_publishable_ 非 JWT，只放 apikey；旧 eyJ JWT 才带 Authorization。
+function sbHeaders(key) {
+  const h = { apikey: key };
+  if (key.startsWith('eyJ')) h.Authorization = `Bearer ${key}`;
+  return h;
+}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function get(key) {
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -20,7 +26,7 @@ async function fromSupabase(slugs) {
   const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return null;
   const q = `${url}/rest/v1/oz_counts?select=slug,likes,unlikes,views&slug=in.(${slugs.map(encodeURIComponent).join(',')})`;
-  const r = await fetch(q, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
+  const r = await fetch(q, { headers: sbHeaders(key) });
   if (!r.ok) return null;
   const rows = await r.json();
   const by = Object.fromEntries(rows.map((x) => [x.slug, x]));
