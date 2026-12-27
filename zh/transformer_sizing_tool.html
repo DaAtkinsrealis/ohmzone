@@ -510,6 +510,65 @@ table,.kv div span:last-child,.row .v,.sld-value,.mono{
 .sld-label{font-size:12px;letter-spacing:.03em}
 .diagram-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media(max-width:640px){.diagram-wrap svg{min-width:600px}}
+
+/* ---- 2026-12-24 redesign: soft teal system, rounded, AAA ---- */
+:root{
+  --bg-void:#0d141d; --bg-panel:#141e2a; --bg-panel-raised:#1a2736; --bg-input:#0f1824;
+  --line:#2a3b4f; --line-soft:#1f2d3f;
+  --copper:#d9a05f; --copper-bright:#e8b57e;
+  --teal:#5ec8c0; --amber:#7fc4e8; --red:#e88a6a;
+  --text:#eef3f8; --text-mid:#b9c9d8; --text-dim:#97adc0;
+}
+body{background:radial-gradient(1100px 520px at 50% -120px,rgba(94,200,192,.10),transparent 65%),var(--bg-void);padding:36px 20px 84px;line-height:1.55;}
+a{color:#7fc4e8;} a:visited{color:#9db8cc;} a:hover{color:#a8d8f2;}
+.titleblock,.panel,.card{border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.28);}
+.titleblock{overflow:hidden;margin-bottom:24px;}
+.tb-main{padding:28px 30px;}
+.tb-eyebrow{color:var(--teal);}
+.tb-sub{color:var(--text-mid);line-height:1.65;}
+.panel{margin-bottom:22px;overflow:hidden;}
+.panel-head{padding:15px 22px;background:linear-gradient(90deg,rgba(94,200,192,.08),transparent 55%);}
+.panel-head h2{color:var(--text);font-size:14px;}
+.panel-head h2 .num{color:var(--teal);}
+.panel-body{padding:24px 22px;}
+.field-label{color:var(--text-mid);font-size:12px;}
+.chip{border-radius:999px;padding:10px 17px;color:var(--text-mid);background:var(--bg-input);}
+.chip:hover{border-color:var(--teal);color:var(--text);}
+.chip.active{background:var(--teal);border-color:var(--teal);color:#07231f;}
+select.pwr-select,.scheme-select{border-radius:10px;color:var(--text);}
+.scheme-select{color:var(--teal);}
+.imped-input-wrap{border-radius:10px;}
+.imped-input-wrap input{color:var(--teal);}
+.imped-note{color:var(--text-dim);line-height:1.6;}
+.material-toggle,.seg{border-radius:10px;overflow:hidden;}
+.material-toggle button.active,.seg button.active{background:var(--teal);color:#07231f;}
+.reset-btn{border-radius:999px;color:var(--text-mid);}
+.reset-btn:hover{color:var(--teal);border-color:var(--teal);}
+input:focus-visible,select:focus-visible,button:focus-visible,.scheme-select:focus,select.pwr-select:focus{outline:2px solid var(--teal);outline-offset:2px;}
+.results-grid{gap:20px;}
+.card{overflow:hidden;}
+.card-head{padding:15px 20px;}
+.card-head h3{font-size:16px;}
+.card-head h3 .dot{background:var(--teal);box-shadow:0 0 0 4px rgba(94,200,192,.16);}
+.badge{border-radius:999px;padding:4px 10px;}
+.badge.ok{color:var(--teal);border-color:rgba(94,200,192,.55);background:rgba(94,200,192,.10);}
+.card-body{padding:18px 20px;}
+.row{padding:11px 0;}
+.row .k{color:var(--text-mid);line-height:1.5;}
+.row .v{font-variant-numeric:tabular-nums;}
+.row .v.big{font-size:18px;color:var(--teal);}
+.cable-spec{border-radius:10px;border-left:3px solid var(--teal);padding:12px 14px;line-height:1.65;}
+.isc-highlight{border-radius:14px;border:1px solid rgba(127,196,232,.5);background:linear-gradient(180deg,rgba(127,196,232,.10),rgba(127,196,232,.03));padding:20px;}
+.isc-highlight .num{color:#9fd0ff;font-variant-numeric:tabular-nums;}
+.isc-highlight .lbl{color:var(--text-mid);}
+.sld-line-live{stroke:var(--teal);}
+.sld-value{fill:var(--teal);} .sld-value.amber{fill:#9fd0ff;}
+.diagram-caption{color:var(--text-mid);line-height:1.7;}
+footer{color:var(--text-dim);}
+.lang-switch{background:#14202f;border-color:#2a3b4f;}
+.lang-switch button, .lang-switch a {color:#b9c9d8;}
+.lang-switch button.active, .lang-switch a.active {background:var(--teal);color:#07231f;}
+@media(max-width:720px){body{padding:22px 12px 64px;}.tb-main{padding:22px 18px;}.panel-body{padding:18px 16px;}.results-grid{grid-template-columns:1fr;}select.pwr-select{min-width:0;width:100%;}}
 </style>
 <script data-oz-insights-conditional="">(function(){if(window.__ozEmbedMode)return;var s=document.createElement('script');s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);})();</script>
 <!--seo20261220--><script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}body{position:relative}.oz-back{position:absolute!important;top:10px;left:12px;z-index:999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,.92);border:1px solid #234261;border-radius:14px;padding:6px 12px;text-decoration:none;white-space:nowrap}.oz-langbar{position:absolute!important;top:10px;right:12px;z-index:999;background:rgba(15,32,54,.92);border:1px solid #2f5678;border-radius:16px;padding:3px;white-space:nowrap}body.oz-navpad{padding-top:54px!important}svg,img,canvas{max-width:100%}svg{height:auto}@media(max-width:760px){.oz-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}button,input,select{min-height:36px}}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;min-height:44px;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite .oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><script type="application/ld+json" data-oz-structured="software">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"小型变压器 — 电缆选型 & 保护配置","description":"小型变压器电缆选型与保护：一次、二次额定电流，熔断器与断路器选型，以及按 CEC 计算的二次侧故障电流。","abstract":"小型变压器电缆选型与保护：一次、二次额定电流，熔断器与断路器选型，以及按 CEC 计算的二次侧故障电流。","url":"https://www.ohmzone.space/zh/transformer_sizing_tool.html","inLanguage":"zh-CN","applicationCategory":"EngineeringApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"OhmZone","url":"https://www.ohmzone.space/"},"creditText":"OhmZone","dateModified":"2026-12-22"}</script><style data-oz-structured-style="">.oz-conclusion{font-size:1.02em;line-height:1.55;margin:6px 0 14px;opacity:.94;max-width:1100px}</style><style data-oz-retention-style="">
@@ -938,18 +997,18 @@ img,svg{max-width:100%}table{border-collapse:collapse}
     <div class="panel-head"><h2><span class="num">02</span> <span id="hdrSLD">单线概览</span></h2></div>
     <div class="diagram-wrap" id="diagramWrap">
   <svg viewBox="0 0 760 275" xmlns="http://www.w3.org/2000/svg">
-    <text x="10" y="80" class="sld-label">SOURCE</text>
+    <text x="10" y="80" class="sld-label">电源</text>
     <text x="10" y="125" class="sld-value" style="font-size:12px">600V · 3Φ</text>
     <line x1="10" y1="100" x2="72" y2="100" class="sld-line-live"></line>
 
     <text x="124" y="45" class="sld-label" text-anchor="middle">一次侧 ≤125%</text>
     <rect x="72" y="55" width="104" height="90" class="sld-node"></rect>
-    <text x="124" y="94" class="sld-tag" text-anchor="middle">Fuse ≤ 4A</text>
+    <text x="124" y="94" class="sld-tag" text-anchor="middle">熔断器 ≤ 4A</text>
     <text x="124" y="116" class="sld-tag" text-anchor="middle">CB ≤ 15A</text>
 
     <line x1="176" y1="100" x2="208" y2="100" class="sld-line-live"></line>
 
-    <text x="292" y="45" class="sld-label" text-anchor="middle">TRANSFORMER — 3 kVA</text>
+    <text x="292" y="45" class="sld-label" text-anchor="middle">变压器 3kVA</text>
     <rect x="208" y="55" width="168" height="90" class="sld-node"></rect>
     <path d="M 262 85 L 248.95 107.5 L 275.05 107.5 Z" fill="none" style="stroke:var(--copper)" stroke-width="2"></path>
     
@@ -961,12 +1020,12 @@ img,svg{max-width:100%}table{border-collapse:collapse}
 
     <line x1="376" y1="100" x2="544" y2="100" class="sld-line-live"></line>
 
-    <text x="600" y="45" class="sld-label" text-anchor="middle">PANEL (MLO)</text>
+    <text x="600" y="45" class="sld-label" text-anchor="middle">配电盘 (MLO)</text>
     <rect x="544" y="55" width="112" height="90" class="sld-node"></rect>
-    <text x="600" y="104" class="sld-tag" text-anchor="middle">100A bus</text>
+    <text x="600" y="104" class="sld-tag" text-anchor="middle">100A 母线</text>
 
     <line x1="656" y1="100" x2="706" y2="100" class="sld-line-live"></line>
-    <text x="714" y="80" class="sld-label">LOAD</text>
+    <text x="714" y="80" class="sld-label">负载</text>
 
     <line x1="324" y1="225" x2="352" y2="225" class="sld-line"></line>
     <line x1="329" y1="231" x2="347" y2="231" class="sld-line"></line>
@@ -1049,7 +1108,7 @@ img,svg{max-width:100%}table{border-collapse:collapse}
     </div>
   </div>
 
-  <section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/transformer_sizing_tool.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p data-oz-read="1">选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">小型变压器 — 电缆选型 &amp; 保护配置。OhmZone。网址：https://www.ohmzone.space/zh/transformer_sizing_tool.html（访问日期：2026-12-26）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">小型变压器 — 电缆选型 &amp; 保护配置。OhmZone。网址：https://www.ohmzone.space/zh/transformer_sizing_tool.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/transformer_sizing_tool.html"&gt;小型变压器 — 电缆选型 &amp; 保护配置 — OhmZone&lt;/a&gt;。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-transformer-sizing-tool,
+  <section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/zh/transformer_sizing_tool.html" data-oz-cite-copied="已复制到剪贴板。" data-oz-cite-failed="复制失败——请选中上方文字手动复制。" aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">引用此计算器</h2><p data-oz-read="1">选择格式即可复制带本页链接的引用。</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">纯文本</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">小型变压器 — 电缆选型 &amp; 保护配置。OhmZone。网址：https://www.ohmzone.space/zh/transformer_sizing_tool.html（访问日期：2026-12-27）。</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">小型变压器 — 电缆选型 &amp; 保护配置。OhmZone。网址：https://www.ohmzone.space/zh/transformer_sizing_tool.html（访问日期：__OZ_CITE_DATE__）。</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/zh/transformer_sizing_tool.html"&gt;小型变压器 — 电缆选型 &amp; 保护配置 — OhmZone&lt;/a&gt;。访问日期：__OZ_CITE_DATE__。</template><template data-oz-cite-template="bibtex">@misc{ohmzone-transformer-sizing-tool,
   author   = {{OhmZone}},
   title    = {{小型变压器 — 电缆选型 \&amp; 保护配置}},
   url      = {https://www.ohmzone.space/zh/transformer_sizing_tool.html},
@@ -1445,42 +1504,46 @@ function buildDiagram(entry, block, isc){
   const priPct = pri.pct;
 
   const priHeader = ({fr:'PRIMAIRE ≤',zh:'一次侧 ≤',es:'PRIMARIO ≤'}[currentLang]||'PRIMARY O/C \u2264')+priPct+'%';
+  const L = {fr:{src:'SOURCE',xfmr:'TRANSFORMATEUR',sec:'SECONDAIRE \u2264',panel:'PANNEAU (MLO)',load:'CHARGE',fuse:'Fusible',bus:'barre'},
+             zh:{src:'电源',xfmr:'变压器',sec:'二次侧 \u2264',panel:'配电盘 (MLO)',load:'负载',fuse:'熔断器',bus:'母线'},
+             es:{src:'FUENTE',xfmr:'TRANSFORMADOR',sec:'SECUNDARIO \u2264',panel:'TABLERO (MLO)',load:'CARGA',fuse:'Fusible',bus:'barra'}}[currentLang]
+            || {src:'SOURCE',xfmr:'TRANSFORMER',sec:'SECONDARY O/C \u2264',panel:'PANEL (MLO)',load:'LOAD',fuse:'Fuse',bus:'bus'};
 
   if(dual){
     // Source -> Primary O/C -> Transformer -> Secondary O/C -> Panel -> Load
     return `
     <svg viewBox="0 0 760 275" xmlns="http://www.w3.org/2000/svg">
-      <text x="10" y="80" class="sld-label">SOURCE</text>
+      <text x="10" y="80" class="sld-label">${L.src}</text>
       <text x="10" y="125" class="sld-value" style="font-size:12px">${block.primary}V \u00b7 ${phaseLabel(block)}</text>
       <line x1="10" y1="100" x2="72" y2="100" class="sld-line-live"/>
 
       <text x="124" y="45" class="sld-label" text-anchor="middle">${priHeader}</text>
       <rect x="72" y="55" width="104" height="90" class="sld-node"/>
-      <text x="124" y="94" class="sld-tag" text-anchor="middle">Fuse \u2264 ${pri.fuse}A</text>
+      <text x="124" y="94" class="sld-tag" text-anchor="middle">${L.fuse} \u2264 ${pri.fuse}A</text>
       <text x="124" y="116" class="sld-tag" text-anchor="middle">CB \u2264 ${pri.brk}A</text>
 
       <line x1="176" y1="100" x2="208" y2="100" class="sld-line-live"/>
 
-      <text x="292" y="45" class="sld-label" text-anchor="middle">TRANSFORMER \u2014 ${entry.power} kVA</text>
+      <text x="292" y="45" class="sld-label" text-anchor="middle">${L.xfmr} ${entry.power}kVA</text>
       <rect x="208" y="55" width="168" height="90" class="sld-node"/>
       ${sym.primary}
       ${sym.secondary}
 
       <line x1="376" y1="100" x2="408" y2="100" class="sld-line-live"/>
 
-      <text x="460" y="45" class="sld-label" text-anchor="middle">SECONDARY O/C \u2264${sec.pct}%</text>
+      <text x="460" y="45" class="sld-label" text-anchor="middle">${L.sec}${sec.pct}%</text>
       <rect x="408" y="55" width="104" height="90" class="sld-node"/>
-      <text x="460" y="94" class="sld-tag" text-anchor="middle">Fuse \u2264 ${sec.fuse.value}A</text>
+      <text x="460" y="94" class="sld-tag" text-anchor="middle">${L.fuse} \u2264 ${sec.fuse.value}A</text>
       <text x="460" y="116" class="sld-tag" text-anchor="middle">CB \u2264 ${sec.brk.value}A</text>
 
       <line x1="512" y1="100" x2="544" y2="100" class="sld-line-live"/>
 
-      <text x="600" y="45" class="sld-label" text-anchor="middle">PANEL (MLO)</text>
+      <text x="600" y="45" class="sld-label" text-anchor="middle">${L.panel}</text>
       <rect x="544" y="55" width="112" height="90" class="sld-node"/>
-      <text x="600" y="104" class="sld-tag" text-anchor="middle">${entry.panel_min}A bus</text>
+      <text x="600" y="104" class="sld-tag" text-anchor="middle">${entry.panel_min}A ${L.bus}</text>
 
       <line x1="656" y1="100" x2="706" y2="100" class="sld-line-live"/>
-      <text x="714" y="80" class="sld-label">LOAD</text>
+      <text x="714" y="80" class="sld-label">${L.load}</text>
 
       <line x1="${sym.groundX-14}" y1="225" x2="${sym.groundX+14}" y2="225" class="sld-line"/>
       <line x1="${sym.groundX-9}" y1="231" x2="${sym.groundX+9}" y2="231" class="sld-line"/>
@@ -1497,30 +1560,30 @@ function buildDiagram(entry, block, isc){
   // secondary side, ahead of the panel.
   return `
   <svg viewBox="0 0 760 275" xmlns="http://www.w3.org/2000/svg">
-    <text x="10" y="80" class="sld-label">SOURCE</text>
+    <text x="10" y="80" class="sld-label">${L.src}</text>
     <text x="10" y="125" class="sld-value" style="font-size:12px">${block.primary}V \u00b7 ${phaseLabel(block)}</text>
     <line x1="10" y1="100" x2="72" y2="100" class="sld-line-live"/>
 
     <text x="124" y="45" class="sld-label" text-anchor="middle">${priHeader}</text>
     <rect x="72" y="55" width="104" height="90" class="sld-node"/>
-    <text x="124" y="94" class="sld-tag" text-anchor="middle">Fuse \u2264 ${pri.fuse}A</text>
+    <text x="124" y="94" class="sld-tag" text-anchor="middle">${L.fuse} \u2264 ${pri.fuse}A</text>
     <text x="124" y="116" class="sld-tag" text-anchor="middle">CB \u2264 ${pri.brk}A</text>
 
     <line x1="176" y1="100" x2="208" y2="100" class="sld-line-live"/>
 
-    <text x="292" y="45" class="sld-label" text-anchor="middle">TRANSFORMER \u2014 ${entry.power} kVA</text>
+    <text x="292" y="45" class="sld-label" text-anchor="middle">${L.xfmr} ${entry.power}kVA</text>
     <rect x="208" y="55" width="168" height="90" class="sld-node"/>
     ${sym.primary}
     ${sym.secondary}
 
     <line x1="376" y1="100" x2="544" y2="100" class="sld-line-live"/>
 
-    <text x="600" y="45" class="sld-label" text-anchor="middle">PANEL (MLO)</text>
+    <text x="600" y="45" class="sld-label" text-anchor="middle">${L.panel}</text>
     <rect x="544" y="55" width="112" height="90" class="sld-node"/>
-    <text x="600" y="104" class="sld-tag" text-anchor="middle">${entry.panel_min}A bus</text>
+    <text x="600" y="104" class="sld-tag" text-anchor="middle">${entry.panel_min}A ${L.bus}</text>
 
     <line x1="656" y1="100" x2="706" y2="100" class="sld-line-live"/>
-    <text x="714" y="80" class="sld-label">LOAD</text>
+    <text x="714" y="80" class="sld-label">${L.load}</text>
 
     <line x1="${sym.groundX-14}" y1="225" x2="${sym.groundX+14}" y2="225" class="sld-line"/>
     <line x1="${sym.groundX-9}" y1="231" x2="${sym.groundX+9}" y2="231" class="sld-line"/>
@@ -2244,7 +2307,7 @@ new MutationObserver(function(ms){
   ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&!(n.classList&&n.classList.contains('oz-ref')))need=true;});});
   if(!need)return;clearTimeout(timer);timer=setTimeout(run,120);
 }).observe(document.documentElement,{childList:true,subtree:true});
-})();</script><script data-oz-views-hit="transformer_sizing_tool">(function(){try{if(new URLSearchParams(location.search).has('embed'))return;if(window.__ozEmbedMode)return;try{if(window.self!==window.top)return;}catch(e){return;}var k='oz-viewed:'+"transformer_sizing_tool";try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}fetch('https://abacus.jasoncameron.dev/hit/ohmzone-space/'+"transformer_sizing_tool"+'--views',{mode:'cors',cache:'no-store',keepalive:true}).catch(function(){});}catch(e){}})();</script><script data-oz-embed-script="">(function(){if(window.__ozEmbedBound)return;window.__ozEmbedBound=1;
+})();</script><script data-oz-views-hit="transformer_sizing_tool">(function(){try{if(new URLSearchParams(location.search).has('embed'))return;if(window.__ozEmbedMode)return;try{if(window.self!==window.top)return;}catch(e){return;}var slug="transformer_sizing_tool";var k='oz-viewed:'+slug;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}function bump(val){try{var c=JSON.parse(localStorage.getItem('oz-card-counts')||'null');if(!c||typeof c!=='object'||!c.data||typeof c.data!=='object'){if(typeof val!=='number')return;c={ts:Date.now(),data:{}};}var d=c.data[slug]||(c.data[slug]={});if(typeof val==='number')d.views=val;else if(typeof d.views==='number')d.views+=1;else return;c.ts=Date.now();localStorage.setItem('oz-card-counts',JSON.stringify(c));}catch(e){}}bump();fetch('/api/hit?slug='+encodeURIComponent(slug)+'&kind=views',{method:'POST',cache:'no-store',keepalive:true}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&typeof j.value==='number')bump(j.value);}).catch(function(){});}catch(e){}})();</script><script data-oz-embed-script="">(function(){if(window.__ozEmbedBound)return;window.__ozEmbedBound=1;
 function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
 ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
 var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}

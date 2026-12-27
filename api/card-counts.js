@@ -1,4 +1,6 @@
-// OhmZone 批量计数端点：73 卡一次请求，桥接 Abacus，边缘缓存 5 分钟
+// OhmZone 批量计数端点：73 卡一次请求，桥接 Abacus
+// 边缘缓存 60s + SWR 120s（2026-12-26 浏览延迟 B：原 300/600 是他人
+// 浏览进主页读数的主延迟；60s 时每 region 每分钟至多回源一次）
 const NS = 'ohmzone-space';
 const API = 'https://abacus.jasoncameron.dev';
 async function get(key) {
@@ -26,6 +28,6 @@ export default async function handler(req, res) {
     }
   }
   await Promise.all(Array.from({ length: Math.min(10, slugs.length || 1) }, worker));
-  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
+  res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
   res.status(200).json(out);
 }
