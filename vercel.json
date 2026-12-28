@@ -143,6 +143,124 @@
       ],
       "destination": "/:path?lang=",
       "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "CN"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "oz-lang"
+        },
+        {
+          "type": "query",
+          "key": "lang"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|[Cc]rawler|[Ss]pider|[Ss]lurp|GPTBot|ClaudeBot|PerplexityBot|CCBot|Bytespider|facebookexternalhit|WhatsApp|Telegram).*"
+        }
+      ],
+      "destination": "/zh/",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "CN"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "oz-lang"
+        },
+        {
+          "type": "query",
+          "key": "lang"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|[Cc]rawler|[Ss]pider|[Ss]lurp|GPTBot|ClaudeBot|PerplexityBot|CCBot|Bytespider|facebookexternalhit|WhatsApp|Telegram).*"
+        }
+      ],
+      "destination": "/zh/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "CA"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country-region",
+          "value": "QC"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "oz-lang"
+        },
+        {
+          "type": "query",
+          "key": "lang"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|[Cc]rawler|[Ss]pider|[Ss]lurp|GPTBot|ClaudeBot|PerplexityBot|CCBot|Bytespider|facebookexternalhit|WhatsApp|Telegram).*"
+        }
+      ],
+      "destination": "/fr/",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "CA"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country-region",
+          "value": "QC"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "oz-lang"
+        },
+        {
+          "type": "query",
+          "key": "lang"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|[Cc]rawler|[Ss]pider|[Ss]lurp|GPTBot|ClaudeBot|PerplexityBot|CCBot|Bytespider|facebookexternalhit|WhatsApp|Telegram).*"
+        }
+      ],
+      "destination": "/fr/",
+      "permanent": false
     }
   ],
   "headers": [
