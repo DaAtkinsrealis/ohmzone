@@ -31,6 +31,15 @@ function isoDaysAgo(n) {
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  // CORS: allow zihanlearn admin dashboard to pull stats (password still required)
+  const origin = req.headers && req.headers.origin;
+  if (origin === 'https://zihanlearn.com' || origin === 'https://www.zihanlearn.com') {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Vary', 'Origin');
+  }
+  if (req.method === 'OPTIONS') return res.status(204).end();
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
 
