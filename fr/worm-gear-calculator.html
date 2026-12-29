@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="fr" class="oz-light"><head><meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script><script data-oz-embed-guard="">(function(){try{if(!new URLSearchParams(location.search).has('embed'))return;document.documentElement.classList.add('oz-embed');window.__ozEmbedMode=1;
+/* sandbox 不给同源权限时 storage 访问抛 SecurityError：装内存 shim，
+   autosave/收藏等降级为会话内有效，页面不白屏、未守卫写入不抛错（Sam 门禁B-1） */
+['localStorage','sessionStorage'].forEach(function(k){try{window[k].getItem('__oz_probe__');}catch(e){var m={};var shim={getItem:function(x){return Object.prototype.hasOwnProperty.call(m,x)?m[x]:null;},setItem:function(x,v){m[x]=String(v);},removeItem:function(x){delete m[x];},clear:function(){m={};},key:function(i){return Object.keys(m)[i]||null;}};Object.defineProperty(shim,'length',{get:function(){return Object.keys(m).length;}});try{Object.defineProperty(window,k,{value:shim,configurable:true});}catch(e2){}}});
+}catch(e){}})();</script><script data-oz-skin-init="">(function(){try{var s=localStorage.getItem('ohmzone-skin');if(s==='graphite'||s==='lab')document.documentElement.setAttribute('data-oz-skin',s);}catch(e){}})();</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roue et vis sans fin : rapport, rendement et autoblocage — OhmZone, outils de calcul en ingénierie</title><meta name="description" content="Réducteur à vis cylindrique, vis menante : angle d’hélice, rendement d'engrènement, réversibilité, couple de sortie, efforts sur les dents, vitesse de glissement et chaleur à évacuer par le carter.">
+<link rel="canonical" href="https://www.ohmzone.space/fr/worm-gear-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/worm-gear-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/worm-gear-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/worm-gear-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/worm-gear-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/worm-gear-calculator.html">
+<meta property="og:title" content="Roue et vis sans fin : rapport, rendement et autoblocage — OhmZone, outils de calcul en ingénierie"><meta property="og:description" content="Réducteur à vis cylindrique, vis menante : angle d’hélice, rendement d'engrènement, réversibilité, couple de sortie, efforts sur les dents, vitesse de glissement et chaleur à évacuer par le carter."><meta property="og:url" content="https://www.ohmzone.space/fr/worm-gear-calculator.html"><meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png"><link rel="manifest" href="/manifest-fr.json"><meta name="theme-color" content="#0a1728">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<script data-oz-insights-conditional="">(function(){if(window.__ozEmbedMode)return;var s=document.createElement('script');s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);})();</script>
+
+
+<script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script>
+<style>
+:root{--bg:#081522;--panel:#0e2233;--text:#d6dee8;--muted:#9db8cc;--accent:#7fc4e8;--ok:#3fb97f;--bad:#e06c5a;--border:#24455e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif}
+h1{font-size:30px;line-height:1.2;margin:8px 0}
+.sub{color:var(--muted);max-width:780px}.grid{align-items:start;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media(max-width:768px){.grid{grid-template-columns:1fr}}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px;min-height:2.6em}
+input,select{width:100%;min-height:44px;background:#0a1a29;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--border);text-align:right}td:first-child,th:first-child{text-align:left}
+.big{overflow-wrap:anywhere;font-size:30px;font-weight:700;color:var(--accent);line-height:1.15}.rcap{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}#verdict strong{display:block;margin-top:6px}#sticky{display:none;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:768px){#sticky{display:block;position:sticky;bottom:0;background:var(--panel);border-top:2px solid var(--accent);padding:10px 16px;font-weight:700;color:var(--accent);text-align:center}}h2{font-size:22px;margin:4px 0 8px}@media(max-width:560px){h1{font-size:30px}label{min-height:0}}.ok{color:var(--ok)}.warn{color:#e8b34b}.bad{color:var(--bad)}.neutral{color:var(--muted)}.big,#sticky,td{font-variant-numeric:tabular-nums}.note{font-size:14px;color:var(--muted)}.formula p{margin:8px 0}tbody tr:nth-child(even){background:rgba(255,255,255,.03)}td:last-child{width:28%;overflow-wrap:anywhere;font-weight:600}
+svg{width:100%;max-width:860px;display:block;margin:auto;height:auto;background:#0a1a29;border:1px solid var(--border);border-radius:12px}
+#t-disclaimer{border-top:1px solid var(--border);padding-top:10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+a{color:#7fc4e8;text-decoration:none}a:hover{text-decoration:underline}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(13,16,21,.94);border-bottom:1px solid #232B36;backdrop-filter:blur(6px)}
+.topnav-in{max-width:1120px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;color:#F3F5F7}.brand span{color:#F2A93B}
+.navlinks{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.navlinks a{color:#B8C0CC;font-size:14px;padding:6px 12px;border-radius:16px;border:1px solid transparent}
+.navlinks a:hover{color:#F3F5F7;text-decoration:none;border-color:#232B36}
+.navlinks a.active{background:#F2A93B;color:#171106;font-weight:700}
+.lang-switch{display:flex;background:#0B0E13;border:1px solid #232B36;border-radius:16px;padding:3px}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#B8C0CC;padding:4px 12px;border-radius:13px;cursor:pointer;font:inherit;font-size:14px;min-height:32px}
+.lang-switch button.active, .lang-switch a.active {background:#F2A93B;color:#171106;font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 22px 90px}
+.crumb{font-family:monospace;font-size:12px;color:#7E8896;text-transform:uppercase;letter-spacing:.08em}
+.related{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}
+.related a{border:1px solid #232B36;border-radius:18px;padding:7px 14px;font-size:14px;color:#B8C0CC;background:#151A22}
+.related a:hover{border-color:#F2A93B;text-decoration:none}
+.disclaimer{font-family:monospace;font-size:12px;color:#7E8896;border-left:2px solid #F2A93B;padding:9px 13px;background:#12161E;border-radius:0 8px 8px 0;margin-top:22px}
+</style><style id="skin-a">
+:root{--bg:#FAF9F6!important;--canvas:#FAF9F6!important;--panel:#FFFFFF!important;--panel-2:#F1EFE8!important;--inset:#F1EFE8!important;--input:#FFFFFF!important;--line:#D8D3C6!important;--line-soft:#D8D3C6!important;--border:#D8D3C6!important;--accent:#2456A6!important;--text:#1C1E22!important;--text-2:#33363C!important;--text2:#33363C!important;--text3:#5F646C!important;--muted:#5F646C!important;--ok:#2E7D4F!important;--bad:#B3261E!important;--warn:#9A6206!important}
+body{background:#FAF9F6!important;color:#1C1E22!important;font-family:Inter,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif!important}
+a{color:#2456A6!important}.card,section.card{background:#FFF!important;border:1px solid #D8D3C6!important;border-radius:8px!important;box-shadow:none!important}
+input,select{background:#FFF!important;color:#1C1E22!important;border:1px solid #B4AC99!important;border-radius:6px!important}
+table td,table th{border-color:#D8D3C6!important}.big,#sticky{color:#2456A6!important}
+button{border-radius:6px!important;box-shadow:none!important}
+svg text{fill:#1C1E22!important}svg text[fill="#e8b34b"]{fill:#9A6206!important}svg [fill="#0e2233"]{fill:#F1EFE8!important}
+svg [stroke="#d6dee8"],svg [stroke="#9db8cc"]{stroke:#5F646C!important}svg [stroke="#7fc4e8"]{stroke:#2456A6!important}svg [stroke="#e8b34b"]{stroke:#9A6206!important}
+svg g[style*="stroke:#0B0E13"]{stroke:#FFFFFF!important}
+nav{background:#FFFFFF!important;border-bottom:1px solid #D8D3C6!important}
+.diagram{background:#FFFFFF!important;border:1px solid #D8D3C6!important;box-shadow:none!important}
+.diagram svg text{stroke:#FFFFFF!important}
+.res-card{background:#FFFFFF!important;border:1px solid #D8D3C6!important;box-shadow:none!important}
+a:hover{color:#1B4486!important}
+input:focus,select:focus{outline:2px solid #2456A6!important;outline-offset:1px}
+.big{color:#B45309!important}
+svg{background:#FFFFFF!important;border-color:#D8D3C6!important}
+</style>
+<style id="svg-scroll-20261228">
+/* Mobile diagram scroll: keep SVG labels legible (design std min 600px) instead of shrinking to ~346px */
+.oz-diagram-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.wrap{min-width:0}
+@media (max-width:700px){.oz-diagram-scroll>svg{min-width:600px;max-width:none}}
+</style><meta property="og:locale" content="fr_CA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-lang-select{background:#0f2036;color:#d6dee8;border:1px solid #2f5678;border-radius:14px;padding:6px 28px 6px 12px;font-size:14px;min-height:36px;cursor:pointer;max-width:46vw}.oz-lang-select:focus-visible{outline:2px solid #5ec8c0;outline-offset:2px}.oz-lang-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}body{position:relative}.oz-back{position:absolute!important;top:10px;left:12px;z-index:999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,.92);border:1px solid #234261;border-radius:14px;padding:6px 12px;text-decoration:none;white-space:nowrap}.oz-langbar{position:absolute!important;top:10px;right:12px;z-index:999;background:rgba(15,32,54,.92);border:1px solid #2f5678;border-radius:16px;padding:3px;white-space:nowrap}body.oz-navpad{padding-top:54px!important}svg,img,canvas{max-width:100%}svg{height:auto}@media(max-width:760px){.oz-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}button,input,select{min-height:36px}}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;min-height:44px;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite .oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><script type="application/ld+json" data-oz-structured="software">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Roue et vis sans fin : rapport, rendement et autoblocage","description":"Réducteur à vis cylindrique, vis menante : angle d’hélice, rendement d'engrènement, réversibilité, couple de sortie, efforts sur les dents, vitesse de glissement et chaleur à évacuer par le carter.","abstract":"Réducteur à vis cylindrique, vis menante : angle d’hélice, rendement d'engrènement, réversibilité, couple de sortie, efforts sur les dents, vitesse de glissement et chaleur à évacuer par le carter.","url":"https://www.ohmzone.space/fr/worm-gear-calculator.html","inLanguage":"fr","applicationCategory":"EngineeringApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"OhmZone","url":"https://www.ohmzone.space/"},"creditText":"OhmZone","dateModified":"2026-12-28"}</script><link rel="apple-touch-icon" href="/icon-180.png"><style data-oz-retention-style="">
+.oz-favbar{margin:10px 0 4px}
+.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
+.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
+.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#5ec8c0));outline-offset:2px}
+.oz-retention{margin:36px 0 0;border-top:1px solid var(--panel-border,var(--line,#22344E));padding-top:20px;font-family:'Inter',sans-serif}
+.oz-retention h2{font-size:17px;margin:0 0 4px;color:var(--text-primary,var(--text,#EAF0F7))}
+.oz-ret-group{margin:14px 0 0}
+.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#a8b6c6));margin:0 0 8px}
+.oz-ret-chips{display:flex;flex-wrap:wrap;gap:8px}
+.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
+.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#d6dee8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
+.oz-ret-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-install{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
+@media (max-width:680px){.oz-fav-btn,.oz-ret-chip{font-size:12px;padding:6px 12px}}
+</style><style data-oz-read-style="">a:where(:link){color:#0b5fa5}a:where(:visited){color:#0b4f7a}a:where(:hover){color:#084a7d;text-decoration:underline;text-underline-offset:2px}a:where(:active){color:#0e6b6b}a:where(:focus-visible){outline:2px solid #0b5fa5;outline-offset:2px;border-radius:2px}.oz-links a:link,nav.seo-related a:link,.oz-cite a:link{color:#0b5fa5}.oz-links a:visited,nav.seo-related a:visited,.oz-cite a:visited{color:#0b4f7a}.oz-links a:hover,nav.seo-related a:hover,.oz-cite a:hover{color:#084a7d;text-decoration:underline;text-underline-offset:2px}::selection{background:#cfe6f5;color:#102a43}input::placeholder,textarea::placeholder{color:#5a6b7c;opacity:1}html{scrollbar-color:#9db8cc #eef3f7}:where(button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #0b5fa5;outline-offset:2px}@media print{a:link,a:visited{color:#0b4f7a}}.oz-ref{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:1em;font-weight:700;color:#9fd0ff;white-space:nowrap}html.oz-light .oz-ref{color:#0b4f7a}.oz-cite-block{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:.97em;line-height:1.6;color:#d6dee8;background:#171e29;border:1px solid #2b3a4d;border-left:3px solid #5ea8d3;padding:12px 16px;border-radius:2px;text-align:left;hyphens:none}html.oz-light .oz-cite-block{color:#1f2937;background:#fbfaf7;border-color:#d8d2c4;border-left-color:#0b5fa5}.oz-cite-block p,.oz-cite-block li{line-height:1.6;text-align:left}.oz-split,li>.oz-split-in{text-align:left}.oz-cite-block .oz-hang{padding-left:1.6em;text-indent:-1.6em}.oz-cite-block .oz-sub1{padding-left:1.6em}.oz-cite-block .oz-sub2{padding-left:3.2em}.oz-cite-block .oz-sub3{padding-left:4.8em}.oz-infonote{font-style:italic;font-size:.92em}.oz-cite-block table,table.oz-booktabs{border-collapse:collapse;border-top:2px solid currentColor;border-bottom:2px solid currentColor;background:transparent}.oz-cite-block th,table.oz-booktabs th{border-bottom:1px solid currentColor;font-weight:700;text-align:left;padding:4px 8px;background:transparent}.oz-cite-block td,table.oz-booktabs td{border:none;padding:3px 8px;background:transparent}.oz-cite-block caption,table.oz-booktabs caption{font-weight:700;text-align:left;padding:4px 0;caption-side:top}@media(max-width:760px){.oz-cite-block{text-align:left;hyphens:none}}.oz-split{line-height:1.68!important}.oz-split{border:none!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}.oz-split+.oz-split{margin-top:max(.6em,10px)!important}main p,main li,article p,article li,section p,section li{line-height:1.68}li>.oz-split-in{display:block;line-height:1.68}li>.oz-split-in+.oz-split-in{margin-top:.5em}@media(max-width:760px){.oz-cite-block{padding:8px 10px}}@media print{.oz-ref{background:none;border:none;padding:0}}</style><style data-oz-type-style="">
+/* OhmZone type+color tokens 2026-12-24 — 30/22/18/16/14/12, one ladder only */
+:root{
+ --oz-fs-display:30px;--oz-fs-section:22px;--oz-fs-card:18px;
+ --oz-fs-body:16px;--oz-fs-label:14px;--oz-fs-small:12px;
+ --oz-font-sans:'Inter','IBM Plex Sans',system-ui,-apple-system,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+ --oz-font-display:'Space Grotesk','Inter','IBM Plex Sans',system-ui,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+ --oz-font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Noto Sans SC','Microsoft YaHei',monospace;
+ --oz-c-bg:#10151d;--oz-c-panel:#161e29;--oz-c-panel2:#1b2534;--oz-c-border:#2c3a4d;
+ --oz-c-title:#f2f5fa;--oz-c-body:#d6dee8;--oz-c-secondary:#a8b6c6;--oz-c-weak:#8fa3b8;
+ --oz-c-link:#7fc4e8;--oz-c-visited:#9db8cc;--oz-c-accent:#5ec8c0;--oz-c-warm:#d9b380;
+ --oz-c-ok:#7fd8a4;--oz-c-warn:#f2c94c;--oz-c-danger:#f08a80;--oz-c-value:#f2f5fa;
+ --oz-c-input-bg:#0d131c;--oz-c-chip-bg:#1b2534;--oz-c-chip-on:#5ec8c0;--oz-c-on-accent:#0b2b28;
+ --oz-svg-line:#7fc4e8;--oz-svg-fill:#1b2534;--oz-svg-label:#a8b6c6;--oz-svg-value:#f2f5fa;--oz-svg-tag:#f2f5fa;
+}
+body{font-size:var(--oz-fs-body);line-height:1.6;text-align:left;font-variant-numeric:tabular-nums}
+h1{font-size:var(--oz-fs-display);line-height:1.15}
+h2{font-size:var(--oz-fs-section);line-height:1.25}
+h3{font-size:var(--oz-fs-card);line-height:1.35}
+input,select,textarea{font-size:var(--oz-fs-body)}
+small,.field-hint,footer{font-size:var(--oz-fs-small)}
+.sld-tag{font-size:17px}.sld-value{font-size:14px}.sld-label{font-size:12px}
+.diagram-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.diagram-wrap svg{min-width:600px}}
+@media(max-width:560px){:root{--oz-fs-display:26px;--oz-fs-section:20px}input,select,textarea{font-size:16px}}
+</style><style data-oz-design="">/* OhmZone color tokens — definition fragment, 2026-12-24 (小影)
+   Status: local definition only, NOT pushed, not yet wired into the site.
+   Pair with type scale 30/22/18/16/14/12. No purple, no neon, no pure #000/#fff text.
+   Contrast verified by contrast-check.py in this folder (111 pairs, 0 FAIL).
+   Usage: dark is default (:root). Light pages add data-theme="light" on <html>.
+   Print forces the light/print palette. Inline SVG should use these vars
+   (fill="var(--oz-c-svg-line)" etc.) so diagrams follow the theme. */
+
+:root {
+  color-scheme: dark;
+
+  /* surfaces */
+  --oz-c-bg: #10151d;               /* page background */
+  --oz-c-panel: #171e29;            /* card / panel */
+  --oz-c-panel-hover: #1c2533;      /* card hover, raised row */
+  --oz-c-inset: #131a24;            /* inset well, code block, table stripe */
+  --oz-c-input-bg: #0d1219;         /* input / select / textarea */
+  --oz-c-border: #2a3545;           /* decorative divider / card outline */
+  --oz-c-border-strong: #3a4a5f;    /* emphasised outline, scrollbar thumb */
+  --oz-c-control-border: #5a6f87;   /* input/button/chip boundary (>=3:1) */
+
+  /* text */
+  --oz-c-text: #d6dee8;             /* body 16px — 13.49:1 on bg (AAA) */
+  --oz-c-text-secondary: #a8b6c6;   /* captions, table cells — 8.87:1 */
+  --oz-c-text-muted: #93a5ba;       /* footnotes, meta — 7.26:1, never body */
+  --oz-c-heading: #f2f5fa;          /* 30/22/18 titles — 16.75:1 */
+  --oz-c-accent: #5ec8c0;           /* soft teal: key result, active, brand mark */
+  --oz-c-category-heat: #d9b380;    /* thermal category eyebrow only */
+
+  /* links — visited is grey-blue, NEVER browser-default purple */
+  --oz-c-link: #7fc4e8;
+  --oz-c-link-visited: #9db8cc;
+  --oz-c-link-hover: #a5dcf5;
+  --oz-c-link-active: #5ec8c0;
+  --oz-c-focus: #7fc4e8;
+
+  /* quote / standards citation */
+  --oz-c-quote-text: #9fd0ff;
+  --oz-c-quote-label: #7fc4e8;
+  --oz-c-quote-bg: #16222e;
+
+  /* status — text + tinted bg pairs, always with icon/word, never color alone */
+  --oz-c-success: #7ed3a0;  --oz-c-success-bg: #14291e;
+  --oz-c-warning: #f5c97b;  --oz-c-warning-bg: #2b2210;
+  --oz-c-danger: #f2a0a0;   --oz-c-danger-bg: #2e1a1a;
+  --oz-c-info: #7fc4e8;     --oz-c-info-bg: #16222e;
+
+  /* numeric */
+  --oz-c-value: #f2f5fa;            /* result / input value (tabular-nums) */
+  --oz-c-value-accent: #5ec8c0;     /* the one key result per card */
+  --oz-c-unit: #a8b6c6;             /* unit, one type step smaller than value */
+
+  /* form states */
+  --oz-c-placeholder: #8fa3b8;      /* 7.25:1 on input-bg */
+  --oz-c-disabled-text: #7a8ba0;
+  --oz-c-disabled-bg: #1a232f;
+
+  /* buttons */
+  --oz-c-btn-primary-bg: #5ec8c0;
+  --oz-c-btn-primary-bg-hover: #7ad6cf;
+  --oz-c-btn-primary-bg-active: #4ab5ac;
+  --oz-c-btn-primary-text: #0a2226;
+  --oz-c-btn-secondary-bg: #1a232f;
+  --oz-c-btn-secondary-bg-hover: #222e3e;
+  --oz-c-btn-secondary-text: #d6dee8;
+
+  /* chips / segmented */
+  --oz-c-chip-bg: #1a232f;
+  --oz-c-chip-text: #a8b6c6;
+  --oz-c-chip-selected-bg: #173a3d;
+  --oz-c-chip-selected-text: #a5e8e2;
+  --oz-c-chip-selected-border: #5ec8c0;
+
+  /* selection */
+  --oz-c-selection-bg: #1d4e6b;
+  --oz-c-selection-text: #f2f5fa;
+
+  /* SVG diagrams */
+  --oz-c-svg-bg: #121922;
+  --oz-c-svg-line: #c7d3e0;         /* main stroke / conductor / axis */
+  --oz-c-svg-line-secondary: #8fa3b8;
+  --oz-c-svg-grid: #2a3545;         /* decorative gridlines only */
+  --oz-c-svg-fill: #1c2735;         /* equipment / box fill */
+  --oz-c-svg-fill-accent: #173a3d;  /* highlighted equipment */
+  --oz-c-svg-fill-warm: #2b2210;    /* heat / warning zone */
+  --oz-c-svg-label: #a8b6c6;
+  --oz-c-svg-tag: #d6dee8;
+  --oz-c-svg-value: #f2f5fa;
+  --oz-c-svg-series-1: #5ec8c0;     /* teal  — solid */
+  --oz-c-svg-series-2: #7fc4e8;     /* blue  — dashed */
+  --oz-c-svg-series-3: #d9b380;     /* sand  — dotted */
+  --oz-c-svg-series-4: #e8a87c;     /* apricot — dash-dot */
+  --oz-c-svg-series-5: #7ed3a0;     /* green — solid + marker */
+  --oz-c-svg-series-6: #c7d3e0;     /* grey  — dashed + marker */
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --oz-c-bg: #f7f8fa;
+  --oz-c-panel: #ffffff;
+  --oz-c-panel-hover: #f1f5f9;
+  --oz-c-inset: #eef2f6;
+  --oz-c-input-bg: #ffffff;
+  --oz-c-border: #cbd5e1;
+  --oz-c-border-strong: #94a3b8;
+  --oz-c-control-border: #64748b;
+
+  --oz-c-text: #1f2937;             /* 13.81:1 on bg (AAA) */
+  --oz-c-text-secondary: #4b5563;   /* 7.11:1 */
+  --oz-c-text-muted: #5a6b7c;       /* 5.16:1 */
+  --oz-c-heading: #111827;
+  --oz-c-accent: #0f766e;
+  --oz-c-category-heat: #b45309;
+
+  --oz-c-link: #0b5fa5;
+  --oz-c-link-visited: #0b4f7a;
+  --oz-c-link-hover: #084a7d;
+  --oz-c-link-active: #0e7490;
+  --oz-c-focus: #0b5fa5;
+
+  --oz-c-quote-text: #0b4f7a;
+  --oz-c-quote-label: #0b4f7a;
+  --oz-c-quote-bg: #eef4f8;
+
+  --oz-c-success: #166534;  --oz-c-success-bg: #dcfce7;
+  --oz-c-warning: #92400e;  --oz-c-warning-bg: #fef3c7;
+  --oz-c-danger: #991b1b;   --oz-c-danger-bg: #fee2e2;
+  --oz-c-info: #0b5fa5;     --oz-c-info-bg: #e0f2fe;
+
+  --oz-c-value: #111827;
+  --oz-c-value-accent: #0f766e;
+  --oz-c-unit: #4b5563;
+
+  --oz-c-placeholder: #5a6b7c;
+  --oz-c-disabled-text: #7a8ba0;
+  --oz-c-disabled-bg: #eef2f6;
+
+  --oz-c-btn-primary-bg: #0f766e;
+  --oz-c-btn-primary-bg-hover: #115e59;
+  --oz-c-btn-primary-bg-active: #115e59;
+  --oz-c-btn-primary-text: #ffffff;
+  --oz-c-btn-secondary-bg: #eef2f6;
+  --oz-c-btn-secondary-bg-hover: #e2e8f0;
+  --oz-c-btn-secondary-text: #1f2937;
+
+  --oz-c-chip-bg: #eef2f6;
+  --oz-c-chip-text: #4b5563;
+  --oz-c-chip-selected-bg: #d7f0ec;
+  --oz-c-chip-selected-text: #0f4c4c;
+  --oz-c-chip-selected-border: #0f766e;
+
+  --oz-c-selection-bg: #cfe6f5;
+  --oz-c-selection-text: #102a43;
+
+  --oz-c-svg-bg: #ffffff;
+  --oz-c-svg-line: #334155;
+  --oz-c-svg-line-secondary: #64748b;
+  --oz-c-svg-grid: #e2e8f0;
+  --oz-c-svg-fill: #eef2f6;
+  --oz-c-svg-fill-accent: #d7f0ec;
+  --oz-c-svg-fill-warm: #fef3c7;
+  --oz-c-svg-label: #4b5563;
+  --oz-c-svg-tag: #1f2937;
+  --oz-c-svg-value: #111827;
+  --oz-c-svg-series-1: #0f766e;
+  --oz-c-svg-series-2: #0b5fa5;
+  --oz-c-svg-series-3: #b45309;
+  --oz-c-svg-series-4: #c2410c;
+  --oz-c-svg-series-5: #166534;
+  --oz-c-svg-series-6: #475569;
+}
+
+/* Base rules that must ship with the tokens (browser-default purple lesson,
+   2026-12-24): every link state, selection, placeholder, focus ring. */
+a:where(:link) { color: var(--oz-c-link); }
+a:where(:visited) { color: var(--oz-c-link-visited); }
+a:where(:hover) { color: var(--oz-c-link-hover); text-decoration: underline; }
+a:where(:active) { color: var(--oz-c-link-active); }
+::selection { background: var(--oz-c-selection-bg); color: var(--oz-c-selection-text); }
+::placeholder { color: var(--oz-c-placeholder); opacity: 1; }
+:focus-visible { outline: 2px solid var(--oz-c-focus); outline-offset: 2px; }
+:disabled { color: var(--oz-c-disabled-text); background: var(--oz-c-disabled-bg); }
+
+/* Print: force light palette, white paper, no dark fills. */
+@media print {
+  :root {
+    --oz-c-bg: #ffffff;
+    --oz-c-panel: #ffffff;
+    --oz-c-panel-hover: #ffffff;
+    --oz-c-inset: #ffffff;
+    --oz-c-input-bg: #ffffff;
+    --oz-c-border: #64748b;
+    --oz-c-border-strong: #64748b;
+    --oz-c-control-border: #64748b;
+    --oz-c-text: #111827;
+    --oz-c-text-secondary: #374151;
+    --oz-c-text-muted: #374151;
+    --oz-c-heading: #111827;
+    --oz-c-accent: #0f766e;
+    --oz-c-link: #0b4f7a;
+    --oz-c-link-visited: #0b4f7a;
+    --oz-c-quote-text: #0b4f7a;
+    --oz-c-quote-bg: #ffffff;
+    --oz-c-success-bg: #ffffff;
+    --oz-c-warning-bg: #ffffff;
+    --oz-c-danger-bg: #ffffff;
+    --oz-c-info-bg: #ffffff;
+    --oz-c-value: #111827;
+    --oz-c-value-accent: #0f766e;
+    --oz-c-unit: #374151;
+    --oz-c-svg-bg: #ffffff;
+    --oz-c-svg-line: #334155;
+    --oz-c-svg-line-secondary: #64748b;
+    --oz-c-svg-grid: #cbd5e1;
+    --oz-c-svg-fill: #ffffff;
+    --oz-c-svg-fill-accent: #ffffff;
+    --oz-c-svg-fill-warm: #ffffff;
+    --oz-c-svg-label: #374151;
+    --oz-c-svg-tag: #111827;
+    --oz-c-svg-value: #111827;
+    --oz-c-svg-series-1: #0f766e;
+    --oz-c-svg-series-2: #0b5fa5;
+    --oz-c-svg-series-3: #b45309;
+    --oz-c-svg-series-4: #c2410c;
+    --oz-c-svg-series-5: #166534;
+    --oz-c-svg-series-6: #475569;
+  }
+  a { text-decoration: underline; }
+}
+
+/* OhmZone 双端阅读模板 token（2026-12-24 定稿，本地未推送）
+   断点只许 1024/768/480；字号 30/22/18/16/14/12，手机 26/20/18/16/14/12 */
+:root{
+  --oz-max:1120px; --oz-read:720px; --oz-lede:680px; --oz-list-max:960px;
+  --oz-pad-x:32px; --oz-pad-top:40px; --oz-pad-bottom:80px;
+  --oz-gap-section:48px; --oz-gap-col:32px; --oz-card-pad:24px; --oz-row-gap:16px;
+  --oz-fs-display:30px; --oz-fs-section:22px; --oz-fs-card:18px;
+  --oz-fs-body:16px; --oz-fs-label:14px; --oz-fs-small:12px;
+  --oz-lh-body:1.65; --oz-lh-title:1.25; --oz-lh-table:1.45;
+  --oz-r-card:16px; --oz-r-control:12px; --oz-r-chip:10px; --oz-r-pill:999px;
+  --oz-nav-h:64px; --oz-input-h:48px; --oz-btn-h:48px; --oz-touch:44px;
+  --oz-rail:64px; --oz-scroll-margin:80px;
+}
+.oz-wrap{max-width:var(--oz-max);margin:0 auto;padding:var(--oz-pad-top) var(--oz-pad-x) var(--oz-pad-bottom)}
+.oz-read{max-width:var(--oz-read)} .oz-lede{max-width:var(--oz-lede)}
+.oz-cols{display:grid;grid-template-columns:minmax(360px,5fr) minmax(400px,6fr);gap:var(--oz-gap-col);align-items:start}
+.oz-result-col{position:sticky;top:88px}
+.oz-field{display:grid;grid-template-columns:180px 1fr 72px;gap:12px;align-items:center;margin-bottom:var(--oz-row-gap)}
+.oz-field .oz-unit{white-space:nowrap}
+.oz-btn-primary{height:var(--oz-btn-h);min-width:var(--oz-touch)}
+.oz-table-scroll{overflow-x:auto} .oz-table-scroll table{min-width:640px;font-size:14px;line-height:var(--oz-lh-table)}
+.oz-svg-scroll{overflow-x:auto;padding:20px}
+.oz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.oz-rowcard{display:flex;gap:14px;max-width:var(--oz-list-max)}
+.oz-rail{flex:none;width:var(--oz-rail)} .oz-rail button{width:var(--oz-rail);height:44px}
+
+@media (max-width:1024px){
+  :root{--oz-pad-x:24px;--oz-gap-section:40px;--oz-card-pad:20px;--oz-scroll-margin:76px}
+  .oz-cols{grid-template-columns:1fr} .oz-result-col{position:static}
+  .oz-nav-links{display:none} /* 汉堡抽屉 min(320px,85vw)，条目 52px */
+}
+@media (max-width:768px){
+  :root{--oz-pad-x:20px;--oz-gap-section:32px;--oz-card-pad:16px;--oz-rail:56px;
+        --oz-fs-display:26px;--oz-fs-section:20px;--oz-nav-h:56px;--oz-scroll-margin:72px}
+  .oz-field{grid-template-columns:1fr} /* 标签上置 */
+  .oz-grid{grid-template-columns:1fr}
+  .oz-svg-scroll{padding:12px} .oz-svg-scroll svg{width:max(600px,100%)}
+  .oz-btn-primary{width:100%;height:52px}
+}
+@media (max-width:480px){
+  :root{--oz-pad-x:16px;--oz-pad-top:20px;--oz-pad-bottom:56px}
+}
+/* safe global guards */
+img,svg{max-width:100%}table{border-collapse:collapse}
+
+/* A+ 工程图纸白底全站皮肤 2026-12-28 汪达定: 适用全部80工具.
+   小影+Sam共识色值, 对比度实测AA. 覆盖各页内联深色变量+外壳. */
+:root{color-scheme:light!important;
+--bg:#FAF9F6!important;--bg2:#FAF9F6!important;--bg-deep:#F1EFE8!important;--bg-void:#FAF9F6!important;
+--canvas:#FAF9F6!important;--paper:#FAF9F6!important;--panel:#FFFFFF!important;--panel-2:#F1EFE8!important;
+--panel-soft:#F1EFE8!important;--paper-card:#FFFFFF!important;--bg-panel:#FFFFFF!important;--bg-panel-raised:#F1EFE8!important;
+--inset:#F1EFE8!important;--input:#FFFFFF!important;--bg-input:#FFFFFF!important;
+--line:#D8D3C6!important;--line-soft:#E4DFD2!important;--line-hover:#B4AC99!important;--border:#D8D3C6!important;
+--panel-border:#D8D3C6!important;--panel-border-hover:#B4AC99!important;--grid-line:rgba(95,100,108,.10)!important;
+--text:#1C1E22!important;--text-2:#33363C!important;--text2:#33363C!important;--text3:#5F646C!important;
+--ink:#1C1E22!important;--ink-soft:#33363C!important;--ink-dim:#5F646C!important;--ink-faint:#5F646C!important;
+--muted:#5F646C!important;--muted-2:#5F646C!important;--dim:#5F646C!important;
+--accent:#2456A6!important;--bus:#2456A6!important;--bus-glow:rgba(36,86,166,.18)!important;--trace:#2456A6!important;
+--trace-soft:#E3EAF4!important;--blue:#2456A6!important;--blue-soft:#E3EAF4!important;--teal:#2456A6!important;
+--amber:#9A6206!important;--gold:#9A6206!important;--copper:#B45309!important;--copper-bright:#B45309!important;
+--copper-soft:#B45309!important;--copper-tint:#F6E9DC!important;--cat:#5F646C!important;
+--ok:#2E7D4F!important;--pass:#2E7D4F!important;--good:#2E7D4F!important;--live:#2E7D4F!important;
+--warn:#9A6206!important;--warn-soft:#F6ECD4!important;--bad:#B3261E!important;--fail:#B3261E!important;
+--alarm:#B3261E!important;--alarm-soft:#F8E3E1!important;--danger:#B3261E!important;--red:#B3261E!important;
+--navy-950:#1B4486!important;--navy-900:#2456A6!important;--navy-800:#2456A6!important;--navy-700:#5F646C!important;
+--aluminum:#5F646C!important;
+--oz-c-bg:#FAF9F6!important;--oz-c-panel:#FFFFFF!important;--oz-c-panel-hover:#F1EFE8!important;--oz-c-inset:#F1EFE8!important;
+--oz-c-input-bg:#FFFFFF!important;--oz-c-border:#D8D3C6!important;--oz-c-border-strong:#B4AC99!important;--oz-c-control-border:#B4AC99!important;
+--oz-c-text:#1C1E22!important;--oz-c-text-secondary:#33363C!important;--oz-c-text-muted:#5F646C!important;--oz-c-heading:#1C1E22!important;
+--oz-c-accent:#2456A6!important;--oz-c-category-heat:#B45309!important;--oz-c-link:#2456A6!important;--oz-c-link-visited:#1B4486!important;
+--oz-c-link-hover:#1B4486!important;--oz-c-link-active:#B45309!important;--oz-c-focus:#2456A6!important;
+--oz-c-quote-text:#1B4486!important;--oz-c-quote-label:#2456A6!important;--oz-c-quote-bg:#F1EFE8!important;
+--oz-c-success:#2E7D4F!important;--oz-c-success-bg:#E4F0E8!important;--oz-c-warning:#9A6206!important;--oz-c-warning-bg:#F6ECD4!important;
+--oz-c-danger:#B3261E!important;--oz-c-danger-bg:#F8E3E1!important;--oz-c-info:#2456A6!important;--oz-c-info-bg:#E3EAF4!important;
+--oz-c-value:#1C1E22!important;--oz-c-value-accent:#B45309!important;--oz-c-unit:#5F646C!important;
+--oz-c-placeholder:#5F646C!important;--oz-c-disabled-text:#5F646C!important;--oz-c-disabled-bg:#F1EFE8!important;
+--oz-c-btn-primary-bg:#2456A6!important;--oz-c-btn-primary-bg-hover:#1B4486!important;--oz-c-btn-primary-bg-active:#1B4486!important;
+--oz-c-btn-primary-text:#FFFFFF!important;--oz-c-btn-secondary-bg:#F1EFE8!important;--oz-c-btn-secondary-bg-hover:#E4DFD2!important;
+--oz-c-btn-secondary-text:#1C1E22!important;--oz-c-chip-bg:#F1EFE8!important;--oz-c-chip-text:#33363C!important;
+--oz-c-chip-selected-bg:#E3EAF4!important;--oz-c-chip-selected-text:#1B4486!important;--oz-c-chip-selected-border:#2456A6!important;
+--oz-c-selection-bg:#E3EAF4!important;--oz-c-selection-text:#1C1E22!important;
+--oz-c-svg-bg:#FFFFFF!important;--oz-c-svg-line:#33363C!important;--oz-c-svg-line-secondary:#5F646C!important;
+--oz-c-svg-grid:#D8D3C6!important;--oz-c-svg-fill:#F1EFE8!important;--oz-c-svg-fill-accent:#E3EAF4!important;
+--oz-c-svg-fill-warm:#F6ECD4!important;--oz-c-svg-label:#5F646C!important;--oz-c-svg-tag:#1C1E22!important;
+--oz-c-svg-value:#1C1E22!important;--oz-c-svg-series-1:#2456A6!important;--oz-c-svg-series-2:#B45309!important;
+--oz-c-svg-series-3:#2E7D4F!important;--oz-c-svg-series-4:#9A6206!important;--oz-c-svg-series-5:#5F646C!important;
+--oz-c-svg-series-6:#33363C!important}
+html,body{background:#FAF9F6!important;color:#1C1E22!important}
+body{background-image:none!important}
+a{color:#2456A6!important}a:visited{color:#1B4486!important}a:hover{color:#1B4486!important}
+nav,.topnav,header{background:#FFFFFF!important;border-bottom:1px solid #D8D3C6!important;color:#1C1E22!important;box-shadow:none!important}
+.card,section.card,.res-card,.panel,.tool-card,.diagram{background:#FFFFFF!important;border:1px solid #D8D3C6!important;box-shadow:none!important;color:#1C1E22!important}
+input,select,textarea{background:#FFFFFF!important;color:#1C1E22!important;border:1px solid #B4AC99!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #2456A6!important;outline-offset:1px}
+table td,table th{border-color:#D8D3C6!important;color:#1C1E22!important}
+.big{color:#B45309!important}
+button{box-shadow:none!important}
+.tool-icon,.card-icon,[class*="icon"] svg{filter:none!important;transform:none!important}
+svg{background:#FFFFFF!important}
+svg text{fill:#1C1E22!important}
+.diagram svg text{stroke:#FFFFFF!important}
+.oz-lang-select,.lang-switch{background:#FFFFFF!important;color:#1C1E22!important;border:1px solid #B4AC99!important}
+.oz-cite-block{background:#F1EFE8!important;color:#1C1E22!important;border-left:3px solid #2456A6!important}
+.disclaimer,.formula,.refs,.faq,.sec,.interp,.table-wrap,.bar-wrap,.construction-svg-wrap{background:#F1EFE8!important;color:#1C1E22!important;border-color:#D8D3C6!important}
+.related a{background:#FFFFFF!important;color:#2456A6!important;border:1px solid #D8D3C6!important}
+.warn{background:#F6ECD4!important;color:#9A6206!important;border-color:#9A6206!important}
+code,pre{background:#F1EFE8!important;color:#1C1E22!important}
+th{background:#F1EFE8!important;color:#1C1E22!important}
+.tools button,.actbtn,.export-btn,.oz-code-seg{background:#FFFFFF!important;color:#1C1E22!important;border:1px solid #B4AC99!important}
+
+.oz-skin-select{background:var(--oz-c-panel)!important;color:var(--oz-c-text)!important;
+  border:1px solid var(--oz-c-control-border)!important;border-radius:14px;
+  padding:6px 24px 6px 10px;font-size:14px;min-height:36px;max-width:38vw;
+  margin-left:6px;cursor:pointer;vertical-align:middle}
+.oz-skin-select:focus-visible{outline:2px solid var(--oz-c-focus);outline-offset:2px}
+html[data-oz-skin="graphite"]{background:#15171B!important}
+html[data-oz-skin="graphite"]{color-scheme:dark!important;
+--bg:#15171B!important;--bg2:#15171B!important;--bg-deep:#23262D!important;--bg-void:#15171B!important;
+--canvas:#15171B!important;--paper:#15171B!important;--panel:#1C1F24!important;--panel-2:#23262D!important;
+--panel-soft:#23262D!important;--paper-card:#1C1F24!important;--bg-panel:#1C1F24!important;--bg-panel-raised:#23262D!important;
+--inset:#23262D!important;--input:#1C1F24!important;--bg-input:#1C1F24!important;
+--line:#2C3037!important;--line-soft:#2C3037!important;--line-hover:#5A616B!important;--border:#2C3037!important;
+--panel-border:#2C3037!important;--panel-border-hover:#5A616B!important;--grid-line:rgba(155,160,168,.12)!important;
+--text:#E9E7E1!important;--text-2:#C7C9CD!important;--text2:#C7C9CD!important;--text3:#9BA0A8!important;
+--ink:#E9E7E1!important;--ink-soft:#C7C9CD!important;--ink-dim:#9BA0A8!important;--ink-faint:#9BA0A8!important;
+--muted:#9BA0A8!important;--muted-2:#9BA0A8!important;--dim:#9BA0A8!important;
+--accent:#D29A4A!important;--bus:#D29A4A!important;--bus-glow:rgba(210,154,74,.20)!important;--trace:#D29A4A!important;
+--trace-soft:#3A2F1E!important;--blue:#D29A4A!important;--blue-soft:#3A2F1E!important;--teal:#D29A4A!important;
+--amber:#E0B45C!important;--gold:#E0B45C!important;--copper:#D29A4A!important;--copper-bright:#D29A4A!important;
+--copper-soft:#D29A4A!important;--copper-tint:#3A2F1E!important;--cat:#9BA0A8!important;
+--ok:#7FB98E!important;--pass:#7FB98E!important;--good:#7FB98E!important;--live:#7FB98E!important;
+--warn:#E0B45C!important;--warn-soft:#332A17!important;--bad:#E07A6B!important;--fail:#E07A6B!important;
+--alarm:#E07A6B!important;--alarm-soft:#35201D!important;--danger:#E07A6B!important;--red:#E07A6B!important;
+--navy-950:#E8B36A!important;--navy-900:#D29A4A!important;--navy-800:#D29A4A!important;--navy-700:#9BA0A8!important;
+--aluminum:#9BA0A8!important;
+--oz-c-bg:#15171B!important;--oz-c-panel:#1C1F24!important;--oz-c-panel-hover:#23262D!important;--oz-c-inset:#23262D!important;
+--oz-c-input-bg:#1C1F24!important;--oz-c-border:#2C3037!important;--oz-c-border-strong:#5A616B!important;--oz-c-control-border:#5A616B!important;
+--oz-c-text:#E9E7E1!important;--oz-c-text-secondary:#C7C9CD!important;--oz-c-text-muted:#9BA0A8!important;--oz-c-heading:#E9E7E1!important;
+--oz-c-accent:#D29A4A!important;--oz-c-category-heat:#D29A4A!important;--oz-c-link:#D29A4A!important;--oz-c-link-visited:#E8B36A!important;
+--oz-c-link-hover:#E8B36A!important;--oz-c-link-active:#D29A4A!important;--oz-c-focus:#D29A4A!important;
+--oz-c-quote-text:#E8B36A!important;--oz-c-quote-label:#D29A4A!important;--oz-c-quote-bg:#23262D!important;
+--oz-c-success:#7FB98E!important;--oz-c-success-bg:#1E2E24!important;--oz-c-warning:#E0B45C!important;--oz-c-warning-bg:#332A17!important;
+--oz-c-danger:#E07A6B!important;--oz-c-danger-bg:#35201D!important;--oz-c-info:#D29A4A!important;--oz-c-info-bg:#3A2F1E!important;
+--oz-c-value:#E9E7E1!important;--oz-c-value-accent:#D29A4A!important;--oz-c-unit:#9BA0A8!important;
+--oz-c-placeholder:#9BA0A8!important;--oz-c-disabled-text:#9BA0A8!important;--oz-c-disabled-bg:#23262D!important;
+--oz-c-btn-primary-bg:#D29A4A!important;--oz-c-btn-primary-bg-hover:#E8B36A!important;--oz-c-btn-primary-bg-active:#E8B36A!important;
+--oz-c-btn-primary-text:#1C1F24!important;--oz-c-btn-secondary-bg:#23262D!important;--oz-c-btn-secondary-bg-hover:#2C3037!important;
+--oz-c-btn-secondary-text:#E9E7E1!important;--oz-c-chip-bg:#23262D!important;--oz-c-chip-text:#C7C9CD!important;
+--oz-c-chip-selected-bg:#3A2F1E!important;--oz-c-chip-selected-text:#E8B36A!important;--oz-c-chip-selected-border:#D29A4A!important;
+--oz-c-selection-bg:#3A2F1E!important;--oz-c-selection-text:#E9E7E1!important;
+--oz-c-svg-bg:#1C1F24!important;--oz-c-svg-line:#C7C9CD!important;--oz-c-svg-line-secondary:#9BA0A8!important;
+--oz-c-svg-grid:#2C3037!important;--oz-c-svg-fill:#23262D!important;--oz-c-svg-fill-accent:#3A2F1E!important;
+--oz-c-svg-fill-warm:#332A17!important;--oz-c-svg-label:#9BA0A8!important;--oz-c-svg-tag:#E9E7E1!important;
+--oz-c-svg-value:#E9E7E1!important;--oz-c-svg-series-1:#D29A4A!important;--oz-c-svg-series-2:#D29A4A!important;
+--oz-c-svg-series-3:#7FB98E!important;--oz-c-svg-series-4:#E0B45C!important;--oz-c-svg-series-5:#9BA0A8!important;
+--oz-c-svg-series-6:#C7C9CD!important}html[data-oz-skin="graphite"] html,html[data-oz-skin="graphite"] body{background:#15171B!important;color:#E9E7E1!important}html[data-oz-skin="graphite"] body{background-image:none!important}html[data-oz-skin="graphite"] a{color:#D29A4A!important}html[data-oz-skin="graphite"] a:visited{color:#E8B36A!important}html[data-oz-skin="graphite"] a:hover{color:#E8B36A!important}html[data-oz-skin="graphite"] nav,html[data-oz-skin="graphite"] .topnav,html[data-oz-skin="graphite"] header{background:#1C1F24!important;border-bottom:1px solid #2C3037!important;color:#E9E7E1!important;box-shadow:none!important}html[data-oz-skin="graphite"] .card,html[data-oz-skin="graphite"] section.card,html[data-oz-skin="graphite"] .res-card,html[data-oz-skin="graphite"] .panel,html[data-oz-skin="graphite"] .tool-card,html[data-oz-skin="graphite"] .diagram{background:#1C1F24!important;border:1px solid #2C3037!important;box-shadow:none!important;color:#E9E7E1!important}html[data-oz-skin="graphite"] input,html[data-oz-skin="graphite"] select,html[data-oz-skin="graphite"] textarea{background:#1C1F24!important;color:#E9E7E1!important;border:1px solid #5A616B!important}html[data-oz-skin="graphite"] input:focus,html[data-oz-skin="graphite"] select:focus,html[data-oz-skin="graphite"] textarea:focus{outline:2px solid #D29A4A!important;outline-offset:1px}html[data-oz-skin="graphite"] table td,html[data-oz-skin="graphite"] table th{border-color:#2C3037!important;color:#E9E7E1!important}html[data-oz-skin="graphite"] .big{color:#D29A4A!important}html[data-oz-skin="graphite"] button{box-shadow:none!important}html[data-oz-skin="graphite"] .tool-icon,html[data-oz-skin="graphite"] .card-icon,html[data-oz-skin="graphite"] [class*="icon"] svg{filter:none!important;transform:none!important}html[data-oz-skin="graphite"] svg{background:#1C1F24!important}html[data-oz-skin="graphite"] svg text{fill:#E9E7E1!important}html[data-oz-skin="graphite"] .diagram svg text{stroke:#1C1F24!important}html[data-oz-skin="graphite"] .oz-lang-select,html[data-oz-skin="graphite"] .lang-switch{background:#1C1F24!important;color:#E9E7E1!important;border:1px solid #5A616B!important}html[data-oz-skin="graphite"] .oz-cite-block{background:#23262D!important;color:#E9E7E1!important;border-left:3px solid #D29A4A!important}html[data-oz-skin="graphite"] .disclaimer,html[data-oz-skin="graphite"] .formula,html[data-oz-skin="graphite"] .refs,html[data-oz-skin="graphite"] .faq,html[data-oz-skin="graphite"] .sec,html[data-oz-skin="graphite"] .interp,html[data-oz-skin="graphite"] .table-wrap,html[data-oz-skin="graphite"] .bar-wrap,html[data-oz-skin="graphite"] .construction-svg-wrap{background:#23262D!important;color:#E9E7E1!important;border-color:#2C3037!important}html[data-oz-skin="graphite"] .related a{background:#1C1F24!important;color:#D29A4A!important;border:1px solid #2C3037!important}html[data-oz-skin="graphite"] .warn{background:#332A17!important;color:#E0B45C!important;border-color:#E0B45C!important}html[data-oz-skin="graphite"] code,html[data-oz-skin="graphite"] pre{background:#23262D!important;color:#E9E7E1!important}html[data-oz-skin="graphite"] th{background:#23262D!important;color:#E9E7E1!important}html[data-oz-skin="graphite"] .tools button,html[data-oz-skin="graphite"] .actbtn,html[data-oz-skin="graphite"] .export-btn,html[data-oz-skin="graphite"] .oz-code-seg{background:#1C1F24!important;color:#E9E7E1!important;border:1px solid #5A616B!important}
+html[data-oz-skin="lab"]{background:#F4F4F2!important}
+html[data-oz-skin="lab"]{color-scheme:light!important;
+--bg:#F4F4F2!important;--bg2:#F4F4F2!important;--bg-deep:#E9EBE7!important;--bg-void:#F4F4F2!important;
+--canvas:#F4F4F2!important;--paper:#F4F4F2!important;--panel:#FFFFFF!important;--panel-2:#E9EBE7!important;
+--panel-soft:#E9EBE7!important;--paper-card:#FFFFFF!important;--bg-panel:#FFFFFF!important;--bg-panel-raised:#E9EBE7!important;
+--inset:#E9EBE7!important;--input:#FFFFFF!important;--bg-input:#FFFFFF!important;
+--line:#D9DCD8!important;--line-soft:#DDE0DA!important;--line-hover:#A9AEA6!important;--border:#D9DCD8!important;
+--panel-border:#D9DCD8!important;--panel-border-hover:#A9AEA6!important;--grid-line:rgba(98,103,110,.10)!important;
+--text:#1A1D21!important;--text-2:#33383D!important;--text2:#33383D!important;--text3:#62676E!important;
+--ink:#1A1D21!important;--ink-soft:#33383D!important;--ink-dim:#62676E!important;--ink-faint:#62676E!important;
+--muted:#62676E!important;--muted-2:#62676E!important;--dim:#62676E!important;
+--accent:#0F5E5C!important;--bus:#0F5E5C!important;--bus-glow:rgba(15,94,92,.18)!important;--trace:#0F5E5C!important;
+--trace-soft:#DDECEA!important;--blue:#0F5E5C!important;--blue-soft:#DDECEA!important;--teal:#0F5E5C!important;
+--amber:#9A6206!important;--gold:#9A6206!important;--copper:#B45309!important;--copper-bright:#B45309!important;
+--copper-soft:#B45309!important;--copper-tint:#F6E9DC!important;--cat:#62676E!important;
+--ok:#2E7D4F!important;--pass:#2E7D4F!important;--good:#2E7D4F!important;--live:#2E7D4F!important;
+--warn:#9A6206!important;--warn-soft:#F6ECD4!important;--bad:#B3261E!important;--fail:#B3261E!important;
+--alarm:#B3261E!important;--alarm-soft:#F8E3E1!important;--danger:#B3261E!important;--red:#B3261E!important;
+--navy-950:#0A4442!important;--navy-900:#0F5E5C!important;--navy-800:#0F5E5C!important;--navy-700:#62676E!important;
+--aluminum:#62676E!important;
+--oz-c-bg:#F4F4F2!important;--oz-c-panel:#FFFFFF!important;--oz-c-panel-hover:#E9EBE7!important;--oz-c-inset:#E9EBE7!important;
+--oz-c-input-bg:#FFFFFF!important;--oz-c-border:#D9DCD8!important;--oz-c-border-strong:#A9AEA6!important;--oz-c-control-border:#A9AEA6!important;
+--oz-c-text:#1A1D21!important;--oz-c-text-secondary:#33383D!important;--oz-c-text-muted:#62676E!important;--oz-c-heading:#1A1D21!important;
+--oz-c-accent:#0F5E5C!important;--oz-c-category-heat:#B45309!important;--oz-c-link:#0F5E5C!important;--oz-c-link-visited:#0A4442!important;
+--oz-c-link-hover:#0A4442!important;--oz-c-link-active:#B45309!important;--oz-c-focus:#0F5E5C!important;
+--oz-c-quote-text:#0A4442!important;--oz-c-quote-label:#0F5E5C!important;--oz-c-quote-bg:#E9EBE7!important;
+--oz-c-success:#2E7D4F!important;--oz-c-success-bg:#E4F0E8!important;--oz-c-warning:#9A6206!important;--oz-c-warning-bg:#F6ECD4!important;
+--oz-c-danger:#B3261E!important;--oz-c-danger-bg:#F8E3E1!important;--oz-c-info:#0F5E5C!important;--oz-c-info-bg:#DDECEA!important;
+--oz-c-value:#1A1D21!important;--oz-c-value-accent:#B45309!important;--oz-c-unit:#62676E!important;
+--oz-c-placeholder:#62676E!important;--oz-c-disabled-text:#62676E!important;--oz-c-disabled-bg:#E9EBE7!important;
+--oz-c-btn-primary-bg:#0F5E5C!important;--oz-c-btn-primary-bg-hover:#0A4442!important;--oz-c-btn-primary-bg-active:#0A4442!important;
+--oz-c-btn-primary-text:#FFFFFF!important;--oz-c-btn-secondary-bg:#E9EBE7!important;--oz-c-btn-secondary-bg-hover:#DDE0DA!important;
+--oz-c-btn-secondary-text:#1A1D21!important;--oz-c-chip-bg:#E9EBE7!important;--oz-c-chip-text:#33383D!important;
+--oz-c-chip-selected-bg:#DDECEA!important;--oz-c-chip-selected-text:#0A4442!important;--oz-c-chip-selected-border:#0F5E5C!important;
+--oz-c-selection-bg:#DDECEA!important;--oz-c-selection-text:#1A1D21!important;
+--oz-c-svg-bg:#FFFFFF!important;--oz-c-svg-line:#33383D!important;--oz-c-svg-line-secondary:#62676E!important;
+--oz-c-svg-grid:#D9DCD8!important;--oz-c-svg-fill:#E9EBE7!important;--oz-c-svg-fill-accent:#DDECEA!important;
+--oz-c-svg-fill-warm:#F6ECD4!important;--oz-c-svg-label:#62676E!important;--oz-c-svg-tag:#1A1D21!important;
+--oz-c-svg-value:#1A1D21!important;--oz-c-svg-series-1:#0F5E5C!important;--oz-c-svg-series-2:#B45309!important;
+--oz-c-svg-series-3:#2E7D4F!important;--oz-c-svg-series-4:#9A6206!important;--oz-c-svg-series-5:#62676E!important;
+--oz-c-svg-series-6:#33383D!important}html[data-oz-skin="lab"] html,html[data-oz-skin="lab"] body{background:#F4F4F2!important;color:#1A1D21!important}html[data-oz-skin="lab"] body{background-image:none!important}html[data-oz-skin="lab"] a{color:#0F5E5C!important}html[data-oz-skin="lab"] a:visited{color:#0A4442!important}html[data-oz-skin="lab"] a:hover{color:#0A4442!important}html[data-oz-skin="lab"] nav,html[data-oz-skin="lab"] .topnav,html[data-oz-skin="lab"] header{background:#FFFFFF!important;border-bottom:1px solid #D9DCD8!important;color:#1A1D21!important;box-shadow:none!important}html[data-oz-skin="lab"] .card,html[data-oz-skin="lab"] section.card,html[data-oz-skin="lab"] .res-card,html[data-oz-skin="lab"] .panel,html[data-oz-skin="lab"] .tool-card,html[data-oz-skin="lab"] .diagram{background:#FFFFFF!important;border:1px solid #D9DCD8!important;box-shadow:none!important;color:#1A1D21!important}html[data-oz-skin="lab"] input,html[data-oz-skin="lab"] select,html[data-oz-skin="lab"] textarea{background:#FFFFFF!important;color:#1A1D21!important;border:1px solid #A9AEA6!important}html[data-oz-skin="lab"] input:focus,html[data-oz-skin="lab"] select:focus,html[data-oz-skin="lab"] textarea:focus{outline:2px solid #0F5E5C!important;outline-offset:1px}html[data-oz-skin="lab"] table td,html[data-oz-skin="lab"] table th{border-color:#D9DCD8!important;color:#1A1D21!important}html[data-oz-skin="lab"] .big{color:#B45309!important}html[data-oz-skin="lab"] button{box-shadow:none!important}html[data-oz-skin="lab"] .tool-icon,html[data-oz-skin="lab"] .card-icon,html[data-oz-skin="lab"] [class*="icon"] svg{filter:none!important;transform:none!important}html[data-oz-skin="lab"] svg{background:#FFFFFF!important}html[data-oz-skin="lab"] svg text{fill:#1A1D21!important}html[data-oz-skin="lab"] .diagram svg text{stroke:#FFFFFF!important}html[data-oz-skin="lab"] .oz-lang-select,html[data-oz-skin="lab"] .lang-switch{background:#FFFFFF!important;color:#1A1D21!important;border:1px solid #A9AEA6!important}html[data-oz-skin="lab"] .oz-cite-block{background:#E9EBE7!important;color:#1A1D21!important;border-left:3px solid #0F5E5C!important}html[data-oz-skin="lab"] .disclaimer,html[data-oz-skin="lab"] .formula,html[data-oz-skin="lab"] .refs,html[data-oz-skin="lab"] .faq,html[data-oz-skin="lab"] .sec,html[data-oz-skin="lab"] .interp,html[data-oz-skin="lab"] .table-wrap,html[data-oz-skin="lab"] .bar-wrap,html[data-oz-skin="lab"] .construction-svg-wrap{background:#E9EBE7!important;color:#1A1D21!important;border-color:#D9DCD8!important}html[data-oz-skin="lab"] .related a{background:#FFFFFF!important;color:#0F5E5C!important;border:1px solid #D9DCD8!important}html[data-oz-skin="lab"] .warn{background:#F6ECD4!important;color:#9A6206!important;border-color:#9A6206!important}html[data-oz-skin="lab"] code,html[data-oz-skin="lab"] pre{background:#E9EBE7!important;color:#1A1D21!important}html[data-oz-skin="lab"] th{background:#E9EBE7!important;color:#1A1D21!important}html[data-oz-skin="lab"] .tools button,html[data-oz-skin="lab"] .actbtn,html[data-oz-skin="lab"] .export-btn,html[data-oz-skin="lab"] .oz-code-seg{background:#FFFFFF!important;color:#1A1D21!important;border:1px solid #A9AEA6!important}
+
+/* mobile overflow guard 2026-12-25: single-column grids shrink via
+   minmax(0,1fr); children may go below min-content; controls stay in panel.
+   Fixes 12 pages stretched 404-521px at 390px (.app/.cols/.grid). */
+@media (max-width:768px){
+  .app,.cols,.grid,.layout{grid-template-columns:minmax(0,1fr)!important}
+  .app>*,.cols>*,.grid>*,.layout>*,.wrap>*,.oz-cols>*{min-width:0}
+  input,select,textarea,button{max-width:100%;box-sizing:border-box}
+  img,svg,canvas,video,iframe{max-width:100%}
+  pre{max-width:100%;overflow-x:auto}
+  .oz-tablewrap{max-width:100%}
+  /* inner panels/ledgers: shrink + wrap long formula lines */
+  .panel,.canvas-col,.building,.building-head,.l-right,.ledger,.lstep{min-width:0;max-width:100%}
+  .lstep{grid-template-columns:26px minmax(0,1fr)!important}
+  .lstep>*,.ledger>*{min-width:0;overflow-wrap:anywhere}
+  .building-head{flex-wrap:wrap}
+  .building-head>*,.l-right>*{min-width:0;overflow-wrap:anywhere}
+  .l-right{flex-wrap:wrap}
+  .card,.res-card,#rows{min-width:0;max-width:100%}
+  .res-row{flex-wrap:wrap}
+  .res-row>*{min-width:0;overflow-wrap:anywhere}
+  .res-row .v{white-space:normal!important;overflow-wrap:anywhere}
+  .l-right{white-space:normal!important}
+  .res-row .v{flex:0 1 auto!important;max-width:100%}
+  .trf-actions{flex:0 1 auto!important;max-width:100%;flex-wrap:wrap}
+  .trf-actions>*{max-width:100%}
+}</style><style data-oz-embed-style="">.oz-embed-panel{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-embed-panel h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-embed-panel p{margin:0 0 12px;opacity:.85}.oz-embed-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}.oz-embed-panel button{font:inherit;cursor:pointer;min-height:44px;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-embed-panel button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-embed-panel button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-embed-panel [data-oz-embed-setheight="520"]{margin-left:12px}.oz-embed-panel [data-oz-embed-copy]{margin-left:auto;font-weight:600;border-color:currentColor}.oz-embed-panel pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:220px;overflow:auto}.oz-embed-panel .oz-embed-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}.oz-embed-panel .oz-embed-license{font-size:.9em;margin:10px 0 0}.oz-embed-brand a,.oz-embed-license a{color:inherit}@media print{.oz-embed-panel{display:none}}.oz-embed-brand{display:none}html.oz-embed .oz-embed-brand{display:block;padding:8px 16px;font-size:13px;opacity:.85}html.oz-embed header,html.oz-embed .sidebar,html.oz-embed .topnav,html.oz-embed .oz-site-nav,html.oz-embed .oz-back,html.oz-embed .oz-langbar,html.oz-embed .lang-switch,html.oz-embed footer,html.oz-embed .footer,html.oz-embed nav.seo-related,html.oz-embed [data-oz-cite],html.oz-embed [data-oz-embed],html.oz-embed [data-oz-links],html.oz-embed [data-oz-retention],html.oz-embed .oz-top6,html.oz-embed ins.adsbygoogle,html.oz-embed .adsbygoogle{display:none!important}html.oz-embed body{padding-top:0!important}</style></head><body class="oz-navpad"><div class="oz-embed-brand"><a href="https://www.ohmzone.space/fr/" target="_blank" rel="noopener">OhmZone</a></div>
+<nav class="topnav"><div class="topnav-in">
+<a class="brand" href="/fr/">Ohm<span>Zone</span></a>
+<div class="navlinks">
+<a href="/fr/?cat=power"><span data-en="⚡ Power" data-fr="⚡ Puissance" data-zh="⚡ 功率" data-es="⚡ Potencia">⚡ Puissance</span></a>
+<a href="/fr/?cat=mechanical" class="active"><span data-en="⚙ Mechanical" data-fr="⚙ Mécanique" data-zh="⚙ 机械" data-es="⚙ Mecánica">⚙ Mécanique</span></a>
+<a href="/fr/?cat=fire-alarm"><span data-en="🔥 Fire Alarm" data-fr="🔥 Alarme incendie" data-zh="🔥 火灾报警" data-es="🔥 Alarma de incendio">🔥 Alarme incendie</span></a>
+<a href="/fr/?cat=fire-protection"><span data-en="💧 Fire Protection" data-fr="💧 Protection incendie" data-zh="💧 消防" data-es="💧 Protección contra incendios">💧 Protection incendie</span></a>
+</div>
+<div class="lang-switch"><select class="oz-lang-select" aria-label="Language" onchange="try{var l=this.options[this.selectedIndex].getAttribute('data-lang');localStorage.setItem('ohmzone-lang',l);document.cookie='oz-lang='+l+'; Path=/; Max-Age=31536000; SameSite=Lax'}catch(e){}location.href=this.value"><option value="/worm-gear-calculator.html" data-lang="en">English</option><option value="/es/worm-gear-calculator.html" data-lang="es">Español</option><option value="/fr/worm-gear-calculator.html" data-lang="fr" selected="">Français</option><option value="/zh/worm-gear-calculator.html" data-lang="zh">中文</option></select><select class="oz-skin-select" aria-label="Apparence" onchange="try{var v=this.value;if(v==='blueprint'){document.documentElement.removeAttribute('data-oz-skin');localStorage.removeItem('ohmzone-skin');}else{document.documentElement.setAttribute('data-oz-skin',v);localStorage.setItem('ohmzone-skin',v);}}catch(e){}"><option value="blueprint" selected="">Papier</option><option value="graphite">Graphite</option><option value="lab">Laboratoire</option></select><script data-oz-skin-sync="">(function(){var s=document.currentScript.previousElementSibling;if(s)s.value=document.documentElement.getAttribute('data-oz-skin')||'blueprint';})();</script><a id="btn-en" class="oz-lang-sr" aria-pressed="false" href="/worm-gear-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en');document.cookie='oz-lang=en; Path=/; Max-Age=31536000; SameSite=Lax'}catch(e){}">EN</a><a id="btn-fr" class="active oz-lang-sr" aria-pressed="true" href="/fr/worm-gear-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr');document.cookie='oz-lang=fr; Path=/; Max-Age=31536000; SameSite=Lax'}catch(e){}" aria-current="true">FR</a><a id="btn-zh" aria-pressed="false" href="/zh/worm-gear-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh');document.cookie='oz-lang=zh; Path=/; Max-Age=31536000; SameSite=Lax'}catch(e){}" class="oz-lang-sr">中文</a><a id="btn-es" aria-pressed="false" href="/es/worm-gear-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es');document.cookie='oz-lang=es; Path=/; Max-Age=31536000; SameSite=Lax'}catch(e){}" class="oz-lang-sr">ES</a></div>
+</div></nav>
+<div class="wrap">
+<p class="crumb" data-oz-read="1"><a href="/fr/">OhmZone</a> / <a href="/fr/?cat=mechanical" data-en="Mechanical" data-fr="Mécanique" data-zh="机械" data-es="Mecánica">Mécanique</a> / <span>#80</span> / <span data-en="Worm Gear Ratio, Efficiency &amp; Self-Locking" data-fr="Roue et vis sans fin : rapport, rendement et autoblocage" data-zh="蜗杆传动比、效率与自锁计算" data-es="Tornillo sin fin: relación, eficiencia y autobloqueo">Roue et vis sans fin : rapport, rendement et autoblocage</span></p>
+<h1 id="t-title">Roue et vis sans fin : rapport, rendement et autoblocage</h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="Roue et vis sans fin : rapport, rendement et autoblocage">☆ Ajouter aux favoris</button></div><p class="oz-updated" data-oz-updated="2026-12-28" data-no-autosave="" data-oz-read="1">Dernière mise à jour : <time datetime="2026-12-28">2026-12-28</time></p><p class="sub" id="t-sub" data-oz-read="1">Réducteur à vis cylindrique, vis menante : angle d’hélice, rendement d'engrènement, réversibilité, couple de sortie, efforts sur les dents, vitesse de glissement et chaleur à évacuer par le carter. Le frottement décide presque tout — saisissez la valeur de votre couple de matériaux, de votre huile et de votre vitesse de glissement.</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Outils souvent utilisés ensemble</h2><p data-oz-read="1">À utiliser avec <a href="/fr/gear-contact-stress-calculator.html">Contrainte de contact d'engrenage</a> et <a href="/fr/gear-tooth-bending-calculator.html">Flexion de dent d'engrenage (GTH·49)</a>. Pour les vérifications voisines, voir <a href="/fr/beam-deflection-calculator.html">Flèche de poutre</a> et <a href="/fr/belt-length-calculator.html">Longueur de courroie et entraxe</a>.</p></section>
+<div class="oz-diagram-scroll"><svg viewBox="0 0 560 250" role="img" aria-label="Cylindrical worm above a worm wheel, centre distance a between the worm axis and the wheel centre, lead angle gamma on the worm thread">
+<defs><marker id="ahb" markerWidth="7" markerHeight="7" refX="5" refY="2.5" orient="auto"><path d="M0,0 L6,2.5 L0,5 z" fill="#7fc4e8"></path></marker></defs>
+<g stroke="#7fc4e8" stroke-width="3" fill="none">
+<line x1="90" y1="62" x2="470" y2="62" stroke-dasharray="10 7"></line>
+<line x1="104" y1="62" x2="170" y2="62" stroke-width="7"></line><rect x="170" y="34" width="220" height="56"></rect>
+<path d="M185 90 L215 34 M225 90 L255 34 M265 90 L295 34 M305 90 L335 34 M345 90 L375 34"></path>
+<circle cx="280" cy="152" r="62"></circle>
+<circle cx="280" cy="152" r="14"></circle>
+<line x1="280" y1="152" x2="324" y2="108"></line>
+</g>
+<g stroke="#7fc4e8" stroke-width="2" fill="none">
+<line x1="500" y1="62" x2="500" y2="152" marker-end="url(#ahb)"></line>
+<line x1="500" y1="152" x2="500" y2="62" marker-end="url(#ahb)"></line>
+<line x1="470" y1="62" x2="512" y2="62"></line><line x1="342" y1="152" x2="512" y2="152"></line>
+<path d="M120 62 A34 34 0 0 1 146 44" marker-end="url(#ahb)"></path>
+</g>
+<g fill="#d6dee8" font-size="9" font-family="monospace">
+<text id="svg-worm" x="404" y="30">vis z1</text>
+<text id="svg-wheel" x="356" y="238">roue z2</text>
+<text x="514" y="114">a</text>
+<text x="92" y="40">n1</text>
+<text x="292" y="146">d2/2</text>
+<text x="398" y="84">γ</text>
+</g></svg></div>
+<div class="grid">
+<section class="card"><h2 id="t-inputs">Données d'entrée</h2>
+<label id="l-preset" for="preset">Exemple</label><select id="preset">
+<option value="4,2,40,40,1750,5,0.05,20" selected="">2 filets · 20:1 · 5 kW à 1750 tr/min</option>
+<option value="5,1,50,80,1450,1.5,0.10,20">1 filet autobloquant · 50:1</option>
+<option value="3,4,30,36,1450,2.2,0.04,20">4 filets, grand angle d’hélice · 7,5:1</option>
+<option value="custom">Personnalisé</option></select>
+<div class="row"><div><label id="l-m" for="m">Module axial m (mm)</label><input id="m" type="number" step="any" value="4"></div>
+<div><label id="l-z1" for="z1">Filets de la vis z1</label><input id="z1" type="number" step="1" value="2"></div></div>
+<div class="row"><div><label id="l-z2" for="z2">Dents de la roue z2</label><input id="z2" type="number" step="1" value="40"></div>
+<div><label id="l-d1" for="d1">Diamètre primitif de la vis d1 (mm) — q = d1/m</label><input id="d1" type="number" step="any" value="40"></div></div>
+<div class="row"><div><label id="l-n1" for="n1">Vitesse de la vis n1 (tr/min)</label><input id="n1" type="number" step="any" value="1750"></div>
+<div><label id="l-p1" for="p1">Puissance d'entrée P1 à la vis (kW)</label><input id="p1" type="number" step="any" value="5"></div></div>
+<div class="row"><div><label id="l-mu" for="mu">Frottement de glissement μ (valeurs typiques ci-dessous)</label><input id="mu" type="number" step="any" value="0.05"></div>
+<div><label id="l-an" for="an">Angle de pression normal αn</label><select id="an">
+<option value="20" selected="">20° (standard)</option><option value="14.5">14,5°</option><option value="25">25°</option></select></div></div>
+<p class="note oz-split" id="t-autosave" data-oz-read="split">μ typique, vis acier / roue bronze dans l'huile : statique ≈0,08–0,15, en marche ≈0,03–0,06 décroissant quand vs monte — estimation typique seulement, pas une valeur de tableau garantie. Les entrées sont enregistrées sur cet appareil.</p> <p class="note oz-split" data-oz-read="split">Utilisez le μ statique pour l'autoblocage et le μ en marche à la vitesse de glissement réelle pour le rendement — ce sont deux nombres différents, et les confondre est l'erreur classique des réducteurs à vis.</p></section>
+<section class="card"><h2 id="t-results">Résultats</h2>
+<div aria-live="polite"><div class="rcap" id="t-rcap">Couple de sortie T2</div><div class="big" id="final">426,5 N·m</div><div id="verdict"><strong class="ok">Réversible (γ &gt; φ′) — la charge peut entraîner la vis en arrière ; prévoir un maintien/frein si la charge doit rester en place</strong></div></div>
+<div class="oz-tablewrap"><table><thead><tr><th id="th-item" scope="col">Grandeur</th><th id="th-val" scope="col">Valeur</th></tr></thead><tbody id="rows"><tr><td>Rapport i = z2/z1</td><td>20,00 : 1</td></tr><tr><td>Vitesse de la roue n2 (tr/min)</td><td>87,5</td></tr><tr><td>Angle d’hélice γ (°)</td><td>11,31</td></tr><tr><td>Angle de frottement φ′ = atan(μ/cos αn) (°)</td><td>3,05</td></tr><tr><td>Rendement d'engrènement η, vis menante (%)</td><td>78,1</td></tr><tr><td>Rendement inverse η′, roue menante (%)</td><td>72,6</td></tr><tr><td>Couple d'entrée T1 (N·m)</td><td>27,3</td></tr><tr><td>Couple de sortie T2 = T1·i·η (N·m)</td><td>426,5</td></tr><tr><td>Puissance de sortie P2 (kW)</td><td>3,91</td></tr><tr><td>Perte en chaleur P1·(1−η) (kW)</td><td>1,09</td></tr><tr><td>Entraxe a = (d1+d2)/2 (mm)</td><td>100,0</td></tr><tr><td>Diamètre primitif de la roue d2 = m·z2 (mm)</td><td>160,0</td></tr><tr><td>Avance L = π·m·z1 (mm)</td><td>25,13</td></tr><tr><td>Tangentiel roue = axial vis Ft2 = Fa1 (N)</td><td>5 331</td></tr><tr><td>Tangentiel vis = axial roue Ft1 = Fa2 (N)</td><td>1 364</td></tr><tr><td>Effort radial (séparateur) Fr, approx. (N)</td><td>1 979</td></tr><tr><td>Vitesse de glissement vs (m/s)</td><td>3,74</td></tr><tr><td>Diamètres de tête da1 / da2, approx. denture standard (mm)</td><td>48,0 / 168,0</td></tr></tbody></table></div>
+<div class="note formula" id="t-formula" data-oz-read="1"><p data-oz-read="1">Géométrie (arbres à 90°, sans déport) : i=z2/z1, d2=m·z2, a=(d1+d2)/2, avance L=π·m·z1, tan γ=z1·m/d1=z1/q. Les diamètres de tête da1≈d1+2m et da2≈d2+2m supposent une denture standard ; da2 est le diamètre de gorge de la roue, le diamètre extérieur du brut est plus grand.</p><p class="oz-split" data-oz-read="split">Rendement d'engrènement seulement : μ′=μ/cos αn, φ′=atan μ′, η=tan γ/tan(γ+φ′) vis menante et η′=tan(γ−φ′)/tan γ en inverse (η′≤0 = autoblocage).</p> <p class="oz-split" data-oz-read="split">Roulements, joints et barbotage exclus : le rendement global du réducteur est plus bas, T2/P2 ici légèrement optimistes. Si votre μ de catalogue est déjà un coefficient effectif, ne divisez pas encore par cos αn. αn est l'angle de pression normal : si la vis est définie par l'angle axial αx, tan αx=tan αn/cos γ — saisir αx comme αn corrige deux fois.</p><p class="oz-split" data-oz-read="split">Efforts : Ft2=2T2/d2 (= axial vis Fa1, dimensionne la butée de la vis), Ft1=2T1/d1 (= axial roue Fa2), Fr≈Ft2·tan αn/cos γ (composante de frottement négligée, Fr réel environ 1 % plus haut). Vitesse de glissement vs=π·d1·n1/(60000·cos γ).</p> <p class="oz-split" data-oz-read="split">La chaleur P1(1−η) doit sortir par le carter et l'huile — sous environ 50 % de rendement, plus de puissance chauffe le carter qu'elle n'entraîne la charge. Géométrie selon ISO 10828 ; capacité de charge et limite thermique selon ISO/TS 14521 et ANSI/AGMA 6022 / 6034, citées par numéro, aucun tableau reproduit.</p> <p class="oz-split" data-oz-read="split">Une seule entrée μ, trois sens différents : μ statique pour l'autoblocage, μ en marche à la vitesse de glissement réelle pour le rendement, et μ de catalogue déjà effectif (ne pas diviser encore par cos αn) — indiquez lequel vous avez saisi.</p> <p class="oz-split" data-oz-read="split">L'autoblocage statique (η′ ≤ 0 au repos) ne garantit pas l'absence de réversibilité en marche, sous vibration ou avec des flancs usés/polis ; considérez l'autoblocage comme un résultat de modèle théorique, jamais comme un substitut de frein.</p> <p class="oz-split" data-oz-read="split">La perte thermique ici ne compte que le frottement d'engrènement — paliers, joints et barbotage s'y ajoutent. Les 160 vérifications internes ne contrôlent que l'arithmétique des formules et les identités géométriques ; ce n'est ni une capacité de charge ni un bilan thermique.</p> <p class="oz-split" data-oz-read="split">La DIN 3996 et l'ISO/TS 14521 sont citées comme bases de référence des méthodes de capacité/thermique — cet outil ne prétend pas à une vérification complète selon l'une ou l'autre norme.</p></div><p class="note disclaimer oz-split" id="t-disclaimer" data-oz-read="split">Prédimensionnement seulement.</p> <p class="note disclaimer oz-split" data-oz-read="split">Non vérifiés ici : capacité des dents (contact, flexion, usure), flexion de la vis, limite thermique du carter, choix du lubrifiant et grippage, durée des roulements, couple de démarrage (le frottement statique peut exiger bien plus que le couple en marche).</p> <p class="note disclaimer oz-split" data-oz-read="split">L'autoblocage est jugé au frottement statique saisi et peut lâcher sous vibration ou huile chaude fluide — ne l'utilisez jamais comme frein ou maintien de charge. La conception finale relève de l'ingénieur responsable.</p></section>
+</div><p class="note" data-en="Related tools:" data-fr="Outils connexes :" data-zh="相关工具：" data-es="Herramientas relacionadas:" data-oz-read="1">Outils connexes :</p><div class="related"><a href="/fr/gear-ratio-calculator.html" data-en="Gear Ratio &amp; Centre Distance · GR·41" data-fr="Rapport d'engrenage et entraxe · GR·41" data-zh="齿轮比与中心距 · GR·41" data-es="Relación de engranajes y distancia entre centros · GR·41">Rapport d'engrenage et entraxe · GR·41</a><a href="/fr/power-screw-calculator.html" data-en="Power Screw Torque, Efficiency &amp; Self-Locking (#77)" data-fr="Vis de transmission : couple, rendement et autoblocage (#77)" data-zh="动力螺旋扭矩、效率与自锁计算 (#77)" data-es="Tornillo de potencia: par, eficiencia y autobloqueo (#77)">Vis de transmission : couple, rendement et autoblocage (#77)</a><a href="/fr/bearing-life-calculator.html" data-en="Bearing Life L10 (BL·40)" data-fr="Durée de vie de roulement L10 (BL·40)" data-zh="轴承寿命 L10 (BL·40)" data-es="Vida de rodamiento L10 (BL·40)">Durée de vie de roulement L10 (BL·40)</a></div>
+<div id="sticky" aria-hidden="true">T2 426,5 N·m · η 78,1%</div></div>
+<script>
+const I={
+en:{title:"Worm Gear Ratio, Efficiency & Self-Locking",sub:"Cylindrical worm drive with the worm driving: lead angle, mesh efficiency, whether the wheel can back-drive the worm, output torque, tooth forces, sliding velocity and the heat the housing must reject. Friction decides almost everything here — enter the value for your material pair, oil and sliding speed.",
+inputs:"Inputs",results:"Results",preset:"Example preset",
+presetOpts:["2-start · 20:1 · 5 kW at 1750 rpm","Single-start self-locking · 50:1","4-start high lead angle · 7.5:1","Custom"],
+anOpts:["20° (standard)","14.5°","25°"],
+m:"Axial module m (mm)",z1:"Worm starts z1",z2:"Wheel teeth z2",d1:"Worm pitch diameter d1 (mm) — q = d1/m",n1:"Worm speed n1 (rpm)",p1:"Input power P1 at the worm (kW)",mu:"Sliding friction μ (typical values in the note below)",an:"Normal pressure angle αn",
+item:"Quantity",val:"Value",
+rows:["Ratio i = z2/z1","Wheel speed n2 (rpm)","Lead angle γ (°)","Friction angle φ′ = atan(μ/cos αn) (°)","Mesh efficiency η, worm driving (%)","Back-driving efficiency η′, wheel driving (%)","Input torque T1 (N·m)","Output torque T2 = T1·i·η (N·m)","Output power P2 (kW)","Heat loss P1·(1−η) (kW)","Centre distance a = (d1+d2)/2 (mm)","Wheel pitch diameter d2 = m·z2 (mm)","Lead L = π·m·z1 (mm)","Wheel tangential = worm axial Ft2 = Fa1 (N)","Worm tangential = wheel axial Ft1 = Fa2 (N)","Radial (separating) force Fr, approx. (N)","Sliding velocity vs (m/s)","Tip diameters da1 / da2, approx. standard teeth (mm)"],
+autosave:"Typical μ, steel worm / bronze wheel in oil: static ≈0.08–0.15, running ≈0.03–0.06 falling as vs rises — typical estimate only, not a guaranteed table value. Inputs autosave on this device. Use static μ for the self-locking check and running μ at the actual sliding velocity for efficiency — they are different numbers, and mixing them is the classic worm-drive mistake.",
+formula:"Geometry (90° shafts, no profile shift): i=z2/z1, d2=m·z2, a=(d1+d2)/2, lead L=π·m·z1, tan γ=z1·m/d1=z1/q. Tip diameters da1≈d1+2m and da2≈d2+2m assume standard tooth height; da2 is the wheel throat diameter, the blank outside diameter is larger.\n\nEfficiency is mesh only: μ′=μ/cos αn, φ′=atan μ′, η=tan γ/tan(γ+φ′) with the worm driving and η′=tan(γ−φ′)/tan γ back-driving (η′≤0 means self-locking). Bearings, seals and oil churning are not included, so whole-gearbox efficiency is lower and T2/P2 here are slightly optimistic. If your μ comes from a catalogue as an already-effective coefficient, do not divide by cos αn again. αn is the normal pressure angle: if your worm is specified by axial pressure angle αx, tan αx=tan αn/cos γ — entering αx as αn double-corrects.\n\nForces: Ft2=2T2/d2 (= worm axial Fa1, sizes the worm thrust bearing), Ft1=2T1/d1 (= wheel axial Fa2), Fr≈Ft2·tan αn/cos γ (friction component neglected, real Fr about 1% higher). Sliding velocity vs=π·d1·n1/(60000·cos γ). Heat loss P1(1−η) must leave through the housing and oil — at η below about 50% more power heats the box than drives the load. Geometry per ISO 10828; load capacity and thermal rating per ISO/TS 14521 and ANSI/AGMA 6022 / 6034, cited by number, no tables reproduced. One μ input, three different meanings: static μ for the self-locking check, running μ at the actual sliding velocity for efficiency, and an already-effective catalogue μ (do not divide by cos αn again) — state which one you entered. Static self-locking (η′ ≤ 0 at rest) does not guarantee no back-driving once running, under vibration or with worn/polished flanks; treat self-locking as a theoretical model result, never as a brake substitute. Heat loss here counts tooth-mesh friction only — bearing, seal and oil-churning losses add to it. The internal 160 checks verify formula arithmetic and geometry identities only; they are not a load-capacity or thermal rating. DIN 3996 and ISO/TS 14521 are cited as reference bases for capacity/thermal methods — this tool does not claim a full check to either standard.",
+disclaimer:"Preliminary sizing only. Not checked here: tooth contact/bending/wear capacity, worm deflection, thermal rating of the housing, lubricant selection and scuffing, bearing life, and starting torque (static friction can demand far more than running torque). Self-locking is judged at the entered static friction and can fail under vibration or warm thin oil — never use it as the brake or load-holding device. Final design remains the responsible engineer's.",
+badinput:"Check inputs: m, d1, n1, P1 above zero; z1 (≤12) and z2 (≤500) positive integers; μ ≥ 0",
+svgWorm:"worm z1",svgWheel:"wheel z2",rcap:"Output torque T2",
+lock:"Self-locking at the entered friction (γ ≤ φ′) — the wheel cannot back-drive the worm; still not a brake under vibration",
+back:"Back-drivable (γ > φ′) — the load can drive the worm backwards; provide holding/braking if the load must stay put",
+marginal:"Barely back-drivable (η′ under 10%) — small friction changes flip the behaviour; do not count on either direction",
+heatwarn:"More than half the input power becomes heat in the mesh — check the housing thermal rating and oil temperature",
+vswarn:"High sliding velocity — confirm μ at this vs and the lubricant film; scuffing risk rises with vs and load",
+badgamma:"γ + φ′ ≥ 90° — the efficiency formula no longer applies (the worm cannot drive); reduce the lead angle or friction",warnGamma:"Lead angle above about 35° (small q = d1/m) is outside normal worm practice — check m, z1 and d1",warnMu:"μ is zero or above 0.3 — outside the lubricated steel/bronze range; results are an idealisation or a dry-contact estimate",warnRatio:"i below 1 means a speed increaser, not a reducer — check z1 and z2"},
+fr:{title:"Roue et vis sans fin : rapport, rendement et autoblocage",sub:"Réducteur à vis cylindrique, vis menante : angle d’hélice, rendement d'engrènement, réversibilité, couple de sortie, efforts sur les dents, vitesse de glissement et chaleur à évacuer par le carter. Le frottement décide presque tout — saisissez la valeur de votre couple de matériaux, de votre huile et de votre vitesse de glissement.",
+inputs:"Données d'entrée",results:"Résultats",preset:"Exemple",
+presetOpts:["2 filets · 20:1 · 5 kW à 1750 tr/min","1 filet autobloquant · 50:1","4 filets, grand angle d’hélice · 7,5:1","Personnalisé"],
+anOpts:["20° (standard)","14,5°","25°"],
+m:"Module axial m (mm)",z1:"Filets de la vis z1",z2:"Dents de la roue z2",d1:"Diamètre primitif de la vis d1 (mm) — q = d1/m",n1:"Vitesse de la vis n1 (tr/min)",p1:"Puissance d'entrée P1 à la vis (kW)",mu:"Frottement de glissement μ (valeurs typiques ci-dessous)",an:"Angle de pression normal αn",
+item:"Grandeur",val:"Valeur",
+rows:["Rapport i = z2/z1","Vitesse de la roue n2 (tr/min)","Angle d’hélice γ (°)","Angle de frottement φ′ = atan(μ/cos αn) (°)","Rendement d'engrènement η, vis menante (%)","Rendement inverse η′, roue menante (%)","Couple d'entrée T1 (N·m)","Couple de sortie T2 = T1·i·η (N·m)","Puissance de sortie P2 (kW)","Perte en chaleur P1·(1−η) (kW)","Entraxe a = (d1+d2)/2 (mm)","Diamètre primitif de la roue d2 = m·z2 (mm)","Avance L = π·m·z1 (mm)","Tangentiel roue = axial vis Ft2 = Fa1 (N)","Tangentiel vis = axial roue Ft1 = Fa2 (N)","Effort radial (séparateur) Fr, approx. (N)","Vitesse de glissement vs (m/s)","Diamètres de tête da1 / da2, approx. denture standard (mm)"],
+autosave:"μ typique, vis acier / roue bronze dans l'huile : statique ≈0,08–0,15, en marche ≈0,03–0,06 décroissant quand vs monte — estimation typique seulement, pas une valeur de tableau garantie. Les entrées sont enregistrées sur cet appareil. Utilisez le μ statique pour l'autoblocage et le μ en marche à la vitesse de glissement réelle pour le rendement — ce sont deux nombres différents, et les confondre est l'erreur classique des réducteurs à vis.",
+formula:"Géométrie (arbres à 90°, sans déport) : i=z2/z1, d2=m·z2, a=(d1+d2)/2, avance L=π·m·z1, tan γ=z1·m/d1=z1/q. Les diamètres de tête da1≈d1+2m et da2≈d2+2m supposent une denture standard ; da2 est le diamètre de gorge de la roue, le diamètre extérieur du brut est plus grand.\n\nRendement d'engrènement seulement : μ′=μ/cos αn, φ′=atan μ′, η=tan γ/tan(γ+φ′) vis menante et η′=tan(γ−φ′)/tan γ en inverse (η′≤0 = autoblocage). Roulements, joints et barbotage exclus : le rendement global du réducteur est plus bas, T2/P2 ici légèrement optimistes. Si votre μ de catalogue est déjà un coefficient effectif, ne divisez pas encore par cos αn. αn est l'angle de pression normal : si la vis est définie par l'angle axial αx, tan αx=tan αn/cos γ — saisir αx comme αn corrige deux fois.\n\nEfforts : Ft2=2T2/d2 (= axial vis Fa1, dimensionne la butée de la vis), Ft1=2T1/d1 (= axial roue Fa2), Fr≈Ft2·tan αn/cos γ (composante de frottement négligée, Fr réel environ 1 % plus haut). Vitesse de glissement vs=π·d1·n1/(60000·cos γ). La chaleur P1(1−η) doit sortir par le carter et l'huile — sous environ 50 % de rendement, plus de puissance chauffe le carter qu'elle n'entraîne la charge. Géométrie selon ISO 10828 ; capacité de charge et limite thermique selon ISO/TS 14521 et ANSI/AGMA 6022 / 6034, citées par numéro, aucun tableau reproduit. Une seule entrée μ, trois sens différents : μ statique pour l'autoblocage, μ en marche à la vitesse de glissement réelle pour le rendement, et μ de catalogue déjà effectif (ne pas diviser encore par cos αn) — indiquez lequel vous avez saisi. L'autoblocage statique (η′ ≤ 0 au repos) ne garantit pas l'absence de réversibilité en marche, sous vibration ou avec des flancs usés/polis ; considérez l'autoblocage comme un résultat de modèle théorique, jamais comme un substitut de frein. La perte thermique ici ne compte que le frottement d'engrènement — paliers, joints et barbotage s'y ajoutent. Les 160 vérifications internes ne contrôlent que l'arithmétique des formules et les identités géométriques ; ce n'est ni une capacité de charge ni un bilan thermique. La DIN 3996 et l'ISO/TS 14521 sont citées comme bases de référence des méthodes de capacité/thermique — cet outil ne prétend pas à une vérification complète selon l'une ou l'autre norme.",
+disclaimer:"Prédimensionnement seulement. Non vérifiés ici : capacité des dents (contact, flexion, usure), flexion de la vis, limite thermique du carter, choix du lubrifiant et grippage, durée des roulements, couple de démarrage (le frottement statique peut exiger bien plus que le couple en marche). L'autoblocage est jugé au frottement statique saisi et peut lâcher sous vibration ou huile chaude fluide — ne l'utilisez jamais comme frein ou maintien de charge. La conception finale relève de l'ingénieur responsable.",
+badinput:"Vérifiez les entrées : m, d1, n1, P1 supérieurs à zéro ; z1 (≤12) et z2 (≤500) entiers positifs ; μ ≥ 0",
+svgWorm:"vis z1",svgWheel:"roue z2",rcap:"Couple de sortie T2",
+lock:"Autobloquant au frottement saisi (γ ≤ φ′) — la roue ne peut pas entraîner la vis ; toujours pas un frein sous vibration",
+back:"Réversible (γ > φ′) — la charge peut entraîner la vis en arrière ; prévoir un maintien/frein si la charge doit rester en place",
+marginal:"À peine réversible (η′ sous 10 %) — un petit changement de frottement inverse le comportement ; ne comptez sur aucun sens",
+heatwarn:"Plus de la moitié de la puissance d'entrée devient chaleur dans l'engrènement — vérifiez la limite thermique du carter et la température d'huile",
+vswarn:"Vitesse de glissement élevée — confirmez μ à ce vs et le film lubrifiant ; le risque de grippage croît avec vs et la charge",
+badgamma:"γ + φ′ ≥ 90° — la formule de rendement ne s'applique plus (la vis ne peut pas entraîner) ; réduisez l'angle d’hélice ou le frottement",warnGamma:"Angle d’hélice au-dessus d'environ 35° (petit q = d1/m) hors pratique normale des vis — vérifiez m, z1 et d1",warnMu:"μ nul ou au-dessus de 0,3 — hors plage acier/bronze lubrifié ; résultats idéalisés ou contact sec",warnRatio:"i sous 1 = multiplicateur, pas réducteur — vérifiez z1 et z2"},
+zh:{title:"蜗杆传动比、效率与自锁计算",sub:"圆柱蜗杆传动、蜗杆主动：导程角、啮合效率、蜗轮能否反驱蜗杆、输出扭矩、齿面力、滑动速度，以及箱体必须散掉的热量。摩擦几乎决定一切——按你的材料副、润滑油与滑动速度填 μ。",
+inputs:"输入",results:"结果",preset:"示例预设",
+presetOpts:["双头 · 20:1 · 1750 rpm 5 kW","单头自锁 · 50:1","四头大导程角 · 7.5:1","自定义"],
+anOpts:["20°（标准）","14.5°","25°"],
+m:"轴向模数 m (mm)",z1:"蜗杆头数 z1",z2:"蜗轮齿数 z2",d1:"蜗杆分度圆直径 d1 (mm)——q = d1/m",n1:"蜗杆转速 n1 (rpm)",p1:"蜗杆输入功率 P1 (kW)",mu:"滑动摩擦 μ（典型值见下注）",an:"法向压力角 αn",
+item:"量",val:"值",
+rows:["传动比 i = z2/z1","蜗轮转速 n2 (rpm)","导程角 γ (°)","摩擦角 φ′ = atan(μ/cos αn) (°)","啮合效率 η，蜗杆主动 (%)","反驱效率 η′，蜗轮主动 (%)","输入扭矩 T1 (N·m)","输出扭矩 T2 = T1·i·η (N·m)","输出功率 P2 (kW)","热损耗 P1·(1−η) (kW)","中心距 a = (d1+d2)/2 (mm)","蜗轮分度圆 d2 = m·z2 (mm)","导程 L = π·m·z1 (mm)","蜗轮切向 = 蜗杆轴向 Ft2 = Fa1 (N)","蜗杆切向 = 蜗轮轴向 Ft1 = Fa2 (N)","径向（分离）力 Fr，近似 (N)","滑动速度 vs (m/s)","齿顶圆 da1 / da2，标准齿高近似 (mm)"],
+autosave:"典型 μ（钢蜗杆/青铜蜗轮油润滑）：静摩擦 ≈0.08–0.15，运转 ≈0.03–0.06 且随 vs 升高而降——仅典型估计，非查表保证值。输入自动保存在本机。自锁判定用静摩擦 μ，效率用实际滑动速度下的运转 μ——两者是不同的数，混用是蜗杆传动最常见的错误。",
+formula:"几何（轴交角 90°、无变位）：i=z2/z1，d2=m·z2，a=(d1+d2)/2，导程 L=π·m·z1，tan γ=z1·m/d1=z1/q。齿顶圆 da1≈d1+2m、da2≈d2+2m 按标准齿高；da2 是蜗轮喉圆，毛坯最大外径还要更大。\n\n效率仅啮合效率：μ′=μ/cos αn，φ′=atan μ′，蜗杆主动 η=tan γ/tan(γ+φ′)，反驱 η′=tan(γ−φ′)/tan γ（η′≤0 即自锁）。未含轴承、油封与搅油损失，整机效率更低，此处 T2/P2 略偏乐观。若 μ 取自厂家目录且已是等效摩擦系数，不要再除 cos αn。αn 为法向压力角：若蜗杆按轴向压力角 αx 标注，tan αx=tan αn/cos γ——把 αx 当 αn 填会重复修正。\n\n力：Ft2=2T2/d2（= 蜗杆轴向 Fa1，定蜗杆推力轴承），Ft1=2T1/d1（= 蜗轮轴向 Fa2），Fr≈Ft2·tan αn/cos γ（忽略摩擦分量，实际约高 1%）。滑动速度 vs=π·d1·n1/(60000·cos γ)。热损耗 P1(1−η) 须经箱体与润滑油散出——效率低于约 50% 时，发热功率超过驱动载荷的功率。几何依 ISO 10828；承载能力与热额定依 ISO/TS 14521 与 ANSI/AGMA 6022 / 6034，只引编号，不复制表格。 一个 μ 输入有三种口径：静摩擦 μ 用于自锁判定、实际滑动速度下的运转 μ 用于效率、厂家目录已等效的 μ（不要再除 cos αn）——请明确你填的是哪一种。静态自锁（静止时 η′ ≤ 0）不保证运转中、振动下或齿面磨损抛光后不反驱；自锁只作理论模型结果，绝不作制动保证。此处热损耗只计齿面摩擦——轴承、油封与搅油损失另加。内部 160 项检查只验证公式算术与几何恒等式，不是承载能力或热额定校核。DIN 3996 与 ISO/TS 14521 在此为承载/热方法的参考依据口径——本工具不声称已按任一标准做全量校核。",
+disclaimer:"仅初步选型。未校核：齿面接触/弯曲/磨损承载能力、蜗杆挠度、箱体热额定、润滑油选择与胶合、轴承寿命、启动扭矩（静摩擦所需可远高于运转扭矩）。自锁按输入静摩擦判定，振动或油温升高变稀时可失效——绝不能当制动或保载装置。最终设计由负责工程师决定。",
+badinput:"检查输入：m、d1、n1、P1 大于零；z1（≤12）、z2（≤500）为正整数；μ ≥ 0",
+svgWorm:"蜗杆 z1",svgWheel:"蜗轮 z2",rcap:"输出扭矩 T2",
+lock:"按输入摩擦自锁（γ ≤ φ′）——蜗轮不能反驱蜗杆；振动下仍不能当制动",
+back:"可反驱（γ > φ′）——载荷能反向驱动蜗杆；载荷须保持位置时另设保持/制动",
+marginal:"勉强可反驱（η′ 低于 10%）——摩擦稍变行为即翻转，两个方向都不要指望",
+heatwarn:"过半输入功率变成啮合热量——核箱体热额定与油温",
+vswarn:"滑动速度高——按此 vs 确认 μ 与润滑油膜；胶合风险随 vs 与载荷上升",
+badgamma:"γ + φ′ ≥ 90°——效率公式不再适用（蜗杆无法驱动）；减小导程角或摩擦",warnGamma:"导程角超过约 35°（q = d1/m 过小）超出蜗杆常规范围——核对 m、z1 与 d1",warnMu:"μ 为零或超过 0.3——超出油润滑钢/青铜范围；结果为理想化或干摩擦估计",warnRatio:"i 小于 1 是增速器不是减速器——核对 z1 与 z2"},
+es:{title:"Tornillo sin fin: relación, eficiencia y autobloqueo",sub:"Transmisión por tornillo sin fin cilíndrico con el tornillo como motor: ángulo de hélice, eficiencia de engrane, si la rueda puede accionar el tornillo en reversa, par de salida, fuerzas en los dientes, velocidad de deslizamiento y calor que la carcasa debe evacuar. La fricción decide casi todo: ingrese el valor de su par de materiales, aceite y velocidad de deslizamiento.",
+inputs:"Entradas",results:"Resultados",preset:"Ejemplo",
+presetOpts:["2 entradas · 20:1 · 5 kW a 1750 rpm","1 entrada autoblocante · 50:1","4 entradas, hélice grande · 7,5:1","Personalizado"],
+anOpts:["20° (estándar)","14,5°","25°"],
+m:"Módulo axial m (mm)",z1:"Entradas del tornillo z1",z2:"Dientes de la rueda z2",d1:"Diámetro primitivo del tornillo d1 (mm) — q = d1/m",n1:"Velocidad del tornillo n1 (rpm)",p1:"Potencia de entrada P1 en el tornillo (kW)",mu:"Fricción de deslizamiento μ (valores típicos abajo)",an:"Ángulo de presión normal αn",
+item:"Magnitud",val:"Valor",
+rows:["Relación i = z2/z1","Velocidad de la rueda n2 (rpm)","Ángulo de hélice γ (°)","Ángulo de fricción φ′ = atan(μ/cos αn) (°)","Eficiencia de engrane η, tornillo motor (%)","Eficiencia inversa η′, rueda motora (%)","Par de entrada T1 (N·m)","Par de salida T2 = T1·i·η (N·m)","Potencia de salida P2 (kW)","Pérdida en calor P1·(1−η) (kW)","Distancia entre centros a = (d1+d2)/2 (mm)","Diámetro primitivo de la rueda d2 = m·z2 (mm)","Avance L = π·m·z1 (mm)","Tangencial rueda = axial tornillo Ft2 = Fa1 (N)","Tangencial tornillo = axial rueda Ft1 = Fa2 (N)","Fuerza radial (separadora) Fr, aprox. (N)","Velocidad de deslizamiento vs (m/s)","Diámetros de cabeza da1 / da2, aprox. diente estándar (mm)"],
+autosave:"μ típica, tornillo de acero / rueda de bronce en aceite: estática ≈0,08–0,15, en marcha ≈0,03–0,06 decreciendo al subir vs — solo estimación típica, no un valor de tabla garantizado. Las entradas se guardan en este dispositivo. Use μ estática para el autobloqueo y μ en marcha a la velocidad de deslizamiento real para la eficiencia: son números distintos y mezclarlos es el error clásico del tornillo sin fin.",
+formula:"Geometría (ejes a 90°, sin corrección): i=z2/z1, d2=m·z2, a=(d1+d2)/2, avance L=π·m·z1, tan γ=z1·m/d1=z1/q. Los diámetros de cabeza da1≈d1+2m y da2≈d2+2m suponen diente estándar; da2 es el diámetro de garganta de la rueda, el diámetro exterior del bruto es mayor.\n\nEficiencia solo de engrane: μ′=μ/cos αn, φ′=atan μ′, η=tan γ/tan(γ+φ′) con tornillo motor y η′=tan(γ−φ′)/tan γ en reversa (η′≤0 = autobloqueo). Rodamientos, retenes y batido de aceite excluidos: la eficiencia total es menor y T2/P2 aquí son algo optimistas. Si su μ de catálogo ya es un coeficiente efectivo, no divida otra vez por cos αn. αn es el ángulo de presión normal: si el tornillo se define por el ángulo axial αx, tan αx=tan αn/cos γ; ingresar αx como αn corrige dos veces.\n\nFuerzas: Ft2=2T2/d2 (= axial del tornillo Fa1, dimensiona su rodamiento axial), Ft1=2T1/d1 (= axial de la rueda Fa2), Fr≈Ft2·tan αn/cos γ (componente de fricción despreciada, Fr real ~1 % mayor). Velocidad de deslizamiento vs=π·d1·n1/(60000·cos γ). El calor P1(1−η) debe salir por carcasa y aceite: bajo ~50 % de eficiencia, calienta más de lo que acciona. Geometría según ISO 10828; capacidad de carga y límite térmico según ISO/TS 14521 y ANSI/AGMA 6022 / 6034, citadas por número, sin tablas reproducidas. Una sola entrada μ, tres significados distintos: μ estática para el autobloqueo, μ en marcha a la velocidad de deslizamiento real para el rendimiento, y μ de catálogo ya efectiva (no divida otra vez por cos αn): indique cuál introdujo. El autobloqueo estático (η′ ≤ 0 en reposo) no garantiza que no haya reversibilidad en marcha, con vibración o con flancos desgastados/pulidos; trate el autobloqueo como un resultado de modelo teórico, nunca como sustituto de un freno. La pérdida térmica aquí solo cuenta la fricción de engrane: rodamientos, retenes y batido de aceite se suman. Las 160 comprobaciones internas solo verifican la aritmética de las fórmulas y las identidades geométricas; no son una capacidad de carga ni un balance térmico. DIN 3996 e ISO/TS 14521 se citan como bases de referencia de los métodos de capacidad/térmica: esta herramienta no afirma una comprobación completa según ninguna de las dos normas.",
+disclaimer:"Dimensionamiento preliminar. No verificado aquí: capacidad de dientes (contacto, flexión, desgaste), flexión del tornillo, límite térmico de la carcasa, selección de lubricante y gripado, vida de rodamientos y par de arranque (la fricción estática puede exigir mucho más que el par en marcha). El autobloqueo se juzga con la fricción estática ingresada y puede fallar con vibración o aceite caliente fluido: nunca lo use como freno o retención de carga. El diseño final es del ingeniero responsable.",
+badinput:"Revise las entradas: m, d1, n1, P1 mayores que cero; z1 (≤12) y z2 (≤500) enteros positivos; μ ≥ 0",
+svgWorm:"tornillo z1",svgWheel:"rueda z2",rcap:"Par de salida T2",
+lock:"Autoblocante con la fricción ingresada (γ ≤ φ′): la rueda no puede accionar el tornillo; aun así no es un freno bajo vibración",
+back:"Reversible (γ > φ′): la carga puede accionar el tornillo en reversa; prevea retención/freno si la carga debe quedarse",
+marginal:"Apenas reversible (η′ bajo 10 %): un pequeño cambio de fricción invierte el comportamiento; no confíe en ningún sentido",
+heatwarn:"Más de la mitad de la potencia de entrada se convierte en calor en el engrane: revise el límite térmico de la carcasa y la temperatura del aceite",
+vswarn:"Velocidad de deslizamiento alta: confirme μ a este vs y la película lubricante; el riesgo de gripado crece con vs y carga",
+badgamma:"γ + φ′ ≥ 90°: la fórmula de eficiencia ya no aplica (el tornillo no puede accionar); reduzca el ángulo de hélice o la fricción",warnGamma:"Ángulo de hélice sobre unos 35° (q = d1/m pequeño) fuera de la práctica normal — revise m, z1 y d1",warnMu:"μ cero o sobre 0,3: fuera del rango acero/bronce lubricado; resultados idealizados o de contacto seco",warnRatio:"i bajo 1 es multiplicador, no reductor: revise z1 y z2"}};
+let lang="en";try{const q=(typeof location!=="undefined")?new URLSearchParams(location.search).get("lang"):null;const l=["en","fr","zh","es"].includes(q)?q:(localStorage.getItem("ohmzone-lang")||localStorage.getItem("worm-lang"));if(["en","fr","zh","es"].includes(l))lang=l}catch(e){}
+const $=id=>document.getElementById(id), ids=["preset","m","z1","z2","d1","n1","p1","mu","an"];
+try{const s=JSON.parse(localStorage.getItem("worm-inputs")||"{}");ids.forEach(id=>{if(s[id]!==undefined)$(id).value=s[id]});
+if(![...$("preset").options].some(o=>o.value===$("preset").value))$("preset").value="custom";
+if(![...$("an").options].some(o=>o.value===$("an").value))$("an").value="20"}catch(e){}
+function labels(){const t=I[lang];document.documentElement.lang=lang==="zh"?"zh-CN":lang;
+$("t-title").textContent=t.title;document.title=t.title+" — OhmZone"+(lang==="fr"?", outils de calcul en ingénierie":"");$("t-sub").textContent=t.sub;$("t-inputs").textContent=t.inputs;$("t-results").textContent=t.results;
+[["l-preset","preset"],["l-m","m"],["l-z1","z1"],["l-z2","z2"],["l-d1","d1"],["l-n1","n1"],["l-p1","p1"],["l-mu","mu"],["l-an","an"]].forEach(([a,b])=>$(a).textContent=t[b]);
+[...$("preset").options].forEach((o,i)=>o.textContent=t.presetOpts[i]);
+[...$("an").options].forEach((o,i)=>o.textContent=t.anOpts[i]);
+$("t-rcap").textContent=t.rcap;$("svg-worm").textContent=t.svgWorm;$("svg-wheel").textContent=t.svgWheel;$("th-item").textContent=t.item;$("th-val").textContent=t.val;$("t-autosave").textContent=t.autosave;
+$("t-formula").innerHTML=t.formula.split("\n\n").map(p=>"<p>"+p.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</p>").join("");$("t-disclaimer").textContent=t.disclaimer;
+document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));}
+function fmt(x,d){if(!isFinite(x))return"—";if(x!==0&&(Math.abs(x)>=1e7||Math.abs(x)<0.01))return x.toExponential(3);return x.toLocaleString(lang==="zh"?"zh-CN":lang,{minimumFractionDigits:d,maximumFractionDigits:d})}
+function calc(){const t=I[lang],v=id=>parseFloat($(id).value);
+const m=v("m"),z1=v("z1"),z2=v("z2"),d1=v("d1"),n1=v("n1"),p1=v("p1"),mu=v("mu"),an=v("an");
+const ok=[m,d1,n1,p1].every(x=>isFinite(x)&&x>0)&&Number.isInteger(z1)&&z1>0&&z1<=12&&Number.isInteger(z2)&&z2>0&&z2<=500&&isFinite(mu)&&mu>=0&&isFinite(an);
+if(!ok){$("final").textContent="—";$("verdict").innerHTML="<strong class='bad'>"+t.badinput+"</strong>";$("rows").innerHTML="";$("sticky").textContent="—";return}
+const i=z2/z1,n2=n1/i,d2=m*z2,a=(d1+d2)/2,lead=Math.PI*m*z1;
+const g=Math.atan(z1*m/d1),mp=mu/Math.cos(an*Math.PI/180),phi=Math.atan(mp);
+if(g+phi>=Math.PI/2){$("final").textContent="—";$("verdict").innerHTML="<strong class='bad'>"+t.badgamma+"</strong>";$("rows").innerHTML="";$("sticky").textContent="—";return}
+const eta=Math.tan(g)/Math.tan(g+phi),etap=Math.tan(g-phi)/Math.tan(g);
+const T1=9550*p1/n1,T2=T1*i*eta,P2=p1*eta,heat=p1*(1-eta);
+const Ft2=2*T2/(d2/1000),Ft1=2*T1/(d1/1000),Fr=Ft2*Math.tan(an*Math.PI/180)/Math.cos(g);
+const vs=Math.PI*d1*n1/(60000*Math.cos(g));
+if(![eta,T1,T2,Ft2,Ft1,Fr,vs].every(isFinite)){$("final").textContent="—";$("verdict").innerHTML="<strong class='bad'>"+t.badinput+"</strong>";$("rows").innerHTML="";$("sticky").textContent="—";return}
+const vals=[fmt(i,2)+" : 1",fmt(n2,1),fmt(g*180/Math.PI,2),fmt(phi*180/Math.PI,2),(mu>0&&eta*100>99.9?"99.9+":fmt(eta*100,1)),etap<=0?"≤ 0":fmt(etap*100,1),fmt(T1,1),fmt(T2,1),fmt(P2,2),fmt(heat,2),fmt(a,1),fmt(d2,1),fmt(lead,2),fmt(Ft2,0),fmt(Ft1,0),fmt(Fr,0),fmt(vs,2),fmt(d1+2*m,1)+" / "+fmt(d2+2*m,1)];
+$("rows").innerHTML=t.rows.map((r,k)=>"<tr><td>"+r+"</td><td>"+vals[k]+"</td></tr>").join("");
+$("final").textContent=fmt(T2,1)+" N·m";
+let h="";
+if(g<=phi)h+="<strong class='warn'>"+t.lock+"</strong>";
+else if(etap<0.10)h+="<strong class='warn'>"+t.marginal+"</strong>";
+else h+="<strong class='ok'>"+t.back+"</strong>";
+if(eta<0.5)h+="<strong class='warn'>"+t.heatwarn+"</strong>";
+if(vs>10)h+="<strong class='warn'>"+t.vswarn+"</strong>";
+if(g*180/Math.PI>35)h+="<strong class='warn'>"+t.warnGamma+"</strong>";
+if(mu===0||mu>0.3)h+="<strong class='warn'>"+t.warnMu+"</strong>";
+if(i<1)h+="<strong class='warn'>"+t.warnRatio+"</strong>";
+$("verdict").innerHTML=h;
+$("sticky").textContent="T2 "+fmt(T2,1)+" N·m · η "+fmt(eta*100,1)+"%";
+try{const s={};ids.forEach(id=>s[id]=$(id).value);localStorage.setItem("worm-inputs",JSON.stringify(s));localStorage.setItem("ohmzone-lang",lang)}catch(e){}}
+function setLang(l){if(!["en","fr","zh","es"].includes(l))return;lang=l;["en","fr","zh","es"].forEach(x=>{const b=document.getElementById("btn-"+x);if(b){b.classList.toggle("active",x===l);b.setAttribute("aria-pressed",x===l)}});document.documentElement.lang=l==="zh"?"zh-CN":l;document.querySelectorAll("[data-en]").forEach(e=>{if(e.dataset[l])e.innerHTML=e.dataset[l]});try{localStorage.setItem("ohmzone-lang",l)}catch(e){}labels();calc();}
+window.setLang=setLang;
+ids.forEach(id=>$(id).addEventListener("input",()=>{if(id!=="preset")$("preset").value="custom";calc()}));
+$("preset").addEventListener("change",e=>{if(e.target.value!=="custom"){const p=e.target.value.split(",");["m","z1","z2","d1","n1","p1","mu","an"].forEach((id,k)=>$(id).value=p[k]);calc()}});
+setLang(lang);
+</script>
+<a href="/fr/" class="oz-back">← OhmZone</a><script data-oz-mobile-fix="">(function(){function fixSvg(svg){try{var vb=svg.viewBox&&svg.viewBox.baseVal;var w=parseFloat(svg.getAttribute('width')),h=parseFloat(svg.getAttribute('height'));if((!vb||!vb.width)&&w>0&&h>0){svg.setAttribute('viewBox','0 0 '+w+' '+h);}else if(vb&&vb.width>0){var bb=svg.getBBox();if(bb.width>0&&(bb.x<vb.x-1||bb.y<vb.y-1||bb.x+bb.width>vb.x+vb.width+1||bb.y+bb.height>vb.y+vb.height+1)){var x=Math.min(vb.x,bb.x),y=Math.min(vb.y,bb.y);svg.setAttribute('viewBox',x+' '+y+' '+(Math.max(vb.x+vb.width,bb.x+bb.width)-x)+' '+(Math.max(vb.y+vb.height,bb.y+bb.height)-y));}}svg.style.maxWidth='100%';svg.style.height='auto';}catch(e){}}function run(){document.querySelectorAll('svg').forEach(fixSvg);document.querySelectorAll('table').forEach(function(t){if(t.parentElement&&!t.parentElement.classList.contains('oz-tablewrap')){var d=document.createElement('div');d.className='oz-tablewrap';t.parentNode.insertBefore(d,t);d.appendChild(t);}});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='svg')fixSvg(n);else if(n.querySelectorAll)n.querySelectorAll('svg').forEach(fixSvg);}});});}).observe(document.documentElement,{childList:true,subtree:true});})();</script><section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/fr/worm-gear-calculator.html" data-oz-cite-copied="Copié dans le presse-papier." data-oz-cite-failed="Échec de la copie — sélectionnez le texte ci-dessus et copiez-le manuellement." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Citer ce calculateur</h2><p data-oz-read="1">Choisissez un format pour copier une citation prête à l'emploi avec un lien vers cette page.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Texte brut</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Roue et vis sans fin : rapport, rendement et autoblocage. OhmZone. Disponible à l'adresse : https://www.ohmzone.space/fr/worm-gear-calculator.html (consulté le 2026-12-29).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Roue et vis sans fin : rapport, rendement et autoblocage. OhmZone. Disponible à l'adresse : https://www.ohmzone.space/fr/worm-gear-calculator.html (consulté le __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/fr/worm-gear-calculator.html"&gt;Roue et vis sans fin : rapport, rendement et autoblocage — OhmZone&lt;/a&gt;. Consulté le __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-worm-gear-calculator,
+  author   = {{OhmZone}},
+  title    = {{Roue et vis sans fin : rapport, rendement et autoblocage}},
+  url      = {https://www.ohmzone.space/fr/worm-gear-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__}
+}</template></section><section class="oz-embed-panel" data-oz-embed="" data-no-autosave="" data-oz-embed-lang="fr" data-oz-embed-height="680" data-oz-embed-copied="Copié dans le presse-papier." data-oz-embed-failed="Échec de la copie — sélectionnez le texte ci-dessus et copiez-le manuellement." aria-labelledby="oz-embed-heading"><h2 id="oz-embed-heading">Intégrer ce calculateur</h2><p>Collez ce code dans votre page pour intégrer le calculateur. Conservez les liens d’attribution tels quels : c’est la seule condition. La hauteur est fixe dans le code : sur les écrans étroits ou mobiles, la hauteur Compact est présélectionnée, et vous pouvez modifier la valeur de hauteur après le collage.</p><div class="oz-embed-btns"><button type="button" data-oz-embed-setlang="en" aria-pressed="false" lang="en">English</button><button type="button" data-oz-embed-setlang="fr" aria-pressed="true" lang="fr">Français</button><button type="button" data-oz-embed-setlang="zh" aria-pressed="false" lang="zh-CN">中文</button><button type="button" data-oz-embed-setlang="es" aria-pressed="false" lang="es">Español</button><button type="button" data-oz-embed-setheight="520" aria-pressed="false">Compact 520</button><button type="button" data-oz-embed-setheight="680" aria-pressed="true">Standard 680</button><button type="button" data-oz-embed-setheight="860" aria-pressed="false">Complet 860</button><button type="button" data-oz-embed-copy="">Copier le code d’intégration</button></div><pre data-oz-embed-preview="">&lt;div class="ohmzone-embed" style="box-sizing:border-box;max-width:760px;margin:0 auto"&gt;
+  &lt;iframe src="https://www.ohmzone.space/fr/worm-gear-calculator.html?embed=1" title="Roue et vis sans fin : rapport, rendement et autoblocage — OhmZone" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" referrerpolicy="strict-origin-when-cross-origin" style="box-sizing:border-box;display:block;width:100%;height:680px;border:1px solid #d8dee6;border-radius:12px;background:#fff"&gt;&lt;/iframe&gt;
+  &lt;p style="margin:6px 2px 0;font:13px/1.5 system-ui,sans-serif;color:inherit;opacity:.8;overflow-wrap:break-word"&gt;&lt;img src="https://www.ohmzone.space/ohmzone-logo.png" alt="OhmZone" width="18" height="16" style="vertical-align:-3px;margin-right:4px"&gt;&lt;a href="https://www.ohmzone.space/fr/worm-gear-calculator.html"&gt;Roue et vis sans fin : rapport, rendement et autoblocage&lt;/a&gt;, un calculateur fourni par &lt;a href="https://www.ohmzone.space/fr/"&gt;OhmZone&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</pre><p class="oz-embed-status" data-oz-embed-status="" role="status" aria-live="polite"></p><p class="oz-embed-license">En intégrant ce calculateur, vous acceptez de conserver les liens d’attribution visibles et inchangés. <a href="/fr/terms.html#embed">Voir les conditions d’utilisation.</a></p><template data-oz-embed-template="en">&lt;div class="ohmzone-embed" style="box-sizing:border-box;max-width:760px;margin:0 auto"&gt;
+  &lt;iframe src="https://www.ohmzone.space/worm-gear-calculator.html?embed=1" title="Worm Gear Ratio, Efficiency &amp;amp; Self-Locking — OhmZone" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" referrerpolicy="strict-origin-when-cross-origin" style="box-sizing:border-box;display:block;width:100%;height:__OZ_EMBED_HEIGHT__px;border:1px solid #d8dee6;border-radius:12px;background:#fff"&gt;&lt;/iframe&gt;
+  &lt;p style="margin:6px 2px 0;font:13px/1.5 system-ui,sans-serif;color:inherit;opacity:.8;overflow-wrap:break-word"&gt;&lt;img src="https://www.ohmzone.space/ohmzone-logo.png" alt="OhmZone" width="18" height="16" style="vertical-align:-3px;margin-right:4px"&gt;Calculator powered by &lt;a href="https://www.ohmzone.space/worm-gear-calculator.html"&gt;Worm Gear Ratio, Efficiency &amp;amp; Self-Locking&lt;/a&gt; — &lt;a href="https://www.ohmzone.space/"&gt;OhmZone&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</template><template data-oz-embed-template="fr">&lt;div class="ohmzone-embed" style="box-sizing:border-box;max-width:760px;margin:0 auto"&gt;
+  &lt;iframe src="https://www.ohmzone.space/fr/worm-gear-calculator.html?embed=1" title="Roue et vis sans fin : rapport, rendement et autoblocage — OhmZone" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" referrerpolicy="strict-origin-when-cross-origin" style="box-sizing:border-box;display:block;width:100%;height:__OZ_EMBED_HEIGHT__px;border:1px solid #d8dee6;border-radius:12px;background:#fff"&gt;&lt;/iframe&gt;
+  &lt;p style="margin:6px 2px 0;font:13px/1.5 system-ui,sans-serif;color:inherit;opacity:.8;overflow-wrap:break-word"&gt;&lt;img src="https://www.ohmzone.space/ohmzone-logo.png" alt="OhmZone" width="18" height="16" style="vertical-align:-3px;margin-right:4px"&gt;&lt;a href="https://www.ohmzone.space/fr/worm-gear-calculator.html"&gt;Roue et vis sans fin : rapport, rendement et autoblocage&lt;/a&gt;, un calculateur fourni par &lt;a href="https://www.ohmzone.space/fr/"&gt;OhmZone&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</template><template data-oz-embed-template="zh">&lt;div class="ohmzone-embed" style="box-sizing:border-box;max-width:760px;margin:0 auto"&gt;
+  &lt;iframe src="https://www.ohmzone.space/zh/worm-gear-calculator.html?embed=1" title="蜗杆传动比、效率与自锁计算 — OhmZone" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" referrerpolicy="strict-origin-when-cross-origin" style="box-sizing:border-box;display:block;width:100%;height:__OZ_EMBED_HEIGHT__px;border:1px solid #d8dee6;border-radius:12px;background:#fff"&gt;&lt;/iframe&gt;
+  &lt;p style="margin:6px 2px 0;font:13px/1.5 system-ui,sans-serif;color:inherit;opacity:.8;overflow-wrap:break-word"&gt;&lt;img src="https://www.ohmzone.space/ohmzone-logo.png" alt="OhmZone" width="18" height="16" style="vertical-align:-3px;margin-right:4px"&gt;由 &lt;a href="https://www.ohmzone.space/zh/worm-gear-calculator.html"&gt;蜗杆传动比、效率与自锁计算&lt;/a&gt; 提供 — &lt;a href="https://www.ohmzone.space/zh/"&gt;OhmZone&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</template><template data-oz-embed-template="es">&lt;div class="ohmzone-embed" style="box-sizing:border-box;max-width:760px;margin:0 auto"&gt;
+  &lt;iframe src="https://www.ohmzone.space/es/worm-gear-calculator.html?embed=1" title="Tornillo sin fin: relación, eficiencia y autobloqueo — OhmZone" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" referrerpolicy="strict-origin-when-cross-origin" style="box-sizing:border-box;display:block;width:100%;height:__OZ_EMBED_HEIGHT__px;border:1px solid #d8dee6;border-radius:12px;background:#fff"&gt;&lt;/iframe&gt;
+  &lt;p style="margin:6px 2px 0;font:13px/1.5 system-ui,sans-serif;color:inherit;opacity:.8;overflow-wrap:break-word"&gt;&lt;img src="https://www.ohmzone.space/ohmzone-logo.png" alt="OhmZone" width="18" height="16" style="vertical-align:-3px;margin-right:4px"&gt;Calculadora proporcionada por &lt;a href="https://www.ohmzone.space/es/worm-gear-calculator.html"&gt;Tornillo sin fin: relación, eficiencia y autobloqueo&lt;/a&gt; — &lt;a href="https://www.ohmzone.space/es/"&gt;OhmZone&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="Calculateurs connexes"><h2>Calculateurs connexes</h2><ul><li><a href="/fr/power-screw-calculator.html">Vis de transmission : couple, rendement et autoblocage (#77)</a></li><li><a href="/fr/gear-ratio-calculator.html">Rapport d'engrenage et entraxe</a></li><li><a href="/fr/bearing-life-calculator.html">Durée de vie des roulements L10</a></li><li><a href="/fr/bolt-torque-calculator.html">Couple de serrage des boulons</a></li><li><a href="/fr/chain-drive-calculator.html">Transmission par chaîne à rouleaux</a></li><li><a href="/fr/column-buckling-calculator.html">Flambement de colonne</a></li><li><a href="/fr/fillet-weld-strength-calculator.html">Soudure d'angle</a></li><li><a href="/fr/flywheel-inertia-calculator.html">Volant d'inertie</a></li><li><a href="/fr/">Tous les calculateurs OhmZone — Canada / CSA / ASHRAE</a></li></ul></nav><script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script><script data-oz-retention-script="">(function(){try{
+var LANG="fr",PAGE="worm-gear-calculator.html",IS_TOOL=true,IS_HOME=false;
+var S={"favAdd":"Ajouter aux favoris","favRemove":"Retirer des favoris","yourTools":"Vos outils","favorites":"Favoris","recent":"Utilisés récemment","empty":"Marquez un outil d’une étoile pour l’épingler ici. Les outils que vous ouvrez s’afficheront aussi ici, conservés uniquement sur cet appareil.","clear":"Effacer la liste","install":"Installer l’application OhmZone"};
+var PREFIX=(LANG==='en'?'':'/'+LANG);
+function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function pageTitle(){
+  var h=document.querySelector('h1');
+  var t=h?h.textContent.replace(/\s+/g,' ').trim():'';
+  if(!t||t==='OhmZone'){var b=document.querySelector('[data-oz-retention-title]');t=b?b.getAttribute('data-oz-retention-title'):'';}
+  return t||PAGE;
+}
+function recordRecent(){
+  if(!IS_TOOL||window.__ozEmbedMode)return; // embed 不记最近使用（Sam 门禁B-5）
+  var list=load('ohmzone-recent').filter(function(x){return x&&x.p!==PAGE;});
+  list.unshift({p:PAGE,t:pageTitle(),ts:Date.now()});
+  save('ohmzone-recent',list.slice(0,8));
+}
+function isFav(){return load('ohmzone-favorites').some(function(x){return x&&x.p===PAGE;});}
+function paintFav(btn){
+  var on=isFav();
+  btn.setAttribute('aria-pressed',on?'true':'false');
+  btn.textContent=(on?'\u2605 ':'\u2606 ')+(on?S.favRemove:S.favAdd);
+}
+function wireFav(){
+  var btn=document.querySelector('.oz-fav-btn');
+  if(!btn)return;
+  paintFav(btn);
+  btn.addEventListener('click',function(){
+    var list=load('ohmzone-favorites');
+    if(isFav()){list=list.filter(function(x){return x&&x.p!==PAGE;});}
+    else{list=list.filter(function(x){return x&&x.p!==PAGE;});list.unshift({p:PAGE,t:pageTitle(),ts:Date.now()});list=list.slice(0,24);}
+    save('ohmzone-favorites',list);
+    paintFav(btn);
+  });
+}
+function chip(item){
+  var a=document.createElement('a');
+  a.className='oz-ret-chip';
+  a.href=PREFIX+'/'+item.p;
+  a.textContent=item.t||item.p;
+  return a;
+}
+function renderHome(){
+  var root=document.querySelector('.oz-retention');
+  if(!root)return;
+  var favs=load('ohmzone-favorites').filter(function(x){return x&&x.p;});
+  var favSet={};favs.forEach(function(x){favSet[x.p]=1;});
+  var recents=load('ohmzone-recent').filter(function(x){return x&&x.p&&!favSet[x.p];});
+  var body=root.querySelector('.oz-ret-body');
+  body.textContent='';
+  if(!favs.length&&!recents.length){
+    var p=document.createElement('p');p.className='oz-ret-empty';p.textContent=S.empty;body.appendChild(p);
+  }
+  [[S.favorites,favs],[S.recent,recents]].forEach(function(pair){
+    if(!pair[1].length)return;
+    var g=document.createElement('div');g.className='oz-ret-group';
+    var h=document.createElement('h3');h.textContent=pair[0];g.appendChild(h);
+    var wrap=document.createElement('div');wrap.className='oz-ret-chips';
+    pair[1].forEach(function(x){wrap.appendChild(chip(x));});
+    g.appendChild(wrap);body.appendChild(g);
+  });
+  var clear=root.querySelector('.oz-ret-clear');
+  if(clear)clear.style.display=(favs.length||recents.length)?'':'none';
+}
+function wireHome(){
+  if(!IS_HOME)return;
+  renderHome();
+  var clear=document.querySelector('.oz-ret-clear');
+  if(clear)clear.addEventListener('click',function(){
+    save('ohmzone-favorites',[]);save('ohmzone-recent',[]);renderHome();
+  });
+  var deferred=null;
+  var installBtn=document.querySelector('.oz-ret-install');
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferred=e;
+    if(installBtn)installBtn.style.display='';
+  });
+  if(installBtn)installBtn.addEventListener('click',function(){
+    if(!deferred)return;
+    deferred.prompt();
+    if(deferred.userChoice)deferred.userChoice.then(function(){deferred=null;installBtn.style.display='none';});
+  });
+}
+function init(){recordRecent();wireFav();wireHome();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.__ozEmbedMode){ // embed 不注册 SW
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('/sw.js').catch(function(){});
+  });
+}
+}catch(e){}})();</script><script data-oz-read="">(function(){
+if(window.__ozRead)return;window.__ozRead=1;
+/* 深浅主题判定：body 背景亮度 */
+try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\d.]+/g);
+if(m){var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2]);if(L>150)document.documentElement.classList.add('oz-light');}}catch(e){}
+var ZH=/^zh/.test(document.documentElement.lang||'');
+var LIM=ZH?170:340, TARGET=ZH?120:260;
+var REF=/\b(?:(?:CEC|NEC|CSA|CCQ)\s+)?(?:Rule|règle|Table|Tableau|Article)\s+\d+(?:[-.]\d+)?(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\bCSA C22\.[12](?: No\. \d+)?(?![A-Za-z0-9])|\b(?:NFPA|IEEE|IEC|ASHRAE)\s+\d+(?:[-.]\d+)?(?:-\d{4})?(?![A-Za-z0-9])|\bUL\s+\d+[A-Z]?(?:\s+Table\s+\d+(?:\.\d+)?)?(?![A-Za-z0-9])|\bNEMA\s+[A-Z0-9][A-Z0-9-]*(?![A-Za-z0-9])|\b(?:CEC|NEC)\s+\d{2,3}[-.]\d+(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\b\d{3}\.\d+\([A-Z]\)(?:\(\d+\))?(?![A-Za-z0-9])|\b\d{2}-\d{3}(?:\(\d+\))?(?![A-Za-z0-9])|(?:规则|表)\s*\d+(?:[-.]\d+)?(?![A-Za-z0-9])/gi;
+var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,A:1,BUTTON:1,LABEL:1,OPTION:1,TEXTAREA:1,INPUT:1,SELECT:1,SVG:1};
+function highlight(root){
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentElement;while(p&&p!==root){if(SKIP[p.tagName]||p.classList.contains('oz-ref'))return NodeFilter.FILTER_REJECT;p=p.parentElement;}
+    return /\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    REF.lastIndex=0;if(!REF.test(n.nodeValue))return;REF.lastIndex=0;
+    var frag=document.createDocumentFragment(),last=0,mm;
+    while((mm=REF.exec(n.nodeValue))){
+      if(mm.index>last)frag.appendChild(document.createTextNode(n.nodeValue.slice(last,mm.index)));
+      var s=document.createElement('span');s.className='oz-ref';s.textContent=mm[0];frag.appendChild(s);
+      last=mm.index+mm[0].length;
+    }
+    if(last<n.nodeValue.length)frag.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+    n.parentNode.replaceChild(frag,n);
+  });
+}
+function sentences(t){
+  /* 保护小数/节号/缩写，避免误拆。缩写须护住内部每个点：
+     旧版只护末点，e.g. 的 e. 被拆成段尾「(e.」+新段「g. ...」（2026-12-24 汪达截图）。 */
+  var p=t.replace(/(\d)\.(\d)/g,'$1\u0001$2')
+    .replace(/\b(?:e\.g|i\.e|p\.\s?ex|p\.\s?ej|c\.-à-d|etc|vs|No|Fig|approx|Dr|Mr|Mrs|Ms|Mme|Mlle|et al|U\.S|a\.m|p\.m|min|max|ref|Sec|Art|Eq|Vol|pp|ed|Inc|Ltd|Co|St|Ave|dept|est|ca|cf|viz|resp|env|ex|ej|in|ft|lb|oz|gal|UL)\./gi,function(m){return m.replace(/\./g,'\u0001');})
+    .replace(/\b[A-ZÀ-Þ]\.\s+(?=[A-ZÀ-Þ])/g,function(m){return m.replace('.','\u0001');})
+    .replace(/\.\.\./g,'\u0001\u0001\u0001');
+  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\]]*\s*|[^.!?。！？;；]+$/g)||[p];
+  return parts.map(function(s){return s.replace(/\u0001/g,'.').trim();}).filter(Boolean);
+}
+function chunks(t){
+  var ss=sentences(t),out=[],cur='';
+  ss.forEach(function(s){
+    /* 续句守卫：小写开头或上句以缩写收尾时不另起段 */
+    var cont=cur&&(/^[a-zà-ÿ]/.test(s)||/(?:\b[A-Za-z]\.|\b(?:etc|vs|No|Fig|approx|ex|ej)\.)$/.test(cur));
+    if(cur&&!cont&&(cur.length+s.length+1)>TARGET){out.push(cur);cur=s;}
+    else cur=cur?cur+' '+s:s;
+  });
+  if(cur)out.push(cur);
+  return out;
+}
+var SEL='p,li,div.note,div.expl,div.footnote,div.disclaimer,div.top-disclaimer,div.code-note,div.oz-code-note,div.callout,div.hint,div.footer-note,blockquote';
+function process(root){
+  (root.querySelectorAll?root.querySelectorAll(SEL):[]).forEach(function(el){
+    if(el.dataset.ozRead||el.closest('table,nav,header,.oz-langbar'))return;
+    var t=(el.textContent||'').replace(/\s+/g,' ').trim();
+    if(!t)return;
+    /* 引用块：出处/依据类段落 */
+    if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)\s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
+      el.classList.add('oz-cite-block');
+    if(/^\(\d+\)/.test(t))el.classList.add('oz-sub1');
+    else if(/^\([a-z]\)/.test(t))el.classList.add('oz-sub2');
+    else if(/^\((?:i{1,3}|iv|v)\)/.test(t))el.classList.add('oz-sub3');
+    if(/^(Informational Note|Note informative|Nota informativa|信息性注释)/i.test(t))el.classList.add('oz-infonote');
+    var plainOnly=!el.querySelector(':scope > :not(br)');
+    if(t.length>LIM&&plainOnly&&!el.classList.contains('callout')){
+      var cs=chunks(t);
+      if(cs.length>1){
+        el.dataset.ozRead='split';
+        if(el.tagName==='LI'){
+          el.textContent='';
+          cs.forEach(function(c){var s=document.createElement('span');s.className='oz-split-in';s.textContent=c;el.appendChild(s);});
+        }else{
+          var frag=document.createDocumentFragment();
+          cs.forEach(function(c,i){
+            var n=el.cloneNode(false);
+            if(i)n.removeAttribute('id');
+            Array.from(n.attributes).forEach(function(a){if(a.name.indexOf('data-')===0)n.removeAttribute(a.name);});n.classList.remove('oz-cite-block');
+            n.classList.add('oz-split');n.dataset.ozRead='split';
+            n.textContent=c;if(i&&!ZH)frag.appendChild(document.createTextNode(' '));frag.appendChild(n);
+          });
+          if(el.classList.contains('oz-cite-block')){var w=document.createElement('div');w.className='oz-cite-block';w.appendChild(frag);el.replaceWith(w);}else el.replaceWith(frag);
+          return;
+        }
+      }
+    }
+    el.dataset.ozRead='1';
+  });
+  document.querySelectorAll(SEL).forEach(function(el){if(!el.closest('table,nav,header'))highlight(el);});
+  document.querySelectorAll('table').forEach(function(tb){
+    var cap=tb.querySelector('caption');
+    if(cap&&/^(Table|Tableau|Tabla|表)\s*\d/i.test(cap.textContent.trim()))tb.classList.add('oz-booktabs');
+  });
+}
+function run(){try{process(document);}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+var timer=null;
+new MutationObserver(function(ms){
+  var need=false;
+  ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&!(n.classList&&n.classList.contains('oz-ref')))need=true;});});
+  if(!need)return;clearTimeout(timer);timer=setTimeout(run,120);
+}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script><script data-oz-views-hit="worm-gear-calculator">(function(){try{if(new URLSearchParams(location.search).has('embed'))return;if(window.__ozEmbedMode)return;try{if(window.self!==window.top)return;}catch(e){return;}var slug="worm-gear-calculator";var k='oz-viewed:'+slug+':'+new Date().toISOString().slice(0,10);try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}function bump(val){try{var c=JSON.parse(localStorage.getItem('oz-card-counts-v2')||'null');if(!c||typeof c!=='object'||!c.data||typeof c.data!=='object'){if(typeof val!=='number')return;c={ts:Date.now(),data:{}};}var d=c.data[slug]||(c.data[slug]={});if(typeof val==='number')d.views=Math.max(typeof d.views==='number'?d.views:0,val);else if(typeof d.views==='number')d.views+=1;else return;c.ts=Date.now();localStorage.setItem('oz-card-counts-v2',JSON.stringify(c));try{var p=JSON.parse(localStorage.getItem('oz-views-pending')||'{}');if(typeof val==='number'&&val>=d.views)delete p[slug];else p[slug]={v:d.views,ts:Date.now()};localStorage.setItem('oz-views-pending',JSON.stringify(p));}catch(e){}}catch(e){}}bump();fetch('/api/hit?slug='+encodeURIComponent(slug)+'&kind=views',{method:'POST',cache:'no-store',keepalive:true}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&typeof j.value==='number')bump(j.value);else try{sessionStorage.removeItem(k);}catch(e){}}).catch(function(){try{sessionStorage.removeItem(k);}catch(e){}});}catch(e){}})();</script><script data-oz-embed-script="">(function(){if(window.__ozEmbedBound)return;window.__ozEmbedBound=1;
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+function init(){document.querySelectorAll('[data-oz-embed]').forEach(function(s){try{if(window.matchMedia&&window.matchMedia('(max-width:640px)').matches&&s.getAttribute('data-oz-embed-height')==='680'){s.setAttribute('data-oz-embed-height','520');s.querySelectorAll('[data-oz-embed-setheight]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-oz-embed-setheight')==='520'?'true':'false');});render(s);}}catch(e){}});}
+function render(s){var lang=s.getAttribute('data-oz-embed-lang')||'en';
+var h=s.getAttribute('data-oz-embed-height')||'680';
+var t=s.querySelector('[data-oz-embed-template="'+lang+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var pre=s.querySelector('[data-oz-embed-preview]');
+if(pre)pre.textContent=raw.split('__OZ_EMBED_HEIGHT__').join(h);}
+document.addEventListener('click',function(ev){
+var lb=ev.target&&ev.target.closest?ev.target.closest('[data-oz-embed-setlang]'):null;
+var hb=ev.target&&ev.target.closest?ev.target.closest('[data-oz-embed-setheight]'):null;
+var cb=ev.target&&ev.target.closest?ev.target.closest('[data-oz-embed-copy]'):null;
+var b=lb||hb||cb;if(!b)return;var s=b.closest('[data-oz-embed]');if(!s)return;
+if(lb){s.setAttribute('data-oz-embed-lang',lb.getAttribute('data-oz-embed-setlang'));
+s.querySelectorAll('[data-oz-embed-setlang]').forEach(function(x){x.setAttribute('aria-pressed',x===lb?'true':'false');});render(s);}
+if(hb){s.setAttribute('data-oz-embed-height',hb.getAttribute('data-oz-embed-setheight'));
+s.querySelectorAll('[data-oz-embed-setheight]').forEach(function(x){x.setAttribute('aria-pressed',x===hb?'true':'false');});render(s);}
+if(cb){var pre=s.querySelector('[data-oz-embed-preview]');var text=pre?pre.textContent:'';
+var st=s.querySelector('[data-oz-embed-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-embed-copied'):s.getAttribute('data-oz-embed-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));}});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();</script></body></html>
