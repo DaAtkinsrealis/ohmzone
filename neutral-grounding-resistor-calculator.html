@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><script data-oz-i18n-lang="">(function(){try{
+var m=location.pathname.match(/^\/(fr|zh|es)(\/|$)/);
+var q=new URLSearchParams(location.search).get('lang');
+var l=m?m[1]:((q&&['en','fr','zh','es'].indexOf(q)>=0)?q:'en');
+try{localStorage.setItem('ohmzone-lang',l);}catch(e){}
+var tag=(l==='zh'?'zh-CN':l);
+document.documentElement.lang=tag;
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.lang=tag;});
+if(l==='en')return;
+var fix=function(a){var h=a.getAttribute('href');if(!h||a.hasAttribute('data-oz-lang'))return;
+if(/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;
+var u;try{u=new URL(h,location.href);}catch(e){return;}
+if(u.origin!==location.origin)return;
+if(/^\/(fr|zh|es|api)\//.test(u.pathname)||u.pathname==='/admin-stats.html')return;
+var p=u.pathname;u.searchParams.delete('lang');
+if(p==='/'||p==='/index.html')p='/'+l+'/';
+else if(/\.html$/.test(p)||p.endsWith('/'))p='/'+l+p;
+else return;
+a.setAttribute('href',p+u.search+u.hash);};
+var run=function(){document.querySelectorAll('a[href]').forEach(fix);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if(window.MutationObserver){new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='A')fix(n);if(n.querySelectorAll)n.querySelectorAll('a[href]').forEach(fix);}});});}).observe(document.documentElement,{childList:true,subtree:true});}
+}catch(e){}})();</script><script data-oz-embed-guard="">(function(){try{if(!new URLSearchParams(location.search).has('embed'))return;document.documentElement.classList.add('oz-embed');window.__ozEmbedMode=1;
+/* sandbox 不给同源权限时 storage 访问抛 SecurityError：装内存 shim，
+   autosave/收藏等降级为会话内有效，页面不白屏、未守卫写入不抛错（Sam 门禁B-1） */
+['localStorage','sessionStorage'].forEach(function(k){try{window[k].getItem('__oz_probe__');}catch(e){var m={};var shim={getItem:function(x){return Object.prototype.hasOwnProperty.call(m,x)?m[x]:null;},setItem:function(x,v){m[x]=String(v);},removeItem:function(x){delete m[x];},clear:function(){m={};},key:function(i){return Object.keys(m)[i]||null;}};Object.defineProperty(shim,'length',{get:function(){return Object.keys(m).length;}});try{Object.defineProperty(window,k,{value:shim,configurable:true});}catch(e2){}}});
+}catch(e){}})();</script><script data-oz-skin-init="">(function(){try{var s=localStorage.getItem('ohmzone-skin');if(s==='graphite'||s==='lab')document.documentElement.setAttribute('data-oz-skin',s);}catch(e){}})();</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neutral Grounding Resistor (NGR) Sizing — OhmZone</title><meta name="description" content="Size a neutral grounding resistor: resistance, let-through current, charging-current check for high-resistance grounding, fault power, energy and time rating.">
+<link rel="canonical" href="https://www.ohmzone.space/neutral-grounding-resistor-calculator.html"><link rel="alternate" hreflang="en" href="https://www.ohmzone.space/neutral-grounding-resistor-calculator.html"><link rel="alternate" hreflang="fr" href="https://www.ohmzone.space/fr/neutral-grounding-resistor-calculator.html"><link rel="alternate" hreflang="zh-CN" href="https://www.ohmzone.space/zh/neutral-grounding-resistor-calculator.html"><link rel="alternate" hreflang="es" href="https://www.ohmzone.space/es/neutral-grounding-resistor-calculator.html"><link rel="alternate" hreflang="x-default" href="https://www.ohmzone.space/neutral-grounding-resistor-calculator.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OhmZone">
+<meta property="og:title" content="Neutral Grounding Resistor (NGR) Sizing — OhmZone"><meta property="og:description" content="Size a neutral grounding resistor: resistance, let-through current, charging-current check for high-resistance grounding, fault power, energy and time rating."><meta property="og:url" content="https://www.ohmzone.space/neutral-grounding-resistor-calculator.html"><meta property="og:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Neutral Grounding Resistor (NGR) Sizing — OhmZone"><meta name="twitter:description" content="Size a neutral grounding resistor: resistance, let-through current, charging-current check for high-resistance grounding, fault power, energy and time rating."><meta name="twitter:image" content="https://www.ohmzone.space/ohmzone-logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0a1728">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<script data-oz-insights-conditional="">(function(){if(window.__ozEmbedMode)return;var s=document.createElement('script');s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);})();</script>
+
+
+<script>/*seo-lang*/(function(){try{var l=new URLSearchParams(location.search).get('lang');if(l&&['en','fr','zh','es'].indexOf(l)>-1){localStorage.setItem('ohmzone-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':l;var c=document.querySelector('link[rel=canonical]');if(c&&l!=='en')c.href=c.href.split('?')[0]+'?lang='+l;window.addEventListener('load',function(){try{if(typeof setLang==='function')setLang(l);}catch(e){}});}}catch(e){}})();</script>
+<style>
+:root{--bg:#081522;--panel:#0e2233;--text:#d6dee8;--muted:#9db8cc;--accent:#7fc4e8;--ok:#3fb97f;--bad:#e06c5a;--border:#24455e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:20px 16px 48px}h1{font-size:30px;line-height:1.2;margin:8px 0}
+.sub{color:var(--muted);max-width:780px}.langs button{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:44px;margin-right:6px}
+.langs button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media(max-width:768px){.grid{grid-template-columns:1fr}}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+input,select{width:100%;min-height:44px;background:#0a1a29;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:16px}
+input:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--border);text-align:right}td:first-child,th:first-child{text-align:left}
+.big{overflow-wrap:anywhere;font-size:30px;font-weight:700;color:var(--accent);line-height:1.15}.rcap{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}#verdict strong{display:block;margin-top:6px}#sticky{display:none;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:768px){#sticky{display:block;position:sticky;bottom:0;background:var(--panel);border-top:2px solid var(--accent);padding:10px 16px;font-weight:700;color:var(--accent);text-align:center}}h2{font-size:22px;margin:4px 0 8px}@media(max-width:560px){h1{font-size:30px}}.ok{color:var(--ok)}.warn{color:#e8b34b}.bad{color:var(--bad)}.neutral{color:var(--muted)}.big,#sticky,td{font-variant-numeric:tabular-nums}.note{font-size:14px;color:var(--muted)}.formula p{margin:8px 0}
+svg{width:100%;max-width:860px;display:block;margin:auto;height:auto;background:#0a1a29;border:1px solid var(--border);border-radius:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* OhmZone site chrome (from parallel-key-calculator.html template) */
+body{font-family:'IBM Plex Sans',system-ui,sans-serif}
+a{color:#7fc4e8;text-decoration:none}a:hover{text-decoration:underline}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,17,25,.94);border-bottom:1px solid #233248;backdrop-filter:blur(6px)}
+.topnav-in{max-width:1120px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;color:#e7edf3}.brand span{color:#f2a93b}
+.navlinks{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.navlinks a{color:#a8b6c6;font-size:14px;padding:6px 12px;border-radius:16px;border:1px solid transparent}
+.navlinks a:hover{color:#e7edf3;text-decoration:none;border-color:#233248}
+.navlinks a.active{background:#f2a93b;color:#1a1000;font-weight:700}
+.lang-switch{display:flex;background:#0f2036;border:1px solid #2f5678;border-radius:16px;padding:3px}
+.lang-switch button, .lang-switch a {border:none;background:transparent;color:#a8b6c6;padding:4px 12px;border-radius:13px;cursor:pointer;font:inherit;font-size:14px;min-height:36px}
+.lang-switch button.active, .lang-switch a.active {background:#f2a93b;color:#1a1000;font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 22px 90px}
+.crumb{font-family:monospace;font-size:12px;color:#a8b6c6;text-transform:uppercase;letter-spacing:.08em}
+h1{font-family:'Space Grotesk',sans-serif}h2{font-family:'Space Grotesk',sans-serif}
+.related{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.related a{border:1px solid #2b3f5c;border-radius:18px;padding:7px 14px;font-size:14px;color:#cfe0ef;background:#0e2233}
+.related a:hover{border-color:#f2a93b;text-decoration:none}
+.disclaimer{font-family:monospace;font-size:12px;color:#a8b6c6;border-left:2px solid #8a672a;padding:9px 13px;background:#0f1826;border-radius:0 8px 8px 0;margin-top:22px}
+.note-rel{color:#a8b6c6;font-size:14px}
+</style><style id="skin-a">
+:root{--bg:#FAF9F6!important;--canvas:#FAF9F6!important;--panel:#FFFFFF!important;--panel-2:#F1EFE8!important;--inset:#F1EFE8!important;--input:#FFFFFF!important;--line:#D8D3C6!important;--line-soft:#D8D3C6!important;--border:#D8D3C6!important;--accent:#2456A6!important;--text:#1C1E22!important;--text-2:#33363C!important;--text2:#33363C!important;--text3:#5F646C!important;--muted:#5F646C!important;--ok:#2E7D4F!important;--bad:#B3261E!important;--warn:#9A6206!important}
+body{background:#FAF9F6!important;color:#1C1E22!important;font-family:Inter,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif!important}
+a{color:#2456A6!important}.card,section.card{background:#FFF!important;border:1px solid #D8D3C6!important;border-radius:8px!important;box-shadow:none!important}
+input,select{background:#FFF!important;color:#1C1E22!important;border:1px solid #B4AC99!important;border-radius:6px!important}
+table td,table th{border-color:#D8D3C6!important}.big,#sticky{color:#2456A6!important}
+button{border-radius:6px!important;box-shadow:none!important}
+svg text{fill:#1C1E22!important}svg text[fill="#e8b34b"]{fill:#9A6206!important}svg [fill="#0e2233"]{fill:#F1EFE8!important}
+svg [stroke="#d6dee8"],svg [stroke="#9db8cc"]{stroke:#5F646C!important}svg [stroke="#7fc4e8"]{stroke:#2456A6!important}svg [stroke="#e8b34b"]{stroke:#9A6206!important}
+svg g[style*="stroke:#0B0E13"]{stroke:#FFFFFF!important}
+nav{background:#FFFFFF!important;border-bottom:1px solid #D8D3C6!important}
+.diagram{background:#FFFFFF!important;border:1px solid #D8D3C6!important;box-shadow:none!important}
+.diagram svg text{stroke:#FFFFFF!important}
+.res-card{background:#FFFFFF!important;border:1px solid #D8D3C6!important;box-shadow:none!important}
+a:hover{color:#1B4486!important}
+input:focus,select:focus{outline:2px solid #2456A6!important;outline-offset:1px}
+.big{color:#B45309!important}
+svg{background:#FFFFFF!important;border-color:#D8D3C6!important}
+</style>
+<style id="svg-scroll-20261228">
+/* Mobile diagram scroll: keep SVG labels legible (design std min 600px) instead of shrinking to ~346px */
+.oz-diagram-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.wrap{min-width:0}
+@media (max-width:700px){.oz-diagram-scroll>svg{min-width:600px;max-width:none}}
+</style><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><style data-oz-i18n-style="">.lang-switch a{text-decoration:none;display:inline-block}.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-lang-select{background:#0f2036;color:#d6dee8;border:1px solid #2f5678;border-radius:14px;padding:6px 28px 6px 12px;font-size:14px;min-height:36px;cursor:pointer;max-width:46vw}.oz-lang-select:focus-visible{outline:2px solid #5ec8c0;outline-offset:2px}.oz-lang-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}body{position:relative}.oz-back{position:absolute!important;top:10px;left:12px;z-index:999;font-family:monospace;font-size:11px;color:#8fa8c2;background:rgba(10,23,40,.92);border:1px solid #234261;border-radius:14px;padding:6px 12px;text-decoration:none;white-space:nowrap}.oz-langbar{position:absolute!important;top:10px;right:12px;z-index:999;background:rgba(15,32,54,.92);border:1px solid #2f5678;border-radius:16px;padding:3px;white-space:nowrap}body.oz-navpad{padding-top:54px!important}svg,img,canvas{max-width:100%}svg{height:auto}@media(max-width:760px){.oz-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}button,input,select{min-height:36px}}</style><style data-oz-links-style="">.oz-links{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:20px auto;padding:14px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit;line-height:1.7}.oz-links h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-links p{margin:0;overflow-wrap:break-word}.oz-links a{text-underline-offset:2px}nav.seo-related[data-oz-similar]{box-sizing:border-box;max-width:min(1040px,calc(100% - 32px));margin:24px auto;padding:16px 22px;border-top:1px solid rgba(148,178,209,.25);line-height:1.9}nav.seo-related[data-oz-similar] h2{font-size:16px;margin:0 0 8px}nav.seo-related[data-oz-similar] ul{margin:0;padding-left:18px}@media print{.oz-links{display:none}}</style><style data-oz-updated-style="">.oz-updated{font-size:.85em;opacity:.75;margin:4px 0 10px}</style><style data-oz-cite-style="">.oz-cite{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-cite h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-cite p{margin:0 0 12px;opacity:.85}.oz-cite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.oz-cite button{font:inherit;cursor:pointer;min-height:44px;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-cite button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-cite button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-cite pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.oz-cite .oz-cite-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}@media print{.oz-cite button{display:none}}</style><script type="application/ld+json" data-oz-structured="software">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Neutral Grounding Resistor (NGR) Sizing","description":"Size a neutral grounding resistor: resistance, let-through current, charging-current check for high-resistance grounding, fault power, energy and time rating.","abstract":"Size a neutral grounding resistor: resistance, let-through current, charging-current check for high-resistance grounding, fault power, energy and time rating.","url":"https://www.ohmzone.space/neutral-grounding-resistor-calculator.html","inLanguage":"en","applicationCategory":"EngineeringApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"OhmZone","url":"https://www.ohmzone.space/"},"creditText":"OhmZone","dateModified":"2026-12-28"}</script><style data-oz-structured-style="">.oz-conclusion{font-size:1.02em;line-height:1.55;margin:6px 0 14px;opacity:.94;max-width:1100px}</style><link rel="apple-touch-icon" href="/icon-180.png"><style data-oz-retention-style="">
+.oz-favbar{margin:10px 0 4px}
+.oz-fav-btn{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-fav-btn:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
+.oz-fav-btn[aria-pressed="true"]{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
+.oz-fav-btn:focus-visible,.oz-ret-chip:focus-visible,.oz-ret-clear:focus-visible,.oz-ret-install:focus-visible{outline:2px solid var(--bus,var(--accent,#5ec8c0));outline-offset:2px}
+.oz-retention{margin:36px 0 0;border-top:1px solid var(--panel-border,var(--line,#22344E));padding-top:20px;font-family:'Inter',sans-serif}
+.oz-retention h2{font-size:17px;margin:0 0 4px;color:var(--text-primary,var(--text,#EAF0F7))}
+.oz-ret-group{margin:14px 0 0}
+.oz-ret-group h3{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary,var(--muted,#a8b6c6));margin:0 0 8px}
+.oz-ret-chips{display:flex;flex-wrap:wrap;gap:8px}
+.oz-ret-chip{font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:var(--panel,#111B2C);border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:7px 14px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-chip:hover{color:var(--text-primary,var(--text,#EAF0F7));border-color:var(--panel-border-hover,var(--accent,#5ec8c0))}
+.oz-ret-empty{font-size:13px;color:var(--text-secondary,var(--text-2,#d6dee8));line-height:1.6;margin:8px 0 0;max-width:720px;overflow-wrap:break-word}
+.oz-ret-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.oz-ret-clear,.oz-ret-install{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--text-secondary,var(--text-2,#d6dee8));background:none;border:1px solid var(--panel-border,var(--line,#22344E));border-radius:20px;padding:6px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.oz-ret-install{color:var(--bus,var(--accent,#5ec8c0));border-color:var(--bus,var(--accent,#5ec8c0))}
+@media (max-width:680px){.oz-fav-btn,.oz-ret-chip{font-size:12px;padding:6px 12px}}
+</style><style data-oz-read-style="">a:where(:link){color:#0b5fa5}a:where(:visited){color:#0b4f7a}a:where(:hover){color:#084a7d;text-decoration:underline;text-underline-offset:2px}a:where(:active){color:#0e6b6b}a:where(:focus-visible){outline:2px solid #0b5fa5;outline-offset:2px;border-radius:2px}.oz-links a:link,nav.seo-related a:link,.oz-cite a:link{color:#0b5fa5}.oz-links a:visited,nav.seo-related a:visited,.oz-cite a:visited{color:#0b4f7a}.oz-links a:hover,nav.seo-related a:hover,.oz-cite a:hover{color:#084a7d;text-decoration:underline;text-underline-offset:2px}::selection{background:#cfe6f5;color:#102a43}input::placeholder,textarea::placeholder{color:#5a6b7c;opacity:1}html{scrollbar-color:#9db8cc #eef3f7}:where(button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #0b5fa5;outline-offset:2px}@media print{a:link,a:visited{color:#0b4f7a}}.oz-ref{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:1em;font-weight:700;color:#9fd0ff;white-space:nowrap}html.oz-light .oz-ref{color:#0b4f7a}.oz-cite-block{font-family:"Source Serif 4",Charter,"Bitstream Charter",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-size:.97em;line-height:1.6;color:#d6dee8;background:#171e29;border:1px solid #2b3a4d;border-left:3px solid #5ea8d3;padding:12px 16px;border-radius:2px;text-align:left;hyphens:none}html.oz-light .oz-cite-block{color:#1f2937;background:#fbfaf7;border-color:#d8d2c4;border-left-color:#0b5fa5}.oz-cite-block p,.oz-cite-block li{line-height:1.6;text-align:left}.oz-split,li>.oz-split-in{text-align:left}.oz-cite-block .oz-hang{padding-left:1.6em;text-indent:-1.6em}.oz-cite-block .oz-sub1{padding-left:1.6em}.oz-cite-block .oz-sub2{padding-left:3.2em}.oz-cite-block .oz-sub3{padding-left:4.8em}.oz-infonote{font-style:italic;font-size:.92em}.oz-cite-block table,table.oz-booktabs{border-collapse:collapse;border-top:2px solid currentColor;border-bottom:2px solid currentColor;background:transparent}.oz-cite-block th,table.oz-booktabs th{border-bottom:1px solid currentColor;font-weight:700;text-align:left;padding:4px 8px;background:transparent}.oz-cite-block td,table.oz-booktabs td{border:none;padding:3px 8px;background:transparent}.oz-cite-block caption,table.oz-booktabs caption{font-weight:700;text-align:left;padding:4px 0;caption-side:top}@media(max-width:760px){.oz-cite-block{text-align:left;hyphens:none}}.oz-split{line-height:1.68!important}.oz-split{border:none!important;background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}.oz-split+.oz-split{margin-top:max(.6em,10px)!important}main p,main li,article p,article li,section p,section li{line-height:1.68}li>.oz-split-in{display:block;line-height:1.68}li>.oz-split-in+.oz-split-in{margin-top:.5em}@media(max-width:760px){.oz-cite-block{padding:8px 10px}}@media print{.oz-ref{background:none;border:none;padding:0}}</style><style data-oz-type-style="">
+/* OhmZone type+color tokens 2026-12-24 — 30/22/18/16/14/12, one ladder only */
+:root{
+ --oz-fs-display:30px;--oz-fs-section:22px;--oz-fs-card:18px;
+ --oz-fs-body:16px;--oz-fs-label:14px;--oz-fs-small:12px;
+ --oz-font-sans:'Inter','IBM Plex Sans',system-ui,-apple-system,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+ --oz-font-display:'Space Grotesk','Inter','IBM Plex Sans',system-ui,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+ --oz-font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Noto Sans SC','Microsoft YaHei',monospace;
+ --oz-c-bg:#10151d;--oz-c-panel:#161e29;--oz-c-panel2:#1b2534;--oz-c-border:#2c3a4d;
+ --oz-c-title:#f2f5fa;--oz-c-body:#d6dee8;--oz-c-secondary:#a8b6c6;--oz-c-weak:#8fa3b8;
+ --oz-c-link:#7fc4e8;--oz-c-visited:#9db8cc;--oz-c-accent:#5ec8c0;--oz-c-warm:#d9b380;
+ --oz-c-ok:#7fd8a4;--oz-c-warn:#f2c94c;--oz-c-danger:#f08a80;--oz-c-value:#f2f5fa;
+ --oz-c-input-bg:#0d131c;--oz-c-chip-bg:#1b2534;--oz-c-chip-on:#5ec8c0;--oz-c-on-accent:#0b2b28;
+ --oz-svg-line:#7fc4e8;--oz-svg-fill:#1b2534;--oz-svg-label:#a8b6c6;--oz-svg-value:#f2f5fa;--oz-svg-tag:#f2f5fa;
+}
+body{font-size:var(--oz-fs-body);line-height:1.6;text-align:left;font-variant-numeric:tabular-nums}
+h1{font-size:var(--oz-fs-display);line-height:1.15}
+h2{font-size:var(--oz-fs-section);line-height:1.25}
+h3{font-size:var(--oz-fs-card);line-height:1.35}
+input,select,textarea{font-size:var(--oz-fs-body)}
+small,.field-hint,footer{font-size:var(--oz-fs-small)}
+.sld-tag{font-size:17px}.sld-value{font-size:14px}.sld-label{font-size:12px}
+.diagram-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.diagram-wrap svg{min-width:600px}}
+@media(max-width:560px){:root{--oz-fs-display:26px;--oz-fs-section:20px}input,select,textarea{font-size:16px}}
+</style><style data-oz-design="">/* OhmZone color tokens — definition fragment, 2026-12-24 (小影)
+   Status: local definition only, NOT pushed, not yet wired into the site.
+   Pair with type scale 30/22/18/16/14/12. No purple, no neon, no pure #000/#fff text.
+   Contrast verified by contrast-check.py in this folder (111 pairs, 0 FAIL).
+   Usage: dark is default (:root). Light pages add data-theme="light" on <html>.
+   Print forces the light/print palette. Inline SVG should use these vars
+   (fill="var(--oz-c-svg-line)" etc.) so diagrams follow the theme. */
+
+:root {
+  color-scheme: dark;
+
+  /* surfaces */
+  --oz-c-bg: #10151d;               /* page background */
+  --oz-c-panel: #171e29;            /* card / panel */
+  --oz-c-panel-hover: #1c2533;      /* card hover, raised row */
+  --oz-c-inset: #131a24;            /* inset well, code block, table stripe */
+  --oz-c-input-bg: #0d1219;         /* input / select / textarea */
+  --oz-c-border: #2a3545;           /* decorative divider / card outline */
+  --oz-c-border-strong: #3a4a5f;    /* emphasised outline, scrollbar thumb */
+  --oz-c-control-border: #5a6f87;   /* input/button/chip boundary (>=3:1) */
+
+  /* text */
+  --oz-c-text: #d6dee8;             /* body 16px — 13.49:1 on bg (AAA) */
+  --oz-c-text-secondary: #a8b6c6;   /* captions, table cells — 8.87:1 */
+  --oz-c-text-muted: #93a5ba;       /* footnotes, meta — 7.26:1, never body */
+  --oz-c-heading: #f2f5fa;          /* 30/22/18 titles — 16.75:1 */
+  --oz-c-accent: #5ec8c0;           /* soft teal: key result, active, brand mark */
+  --oz-c-category-heat: #d9b380;    /* thermal category eyebrow only */
+
+  /* links — visited is grey-blue, NEVER browser-default purple */
+  --oz-c-link: #7fc4e8;
+  --oz-c-link-visited: #9db8cc;
+  --oz-c-link-hover: #a5dcf5;
+  --oz-c-link-active: #5ec8c0;
+  --oz-c-focus: #7fc4e8;
+
+  /* quote / standards citation */
+  --oz-c-quote-text: #9fd0ff;
+  --oz-c-quote-label: #7fc4e8;
+  --oz-c-quote-bg: #16222e;
+
+  /* status — text + tinted bg pairs, always with icon/word, never color alone */
+  --oz-c-success: #7ed3a0;  --oz-c-success-bg: #14291e;
+  --oz-c-warning: #f5c97b;  --oz-c-warning-bg: #2b2210;
+  --oz-c-danger: #f2a0a0;   --oz-c-danger-bg: #2e1a1a;
+  --oz-c-info: #7fc4e8;     --oz-c-info-bg: #16222e;
+
+  /* numeric */
+  --oz-c-value: #f2f5fa;            /* result / input value (tabular-nums) */
+  --oz-c-value-accent: #5ec8c0;     /* the one key result per card */
+  --oz-c-unit: #a8b6c6;             /* unit, one type step smaller than value */
+
+  /* form states */
+  --oz-c-placeholder: #8fa3b8;      /* 7.25:1 on input-bg */
+  --oz-c-disabled-text: #7a8ba0;
+  --oz-c-disabled-bg: #1a232f;
+
+  /* buttons */
+  --oz-c-btn-primary-bg: #5ec8c0;
+  --oz-c-btn-primary-bg-hover: #7ad6cf;
+  --oz-c-btn-primary-bg-active: #4ab5ac;
+  --oz-c-btn-primary-text: #0a2226;
+  --oz-c-btn-secondary-bg: #1a232f;
+  --oz-c-btn-secondary-bg-hover: #222e3e;
+  --oz-c-btn-secondary-text: #d6dee8;
+
+  /* chips / segmented */
+  --oz-c-chip-bg: #1a232f;
+  --oz-c-chip-text: #a8b6c6;
+  --oz-c-chip-selected-bg: #173a3d;
+  --oz-c-chip-selected-text: #a5e8e2;
+  --oz-c-chip-selected-border: #5ec8c0;
+
+  /* selection */
+  --oz-c-selection-bg: #1d4e6b;
+  --oz-c-selection-text: #f2f5fa;
+
+  /* SVG diagrams */
+  --oz-c-svg-bg: #121922;
+  --oz-c-svg-line: #c7d3e0;         /* main stroke / conductor / axis */
+  --oz-c-svg-line-secondary: #8fa3b8;
+  --oz-c-svg-grid: #2a3545;         /* decorative gridlines only */
+  --oz-c-svg-fill: #1c2735;         /* equipment / box fill */
+  --oz-c-svg-fill-accent: #173a3d;  /* highlighted equipment */
+  --oz-c-svg-fill-warm: #2b2210;    /* heat / warning zone */
+  --oz-c-svg-label: #a8b6c6;
+  --oz-c-svg-tag: #d6dee8;
+  --oz-c-svg-value: #f2f5fa;
+  --oz-c-svg-series-1: #5ec8c0;     /* teal  — solid */
+  --oz-c-svg-series-2: #7fc4e8;     /* blue  — dashed */
+  --oz-c-svg-series-3: #d9b380;     /* sand  — dotted */
+  --oz-c-svg-series-4: #e8a87c;     /* apricot — dash-dot */
+  --oz-c-svg-series-5: #7ed3a0;     /* green — solid + marker */
+  --oz-c-svg-series-6: #c7d3e0;     /* grey  — dashed + marker */
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --oz-c-bg: #f7f8fa;
+  --oz-c-panel: #ffffff;
+  --oz-c-panel-hover: #f1f5f9;
+  --oz-c-inset: #eef2f6;
+  --oz-c-input-bg: #ffffff;
+  --oz-c-border: #cbd5e1;
+  --oz-c-border-strong: #94a3b8;
+  --oz-c-control-border: #64748b;
+
+  --oz-c-text: #1f2937;             /* 13.81:1 on bg (AAA) */
+  --oz-c-text-secondary: #4b5563;   /* 7.11:1 */
+  --oz-c-text-muted: #5a6b7c;       /* 5.16:1 */
+  --oz-c-heading: #111827;
+  --oz-c-accent: #0f766e;
+  --oz-c-category-heat: #b45309;
+
+  --oz-c-link: #0b5fa5;
+  --oz-c-link-visited: #0b4f7a;
+  --oz-c-link-hover: #084a7d;
+  --oz-c-link-active: #0e7490;
+  --oz-c-focus: #0b5fa5;
+
+  --oz-c-quote-text: #0b4f7a;
+  --oz-c-quote-label: #0b4f7a;
+  --oz-c-quote-bg: #eef4f8;
+
+  --oz-c-success: #166534;  --oz-c-success-bg: #dcfce7;
+  --oz-c-warning: #92400e;  --oz-c-warning-bg: #fef3c7;
+  --oz-c-danger: #991b1b;   --oz-c-danger-bg: #fee2e2;
+  --oz-c-info: #0b5fa5;     --oz-c-info-bg: #e0f2fe;
+
+  --oz-c-value: #111827;
+  --oz-c-value-accent: #0f766e;
+  --oz-c-unit: #4b5563;
+
+  --oz-c-placeholder: #5a6b7c;
+  --oz-c-disabled-text: #7a8ba0;
+  --oz-c-disabled-bg: #eef2f6;
+
+  --oz-c-btn-primary-bg: #0f766e;
+  --oz-c-btn-primary-bg-hover: #115e59;
+  --oz-c-btn-primary-bg-active: #115e59;
+  --oz-c-btn-primary-text: #ffffff;
+  --oz-c-btn-secondary-bg: #eef2f6;
+  --oz-c-btn-secondary-bg-hover: #e2e8f0;
+  --oz-c-btn-secondary-text: #1f2937;
+
+  --oz-c-chip-bg: #eef2f6;
+  --oz-c-chip-text: #4b5563;
+  --oz-c-chip-selected-bg: #d7f0ec;
+  --oz-c-chip-selected-text: #0f4c4c;
+  --oz-c-chip-selected-border: #0f766e;
+
+  --oz-c-selection-bg: #cfe6f5;
+  --oz-c-selection-text: #102a43;
+
+  --oz-c-svg-bg: #ffffff;
+  --oz-c-svg-line: #334155;
+  --oz-c-svg-line-secondary: #64748b;
+  --oz-c-svg-grid: #e2e8f0;
+  --oz-c-svg-fill: #eef2f6;
+  --oz-c-svg-fill-accent: #d7f0ec;
+  --oz-c-svg-fill-warm: #fef3c7;
+  --oz-c-svg-label: #4b5563;
+  --oz-c-svg-tag: #1f2937;
+  --oz-c-svg-value: #111827;
+  --oz-c-svg-series-1: #0f766e;
+  --oz-c-svg-series-2: #0b5fa5;
+  --oz-c-svg-series-3: #b45309;
+  --oz-c-svg-series-4: #c2410c;
+  --oz-c-svg-series-5: #166534;
+  --oz-c-svg-series-6: #475569;
+}
+
+/* Base rules that must ship with the tokens (browser-default purple lesson,
+   2026-12-24): every link state, selection, placeholder, focus ring. */
+a:where(:link) { color: var(--oz-c-link); }
+a:where(:visited) { color: var(--oz-c-link-visited); }
+a:where(:hover) { color: var(--oz-c-link-hover); text-decoration: underline; }
+a:where(:active) { color: var(--oz-c-link-active); }
+::selection { background: var(--oz-c-selection-bg); color: var(--oz-c-selection-text); }
+::placeholder { color: var(--oz-c-placeholder); opacity: 1; }
+:focus-visible { outline: 2px solid var(--oz-c-focus); outline-offset: 2px; }
+:disabled { color: var(--oz-c-disabled-text); background: var(--oz-c-disabled-bg); }
+
+/* Print: force light palette, white paper, no dark fills. */
+@media print {
+  :root {
+    --oz-c-bg: #ffffff;
+    --oz-c-panel: #ffffff;
+    --oz-c-panel-hover: #ffffff;
+    --oz-c-inset: #ffffff;
+    --oz-c-input-bg: #ffffff;
+    --oz-c-border: #64748b;
+    --oz-c-border-strong: #64748b;
+    --oz-c-control-border: #64748b;
+    --oz-c-text: #111827;
+    --oz-c-text-secondary: #374151;
+    --oz-c-text-muted: #374151;
+    --oz-c-heading: #111827;
+    --oz-c-accent: #0f766e;
+    --oz-c-link: #0b4f7a;
+    --oz-c-link-visited: #0b4f7a;
+    --oz-c-quote-text: #0b4f7a;
+    --oz-c-quote-bg: #ffffff;
+    --oz-c-success-bg: #ffffff;
+    --oz-c-warning-bg: #ffffff;
+    --oz-c-danger-bg: #ffffff;
+    --oz-c-info-bg: #ffffff;
+    --oz-c-value: #111827;
+    --oz-c-value-accent: #0f766e;
+    --oz-c-unit: #374151;
+    --oz-c-svg-bg: #ffffff;
+    --oz-c-svg-line: #334155;
+    --oz-c-svg-line-secondary: #64748b;
+    --oz-c-svg-grid: #cbd5e1;
+    --oz-c-svg-fill: #ffffff;
+    --oz-c-svg-fill-accent: #ffffff;
+    --oz-c-svg-fill-warm: #ffffff;
+    --oz-c-svg-label: #374151;
+    --oz-c-svg-tag: #111827;
+    --oz-c-svg-value: #111827;
+    --oz-c-svg-series-1: #0f766e;
+    --oz-c-svg-series-2: #0b5fa5;
+    --oz-c-svg-series-3: #b45309;
+    --oz-c-svg-series-4: #c2410c;
+    --oz-c-svg-series-5: #166534;
+    --oz-c-svg-series-6: #475569;
+  }
+  a { text-decoration: underline; }
+}
+
+/* OhmZone 双端阅读模板 token（2026-12-24 定稿，本地未推送）
+   断点只许 1024/768/480；字号 30/22/18/16/14/12，手机 26/20/18/16/14/12 */
+:root{
+  --oz-max:1120px; --oz-read:720px; --oz-lede:680px; --oz-list-max:960px;
+  --oz-pad-x:32px; --oz-pad-top:40px; --oz-pad-bottom:80px;
+  --oz-gap-section:48px; --oz-gap-col:32px; --oz-card-pad:24px; --oz-row-gap:16px;
+  --oz-fs-display:30px; --oz-fs-section:22px; --oz-fs-card:18px;
+  --oz-fs-body:16px; --oz-fs-label:14px; --oz-fs-small:12px;
+  --oz-lh-body:1.65; --oz-lh-title:1.25; --oz-lh-table:1.45;
+  --oz-r-card:16px; --oz-r-control:12px; --oz-r-chip:10px; --oz-r-pill:999px;
+  --oz-nav-h:64px; --oz-input-h:48px; --oz-btn-h:48px; --oz-touch:44px;
+  --oz-rail:64px; --oz-scroll-margin:80px;
+}
+.oz-wrap{max-width:var(--oz-max);margin:0 auto;padding:var(--oz-pad-top) var(--oz-pad-x) var(--oz-pad-bottom)}
+.oz-read{max-width:var(--oz-read)} .oz-lede{max-width:var(--oz-lede)}
+.oz-cols{display:grid;grid-template-columns:minmax(360px,5fr) minmax(400px,6fr);gap:var(--oz-gap-col);align-items:start}
+.oz-result-col{position:sticky;top:88px}
+.oz-field{display:grid;grid-template-columns:180px 1fr 72px;gap:12px;align-items:center;margin-bottom:var(--oz-row-gap)}
+.oz-field .oz-unit{white-space:nowrap}
+.oz-btn-primary{height:var(--oz-btn-h);min-width:var(--oz-touch)}
+.oz-table-scroll{overflow-x:auto} .oz-table-scroll table{min-width:640px;font-size:14px;line-height:var(--oz-lh-table)}
+.oz-svg-scroll{overflow-x:auto;padding:20px}
+.oz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.oz-rowcard{display:flex;gap:14px;max-width:var(--oz-list-max)}
+.oz-rail{flex:none;width:var(--oz-rail)} .oz-rail button{width:var(--oz-rail);height:44px}
+
+@media (max-width:1024px){
+  :root{--oz-pad-x:24px;--oz-gap-section:40px;--oz-card-pad:20px;--oz-scroll-margin:76px}
+  .oz-cols{grid-template-columns:1fr} .oz-result-col{position:static}
+  .oz-nav-links{display:none} /* 汉堡抽屉 min(320px,85vw)，条目 52px */
+}
+@media (max-width:768px){
+  :root{--oz-pad-x:20px;--oz-gap-section:32px;--oz-card-pad:16px;--oz-rail:56px;
+        --oz-fs-display:26px;--oz-fs-section:20px;--oz-nav-h:56px;--oz-scroll-margin:72px}
+  .oz-field{grid-template-columns:1fr} /* 标签上置 */
+  .oz-grid{grid-template-columns:1fr}
+  .oz-svg-scroll{padding:12px} .oz-svg-scroll svg{width:max(600px,100%)}
+  .oz-btn-primary{width:100%;height:52px}
+}
+@media (max-width:480px){
+  :root{--oz-pad-x:16px;--oz-pad-top:20px;--oz-pad-bottom:56px}
+}
+/* safe global guards */
+img,svg{max-width:100%}table{border-collapse:collapse}
+
+/* A+ 工程图纸白底全站皮肤 2026-12-28 汪达定: 适用全部80工具.
+   小影+Sam共识色值, 对比度实测AA. 覆盖各页内联深色变量+外壳. */
+:root{color-scheme:light!important;
+--bg:#FAF9F6!important;--bg2:#FAF9F6!important;--bg-deep:#F1EFE8!important;--bg-void:#FAF9F6!important;
+--canvas:#FAF9F6!important;--paper:#FAF9F6!important;--panel:#FFFFFF!important;--panel-2:#F1EFE8!important;
+--panel-soft:#F1EFE8!important;--paper-card:#FFFFFF!important;--bg-panel:#FFFFFF!important;--bg-panel-raised:#F1EFE8!important;
+--inset:#F1EFE8!important;--input:#FFFFFF!important;--bg-input:#FFFFFF!important;
+--line:#D8D3C6!important;--line-soft:#E4DFD2!important;--line-hover:#B4AC99!important;--border:#D8D3C6!important;
+--panel-border:#D8D3C6!important;--panel-border-hover:#B4AC99!important;--grid-line:rgba(95,100,108,.10)!important;
+--text:#1C1E22!important;--text-2:#33363C!important;--text2:#33363C!important;--text3:#5F646C!important;
+--ink:#1C1E22!important;--ink-soft:#33363C!important;--ink-dim:#5F646C!important;--ink-faint:#5F646C!important;
+--muted:#5F646C!important;--muted-2:#5F646C!important;--dim:#5F646C!important;
+--accent:#2456A6!important;--bus:#2456A6!important;--bus-glow:rgba(36,86,166,.18)!important;--trace:#2456A6!important;
+--trace-soft:#E3EAF4!important;--blue:#2456A6!important;--blue-soft:#E3EAF4!important;--teal:#2456A6!important;
+--amber:#9A6206!important;--gold:#9A6206!important;--copper:#B45309!important;--copper-bright:#B45309!important;
+--copper-soft:#B45309!important;--copper-tint:#F6E9DC!important;--cat:#5F646C!important;
+--ok:#2E7D4F!important;--pass:#2E7D4F!important;--good:#2E7D4F!important;--live:#2E7D4F!important;
+--warn:#9A6206!important;--warn-soft:#F6ECD4!important;--bad:#B3261E!important;--fail:#B3261E!important;
+--alarm:#B3261E!important;--alarm-soft:#F8E3E1!important;--danger:#B3261E!important;--red:#B3261E!important;
+--navy-950:#1B4486!important;--navy-900:#2456A6!important;--navy-800:#2456A6!important;--navy-700:#5F646C!important;
+--aluminum:#5F646C!important;
+--oz-c-bg:#FAF9F6!important;--oz-c-panel:#FFFFFF!important;--oz-c-panel-hover:#F1EFE8!important;--oz-c-inset:#F1EFE8!important;
+--oz-c-input-bg:#FFFFFF!important;--oz-c-border:#D8D3C6!important;--oz-c-border-strong:#B4AC99!important;--oz-c-control-border:#B4AC99!important;
+--oz-c-text:#1C1E22!important;--oz-c-text-secondary:#33363C!important;--oz-c-text-muted:#5F646C!important;--oz-c-heading:#1C1E22!important;
+--oz-c-accent:#2456A6!important;--oz-c-category-heat:#B45309!important;--oz-c-link:#2456A6!important;--oz-c-link-visited:#1B4486!important;
+--oz-c-link-hover:#1B4486!important;--oz-c-link-active:#B45309!important;--oz-c-focus:#2456A6!important;
+--oz-c-quote-text:#1B4486!important;--oz-c-quote-label:#2456A6!important;--oz-c-quote-bg:#F1EFE8!important;
+--oz-c-success:#2E7D4F!important;--oz-c-success-bg:#E4F0E8!important;--oz-c-warning:#9A6206!important;--oz-c-warning-bg:#F6ECD4!important;
+--oz-c-danger:#B3261E!important;--oz-c-danger-bg:#F8E3E1!important;--oz-c-info:#2456A6!important;--oz-c-info-bg:#E3EAF4!important;
+--oz-c-value:#1C1E22!important;--oz-c-value-accent:#B45309!important;--oz-c-unit:#5F646C!important;
+--oz-c-placeholder:#5F646C!important;--oz-c-disabled-text:#5F646C!important;--oz-c-disabled-bg:#F1EFE8!important;
+--oz-c-btn-primary-bg:#2456A6!important;--oz-c-btn-primary-bg-hover:#1B4486!important;--oz-c-btn-primary-bg-active:#1B4486!important;
+--oz-c-btn-primary-text:#FFFFFF!important;--oz-c-btn-secondary-bg:#F1EFE8!important;--oz-c-btn-secondary-bg-hover:#E4DFD2!important;
+--oz-c-btn-secondary-text:#1C1E22!important;--oz-c-chip-bg:#F1EFE8!important;--oz-c-chip-text:#33363C!important;
+--oz-c-chip-selected-bg:#E3EAF4!important;--oz-c-chip-selected-text:#1B4486!important;--oz-c-chip-selected-border:#2456A6!important;
+--oz-c-selection-bg:#E3EAF4!important;--oz-c-selection-text:#1C1E22!important;
+--oz-c-svg-bg:#FFFFFF!important;--oz-c-svg-line:#33363C!important;--oz-c-svg-line-secondary:#5F646C!important;
+--oz-c-svg-grid:#D8D3C6!important;--oz-c-svg-fill:#F1EFE8!important;--oz-c-svg-fill-accent:#E3EAF4!important;
+--oz-c-svg-fill-warm:#F6ECD4!important;--oz-c-svg-label:#5F646C!important;--oz-c-svg-tag:#1C1E22!important;
+--oz-c-svg-value:#1C1E22!important;--oz-c-svg-series-1:#2456A6!important;--oz-c-svg-series-2:#B45309!important;
+--oz-c-svg-series-3:#2E7D4F!important;--oz-c-svg-series-4:#9A6206!important;--oz-c-svg-series-5:#5F646C!important;
+--oz-c-svg-series-6:#33363C!important}
+html,body{background:#FAF9F6!important;color:#1C1E22!important}
+body{background-image:none!important}
+a{color:#2456A6!important}a:visited{color:#1B4486!important}a:hover{color:#1B4486!important}
+nav,.topnav,header{background:#FFFFFF!important;border-bottom:1px solid #D8D3C6!important;color:#1C1E22!important;box-shadow:none!important}
+.card,section.card,.res-card,.panel,.tool-card,.diagram{background:#FFFFFF!important;border:1px solid #D8D3C6!important;box-shadow:none!important;color:#1C1E22!important}
+input,select,textarea{background:#FFFFFF!important;color:#1C1E22!important;border:1px solid #B4AC99!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #2456A6!important;outline-offset:1px}
+table td,table th{border-color:#D8D3C6!important;color:#1C1E22!important}
+.big{color:#B45309!important}
+button{box-shadow:none!important}
+.tool-icon,.card-icon,[class*="icon"] svg{filter:none!important;transform:none!important}
+svg{background:#FFFFFF!important}
+svg text{fill:#1C1E22!important}
+.diagram svg text{stroke:#FFFFFF!important}
+.oz-lang-select,.lang-switch{background:#FFFFFF!important;color:#1C1E22!important;border:1px solid #B4AC99!important}
+.oz-cite-block{background:#F1EFE8!important;color:#1C1E22!important;border-left:3px solid #2456A6!important}
+.disclaimer,.formula,.refs,.faq,.sec,.interp,.table-wrap,.bar-wrap,.construction-svg-wrap{background:#F1EFE8!important;color:#1C1E22!important;border-color:#D8D3C6!important}
+.related a{background:#FFFFFF!important;color:#2456A6!important;border:1px solid #D8D3C6!important}
+.warn{background:#F6ECD4!important;color:#9A6206!important;border-color:#9A6206!important}
+code,pre{background:#F1EFE8!important;color:#1C1E22!important}
+th{background:#F1EFE8!important;color:#1C1E22!important}
+.tools button,.actbtn,.export-btn,.oz-code-seg{background:#FFFFFF!important;color:#1C1E22!important;border:1px solid #B4AC99!important}
+
+.oz-skin-select{background:var(--oz-c-panel)!important;color:var(--oz-c-text)!important;
+  border:1px solid var(--oz-c-control-border)!important;border-radius:14px;
+  padding:6px 24px 6px 10px;font-size:14px;min-height:36px;max-width:38vw;
+  margin-left:6px;cursor:pointer;vertical-align:middle}
+.oz-skin-select:focus-visible{outline:2px solid var(--oz-c-focus);outline-offset:2px}
+html[data-oz-skin="graphite"]{background:#15171B!important}
+html[data-oz-skin="graphite"]{color-scheme:dark!important;
+--bg:#15171B!important;--bg2:#15171B!important;--bg-deep:#23262D!important;--bg-void:#15171B!important;
+--canvas:#15171B!important;--paper:#15171B!important;--panel:#1C1F24!important;--panel-2:#23262D!important;
+--panel-soft:#23262D!important;--paper-card:#1C1F24!important;--bg-panel:#1C1F24!important;--bg-panel-raised:#23262D!important;
+--inset:#23262D!important;--input:#1C1F24!important;--bg-input:#1C1F24!important;
+--line:#2C3037!important;--line-soft:#2C3037!important;--line-hover:#5A616B!important;--border:#2C3037!important;
+--panel-border:#2C3037!important;--panel-border-hover:#5A616B!important;--grid-line:rgba(155,160,168,.12)!important;
+--text:#E9E7E1!important;--text-2:#C7C9CD!important;--text2:#C7C9CD!important;--text3:#9BA0A8!important;
+--ink:#E9E7E1!important;--ink-soft:#C7C9CD!important;--ink-dim:#9BA0A8!important;--ink-faint:#9BA0A8!important;
+--muted:#9BA0A8!important;--muted-2:#9BA0A8!important;--dim:#9BA0A8!important;
+--accent:#D29A4A!important;--bus:#D29A4A!important;--bus-glow:rgba(210,154,74,.20)!important;--trace:#D29A4A!important;
+--trace-soft:#3A2F1E!important;--blue:#D29A4A!important;--blue-soft:#3A2F1E!important;--teal:#D29A4A!important;
+--amber:#E0B45C!important;--gold:#E0B45C!important;--copper:#D29A4A!important;--copper-bright:#D29A4A!important;
+--copper-soft:#D29A4A!important;--copper-tint:#3A2F1E!important;--cat:#9BA0A8!important;
+--ok:#7FB98E!important;--pass:#7FB98E!important;--good:#7FB98E!important;--live:#7FB98E!important;
+--warn:#E0B45C!important;--warn-soft:#332A17!important;--bad:#E07A6B!important;--fail:#E07A6B!important;
+--alarm:#E07A6B!important;--alarm-soft:#35201D!important;--danger:#E07A6B!important;--red:#E07A6B!important;
+--navy-950:#E8B36A!important;--navy-900:#D29A4A!important;--navy-800:#D29A4A!important;--navy-700:#9BA0A8!important;
+--aluminum:#9BA0A8!important;
+--oz-c-bg:#15171B!important;--oz-c-panel:#1C1F24!important;--oz-c-panel-hover:#23262D!important;--oz-c-inset:#23262D!important;
+--oz-c-input-bg:#1C1F24!important;--oz-c-border:#2C3037!important;--oz-c-border-strong:#5A616B!important;--oz-c-control-border:#5A616B!important;
+--oz-c-text:#E9E7E1!important;--oz-c-text-secondary:#C7C9CD!important;--oz-c-text-muted:#9BA0A8!important;--oz-c-heading:#E9E7E1!important;
+--oz-c-accent:#D29A4A!important;--oz-c-category-heat:#D29A4A!important;--oz-c-link:#D29A4A!important;--oz-c-link-visited:#E8B36A!important;
+--oz-c-link-hover:#E8B36A!important;--oz-c-link-active:#D29A4A!important;--oz-c-focus:#D29A4A!important;
+--oz-c-quote-text:#E8B36A!important;--oz-c-quote-label:#D29A4A!important;--oz-c-quote-bg:#23262D!important;
+--oz-c-success:#7FB98E!important;--oz-c-success-bg:#1E2E24!important;--oz-c-warning:#E0B45C!important;--oz-c-warning-bg:#332A17!important;
+--oz-c-danger:#E07A6B!important;--oz-c-danger-bg:#35201D!important;--oz-c-info:#D29A4A!important;--oz-c-info-bg:#3A2F1E!important;
+--oz-c-value:#E9E7E1!important;--oz-c-value-accent:#D29A4A!important;--oz-c-unit:#9BA0A8!important;
+--oz-c-placeholder:#9BA0A8!important;--oz-c-disabled-text:#9BA0A8!important;--oz-c-disabled-bg:#23262D!important;
+--oz-c-btn-primary-bg:#D29A4A!important;--oz-c-btn-primary-bg-hover:#E8B36A!important;--oz-c-btn-primary-bg-active:#E8B36A!important;
+--oz-c-btn-primary-text:#1C1F24!important;--oz-c-btn-secondary-bg:#23262D!important;--oz-c-btn-secondary-bg-hover:#2C3037!important;
+--oz-c-btn-secondary-text:#E9E7E1!important;--oz-c-chip-bg:#23262D!important;--oz-c-chip-text:#C7C9CD!important;
+--oz-c-chip-selected-bg:#3A2F1E!important;--oz-c-chip-selected-text:#E8B36A!important;--oz-c-chip-selected-border:#D29A4A!important;
+--oz-c-selection-bg:#3A2F1E!important;--oz-c-selection-text:#E9E7E1!important;
+--oz-c-svg-bg:#1C1F24!important;--oz-c-svg-line:#C7C9CD!important;--oz-c-svg-line-secondary:#9BA0A8!important;
+--oz-c-svg-grid:#2C3037!important;--oz-c-svg-fill:#23262D!important;--oz-c-svg-fill-accent:#3A2F1E!important;
+--oz-c-svg-fill-warm:#332A17!important;--oz-c-svg-label:#9BA0A8!important;--oz-c-svg-tag:#E9E7E1!important;
+--oz-c-svg-value:#E9E7E1!important;--oz-c-svg-series-1:#D29A4A!important;--oz-c-svg-series-2:#D29A4A!important;
+--oz-c-svg-series-3:#7FB98E!important;--oz-c-svg-series-4:#E0B45C!important;--oz-c-svg-series-5:#9BA0A8!important;
+--oz-c-svg-series-6:#C7C9CD!important}html[data-oz-skin="graphite"] html,html[data-oz-skin="graphite"] body{background:#15171B!important;color:#E9E7E1!important}html[data-oz-skin="graphite"] body{background-image:none!important}html[data-oz-skin="graphite"] a{color:#D29A4A!important}html[data-oz-skin="graphite"] a:visited{color:#E8B36A!important}html[data-oz-skin="graphite"] a:hover{color:#E8B36A!important}html[data-oz-skin="graphite"] nav,html[data-oz-skin="graphite"] .topnav,html[data-oz-skin="graphite"] header{background:#1C1F24!important;border-bottom:1px solid #2C3037!important;color:#E9E7E1!important;box-shadow:none!important}html[data-oz-skin="graphite"] .card,html[data-oz-skin="graphite"] section.card,html[data-oz-skin="graphite"] .res-card,html[data-oz-skin="graphite"] .panel,html[data-oz-skin="graphite"] .tool-card,html[data-oz-skin="graphite"] .diagram{background:#1C1F24!important;border:1px solid #2C3037!important;box-shadow:none!important;color:#E9E7E1!important}html[data-oz-skin="graphite"] input,html[data-oz-skin="graphite"] select,html[data-oz-skin="graphite"] textarea{background:#1C1F24!important;color:#E9E7E1!important;border:1px solid #5A616B!important}html[data-oz-skin="graphite"] input:focus,html[data-oz-skin="graphite"] select:focus,html[data-oz-skin="graphite"] textarea:focus{outline:2px solid #D29A4A!important;outline-offset:1px}html[data-oz-skin="graphite"] table td,html[data-oz-skin="graphite"] table th{border-color:#2C3037!important;color:#E9E7E1!important}html[data-oz-skin="graphite"] .big{color:#D29A4A!important}html[data-oz-skin="graphite"] button{box-shadow:none!important}html[data-oz-skin="graphite"] .tool-icon,html[data-oz-skin="graphite"] .card-icon,html[data-oz-skin="graphite"] [class*="icon"] svg{filter:none!important;transform:none!important}html[data-oz-skin="graphite"] svg{background:#1C1F24!important}html[data-oz-skin="graphite"] svg text{fill:#E9E7E1!important}html[data-oz-skin="graphite"] .diagram svg text{stroke:#1C1F24!important}html[data-oz-skin="graphite"] .oz-lang-select,html[data-oz-skin="graphite"] .lang-switch{background:#1C1F24!important;color:#E9E7E1!important;border:1px solid #5A616B!important}html[data-oz-skin="graphite"] .oz-cite-block{background:#23262D!important;color:#E9E7E1!important;border-left:3px solid #D29A4A!important}html[data-oz-skin="graphite"] .disclaimer,html[data-oz-skin="graphite"] .formula,html[data-oz-skin="graphite"] .refs,html[data-oz-skin="graphite"] .faq,html[data-oz-skin="graphite"] .sec,html[data-oz-skin="graphite"] .interp,html[data-oz-skin="graphite"] .table-wrap,html[data-oz-skin="graphite"] .bar-wrap,html[data-oz-skin="graphite"] .construction-svg-wrap{background:#23262D!important;color:#E9E7E1!important;border-color:#2C3037!important}html[data-oz-skin="graphite"] .related a{background:#1C1F24!important;color:#D29A4A!important;border:1px solid #2C3037!important}html[data-oz-skin="graphite"] .warn{background:#332A17!important;color:#E0B45C!important;border-color:#E0B45C!important}html[data-oz-skin="graphite"] code,html[data-oz-skin="graphite"] pre{background:#23262D!important;color:#E9E7E1!important}html[data-oz-skin="graphite"] th{background:#23262D!important;color:#E9E7E1!important}html[data-oz-skin="graphite"] .tools button,html[data-oz-skin="graphite"] .actbtn,html[data-oz-skin="graphite"] .export-btn,html[data-oz-skin="graphite"] .oz-code-seg{background:#1C1F24!important;color:#E9E7E1!important;border:1px solid #5A616B!important}
+html[data-oz-skin="lab"]{background:#F4F4F2!important}
+html[data-oz-skin="lab"]{color-scheme:light!important;
+--bg:#F4F4F2!important;--bg2:#F4F4F2!important;--bg-deep:#E9EBE7!important;--bg-void:#F4F4F2!important;
+--canvas:#F4F4F2!important;--paper:#F4F4F2!important;--panel:#FFFFFF!important;--panel-2:#E9EBE7!important;
+--panel-soft:#E9EBE7!important;--paper-card:#FFFFFF!important;--bg-panel:#FFFFFF!important;--bg-panel-raised:#E9EBE7!important;
+--inset:#E9EBE7!important;--input:#FFFFFF!important;--bg-input:#FFFFFF!important;
+--line:#D9DCD8!important;--line-soft:#DDE0DA!important;--line-hover:#A9AEA6!important;--border:#D9DCD8!important;
+--panel-border:#D9DCD8!important;--panel-border-hover:#A9AEA6!important;--grid-line:rgba(98,103,110,.10)!important;
+--text:#1A1D21!important;--text-2:#33383D!important;--text2:#33383D!important;--text3:#62676E!important;
+--ink:#1A1D21!important;--ink-soft:#33383D!important;--ink-dim:#62676E!important;--ink-faint:#62676E!important;
+--muted:#62676E!important;--muted-2:#62676E!important;--dim:#62676E!important;
+--accent:#0F5E5C!important;--bus:#0F5E5C!important;--bus-glow:rgba(15,94,92,.18)!important;--trace:#0F5E5C!important;
+--trace-soft:#DDECEA!important;--blue:#0F5E5C!important;--blue-soft:#DDECEA!important;--teal:#0F5E5C!important;
+--amber:#9A6206!important;--gold:#9A6206!important;--copper:#B45309!important;--copper-bright:#B45309!important;
+--copper-soft:#B45309!important;--copper-tint:#F6E9DC!important;--cat:#62676E!important;
+--ok:#2E7D4F!important;--pass:#2E7D4F!important;--good:#2E7D4F!important;--live:#2E7D4F!important;
+--warn:#9A6206!important;--warn-soft:#F6ECD4!important;--bad:#B3261E!important;--fail:#B3261E!important;
+--alarm:#B3261E!important;--alarm-soft:#F8E3E1!important;--danger:#B3261E!important;--red:#B3261E!important;
+--navy-950:#0A4442!important;--navy-900:#0F5E5C!important;--navy-800:#0F5E5C!important;--navy-700:#62676E!important;
+--aluminum:#62676E!important;
+--oz-c-bg:#F4F4F2!important;--oz-c-panel:#FFFFFF!important;--oz-c-panel-hover:#E9EBE7!important;--oz-c-inset:#E9EBE7!important;
+--oz-c-input-bg:#FFFFFF!important;--oz-c-border:#D9DCD8!important;--oz-c-border-strong:#A9AEA6!important;--oz-c-control-border:#A9AEA6!important;
+--oz-c-text:#1A1D21!important;--oz-c-text-secondary:#33383D!important;--oz-c-text-muted:#62676E!important;--oz-c-heading:#1A1D21!important;
+--oz-c-accent:#0F5E5C!important;--oz-c-category-heat:#B45309!important;--oz-c-link:#0F5E5C!important;--oz-c-link-visited:#0A4442!important;
+--oz-c-link-hover:#0A4442!important;--oz-c-link-active:#B45309!important;--oz-c-focus:#0F5E5C!important;
+--oz-c-quote-text:#0A4442!important;--oz-c-quote-label:#0F5E5C!important;--oz-c-quote-bg:#E9EBE7!important;
+--oz-c-success:#2E7D4F!important;--oz-c-success-bg:#E4F0E8!important;--oz-c-warning:#9A6206!important;--oz-c-warning-bg:#F6ECD4!important;
+--oz-c-danger:#B3261E!important;--oz-c-danger-bg:#F8E3E1!important;--oz-c-info:#0F5E5C!important;--oz-c-info-bg:#DDECEA!important;
+--oz-c-value:#1A1D21!important;--oz-c-value-accent:#B45309!important;--oz-c-unit:#62676E!important;
+--oz-c-placeholder:#62676E!important;--oz-c-disabled-text:#62676E!important;--oz-c-disabled-bg:#E9EBE7!important;
+--oz-c-btn-primary-bg:#0F5E5C!important;--oz-c-btn-primary-bg-hover:#0A4442!important;--oz-c-btn-primary-bg-active:#0A4442!important;
+--oz-c-btn-primary-text:#FFFFFF!important;--oz-c-btn-secondary-bg:#E9EBE7!important;--oz-c-btn-secondary-bg-hover:#DDE0DA!important;
+--oz-c-btn-secondary-text:#1A1D21!important;--oz-c-chip-bg:#E9EBE7!important;--oz-c-chip-text:#33383D!important;
+--oz-c-chip-selected-bg:#DDECEA!important;--oz-c-chip-selected-text:#0A4442!important;--oz-c-chip-selected-border:#0F5E5C!important;
+--oz-c-selection-bg:#DDECEA!important;--oz-c-selection-text:#1A1D21!important;
+--oz-c-svg-bg:#FFFFFF!important;--oz-c-svg-line:#33383D!important;--oz-c-svg-line-secondary:#62676E!important;
+--oz-c-svg-grid:#D9DCD8!important;--oz-c-svg-fill:#E9EBE7!important;--oz-c-svg-fill-accent:#DDECEA!important;
+--oz-c-svg-fill-warm:#F6ECD4!important;--oz-c-svg-label:#62676E!important;--oz-c-svg-tag:#1A1D21!important;
+--oz-c-svg-value:#1A1D21!important;--oz-c-svg-series-1:#0F5E5C!important;--oz-c-svg-series-2:#B45309!important;
+--oz-c-svg-series-3:#2E7D4F!important;--oz-c-svg-series-4:#9A6206!important;--oz-c-svg-series-5:#62676E!important;
+--oz-c-svg-series-6:#33383D!important}html[data-oz-skin="lab"] html,html[data-oz-skin="lab"] body{background:#F4F4F2!important;color:#1A1D21!important}html[data-oz-skin="lab"] body{background-image:none!important}html[data-oz-skin="lab"] a{color:#0F5E5C!important}html[data-oz-skin="lab"] a:visited{color:#0A4442!important}html[data-oz-skin="lab"] a:hover{color:#0A4442!important}html[data-oz-skin="lab"] nav,html[data-oz-skin="lab"] .topnav,html[data-oz-skin="lab"] header{background:#FFFFFF!important;border-bottom:1px solid #D9DCD8!important;color:#1A1D21!important;box-shadow:none!important}html[data-oz-skin="lab"] .card,html[data-oz-skin="lab"] section.card,html[data-oz-skin="lab"] .res-card,html[data-oz-skin="lab"] .panel,html[data-oz-skin="lab"] .tool-card,html[data-oz-skin="lab"] .diagram{background:#FFFFFF!important;border:1px solid #D9DCD8!important;box-shadow:none!important;color:#1A1D21!important}html[data-oz-skin="lab"] input,html[data-oz-skin="lab"] select,html[data-oz-skin="lab"] textarea{background:#FFFFFF!important;color:#1A1D21!important;border:1px solid #A9AEA6!important}html[data-oz-skin="lab"] input:focus,html[data-oz-skin="lab"] select:focus,html[data-oz-skin="lab"] textarea:focus{outline:2px solid #0F5E5C!important;outline-offset:1px}html[data-oz-skin="lab"] table td,html[data-oz-skin="lab"] table th{border-color:#D9DCD8!important;color:#1A1D21!important}html[data-oz-skin="lab"] .big{color:#B45309!important}html[data-oz-skin="lab"] button{box-shadow:none!important}html[data-oz-skin="lab"] .tool-icon,html[data-oz-skin="lab"] .card-icon,html[data-oz-skin="lab"] [class*="icon"] svg{filter:none!important;transform:none!important}html[data-oz-skin="lab"] svg{background:#FFFFFF!important}html[data-oz-skin="lab"] svg text{fill:#1A1D21!important}html[data-oz-skin="lab"] .diagram svg text{stroke:#FFFFFF!important}html[data-oz-skin="lab"] .oz-lang-select,html[data-oz-skin="lab"] .lang-switch{background:#FFFFFF!important;color:#1A1D21!important;border:1px solid #A9AEA6!important}html[data-oz-skin="lab"] .oz-cite-block{background:#E9EBE7!important;color:#1A1D21!important;border-left:3px solid #0F5E5C!important}html[data-oz-skin="lab"] .disclaimer,html[data-oz-skin="lab"] .formula,html[data-oz-skin="lab"] .refs,html[data-oz-skin="lab"] .faq,html[data-oz-skin="lab"] .sec,html[data-oz-skin="lab"] .interp,html[data-oz-skin="lab"] .table-wrap,html[data-oz-skin="lab"] .bar-wrap,html[data-oz-skin="lab"] .construction-svg-wrap{background:#E9EBE7!important;color:#1A1D21!important;border-color:#D9DCD8!important}html[data-oz-skin="lab"] .related a{background:#FFFFFF!important;color:#0F5E5C!important;border:1px solid #D9DCD8!important}html[data-oz-skin="lab"] .warn{background:#F6ECD4!important;color:#9A6206!important;border-color:#9A6206!important}html[data-oz-skin="lab"] code,html[data-oz-skin="lab"] pre{background:#E9EBE7!important;color:#1A1D21!important}html[data-oz-skin="lab"] th{background:#E9EBE7!important;color:#1A1D21!important}html[data-oz-skin="lab"] .tools button,html[data-oz-skin="lab"] .actbtn,html[data-oz-skin="lab"] .export-btn,html[data-oz-skin="lab"] .oz-code-seg{background:#FFFFFF!important;color:#1A1D21!important;border:1px solid #A9AEA6!important}
+
+/* mobile overflow guard 2026-12-25: single-column grids shrink via
+   minmax(0,1fr); children may go below min-content; controls stay in panel.
+   Fixes 12 pages stretched 404-521px at 390px (.app/.cols/.grid). */
+@media (max-width:768px){
+  .app,.cols,.grid,.layout{grid-template-columns:minmax(0,1fr)!important}
+  .app>*,.cols>*,.grid>*,.layout>*,.wrap>*,.oz-cols>*{min-width:0}
+  input,select,textarea,button{max-width:100%;box-sizing:border-box}
+  img,svg,canvas,video,iframe{max-width:100%}
+  pre{max-width:100%;overflow-x:auto}
+  .oz-tablewrap{max-width:100%}
+  /* inner panels/ledgers: shrink + wrap long formula lines */
+  .panel,.canvas-col,.building,.building-head,.l-right,.ledger,.lstep{min-width:0;max-width:100%}
+  .lstep{grid-template-columns:26px minmax(0,1fr)!important}
+  .lstep>*,.ledger>*{min-width:0;overflow-wrap:anywhere}
+  .building-head{flex-wrap:wrap}
+  .building-head>*,.l-right>*{min-width:0;overflow-wrap:anywhere}
+  .l-right{flex-wrap:wrap}
+  .card,.res-card,#rows{min-width:0;max-width:100%}
+  .res-row{flex-wrap:wrap}
+  .res-row>*{min-width:0;overflow-wrap:anywhere}
+  .res-row .v{white-space:normal!important;overflow-wrap:anywhere}
+  .l-right{white-space:normal!important}
+  .res-row .v{flex:0 1 auto!important;max-width:100%}
+  .trf-actions{flex:0 1 auto!important;max-width:100%;flex-wrap:wrap}
+  .trf-actions>*{max-width:100%}
+}</style><style data-oz-embed-style="">.oz-embed-panel{box-sizing:border-box;max-width:min(1100px,calc(100% - 32px));margin:28px auto;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;background:rgba(127,127,127,.07);font:inherit}.oz-embed-panel h2{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.oz-embed-panel p{margin:0 0 12px;opacity:.85}.oz-embed-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}.oz-embed-panel button{font:inherit;cursor:pointer;min-height:44px;padding:6px 14px;border-radius:999px;color:inherit;border:1px solid rgba(127,127,127,.5);background:transparent}.oz-embed-panel button[aria-pressed="true"]{border-color:currentColor;font-weight:600}.oz-embed-panel button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oz-embed-panel [data-oz-embed-setheight="520"]{margin-left:12px}.oz-embed-panel [data-oz-embed-copy]{margin-left:auto;font-weight:600;border-color:currentColor}.oz-embed-panel pre{margin:0;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:220px;overflow:auto}.oz-embed-panel .oz-embed-status{min-height:1.2em;margin:8px 0 0;font-size:.9em;opacity:.85}.oz-embed-panel .oz-embed-license{font-size:.9em;margin:10px 0 0}.oz-embed-brand a,.oz-embed-license a{color:inherit}@media print{.oz-embed-panel{display:none}}.oz-embed-brand{display:none}html.oz-embed .oz-embed-brand{display:block;padding:8px 16px;font-size:13px;opacity:.85}html.oz-embed header,html.oz-embed .sidebar,html.oz-embed .topnav,html.oz-embed .oz-site-nav,html.oz-embed .oz-back,html.oz-embed .oz-langbar,html.oz-embed .lang-switch,html.oz-embed footer,html.oz-embed .footer,html.oz-embed nav.seo-related,html.oz-embed [data-oz-cite],html.oz-embed [data-oz-embed],html.oz-embed [data-oz-links],html.oz-embed [data-oz-retention],html.oz-embed .oz-top6,html.oz-embed ins.adsbygoogle,html.oz-embed .adsbygoogle{display:none!important}html.oz-embed body{padding-top:0!important}</style></head><body class="oz-navpad"><div class="oz-embed-brand"><a href="https://www.ohmzone.space/" target="_blank" rel="noopener">OhmZone</a></div>
+<nav class="topnav"><div class="topnav-in">
+<a class="brand" href="/">Ohm<span>Zone</span></a>
+<div class="navlinks">
+<a href="/?cat=power" class="active"><span data-en="⚡ Power" data-fr="⚡ Puissance" data-zh="⚡ 功率" data-es="⚡ Potencia">⚡ Power</span></a>
+<a href="/?cat=mechanical"><span data-en="⚙ Mechanical" data-fr="⚙ Mécanique" data-zh="⚙ 机械" data-es="⚙ Mecánica">⚙ Mechanical</span></a>
+<a href="/?cat=fire-alarm"><span data-en="🔥 Fire Alarm" data-fr="🔥 Alarme incendie" data-zh="🔥 火灾报警" data-es="🔥 Alarma de incendio">🔥 Fire Alarm</span></a>
+<a href="/?cat=fire-protection"><span data-en="💧 Fire Protection" data-fr="💧 Protection incendie" data-zh="💧 消防" data-es="💧 Protección contra incendios">💧 Fire Protection</span></a>
+</div>
+<div class="lang-switch"><select class="oz-lang-select" aria-label="Language" onchange="try{var l=this.options[this.selectedIndex].getAttribute('data-lang');localStorage.setItem('ohmzone-lang',l);document.cookie='oz-lang='+l+'; Path=/; Max-Age=31536000; SameSite=Lax'}catch(e){}location.href=this.value"><option value="/neutral-grounding-resistor-calculator.html" data-lang="en" selected="">English</option><option value="/es/neutral-grounding-resistor-calculator.html" data-lang="es">Español</option><option value="/fr/neutral-grounding-resistor-calculator.html" data-lang="fr">Français</option><option value="/zh/neutral-grounding-resistor-calculator.html" data-lang="zh">中文</option></select><select class="oz-skin-select" aria-label="Skin" onchange="try{var v=this.value;if(v==='blueprint'){document.documentElement.removeAttribute('data-oz-skin');localStorage.removeItem('ohmzone-skin');}else{document.documentElement.setAttribute('data-oz-skin',v);localStorage.setItem('ohmzone-skin',v);}}catch(e){}"><option value="blueprint" selected="">Blueprint</option><option value="graphite">Graphite</option><option value="lab">Lab</option></select><script data-oz-skin-sync="">(function(){var s=document.currentScript.previousElementSibling;if(s)s.value=document.documentElement.getAttribute('data-oz-skin')||'blueprint';})();</script><a id="btn-en" class="active oz-lang-sr" aria-pressed="true" href="/neutral-grounding-resistor-calculator.html" hreflang="en" lang="en" data-oz-lang="en" onclick="try{localStorage.setItem('ohmzone-lang','en');document.cookie='oz-lang=en; Path=/; Max-Age=31536000; SameSite=Lax'}catch(e){}" aria-current="true">EN</a><a id="btn-fr" aria-pressed="false" href="/fr/neutral-grounding-resistor-calculator.html" hreflang="fr" lang="fr" data-oz-lang="fr" onclick="try{localStorage.setItem('ohmzone-lang','fr');document.cookie='oz-lang=fr; Path=/; Max-Age=31536000; SameSite=Lax'}catch(e){}" class="oz-lang-sr">FR</a><a id="btn-zh" aria-pressed="false" href="/zh/neutral-grounding-resistor-calculator.html" hreflang="zh-CN" lang="zh-CN" data-oz-lang="zh" onclick="try{localStorage.setItem('ohmzone-lang','zh');document.cookie='oz-lang=zh; Path=/; Max-Age=31536000; SameSite=Lax'}catch(e){}" class="oz-lang-sr">中文</a><a id="btn-es" aria-pressed="false" href="/es/neutral-grounding-resistor-calculator.html" hreflang="es" lang="es" data-oz-lang="es" onclick="try{localStorage.setItem('ohmzone-lang','es');document.cookie='oz-lang=es; Path=/; Max-Age=31536000; SameSite=Lax'}catch(e){}" class="oz-lang-sr">ES</a></div>
+</div></nav>
+<div class="wrap">
+<p class="crumb"><a href="/">OhmZone</a> / <a href="/?cat=power" data-en="Power" data-fr="Puissance" data-zh="功率" data-es="Potencia">Power</a> / <span>#76</span> / <span data-en="Neutral Grounding Resistor" data-fr="Résistance de mise à la terre du neutre" data-zh="中性点接地电阻" data-es="Resistencia de puesta a tierra del neutro">Neutral Grounding Resistor</span></p>
+
+<h1 id="t-title">Neutral Grounding Resistor (NGR) Sizing</h1><div class="oz-favbar" data-oz-retention="favbar"><button type="button" class="oz-fav-btn" aria-pressed="false" data-oz-retention-title="Neutral Grounding Resistor (NGR) Sizing">☆ Add to favorites</button></div><p class="oz-updated" data-oz-updated="2026-12-28" data-no-autosave="">Last updated: <time datetime="2026-12-28">2026-12-28</time></p><p class="oz-conclusion" data-oz-conclusion="" data-no-autosave="">Size a neutral grounding resistor: resistance, let-through current, charging-current check for high-resistance grounding, fault power, energy and time rating.</p><p class="sub" id="t-sub">An NGR is three nameplate numbers: let-through current, ohms, and time rating. Pick the current your protection scheme is designed around, then check it against the system charging current — for high-resistance grounding the resistor current must at least equal it.</p><section class="oz-links" data-oz-links="" data-no-autosave="" aria-labelledby="oz-links-heading"><h2 id="oz-links-heading">Often used together</h2><p>Pair this calculator with <a href="/battery-sizing-calculator.html">Battery Bank Sizing</a> and <a href="/cable-ampacity-calculator.html">Cable Ampacity — Lookup &amp; Correction</a>. For adjacent checks, see <a href="/cable-pulling-tension-calculator.html">Cable Pulling Tension &amp; Sidewall Pressure Calculator</a> and <a href="/cable-tray-calculator.html">Cable Tray Fill</a>.</p></section>
+<div class="oz-diagram-scroll"><svg viewBox="0 0 720 215" role="img" aria-label="Wye source, neutral through resistor to ground, one phase faulted to ground">
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#e8b34b"></path></marker>
+<marker id="ahg" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#3fb97f"></path></marker></defs>
+<g stroke="#7fc4e8" stroke-width="3" fill="none">
+<line x1="150" y1="40" x2="320" y2="105"></line><line x1="150" y1="105" x2="320" y2="105"></line><line x1="150" y1="170" x2="320" y2="105"></line>
+<line x1="320" y1="105" x2="430" y2="105"></line></g>
+<g stroke="#e8b34b" stroke-width="3" fill="none"><path d="M150 40 L80 40 L80 168" stroke-dasharray="7 6" marker-end="url(#ah)"></path>
+<circle cx="150" cy="40" r="5" fill="#e8b34b" stroke="none"></circle></g>
+<g stroke="#e8b34b" stroke-width="3"><line x1="58" y1="176" x2="102" y2="176"></line><line x1="66" y1="186" x2="94" y2="186"></line><line x1="73" y1="196" x2="87" y2="196"></line></g>
+<rect x="430" y="82" width="90" height="46" fill="#0e2233" stroke="#3fb97f" stroke-width="3"></rect>
+<g stroke="#3fb97f" stroke-width="3"><line x1="520" y1="105" x2="580" y2="105" marker-end="url(#ahg)"></line><line x1="580" y1="105" x2="580" y2="140"></line>
+<line x1="558" y1="140" x2="602" y2="140"></line><line x1="566" y1="150" x2="594" y2="150"></line><line x1="573" y1="160" x2="587" y2="160"></line></g>
+<g fill="#d6dee8" font-size="12" font-family="monospace">
+<text x="112" y="34">L1</text><text x="112" y="112">L2</text><text x="112" y="177">L3</text>
+<text x="326" y="92">N</text><text x="475" y="112" text-anchor="middle">R</text><text x="475" y="155" text-anchor="middle">NGR</text>
+<text x="88" y="148">I_f</text><text x="352" y="134">I_R</text></g></svg></div>
+<div class="grid">
+<section class="card"><h2 id="t-inputs">Inputs</h2>
+<label id="l-preset" for="preset"></label><select id="preset">
+<option value="600,5,0,2,1" selected=""></option><option value="480,5,0,2,1"></option>
+<option value="4160,400,10,2,40"></option><option value="13800,400,10,1,40"></option><option value="custom"></option></select>
+<div class="row"><div><label id="l-vll" for="vll"></label><input id="vll" type="number" step="any" value="600"></div>
+<div><label id="l-ir" for="ir"></label><input id="ir" type="number" step="any" value="5"></div></div>
+<div class="row"><div><label id="l-freq" for="freq"></label><select id="freq"><option value="60" selected="">60 Hz</option><option value="50">50 Hz</option></select></div>
+<div><label id="l-c0" for="c0"></label><input id="c0" type="number" step="any" value="2"></div></div>
+<div class="row"><div><label id="l-duty" for="duty"></label><select id="duty">
+<option value="10"></option><option value="60"></option><option value="600"></option><option value="ext"></option><option value="0" selected=""></option></select></div>
+<div><label id="l-rating" for="rating"></label><input id="rating" type="number" step="any" value="3600" disabled=""></div></div>
+<div class="row"><div><label id="l-clear" for="clear"></label><input id="clear" type="number" step="any" value="0"></div>
+<div><label id="l-pickup" for="pickup"></label><input id="pickup" type="number" step="any" value="1"></div></div>
+<div class="row"><div><label id="l-tol" for="tol"></label><input id="tol" type="number" step="any" value="10"></div></div>
+<p class="note" id="t-autosave"></p></section>
+<section class="card"><h2 id="t-results">Results</h2>
+<div aria-live="polite"><div class="rcap" id="t-rcap"></div><div class="big" id="final"></div><div id="verdict"></div></div>
+<table><thead><tr><th id="th-item"></th><th id="th-val"></th></tr></thead><tbody id="rows"></tbody></table>
+<p id="details"></p><div class="note formula" id="t-formula"></div><p class="note disclaimer" id="t-disclaimer"></p></section>
+</div><p class="note-rel" data-en="Related tools:" data-fr="Outils connexes :" data-zh="相关工具：" data-es="Herramientas relacionadas:">Related tools:</p><div class="related"><a href="grounding-calculator.html" data-en="Grounding System Design" data-fr="Conception d'un réseau de mise à la terre" data-zh="接地系统设计" data-es="Diseño del sistema de puesta a tierra">Grounding System Design</a><a href="short-circuit-calculator.html" data-en="Short Circuit (SC·07)" data-fr="Court-circuit (SC·07)" data-zh="短路计算 (SC·07)" data-es="Cortocircuito (SC·07)">Short Circuit (SC·07)</a><a href="protection-coordination-calculator.html" data-en="Protection Coordination (TCC·14)" data-fr="Coordination de protection (TCC·14)" data-zh="保护配合 (TCC·14)" data-es="Coordinación de protección (TCC·14)">Protection Coordination (TCC·14)</a></div>
+<div id="sticky" aria-hidden="true"></div>
+</div>
+<div class="oz-site-nav" style="text-align:center;padding:18px 12px 26px;font-size:14px;opacity:.85"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></div>
+<section class="oz-cite" data-oz-cite="" data-no-autosave="" data-oz-cite-url="https://www.ohmzone.space/neutral-grounding-resistor-calculator.html" data-oz-cite-copied="Copied to clipboard." data-oz-cite-failed="Copy failed — select the text above and copy it manually." aria-labelledby="oz-cite-heading"><h2 id="oz-cite-heading">Cite this calculator</h2><p>Choose a format to copy a ready-made citation with a link to this page.</p><div class="oz-cite-btns"><button type="button" data-oz-cite-format="text" aria-pressed="true">Plain text</button><button type="button" data-oz-cite-format="html" aria-pressed="false">HTML</button><button type="button" data-oz-cite-format="bibtex" aria-pressed="false">BibTeX</button></div><pre data-oz-cite-preview="">Neutral Grounding Resistor (NGR) Sizing. OhmZone. Available at: https://www.ohmzone.space/neutral-grounding-resistor-calculator.html (accessed 2026-12-29).</pre><p class="oz-cite-status" data-oz-cite-status="" role="status" aria-live="polite"></p><template data-oz-cite-template="text">Neutral Grounding Resistor (NGR) Sizing. OhmZone. Available at: https://www.ohmzone.space/neutral-grounding-resistor-calculator.html (accessed __OZ_CITE_DATE__).</template><template data-oz-cite-template="html">&lt;a href="https://www.ohmzone.space/neutral-grounding-resistor-calculator.html"&gt;Neutral Grounding Resistor (NGR) Sizing — OhmZone&lt;/a&gt;. Accessed __OZ_CITE_DATE__.</template><template data-oz-cite-template="bibtex">@misc{ohmzone-neutral-grounding-resistor-calculator,
+  author   = {{OhmZone}},
+  title    = {{Neutral Grounding Resistor (NGR) Sizing}},
+  url      = {https://www.ohmzone.space/neutral-grounding-resistor-calculator.html},
+  urldate  = {__OZ_CITE_DATE__},
+  year     = {__OZ_CITE_YEAR__}
+}</template></section><section class="oz-embed-panel" data-oz-embed="" data-no-autosave="" data-oz-embed-lang="en" data-oz-embed-height="680" data-oz-embed-copied="Copied to clipboard." data-oz-embed-failed="Copy failed — select the text above and copy it manually." aria-labelledby="oz-embed-heading"><h2 id="oz-embed-heading">Embed this calculator</h2><p>Paste this code into your page to embed the calculator. Keep the attribution links as they are — that is the only condition. The height is fixed in the code: on narrow or mobile layouts the Compact height is preselected, and you can edit the height value after pasting.</p><div class="oz-embed-btns"><button type="button" data-oz-embed-setlang="en" aria-pressed="true" lang="en">English</button><button type="button" data-oz-embed-setlang="fr" aria-pressed="false" lang="fr">Français</button><button type="button" data-oz-embed-setlang="zh" aria-pressed="false" lang="zh-CN">中文</button><button type="button" data-oz-embed-setlang="es" aria-pressed="false" lang="es">Español</button><button type="button" data-oz-embed-setheight="520" aria-pressed="false">Compact 520</button><button type="button" data-oz-embed-setheight="680" aria-pressed="true">Standard 680</button><button type="button" data-oz-embed-setheight="860" aria-pressed="false">Full 860</button><button type="button" data-oz-embed-copy="">Copy embed code</button></div><pre data-oz-embed-preview="">&lt;div class="ohmzone-embed" style="box-sizing:border-box;max-width:760px;margin:0 auto"&gt;
+  &lt;iframe src="https://www.ohmzone.space/neutral-grounding-resistor-calculator.html?embed=1" title="Neutral Grounding Resistor (NGR) Sizing — OhmZone" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" referrerpolicy="strict-origin-when-cross-origin" style="box-sizing:border-box;display:block;width:100%;height:680px;border:1px solid #d8dee6;border-radius:12px;background:#fff"&gt;&lt;/iframe&gt;
+  &lt;p style="margin:6px 2px 0;font:13px/1.5 system-ui,sans-serif;color:inherit;opacity:.8;overflow-wrap:break-word"&gt;&lt;img src="https://www.ohmzone.space/ohmzone-logo.png" alt="OhmZone" width="18" height="16" style="vertical-align:-3px;margin-right:4px"&gt;Calculator powered by &lt;a href="https://www.ohmzone.space/neutral-grounding-resistor-calculator.html"&gt;Neutral Grounding Resistor (NGR) Sizing&lt;/a&gt; — &lt;a href="https://www.ohmzone.space/"&gt;OhmZone&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</pre><p class="oz-embed-status" data-oz-embed-status="" role="status" aria-live="polite"></p><p class="oz-embed-license">By embedding, you agree to keep the attribution links visible and unmodified. <a href="/terms.html#embed">See Terms.</a></p><template data-oz-embed-template="en">&lt;div class="ohmzone-embed" style="box-sizing:border-box;max-width:760px;margin:0 auto"&gt;
+  &lt;iframe src="https://www.ohmzone.space/neutral-grounding-resistor-calculator.html?embed=1" title="Neutral Grounding Resistor (NGR) Sizing — OhmZone" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" referrerpolicy="strict-origin-when-cross-origin" style="box-sizing:border-box;display:block;width:100%;height:__OZ_EMBED_HEIGHT__px;border:1px solid #d8dee6;border-radius:12px;background:#fff"&gt;&lt;/iframe&gt;
+  &lt;p style="margin:6px 2px 0;font:13px/1.5 system-ui,sans-serif;color:inherit;opacity:.8;overflow-wrap:break-word"&gt;&lt;img src="https://www.ohmzone.space/ohmzone-logo.png" alt="OhmZone" width="18" height="16" style="vertical-align:-3px;margin-right:4px"&gt;Calculator powered by &lt;a href="https://www.ohmzone.space/neutral-grounding-resistor-calculator.html"&gt;Neutral Grounding Resistor (NGR) Sizing&lt;/a&gt; — &lt;a href="https://www.ohmzone.space/"&gt;OhmZone&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</template><template data-oz-embed-template="fr">&lt;div class="ohmzone-embed" style="box-sizing:border-box;max-width:760px;margin:0 auto"&gt;
+  &lt;iframe src="https://www.ohmzone.space/fr/neutral-grounding-resistor-calculator.html?embed=1" title="Dimensionnement de la résistance de mise à la terre du neutre — OhmZone" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" referrerpolicy="strict-origin-when-cross-origin" style="box-sizing:border-box;display:block;width:100%;height:__OZ_EMBED_HEIGHT__px;border:1px solid #d8dee6;border-radius:12px;background:#fff"&gt;&lt;/iframe&gt;
+  &lt;p style="margin:6px 2px 0;font:13px/1.5 system-ui,sans-serif;color:inherit;opacity:.8;overflow-wrap:break-word"&gt;&lt;img src="https://www.ohmzone.space/ohmzone-logo.png" alt="OhmZone" width="18" height="16" style="vertical-align:-3px;margin-right:4px"&gt;&lt;a href="https://www.ohmzone.space/fr/neutral-grounding-resistor-calculator.html"&gt;Dimensionnement de la résistance de mise à la terre du neutre&lt;/a&gt;, un calculateur fourni par &lt;a href="https://www.ohmzone.space/fr/"&gt;OhmZone&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</template><template data-oz-embed-template="zh">&lt;div class="ohmzone-embed" style="box-sizing:border-box;max-width:760px;margin:0 auto"&gt;
+  &lt;iframe src="https://www.ohmzone.space/zh/neutral-grounding-resistor-calculator.html?embed=1" title="中性点接地电阻（NGR）选型计算 — OhmZone" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" referrerpolicy="strict-origin-when-cross-origin" style="box-sizing:border-box;display:block;width:100%;height:__OZ_EMBED_HEIGHT__px;border:1px solid #d8dee6;border-radius:12px;background:#fff"&gt;&lt;/iframe&gt;
+  &lt;p style="margin:6px 2px 0;font:13px/1.5 system-ui,sans-serif;color:inherit;opacity:.8;overflow-wrap:break-word"&gt;&lt;img src="https://www.ohmzone.space/ohmzone-logo.png" alt="OhmZone" width="18" height="16" style="vertical-align:-3px;margin-right:4px"&gt;由 &lt;a href="https://www.ohmzone.space/zh/neutral-grounding-resistor-calculator.html"&gt;中性点接地电阻（NGR）选型计算&lt;/a&gt; 提供 — &lt;a href="https://www.ohmzone.space/zh/"&gt;OhmZone&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</template><template data-oz-embed-template="es">&lt;div class="ohmzone-embed" style="box-sizing:border-box;max-width:760px;margin:0 auto"&gt;
+  &lt;iframe src="https://www.ohmzone.space/es/neutral-grounding-resistor-calculator.html?embed=1" title="Dimensionamiento de la resistencia de puesta a tierra del neutro — OhmZone" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" referrerpolicy="strict-origin-when-cross-origin" style="box-sizing:border-box;display:block;width:100%;height:__OZ_EMBED_HEIGHT__px;border:1px solid #d8dee6;border-radius:12px;background:#fff"&gt;&lt;/iframe&gt;
+  &lt;p style="margin:6px 2px 0;font:13px/1.5 system-ui,sans-serif;color:inherit;opacity:.8;overflow-wrap:break-word"&gt;&lt;img src="https://www.ohmzone.space/ohmzone-logo.png" alt="OhmZone" width="18" height="16" style="vertical-align:-3px;margin-right:4px"&gt;Calculadora proporcionada por &lt;a href="https://www.ohmzone.space/es/neutral-grounding-resistor-calculator.html"&gt;Dimensionamiento de la resistencia de puesta a tierra del neutro&lt;/a&gt; — &lt;a href="https://www.ohmzone.space/es/"&gt;OhmZone&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</template></section><nav class="seo-related" data-oz-similar="" data-no-autosave="" aria-label="Related calculators"><h2>Related calculators</h2><ul><li><a href="/grounding-calculator.html">Grounding system design — IEEE 80-2013</a></li><li><a href="/short-circuit-calculator.html">Maximum Short-Circuit Current Study</a></li><li><a href="/protection-coordination-calculator.html">Protection Coordination / TCC Study</a></li><li><a href="/conduit-fill-calculator.html">Conduit Fill Calculator</a></li><li><a href="/detuned-reactor-calculator.html">Detuned Reactor &amp; Anti-Harmonic Capacitor Bank Sizing</a></li><li><a href="/generator-motor-starting-calculator.html">Generator &amp; Transformer — Max DOL Motor HP</a></li><li><a href="/harmonic-emission-calculator.html">Harmonic Emission Assessment</a></li><li><a href="/load-diagram.html">Plant Load Single-Line</a></li><li><a href="/">All OhmZone calculators — Canada / CSA / ASHRAE</a></li></ul></nav>
+<script>
+const I={
+en:{title:"Neutral Grounding Resistor (NGR) Sizing",sub:"An NGR is three nameplate numbers: let-through current, ohms, and time rating. Pick the current your protection scheme is designed around, then check it against the system charging current — for high-resistance grounding the resistor current must at least equal it.",
+inputs:"Inputs",results:"Results",preset:"Typical system preset",
+presetOpts:["600 V HRG · 5 A · continuous","480 V HRG · 5 A · continuous","4.16 kV LRG · 400 A · 10 s","13.8 kV LRG · 400 A · 10 s","Custom"],
+vll:"System voltage V_LL (V)",ir:"Resistor let-through current I_R (A)",freq:"Frequency",c0:"Capacitance to ground C0 (µF per phase)",
+duty:"Time rating (IEEE C57.32)",dutyOpts:["10 s","1 min","10 min","Extended time (enter s)","Continuous"],
+rating:"Extended rating (s)",clear:"Expected clearing time (s, 0 = alarm only)",pickup:"Relay pickup, primary A (neutral CT; 0 = none)",tol:"Resistance tolerance ± (%)",
+item:"Quantity",val:"Value",
+rows:["Line-to-neutral voltage V_LN (V)","Resistance R (Ω)","Fault power in resistor (kW)","Charging current 3Ic0 (A)","Max R for I_R ≥ 3Ic0 (Ω)","Ratio I_R / 3Ic0","Total fault current at fault point (A)","Healthy-phase voltage to ground (V)","Current range with tolerance (A)","Energy to clearing / per hour (MJ)"],
+autosave:"Inputs autosave on this device. C0 is per phase — cable, motor, transformer and surge-capacitor capacitance summed per phase; confirm by measurement at commissioning where the scheme depends on it.",
+formula:"V_LN=V_LL/√3; R=V_LN/I_R; P=V_LN·I_R; E=P·t. Charging current 3Ic0=3·ω·C0·V_LN (Ic0 per phase); high-resistance criterion I_R ≥ 3Ic0, i.e. R ≤ 1/(3ωC0), per IEEE Std 142 / IEEE 3003.1.\n\nTotal fault-point current ≈ √(I_R²+(3Ic0)²) — the resistor itself carries only I_R. Time ratings per IEEE C57.32 (10 s / 1 min / 10 min / extended / continuous).\n\nImpedance-grounded systems in Canada: CSA C22.1 Rules 10-300 to 10-308, monitoring and alarms per Rule 10-302 Table 17 — verify against the current edition and the authority having jurisdiction. Standards cited by number; no tables reproduced. I_R,min (iLo) is the worst case for the criterion: maximum resistance (tolerance high end) at the lowest voltage, so the resistor current is smallest against the charging current. Passing I_R,min ≥ 3Ic0 only verifies the resistor-current vs charging-current relation; it does not by itself prove relay sensitivity or the resistor's thermal capacity. A continuous rating and a short-time rating (10 s / 1 min / 10 min) are different duties — do not apply a short-time-rated resistor to a continuous or repeated-fault duty, and vice versa.",
+disclaimer:"Preliminary sizing for a bolted single line-to-ground fault, neglecting source impedance, fault resistance, harmonics and resistance change with temperature. HRG (typically ≤10 A) and LRG (typically 100–1000 A) are practice ranges, not code boundaries. Final selection — scheme, monitoring, insulation level (healthy phases see ≈V_LL to ground), CT and relay settings — remains the responsible engineer's.",
+badinput:"Check inputs: V_LL and I_R above zero, C0 / clearing / pickup ≥ 0, tolerance below 100 %",
+rcap:"Resistance required",chgok:"Charging-current criterion met at tolerance low end (I_R,min ≥ 3Ic0)",chgbad:"I_R,min (tolerance low end) below 3Ic0 — transient-overvoltage risk; raise I_R or split the system",
+hrg:"High-resistance range (typically ≤ 10 A)",lrg:"Low-resistance range (typically 100–1000 A)",mid:"Between typical HRG and LRG ranges — non-typical, needs a dedicated design",big:"Above typical LRG range — check fault energy and equipment duty",
+pickok:"Relay pickup below I_R,min (tolerance low end)",pickbad:"Pickup at or above I_R,min (tolerance low end) — relay cannot see a bolted fault through the resistor",picknote:"a residual (core-balance) relay also sees the capacitive component and normal unbalance — set pickup against those, not I_R alone",
+dutyok:"Clearing time within time rating",dutybad:"Clearing time exceeds time rating — uprate the resistor or speed up protection",cont:"Continuous rating: fault may stay on while it is located (scheme and code permitting)",
+cec:"Screening: ≤5 kV and I_R ≤ 10 A is the CEC Rule 10-302 Table 17 category where trip timing follows the resistor rating — confirm system type (3-wire/4-wire), monitoring and alarms for your edition",
+alarmbad:"Alarm-only (no trip) with a finite time rating — the resistor will overheat; use a continuous rating or trip within the rating",noc0:"C0 = 0: charging current not accounted — enter system capacitance to check the HRG criterion",energy:"Energy at rating",perhour:"per hour on fault",margin:"pickup margin I_R/pickup"},
+fr:{title:"Dimensionnement de la résistance de mise à la terre du neutre",sub:"Une résistance de neutre, ce sont trois nombres sur la plaque : courant de défaut admis, ohms et durée nominale. Choisissez le courant autour duquel la protection est conçue, puis vérifiez-le par rapport au courant capacitif du réseau — en mise à la terre par résistance élevée, le courant dans la résistance doit au moins l'égaler.",
+inputs:"Données d'entrée",results:"Résultats",preset:"Réseau typique",
+presetOpts:["600 V résistance élevée · 5 A · continu","480 V résistance élevée · 5 A · continu","4,16 kV résistance faible · 400 A · 10 s","13,8 kV résistance faible · 400 A · 10 s","Personnalisé"],
+vll:"Tension du réseau V_LL (V)",ir:"Courant admis dans la résistance I_R (A)",freq:"Fréquence",c0:"Capacité par rapport à la terre C0 (µF par phase)",
+duty:"Durée nominale (IEEE C57.32)",dutyOpts:["10 s","1 min","10 min","Durée prolongée (saisir s)","Continu"],
+rating:"Durée prolongée (s)",clear:"Temps d'élimination prévu (s, 0 = alarme seulement)",pickup:"Seuil du relais, A primaires (TC au neutre ; 0 = aucun)",tol:"Tolérance de la résistance ± (%)",
+item:"Grandeur",val:"Valeur",
+rows:["Tension phase-neutre V_LN (V)","Résistance R (Ω)","Puissance de défaut dans la résistance (kW)","Courant capacitif 3Ic0 (A)","R max pour I_R ≥ 3Ic0 (Ω)","Rapport I_R / 3Ic0","Courant total au point de défaut (A)","Tension phase saine / terre (V)","Plage de courant avec tolérance (A)","Énergie jusqu'à élimination / par heure (MJ)"],
+autosave:"Les entrées sont enregistrées sur cet appareil. C0 est par phase — capacités des câbles, moteurs, transformateurs et condensateurs de surtension additionnées par phase ; confirmez par mesure à la mise en service si le schéma en dépend.",
+formula:"V_LN=V_LL/√3 ; R=V_LN/I_R ; P=V_LN·I_R ; E=P·t. Courant capacitif 3Ic0=3·ω·C0·V_LN (Ic0 par phase) ; critère de résistance élevée I_R ≥ 3Ic0, soit R ≤ 1/(3ωC0), selon IEEE Std 142 / IEEE 3003.1.\n\nCourant total au point de défaut ≈ √(I_R²+(3Ic0)²) — la résistance elle-même ne porte que I_R. Durées nominales selon IEEE C57.32 (10 s / 1 min / 10 min / prolongée / continu).\n\nRéseaux à neutre impédant au Canada : CSA C22.1 articles 10-300 à 10-308, surveillance et alarmes selon l'article 10-302 tableau 17 — vérifiez l'édition en vigueur et l'autorité compétente. Normes citées par numéro ; aucun tableau reproduit. I_R,min (iLo) est le cas le plus défavorable pour le critère : résistance maximale (borne haute de tolérance) à la tension la plus basse, donc courant de résistance le plus faible face au courant capacitif. Satisfaire I_R,min ≥ 3Ic0 ne vérifie que la relation entre courant de résistance et courant capacitif ; cela ne prouve ni la sensibilité du relais ni la capacité thermique de la résistance. Une durée nominale continue et une courte durée (10 s / 1 min / 10 min) sont des services différents — n'appliquez pas une résistance de courte durée à un service continu ou à défauts répétés, et inversement.",
+disclaimer:"Prédimensionnement pour un défaut franc phase-terre, sans impédance de source, résistance de défaut, harmoniques ni variation de la résistance avec la température. Résistance élevée (typiquement ≤ 10 A) et faible (typiquement 100–1000 A) sont des plages de pratique, non des limites de code. Le choix final — schéma, surveillance, niveau d'isolement (les phases saines voient ≈V_LL par rapport à la terre), TC et réglages — relève de l'ingénieur responsable.",
+badinput:"Vérifiez les entrées : V_LL et I_R supérieurs à zéro, C0 / élimination / seuil ≥ 0, tolérance sous 100 %",
+rcap:"Résistance requise",chgok:"Critère du courant capacitif satisfait à la borne basse de tolérance (I_R,min ≥ 3Ic0)",chgbad:"I_R,min (borne basse de tolérance) sous 3Ic0 — risque de surtension transitoire ; augmentez I_R ou divisez le réseau",
+hrg:"Plage résistance élevée (typiquement ≤ 10 A)",lrg:"Plage résistance faible (typiquement 100–1000 A)",mid:"Entre les plages typiques élevée et faible — atypique, conception dédiée requise",big:"Au-dessus de la plage faible typique — vérifiez l'énergie de défaut et la tenue des équipements",
+pickok:"Seuil du relais sous I_R,min (borne basse de tolérance)",pickbad:"Seuil à I_R,min (borne basse de tolérance) ou au-dessus — le relais ne voit pas un défaut franc à travers la résistance",picknote:"un relais résiduel (tore) voit aussi la composante capacitive et le déséquilibre normal — réglez le seuil par rapport à ceux-ci, pas à I_R seul",
+dutyok:"Temps d'élimination dans la durée nominale",dutybad:"Temps d'élimination au-delà de la durée nominale — augmentez la tenue ou accélérez la protection",cont:"Service continu : le défaut peut rester pendant sa localisation (si le schéma et le code le permettent)",
+cec:"Dépistage : ≤5 kV et I_R ≤ 10 A est la catégorie du tableau 17 de l'article 10-302 du CEC où le déclenchement suit la durée nominale — confirmez le type de réseau (3 ou 4 fils), la surveillance et les alarmes pour votre édition",
+alarmbad:"Alarme seulement (sans déclenchement) avec une durée nominale finie — la résistance surchauffera ; service continu ou déclenchement dans la durée nominale requis",noc0:"C0 = 0 : courant capacitif non compté — saisissez la capacité du réseau pour vérifier le critère",energy:"Énergie à la durée nominale",perhour:"par heure de défaut",margin:"marge de seuil I_R/seuil"},
+zh:{title:"中性点接地电阻（NGR）选型计算",sub:"NGR 铭牌就是三个数：让通电流、欧姆值、时间额定。先定保护方案围绕的电流，再与系统电容充电电流核对——高阻接地时电阻支路电流至少要等于它。",
+inputs:"输入",results:"结果",preset:"典型系统预设",
+presetOpts:["600 V 高阻接地 · 5 A · 连续","480 V 高阻接地 · 5 A · 连续","4.16 kV 低阻接地 · 400 A · 10 s","13.8 kV 低阻接地 · 400 A · 10 s","自定义"],
+vll:"系统电压 V_LL (V)",ir:"电阻让通电流 I_R (A)",freq:"频率",c0:"对地电容 C0 (µF/相)",
+duty:"时间额定（IEEE C57.32）",dutyOpts:["10 s","1 min","10 min","延长时间（输入秒）","连续"],
+rating:"延长时间额定 (s)",clear:"预期切除时间 (s，0 = 只报警)",pickup:"继电器启动值，一次 A（中性点 CT；0 = 无）",tol:"电阻容差 ± (%)",
+item:"量",val:"值",
+rows:["相电压 V_LN (V)","电阻 R (Ω)","电阻故障功率 (kW)","电容充电电流 3Ic0 (A)","I_R ≥ 3Ic0 的 R 上限 (Ω)","比值 I_R / 3Ic0","故障点总故障电流 (A)","健全相对地电压 (V)","容差下电流范围 (A)","切除前能量 / 每小时能量 (MJ)"],
+autosave:"输入自动保存在本机。C0 为每相值——电缆、电机、变压器与浪涌电容的对地电容按相求和；方案依赖此值时应在投运时实测确认。",
+formula:"V_LN=V_LL/√3；R=V_LN/I_R；P=V_LN·I_R；E=P·t。充电电流 3Ic0=3·ω·C0·V_LN（Ic0 为每相）；高阻判据 I_R ≥ 3Ic0，即 R ≤ 1/(3ωC0)，依 IEEE Std 142 / IEEE 3003.1。\n\n故障点总电流 ≈ √(I_R²+(3Ic0)²)——电阻本体只流过 I_R。时间额定依 IEEE C57.32（10 s / 1 min / 10 min / 延长时间 / 连续）。\n\n加拿大阻抗接地系统：CSA C22.1 规则 10-300 至 10-308，监测与报警依规则 10-302 表 17——请按现行版本与主管机关核实。规范只引编号，不复制表格。 I_R,min（iLo）是判据的最不利条件：最大电阻（容差上限）+ 最低电压，此时电阻电流相对充电电流最小。满足 I_R,min ≥ 3Ic0 只验证电阻电流与充电电流的关系，本身不证明继电器灵敏度或电阻热容量合格。连续额定与短时额定（10 s / 1 min / 10 min）是不同工况——短时额定电阻不能用于连续或重复故障工况，反之亦然。",
+disclaimer:"金属性单相接地初步选型，忽略电源阻抗、过渡电阻、谐波与电阻温变。高阻（通常 ≤10 A）与低阻（通常 100–1000 A）是工程常用区间，不是规范硬边界。最终选型——方案、监测、绝缘水平（健全相对地 ≈V_LL）、CT 与整定——由负责工程师决定。",
+badinput:"检查输入：V_LL 与 I_R 大于零，C0 / 切除时间 / 启动值 ≥ 0，容差小于 100 %",
+rcap:"所需电阻",chgok:"充电电流判据满足（按容差下限 I_R,min ≥ 3Ic0）",chgbad:"I_R,min（容差下限）低于 3Ic0——有暂态过电压风险；提高 I_R 或拆分系统",
+hrg:"高阻接地区间（通常 ≤ 10 A）",lrg:"低阻接地区间（通常 100–1000 A）",mid:"介于典型高阻与低阻之间——非典型，需专项设计",big:"高于典型低阻区间——核对故障能量与设备耐受",
+pickok:"继电器启动值低于 I_R,min（容差下限）",pickbad:"启动值 ≥ I_R,min（容差下限）——继电器看不到经电阻的金属性故障",picknote:"残余（零序）继电器还看到电容分量与正常不平衡——启动值应按那些整定，不能只看 I_R",
+dutyok:"切除时间在时间额定内",dutybad:"切除时间超过时间额定——提高电阻额定或加快保护",cont:"连续额定：故障可在定位期间保留（方案与规范允许时）",
+cec:"筛查：≤5 kV 且 I_R ≤ 10 A 属 CEC 规则 10-302 表 17 中跳闸时限随电阻额定的类别——请按所用版本确认系统型式（三线/四线）、监测与报警",
+alarmbad:"只报警不跳闸 + 有限时间额定——电阻将过热；须用连续额定或在额定时间内跳闸",noc0:"C0 = 0：未计充电电流——输入系统电容才能核对高阻判据",energy:"额定时间能量",perhour:"故障每小时",margin:"启动裕度 I_R/启动值"},
+es:{title:"Dimensionamiento de la resistencia de puesta a tierra del neutro",sub:"Una resistencia de neutro son tres números de placa: corriente admisible, ohmios y duración nominal. Elija la corriente en torno a la cual se diseña la protección y compárela con la corriente capacitiva del sistema: en puesta a tierra de alta resistencia, la corriente de la resistencia debe al menos igualarla.",
+inputs:"Entradas",results:"Resultados",preset:"Sistema típico",
+presetOpts:["600 V alta resistencia · 5 A · continuo","480 V alta resistencia · 5 A · continuo","4,16 kV baja resistencia · 400 A · 10 s","13,8 kV baja resistencia · 400 A · 10 s","Personalizado"],
+vll:"Tensión del sistema V_LL (V)",ir:"Corriente admisible de la resistencia I_R (A)",freq:"Frecuencia",c0:"Capacitancia a tierra C0 (µF por fase)",
+duty:"Duración nominal (IEEE C57.32)",dutyOpts:["10 s","1 min","10 min","Tiempo extendido (ingrese s)","Continuo"],
+rating:"Duración extendida (s)",clear:"Tiempo de despeje previsto (s, 0 = solo alarma)",pickup:"Arranque del relé, A primarios (TC en el neutro; 0 = ninguno)",tol:"Tolerancia de la resistencia ± (%)",
+item:"Magnitud",val:"Valor",
+rows:["Tensión fase-neutro V_LN (V)","Resistencia R (Ω)","Potencia de falla en la resistencia (kW)","Corriente capacitiva 3Ic0 (A)","R máx para I_R ≥ 3Ic0 (Ω)","Relación I_R / 3Ic0","Corriente total en el punto de falla (A)","Tensión fase sana a tierra (V)","Rango de corriente con tolerancia (A)","Energía hasta el despeje / por hora (MJ)"],
+autosave:"Las entradas se guardan en este dispositivo. C0 es por fase: capacitancias de cables, motores, transformadores y condensadores de sobretensión sumadas por fase; confírmela con medición en la puesta en servicio si el esquema depende de ella.",
+formula:"V_LN=V_LL/√3; R=V_LN/I_R; P=V_LN·I_R; E=P·t. Corriente capacitiva 3Ic0=3·ω·C0·V_LN (Ic0 por fase); criterio de alta resistencia I_R ≥ 3Ic0, es decir R ≤ 1/(3ωC0), según IEEE Std 142 / IEEE 3003.1.\n\nCorriente total en la falla ≈ √(I_R²+(3Ic0)²): la resistencia solo lleva I_R. Duraciones nominales según IEEE C57.32 (10 s / 1 min / 10 min / extendida / continua).\n\nSistemas con neutro por impedancia en Canadá: CSA C22.1 reglas 10-300 a 10-308, monitoreo y alarmas según la regla 10-302 tabla 17; verifique la edición vigente y la autoridad competente. Normas citadas por número; sin tablas reproducidas. I_R,min (iLo) es el caso más desfavorable para el criterio: resistencia máxima (extremo alto de tolerancia) a la tensión más baja, con la menor corriente de resistencia frente a la corriente capacitiva. Cumplir I_R,min ≥ 3Ic0 solo verifica la relación entre corriente de resistencia y corriente capacitiva; no prueba por sí solo la sensibilidad del relé ni la capacidad térmica de la resistencia. Una duración nominal continua y una de corta duración (10 s / 1 min / 10 min) son servicios distintos: no aplique una resistencia de corta duración a un servicio continuo o de fallas repetidas, ni viceversa.",
+disclaimer:"Dimensionamiento preliminar para falla franca fase-tierra, sin impedancia de fuente, resistencia de falla, armónicos ni variación de la resistencia con la temperatura. Alta resistencia (típicamente ≤10 A) y baja (típicamente 100–1000 A) son rangos de práctica, no límites de código. La selección final —esquema, monitoreo, nivel de aislamiento (las fases sanas ven ≈V_LL a tierra), TC y ajustes— es del ingeniero responsable.",
+badinput:"Revise las entradas: V_LL e I_R mayores que cero, C0 / despeje / arranque ≥ 0, tolerancia bajo 100 %",
+rcap:"Resistencia requerida",chgok:"Criterio de corriente capacitiva cumplido en el extremo bajo de tolerancia (I_R,min ≥ 3Ic0)",chgbad:"I_R,min (extremo bajo de tolerancia) bajo 3Ic0: riesgo de sobretensión transitoria; suba I_R o divida el sistema",
+hrg:"Rango de alta resistencia (típicamente ≤ 10 A)",lrg:"Rango de baja resistencia (típicamente 100–1000 A)",mid:"Entre los rangos típicos alto y bajo: atípico, requiere diseño dedicado",big:"Sobre el rango bajo típico: revise energía de falla y capacidad de los equipos",
+pickok:"Arranque del relé bajo I_R,min (extremo bajo de tolerancia)",pickbad:"Arranque en o sobre I_R,min (extremo bajo de tolerancia): el relé no ve una falla franca a través de la resistencia",picknote:"un relé residual (toroidal) también ve la componente capacitiva y el desequilibrio normal: ajuste el arranque contra ellos, no solo contra I_R",
+dutyok:"Tiempo de despeje dentro de la duración nominal",dutybad:"El despeje supera la duración nominal: aumente la capacidad o acelere la protección",cont:"Servicio continuo: la falla puede permanecer mientras se localiza (si el esquema y el código lo permiten)",
+cec:"Cribado: ≤5 kV e I_R ≤ 10 A es la categoría de la tabla 17 de la regla 10-302 del CEC donde el disparo sigue la duración nominal; confirme tipo de sistema (3 o 4 hilos), monitoreo y alarmas en su edición",
+alarmbad:"Solo alarma (sin disparo) con duración nominal finita: la resistencia se sobrecalentará; se requiere servicio continuo o disparo dentro de la duración nominal",noc0:"C0 = 0: corriente capacitiva no contada; ingrese la capacitancia del sistema para verificar el criterio",energy:"Energía a duración nominal",perhour:"por hora de falla",margin:"margen de arranque I_R/arranque"}};
+let lang="en";try{const q=new URLSearchParams(location.search).get("lang");const l=["en","fr","zh","es"].includes(q)?q:localStorage.getItem("ohmzone-lang");if(["en","fr","zh","es"].includes(l))lang=l}catch(e){}
+const $=id=>document.getElementById(id), ids=["preset","vll","ir","freq","c0","duty","rating","clear","pickup","tol"];
+try{const s=JSON.parse(localStorage.getItem("ngr-inputs")||"{}");ids.forEach(id=>{if(s[id]!==undefined)$(id).value=s[id]})}catch(e){}
+function labels(){const t=I[lang];document.documentElement.lang=lang==="zh"?"zh-CN":lang;
+$("t-title").textContent=t.title;document.title=t.title+" — OhmZone";$("t-sub").textContent=t.sub;$("t-inputs").textContent=t.inputs;$("t-results").textContent=t.results;
+[["l-preset","preset"],["l-vll","vll"],["l-ir","ir"],["l-freq","freq"],["l-c0","c0"],["l-duty","duty"],["l-rating","rating"],["l-clear","clear"],["l-pickup","pickup"],["l-tol","tol"]].forEach(([a,b])=>$(a).textContent=t[b]);
+[...$("preset").options].forEach((o,i)=>o.textContent=t.presetOpts[i]);
+[...$("duty").options].forEach((o,i)=>o.textContent=t.dutyOpts[i]);
+$("t-rcap").textContent=t.rcap;$("th-item").textContent=t.item;$("th-val").textContent=t.val;$("t-autosave").textContent=t.autosave;
+$("t-formula").innerHTML=t.formula.split("\n\n").map(p=>"<p>"+p.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</p>").join("");$("t-disclaimer").textContent=t.disclaimer;
+document.querySelectorAll("[data-en]").forEach(e=>{if(e.dataset[lang])e.innerHTML=e.dataset[lang]});["en","fr","zh","es"].forEach(x=>{const b=$("btn-"+x);if(b){b.classList.toggle("active",x===lang);b.setAttribute("aria-pressed",x===lang?"true":"false");}});}
+function calc(){const t=I[lang],v=id=>parseFloat($(id).value);
+const ae=document.activeElement;
+if(ae===$("preset")&&$("preset").value!=="custom"){const p=$("preset").value.split(",").map(Number);
+ $("vll").value=p[0];$("ir").value=p[1];$("duty").value=String(p[2]);$("c0").value=p[3];$("pickup").value=p[4];$("clear").value=p[2]>0?1:0;}
+else if(ae&&ae.id!=="preset")$("preset").value="custom";
+$("rating").disabled=$("duty").value!=="ext";
+const vll=v("vll"),ir=v("ir"),f=v("freq"),c0=v("c0"),clear=v("clear"),pickup=v("pickup"),tol=v("tol");
+const dutySec=$("duty").value==="ext"?v("rating"):parseFloat($("duty").value);
+const bad=ids.some(id=>id!=="rating"&&$(id).value==="")||($("duty").value==="ext"&&!(v("rating")>0))||![vll,ir,f,c0,clear,pickup,tol,dutySec].every(isFinite)||!(vll>0&&ir>0&&f>0&&c0>=0&&clear>=0&&pickup>=0&&tol>=0&&tol<100&&dutySec>=0);
+if(bad){$("final").textContent="—";$("sticky").textContent="—";$("verdict").innerHTML='<strong class="bad">'+t.badinput+"</strong>";$("rows").innerHTML="";$("details").textContent="";}
+else{
+const vln=vll/Math.sqrt(3),R=vln/ir,P=vln*ir,ichg=3*2*Math.PI*f*c0*1e-6*vln;
+const rmax=c0>0?1/(3*2*Math.PI*f*c0*1e-6):Infinity,ratio=ichg>0?ir/ichg:Infinity;
+const itot=Math.sqrt(ir*ir+ichg*ichg),iLo=vln/(R*(1+tol/100)),iHi=vln/(R*(1-tol/100));
+const eClear=clear>0?P*clear/1e6:P*3600/1e6;
+const nf=(x,n)=>new Intl.NumberFormat(lang==="zh"?"zh-CN":lang,{minimumFractionDigits:n,maximumFractionDigits:n}).format(x);
+$("final").textContent=nf(R,R<10?2:1)+" Ω";$("sticky").textContent=t.rcap+": "+nf(R,R<10?2:1)+" Ω";
+const cls=ir<=10?t.hrg:(ir<100?t.mid:(ir<=1000?t.lrg:t.big));
+const clsCls=(ir<=10||(ir>=100&&ir<=1000))?"ok":"warn";
+let h='<div class="note">'+nf(ir,ir<10?1:0)+' A · <span class="'+clsCls+'">'+cls+'</span></div>';
+if(c0===0)h+='<strong class="neutral">'+t.noc0+"</strong>";else h+='<strong class="'+(iLo>=ichg?"ok":"bad")+'">'+(iLo>=ichg?t.chgok:t.chgbad)+"</strong>";
+if(pickup>0)h+='<strong class="'+(pickup<iLo?"ok":"bad")+'">'+(pickup<iLo?t.pickok:t.pickbad)+"</strong> <span class='note'>("+t.margin+" "+nf(iLo/pickup,1)+"×; "+t.picknote+")</span>";
+if(dutySec===0)h+='<strong class="ok">'+t.cont+"</strong>";
+else if(clear===0)h+='<strong class="bad">'+t.alarmbad+"</strong>";
+else if(clear>0)h+='<strong class="'+(clear<=dutySec?"ok":"bad")+'">'+(clear<=dutySec?t.dutyok:t.dutybad)+"</strong>";
+if(vll<=5000&&ir<=10)h+='<p class="note">'+t.cec+"</p>";
+$("verdict").innerHTML=h;
+const vals=[nf(vln,1),nf(R,R<10?3:2),nf(P/1000,P<10000?3:1),nf(ichg,3),isFinite(rmax)?nf(rmax,1):"∞",
+ isFinite(ratio)?nf(ratio,2):"∞",nf(itot,2),nf(vll,0),nf(iLo,2)+" – "+nf(iHi,2),nf(eClear,3)+(clear>0?"":" ("+t.perhour+")")];
+$("rows").innerHTML=t.rows.map((r,i)=>"<tr><td>"+r+"</td><td>"+vals[i]+"</td></tr>").join("");
+$("details").textContent=dutySec>0?t.energy+": "+nf(P*dutySec/1e6,3)+" MJ ("+nf(P*dutySec/3.6e6,3)+" kWh)":"";}
+const s={};ids.forEach(id=>s[id]=$(id).value);try{localStorage.setItem("ngr-inputs",JSON.stringify(s));localStorage.setItem("ohmzone-lang",lang)}catch(e){}}
+function setLang(l){if(!["en","fr","zh","es"].includes(l))return;lang=l;try{localStorage.setItem("ohmzone-lang",l)}catch(e){}labels();calc();}
+(function(){const pv=$("preset").value;if(pv!=="custom"){const q=pv.split(",").map(Number);
+ if(+$("vll").value!==q[0]||+$("ir").value!==q[1]||$("duty").value!==String(q[2])||+$("c0").value!==q[3]||+$("pickup").value!==q[4])$("preset").value="custom";}})();
+ids.forEach(id=>$(id).addEventListener("input",calc));labels();calc();
+</script>
+<a href="/" class="oz-back">← OhmZone</a><script data-oz-mobile-fix="">(function(){function fixSvg(svg){try{var vb=svg.viewBox&&svg.viewBox.baseVal;var w=parseFloat(svg.getAttribute('width')),h=parseFloat(svg.getAttribute('height'));if((!vb||!vb.width)&&w>0&&h>0){svg.setAttribute('viewBox','0 0 '+w+' '+h);}else if(vb&&vb.width>0){var bb=svg.getBBox();if(bb.width>0&&(bb.x<vb.x-1||bb.y<vb.y-1||bb.x+bb.width>vb.x+vb.width+1||bb.y+bb.height>vb.y+vb.height+1)){var x=Math.min(vb.x,bb.x),y=Math.min(vb.y,bb.y);svg.setAttribute('viewBox',x+' '+y+' '+(Math.max(vb.x+vb.width,bb.x+bb.width)-x)+' '+(Math.max(vb.y+vb.height,bb.y+bb.height)-y));}}svg.style.maxWidth='100%';svg.style.height='auto';}catch(e){}}function run(){document.querySelectorAll('svg').forEach(fixSvg);document.querySelectorAll('table').forEach(function(t){if(t.parentElement&&!t.parentElement.classList.contains('oz-tablewrap')){var d=document.createElement('div');d.className='oz-tablewrap';t.parentNode.insertBefore(d,t);d.appendChild(t);}});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='svg')fixSvg(n);else if(n.querySelectorAll)n.querySelectorAll('svg').forEach(fixSvg);}});});}).observe(document.documentElement,{childList:true,subtree:true});})();</script><script data-oz-cite-script="">(function(){if(window.__ozCiteBound)return;window.__ozCiteBound=1;
+function today(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function fill(t){var d=today();return t.split('__OZ_CITE_DATE__').join(d).split('__OZ_CITE_YEAR__').join(d.slice(0,4));}
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-oz-cite-format]'):null;if(!b)return;
+var s=b.closest('[data-oz-cite]');if(!s)return;
+var f=b.getAttribute('data-oz-cite-format');
+var t=s.querySelector('[data-oz-cite-template="'+f+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var text=fill(raw);
+var pre=s.querySelector('[data-oz-cite-preview]');if(pre)pre.textContent=text;
+s.querySelectorAll('[data-oz-cite-format]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+var st=s.querySelector('[data-oz-cite-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-cite-copied'):s.getAttribute('data-oz-cite-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));});
+var s0=document.querySelector('[data-oz-cite]');
+if(s0){var t0=s0.querySelector('[data-oz-cite-template="text"]'),p0=s0.querySelector('[data-oz-cite-preview]');
+if(t0&&p0)p0.textContent=fill((t0.content?t0.content.textContent:t0.textContent)||'');}})();</script><script data-oz-retention-script="">(function(){try{
+var LANG="en",PAGE="neutral-grounding-resistor-calculator.html",IS_TOOL=true,IS_HOME=false;
+var S={"favAdd":"Add to favorites","favRemove":"Remove from favorites","yourTools":"Your tools","favorites":"Favorites","recent":"Recently used","empty":"Star a tool to pin it here. Tools you open will also appear here, stored only on this device.","clear":"Clear list","install":"Install the OhmZone app"};
+var PREFIX=(LANG==='en'?'':'/'+LANG);
+function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function pageTitle(){
+  var h=document.querySelector('h1');
+  var t=h?h.textContent.replace(/\s+/g,' ').trim():'';
+  if(!t||t==='OhmZone'){var b=document.querySelector('[data-oz-retention-title]');t=b?b.getAttribute('data-oz-retention-title'):'';}
+  return t||PAGE;
+}
+function recordRecent(){
+  if(!IS_TOOL||window.__ozEmbedMode)return; // embed 不记最近使用（Sam 门禁B-5）
+  var list=load('ohmzone-recent').filter(function(x){return x&&x.p!==PAGE;});
+  list.unshift({p:PAGE,t:pageTitle(),ts:Date.now()});
+  save('ohmzone-recent',list.slice(0,8));
+}
+function isFav(){return load('ohmzone-favorites').some(function(x){return x&&x.p===PAGE;});}
+function paintFav(btn){
+  var on=isFav();
+  btn.setAttribute('aria-pressed',on?'true':'false');
+  btn.textContent=(on?'\u2605 ':'\u2606 ')+(on?S.favRemove:S.favAdd);
+}
+function wireFav(){
+  var btn=document.querySelector('.oz-fav-btn');
+  if(!btn)return;
+  paintFav(btn);
+  btn.addEventListener('click',function(){
+    var list=load('ohmzone-favorites');
+    if(isFav()){list=list.filter(function(x){return x&&x.p!==PAGE;});}
+    else{list=list.filter(function(x){return x&&x.p!==PAGE;});list.unshift({p:PAGE,t:pageTitle(),ts:Date.now()});list=list.slice(0,24);}
+    save('ohmzone-favorites',list);
+    paintFav(btn);
+  });
+}
+function chip(item){
+  var a=document.createElement('a');
+  a.className='oz-ret-chip';
+  a.href=PREFIX+'/'+item.p;
+  a.textContent=item.t||item.p;
+  return a;
+}
+function renderHome(){
+  var root=document.querySelector('.oz-retention');
+  if(!root)return;
+  var favs=load('ohmzone-favorites').filter(function(x){return x&&x.p;});
+  var favSet={};favs.forEach(function(x){favSet[x.p]=1;});
+  var recents=load('ohmzone-recent').filter(function(x){return x&&x.p&&!favSet[x.p];});
+  var body=root.querySelector('.oz-ret-body');
+  body.textContent='';
+  if(!favs.length&&!recents.length){
+    var p=document.createElement('p');p.className='oz-ret-empty';p.textContent=S.empty;body.appendChild(p);
+  }
+  [[S.favorites,favs],[S.recent,recents]].forEach(function(pair){
+    if(!pair[1].length)return;
+    var g=document.createElement('div');g.className='oz-ret-group';
+    var h=document.createElement('h3');h.textContent=pair[0];g.appendChild(h);
+    var wrap=document.createElement('div');wrap.className='oz-ret-chips';
+    pair[1].forEach(function(x){wrap.appendChild(chip(x));});
+    g.appendChild(wrap);body.appendChild(g);
+  });
+  var clear=root.querySelector('.oz-ret-clear');
+  if(clear)clear.style.display=(favs.length||recents.length)?'':'none';
+}
+function wireHome(){
+  if(!IS_HOME)return;
+  renderHome();
+  var clear=document.querySelector('.oz-ret-clear');
+  if(clear)clear.addEventListener('click',function(){
+    save('ohmzone-favorites',[]);save('ohmzone-recent',[]);renderHome();
+  });
+  var deferred=null;
+  var installBtn=document.querySelector('.oz-ret-install');
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferred=e;
+    if(installBtn)installBtn.style.display='';
+  });
+  if(installBtn)installBtn.addEventListener('click',function(){
+    if(!deferred)return;
+    deferred.prompt();
+    if(deferred.userChoice)deferred.userChoice.then(function(){deferred=null;installBtn.style.display='none';});
+  });
+}
+function init(){recordRecent();wireFav();wireHome();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.__ozEmbedMode){ // embed 不注册 SW
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('/sw.js').catch(function(){});
+  });
+}
+}catch(e){}})();</script><script data-oz-read="">(function(){
+if(window.__ozRead)return;window.__ozRead=1;
+/* 深浅主题判定：body 背景亮度 */
+try{var bg=getComputedStyle(document.body).backgroundColor,m=bg.match(/[\d.]+/g);
+if(m){var L=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2]);if(L>150)document.documentElement.classList.add('oz-light');}}catch(e){}
+var ZH=/^zh/.test(document.documentElement.lang||'');
+var LIM=ZH?170:340, TARGET=ZH?120:260;
+var REF=/\b(?:(?:CEC|NEC|CSA|CCQ)\s+)?(?:Rule|règle|Table|Tableau|Article)\s+\d+(?:[-.]\d+)?(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\bCSA C22\.[12](?: No\. \d+)?(?![A-Za-z0-9])|\b(?:NFPA|IEEE|IEC|ASHRAE)\s+\d+(?:[-.]\d+)?(?:-\d{4})?(?![A-Za-z0-9])|\bUL\s+\d+[A-Z]?(?:\s+Table\s+\d+(?:\.\d+)?)?(?![A-Za-z0-9])|\bNEMA\s+[A-Z0-9][A-Z0-9-]*(?![A-Za-z0-9])|\b(?:CEC|NEC)\s+\d{2,3}[-.]\d+(?:\([A-Z0-9]+\))*(?![A-Za-z0-9])|\b\d{3}\.\d+\([A-Z]\)(?:\(\d+\))?(?![A-Za-z0-9])|\b\d{2}-\d{3}(?:\(\d+\))?(?![A-Za-z0-9])|(?:规则|表)\s*\d+(?:[-.]\d+)?(?![A-Za-z0-9])/gi;
+var SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,A:1,BUTTON:1,LABEL:1,OPTION:1,TEXTAREA:1,INPUT:1,SELECT:1,SVG:1};
+function highlight(root){
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentElement;while(p&&p!==root){if(SKIP[p.tagName]||p.classList.contains('oz-ref'))return NodeFilter.FILTER_REJECT;p=p.parentElement;}
+    return /\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    REF.lastIndex=0;if(!REF.test(n.nodeValue))return;REF.lastIndex=0;
+    var frag=document.createDocumentFragment(),last=0,mm;
+    while((mm=REF.exec(n.nodeValue))){
+      if(mm.index>last)frag.appendChild(document.createTextNode(n.nodeValue.slice(last,mm.index)));
+      var s=document.createElement('span');s.className='oz-ref';s.textContent=mm[0];frag.appendChild(s);
+      last=mm.index+mm[0].length;
+    }
+    if(last<n.nodeValue.length)frag.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+    n.parentNode.replaceChild(frag,n);
+  });
+}
+function sentences(t){
+  /* 保护小数/节号/缩写，避免误拆。缩写须护住内部每个点：
+     旧版只护末点，e.g. 的 e. 被拆成段尾「(e.」+新段「g. ...」（2026-12-24 汪达截图）。 */
+  var p=t.replace(/(\d)\.(\d)/g,'$1\u0001$2')
+    .replace(/\b(?:e\.g|i\.e|p\.\s?ex|p\.\s?ej|c\.-à-d|etc|vs|No|Fig|approx|Dr|Mr|Mrs|Ms|Mme|Mlle|et al|U\.S|a\.m|p\.m|min|max|ref|Sec|Art|Eq|Vol|pp|ed|Inc|Ltd|Co|St|Ave|dept|est|ca|cf|viz|resp|env|ex|ej|in|ft|lb|oz|gal|UL)\./gi,function(m){return m.replace(/\./g,'\u0001');})
+    .replace(/\b[A-ZÀ-Þ]\.\s+(?=[A-ZÀ-Þ])/g,function(m){return m.replace('.','\u0001');})
+    .replace(/\.\.\./g,'\u0001\u0001\u0001');
+  var parts=p.match(/[^.!?。！？;；]+[.!?。！？;；]+["')\]]*\s*|[^.!?。！？;；]+$/g)||[p];
+  return parts.map(function(s){return s.replace(/\u0001/g,'.').trim();}).filter(Boolean);
+}
+function chunks(t){
+  var ss=sentences(t),out=[],cur='';
+  ss.forEach(function(s){
+    /* 续句守卫：小写开头或上句以缩写收尾时不另起段 */
+    var cont=cur&&(/^[a-zà-ÿ]/.test(s)||/(?:\b[A-Za-z]\.|\b(?:etc|vs|No|Fig|approx|ex|ej)\.)$/.test(cur));
+    if(cur&&!cont&&(cur.length+s.length+1)>TARGET){out.push(cur);cur=s;}
+    else cur=cur?cur+' '+s:s;
+  });
+  if(cur)out.push(cur);
+  return out;
+}
+var SEL='p,li,div.note,div.expl,div.footnote,div.disclaimer,div.top-disclaimer,div.code-note,div.oz-code-note,div.callout,div.hint,div.footer-note,blockquote';
+function process(root){
+  (root.querySelectorAll?root.querySelectorAll(SEL):[]).forEach(function(el){
+    if(el.dataset.ozRead||el.closest('table,nav,header,.oz-langbar'))return;
+    var t=(el.textContent||'').replace(/\s+/g,' ').trim();
+    if(!t)return;
+    /* 引用块：出处/依据类段落 */
+    if(/^(References?|Références|Referencias|参考|Basis|Base|Source|依据|出处)\s*[:：]/i.test(t)||el.classList.contains('code-note')||el.classList.contains('oz-code-note')||el.classList.contains('footnote'))
+      el.classList.add('oz-cite-block');
+    if(/^\(\d+\)/.test(t))el.classList.add('oz-sub1');
+    else if(/^\([a-z]\)/.test(t))el.classList.add('oz-sub2');
+    else if(/^\((?:i{1,3}|iv|v)\)/.test(t))el.classList.add('oz-sub3');
+    if(/^(Informational Note|Note informative|Nota informativa|信息性注释)/i.test(t))el.classList.add('oz-infonote');
+    var plainOnly=!el.querySelector(':scope > :not(br)');
+    if(t.length>LIM&&plainOnly&&!el.classList.contains('callout')){
+      var cs=chunks(t);
+      if(cs.length>1){
+        el.dataset.ozRead='split';
+        if(el.tagName==='LI'){
+          el.textContent='';
+          cs.forEach(function(c){var s=document.createElement('span');s.className='oz-split-in';s.textContent=c;el.appendChild(s);});
+        }else{
+          var frag=document.createDocumentFragment();
+          cs.forEach(function(c,i){
+            var n=el.cloneNode(false);
+            if(i)n.removeAttribute('id');
+            Array.from(n.attributes).forEach(function(a){if(a.name.indexOf('data-')===0)n.removeAttribute(a.name);});n.classList.remove('oz-cite-block');
+            n.classList.add('oz-split');n.dataset.ozRead='split';
+            n.textContent=c;if(i&&!ZH)frag.appendChild(document.createTextNode(' '));frag.appendChild(n);
+          });
+          if(el.classList.contains('oz-cite-block')){var w=document.createElement('div');w.className='oz-cite-block';w.appendChild(frag);el.replaceWith(w);}else el.replaceWith(frag);
+          return;
+        }
+      }
+    }
+    el.dataset.ozRead='1';
+  });
+  document.querySelectorAll(SEL).forEach(function(el){if(!el.closest('table,nav,header'))highlight(el);});
+  document.querySelectorAll('table').forEach(function(tb){
+    var cap=tb.querySelector('caption');
+    if(cap&&/^(Table|Tableau|Tabla|表)\s*\d/i.test(cap.textContent.trim()))tb.classList.add('oz-booktabs');
+  });
+}
+function run(){try{process(document);}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+var timer=null;
+new MutationObserver(function(ms){
+  var need=false;
+  ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&!(n.classList&&n.classList.contains('oz-ref')))need=true;});});
+  if(!need)return;clearTimeout(timer);timer=setTimeout(run,120);
+}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script><script data-oz-views-hit="neutral-grounding-resistor-calculator">(function(){try{if(new URLSearchParams(location.search).has('embed'))return;if(window.__ozEmbedMode)return;try{if(window.self!==window.top)return;}catch(e){return;}var slug="neutral-grounding-resistor-calculator";var k='oz-viewed:'+slug+':'+new Date().toISOString().slice(0,10);try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}function bump(val){try{var c=JSON.parse(localStorage.getItem('oz-card-counts-v2')||'null');if(!c||typeof c!=='object'||!c.data||typeof c.data!=='object'){if(typeof val!=='number')return;c={ts:Date.now(),data:{}};}var d=c.data[slug]||(c.data[slug]={});if(typeof val==='number')d.views=Math.max(typeof d.views==='number'?d.views:0,val);else if(typeof d.views==='number')d.views+=1;else return;c.ts=Date.now();localStorage.setItem('oz-card-counts-v2',JSON.stringify(c));try{var p=JSON.parse(localStorage.getItem('oz-views-pending')||'{}');if(typeof val==='number'&&val>=d.views)delete p[slug];else p[slug]={v:d.views,ts:Date.now()};localStorage.setItem('oz-views-pending',JSON.stringify(p));}catch(e){}}catch(e){}}bump();fetch('/api/hit?slug='+encodeURIComponent(slug)+'&kind=views',{method:'POST',cache:'no-store',keepalive:true}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&typeof j.value==='number')bump(j.value);else try{sessionStorage.removeItem(k);}catch(e){}}).catch(function(){try{sessionStorage.removeItem(k);}catch(e){}});}catch(e){}})();</script><script data-oz-embed-script="">(function(){if(window.__ozEmbedBound)return;window.__ozEmbedBound=1;
+function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();return ok;}
+function init(){document.querySelectorAll('[data-oz-embed]').forEach(function(s){try{if(window.matchMedia&&window.matchMedia('(max-width:640px)').matches&&s.getAttribute('data-oz-embed-height')==='680'){s.setAttribute('data-oz-embed-height','520');s.querySelectorAll('[data-oz-embed-setheight]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-oz-embed-setheight')==='520'?'true':'false');});render(s);}}catch(e){}});}
+function render(s){var lang=s.getAttribute('data-oz-embed-lang')||'en';
+var h=s.getAttribute('data-oz-embed-height')||'680';
+var t=s.querySelector('[data-oz-embed-template="'+lang+'"]');
+var raw=t?((t.content?t.content.textContent:t.textContent)||''):'';
+var pre=s.querySelector('[data-oz-embed-preview]');
+if(pre)pre.textContent=raw.split('__OZ_EMBED_HEIGHT__').join(h);}
+document.addEventListener('click',function(ev){
+var lb=ev.target&&ev.target.closest?ev.target.closest('[data-oz-embed-setlang]'):null;
+var hb=ev.target&&ev.target.closest?ev.target.closest('[data-oz-embed-setheight]'):null;
+var cb=ev.target&&ev.target.closest?ev.target.closest('[data-oz-embed-copy]'):null;
+var b=lb||hb||cb;if(!b)return;var s=b.closest('[data-oz-embed]');if(!s)return;
+if(lb){s.setAttribute('data-oz-embed-lang',lb.getAttribute('data-oz-embed-setlang'));
+s.querySelectorAll('[data-oz-embed-setlang]').forEach(function(x){x.setAttribute('aria-pressed',x===lb?'true':'false');});render(s);}
+if(hb){s.setAttribute('data-oz-embed-height',hb.getAttribute('data-oz-embed-setheight'));
+s.querySelectorAll('[data-oz-embed-setheight]').forEach(function(x){x.setAttribute('aria-pressed',x===hb?'true':'false');});render(s);}
+if(cb){var pre=s.querySelector('[data-oz-embed-preview]');var text=pre?pre.textContent:'';
+var st=s.querySelector('[data-oz-embed-status]');
+var done=function(ok){if(st)st.textContent=ok?s.getAttribute('data-oz-embed-copied'):s.getAttribute('data-oz-embed-failed');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});}
+else done(fallback(text));}});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();</script></body></html>
